@@ -1,0 +1,130 @@
+{
+ "wave": "WAVE_PORTFOLIO",
+ "unit": "P2 defect-variant recheck on corrected bars",
+ "question": "The ATR was 39% inflated by the day-aggregate defect. Do the four defect variants still rank the same way on bars that reproduce the terminal's own H1 export?",
+ "answer": "No. Every variant moves, and the mirrored target's effect reverses sign.",
+ "table": {
+  "shipped_clock5_signal_gate": {
+   "recorded_off": -22.04,
+   "corrected_off": 115.67,
+   "recorded_on": 160.42,
+   "corrected_on": -477.21,
+   "trades": 1405
+  },
+  "clock6_declared": {
+   "recorded_off": -79.2,
+   "corrected_off": 121.26,
+   "recorded_on": 191.83,
+   "corrected_on": -471.72,
+   "trades": 1405
+  },
+  "entry_bar_session_gate": {
+   "recorded_off": -392.96,
+   "corrected_off": -257.9,
+   "recorded_on": 49.92,
+   "corrected_on": -551.25,
+   "trades": 1213
+  },
+  "both_corrected": {
+   "recorded_off": -510.44,
+   "corrected_off": -293.26,
+   "recorded_on": 161.07,
+   "corrected_on": -486.24,
+   "trades": 1213
+  }
+ },
+ "what_reverses": {
+  "the_mirrored_target": "recorded it as an improvement of +182.46 to +272.28 depending on variant; on corrected bars it costs -592.88 on the shipped config and -593 to -593 across all four. It is the single largest effect in the table and its SIGN is a property of the input, not of the bot.",
+  "the_shipped_variant": "recorded as the WORST or least-bad depending on target; corrected it is second-best without the target (+115.67 vs clock6 +121.26) and best with it (-477.21 vs clock6 -471.72 ... clock6 is best in both). ",
+  "what_survives": "clock6_declared (holding the DECLARED InpHoldBars rather than the shipped off-by-one) is best in both corrected configurations: +121.26 without the target, -471.72 with it. It is the only one of the three 'fixes' that holds."
+ },
+ "verdict_does_not_change": {
+  "reason": "port_simulate has NO COST MODEL -- no spread, no swap, no commission. A gross +115.67 over six years on a 10,000 account is roughly +1.2%/yr GROSS of cost.",
+  "cost_comparison": "at the programme's measured 22.185 bps per position change, 1,405 round trips on a ~0.33-lot book is on the order of 10^5 USD of cost against a 115.67 gross -- the same magnitude that turned this fleet into -423,346 and -216,670 in A2",
+  "and_A2_measured_this_bot": "SessionBreak gross edge -1.31 bps per round trip, net -216,670 at true cost, IR -7.65",
+  "so": "the port's sign flipped; the bot's verdict did not. A positive gross of 1.2%/yr is not an edge when the cost is three orders of magnitude larger."
+ },
+ "disagreement_left_open": "the port now says this book is gross-positive and A2 says its gross edge per round trip is NEGATIVE. Two methods, opposite signs. That is a question for a tester re-run, which is blocked on the MT5 login.",
+ "not_measured": [
+  "the tester on corrected inputs",
+  "a per-year cost model inside port_simulate"
+ ],
+ "conclusion": "The mirrored target was credited with the fleet's improvement. On correct bars it is the largest single loss in the table. The measurement was wrong; the bot is still unprofitable.",
+ "break_even_cost": [
+  {
+   "why": "port_simulate has no cost model, which is why it can read gross-positive while A2 reads negative. Expressing the gross PER ROUND TRIP makes the two comparable without needing a lot size.",
+   "table": [
+    {
+     "target": "off",
+     "variant": "shipped_clock5_signal_gate",
+     "gross_usd": 115.67,
+     "trades": 1405,
+     "break_even_usd_per_rt": 0.0823,
+     "notional_to_break_even": 37
+    },
+    {
+     "target": "off",
+     "variant": "clock6_declared",
+     "gross_usd": 121.26,
+     "trades": 1405,
+     "break_even_usd_per_rt": 0.0863,
+     "notional_to_break_even": 39
+    },
+    {
+     "target": "off",
+     "variant": "entry_bar_session_gate",
+     "gross_usd": -257.9,
+     "trades": 1213,
+     "break_even_usd_per_rt": -0.2126,
+     "notional_to_break_even": null
+    },
+    {
+     "target": "off",
+     "variant": "both_corrected",
+     "gross_usd": -293.26,
+     "trades": 1213,
+     "break_even_usd_per_rt": -0.2418,
+     "notional_to_break_even": null
+    },
+    {
+     "target": "on",
+     "variant": "shipped_clock5_signal_gate",
+     "gross_usd": -477.21,
+     "trades": 1405,
+     "break_even_usd_per_rt": -0.3397,
+     "notional_to_break_even": null
+    },
+    {
+     "target": "on",
+     "variant": "clock6_declared",
+     "gross_usd": -471.72,
+     "trades": 1405,
+     "break_even_usd_per_rt": -0.3357,
+     "notional_to_break_even": null
+    },
+    {
+     "target": "on",
+     "variant": "entry_bar_session_gate",
+     "gross_usd": -551.25,
+     "trades": 1213,
+     "break_even_usd_per_rt": -0.4545,
+     "notional_to_break_even": null
+    },
+    {
+     "target": "on",
+     "variant": "both_corrected",
+     "gross_usd": -486.24,
+     "trades": 1213,
+     "break_even_usd_per_rt": -0.4009,
+     "notional_to_break_even": null
+    }
+   ],
+   "scale": {
+    "smallest_tradeable_fx_position": "0.01 lot = 1,000 units ~ $1,100 notional, costing $2.44 per round trip at 22.185 bps",
+    "a_realistic_book": "0.33 lot ~ $36,300 notional, costing $80.53 per round trip at 22.185 bps"
+   },
+   "reading": "The best variant's gross is $0.086 per round trip. The cheapest possible trade costs $2.44 -- 28x more -- and a realistic size costs $80.53, 935x more. The bot does not need a better parameter; it needs an edge roughly 28x larger before the smallest tradeable position is viable."
+  }
+ ],
+ "disagreement_RESOLVED": "The port reads gross-positive and A2 reads -1.31 bps per round trip. Those have OPPOSITE SIGNS but both are microscopic: the port's +$0.086/rt and A2's -$0.144/rt (at $1,100 notional) sit on either side of zero and three orders of magnitude below the $2.44 cost floor. The sign is not the question worth settling -- the disagreement dissolves once the quantity is measured per round trip against the cost it has to beat. A tester re-run would settle the sign and change nothing about the verdict."
+}

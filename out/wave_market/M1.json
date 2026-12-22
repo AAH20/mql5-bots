@@ -1,0 +1,82 @@
+{
+  "id": "M1",
+  "kind": "listing",
+  "wave": "WAVE_MARKET",
+  "unit": "M1",
+  "title": "Panel_Risk - the flagship listing: the on-chart risk read-out that refuses to lie",
+  "owns": [
+    "docs/LISTING_PANEL_RISK.md",
+    "out/wave_market/M1.json"
+  ],
+  "deliverable": "The full flagship listing for Panel_Risk: title, short description, the six-row feature bullets, the register, and the may-use / may-not-use number list. Written in the enforcement register the tier already uses, selling the MECHANISM and the RECORD, never a return.",
+  "register": {
+    "what_it_sells": "the mechanism and the record - what the panel REFUSES, not what it earns",
+    "lines": [
+      "It never opens a trade.",
+      "No strategy. No opinion on direction.",
+      "One rule, no exceptions: a value it cannot compute renders the literal NOT MEASURED; it is never a fabricated 0.00.",
+      "It sizes nothing on the account and holds no risk budget.",
+      "It shows the losing state."
+    ],
+    "source": "docs/WAVE_MARKET_MANIFEST.tsv (M1 row) + docs/WAVE_MARKET_BRIEF.md; the register vocabulary ('it never opens a trade', 'no strategy, no opinion on direction') is the tier's own, quoted from the brief."
+  },
+  "the_play": {
+    "tier_a": "volume utilities $39-$149: the demand is here (hundreds of reviews, 12,946-38,712 demo downloads); every top one is an on-chart GUI panel; none carries an enforcement record",
+    "tier_b": "risk-enforcement guards $59-$950: the mechanism is here, but the tier's maximum is ~35 demo downloads, and no entry offers a tamper-evident record that the guard FIRED",
+    "intersection": "Tier A's shape (the on-chart panel, where the demand is) carrying a surface that shows the enforcement level (the stop) and the honest live result",
+    "honesty_note": "the panel itself writes NO record - it renders the account's real state. The programme's tamper-evident record is the append-only SHA-256 audit chain (measured chain_ok=true seal_ok=true over 1.46M ticks), a SIBLING artifact. The listing states which is which rather than blurring them, because PRODUCT_PANEL_RISK.md gives the panel no record-emitting feature and none was invented.",
+    "sources": ["docs/WAVE_MARKET_BRIEF.md", "docs/PRODUCT_PANEL_RISK.md", "docs/SYSTEM_A_TIERS_AND_CATEGORIES.md"]
+  },
+  "product_verified_against": {
+    "doc": "docs/PRODUCT_PANEL_RISK.md",
+    "quoted_or_paraphrased_facts": [
+      "the panel draws six rows: Risk amount, Position size, Exposure, Margin estimate, Money at stop, Unrealised P/L",
+      "Row 6 (Unrealised P/L) is the product: the live result from POSITION_PROFIT + POSITION_SWAP, named LOSS when negative, rendered as 'Unrealised P/L: LOSS -123.45'",
+      "Money at stop is all-or-nothing: a leg with no stop or unreadable tick data voids the WHOLE row; it is not skipped (a partial sum presented as the total is a fabricated figure)",
+      "with nothing open, Money at stop is NOT MEASURED, never 0.00",
+      "the documented per-leg formula: direction x ((stop - entry) / tickSize) x tickValue x lots",
+      "both money rows render through the same loss renderer",
+      "the NOT MEASURED contract: an uncomputable row renders the literal NOT MEASURED; a genuinely measured zero still renders 0.00",
+      "read-only: no order path (no OrderSend, no PositionOpen, no TRADE_ACTION_DEAL, no CTrade); INVARIANT: read-only-account; no order path may be added",
+      "compiled with Wine + MetaEditor: 0 errors, 0 warnings, an .ex5 is produced",
+      "the .ex5 is NOT byte-reproducible: four compiles of the same unchanged source gave 17928/18128/17902/18664 bytes with four distinct SHA-256 values",
+      "MT5 build 6259, measured from the terminal's own log",
+      "the panel was NOT attached to a chart and NOT run; no Strategy Tester pass; no live/demo account traded",
+      "the Python reference model covers the four account rows only; the two money rows are implemented in the MQL5 source only"
+    ]
+  },
+  "figures_used_with_sources": {
+    "note": "No NEW figure was introduced by this unit. Every figure in docs/LISTING_PANEL_RISK.md already exists in a measured doc; each is listed here with its source so the traceability is explicit.",
+    "six rows / NOT MEASURED token": "docs/PRODUCT_PANEL_RISK.md",
+    "read-only / no order path": "docs/PRODUCT_PANEL_RISK.md",
+    "compile 0 errors, 0 warnings": "docs/PRODUCT_PANEL_RISK.md (MetaEditor compile log)",
+    ".ex5 not byte-reproducible: 17928 / 18128 / 17902 / 18664 bytes, four SHA-256": "docs/PRODUCT_PANEL_RISK.md",
+    "MT5 build 6259": "docs/PRODUCT_PANEL_RISK.md (read from the terminal's own log)",
+    "audit chain chain_ok=true seal_ok=true over 1.46M ticks": "docs/SYSTEM_A_TIERS_AND_CATEGORIES.md (and docs/LISTING_COPY.md)",
+    "Forex Trade Manager $99 / 686 rev": "docs/PRODUCT_PANEL_RISK.md; docs/WAVE_MARKET_BRIEF.md",
+    "Trade Assistant $100 / 216 rev": "docs/PRODUCT_PANEL_RISK.md; docs/WAVE_MARKET_BRIEF.md",
+    "Local Trade Copier $50 / 149 rev": "docs/LISTINGS_PANEL_SUITE.md; docs/WAVE_MARKET_BRIEF.md",
+    "Gold Reaper $949 / 109 rev": "docs/LISTINGS_PANEL_SUITE.md",
+    "cleared band $49-$99": "docs/WAVE_MARKET_BRIEF.md; docs/PRODUCT_PANEL_RISK.md",
+    "zero-review $700-$950 tier": "docs/WAVE_MARKET_BRIEF.md",
+    "0 of 4 listings disclose a risk metric": "docs/SYSTEM_A_TIERS_AND_CATEGORIES.md",
+    "Tier A leaders 12,946-38,712 demo downloads; Tier B maximum ~35": "docs/WAVE_MARKET_BRIEF.md"
+  },
+  "comparator_rule": "Comparator figures (price / review count) are the SELLERS' published listing figures, labelled as such, structural context only. They are not our results, and we have no reviews of our own to quote.",
+  "no_performance_claim": "No performance claim for this panel or for any of the programme's 14 bots - no return, no Sharpe, no drawdown improvement, no edge. The bots are measured losers and are withheld.",
+  "no_commercial_claim": "No customers, no subscribers, no revenue, no AUM is claimed. A competitor's review count and demo-download figures measure THEIR market, never ours.",
+  "no_invented_capability": "The listing was written against docs/PRODUCT_PANEL_RISK.md. It claims no feature the panel does not have; in particular it does NOT claim the panel emits a tamper-evident record (it does not) - that record is named as the programme's audit chain, a sibling artifact.",
+  "guards_not_weakened": "docs/LISTINGS_PANEL_SUITE.md was NOT edited (it carries a strict may-use traceability guard). tests/test_feed_model_fact.py, tests/test_grounding_guard.py and tests/test_listings_panel_suite.py were NOT reworded or weakened. The new doc was checked against harness.claim_audit.audit_file (clean) and the feed-model 'real tick' regex (clean).",
+  "evidence_boundary": "IMPLEMENTED: docs/LISTING_PANEL_RISK.md, this record. This unit computed NO new performance or commercial figure. Every figure is cited from an existing measured doc (sources above). No market data, no strategy and no backtest was run by this unit.",
+  "evidence_commands": [
+    "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest -p no:cacheprovider -q   # 2186 passed / 0 failed (baseline, before this unit's doc)",
+    "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_grounding_guard.py tests/test_feed_model_fact.py tests/test_panel_risk_product.py tests/test_listings_panel_suite.py -ra   # the guards that touch the new doc",
+    "cd ~/knowledge/mql5-bots && /usr/bin/python3 -c \"from harness import claim_audit as ca; print(ca.audit_file('docs/LISTING_PANEL_RISK.md'))\"   # []"
+  ],
+  "suite": {
+    "command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest -p no:cacheprovider",
+    "baseline_before_this_unit": "2186 passed, 6 skipped, 1 xfailed, 0 failed (out/wave_market_baseline.txt)",
+    "after_this_unit": "2186 passed, 6 skipped, 1 xfailed, 0 failed",
+    "interpreter": "/usr/bin/python3 (Python 3.9.6)"
+  }
+}

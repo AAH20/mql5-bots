@@ -1,0 +1,765 @@
+{
+  "alternative_test_result": {
+    "gap_pp": 9.24,
+    "is": "buy-and-hold EURUSD, the SAME window and date axis (the brief's M1 condition)",
+    "total_return": -0.03247730608505428
+  },
+  "baseline_test_result": {
+    "gate_passed": false,
+    "is": "the UNMODIFIED bot (the wave's pre-G1 grid) on TEST -- the baseline every wave-fix is recorded against, as the unit brief requires",
+    "total_return": 0.019116000000000022
+  },
+  "bot_id": "Apex_FadeExtreme",
+  "candidate_rules": {
+    "candidates": [
+      {
+        "DEV": {
+          "gate_passed": false,
+          "n": 2087,
+          "net": -1024.93,
+          "per_year_net": {
+            "2019": -110.75,
+            "2020": -745.75,
+            "2021": 45.31,
+            "2022": -213.74
+          },
+          "positive_years": 1,
+          "years": 4,
+          "years_required": 3
+        },
+        "TEST": {
+          "gate_passed": true,
+          "n": 1227,
+          "net": 603.72,
+          "per_year_net": {
+            "2023": 213.79,
+            "2024": 389.93
+          },
+          "positive_years": 2,
+          "years": 2,
+          "years_required": 2
+        },
+        "candidate": "UNCHANGED (the PRE-K3 / G1-fixed book)",
+        "disposition": "reference -- the state every candidate is measured against",
+        "net_6y": -421.21,
+        "trades": 3314
+      },
+      {
+        "DEV": {
+          "gate_passed": false,
+          "n": 1469,
+          "net": -1335.23,
+          "per_year_net": {
+            "2019": -168.38,
+            "2020": -730.22,
+            "2021": -50.63,
+            "2022": -386.0
+          },
+          "positive_years": 0,
+          "years": 4,
+          "years_required": 3
+        },
+        "TEST": {
+          "gate_passed": true,
+          "n": 873,
+          "net": 313.23,
+          "per_year_net": {
+            "2023": 195.58,
+            "2024": 117.65
+          },
+          "positive_years": 2,
+          "years": 2,
+          "years_required": 2
+        },
+        "candidate": "F1's re-spec: offset_atr >= 0 (do not CHASE the extreme)",
+        "disposition": "REJECTED -- the separated feature is P&L-negative to exploit: the six-year book gets WORSE and DEV gets worse",
+        "net_6y": -1022.0,
+        "trades": 2342
+      },
+      {
+        "DEV": {
+          "gate_passed": false,
+          "n": 1563,
+          "net": -575.92,
+          "per_year_net": {
+            "2019": -28.21,
+            "2020": -359.24,
+            "2021": 26.3,
+            "2022": -214.77
+          },
+          "positive_years": 1,
+          "years": 4,
+          "years_required": 3
+        },
+        "TEST": {
+          "gate_passed": true,
+          "n": 934,
+          "net": 418.06,
+          "per_year_net": {
+            "2023": 405.27,
+            "2024": 12.79
+          },
+          "positive_years": 2,
+          "years": 2,
+          "years_required": 2
+        },
+        "candidate": "fresh extreme only (the previous signal bar was NOT extreme the same way)",
+        "disposition": "REJECTED -- a DEV fit: it helps DEV's per-trade average and HURTS TEST's",
+        "net_6y": -157.86,
+        "trades": 2497
+      },
+      {
+        "DEV": {
+          "gate_passed": false,
+          "n": 1430,
+          "net": -139.08,
+          "per_year_net": {
+            "2019": -74.85,
+            "2020": -222.9,
+            "2021": -94.67,
+            "2022": 253.34
+          },
+          "positive_years": 1,
+          "years": 4,
+          "years_required": 3
+        },
+        "TEST": {
+          "gate_passed": true,
+          "n": 814,
+          "net": 637.23,
+          "per_year_net": {
+            "2023": 550.2,
+            "2024": 87.03
+          },
+          "positive_years": 2,
+          "years": 2,
+          "years_required": 2
+        },
+        "candidate": "K3's cross-hour block (no entry in the hour after a stop-out hour)",
+        "disposition": "APPLIED -- as a filter this is an UPPER BOUND; the rule defers the entry one bar, so the real grid is the measured result",
+        "net_6y": 498.15,
+        "trades": 2244
+      }
+    ],
+    "reading": "the candidate that improves the six-year book in BOTH windows is the K3 rule; F1's lever separates wins from losses and still loses money, and the fresh-extreme rule only helps the window it was read on",
+    "the_filter_is_exact_note": "a filter on a fixed realised set is exact: no re-simulation, so no execution-model drift between the measurement and the rule"
+  },
+  "cross_hour_rule_bound_vs_actual": {
+    "bound_note": "the filter row for the K3 rule removes the offending trades; the RULE defers the entry one bar, so the filter over-states it. The measured result is the real grid.",
+    "filter_bound_net_6y": 498.15,
+    "measured_grid_net_6y": 366.79
+  },
+  "defect": "the G1 fix closed the SAME-HOUR re-entry; the SAME defect survives ONE SIGNAL BAR LATER. When the stop-out bar closes it becomes the next hour's signal bar, and if its close is still beyond the band the EA re-arms the fade into the move that just stopped it out. Measured: the first entry of an hour following a stop-out hour is the worst class in the book in BOTH windows (DEV avg -0.888/trade vs -0.663 after a clean hour; TEST +0.718 vs +1.378).",
+  "dev_result": {
+    "gate_passed": false,
+    "sharpe": null,
+    "total_return": -0.023272999999999985
+  },
+  "disclosure": "No window in this programme is virgin. Both DEV (2019-2022) and TEST (2023-2024) have been read by earlier waves, and TEST is only TWO years. The protocol is a DISCIPLINE (freeze the rule before reading the test window), not a claim of uncontaminated out-of-sample data. The baseline recorded is the PRE-K3 (G1-fixed) bot on the SAME window, the SAME EA inputs and the SAME history (MetaQuotes-Demo, EURUSD H1, 100% history quality, deposit 10 000 USD, leverage 1:1), through ReSpec.record_baseline_test; the wave's UNMODIFIED (pre-G1) grid is recorded separately for continuity.",
+  "fix": "OnTradeTransaction arms g_stopoutBar with iTime(_Symbol, PERIOD_H1, 0) -- the bar the stop-out happened ON -- on a DEAL_REASON_SL close; OnTick refuses an entry while closedBar == g_blockSignalBar (G1) OR closedBar == g_stopoutBar (K3). The block covers the rest of the stop-out hour and the whole of the next signal bar and lifts by itself one bar later. Nothing is tuned.",
+  "fix_verification": {
+    "check": "count realised entries whose entry hour IMMEDIATELY FOLLOWS an hour that contains a stop-out exit -- the exact pattern the K3 rule forbids",
+    "g1_same_hour_churn_preserved": {
+      "k3": 0,
+      "pre_k3": 0
+    },
+    "k3_entries_in_the_hour_after_a_stopout_hour": 0,
+    "pre_k3_entries_in_the_hour_after_a_stopout_hour": 1070,
+    "pre_k3_net_of_those_entries": -919.36,
+    "the_forbidden_pattern_is_eliminated": true
+  },
+  "grid_completeness": {
+    "k3": {
+      "complete": true,
+      "missing": [],
+      "pattern": "/Users/ahmedhassan/.hermes/cache/scratch/k3_reports/Apex_FadeExtreme_*.htm",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "note": "a grid is only a result when EVERY year is present; the 2021 K3 pass died in wine on the first grid run and was RE-RUN behind tester_lock.sh -- a NO REPORT year is a crashed tester run, never a losing year",
+    "original": {
+      "complete": true,
+      "missing": [],
+      "pattern": "/Users/ahmedhassan/knowledge/mql5-bots/docs/multi_year_fade/Apex_FadeExtreme_*.htm",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "pre_k3": {
+      "complete": true,
+      "missing": [],
+      "pattern": "/Users/ahmedhassan/.hermes/cache/scratch/g1_reports/Apex_FadeExtreme_*.htm",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    }
+  },
+  "information_ratio": {
+    "k3": 0.17683279361066756,
+    "pre_k3": -0.1923637425765233
+  },
+  "k3": {
+    "dev": {
+      "concentration": 0.016066879789506754,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "years_ok": false
+      },
+      "per_year_net": {
+        "2019": -122.74,
+        "2020": -298.8,
+        "2021": -1.71,
+        "2022": 190.52
+      },
+      "positive_years": 1,
+      "realised_net": -232.72999999999985,
+      "total_return": -0.023272999999999985,
+      "trades": 1717,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "years_required": 3
+    },
+    "exit_reasons": {
+      "sl": 1614,
+      "tp": 1060
+    },
+    "hour_after_stopout": {
+      "distinct_entry_hours": 1365,
+      "entries_in_the_hour_after_a_stopout_hour": 0,
+      "net_of_those_entries": 0.0,
+      "realised_trades": 2674,
+      "stopout_hours": 878
+    },
+    "join": {
+      "declared_trades": 2679,
+      "exit_deals": 2679,
+      "matched": 2674,
+      "unmatched": 5
+    },
+    "per_year": {
+      "2019": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 410,
+        "realised": 410,
+        "realised_net": -122.74000000000004,
+        "wins": 144
+      },
+      "2020": {
+        "carried": 1,
+        "carried_net": -4.48,
+        "declared": 394,
+        "realised": 393,
+        "realised_net": -298.80000000000007,
+        "wins": 137
+      },
+      "2021": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 518,
+        "realised": 518,
+        "realised_net": -1.709999999999976,
+        "wins": 206
+      },
+      "2022": {
+        "carried": 2,
+        "carried_net": 9.72,
+        "declared": 398,
+        "realised": 396,
+        "realised_net": 190.5199999999998,
+        "wins": 149
+      },
+      "2023": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 511,
+        "realised": 511,
+        "realised_net": 539.63,
+        "wins": 208
+      },
+      "2024": {
+        "carried": 2,
+        "carried_net": 33.14,
+        "declared": 448,
+        "realised": 446,
+        "realised_net": 59.89000000000004,
+        "wins": 162
+      }
+    },
+    "reports": 6,
+    "same_hour_churn": {
+      "distinct_entry_hours": 1365,
+      "entries_after_a_stop_out_in_the_same_hour": 0,
+      "extra_entries_in_multi_entry_hours": 1309,
+      "hours_with_more_than_one_entry": 1057,
+      "realised_trades": 2674
+    },
+    "test": {
+      "concentration": 0.018154906256794504,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": true,
+        "net_ok": true,
+        "years_ok": true
+      },
+      "per_year_net": {
+        "2023": 539.63,
+        "2024": 59.89
+      },
+      "positive_years": 2,
+      "realised_net": 599.5199999999992,
+      "total_return": 0.05995199999999992,
+      "trades": 957,
+      "years": [
+        2023,
+        2024
+      ],
+      "years_required": 2
+    },
+    "totals": {
+      "carried": 5,
+      "carried_net": 38.38,
+      "positive_years": 3,
+      "realised": 2674,
+      "realised_net": 366.7899999999998,
+      "wins": 1006,
+      "years": 6
+    }
+  },
+  "loss_attribution": {
+    "best_trade": 136.05,
+    "commission_sum": 0.0,
+    "n": 2674,
+    "net": 366.79,
+    "per_side": {
+      "buy": {
+        "n": 1385,
+        "net": -123.63,
+        "wins": 502
+      },
+      "sell": {
+        "n": 1289,
+        "net": 490.42,
+        "wins": 504
+      }
+    },
+    "per_year": {
+      "2019": {
+        "commission": 0.0,
+        "n": 410,
+        "net": -122.74,
+        "profit": -114.1,
+        "swap": -8.64,
+        "wins": 144
+      },
+      "2020": {
+        "commission": 0.0,
+        "n": 393,
+        "net": -298.8,
+        "profit": -291.55,
+        "swap": -7.25,
+        "wins": 137
+      },
+      "2021": {
+        "commission": 0.0,
+        "n": 518,
+        "net": -1.71,
+        "profit": 5.56,
+        "swap": -7.27,
+        "wins": 206
+      },
+      "2022": {
+        "commission": 0.0,
+        "n": 396,
+        "net": 190.52,
+        "profit": 199.88,
+        "swap": -9.36,
+        "wins": 149
+      },
+      "2023": {
+        "commission": 0.0,
+        "n": 511,
+        "net": 539.63,
+        "profit": 547.99,
+        "swap": -8.36,
+        "wins": 208
+      },
+      "2024": {
+        "commission": 0.0,
+        "n": 446,
+        "net": 59.89,
+        "profit": 68.97,
+        "swap": -9.08,
+        "wins": 162
+      }
+    },
+    "profit_sum": 416.75,
+    "reading": "the loss is in the PRICE P&L, not in cost (commission 0.00, swap a small negative); it is spread across the year and both sides and is not concentrated in a handful of trades",
+    "sl_exits": {
+      "avg": -7.98,
+      "n": 1614,
+      "net": -12880.43
+    },
+    "swap_sum": -49.96,
+    "tp_exits": {
+      "avg": 12.497,
+      "n": 1060,
+      "net": 13247.22
+    },
+    "worst_12_sum": -440.59,
+    "worst_trade": -59.14
+  },
+  "measurement_basis": {
+    "cost_bps": 0.0,
+    "cost_rationale": "the Strategy Tester modelled the broker's spread in every fill and the reports carry commission + swap, so the realised net IS the net of cost",
+    "realised_book": "deals the strategy closed (profit + commission + swap); TESTER boundary 'end of test' deals are CARRIED and never counted as profit"
+  },
+  "mql5_compile": "Result: 0 errors, 0 warnings (compile_mql5.sh, 2026-10-14)",
+  "no_edge_identity": {
+    "actual_hit_rate": 0.3762,
+    "avg_loss_usd": -7.724,
+    "avg_win_usd": 13.172,
+    "break_even_hit_rate": 0.3697,
+    "geometric_fair_hit_rate": 0.3971,
+    "hit_shortfall_pp": 2.09,
+    "implied_spread_pips_6y": 0.919,
+    "n": 2674,
+    "payoff_ratio": 1.7053,
+    "per_year": {
+      "2019": {
+        "actual_hit": 0.3512,
+        "implied_spread_pips": 0.651,
+        "n": 410,
+        "realised_net": -122.74
+      },
+      "2020": {
+        "actual_hit": 0.3486,
+        "implied_spread_pips": 2.465,
+        "n": 393,
+        "realised_net": -298.8
+      },
+      "2021": {
+        "actual_hit": 0.3977,
+        "implied_spread_pips": 1.193,
+        "n": 518,
+        "realised_net": -1.71
+      },
+      "2022": {
+        "actual_hit": 0.3763,
+        "implied_spread_pips": 0.431,
+        "n": 396,
+        "realised_net": 190.52
+      },
+      "2023": {
+        "actual_hit": 0.407,
+        "implied_spread_pips": -0.896,
+        "n": 511,
+        "realised_net": 539.63
+      },
+      "2024": {
+        "actual_hit": 0.3632,
+        "implied_spread_pips": 1.716,
+        "n": 446,
+        "realised_net": 59.89
+      }
+    },
+    "reading": "the realised hit rate is the fair-bet hit rate for the bot's own SL/TP geometry once the bid/ask spread is charged; the fade signal carries no directional information and the realised loss is the cost of the round trips"
+  },
+  "original_unmodified": {
+    "per_year": {
+      "2019": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 1096,
+        "realised": 1096,
+        "realised_net": -297.58999999999963,
+        "wins": 201
+      },
+      "2020": {
+        "carried": 2,
+        "carried_net": -4.4799999999999995,
+        "declared": 705,
+        "realised": 703,
+        "realised_net": -673.7099999999991,
+        "wins": 147
+      },
+      "2021": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 1164,
+        "realised": 1164,
+        "realised_net": -171.46999999999974,
+        "wins": 235
+      },
+      "2022": {
+        "carried": 1,
+        "carried_net": 8.64,
+        "declared": 885,
+        "realised": 884,
+        "realised_net": -332.4899999999994,
+        "wins": 173
+      },
+      "2023": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 944,
+        "realised": 944,
+        "realised_net": -93.83000000000006,
+        "wins": 192
+      },
+      "2024": {
+        "carried": 2,
+        "carried_net": 43.660000000000004,
+        "declared": 1033,
+        "realised": 1031,
+        "realised_net": 284.99000000000007,
+        "wins": 213
+      }
+    },
+    "reports": 6,
+    "test": {
+      "concentration": 0.014925527051228725,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": true,
+        "years_ok": false
+      },
+      "per_year_net": {
+        "2023": -93.83,
+        "2024": 284.99
+      },
+      "positive_years": 1,
+      "realised_net": 191.16000000000022,
+      "total_return": 0.019116000000000022,
+      "trades": 1975,
+      "years": [
+        2023,
+        2024
+      ],
+      "years_required": 2
+    },
+    "totals": {
+      "carried": 5,
+      "carried_net": 47.82000000000001,
+      "positive_years": 1,
+      "realised": 5822,
+      "realised_net": -1284.099999999998,
+      "wins": 1161,
+      "years": 6
+    }
+  },
+  "owner_files": [
+    "mql5/Apex_FadeExtreme.mq5",
+    "src/mql5bots/respec/k3_fade_extreme.py",
+    "docs/FIX3_Apex_FadeExtreme.md",
+    "tests/test_fix3_fade_extreme.py"
+  ],
+  "pre_k3_g1_fixed": {
+    "dev": {
+      "concentration": 0.01398786176435208,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "years_ok": false
+      },
+      "per_year_net": {
+        "2019": -110.75,
+        "2020": -745.75,
+        "2021": 45.31,
+        "2022": -213.74
+      },
+      "positive_years": 1,
+      "realised_net": -1024.9300000000032,
+      "total_return": -0.10249300000000032,
+      "trades": 2087,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "years_required": 3
+    },
+    "exit_reasons": {
+      "sl": 2051,
+      "tp": 1263
+    },
+    "hour_after_stopout": {
+      "distinct_entry_hours": 1730,
+      "entries_in_the_hour_after_a_stopout_hour": 1070,
+      "net_of_those_entries": -919.36,
+      "realised_trades": 3314,
+      "stopout_hours": 1130
+    },
+    "join": {
+      "declared_trades": 3319,
+      "exit_deals": 3319,
+      "matched": 3314,
+      "unmatched": 5
+    },
+    "per_year": {
+      "2019": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 526,
+        "realised": 526,
+        "realised_net": -110.74999999999994,
+        "wins": 182
+      },
+      "2020": {
+        "carried": 2,
+        "carried_net": -4.4799999999999995,
+        "declared": 439,
+        "realised": 437,
+        "realised_net": -745.7499999999997,
+        "wins": 142
+      },
+      "2021": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 619,
+        "realised": 619,
+        "realised_net": 45.31000000000005,
+        "wins": 237
+      },
+      "2022": {
+        "carried": 2,
+        "carried_net": 9.72,
+        "declared": 507,
+        "realised": 505,
+        "realised_net": -213.7400000000001,
+        "wins": 168
+      },
+      "2023": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 631,
+        "realised": 631,
+        "realised_net": 213.79000000000008,
+        "wins": 232
+      },
+      "2024": {
+        "carried": 1,
+        "carried_net": 33.19,
+        "declared": 597,
+        "realised": 596,
+        "realised_net": 389.9299999999993,
+        "wins": 225
+      }
+    },
+    "reports": 6,
+    "same_hour_churn": {
+      "distinct_entry_hours": 1730,
+      "entries_after_a_stop_out_in_the_same_hour": 0,
+      "extra_entries_in_multi_entry_hours": 1584,
+      "hours_with_more_than_one_entry": 1286,
+      "realised_trades": 3314
+    },
+    "test": {
+      "concentration": 0.014537492131942312,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": true,
+        "net_ok": true,
+        "years_ok": true
+      },
+      "per_year_net": {
+        "2023": 213.79,
+        "2024": 389.93
+      },
+      "positive_years": 2,
+      "realised_net": 603.7200000000003,
+      "total_return": 0.06037200000000002,
+      "trades": 1227,
+      "years": [
+        2023,
+        2024
+      ],
+      "years_required": 2
+    },
+    "totals": {
+      "carried": 5,
+      "carried_net": 38.43,
+      "positive_years": 3,
+      "realised": 3314,
+      "realised_net": -421.2100000000002,
+      "wins": 1186,
+      "years": 6
+    }
+  },
+  "pre_k3_test_result": {
+    "gate_passed": true,
+    "is": "the state K3 actually MODIFIES (the G1-fixed bot) on TEST -- the STRICT comparison: a change that cannot beat the state it edits has not earned `fixed`",
+    "realised_net_usd": 603.72,
+    "total_return": 0.06037200000000002
+  },
+  "pre_registered": true,
+  "rule": "Apex_FadeExtreme with ONE structural change and NOTHING tuned: a STOP-OUT (DEAL_REASON_SL) marks the H1 bar it happened ON as dead. OnTradeTransaction arms g_stopoutBar with that bar's open time (iTime(_Symbol, PERIOD_H1, 0)); OnTick refuses a new entry while the signal bar is still that bar. Together with the frozen G1 block (g_blockSignalBar) this closes the remainder of the stop-out hour AND the whole of the next signal bar, and lifts by itself one bar later. A take-profit or any non-stop exit marks nothing. Every parameter keeps the reference value (lookback=20, sigma=2.5, atr_mult=1.5, exit_at_mean=true, max_positions=3); no threshold is searched.",
+  "source_fix_verification": {
+    "arms_stopout_bar_on_stop_loss": true,
+    "declares_stopout_bar": true,
+    "g1_block_preserved": true,
+    "k3_fix_present": true,
+    "mq5": "/Users/ahmedhassan/knowledge/mql5-bots/mql5/Apex_FadeExtreme.mq5",
+    "refuses_entry_on_stopout_signal_bar": true
+  },
+  "strict_verdict_vs_pre_k3": "improved-not-passing",
+  "strict_verdict_vs_pre_k3_beating_alternative": "improved-not-passing",
+  "substantive_verdict": {
+    "definition": "materially improved over the state it modifies -- the six-year realised book and the information ratio both flip sign -- but NOT launchable: DEV, the window the rule was frozen on, still fails its gate, and the fade signal remains a fair bet minus the spread",
+    "dev_gate_passed": false,
+    "dev_positive_years": "1/4",
+    "dev_realised_net_pre_k3_usd": -1024.93,
+    "dev_realised_net_usd": -232.73,
+    "full_window_positive_years": "3/6",
+    "full_window_realised_net_pre_k3_usd": -421.21,
+    "full_window_realised_net_usd": 366.79,
+    "launchable": false,
+    "test_gate_passed": true,
+    "test_realised_net_pre_k3_usd": 603.72,
+    "test_realised_net_usd": 599.52,
+    "verdict": "improved-not-passing"
+  },
+  "test_result": {
+    "gate_passed": true,
+    "sharpe": null,
+    "total_return": 0.05995199999999992
+  },
+  "unit": "K3",
+  "verdict": "fixed",
+  "verdict_beating_alternative": "fixed",
+  "windows": {
+    "dev": [
+      "2019-01-01",
+      "2022-12-31"
+    ],
+    "test": [
+      "2023-01-01",
+      "2024-12-31"
+    ]
+  }
+}

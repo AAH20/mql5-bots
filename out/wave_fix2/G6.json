@@ -1,0 +1,414 @@
+{
+  "attribution": {
+    "chosen_feature": "stop_fill_side",
+    "separation": {
+      "harness_fix": {
+        "phantom_share_corrected_test": -0.0,
+        "phantom_share_old_test": 2.48880651352806
+      }
+    },
+    "window": "TEST 2023-01-01..2024-12-31"
+  },
+  "baseline_unmodified": {
+    "measurable": false,
+    "total_return": null,
+    "trades": 0
+  },
+  "bot_id": "Apex_QuoteLadder",
+  "controls": [
+    {
+      "control": "reversed series",
+      "corrected_net": -0.2013148797001192,
+      "corrected_trades": 69,
+      "old_net": 0.14035669440410592,
+      "old_trades": 174
+    },
+    {
+      "control": "zero-drift GBM",
+      "corrected_net": -0.20145842976173933,
+      "corrected_trades": 78,
+      "old_net": 0.02288270658373781,
+      "old_trades": 192
+    }
+  ],
+  "cost_bps_per_side": 22.185,
+  "defect": "harness/evaluate.py run_e2e exited at pos.stop without checking the fill was on the correct side, so a long that GAPPED PAST its stop was PAID `stop - entry` \u2014 a phantom gain on a loser",
+  "defect_reproducer": {
+    "corrected_booked_a_gain": false,
+    "corrected_net_pnl": -0.6,
+    "corrected_total_return": -5.999999999983796e-05,
+    "corrected_trades": 1,
+    "old_booked_a_gain": true,
+    "old_model_net_pnl": 9.399999999999999,
+    "old_model_total_return": 0.0009400000000001629,
+    "old_model_trades": 1,
+    "run_e2e_total_return": -5.999999999983796e-05
+  },
+  "dev_corrected_engine": {
+    "gate_passed": false,
+    "net": -0.20949115425386433,
+    "trades": 98
+  },
+  "dev_result": {
+    "gate_passed": false,
+    "sharpe": -2.3103402486565834,
+    "total_return": -0.20949115425386433
+  },
+  "dev_window": [
+    "2019-01-01",
+    "2022-12-31"
+  ],
+  "disclosure": "no window in this programme is virgin; DEV and TEST have both been read before by earlier waves, and F6 chose the re-spec rule ON the DEV window. The protocol is a discipline, not a claim of uncontaminated data.",
+  "extractor_check": {
+    "e2e_total_return": -0.20002420389126985,
+    "e2e_trades": 386,
+    "pnls_match": true,
+    "return_match": true,
+    "sim_total_return": -0.20002420389126985,
+    "sim_trades": 386,
+    "trades_match": true
+  },
+  "f6_frozen_min_touch_bps": 68.9534,
+  "fix": "stop fill is now min(pos.stop, bar.open) for a long and max(pos.stop, bar.open) for a short: a stop can never fill better than the stop price, and a gap fills at the bar's OPEN when the open is beyond the stop",
+  "measurements": {
+    "DEV": {
+      "corrected_concentration": 0.49460909410067017,
+      "corrected_drawdown_halt": {
+        "bars": 1008,
+        "halt_index": 186,
+        "halted": true,
+        "min_equity": 7993.4081725590495
+      },
+      "corrected_exit_stats": {
+        "avg_loss": -19.701378942595817,
+        "avg_win": 8.470316517802306,
+        "by_reason": {
+          "stop": {
+            "n": 75,
+            "net": -1495.16,
+            "wins": 0
+          },
+          "take": {
+            "n": 34,
+            "net": -511.44,
+            "wins": 5
+          }
+        },
+        "hit_rate": 0.045871559633027525,
+        "trades": 109
+      },
+      "corrected_gate": {
+        "concentration": 0.49460909410067017,
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "total_return": -0.200659182744095,
+        "yearly": {
+          "2019": -2006.59
+        },
+        "years_ok": false,
+        "years_positive": 0,
+        "years_required": 1,
+        "years_total": 1
+      },
+      "corrected_max_drawdown": 0.20065918274409505,
+      "corrected_net": -0.200659182744095,
+      "corrected_phantom": {
+        "phantom_net": 0,
+        "phantom_share_of_net": -0.0,
+        "stop_exits": 75,
+        "stop_exits_that_won": 0,
+        "total_net": -2006.5918274409537
+      },
+      "corrected_sharpe": -3.974022789463247,
+      "corrected_trades": 109,
+      "corrected_yearly": {
+        "2019": -2006.59
+      },
+      "old_net": -0.19495851625181781,
+      "old_phantom": {
+        "phantom_net": 4772.538534493997,
+        "phantom_share_of_net": -2.4479764342941444,
+        "stop_exits": 323,
+        "stop_exits_that_won": 147,
+        "total_net": -1949.5851625181688
+      },
+      "old_sharpe": -1.1832033999031184,
+      "old_trades": 486
+    },
+    "DEV-respec": {
+      "corrected_concentration": 0.2956971728356127,
+      "corrected_drawdown_halt": {
+        "bars": 1008,
+        "halt_index": 308,
+        "halted": true,
+        "min_equity": 7905.0884574613565
+      },
+      "corrected_exit_stats": {
+        "avg_loss": -23.799478284192702,
+        "avg_win": 10.120140188985102,
+        "by_reason": {
+          "stop": {
+            "n": 80,
+            "net": -1657.88,
+            "wins": 0
+          },
+          "take": {
+            "n": 18,
+            "net": -437.03,
+            "wins": 7
+          }
+        },
+        "hit_rate": 0.07142857142857142,
+        "trades": 98
+      },
+      "corrected_gate": {
+        "concentration": 0.2956971728356127,
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "total_return": -0.20949115425386433,
+        "yearly": {
+          "2019": -1123.03,
+          "2020": -971.88
+        },
+        "years_ok": false,
+        "years_positive": 0,
+        "years_required": 2,
+        "years_total": 2
+      },
+      "corrected_max_drawdown": 0.20949115425386436,
+      "corrected_net": -0.20949115425386433,
+      "corrected_phantom": {
+        "phantom_net": 0,
+        "phantom_share_of_net": -0.0,
+        "stop_exits": 80,
+        "stop_exits_that_won": 0,
+        "total_net": -2094.91154253864
+      },
+      "corrected_sharpe": -2.3103402486565834,
+      "corrected_trades": 98,
+      "corrected_yearly": {
+        "2019": -1123.03,
+        "2020": -971.88
+      },
+      "old_net": 0.30627049574001664,
+      "old_phantom": {
+        "phantom_net": 7551.317289994344,
+        "phantom_share_of_net": 2.4655712499333786,
+        "stop_exits": 310,
+        "stop_exits_that_won": 182,
+        "total_net": 3062.704957400191
+      },
+      "old_sharpe": 1.5505962346702464,
+      "old_trades": 409
+    },
+    "TEST": {
+      "corrected_concentration": 0.24155026610896188,
+      "corrected_drawdown_halt": {
+        "bars": 502,
+        "halt_index": 103,
+        "halted": true,
+        "min_equity": 7998.131262270058
+      },
+      "corrected_exit_stats": {
+        "avg_loss": -31.85693343150652,
+        "avg_win": 13.766387063597605,
+        "by_reason": {
+          "stop": {
+            "n": 38,
+            "net": -978.14,
+            "wins": 0
+          },
+          "take": {
+            "n": 32,
+            "net": -1023.73,
+            "wins": 5
+          }
+        },
+        "hit_rate": 0.07142857142857142,
+        "trades": 70
+      },
+      "corrected_gate": {
+        "concentration": 0.24155026610896188,
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "total_return": -0.20018687377299416,
+        "yearly": {
+          "2023": -2001.87
+        },
+        "years_ok": false,
+        "years_positive": 0,
+        "years_required": 1,
+        "years_total": 1
+      },
+      "corrected_max_drawdown": 0.2001868737729942,
+      "corrected_net": -0.20018687377299416,
+      "corrected_phantom": {
+        "phantom_net": 0,
+        "phantom_share_of_net": -0.0,
+        "stop_exits": 38,
+        "stop_exits_that_won": 0,
+        "total_net": -2001.8687377299357
+      },
+      "corrected_sharpe": -4.7182848212847315,
+      "corrected_trades": 70,
+      "corrected_yearly": {
+        "2023": -2001.87
+      },
+      "old_net": -0.20192908052748582,
+      "old_phantom": {
+        "phantom_net": 1993.4265060943374,
+        "phantom_share_of_net": -0.987191394566377,
+        "stop_exits": 144,
+        "stop_exits_that_won": 77,
+        "total_net": -2019.2908052748458
+      },
+      "old_sharpe": -2.859657733560657,
+      "old_trades": 244
+    },
+    "TEST-respec": {
+      "corrected_concentration": 0.2558794532756827,
+      "corrected_drawdown_halt": {
+        "bars": 502,
+        "halt_index": 225,
+        "halted": true,
+        "min_equity": 7989.51230153618
+      },
+      "corrected_exit_stats": {
+        "avg_loss": -24.354210013552898,
+        "avg_win": 9.936692114697305,
+        "by_reason": {
+          "stop": {
+            "n": 72,
+            "net": -1599.63,
+            "wins": 0
+          },
+          "take": {
+            "n": 19,
+            "net": -410.86,
+            "wins": 6
+          }
+        },
+        "hit_rate": 0.06593406593406594,
+        "trades": 91
+      },
+      "corrected_gate": {
+        "concentration": 0.2558794532756827,
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "total_return": -0.2010487698463821,
+        "yearly": {
+          "2023": -2010.49
+        },
+        "years_ok": false,
+        "years_positive": 0,
+        "years_required": 1,
+        "years_total": 1
+      },
+      "corrected_max_drawdown": 0.20104876984638204,
+      "corrected_net": -0.2010487698463821,
+      "corrected_phantom": {
+        "phantom_net": 0,
+        "phantom_share_of_net": -0.0,
+        "stop_exits": 72,
+        "stop_exits_that_won": 0,
+        "total_net": -2010.4876984638126
+      },
+      "corrected_sharpe": -6.318438696257392,
+      "corrected_trades": 91,
+      "corrected_yearly": {
+        "2023": -2010.49
+      },
+      "old_net": 0.11558564893974244,
+      "old_phantom": {
+        "phantom_net": 2876.7031595159697,
+        "phantom_share_of_net": 2.48880651352806,
+        "stop_exits": 138,
+        "stop_exits_that_won": 85,
+        "total_net": 1155.8564893974176
+      },
+      "old_sharpe": 1.5405999374464046,
+      "old_trades": 169
+    }
+  },
+  "mql5_compile": "see docs/FIX2_Apex_QuoteLadder.md",
+  "owner_files": [
+    "harness/evaluate.py",
+    "mql5/Apex_QuoteLadder.mq5",
+    "src/mql5bots/respec/g6_quote_ladder.py",
+    "docs/FIX2_Apex_QuoteLadder.md",
+    "tests/test_fix2_quote_ladder.py"
+  ],
+  "params": {
+    "min_touch_bps": 68.9534
+  },
+  "pre_registered": true,
+  "rule": "re-measure the F6 pre-registered re-spec (quote the ladder from the last COMPLETED bar; enter only when the touch distance to the quoted level is >= 68.9534 bps of the reference close) on the CORRECTED harness, whose stop fills at min/max(stop, open) so a stop can never fill better than the stop price",
+  "test_corrected_engine": {
+    "concentration": 0.2558794532756827,
+    "drawdown_halt": {
+      "bars": 502,
+      "halt_index": 225,
+      "halted": true,
+      "min_equity": 7989.51230153618
+    },
+    "exit_stats": {
+      "avg_loss": -24.354210013552898,
+      "avg_win": 9.936692114697305,
+      "by_reason": {
+        "stop": {
+          "n": 72,
+          "net": -1599.63,
+          "wins": 0
+        },
+        "take": {
+          "n": 19,
+          "net": -410.86,
+          "wins": 6
+        }
+      },
+      "hit_rate": 0.06593406593406594,
+      "trades": 91
+    },
+    "gate_passed": false,
+    "max_drawdown": 0.20104876984638204,
+    "net": -0.2010487698463821,
+    "phantom": {
+      "phantom_net": 0,
+      "phantom_share_of_net": -0.0,
+      "stop_exits": 72,
+      "stop_exits_that_won": 0,
+      "total_net": -2010.4876984638126
+    },
+    "sharpe": -6.318438696257392,
+    "trades": 91,
+    "yearly": {
+      "2023": -2010.49
+    }
+  },
+  "test_old_model": {
+    "net": 0.11558564893974244,
+    "phantom": {
+      "phantom_net": 2876.7031595159697,
+      "phantom_share_of_net": 2.48880651352806,
+      "stop_exits": 138,
+      "stop_exits_that_won": 85,
+      "total_net": 1155.8564893974176
+    },
+    "trades": 169
+  },
+  "test_result": {
+    "gate_passed": false,
+    "sharpe": -6.318438696257392,
+    "total_return": -0.2010487698463821
+  },
+  "test_window": [
+    "2023-01-01",
+    "2024-12-31"
+  ],
+  "unit": "G6",
+  "verdict": "still-losing"
+}

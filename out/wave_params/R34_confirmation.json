@@ -1,0 +1,478 @@
+{
+  "asof_partition": {
+    "cells": {
+      "asof_1": {
+        "gross_bps": 13.780489951140114,
+        "gross_usd": 25119.664999981014,
+        "net_bps": 13.602489951140123,
+        "net_usd": 24795.19900596703,
+        "notional_usd": 18228426.63000002,
+        "sleeves_already_in_at_entry": 1,
+        "t_stat_gross": 4.7109191419954275,
+        "t_stat_net": 4.650193295233567,
+        "trades": 2354
+      },
+      "asof_2": {
+        "gross_bps": 9.609238371874438,
+        "gross_usd": 2379.7100000020946,
+        "net_bps": 9.431238371874429,
+        "net_usd": 2335.6286312600923,
+        "notional_usd": 2476481.39,
+        "sleeves_already_in_at_entry": 2,
+        "t_stat_gross": 1.3374481012461878,
+        "t_stat_net": 1.3127153810444323,
+        "trades": 400
+      },
+      "asof_3": {
+        "gross_bps": 25.18715556365072,
+        "gross_usd": 1214.592142856148,
+        "net_bps": 25.00915556365072,
+        "net_usd": 1206.008505816148,
+        "notional_usd": 482226.79999999993,
+        "sleeves_already_in_at_entry": 3,
+        "t_stat_gross": 1.3385440193066283,
+        "t_stat_net": 1.3291546329781043,
+        "trades": 81
+      }
+    },
+    "why": "which sleeves had already entered when a trade was taken -- a descriptive split of the same 2835 trades, not a policy and not consumed by the decision rule; it is what shows the day-set gain comes from ordering rather than agreement"
+  },
+  "attribution": {
+    "confirmed_2_decomposition": {
+      "first_of_day_taken_before_any_other": {
+        "gross_bps": 31.863535964852197,
+        "gross_usd": 5575.748571424759,
+        "net_bps": 31.6855359648522,
+        "net_usd": 5544.60063960676,
+        "notional_usd": 1749883.81,
+        "t_stat_gross": 3.1243119677415274,
+        "t_stat_net": 3.107038655017048,
+        "trades": 294
+      },
+      "taken_after_another_sleeve_entered": {
+        "gross_bps": 12.148214396426305,
+        "gross_usd": 3594.3021428582406,
+        "net_bps": 11.970214396426314,
+        "net_usd": 3541.637137076243,
+        "notional_usd": 2958708.189999999,
+        "t_stat_gross": 1.8005379420199457,
+        "t_stat_net": 1.7742188638554044,
+        "trades": 481
+      }
+    },
+    "hour_stratified_net_bps_delta": 6.624255218877257,
+    "hours_used": 15,
+    "implementable_asof_keep_share": 0.16966490299823633,
+    "implementable_asof_net_bps_delta": -1.4043340660180714,
+    "median_entry_hour_utc_by_policy": {
+      "asof_2": 16,
+      "confirmed_2": 14,
+      "confirmed_3": 13.0,
+      "unconfirmed": 14
+    },
+    "note": "hours whose confirmed_2 subset is too small to price contribute no delta; hours_used says how many did",
+    "per_entry_hour": {
+      "0": {
+        "all_net_bps": 27.122975956002882,
+        "all_trades": 163,
+        "confirmed_2_net_bps": -12.876137524123292,
+        "confirmed_2_trades": 18,
+        "delta_within_hour": -39.99911348012618
+      },
+      "10": {
+        "all_net_bps": 19.63505906027236,
+        "all_trades": 139,
+        "confirmed_2_net_bps": 18.224638078125302,
+        "confirmed_2_trades": 64,
+        "delta_within_hour": -1.410420982147059
+      },
+      "11": {
+        "all_net_bps": 17.053206721129364,
+        "all_trades": 80,
+        "confirmed_2_net_bps": 33.19867669886569,
+        "confirmed_2_trades": 34,
+        "delta_within_hour": 16.145469977736326
+      },
+      "12": {
+        "all_net_bps": -3.702775951669474,
+        "all_trades": 478,
+        "confirmed_2_net_bps": 7.39874665369619,
+        "confirmed_2_trades": 127,
+        "delta_within_hour": 11.101522605365663
+      },
+      "13": {
+        "all_net_bps": 16.499935394322,
+        "all_trades": 305,
+        "confirmed_2_net_bps": 5.186786743448003,
+        "confirmed_2_trades": 93,
+        "delta_within_hour": -11.313148650873998
+      },
+      "14": {
+        "all_net_bps": 10.206133139611762,
+        "all_trades": 262,
+        "confirmed_2_net_bps": 39.01202310869331,
+        "confirmed_2_trades": 73,
+        "delta_within_hour": 28.80588996908155
+      },
+      "15": {
+        "all_net_bps": 10.405078005473717,
+        "all_trades": 307,
+        "confirmed_2_net_bps": 17.824810867261856,
+        "confirmed_2_trades": 70,
+        "delta_within_hour": 7.419732861788139
+      },
+      "16": {
+        "all_net_bps": 16.760207349137232,
+        "all_trades": 277,
+        "confirmed_2_net_bps": 2.99337216361827,
+        "confirmed_2_trades": 75,
+        "delta_within_hour": -13.766835185518962
+      },
+      "17": {
+        "all_net_bps": 36.16790135265628,
+        "all_trades": 287,
+        "confirmed_2_net_bps": 49.723101024504956,
+        "confirmed_2_trades": 78,
+        "delta_within_hour": 13.555199671848676
+      },
+      "18": {
+        "all_net_bps": 5.963702905644402,
+        "all_trades": 182,
+        "confirmed_2_net_bps": 11.163410527169509,
+        "confirmed_2_trades": 43,
+        "delta_within_hour": 5.199707621525107
+      },
+      "19": {
+        "all_net_bps": 13.973678003421362,
+        "all_trades": 110,
+        "confirmed_2_net_bps": 50.06591712766403,
+        "confirmed_2_trades": 35,
+        "delta_within_hour": 36.09223912424267
+      },
+      "20": {
+        "all_net_bps": -1.2828005548222243,
+        "all_trades": 91,
+        "confirmed_2_net_bps": 10.888943582546181,
+        "confirmed_2_trades": 21,
+        "delta_within_hour": 12.171744137368405
+      },
+      "21": {
+        "all_net_bps": 16.541104028185174,
+        "all_trades": 64,
+        "confirmed_2_net_bps": 29.927449272872497,
+        "confirmed_2_trades": 14,
+        "delta_within_hour": 13.386345244687323
+      },
+      "22": {
+        "all_net_bps": 23.47399939969123,
+        "all_trades": 67,
+        "confirmed_2_net_bps": 44.26441758856048,
+        "confirmed_2_trades": 24,
+        "delta_within_hour": 20.790418188869246
+      },
+      "23": {
+        "all_net_bps": 8.620465441168923,
+        "all_trades": 23,
+        "confirmed_2_net_bps": 2.2082582846147214,
+        "confirmed_2_trades": 6,
+        "delta_within_hour": -6.412207156554201
+      }
+    },
+    "why": "the day-set gain can come from three things that have to be separated: a shared trigger, a time-of-day selection, or the within-day ORDER in which the sleeves fire. per_entry_hour rules out time of day; asof_partition and confirmed_2_decomposition identify the order effect."
+  },
+  "baseline_reproduced": true,
+  "cost_bps_round_trip": 0.178,
+  "effect_on_family_trial_count": "adds 13 comparisons to the family of tried ideas on this candidate (R15-R33 already there), so any historical claim drawn from this book is deflated further; nothing here is a fresh in-sample selection that could offset that",
+  "hypothesis": "if the sleeves share a trigger, requiring two or three instruments to break in the same session should raise edge per trade even though it discards signals; if it does not, the shared trigger adds nothing",
+  "hypothesis_pre_registered": true,
+  "implementable": false,
+  "look_ahead_caveat": "confirmed_2 / confirmed_3 condition a trade on the WHOLE session, so a 07:00 entry is conditioned on a 15:00 entry it could not have seen; asof_2 is the implementable version and is reported for that reason",
+  "method_limit": "sleeves run different open_hour/atr_mult cells, so 'same session' means same UTC day, not same signal bar; a session in which one sleeve enters twice still counts that sleeve once; 55 three-sleeve sessions make the confirmed_3 cell thin (170 trades), which is reflected in its t_net rather than adjusted away",
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "policies": {
+    "asof_2": {
+      "definition": "implementable form: at least 2 sleeves had ALREADY entered when this trade entered",
+      "instruments": {
+        "EURUSD": {
+          "baseline_trades": 561,
+          "gross_bps": 17.33445419879263,
+          "gross_usd": 887.0450000019447,
+          "keep_share": 0.2103386809269162,
+          "net_bps": 17.156454198792627,
+          "net_bps_delta_vs_baseline": -10.331619238875717,
+          "net_usd": 877.9363192099445,
+          "notional_usd": 511723.6399999999,
+          "t_stat_gross": 1.2461006412491171,
+          "t_stat_net": 1.233358740642337,
+          "trades": 118
+        },
+        "GBPUSD": {
+          "baseline_trades": 543,
+          "gross_bps": 8.191908734339535,
+          "gross_usd": 578.7557142864758,
+          "keep_share": 0.3351749539594843,
+          "net_bps": 8.013908734339546,
+          "net_bps_delta_vs_baseline": -6.087307269484642,
+          "net_usd": 566.1800716024766,
+          "notional_usd": 706496.7800000001,
+          "t_stat_gross": 0.6657538209072484,
+          "t_stat_net": 0.6512785751341448,
+          "trades": 182
+        },
+        "USDCHF": {
+          "baseline_trades": 1731,
+          "gross_bps": 12.229338609887623,
+          "gross_usd": 2128.501428569822,
+          "keep_share": 0.10456383593298671,
+          "net_bps": 12.051338609887624,
+          "net_bps_delta_vs_baseline": 0.7528885999947619,
+          "net_usd": 2097.5207462638223,
+          "notional_usd": 1740487.770000001,
+          "t_stat_gross": 1.2879747516563553,
+          "t_stat_net": 1.2692520871290482,
+          "trades": 181
+        }
+      },
+      "pooled": {
+        "baseline_trades": 2835,
+        "gross_usd": 3594.3021428582406,
+        "keep_share": 0.16966490299823633,
+        "net_bps_delta_vs_baseline": -1.4043340660180714,
+        "net_bps_mean_of_trades": 11.459464682385583,
+        "net_bps_weighted": 11.970214396426314,
+        "net_usd": 3541.637137076243,
+        "notional_usd": 2958708.189999999,
+        "t_stat_net": 1.7742188638554044,
+        "trades": 481
+      }
+    },
+    "confirmed_2": {
+      "definition": "keep a trade only if at least 2 of the 3 instruments entered that session",
+      "instruments": {
+        "EURUSD": {
+          "baseline_trades": 561,
+          "gross_bps": 29.070652176320195,
+          "gross_usd": 3283.8950000001787,
+          "keep_share": 0.46702317290552586,
+          "net_bps": 28.892652176320237,
+          "net_bps_delta_vs_baseline": 1.4045787386518924,
+          "net_usd": 3263.7876661001837,
+          "notional_usd": 1129625.5,
+          "t_stat_gross": 2.726427585161938,
+          "t_stat_net": 2.7099200062411883,
+          "trades": 262
+        },
+        "GBPUSD": {
+          "baseline_trades": 543,
+          "gross_bps": 16.792919011056586,
+          "gross_usd": 1537.0085714291558,
+          "keep_share": 0.429097605893186,
+          "net_bps": 16.61491901105659,
+          "net_bps_delta_vs_baseline": 2.513703007232401,
+          "net_usd": 1520.716732855156,
+          "notional_usd": 915271.8300000003,
+          "t_stat_gross": 1.5018173216262254,
+          "t_stat_net": 1.4859093112734134,
+          "trades": 233
+        },
+        "USDCHF": {
+          "baseline_trades": 1731,
+          "gross_bps": 16.32749876266284,
+          "gross_usd": 4349.14714285366,
+          "keep_share": 0.16175621028307338,
+          "net_bps": 16.149498762662848,
+          "net_bps_delta_vs_baseline": 4.8510487527699855,
+          "net_usd": 4301.733377727661,
+          "notional_usd": 2663694.6699999995,
+          "t_stat_gross": 2.007575920444936,
+          "t_stat_net": 1.985735250434638,
+          "trades": 280
+        }
+      },
+      "pooled": {
+        "baseline_trades": 2835,
+        "gross_usd": 9170.05071428299,
+        "keep_share": 0.27336860670194,
+        "net_bps_delta_vs_baseline": 5.9225955175033445,
+        "net_bps_mean_of_trades": 17.954205273450636,
+        "net_bps_weighted": 19.29714397994773,
+        "net_usd": 9086.237776682998,
+        "notional_usd": 4708591.999999996,
+        "t_stat_net": 3.390128845849274,
+        "trades": 775
+      }
+    },
+    "confirmed_3": {
+      "definition": "keep a trade only if all 3 instruments entered that session",
+      "instruments": {
+        "EURUSD": {
+          "baseline_trades": 561,
+          "gross_bps": 18.705741522654307,
+          "gross_usd": 382.0485714280557,
+          "keep_share": 0.09803921568627451,
+          "net_bps": 18.5277415226543,
+          "net_bps_delta_vs_baseline": -8.960331915014045,
+          "net_usd": 378.4130755760556,
+          "notional_usd": 204241.34000000005,
+          "t_stat_gross": 0.9254449240157158,
+          "t_stat_net": 0.9168595939836528,
+          "trades": 55
+        },
+        "GBPUSD": {
+          "baseline_trades": 543,
+          "gross_bps": 10.751552803645875,
+          "gross_usd": 217.16214285723373,
+          "keep_share": 0.10128913443830571,
+          "net_bps": 10.573552803645871,
+          "net_bps_delta_vs_baseline": -3.527663200178317,
+          "net_usd": 213.56686112123361,
+          "notional_usd": 201982.11999999997,
+          "t_stat_gross": 0.4550242356459712,
+          "t_stat_net": 0.44751409957271526,
+          "trades": 55
+        },
+        "USDCHF": {
+          "baseline_trades": 1731,
+          "gross_bps": 11.248299095183015,
+          "gross_usd": 614.1185714276944,
+          "keep_share": 0.03466204506065858,
+          "net_bps": 11.07029909518302,
+          "net_bps_delta_vs_baseline": -0.22815091470984328,
+          "net_usd": 604.4003816116946,
+          "notional_usd": 545965.7200000001,
+          "t_stat_gross": 0.6899508195493961,
+          "t_stat_net": 0.679038731872895,
+          "trades": 60
+        }
+      },
+      "pooled": {
+        "baseline_trades": 2835,
+        "gross_usd": 1213.3292857129838,
+        "keep_share": 0.059964726631393295,
+        "net_bps_delta_vs_baseline": -0.8100251152143283,
+        "net_bps_mean_of_trades": 0.3520285360015751,
+        "net_bps_weighted": 12.564523347230057,
+        "net_usd": 1196.3803183089842,
+        "notional_usd": 952189.1799999998,
+        "t_stat_net": 1.1023261514549052,
+        "trades": 170
+      }
+    },
+    "unconfirmed": {
+      "definition": "every trade the shipped engine takes -- the R17 baseline",
+      "instruments": {
+        "EURUSD": {
+          "baseline_trades": 561,
+          "gross_bps": 27.666073437668327,
+          "gross_usd": 6493.692142856289,
+          "keep_share": 1.0,
+          "net_bps": 27.488073437668344,
+          "net_bps_delta_vs_baseline": 0.0,
+          "net_usd": 6451.912552990293,
+          "notional_usd": 2347167.97,
+          "t_stat_gross": 3.706615719789431,
+          "t_stat_net": 3.6829481836939366,
+          "trades": 561
+        },
+        "GBPUSD": {
+          "baseline_trades": 543,
+          "gross_bps": 14.279216003824192,
+          "gross_usd": 3050.0935714250845,
+          "keep_share": 1.0,
+          "net_bps": 14.101216003824188,
+          "net_bps_delta_vs_baseline": 0.0,
+          "net_usd": 3012.0721103330834,
+          "notional_usd": 2136037.139999999,
+          "t_stat_gross": 1.8326588473119327,
+          "t_stat_net": 1.8098640250109952,
+          "trades": 543
+        },
+        "USDCHF": {
+          "baseline_trades": 1731,
+          "gross_bps": 11.476450009892865,
+          "gross_usd": 19170.18142855792,
+          "keep_share": 1.0,
+          "net_bps": 11.298450009892862,
+          "net_bps_delta_vs_baseline": 0.0,
+          "net_usd": 18872.851479719917,
+          "notional_usd": 16703929.709999999,
+          "t_stat_gross": 3.7187349434456745,
+          "t_stat_net": 3.6611320486587267,
+          "trades": 1731
+        }
+      },
+      "pooled": {
+        "baseline_trades": 2835,
+        "gross_usd": 28713.967142839258,
+        "keep_share": 1.0,
+        "net_bps_delta_vs_baseline": 0.0,
+        "net_bps_mean_of_trades": 12.90731182992612,
+        "net_bps_weighted": 13.374548462444386,
+        "net_usd": 28336.836143043314,
+        "notional_usd": 21187134.82000002,
+        "t_stat_net": 4.977442415778578,
+        "trades": 2835
+      }
+    }
+  },
+  "prereg_criterion_met_by_day_set": true,
+  "prereg_decision_rule": "confirmation pays only if a policy lifts pooled net bps by at least 2.0 bps versus unconfirmed AND keeps at least 25% of the baseline trades",
+  "question": "does cross-instrument confirmation (2-of-3 or 3-of-3 breakouts in the same session) raise the per-trade edge of the three-instrument FX book?",
+  "reproduction_check": {
+    "EURUSD": {
+      "expected_bps": 27.666073437672043,
+      "expected_trades": 561,
+      "gross_bps": 27.666073437668327,
+      "ok": true,
+      "t_stat": 3.706615719789431,
+      "trades": 561
+    },
+    "GBPUSD": {
+      "expected_bps": 14.279216003840581,
+      "expected_trades": 543,
+      "gross_bps": 14.279216003824192,
+      "ok": true,
+      "t_stat": 1.8326588473119327,
+      "trades": 543
+    },
+    "USDCHF": {
+      "expected_bps": 11.476450009900928,
+      "expected_trades": 1731,
+      "gross_bps": 11.476450009892865,
+      "ok": true,
+      "t_stat": 3.7187349434456745,
+      "trades": 1731
+    }
+  },
+  "session_definition": "UTC calendar day of the trade's ENTRY timestamp (entry_time // 86400). A session 'confirms' a sleeve if that sleeve produced at least one entry that day.",
+  "sessions": {
+    "note": "counts sessions, not trades: a session with 1 sleeve can still hold many trades",
+    "sessions_by_sleeves_entering": {
+      "1": 1846,
+      "2": 288,
+      "3": 55
+    },
+    "share_by_sleeves_entering_pct": {
+      "1": 84.33074463225218,
+      "2": 13.156692553677479,
+      "3": 2.512562814070352
+    },
+    "total_sessions_with_any_entry": 2189
+  },
+  "trial_accounting": {
+    "attribution_comparisons": 1,
+    "attribution_detail": "hour-stratified confirmed_2 delta over the pooled book",
+    "confirmatory_comparisons": 8,
+    "confirmatory_detail": "2 confirmation policies x 4 targets (EURUSD, GBPUSD, USDCHF, pooled)",
+    "descriptive_detail": "3 asof cells + 2 cells splitting confirmed_2 by whether another sleeve had already entered -- partitions of the same trades, not alternative policies and not consumed by the decision rule",
+    "descriptive_partition_cells": 5,
+    "note": "no parameter grid is searched -- these are comparisons against one baseline, not fitted cells",
+    "robustness_comparisons": 4,
+    "robustness_detail": "1 implementable as-of policy x the same 4 targets",
+    "total": 13
+  },
+  "trials_in_this_test": 13,
+  "unit": "R34",
+  "verdict": "pre-registered criterion (>= +2.0 bps pooled net on >= 25% of the trades): MET by confirmed_2 on the day-set definition. unconfirmed 13.375 net bps over 2835 trades; confirmed_2 19.297 net bps over 775 (27.3% of the signals kept, t_net 3.390); confirmed_3 12.565 net bps over 170 (6.0% kept, t_net 1.102). attribution: it is NOT a time-of-day selection -- comparing confirmed_2 trades with ALL trades taken in the same entry hour leaves +6.624 bps of the gain and the median entry hour is 14.0 in both groups. It is a WITHIN-DAY ORDERING effect: inside the sessions confirmed_2 keeps, the 294 trades taken BEFORE any other sleeve had entered earn 31.686 bps while the 481 taken after another sleeve was already in earn 11.970 bps, below the 13.375 bps baseline. First-of-day trades across ALL sessions earn 13.602 bps over 2354 trades -- no better than baseline -- so the discriminator is not the trade, it is whether a SECOND breakout followed it, which nothing can know when the first is taken. That is why the confirmation observable at entry (asof_2) earns -1.404 bps on 17.0% of the trades and REMOVES edge. CONCLUSION: THE SHARED TRIGGER ADDS NOTHING THAT CAN BE TRADED. Confirmed_2 clears the pre-registered bar (+5.923 bps, 27.3% of the signals kept) only by conditioning each trade on entries that had not happened yet, and the edge it isolates sits in the FIRST breakout of a day that later gets company -- an outcome, not a condition testable at entry. The implementable version loses 1.404 bps (-1.404) and 3-of-3 loses 0.810 bps (-0.810) on 6.0% of the trades. Do not add confirmation to this book: treat the three sleeves as ONE instrument strategy, one signal held three times, and settle the multi-instrument question on size and cost, not on filtering.",
+  "wave": "WAVE_PARAMS"
+}

@@ -1,0 +1,350 @@
+{
+  "disclosure": "no window in this programme is virgin; DEV and TEST were both read by earlier waves. The protocol is a discipline, not a claim of uncontaminated out-of-sample data. No unit's claim of a fix survives without its numbers: V1 re-ran F1/F2/F3 and read every other bot's measured record.",
+  "evidence_commands": [
+    "/usr/bin/python3 -m pytest -p no:cacheprovider                      # 2186 passed / 0 failed",
+    "/usr/bin/python3 -m pytest tests/test_system_a_chassis.py           # 34 passed (bypass vectors)",
+    "/usr/bin/python3 -m pytest tests/test_system_a_console.py           # 40 passed (read-only)",
+    "/usr/bin/python3 -m pytest tests/test_system_b_verification.py      # 24 passed",
+    "/usr/bin/python3 tools/verification_report.py --fleet               # carried 16405.81 / realised -19684.62",
+    "PYTHONPATH=src:. /usr/bin/python3 -m mql5bots.respec.f1_fade_extreme  # re-run F1",
+    "PYTHONPATH=src:. /usr/bin/python3 -m mql5bots.respec.f2_gold_trend    # re-run F2",
+    "PYTHONPATH=src:. /usr/bin/python3 -m mql5bots.respec.f3_session_break # re-run F3"
+  ],
+  "fan_in": [
+    "A1",
+    "A2",
+    "B1",
+    "C1",
+    "F1",
+    "F2",
+    "F3"
+  ],
+  "id": "V1",
+  "interpreter": "/usr/bin/python3 (3.9.6)",
+  "kind": "verdict",
+  "no_commercial_claim": "no customers, subscribers, revenue or AUM is claimed; no 'outperforms' / 'faster than' / 'sub-millisecond' / 'institutional-grade' as a measured fact",
+  "owner_files": [
+    "docs/WAVE_SYSTEM_VERDICT.md",
+    "tools/wave_system_verdict.py",
+    "out/wave_system/V1.json"
+  ],
+  "suite": {
+    "command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest -p no:cacheprovider",
+    "note": "the mandatory green bar; re-run by V1",
+    "result": "2186 passed, 6 skipped, 1 xfailed, 0 failed"
+  },
+  "suite_dcc": {
+    "command": "cd ~/knowledge/dcc-phase-signals && /usr/bin/python3 -m pytest -q -p no:cacheprovider",
+    "note": "the eight DCC phase signals' own suite, re-run by V1 (a separate repo)",
+    "result": "744 passed, exit 0 (744 collected)"
+  },
+  "the_bots": {
+    "all_withheld": true,
+    "counts": {
+      "dcc": 8,
+      "fx": 6,
+      "total": 14
+    },
+    "definition": "the programme's '14 bots' = 6 MQL5 FX strategy bots + 8 DCC phase signals (the WAVE_FIX / WAVE_FIX2 manifests). A 7th EA, Apex_ONNXBridge, is withheld separately as PLUMBING (a deterministic untrained placeholder); the mql5-bots Python registry separately exposes 14 registered strategies (a different set, including tooling).",
+    "launchable_as_a_strategy": [],
+    "per_bot": {
+      "Apex_ExecutionAC": {
+        "carried_net_usd": 2858.49,
+        "defect": "unconditional per-bar BUY, fixed 200-pt stop, no take-profit: all 444 realised exits were stops",
+        "id": "G5",
+        "is_strategy": false,
+        "kind": "fx-execution-benchmark (NOT a strategy)",
+        "launchable": false,
+        "realised_net_usd": -3541.300000000002,
+        "record": "out/wave_fix2/G5.json",
+        "unit_verdict": "not-measured",
+        "withheld_reason": "withheld as a strategy: it is not one. Re-made an honest execution benchmark with a declared non-P&L objective; a P&L gate is the wrong instrument and returns not-measured"
+      },
+      "Apex_FadeExtreme": {
+        "feed_caveat": "MT5 Model=1 (1-minute OHLC): its measured edge is a 0.919-pip implied spread, smaller than a realistic EURUSD cost, so its +366.79 is the figure most exposed to the bar-modelled feed \u2014 the sign does not survive an honest cost",
+        "id": "F1",
+        "kind": "fx-strategy",
+        "launchable": false,
+        "not_significant": {
+          "needs_trades_per_window": 3151,
+          "permutation_p": 0.1104,
+          "test_has": 957
+        },
+        "six_year_realised_net_usd": 366.79,
+        "unit_verdict": "window-artefact over a coin-flip book",
+        "why": "window-artefact over a coin-flip book: the three positive years are exactly 2022-24, the DEV/TEST boundary cuts that run, and the gate's year-count clause forces the disagreement (3/15 splits pass TEST; all 3 fail DEV).",
+        "window_DEV": {
+          "gap_vs_buy_hold_pp": 4.21,
+          "gate_passed": false,
+          "net_usd": -232.73,
+          "years": "1/4"
+        },
+        "window_TEST": {
+          "gap_vs_buy_hold_pp": 9.24,
+          "gate_passed": true,
+          "net_usd": 599.52,
+          "years": "2/2"
+        },
+        "withheld_reason": "fails DEV (1 of 4 years) while passing TEST \u2014 a bot that passes one window and fails the other is not a product"
+      },
+      "Apex_GoldTrend": {
+        "defect_fixed": "same-signal-bar re-entry after a TAKE-PROFIT close (the residual churn class)",
+        "entries_after_tp_same_bar": {
+          "baseline": 589,
+          "fixed": 0
+        },
+        "id": "F2",
+        "kind": "fx-strategy",
+        "launchable": false,
+        "payoff_ratio": {
+          "baseline": 0.5593,
+          "fixed": 0.8846
+        },
+        "realised_net_usd": {
+          "baseline_TEST": 54.49000000000032,
+          "fixed_DEV": -642.6500000000003,
+          "fixed_TEST": -294.3000000000001
+        },
+        "substantive_verdict": "still-losing",
+        "unit_verdict": "still-losing",
+        "withheld_reason": "still-losing: the residual churn was NET-POSITIVE, so blocking it took the TEST net +54.49 -> -294.30 and the DEV net to -642.65; the payoff ROSE 0.5593 -> 0.8846, which is reported because it moves the other way",
+        "worst_hour_entries": {
+          "baseline": 18,
+          "fixed": 2
+        }
+      },
+      "Apex_QuoteLadder": {
+        "baseline_unmodified": {
+          "measurable": false,
+          "total_return": null,
+          "trades": 0
+        },
+        "comparison_TEST": {
+          "fixed_gross": -139.52666966750166,
+          "fixed_net": -0.201823340054752,
+          "pre_fix_gross": -743.6075946099359,
+          "pre_fix_net": -0.20018687377299416
+        },
+        "id": "K5",
+        "kind": "fx-strategy",
+        "launchable": false,
+        "record": "out/wave_fix3/K5.json",
+        "round_trip_cost_bps": 44.37,
+        "unit_verdict": "still-losing",
+        "withheld_reason": "still-losing: the gross improves ~5.3x and the net does not \u2014 the fix took on more turnover; raw up / net down is NOT an improvement. 0 trades on real daily data in the unmodified bot"
+      },
+      "Apex_SessionBreak": {
+        "correlations": {
+          "vol_vs_clock_payoff": 0.285,
+          "vol_vs_target_distance": 0.9958
+        },
+        "gate": {
+          "dev": false,
+          "test": false
+        },
+        "id": "F3",
+        "kind": "fx-strategy",
+        "launchable": false,
+        "matched_vol_refutes_volatility_mix": true,
+        "mirrored_target_delta_usd": {
+          "all": 355.84,
+          "dev": 545.86,
+          "test": -190.02
+        },
+        "timeframe_deviation": "The bot's spec timeframe is M15 and M15 history is UNAVAILABLE on this host, so every number in this unit is EURUSD H1. LABELLED DEVIATION \u2014 not the designed experiment.",
+        "unit_verdict": "still-losing (unchanged by this unit \u2014 it explains the disagreement, it does not make the bot launchable: DEV -61.40 gate False, TEST -303.30 gate False)",
+        "why": "both windows get both jobs; the CAP (clock->target) costs -4.83 DEV vs -8.42 TEST per trade while the rescue rate is ~equal; the target is a fixed 1.5xATR multiple and TEST winners ran further past it. Carried by ONE year: 2023 is -312.96 while 2024 (also TEST) improved +122.94; sign test p=0.6875",
+        "windows_net_usd": {
+          "dev": {
+            "k4": -61.4,
+            "pre": -607.26
+          },
+          "test": {
+            "k4": -303.3,
+            "pre": -113.28
+          }
+        },
+        "withheld_reason": "still-losing: fails its gate on BOTH windows (DEV -61.40, TEST -303.30)"
+      },
+      "Apex_VolExpansion": {
+        "any_variant_beats_baseline_net_of_cost": false,
+        "baseline_TEST_net_usd": -537.0868256446895,
+        "best_variant_net_after_cost_usd": -4007.778841301063,
+        "buy_and_hold_test_return_pct": 24.337229010143947,
+        "defect": "the G3 take-profit created a TURNOVER defect: round trips 85 -> 475 (x5.6)",
+        "id": "K2",
+        "kind": "fx-strategy",
+        "launchable": false,
+        "record": "out/wave_fix3/K2.json",
+        "unit_verdict": "still-losing",
+        "withheld_reason": "still-losing: no variant beats the unmodified baseline net of cost; the extra churn swamps the wins it banks"
+      },
+      "C1_demand_site (demand & site)": {
+        "beats_alternative": false,
+        "buy_and_hold_test_return_pct": 93.08,
+        "id": "H1",
+        "kind": "dcc-phase-signal",
+        "launchable": false,
+        "record": "~/knowledge/dcc-phase-signals/out/wave_fix2/H1.json",
+        "unit_verdict": "still-losing",
+        "withheld_reason": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8"
+      },
+      "C2_design_engineering (design & engineering)": {
+        "beats_alternative": false,
+        "buy_and_hold_test_return_pct": 594.36,
+        "id": "H2",
+        "kind": "dcc-phase-signal",
+        "launchable": false,
+        "record": "~/knowledge/dcc-phase-signals/out/wave_fix2/H2.json",
+        "unit_verdict": "improved-not-passing",
+        "withheld_reason": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8"
+      },
+      "C3_supply_procurement (supply & procurement)": {
+        "beats_alternative": false,
+        "buy_and_hold_test_return_pct": 1212.48,
+        "id": "H3",
+        "kind": "dcc-phase-signal",
+        "launchable": false,
+        "record": "~/knowledge/dcc-phase-signals/out/wave_fix2/H3.json",
+        "unit_verdict": "improved-not-passing",
+        "withheld_reason": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8"
+      },
+      "C4_build_commission (build & commission)": {
+        "beats_alternative": false,
+        "buy_and_hold_test_return_pct": 318.08,
+        "id": "H4",
+        "kind": "dcc-phase-signal",
+        "launchable": false,
+        "record": "~/knowledge/dcc-phase-signals/out/wave_fix2/H4.json",
+        "unit_verdict": "still-losing",
+        "withheld_reason": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8"
+      },
+      "C5_onboard_operate (onboard & operate)": {
+        "beats_alternative": false,
+        "buy_and_hold_test_return_pct": 190.62,
+        "id": "H5",
+        "kind": "dcc-phase-signal",
+        "launchable": false,
+        "record": "~/knowledge/dcc-phase-signals/out/wave_fix2/H5.json",
+        "unit_verdict": "improved-not-passing",
+        "withheld_reason": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8"
+      },
+      "C6_capacity_maintain (capacity & maintain)": {
+        "beats_alternative": false,
+        "buy_and_hold_test_return_pct": 183.12,
+        "id": "H6",
+        "kind": "dcc-phase-signal",
+        "launchable": false,
+        "record": "~/knowledge/dcc-phase-signals/out/wave_fix2/H6.json",
+        "unit_verdict": "fixed",
+        "withheld_reason": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8"
+      },
+      "C7_incident_optimize (incident & optimize)": {
+        "beats_alternative": false,
+        "buy_and_hold_test_return_pct": null,
+        "id": "H7",
+        "kind": "dcc-phase-signal",
+        "launchable": false,
+        "record": "~/knowledge/dcc-phase-signals/out/wave_fix2/H7.json",
+        "unit_verdict": "improved-not-passing",
+        "withheld_reason": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8"
+      },
+      "C8_refresh_decommission (refresh & decommission)": {
+        "beats_alternative": false,
+        "buy_and_hold_test_return_pct": null,
+        "id": "H8",
+        "kind": "dcc-phase-signal",
+        "launchable": false,
+        "record": "~/knowledge/dcc-phase-signals/out/wave_fix2/H8.json",
+        "unit_verdict": "improved-not-passing",
+        "withheld_reason": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8"
+      }
+    }
+  },
+  "the_feed": {
+    "consequence": "bar modelling UNDERSTATES cost, so the already-negative results are OPTIMISTIC and an honest feed makes them worse",
+    "fact": "every backtest in this programme is MT5 Model=1 \u2014 1-minute OHLC (a bar-modelled feed), NOT a tick-level one",
+    "most_exposed": "Apex_FadeExtreme's +366.79 \u2014 a 0.919-pip implied edge, smaller than a realistic EURUSD cost; the figure must carry the caveat",
+    "pinned_by": "tests/test_feed_model_fact.py (8 tests)"
+  },
+  "the_misnomer_guard": {
+    "g1_fade_extreme": "keeps arms_only_on_stop_loss, and the name is TRUE and now provable: the EA's arming path early-returns unless the deal reason is DEAL_REASON_SL",
+    "k1_gold_trend": "renamed arms_only_on_stop_loss -> arms_on_price_exit; the regex now requires BOTH a stop-loss AND a take-profit arm (`DEAL_REASON_SL && reason != DEAL_REASON_TP` | `DEAL_REASON_TP`). The old key no longer appears in the module (count 0).",
+    "tests_repointed": "tests/test_fix3_gold_trend.py (new name), tests/test_fix2_fade_extreme.py"
+  },
+  "the_products": {
+    "console_A2": {
+      "console_is_read_only": true,
+      "module": "src/mql5bots/system/console.py",
+      "panels": null,
+      "read_only_violations": {}
+    },
+    "verification_report_B1": {
+      "decisive_gate": "harness.fix_contract.ReSpec.strict_verdict() \u2014 a rule that loses to buy-and-hold is 'loses-to-alternative' whatever its own P&L says",
+      "fleet_command": "/usr/bin/python3 tools/verification_report.py --fleet",
+      "fleet_exit_code": 0,
+      "fleet_line": "fleet: 49 reports | carried 16405.81 | realised -19684.62 | reported -3278.81 | flagged 28",
+      "module": "tools/verification_report.py"
+    }
+  },
+  "the_system": {
+    "all_vectors_refused": true,
+    "bypass_vectors_refused": {
+      "foreign_receipt": true,
+      "forged_receipt": true,
+      "none": true,
+      "order_object": true,
+      "raw_dict": true,
+      "replayed_receipt": true,
+      "tampered_receipt": true
+    },
+    "governed_portfolio_run": {
+      "approvals": 23,
+      "approvals_equal_orders": true,
+      "blocks": 1777,
+      "chain_len": 1823,
+      "chain_ok": true,
+      "fixture": "harness.market.make_bars(n=300, seed=31) \u2014 SYNTHETIC, deterministic",
+      "orders": 23,
+      "refusals": 0,
+      "strategies": 6,
+      "warning": "a governance counter over a synthetic fixture, NOT a performance claim; every strategy in the portfolio is a measured loser"
+    },
+    "module": "src/mql5bots/system/chassis.py",
+    "positive": {
+      "approved_in_limit_proposal": true,
+      "broker_orders_recorded": 1,
+      "broker_refusals": 6,
+      "receipt_lots": 1.0
+    },
+    "proving_test": "tests/test_system_a_chassis.py",
+    "single_chokepoint": {
+      "in_route": true,
+      "send_count": 1
+    },
+    "what_it_provably_cannot_do": "place an order that bypasses the gate: an order reaches the broker only as a GateReceipt minted by GovernanceGate, bound to its exact fields and one-time; proved by tests/test_system_a_chassis.py, which attempts every vector above and requires each to FAIL, and by the single '.send(' chokepoint in the source"
+  },
+  "title": "The honest verdict: the system, the products, and the measured state of all 14 bots",
+  "unit": "V1",
+  "wave": "WAVE_SYSTEM",
+  "withheld": {
+    "count": 14,
+    "reasons": {
+      "Apex_ExecutionAC": "withheld as a strategy: it is not one. Re-made an honest execution benchmark with a declared non-P&L objective; a P&L gate is the wrong instrument and returns not-measured",
+      "Apex_FadeExtreme": "fails DEV (1 of 4 years) while passing TEST \u2014 a bot that passes one window and fails the other is not a product",
+      "Apex_GoldTrend": "still-losing: the residual churn was NET-POSITIVE, so blocking it took the TEST net +54.49 -> -294.30 and the DEV net to -642.65; the payoff ROSE 0.5593 -> 0.8846, which is reported because it moves the other way",
+      "Apex_QuoteLadder": "still-losing: the gross improves ~5.3x and the net does not \u2014 the fix took on more turnover; raw up / net down is NOT an improvement. 0 trades on real daily data in the unmodified bot",
+      "Apex_SessionBreak": "still-losing: fails its gate on BOTH windows (DEV -61.40, TEST -303.30)",
+      "Apex_VolExpansion": "still-losing: no variant beats the unmodified baseline net of cost; the extra churn swamps the wins it banks",
+      "C1_demand_site (demand & site)": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8",
+      "C2_design_engineering (design & engineering)": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8",
+      "C3_supply_procurement (supply & procurement)": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8",
+      "C4_build_commission (build & commission)": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8",
+      "C5_onboard_operate (onboard & operate)": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8",
+      "C6_capacity_maintain (capacity & maintain)": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8",
+      "C7_incident_optimize (incident & optimize)": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8",
+      "C8_refresh_decommission (refresh & decommission)": "measured loser / loses-to-alternative on the frozen disjoint window; a negative information ratio on all 8"
+    },
+    "rule": "a measured loser is listed as nothing, at any price; a product is withheld when its evidence is absent even if the code is finished"
+  }
+}

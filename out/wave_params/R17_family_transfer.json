@@ -1,0 +1,180 @@
+{
+  "bonferroni_z_bar": 2.991316115183766,
+  "bonferroni_z_bar_pooled_over_all_instruments": 3.542186105472184,
+  "cells_per_instrument": 18,
+  "clearing_the_pooled_bar": [
+    "EURUSD",
+    "USDCHF"
+  ],
+  "grid_declared_before_run": {
+    "atr_mult": [
+      2.0,
+      5.0,
+      15.0
+    ],
+    "hold_bars": [
+      48,
+      120,
+      480
+    ],
+    "open_hour": [
+      6,
+      8
+    ],
+    "range_bars": 3,
+    "session_hours": 16
+  },
+  "instruments_clearing_the_bar": [
+    "EURUSD",
+    "USDCHF",
+    "USDJPY"
+  ],
+  "not_measured_rule": "None where a cell cannot be computed; never 0",
+  "pooled_trials": 126,
+  "question": "is the session-break family EURUSD-only, or does each instrument need its own vector?",
+  "results": [
+    {
+      "best": {
+        "atr_mult": 15.0,
+        "gross_bps": 27.666073437672043,
+        "hold_bars": 480,
+        "loo_bps": 26.55196484662817,
+        "open_hour": 6,
+        "realised_bps": 24.9042112682937,
+        "t_stat": 3.7066157197900895,
+        "trades": 561
+      },
+      "best_clears_bonferroni": true,
+      "best_clears_pooled_bar": true,
+      "best_holds_up_loo": true,
+      "cells_measured": 18,
+      "cells_positive": 18,
+      "frozen_vector_on_this_symbol_bps": 27.666073437672043,
+      "status": "MEASURED",
+      "symbol": "EURUSD"
+    },
+    {
+      "best": {
+        "atr_mult": 15.0,
+        "gross_bps": 14.279216003840581,
+        "hold_bars": 480,
+        "loo_bps": 12.7986237703179,
+        "open_hour": 8,
+        "realised_bps": 13.884942693706071,
+        "t_stat": 1.8326588473142578,
+        "trades": 543
+      },
+      "best_clears_bonferroni": false,
+      "best_clears_pooled_bar": false,
+      "best_holds_up_loo": true,
+      "cells_measured": 18,
+      "cells_positive": 16,
+      "frozen_vector_on_this_symbol_bps": 3.5052529184302363,
+      "status": "MEASURED",
+      "symbol": "GBPUSD"
+    },
+    {
+      "best": {
+        "atr_mult": 2.0,
+        "gross_bps": 11.476450009900928,
+        "hold_bars": 480,
+        "loo_bps": 10.951663318853484,
+        "open_hour": 8,
+        "realised_bps": 9.204611540210388,
+        "t_stat": 3.7187349434483497,
+        "trades": 1731
+      },
+      "best_clears_bonferroni": true,
+      "best_clears_pooled_bar": true,
+      "best_holds_up_loo": true,
+      "cells_measured": 18,
+      "cells_positive": 16,
+      "frozen_vector_on_this_symbol_bps": -1.5179919116832938,
+      "status": "MEASURED",
+      "symbol": "USDCHF"
+    },
+    {
+      "best": {
+        "atr_mult": 5.0,
+        "gross_bps": 0.16388606523503602,
+        "hold_bars": 480,
+        "loo_bps": 0.15622575616821793,
+        "open_hour": 8,
+        "realised_bps": 0.14186458942755903,
+        "t_stat": 3.4329917427017844,
+        "trades": 854
+      },
+      "best_clears_bonferroni": true,
+      "best_clears_pooled_bar": false,
+      "best_holds_up_loo": true,
+      "cells_measured": 18,
+      "cells_positive": 17,
+      "frozen_vector_on_this_symbol_bps": -0.05503531641134393,
+      "status": "MEASURED",
+      "symbol": "USDJPY"
+    },
+    {
+      "best": {
+        "atr_mult": 5.0,
+        "gross_bps": 0.1242063664004545,
+        "hold_bars": 480,
+        "loo_bps": 0.1116694114402213,
+        "open_hour": 8,
+        "realised_bps": 0.08345491046731482,
+        "t_stat": 2.28053200029347,
+        "trades": 856
+      },
+      "best_clears_bonferroni": false,
+      "best_clears_pooled_bar": false,
+      "best_holds_up_loo": true,
+      "cells_measured": 18,
+      "cells_positive": 17,
+      "frozen_vector_on_this_symbol_bps": 0.04456454462205117,
+      "status": "MEASURED",
+      "symbol": "GBPJPY"
+    },
+    {
+      "best": {
+        "atr_mult": 15.0,
+        "gross_bps": 0.03438464978120179,
+        "hold_bars": 480,
+        "loo_bps": 0.030974223380136095,
+        "open_hour": 8,
+        "realised_bps": 0.03430177664092947,
+        "t_stat": 2.1339990818478283,
+        "trades": 424
+      },
+      "best_clears_bonferroni": false,
+      "best_clears_pooled_bar": false,
+      "best_holds_up_loo": true,
+      "cells_measured": 18,
+      "cells_positive": 16,
+      "frozen_vector_on_this_symbol_bps": 0.014982041101218627,
+      "status": "MEASURED",
+      "symbol": "XAUUSD"
+    },
+    {
+      "best": {
+        "atr_mult": 15.0,
+        "gross_bps": 0.0003167426967597431,
+        "hold_bars": 480,
+        "loo_bps": 0.00027153216068001807,
+        "open_hour": 8,
+        "realised_bps": 0.0003037562168910471,
+        "t_stat": 1.650100188149028,
+        "trades": 226
+      },
+      "best_clears_bonferroni": false,
+      "best_clears_pooled_bar": false,
+      "best_holds_up_loo": true,
+      "cells_measured": 18,
+      "cells_positive": 16,
+      "frozen_vector_on_this_symbol_bps": -1.101372356031445e-05,
+      "status": "MEASURED",
+      "symbol": "US500"
+    }
+  ],
+  "unit": "R17",
+  "verdict": "3 of 7 instruments produce a best cell that clears the Bonferroni bar for 18 trials AND survives leave-one-out: EURUSD, USDCHF, USDJPY -- the family is general and the vector was EURUSD-tuned",
+  "wave": "WAVE_PARAMS"
+}

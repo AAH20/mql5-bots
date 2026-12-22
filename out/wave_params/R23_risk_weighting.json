@@ -1,0 +1,35 @@
+{
+  "equal_weight": {
+    "cagr_pct": 3.325841021139442,
+    "max_drawdown_pct": 3.7314625259313283,
+    "months": 334,
+    "sharpe": 0.9565011604573197,
+    "total_return_pct": 148.58928849842337,
+    "vol_annual_pct": 3.4880905089724266
+  },
+  "inverse_vol": {
+    "cagr_pct": 2.500446539648271,
+    "max_drawdown_pct": 3.441434409209121,
+    "months": 334,
+    "sharpe": 0.951703288760912,
+    "total_return_pct": 98.85365621909756,
+    "vol_annual_pct": 2.6338259749601054
+  },
+  "lookback_months": 12,
+  "members": [
+    "EURUSD",
+    "GBPUSD",
+    "USDCHF"
+  ],
+  "no_look_ahead": "each month's weights use only the previous 12 monthly returns",
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "question": "does inverse-trailing-volatility weighting beat equal weight?",
+  "unit": "R23",
+  "verdict": "inverse-volatility weights do not improve the book's Sharpe (0.96 -> 0.95) with drawdown 3.73% -> 3.44%",
+  "warmup_months_equal_weighted": 12,
+  "wave": "WAVE_PARAMS",
+  "window": [
+    "1999-01",
+    "2026-10"
+  ]
+}

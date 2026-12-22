@@ -1,0 +1,11 @@
+SYNTHETIC FIXTURE RUN (deterministic generator, NOT market data; NOT a performance claim)
+strategies: ['risk_governor', 'onnx_bridge', 'execution_almgren_chriss', 'audit_trail', 'news_guard', 'quote_ladder']
+bars: 300 orders: 25 approvals: 25 blocks: 1775
+chain_ok: True chain_len: 1825 broker_refusals: 0
+approvals == orders: True
+gate_stats: {'accepted': 25, 'blocked_drawdown': 0, 'blocked_daily_loss': 0, 'blocked_max_positions': 0, 'blocked_correlation': 0, 'blocked_total_risk': 0, 'blocked_no_stop': 0, 'blocked_zero_size': 0, 'blocked_hold': 1775, 'blocked_strategy_dd': 0, 'blocked_kill': 0, 'closed': 0, 'killed': 0}
+--- bypass attempts (each must raise GateBypassError) ---
+None -> refused
+raw dict -> refused
+forged receipt -> refused
+orders after bypass attempts: 25

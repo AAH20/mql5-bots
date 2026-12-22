@@ -1,0 +1,1516 @@
+{
+  "baseline_gate": {
+    "all_reproduce": true,
+    "checks": {
+      "EURUSD": {
+        "atr_mult": 15.0,
+        "bars_h1": 173019,
+        "first_year": 1997,
+        "gross_bps": 27.666073437668327,
+        "hold_bars": 480,
+        "ok": true,
+        "open_hour": 6,
+        "r17_bps": 27.666073437672043,
+        "r17_trades": 561,
+        "trades": 561
+      },
+      "GBPUSD": {
+        "atr_mult": 15.0,
+        "bars_h1": 170265,
+        "first_year": 1995,
+        "gross_bps": 14.279216003824192,
+        "hold_bars": 480,
+        "ok": true,
+        "open_hour": 8,
+        "r17_bps": 14.279216003840581,
+        "r17_trades": 543,
+        "trades": 543
+      },
+      "USDCHF": {
+        "atr_mult": 2.0,
+        "bars_h1": 173435,
+        "first_year": 1995,
+        "gross_bps": 11.476450009892865,
+        "hold_bars": 480,
+        "ok": true,
+        "open_hour": 8,
+        "r17_bps": 11.476450009900928,
+        "r17_trades": 1731,
+        "trades": 1731
+      }
+    }
+  },
+  "correction": {
+    "alpha_per_test": 0.0020833333333333333,
+    "descriptive_peak_horizon_by_instrument": {
+      "calendar": {
+        "EURUSD": 480,
+        "GBPUSD": 4,
+        "USDCHF": 4
+      },
+      "market_time": {
+        "EURUSD": 240,
+        "GBPUSD": 4,
+        "USDCHF": 4
+      }
+    },
+    "df_range": [
+      148,
+      1730
+    ],
+    "family_alpha": 0.05,
+    "method": "Bonferroni over the 8 declared horizons x 3 instruments = 24 two-sided tests, applied to the conservative t (the smaller in magnitude of the iid and the overlap-corrected t), separately under each span convention",
+    "per_convention": {
+      "calendar": {
+        "cells_with_a_p_value": 24,
+        "cells_with_positive_signed_mean": 22,
+        "secondary_bh_5pct": {
+          "method": "Benjamini-Hochberg FDR 5%",
+          "rejected": [
+            "USDCHF/h4",
+            "GBPUSD/h4",
+            "USDCHF/h120",
+            "USDCHF/h8",
+            "GBPUSD/h8"
+          ],
+          "rejected_count": 5
+        },
+        "strongest_abs_t": 2.9518140716060097,
+        "strongest_cell": "USDCHF/h4",
+        "surviving_bonferroni": [],
+        "surviving_count": 0
+      },
+      "market_time": {
+        "cells_with_a_p_value": 24,
+        "cells_with_positive_signed_mean": 23,
+        "secondary_bh_5pct": {
+          "method": "Benjamini-Hochberg FDR 5%",
+          "rejected": [
+            "GBPUSD/h4",
+            "USDCHF/h4",
+            "USDCHF/h8",
+            "EURUSD/h240",
+            "EURUSD/h72",
+            "USDCHF/h24",
+            "GBPUSD/h8"
+          ],
+          "rejected_count": 7
+        },
+        "strongest_abs_t": 2.8477359063979932,
+        "strongest_cell": "GBPUSD/h4",
+        "surviving_bonferroni": [],
+        "surviving_count": 0
+      }
+    },
+    "surviving_count_under_both": 0,
+    "surviving_under_both_conventions": [],
+    "t_threshold_at_df_max": 3.082753767200157,
+    "t_threshold_at_df_min": 3.133444916543028,
+    "tests_declared": 24,
+    "why_hac": "a horizon-h forward return from entries closer than h hours apart shares bars with its neighbours, so the iid standard error treats them as independent and can be too small; the conservative t refuses to use whichever of the two happens to be smaller",
+    "why_two_conventions": "measured on the exact calendar hour, the venue's weekend closes delete up to 70% of the entries at the longer horizons and the survivors are a weekday-selected subset, so the same 24 hypotheses are also evaluated on open-market bars where no observation is lost; a second span convention adds no hypothesis, only a robustness check on the same ones"
+  },
+  "design": {
+    "drift_note": "mean_fwd_long_bps and mean_fwd_short_bps are reported unsigned so the signed mean can be read against the instrument's own drift over the same horizon",
+    "evaluation_note": "each of the 24 hypotheses is evaluated under both span conventions; that is 2 readings of 24 hypotheses, not 48 hypotheses",
+    "horizon_searched": false,
+    "horizons_declared_before_run": true,
+    "horizons_hours": [
+      1,
+      4,
+      8,
+      24,
+      72,
+      120,
+      240,
+      480
+    ],
+    "instruments": [
+      "EURUSD",
+      "GBPUSD",
+      "USDCHF"
+    ],
+    "rank_ic_definition": "Spearman between the sign (+1/-1) and the UNSIGNED forward return, ties averaged; positive means the long signals out-return the short signals at that horizon",
+    "return_definition": "sign * (close[target] / close[entry bar] - 1) * 1e4",
+    "signal_definition": "every entry event the frozen rule fires: side, and the close of the bar it enters on (the engine's own trade list, not a re-implementation)",
+    "span_conventions": {
+      "calendar": "the bar at exactly t + h hours; dropped where the venue has no bar there",
+      "market_time": "the bar h bars ahead in the H1 series = h hours of open market; only the tail of the file can truncate"
+    }
+  },
+  "dropped_observations": {
+    "EURUSD": {
+      "h1": {
+        "calendar": 1,
+        "calendar_missing_because": {
+          "weekday": 1,
+          "weekend": 0
+        },
+        "market_time": 0
+      },
+      "h120": {
+        "calendar": 395,
+        "calendar_missing_because": {
+          "weekday": 1,
+          "weekend": 394
+        },
+        "market_time": 0
+      },
+      "h24": {
+        "calendar": 34,
+        "calendar_missing_because": {
+          "weekday": 2,
+          "weekend": 32
+        },
+        "market_time": 0
+      },
+      "h240": {
+        "calendar": 139,
+        "calendar_missing_because": {
+          "weekday": 4,
+          "weekend": 135
+        },
+        "market_time": 0
+      },
+      "h4": {
+        "calendar": 6,
+        "calendar_missing_because": {
+          "weekday": 3,
+          "weekend": 3
+        },
+        "market_time": 0
+      },
+      "h480": {
+        "calendar": 309,
+        "calendar_missing_because": {
+          "weekday": 1,
+          "weekend": 308
+        },
+        "market_time": 1
+      },
+      "h72": {
+        "calendar": 136,
+        "calendar_missing_because": {
+          "weekday": 1,
+          "weekend": 135
+        },
+        "market_time": 0
+      },
+      "h8": {
+        "calendar": 17,
+        "calendar_missing_because": {
+          "weekday": 4,
+          "weekend": 13
+        },
+        "market_time": 0
+      }
+    },
+    "GBPUSD": {
+      "h1": {
+        "calendar": 1,
+        "calendar_missing_because": {
+          "weekday": 1,
+          "weekend": 0
+        },
+        "market_time": 0
+      },
+      "h120": {
+        "calendar": 394,
+        "calendar_missing_because": {
+          "weekday": 1,
+          "weekend": 393
+        },
+        "market_time": 0
+      },
+      "h24": {
+        "calendar": 28,
+        "calendar_missing_because": {
+          "weekday": 4,
+          "weekend": 24
+        },
+        "market_time": 0
+      },
+      "h240": {
+        "calendar": 132,
+        "calendar_missing_because": {
+          "weekday": 6,
+          "weekend": 126
+        },
+        "market_time": 1
+      },
+      "h4": {
+        "calendar": 3,
+        "calendar_missing_because": {
+          "weekday": 3,
+          "weekend": 0
+        },
+        "market_time": 0
+      },
+      "h480": {
+        "calendar": 299,
+        "calendar_missing_because": {
+          "weekday": 4,
+          "weekend": 295
+        },
+        "market_time": 1
+      },
+      "h72": {
+        "calendar": 134,
+        "calendar_missing_because": {
+          "weekday": 8,
+          "weekend": 126
+        },
+        "market_time": 0
+      },
+      "h8": {
+        "calendar": 12,
+        "calendar_missing_because": {
+          "weekday": 4,
+          "weekend": 8
+        },
+        "market_time": 0
+      }
+    },
+    "USDCHF": {
+      "h1": {
+        "calendar": 2,
+        "calendar_missing_because": {
+          "weekday": 1,
+          "weekend": 1
+        },
+        "market_time": 0
+      },
+      "h120": {
+        "calendar": 657,
+        "calendar_missing_because": {
+          "weekday": 4,
+          "weekend": 653
+        },
+        "market_time": 2
+      },
+      "h24": {
+        "calendar": 301,
+        "calendar_missing_because": {
+          "weekday": 11,
+          "weekend": 290
+        },
+        "market_time": 0
+      },
+      "h240": {
+        "calendar": 795,
+        "calendar_missing_because": {
+          "weekday": 7,
+          "weekend": 788
+        },
+        "market_time": 2
+      },
+      "h4": {
+        "calendar": 22,
+        "calendar_missing_because": {
+          "weekday": 9,
+          "weekend": 13
+        },
+        "market_time": 0
+      },
+      "h480": {
+        "calendar": 305,
+        "calendar_missing_because": {
+          "weekday": 11,
+          "weekend": 294
+        },
+        "market_time": 6
+      },
+      "h72": {
+        "calendar": 791,
+        "calendar_missing_because": {
+          "weekday": 3,
+          "weekend": 788
+        },
+        "market_time": 0
+      },
+      "h8": {
+        "calendar": 131,
+        "calendar_missing_because": {
+          "weekday": 28,
+          "weekend": 103
+        },
+        "market_time": 0
+      }
+    }
+  },
+  "effect_on_family_trial_count": {
+    "added": 24,
+    "after": 150,
+    "before": 126,
+    "bonferroni_bar_before": 3.542186105472184,
+    "note": "24 new tests on the same data, so the family bar for any future claim rises with them; they do not re-test the R17 cells, which are re-derived here only as a gate",
+    "source_of_before": "R17_family_transfer.json:'pooled_trials'"
+  },
+  "hypothesis_pre_registered": true,
+  "not_measured_rule": "None where a quantity cannot be computed, and a cell with fewer than 3 usable observations is reported as NOT MEASURED; never 0",
+  "question": "does the breakout signal carry information about FUTURE RETURNS, and over what horizon?",
+  "results": {
+    "EURUSD": {
+      "h1": {
+        "calendar": {
+          "df": 559,
+          "mean_fwd_long_bps": 0.6191513202507147,
+          "mean_fwd_short_bps": 0.08530536804136189,
+          "mean_signed_bps": 0.2581172675010255,
+          "median_span_hours": 1.0,
+          "n": 560,
+          "n_long": 273,
+          "n_short": 287,
+          "p_conservative": 0.606387572725303,
+          "p_hac": 0.6060658288470906,
+          "p_iid": 0.606387572725303,
+          "rank_ic_p": 0.8684135412943331,
+          "rank_ic_spearman": 0.007016594494749849,
+          "rank_ic_t": 0.16575024110896475,
+          "sd_signed_bps": 11.848363989300099,
+          "se_bps": 0.5006847618564559,
+          "se_hac_bps": 0.5002375221407115,
+          "status": "MEASURED",
+          "t_conservative": 0.515528506487734,
+          "t_hac": 0.5159894171801448,
+          "t_stat": 0.515528506487734
+        },
+        "market_time": {
+          "df": 560,
+          "mean_fwd_long_bps": 0.6191513202507147,
+          "mean_fwd_short_bps": 0.16505397065002397,
+          "mean_signed_bps": 0.21656464684712695,
+          "median_span_hours": 1.0,
+          "n": 561,
+          "n_long": 273,
+          "n_short": 288,
+          "p_conservative": 0.6660383399644698,
+          "p_hac": 0.6657584132126932,
+          "p_iid": 0.6660383399644698,
+          "rank_ic_p": 0.9208183044915627,
+          "rank_ic_spearman": 0.0042061608335094754,
+          "rank_ic_t": 0.09944790091759775,
+          "sd_signed_bps": 11.878622730395435,
+          "se_bps": 0.5015158447655684,
+          "se_hac_bps": 0.5010686615783242,
+          "status": "MEASURED",
+          "t_conservative": 0.43182014906898747,
+          "t_hac": 0.4322055308048332,
+          "t_stat": 0.43182014906898747
+        }
+      },
+      "h120": {
+        "calendar": {
+          "df": 165,
+          "mean_fwd_long_bps": 20.843469026229734,
+          "mean_fwd_short_bps": -5.747658691360378,
+          "mean_signed_bps": 12.65899354346924,
+          "median_span_hours": 120.0,
+          "n": 166,
+          "n_long": 76,
+          "n_short": 90,
+          "p_conservative": 0.0679729700812546,
+          "p_hac": 0.06472057752180208,
+          "p_iid": 0.0679729700812546,
+          "rank_ic_p": 0.053522217377557836,
+          "rank_ic_spearman": 0.15013409493125257,
+          "rank_ic_t": 1.9446964076876683,
+          "sd_signed_bps": 88.7742012347063,
+          "se_bps": 6.8902142957477075,
+          "se_hac_bps": 6.807323395468598,
+          "status": "MEASURED",
+          "t_conservative": 1.837242355623356,
+          "t_hac": 1.8596139492793744,
+          "t_stat": 1.837242355623356
+        },
+        "market_time": {
+          "df": 560,
+          "mean_fwd_long_bps": 8.433391987762382,
+          "mean_fwd_short_bps": -8.761763568264419,
+          "mean_signed_bps": 8.601967772405139,
+          "median_span_hours": 168.0,
+          "n": 561,
+          "n_long": 273,
+          "n_short": 288,
+          "p_conservative": 0.09482172612196205,
+          "p_hac": 0.09422410414832338,
+          "p_iid": 0.09482172612196205,
+          "rank_ic_p": 0.07640269882652777,
+          "rank_ic_spearman": 0.07487379239123981,
+          "rank_ic_t": 1.7752376734510908,
+          "sd_signed_bps": 121.7583787450021,
+          "se_bps": 5.140642779851379,
+          "se_hac_bps": 5.131309916561055,
+          "status": "MEASURED",
+          "t_conservative": 1.6733253292993508,
+          "t_hac": 1.6763687854133897,
+          "t_stat": 1.6733253292993508
+        }
+      },
+      "h24": {
+        "calendar": {
+          "df": 526,
+          "mean_fwd_long_bps": 1.560789611608923,
+          "mean_fwd_short_bps": -2.816506569462039,
+          "mean_signed_bps": 2.1922222374743416,
+          "median_span_hours": 24.0,
+          "n": 527,
+          "n_long": 262,
+          "n_short": 265,
+          "p_conservative": 0.3658525375543501,
+          "p_hac": 0.36436856581900434,
+          "p_iid": 0.3658525375543501,
+          "rank_ic_p": 0.6253733864378477,
+          "rank_ic_spearman": 0.02131666612258919,
+          "rank_ic_t": 0.4885371886777683,
+          "sd_signed_bps": 55.605361602980516,
+          "se_bps": 2.4222075958859883,
+          "se_hac_bps": 2.414717175981792,
+          "status": "MEASURED",
+          "t_conservative": 0.9050513429145105,
+          "t_hac": 0.9078587998956911,
+          "t_stat": 0.9050513429145105
+        },
+        "market_time": {
+          "df": 560,
+          "mean_fwd_long_bps": 0.6770681913965445,
+          "mean_fwd_short_bps": -3.2248561095106374,
+          "mean_signed_bps": 1.985023486257255,
+          "median_span_hours": 24.0,
+          "n": 561,
+          "n_long": 273,
+          "n_short": 288,
+          "p_conservative": 0.41128202853608276,
+          "p_hac": 0.4099716121353544,
+          "p_iid": 0.41128202853608276,
+          "rank_ic_p": 0.5695920514916653,
+          "rank_ic_spearman": 0.024058710005209483,
+          "rank_ic_t": 0.5689891267251502,
+          "sd_signed_bps": 57.17956186666956,
+          "se_bps": 2.4141229942011333,
+          "se_hac_bps": 2.4073684015460186,
+          "status": "MEASURED",
+          "t_conservative": 0.8222544961567407,
+          "t_hac": 0.8245615772735355,
+          "t_stat": 0.8222544961567407
+        }
+      },
+      "h240": {
+        "calendar": {
+          "df": 421,
+          "mean_fwd_long_bps": 15.169333500808447,
+          "mean_fwd_short_bps": -7.273688518684218,
+          "mean_signed_bps": 11.07183053615156,
+          "median_span_hours": 240.0,
+          "n": 422,
+          "n_long": 203,
+          "n_short": 219,
+          "p_conservative": 0.12373326767052029,
+          "p_hac": 0.12301376485277316,
+          "p_iid": 0.12373326767052029,
+          "rank_ic_p": 0.06954726905133789,
+          "rank_ic_spearman": 0.08843456750043664,
+          "rank_ic_t": 1.8194981334790408,
+          "sd_signed_bps": 147.4636829906767,
+          "se_bps": 7.178419772437674,
+          "se_hac_bps": 7.164625720122096,
+          "status": "MEASURED",
+          "t_conservative": 1.5423771369101404,
+          "t_hac": 1.54534667527097,
+          "t_stat": 1.5423771369101404
+        },
+        "market_time": {
+          "df": 560,
+          "mean_fwd_long_bps": 19.270099345469234,
+          "mean_fwd_short_bps": -19.462954487384355,
+          "mean_signed_bps": 19.369105193725126,
+          "median_span_hours": 336.0,
+          "n": 561,
+          "n_long": 273,
+          "n_short": 288,
+          "p_conservative": 0.00523955868028995,
+          "p_hac": 0.00523955868028995,
+          "p_iid": 0.00523020821883937,
+          "rank_ic_p": 0.0019183062921212988,
+          "rank_ic_spearman": 0.13072082394902682,
+          "rank_ic_t": 3.1174058590426696,
+          "sd_signed_bps": 163.63973677435075,
+          "se_bps": 6.908875101791516,
+          "se_hac_bps": 6.910315218559578,
+          "status": "MEASURED",
+          "t_conservative": 2.8029264340509377,
+          "t_hac": 2.8029264340509377,
+          "t_stat": 2.8035106885493692
+        }
+      },
+      "h4": {
+        "calendar": {
+          "df": 554,
+          "mean_fwd_long_bps": -0.6597257210215671,
+          "mean_fwd_short_bps": -2.3226987610053884,
+          "mean_signed_bps": 0.8771632913382694,
+          "median_span_hours": 4.0,
+          "n": 555,
+          "n_long": 269,
+          "n_short": 286,
+          "p_conservative": 0.43368855466185763,
+          "p_hac": 0.4332741234926094,
+          "p_iid": 0.43368855466185763,
+          "rank_ic_p": 0.6775719674571823,
+          "rank_ic_spearman": 0.017687318693357563,
+          "rank_ic_t": 0.4159992139239793,
+          "sd_signed_bps": 26.37588308440227,
+          "se_bps": 1.1195938842872613,
+          "se_hac_bps": 1.1185847863947278,
+          "status": "MEASURED",
+          "t_conservative": 0.7834655973461981,
+          "t_hac": 0.7841723774604733,
+          "t_stat": 0.7834655973461981
+        },
+        "market_time": {
+          "df": 560,
+          "mean_fwd_long_bps": -0.7172672018671093,
+          "mean_fwd_short_bps": -2.1666897815648993,
+          "mean_signed_bps": 0.763266864493708,
+          "median_span_hours": 4.0,
+          "n": 561,
+          "n_long": 273,
+          "n_short": 288,
+          "p_conservative": 0.49334095678276113,
+          "p_hac": 0.4929554284609935,
+          "p_iid": 0.49334095678276113,
+          "rank_ic_p": 0.7292638774935449,
+          "rank_ic_spearman": 0.014644440637386619,
+          "rank_ic_t": 0.34627829156839157,
+          "sd_signed_bps": 26.374203883445936,
+          "se_bps": 1.113519760736218,
+          "se_hac_bps": 1.1125268762224727,
+          "status": "MEASURED",
+          "t_conservative": 0.6854542608108403,
+          "t_hac": 0.686066000567412,
+          "t_stat": 0.6854542608108403
+        }
+      },
+      "h480": {
+        "calendar": {
+          "df": 251,
+          "mean_fwd_long_bps": 41.86908706567792,
+          "mean_fwd_short_bps": -12.987764266958417,
+          "mean_signed_bps": 27.19920881870928,
+          "median_span_hours": 480.0,
+          "n": 252,
+          "n_long": 124,
+          "n_short": 128,
+          "p_conservative": 0.029749763471165747,
+          "p_hac": 0.029749763471165747,
+          "p_iid": 0.028710226104774028,
+          "rank_ic_p": 0.008602280809477987,
+          "rank_ic_spearman": 0.16519752996370618,
+          "rank_ic_t": 2.6483898418289513,
+          "sd_signed_bps": 196.25050992330048,
+          "se_bps": 12.362620093492064,
+          "se_hac_bps": 12.443223856136127,
+          "status": "MEASURED",
+          "t_conservative": 2.185865104829448,
+          "t_hac": 2.185865104829448,
+          "t_stat": 2.200116853305838
+        },
+        "market_time": {
+          "df": 559,
+          "mean_fwd_long_bps": 16.49148312607738,
+          "mean_fwd_short_bps": -5.597954624635907,
+          "mean_signed_bps": 10.889097039621767,
+          "median_span_hours": 672.0,
+          "n": 560,
+          "n_long": 272,
+          "n_short": 288,
+          "p_conservative": 0.2874790489072361,
+          "p_hac": 0.273527513091374,
+          "p_iid": 0.2874790489072361,
+          "rank_ic_p": 0.32634592919180894,
+          "rank_ic_spearman": 0.04155090064107116,
+          "rank_ic_t": 0.9823647380282218,
+          "sd_signed_bps": 242.02796068608103,
+          "se_bps": 10.227548036855376,
+          "se_hac_bps": 9.934826293694005,
+          "status": "MEASURED",
+          "t_conservative": 1.064683050168278,
+          "t_hac": 1.0960530881685844,
+          "t_stat": 1.064683050168278
+        }
+      },
+      "h72": {
+        "calendar": {
+          "df": 424,
+          "mean_fwd_long_bps": 12.802423099636796,
+          "mean_fwd_short_bps": -7.221304237261824,
+          "mean_signed_bps": 9.90024129120181,
+          "median_span_hours": 72.0,
+          "n": 425,
+          "n_long": 204,
+          "n_short": 221,
+          "p_conservative": 0.042254087713085704,
+          "p_hac": 0.0420100497083951,
+          "p_iid": 0.042254087713085704,
+          "rank_ic_p": 0.08301260671612593,
+          "rank_ic_spearman": 0.08418414516902388,
+          "rank_ic_t": 1.7375803039342472,
+          "sd_signed_bps": 100.18764232777731,
+          "se_bps": 4.859814490576808,
+          "se_hac_bps": 4.854022612164667,
+          "status": "MEASURED",
+          "t_conservative": 2.0371644453504145,
+          "t_hac": 2.0395952145733345,
+          "t_stat": 2.0371644453504145
+        },
+        "market_time": {
+          "df": 560,
+          "mean_fwd_long_bps": 17.023343932477975,
+          "mean_fwd_short_bps": -6.426399956413942,
+          "mean_signed_bps": 11.583201570434406,
+          "median_span_hours": 72.0,
+          "n": 561,
+          "n_long": 273,
+          "n_short": 288,
+          "p_conservative": 0.005523985224514653,
+          "p_hac": 0.005430991101917541,
+          "p_iid": 0.005523985224514653,
+          "rank_ic_p": 0.014140991814198494,
+          "rank_ic_spearman": 0.10354604349870689,
+          "rank_ic_t": 2.46138862873622,
+          "sd_signed_bps": 98.49013836170609,
+          "se_bps": 4.158256900874267,
+          "se_hac_bps": 4.149947979901125,
+          "status": "MEASURED",
+          "t_conservative": 2.7855906565077917,
+          "t_hac": 2.791167895726342,
+          "t_stat": 2.7855906565077917
+        }
+      },
+      "h8": {
+        "calendar": {
+          "df": 543,
+          "mean_fwd_long_bps": -2.2586880367009226,
+          "mean_fwd_short_bps": -0.9698160045706353,
+          "mean_signed_bps": -0.6147622656858094,
+          "median_span_hours": 8.0,
+          "n": 544,
+          "n_long": 267,
+          "n_short": 277,
+          "p_conservative": 0.6854374251443707,
+          "p_hac": 0.6851634581748194,
+          "p_iid": 0.6854374251443707,
+          "rank_ic_p": 0.48389646706758815,
+          "rank_ic_spearman": -0.030076762251512443,
+          "rank_ic_t": -0.7005308232620961,
+          "sd_signed_bps": 35.380207088012156,
+          "se_bps": 1.5169138644107618,
+          "se_hac_bps": 1.5155190007921717,
+          "status": "MEASURED",
+          "t_conservative": -0.4052717033637312,
+          "t_hac": -0.40564471007256864,
+          "t_stat": -0.4052717033637312
+        },
+        "market_time": {
+          "df": 560,
+          "mean_fwd_long_bps": -1.9664839575024546,
+          "mean_fwd_short_bps": -1.2711949574459236,
+          "mean_signed_bps": -0.30436002255569355,
+          "median_span_hours": 8.0,
+          "n": 561,
+          "n_long": 273,
+          "n_short": 288,
+          "p_conservative": 0.8382480750082887,
+          "p_hac": 0.8381057200688147,
+          "p_iid": 0.8382480750082887,
+          "rank_ic_p": 0.6019943521037807,
+          "rank_ic_spearman": -0.02206574705177126,
+          "rank_ic_t": -0.5218315024204022,
+          "sd_signed_bps": 35.297975022746165,
+          "se_bps": 1.4902816735435767,
+          "se_hac_bps": 1.4889528443238784,
+          "status": "MEASURED",
+          "t_conservative": -0.20422986335998441,
+          "t_hac": -0.204412130119474,
+          "t_stat": -0.20422986335998441
+        }
+      }
+    },
+    "GBPUSD": {
+      "h1": {
+        "calendar": {
+          "df": 541,
+          "mean_fwd_long_bps": 1.2409097758556522,
+          "mean_fwd_short_bps": -0.03622219087741063,
+          "mean_signed_bps": 0.6541246791134829,
+          "median_span_hours": 1.0,
+          "n": 542,
+          "n_long": 278,
+          "n_short": 264,
+          "p_conservative": 0.2357174187223764,
+          "p_hac": 0.2352855545744067,
+          "p_iid": 0.2357174187223764,
+          "rank_ic_p": 0.438143032049805,
+          "rank_ic_spearman": 0.03337116385806215,
+          "rank_ic_t": 0.7759079304954801,
+          "sd_signed_bps": 12.828637688869767,
+          "se_bps": 0.551037171937269,
+          "se_hac_bps": 0.5505286003735073,
+          "status": "MEASURED",
+          "t_conservative": 1.1870790437127707,
+          "t_hac": 1.188175652762982,
+          "t_stat": 1.1870790437127707
+        },
+        "market_time": {
+          "df": 542,
+          "mean_fwd_long_bps": 0.8466609880831782,
+          "mean_fwd_short_bps": -0.03622219087741063,
+          "mean_signed_bps": 0.45263549551904814,
+          "median_span_hours": 1.0,
+          "n": 543,
+          "n_long": 279,
+          "n_short": 264,
+          "p_conservative": 0.4400222988187261,
+          "p_hac": 0.43960100193347984,
+          "p_iid": 0.4400222988187261,
+          "rank_ic_p": 0.4832786621388907,
+          "rank_ic_spearman": 0.030147098657695773,
+          "rank_ic_t": 0.7015224894470325,
+          "sd_signed_bps": 13.649723728257207,
+          "se_bps": 0.5857657119969426,
+          "se_hac_bps": 0.5852260843264355,
+          "status": "MEASURED",
+          "t_conservative": 0.7727244634650289,
+          "t_hac": 0.7734369804107549,
+          "t_stat": 0.7727244634650289
+        }
+      },
+      "h120": {
+        "calendar": {
+          "df": 148,
+          "mean_fwd_long_bps": 10.240186947957474,
+          "mean_fwd_short_bps": -18.85408736975216,
+          "mean_signed_bps": 14.749477101648651,
+          "median_span_hours": 120.0,
+          "n": 149,
+          "n_long": 71,
+          "n_short": 78,
+          "p_conservative": 0.06820139943959931,
+          "p_hac": 0.06133157610869797,
+          "p_iid": 0.06820139943959931,
+          "rank_ic_p": 0.02467261180655014,
+          "rank_ic_spearman": 0.18401488512070155,
+          "rank_ic_t": 2.269822636814039,
+          "sd_signed_bps": 98.00262816667285,
+          "se_bps": 8.028688128889682,
+          "se_hac_bps": 7.822866993767378,
+          "status": "MEASURED",
+          "t_conservative": 1.837096779058525,
+          "t_hac": 1.8854311486312922,
+          "t_stat": 1.837096779058525
+        },
+        "market_time": {
+          "df": 542,
+          "mean_fwd_long_bps": 8.563544910940251,
+          "mean_fwd_short_bps": -8.220194492747293,
+          "mean_signed_bps": 8.396612110934836,
+          "median_span_hours": 168.0,
+          "n": 543,
+          "n_long": 279,
+          "n_short": 264,
+          "p_conservative": 0.11334070563071441,
+          "p_hac": 0.10709143808017185,
+          "p_iid": 0.11334070563071441,
+          "rank_ic_p": 0.11421005861815003,
+          "rank_ic_spearman": 0.06786318661425203,
+          "rank_ic_t": 1.5821047838282543,
+          "sd_signed_bps": 123.3737488909438,
+          "se_bps": 5.2944743278011295,
+          "se_hac_bps": 5.202094646100891,
+          "status": "MEASURED",
+          "t_conservative": 1.5859198838389812,
+          "t_hac": 1.614082918931189,
+          "t_stat": 1.5859198838389812
+        }
+      },
+      "h24": {
+        "calendar": {
+          "df": 514,
+          "mean_fwd_long_bps": 3.650751899189828,
+          "mean_fwd_short_bps": -6.4707651971326134,
+          "mean_signed_bps": 5.014214639360223,
+          "median_span_hours": 24.0,
+          "n": 515,
+          "n_long": 266,
+          "n_short": 249,
+          "p_conservative": 0.045607758590347824,
+          "p_hac": 0.04487055140758371,
+          "p_iid": 0.045607758590347824,
+          "rank_ic_p": 0.03757882873752819,
+          "rank_ic_spearman": 0.09165992271633255,
+          "rank_ic_t": 2.0848280799344754,
+          "sd_signed_bps": 56.78530861782943,
+          "se_bps": 2.5022596680313915,
+          "se_hac_bps": 2.4936680563033944,
+          "status": "MEASURED",
+          "t_conservative": 2.0038746191777403,
+          "t_hac": 2.0107787107772794,
+          "t_stat": 2.0038746191777403
+        },
+        "market_time": {
+          "df": 542,
+          "mean_fwd_long_bps": 4.051405275378869,
+          "mean_fwd_short_bps": -6.529397730235488,
+          "mean_signed_bps": 5.256175087684849,
+          "median_span_hours": 24.0,
+          "n": 543,
+          "n_long": 279,
+          "n_short": 264,
+          "p_conservative": 0.03300970654713719,
+          "p_hac": 0.03237436017067994,
+          "p_iid": 0.03300970654713719,
+          "rank_ic_p": 0.027560552923271107,
+          "rank_ic_spearman": 0.0945665395736529,
+          "rank_ic_t": 2.2094632183369365,
+          "sd_signed_bps": 57.30301278149175,
+          "se_bps": 2.4591076530020093,
+          "se_hac_bps": 2.4501145644910345,
+          "status": "MEASURED",
+          "t_conservative": 2.1374318774813537,
+          "t_hac": 2.145277271463721,
+          "t_stat": 2.1374318774813537
+        }
+      },
+      "h240": {
+        "calendar": {
+          "df": 410,
+          "mean_fwd_long_bps": 8.876435899927866,
+          "mean_fwd_short_bps": -8.96568466607752,
+          "mean_signed_bps": 8.918997355317968,
+          "median_span_hours": 240.0,
+          "n": 411,
+          "n_long": 215,
+          "n_short": 196,
+          "p_conservative": 0.25820961912314366,
+          "p_hac": 0.25820961912314366,
+          "p_iid": 0.2555823616582711,
+          "rank_ic_p": 0.35327248863089256,
+          "rank_ic_spearman": 0.045903375716691334,
+          "rank_ic_t": 0.929317930410243,
+          "sd_signed_bps": 158.82147400434494,
+          "se_bps": 7.834085578351584,
+          "se_hac_bps": 7.877540372849567,
+          "status": "MEASURED",
+          "t_conservative": 1.132205857815448,
+          "t_hac": 1.132205857815448,
+          "t_stat": 1.1384860767878753
+        },
+        "market_time": {
+          "df": 541,
+          "mean_fwd_long_bps": 12.062686540482037,
+          "mean_fwd_short_bps": -10.085014866611298,
+          "mean_signed_bps": 11.099392588633558,
+          "median_span_hours": 336.0,
+          "n": 542,
+          "n_long": 278,
+          "n_short": 264,
+          "p_conservative": 0.13734301605974664,
+          "p_hac": 0.12840746274651382,
+          "p_iid": 0.13734301605974664,
+          "rank_ic_p": 0.09444466890115888,
+          "rank_ic_spearman": 0.07190890523320537,
+          "rank_ic_t": 1.6753490919349139,
+          "sd_signed_bps": 173.66265472016923,
+          "se_bps": 7.459449744312748,
+          "se_hac_bps": 7.289081172056686,
+          "status": "MEASURED",
+          "t_conservative": 1.4879639878391813,
+          "t_hac": 1.5227423493627736,
+          "t_stat": 1.4879639878391813
+        }
+      },
+      "h4": {
+        "calendar": {
+          "df": 539,
+          "mean_fwd_long_bps": 2.1994914560463976,
+          "mean_fwd_short_bps": -3.4904510825005777,
+          "mean_signed_bps": 2.8306272734239966,
+          "median_span_hours": 4.0,
+          "n": 540,
+          "n_long": 276,
+          "n_short": 264,
+          "p_conservative": 0.004694517222783845,
+          "p_hac": 0.004656507147854222,
+          "p_iid": 0.004694517222783845,
+          "rank_ic_p": 0.0012282922923846432,
+          "rank_ic_spearman": 0.13874117222816046,
+          "rank_ic_t": 3.249504498753881,
+          "sd_signed_bps": 23.168387353956096,
+          "se_bps": 0.9970086486706053,
+          "se_hac_bps": 0.9960850647311323,
+          "status": "MEASURED",
+          "t_conservative": 2.839120079046764,
+          "t_hac": 2.8417525507101664,
+          "t_stat": 2.839120079046764
+        },
+        "market_time": {
+          "df": 542,
+          "mean_fwd_long_bps": 2.1923765343176167,
+          "mean_fwd_short_bps": -3.4904510825005777,
+          "mean_signed_bps": 2.8234846019424817,
+          "median_span_hours": 4.0,
+          "n": 543,
+          "n_long": 279,
+          "n_short": 264,
+          "p_conservative": 0.004570212729155509,
+          "p_hac": 0.004533208636541955,
+          "p_iid": 0.004570212729155509,
+          "rank_ic_p": 0.0011121380713787813,
+          "rank_ic_spearman": 0.13955798057537439,
+          "rank_ic_t": 3.2781157934773044,
+          "sd_signed_bps": 23.10391761317572,
+          "se_bps": 0.9914840050999721,
+          "se_hac_bps": 0.9905706156798355,
+          "status": "MEASURED",
+          "t_conservative": 2.8477359063979932,
+          "t_hac": 2.850361758414068,
+          "t_stat": 2.8477359063979932
+        }
+      },
+      "h480": {
+        "calendar": {
+          "df": 243,
+          "mean_fwd_long_bps": 2.920646201740397,
+          "mean_fwd_short_bps": -41.510964373989495,
+          "mean_signed_bps": 23.006590496312672,
+          "median_span_hours": 480.0,
+          "n": 244,
+          "n_long": 117,
+          "n_short": 127,
+          "p_conservative": 0.09426789926189894,
+          "p_hac": 0.09157057880686004,
+          "p_iid": 0.09426789926189894,
+          "rank_ic_p": 0.04895668565228931,
+          "rank_ic_spearman": 0.12619395985598822,
+          "rank_ic_t": 1.9789377505188703,
+          "sd_signed_bps": 213.93001340443374,
+          "se_bps": 13.695465720153155,
+          "se_hac_bps": 13.582234313329632,
+          "status": "MEASURED",
+          "t_conservative": 1.6798691600869045,
+          "t_hac": 1.6938737740471725,
+          "t_stat": 1.6798691600869045
+        },
+        "market_time": {
+          "df": 541,
+          "mean_fwd_long_bps": 2.9201184755799106,
+          "mean_fwd_short_bps": -14.692980398749718,
+          "mean_signed_bps": 8.654501404946755,
+          "median_span_hours": 672.0,
+          "n": 542,
+          "n_long": 278,
+          "n_short": 264,
+          "p_conservative": 0.41226669848851283,
+          "p_hac": 0.3948767205319793,
+          "p_iid": 0.41226669848851283,
+          "rank_ic_p": 0.37392416705880205,
+          "rank_ic_spearman": 0.0382664843465417,
+          "rank_ic_t": 0.8898845177935063,
+          "sd_signed_bps": 245.5495388775426,
+          "se_bps": 10.547255815866945,
+          "se_hac_bps": 10.164009010627673,
+          "status": "MEASURED",
+          "t_conservative": 0.8205453206062573,
+          "t_hac": 0.8514850189425699,
+          "t_stat": 0.8205453206062573
+        }
+      },
+      "h72": {
+        "calendar": {
+          "df": 408,
+          "mean_fwd_long_bps": 10.981627742497155,
+          "mean_fwd_short_bps": -0.5572088265371993,
+          "mean_signed_bps": 5.9860626874161005,
+          "median_span_hours": 72.0,
+          "n": 409,
+          "n_long": 213,
+          "n_short": 196,
+          "p_conservative": 0.22813492309747396,
+          "p_hac": 0.22466073269978837,
+          "p_iid": 0.22813492309747396,
+          "rank_ic_p": 0.1929856730505718,
+          "rank_ic_spearman": 0.06450009709137602,
+          "rank_ic_t": 1.3039557293970503,
+          "sd_signed_bps": 100.29952847784747,
+          "se_bps": 4.959492494364621,
+          "se_hac_bps": 4.922458942796345,
+          "status": "MEASURED",
+          "t_conservative": 1.206990976237579,
+          "t_hac": 1.2160716335026545,
+          "t_stat": 1.206990976237579
+        },
+        "market_time": {
+          "df": 542,
+          "mean_fwd_long_bps": 10.121768052961459,
+          "mean_fwd_short_bps": -7.284001511767691,
+          "mean_signed_bps": 8.742080452823052,
+          "median_span_hours": 72.0,
+          "n": 543,
+          "n_long": 279,
+          "n_short": 264,
+          "p_conservative": 0.04354437257002975,
+          "p_hac": 0.040968143591400386,
+          "p_iid": 0.04354437257002975,
+          "rank_ic_p": 0.022091708053228274,
+          "rank_ic_spearman": 0.09821004283835988,
+          "rank_ic_t": 2.295403980147663,
+          "sd_signed_bps": 100.68830597759211,
+          "se_bps": 4.320948790973132,
+          "se_hac_bps": 4.267042722185553,
+          "status": "MEASURED",
+          "t_conservative": 2.023185387220066,
+          "t_hac": 2.048744533859603,
+          "t_stat": 2.023185387220066
+        }
+      },
+      "h8": {
+        "calendar": {
+          "df": 530,
+          "mean_fwd_long_bps": 2.1140025830573554,
+          "mean_fwd_short_bps": -4.300943192489083,
+          "mean_signed_bps": 3.1807024283357306,
+          "median_span_hours": 8.0,
+          "n": 531,
+          "n_long": 272,
+          "n_short": 259,
+          "p_conservative": 0.007162036506933757,
+          "p_hac": 0.007108180173118239,
+          "p_iid": 0.007162036506933757,
+          "rank_ic_p": 0.0060167294244278646,
+          "rank_ic_spearman": 0.11906024160337605,
+          "rank_ic_t": 2.7580031442147184,
+          "sd_signed_bps": 27.14911299811899,
+          "se_bps": 1.1781711517734803,
+          "se_hac_bps": 1.1770612399380607,
+          "status": "MEASURED",
+          "t_conservative": 2.699694712052553,
+          "t_hac": 2.7022403936290567,
+          "t_stat": 2.699694712052553
+        },
+        "market_time": {
+          "df": 542,
+          "mean_fwd_long_bps": 1.688906132174193,
+          "mean_fwd_short_bps": -4.442279904649646,
+          "mean_signed_bps": 3.027562993930214,
+          "median_span_hours": 8.0,
+          "n": 543,
+          "n_long": 279,
+          "n_short": 264,
+          "p_conservative": 0.011064526971055633,
+          "p_hac": 0.010991056369370075,
+          "p_iid": 0.011064526971055633,
+          "rank_ic_p": 0.009125829235628725,
+          "rank_ic_spearman": 0.11179680499330308,
+          "rank_ic_t": 2.616731415120375,
+          "sd_signed_bps": 27.6727220607799,
+          "se_bps": 1.1875501705041391,
+          "se_hac_bps": 1.1864561581387947,
+          "status": "MEASURED",
+          "t_conservative": 2.549419021720112,
+          "t_hac": 2.551769800478411,
+          "t_stat": 2.549419021720112
+        }
+      }
+    },
+    "USDCHF": {
+      "h1": {
+        "calendar": {
+          "df": 1728,
+          "mean_fwd_long_bps": -0.035484864549215255,
+          "mean_fwd_short_bps": -1.359521725299216,
+          "mean_signed_bps": 0.6543535590022068,
+          "median_span_hours": 1.0,
+          "n": 1729,
+          "n_long": 874,
+          "n_short": 855,
+          "p_conservative": 0.07968721918401282,
+          "p_hac": 0.07960022988299192,
+          "p_iid": 0.07968721918401282,
+          "rank_ic_p": 0.5059774007224598,
+          "rank_ic_spearman": 0.01600608624005545,
+          "rank_ic_t": 0.665253181857753,
+          "sd_signed_bps": 15.516548360905546,
+          "se_bps": 0.3731621809930552,
+          "se_hac_bps": 0.3730542526665772,
+          "status": "MEASURED",
+          "t_conservative": 1.7535366452753818,
+          "t_hac": 1.75404396096523,
+          "t_stat": 1.7535366452753818
+        },
+        "market_time": {
+          "df": 1730,
+          "mean_fwd_long_bps": -0.035484864549215255,
+          "mean_fwd_short_bps": -1.4694785080111827,
+          "mean_signed_bps": 0.7096067647311205,
+          "median_span_hours": 1.0,
+          "n": 1731,
+          "n_long": 874,
+          "n_short": 857,
+          "p_conservative": 0.059609022488587765,
+          "p_hac": 0.05953546094997838,
+          "p_iid": 0.059609022488587765,
+          "rank_ic_p": 0.4710435925467493,
+          "rank_ic_spearman": 0.017335511294133344,
+          "rank_ic_t": 0.7209404923557163,
+          "sd_signed_bps": 15.662998088967338,
+          "se_bps": 0.3764665213168901,
+          "se_hac_bps": 0.3763577631111489,
+          "status": "MEASURED",
+          "t_conservative": 1.884913331068316,
+          "t_hac": 1.8854580250057282,
+          "t_stat": 1.884913331068316
+        }
+      },
+      "h120": {
+        "calendar": {
+          "df": 1073,
+          "mean_fwd_long_bps": 3.6500800407478584,
+          "mean_fwd_short_bps": -14.43854448212169,
+          "mean_signed_bps": 8.87354513340558,
+          "median_span_hours": 120.0,
+          "n": 1074,
+          "n_long": 554,
+          "n_short": 520,
+          "p_conservative": 0.005583820126038359,
+          "p_hac": 0.000864703146290711,
+          "p_iid": 0.005583820126038359,
+          "rank_ic_p": 0.007411614569694302,
+          "rank_ic_spearman": 0.08166753299727585,
+          "rank_ic_t": 2.68287206111916,
+          "sd_signed_bps": 104.7228588055834,
+          "se_bps": 3.1955038764792922,
+          "se_hac_bps": 2.656257059150706,
+          "status": "MEASURED",
+          "t_conservative": 2.776884484077728,
+          "t_hac": 3.340619878199118,
+          "t_stat": 2.776884484077728
+        },
+        "market_time": {
+          "df": 1728,
+          "mean_fwd_long_bps": 0.197169508693299,
+          "mean_fwd_short_bps": -12.04634768595772,
+          "mean_signed_bps": 6.0635064200515085,
+          "median_span_hours": 168.0,
+          "n": 1729,
+          "n_long": 873,
+          "n_short": 856,
+          "p_conservative": 0.06028401788484836,
+          "p_hac": 0.016794894654098884,
+          "p_iid": 0.06028401788484836,
+          "rank_ic_p": 0.07357418508944048,
+          "rank_ic_spearman": 0.04304145949819627,
+          "rank_ic_t": 1.790341221682926,
+          "sd_signed_bps": 134.11481586972712,
+          "se_bps": 3.2253679123330925,
+          "se_hac_bps": 2.5333290026813984,
+          "status": "MEASURED",
+          "t_conservative": 1.879942563099857,
+          "t_hac": 2.3934934679363002,
+          "t_stat": 1.879942563099857
+        }
+      },
+      "h24": {
+        "calendar": {
+          "df": 1429,
+          "mean_fwd_long_bps": 1.726412199705274,
+          "mean_fwd_short_bps": -7.030827662311831,
+          "mean_signed_bps": 4.367491786681406,
+          "median_span_hours": 24.0,
+          "n": 1430,
+          "n_long": 718,
+          "n_short": 712,
+          "p_conservative": 0.013549250514260737,
+          "p_hac": 0.008945797543582037,
+          "p_iid": 0.013549250514260737,
+          "rank_ic_p": 0.004993381272278689,
+          "rank_ic_spearman": 0.07420383196244214,
+          "rank_ic_t": 2.811832193054771,
+          "sd_signed_bps": 66.80980171560925,
+          "se_bps": 1.7667380565140332,
+          "se_hac_bps": 1.6684425686828281,
+          "status": "MEASURED",
+          "t_conservative": 2.4720652677278845,
+          "t_hac": 2.6177057986055665,
+          "t_stat": 2.4720652677278845
+        },
+        "market_time": {
+          "df": 1730,
+          "mean_fwd_long_bps": 2.2938344711040006,
+          "mean_fwd_short_bps": -6.305496652525145,
+          "mean_signed_bps": 4.279966469646993,
+          "median_span_hours": 24.0,
+          "n": 1731,
+          "n_long": 874,
+          "n_short": 857,
+          "p_conservative": 0.007707580456811032,
+          "p_hac": 0.004737801303259729,
+          "p_iid": 0.007707580456811032,
+          "rank_ic_p": 0.016157330769966886,
+          "rank_ic_spearman": 0.057806785944499804,
+          "rank_ic_t": 2.407704361942102,
+          "sd_signed_bps": 66.74908395255535,
+          "se_bps": 1.60434134601649,
+          "se_hac_bps": 1.5134204769676334,
+          "status": "MEASURED",
+          "t_conservative": 2.667740553015083,
+          "t_hac": 2.828008828202558,
+          "t_stat": 2.667740553015083
+        }
+      },
+      "h240": {
+        "calendar": {
+          "df": 935,
+          "mean_fwd_long_bps": -5.980108318127923,
+          "mean_fwd_short_bps": -4.216390575652758,
+          "mean_signed_bps": -0.8600714804389055,
+          "median_span_hours": 240.0,
+          "n": 936,
+          "n_long": 466,
+          "n_short": 470,
+          "p_conservative": 0.8653529409849043,
+          "p_hac": 0.8410940825801829,
+          "p_iid": 0.8653529409849043,
+          "rank_ic_p": 0.7083748717552507,
+          "rank_ic_spearman": -0.012241766491200347,
+          "rank_ic_t": -0.37415372523328305,
+          "sd_signed_bps": 155.1383064068622,
+          "se_bps": 5.070854177399531,
+          "se_hac_bps": 4.288564153803915,
+          "status": "MEASURED",
+          "t_conservative": -0.16961076977369777,
+          "t_hac": -0.2005499858678878,
+          "t_stat": -0.16961076977369777
+        },
+        "market_time": {
+          "df": 1728,
+          "mean_fwd_long_bps": 6.543348503345719,
+          "mean_fwd_short_bps": -3.6176230206141873,
+          "mean_signed_bps": 5.094869027800207,
+          "median_span_hours": 336.0,
+          "n": 1729,
+          "n_long": 873,
+          "n_short": 856,
+          "p_conservative": 0.2573402489062351,
+          "p_hac": 0.12273375605489367,
+          "p_iid": 0.2573402489062351,
+          "rank_ic_p": 0.2738128380420203,
+          "rank_ic_spearman": 0.02633221385536102,
+          "rank_ic_t": 1.094672382196091,
+          "sd_signed_bps": 186.97009209929465,
+          "se_bps": 4.49650049259882,
+          "se_hac_bps": 3.299453216666567,
+          "status": "MEASURED",
+          "t_conservative": 1.1330742732456704,
+          "t_hac": 1.5441555594922318,
+          "t_stat": 1.1330742732456704
+        }
+      },
+      "h4": {
+        "calendar": {
+          "df": 1708,
+          "mean_fwd_long_bps": 0.5683218623357196,
+          "mean_fwd_short_bps": -3.9707513472213343,
+          "mean_signed_bps": 2.248632269148744,
+          "median_span_hours": 4.0,
+          "n": 1709,
+          "n_long": 865,
+          "n_short": 844,
+          "p_conservative": 0.003202215892073213,
+          "p_hac": 0.0027443624631671086,
+          "p_iid": 0.003202215892073213,
+          "rank_ic_p": 0.003425891250904742,
+          "rank_ic_spearman": 0.07075855278120585,
+          "rank_ic_t": 2.9307963365949092,
+          "sd_signed_bps": 31.492016576071318,
+          "se_bps": 0.7617797783331652,
+          "se_hac_bps": 0.7496975004564763,
+          "status": "MEASURED",
+          "t_conservative": 2.9518140716060097,
+          "t_hac": 2.999386109436933,
+          "t_stat": 2.9518140716060097
+        },
+        "market_time": {
+          "df": 1730,
+          "mean_fwd_long_bps": 0.37366438204738733,
+          "mean_fwd_short_bps": -3.9563744271977512,
+          "mean_signed_bps": 2.147426663210797,
+          "median_span_hours": 4.0,
+          "n": 1731,
+          "n_long": 874,
+          "n_short": 857,
+          "p_conservative": 0.004683384995425228,
+          "p_hac": 0.004012542475473864,
+          "p_iid": 0.004683384995425228,
+          "rank_ic_p": 0.00473066032792767,
+          "rank_ic_spearman": 0.06786652630606534,
+          "rank_ic_t": 2.828496063917294,
+          "sd_signed_bps": 31.551223618542682,
+          "se_bps": 0.7583464756552991,
+          "se_hac_bps": 0.7453660190463863,
+          "status": "MEASURED",
+          "t_conservative": 2.83172234875249,
+          "t_hac": 2.8810364416105156,
+          "t_stat": 2.83172234875249
+        }
+      },
+      "h480": {
+        "calendar": {
+          "df": 1425,
+          "mean_fwd_long_bps": 13.163515112147437,
+          "mean_fwd_short_bps": -5.2905545858217184,
+          "mean_signed_bps": 9.304328991599276,
+          "median_span_hours": 480.0,
+          "n": 1426,
+          "n_long": 727,
+          "n_short": 699,
+          "p_conservative": 0.10900801107219704,
+          "p_hac": 0.02538596404704943,
+          "p_iid": 0.10900801107219704,
+          "rank_ic_p": 0.07712712882522421,
+          "rank_ic_spearman": 0.046823939422341226,
+          "rank_ic_t": 1.7688848316557673,
+          "sd_signed_bps": 219.09341365740872,
+          "se_bps": 5.801890918006257,
+          "se_hac_bps": 4.157740921700627,
+          "status": "MEASURED",
+          "t_conservative": 1.6036718240812058,
+          "t_hac": 2.2378327959389916,
+          "t_stat": 1.6036718240812058
+        },
+        "market_time": {
+          "df": 1724,
+          "mean_fwd_long_bps": -1.5578231160733473,
+          "mean_fwd_short_bps": -13.571991754719251,
+          "mean_signed_bps": 5.932531608365424,
+          "median_span_hours": 672.0,
+          "n": 1725,
+          "n_long": 871,
+          "n_short": 854,
+          "p_conservative": 0.3591695502303969,
+          "p_hac": 0.13770856019330302,
+          "p_iid": 0.3591695502303969,
+          "rank_ic_p": 0.19756177695670118,
+          "rank_ic_spearman": 0.031039164545996464,
+          "rank_ic_t": 1.289026865546027,
+          "sd_signed_bps": 268.64183926932577,
+          "se_bps": 6.468135398993575,
+          "se_hac_bps": 3.994787139452536,
+          "status": "MEASURED",
+          "t_conservative": 0.9171934788638639,
+          "t_hac": 1.4850682655342797,
+          "t_stat": 0.9171934788638639
+        }
+      },
+      "h72": {
+        "calendar": {
+          "df": 939,
+          "mean_fwd_long_bps": -3.0886197363351857,
+          "mean_fwd_short_bps": -6.564189872672269,
+          "mean_signed_bps": 1.7583229609536644,
+          "median_span_hours": 72.0,
+          "n": 940,
+          "n_long": 468,
+          "n_short": 472,
+          "p_conservative": 0.5994250029796616,
+          "p_hac": 0.5633880167057703,
+          "p_iid": 0.5994250029796616,
+          "rank_ic_p": 0.5834274691337292,
+          "rank_ic_spearman": 0.017908746494867032,
+          "rank_ic_t": 0.548575317848093,
+          "sd_signed_bps": 102.60476315904528,
+          "se_bps": 3.346598371882241,
+          "se_hac_bps": 3.0419667389242853,
+          "status": "MEASURED",
+          "t_conservative": 0.525406028917872,
+          "t_hac": 0.5780217575868206,
+          "t_stat": 0.525406028917872
+        },
+        "market_time": {
+          "df": 1730,
+          "mean_fwd_long_bps": -0.5550640890749163,
+          "mean_fwd_short_bps": -13.218160249576346,
+          "mean_signed_bps": 6.263915262874322,
+          "median_span_hours": 120.0,
+          "n": 1731,
+          "n_long": 874,
+          "n_short": 857,
+          "p_conservative": 0.01757936618422719,
+          "p_hac": 0.004547027170449708,
+          "p_iid": 0.01757936618422719,
+          "rank_ic_p": 0.009779534113531323,
+          "rank_ic_spearman": 0.06208110514771303,
+          "rank_ic_t": 2.5863985748123124,
+          "sd_signed_bps": 109.65563488314363,
+          "se_bps": 2.6356177261063443,
+          "se_hac_bps": 2.204670542267496,
+          "status": "MEASURED",
+          "t_conservative": 2.3766402846774524,
+          "t_hac": 2.8412024122352117,
+          "t_stat": 2.3766402846774524
+        }
+      },
+      "h8": {
+        "calendar": {
+          "df": 1599,
+          "mean_fwd_long_bps": -0.5487739829377738,
+          "mean_fwd_short_bps": -5.904595570102368,
+          "mean_signed_bps": 2.629510521934496,
+          "median_span_hours": 8.0,
+          "n": 1600,
+          "n_long": 812,
+          "n_short": 788,
+          "p_conservative": 0.006039357643022976,
+          "p_hac": 0.004569921714374182,
+          "p_iid": 0.006039357643022976,
+          "rank_ic_p": 0.0010267827528155872,
+          "rank_ic_spearman": 0.08200291320269817,
+          "rank_ic_t": 3.2891433539987953,
+          "sd_signed_bps": 38.257069821408315,
+          "se_bps": 0.9564267455352079,
+          "se_hac_bps": 0.9259174987523182,
+          "status": "MEASURED",
+          "t_conservative": 2.749306765217074,
+          "t_hac": 2.839897210580623,
+          "t_stat": 2.749306765217074
+        },
+        "market_time": {
+          "df": 1730,
+          "mean_fwd_long_bps": -0.3999991279457214,
+          "mean_fwd_short_bps": -5.6081515535496615,
+          "mean_signed_bps": 2.5745734509344307,
+          "median_span_hours": 8.0,
+          "n": 1731,
+          "n_long": 874,
+          "n_short": 857,
+          "p_conservative": 0.005181997846023434,
+          "p_hac": 0.003718123349871134,
+          "p_iid": 0.005181997846023434,
+          "rank_ic_p": 0.001989180171685251,
+          "rank_ic_spearman": 0.07426471410592513,
+          "rank_ic_t": 3.0965703122086365,
+          "sd_signed_bps": 38.26848521746647,
+          "se_bps": 0.9197985867108203,
+          "se_hac_bps": 0.8862288033556094,
+          "status": "MEASURED",
+          "t_conservative": 2.7990621948453405,
+          "t_hac": 2.9050888903476024,
+          "t_stat": 2.7990621948453405
+        }
+      }
+    }
+  },
+  "trials_in_this_test": 24,
+  "unit": "R45",
+  "verdict": "NOTHING SURVIVES THE CORRECTION. 0 of 24 (instrument x horizon) cells clears the Bonferroni bar of |t| >= 3.133 under BOTH span conventions (calendar survivors: none; open-market survivors: none), so the pre-registered answer is that the breakout carries no demonstrable information about forward returns at ANY of the eight declared horizons. The strongest cell in the grid is USDCHF/h4 at |t| 2.95 against that bar, and the near misses do not line up: 23 of 24 open-market cells have a positive signed mean, but |t| peaks at different horizons on different instruments (EURUSD h240, GBPUSD h4, USDCHF h4). A positive tilt with no shared decay profile is what a weak or absent signal looks like once 24 tests are charged against it. Two things follow. First, the aggregate edge R15 measured cannot be attributed to the signal at any declared horizon: it is a property of the HOLDING RULE and the exposure it keeps. Second, the 480-hour hold is not justified by the signal's information -- the 480-hour cells read t = EURUSD 1.06, GBPUSD 0.82, USDCHF 0.92 on the intact sample, all below the uncorrected 5% bar of 1.96, while the largest |t| on each instrument sits at 4-240 hours; whatever the break may tell you, it is not telling you anything that lasts 480 hours.",
+  "wave": "WAVE_PARAMS"
+}

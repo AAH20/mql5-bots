@@ -1,0 +1,1022 @@
+{
+  "calendar": {
+    "aligned_by": "intersection of the instruments' data windows",
+    "monthly_from": "1997-06",
+    "monthly_observations": 353,
+    "monthly_to": "2026-10",
+    "yearly_from": "1997",
+    "yearly_observations": 30,
+    "yearly_to": "2026"
+  },
+  "cost_bps_round_trip": 0.178,
+  "declared_method": {
+    "changed_after_seeing_the_answer": false,
+    "declared_before_the_answer": true,
+    "deflation": "Bailey & Lopez de Prado Phi(z) through mql5bots.loop.deflator.deflated_sharpe_probability, per-period basis, R6's declared inputs, only n_trials substituted",
+    "estimator_a": "participation ratio (sum lambda)^2 / sum(lambda^2)",
+    "estimator_b": "spectral entropy exp(-sum p_i ln p_i)",
+    "method_integrity": {
+      "changed_after_seeing_the_answer": false,
+      "what_was_added_afterwards_and_why": "the hold-only sanity check FAILED the brief's > 0.5 bar. Rather than tune the correlation to pass, the diagnostic was EXPANDED (6 bucket widths x 2 return conventions, plus entry-set overlap and trade counts) to establish whether the failure was an alignment defect. It is not -- it is structural. n_eff and the deflation were left exactly as declared; nothing was re-fitted to move Phi.",
+      "what_was_fixed_in_advance": "trial matrix, return convention, monthly primary resolution, the two estimators, and R6's deflation basis were all declared before the matrix was built"
+    },
+    "primary_resolution": "monthly (T must exceed the 54 trials for a valid spectrum)",
+    "return_convention": "period P&L / 10000; a period with no trades is a measured 0.0",
+    "secondary_resolution": "yearly (reported, rank-deficient, not read by the verdict)",
+    "standardisation": "z-score each trial over the common calendar",
+    "trial_matrix": "book instruments (R20 instruments_in_book) x 18 declared cells (open_hour {6,8} x atr_mult {2,5,15} x hold_bars {48,120,480})"
+  },
+  "deflated_sharpe": {
+    "declared_basis": {
+      "n_trials_raw": 4785.0,
+      "period": "one year",
+      "raw_kurtosis": 2.2913232171712,
+      "sample_length_T": 28.0,
+      "sharpe": 0.8835492522436691,
+      "skew": 0.2483202897338874,
+      "trial_sharpe_variance": 0.2580486855898455,
+      "trial_variance_source": "R6_candidate_gate.json :: trial_sharpe_variance -- the population variance of the per-year Sharpes of the 4785 swept cells",
+      "units": "per_period",
+      "what_moves": "only n_trials is substituted; every other input is R6's measured value",
+      "why_this_basis": "per-YEAR Sharpe with T = 28 years is ONE basis; an annualised Sharpe paired with a per-session T is the units defect and is not used. The period (a year) is inherited from R6 and is NOT re-chosen here, because changing it after seeing Phi would be tuning."
+    },
+    "reproduction_of_R6": {
+      "note": "this is the proof that the basis above is the one R6 used",
+      "phi_at_4785_recomputed": 2.4284410063758395e-07,
+      "phi_at_4785_recorded_in_R6": 2.4284410063758395e-07,
+      "reproduces_R6": true
+    },
+    "required_per_year_sharpe_for_phi_0_97": {
+      "at_4785": 2.414433791925412,
+      "at_n_eff_a": 1.2979207029273696,
+      "at_n_eff_b": 1.437992644109876,
+      "measured_per_year_sharpe": 0.8835492522436691
+    },
+    "sensitivity_54_cell_variance": {
+      "is_the_gate_reading": false,
+      "label": "SENSITIVITY ONLY -- NOT the gate reading",
+      "phi_at_54": 0.974688598501842,
+      "phi_at_n_eff_a": 0.9946589178203504,
+      "trial_sharpe_variance_4785_cells_R6": 0.2580486855898455,
+      "trial_sharpe_variance_54_cells": 0.04727052422251605,
+      "why_it_differs": "V[SR] enters the deflated Sharpe directly (SR0 = sqrt(V) * the expected-maximum term), and V measured across 54 CORRELATED cells of one grid is 0.0473 against 0.2580 across the 4,785 diverse swept cells -- 5.5x smaller, because the 54 cells are near-copies of each other and their Sharpes barely disperse. Substituting the smaller V lowers the bar and this reading passes. It is not a certification: it deflates against a 54-cell family whose dispersion does not describe the search that actually produced the candidate. The gate reading uses R6's V, measured on the 4,785 cells the candidate was selected from."
+    },
+    "sensitivity_table": [
+      {
+        "basis": "per-year Sharpe, T = 28",
+        "clears_0_97": true,
+        "label": "1",
+        "n_trials": 1.0,
+        "phi_z": 1.0
+      },
+      {
+        "basis": "per-year Sharpe, T = 28",
+        "clears_0_97": false,
+        "label": "10",
+        "n_trials": 10.0,
+        "phi_z": 0.6656294930887627
+      },
+      {
+        "basis": "per-year Sharpe, T = 28",
+        "clears_0_97": false,
+        "label": "50",
+        "n_trials": 50.0,
+        "phi_z": 0.08153315833745664
+      },
+      {
+        "basis": "per-year Sharpe, T = 28",
+        "clears_0_97": false,
+        "label": "n_eff(a) participation ratio",
+        "n_trials": 14.898058034211884,
+        "phi_z": 0.47080872075027724
+      },
+      {
+        "basis": "per-year Sharpe, T = 28",
+        "clears_0_97": false,
+        "label": "n_eff(b) spectral entropy",
+        "n_trials": 26.083754177095766,
+        "phi_z": 0.2368945975739454
+      },
+      {
+        "basis": "per-year Sharpe, T = 28",
+        "clears_0_97": false,
+        "label": "4785 raw cells",
+        "n_trials": 4785.0,
+        "phi_z": 2.4284410063758395e-07
+      }
+    ]
+  },
+  "eigen_spectrum": {
+    "monthly": {
+      "eigenvalues": [
+        10.005748783501723,
+        5.389132089502354,
+        4.018029797508124,
+        3.7407365345966013,
+        2.6068876410850113,
+        2.278665078755928,
+        2.1410593496241823,
+        1.7605238056063628,
+        1.5990752872368867,
+        1.3425527649324378,
+        1.2748746702964138,
+        1.1474060597576363,
+        1.0765494555672313,
+        0.9366137559576213,
+        0.8633218526164304,
+        0.81165106509633,
+        0.8053843629050483,
+        0.7588019583543104,
+        0.7066085519200676,
+        0.6834599967813682,
+        0.6446885375864702,
+        0.6027971011312453,
+        0.5536295684247705,
+        0.5317799631452381,
+        0.5190656047056299,
+        0.4978203438537791,
+        0.4632757287491806,
+        0.4325267230221131,
+        0.40288403425692276,
+        0.39205212768133957,
+        0.3685897891151804,
+        0.35666039228360963,
+        0.33826087794077475,
+        0.32474329718320993,
+        0.2983152335202651,
+        0.28540626630566235,
+        0.27096454156451805,
+        0.2585083431688229,
+        0.23610778674905822,
+        0.23089928802687532,
+        0.2115789512843009,
+        0.19466550374394426,
+        0.19174166623178582,
+        0.17929138646501466,
+        0.17868964077017963,
+        0.17071203712820987,
+        0.15896599023730607,
+        0.1460693790014297,
+        0.1299378112089986,
+        0.12154856836500069,
+        0.10777102430408009,
+        0.09938359002722146,
+        0.09071614431153961,
+        0.06286989690425641
+      ],
+      "observations": 353,
+      "status": "MEASURED",
+      "trials": 54
+    },
+    "yearly": {
+      "eigenvalues": [
+        9.852215303336505,
+        8.037206647844563,
+        6.663339213046125,
+        4.780286049109142,
+        3.3535148944418167,
+        2.9666556944482245,
+        2.5841392117398474,
+        2.3716880999903673,
+        1.9363769808080886,
+        1.6174232619345887,
+        1.4448009318338828,
+        1.2879811267729957,
+        1.0609672891851403,
+        0.8998920985697242,
+        0.8299543343510449,
+        0.7337094291260842,
+        0.6475402536055511,
+        0.583115596751982,
+        0.4706425732327591,
+        0.4197071782360996,
+        0.40928008119456316,
+        0.2822514686948731,
+        0.18990373652124268,
+        0.16608764132238257,
+        0.14081404143207688,
+        0.13145439780151918,
+        0.10000331581792776,
+        0.039049148850864863,
+        2.4455514846750495e-15,
+        1.8505294352402336e-15,
+        1.400184900678673e-15,
+        1.1876729980869814e-15,
+        1.0761711325495934e-15,
+        9.286450383873144e-16,
+        8.466051562009152e-16,
+        7.129927587380685e-16,
+        5.203907828474853e-16,
+        4.1943250058362374e-16,
+        3.1253096592315106e-16,
+        1.6474641207657237e-16,
+        3.463900237370837e-17,
+        -9.949941390656235e-17,
+        -2.1931912801639147e-16,
+        -3.2728175012582474e-16,
+        -3.43191033585463e-16,
+        -5.204002635025702e-16,
+        -6.461662609975003e-16,
+        -7.627950510091078e-16,
+        -1.0512950990101131e-15,
+        -1.1722169996641327e-15,
+        -1.403932411441459e-15,
+        -1.5139448986746324e-15,
+        -2.0257760430680953e-15,
+        -2.4352559065670797e-15
+      ],
+      "observations": 30,
+      "status": "MEASURED",
+      "trials": 54
+    }
+  },
+  "elapsed_seconds": 0.5,
+  "grid": {
+    "atr_mults": [
+      2,
+      5,
+      15
+    ],
+    "cells_per_instrument": 18,
+    "hold_bars": [
+      48,
+      120,
+      480
+    ],
+    "open_hours": [
+      6,
+      8
+    ]
+  },
+  "hold_bars_sanity_check": {
+    "alignment_investigation": {
+      "1 month | pnl/10000": {
+        "max": 0.7769182812105621,
+        "median": 0.3170012525517008,
+        "min": -0.019899302475605795,
+        "n_pairs": 54,
+        "pairs_above_0_5": 13,
+        "periods": 353
+      },
+      "1 month | pnl/equity_at_period_start": {
+        "max": 0.6906961278074244,
+        "median": 0.3111224139321022,
+        "min": 0.026455861350255457,
+        "n_pairs": 54,
+        "pairs_above_0_5": 10,
+        "periods": 353
+      },
+      "1 year | pnl/10000": {
+        "max": 0.8372457941389841,
+        "median": 0.40624055843494783,
+        "min": -0.15168688934430818,
+        "n_pairs": 54,
+        "pairs_above_0_5": 19,
+        "periods": 29
+      },
+      "1 year | pnl/equity_at_period_start": {
+        "max": 0.8663708719761835,
+        "median": 0.47736783993581544,
+        "min": -0.0835518644853019,
+        "n_pairs": 54,
+        "pairs_above_0_5": 23,
+        "periods": 29
+      },
+      "2 months | pnl/10000": {
+        "max": 0.7618347043748116,
+        "median": 0.34668241528863986,
+        "min": -0.015439255995896317,
+        "n_pairs": 54,
+        "pairs_above_0_5": 14,
+        "periods": 176
+      },
+      "2 months | pnl/equity_at_period_start": {
+        "max": 0.6858707949172215,
+        "median": 0.34292565621649085,
+        "min": 0.03773179590269855,
+        "n_pairs": 54,
+        "pairs_above_0_5": 10,
+        "periods": 176
+      },
+      "2 years | pnl/10000": {
+        "max": 0.8624184609550946,
+        "median": 0.4307916716609051,
+        "min": -0.186439675644865,
+        "n_pairs": 54,
+        "pairs_above_0_5": 21,
+        "periods": 14
+      },
+      "2 years | pnl/equity_at_period_start": {
+        "max": 0.9233880301092633,
+        "median": 0.5010475740207315,
+        "min": -0.18580630953269753,
+        "n_pairs": 54,
+        "pairs_above_0_5": 28,
+        "periods": 14
+      },
+      "half-year | pnl/10000": {
+        "max": 0.7379169561137967,
+        "median": 0.411144592100117,
+        "min": -0.00035244689126114856,
+        "n_pairs": 54,
+        "pairs_above_0_5": 19,
+        "periods": 58
+      },
+      "half-year | pnl/equity_at_period_start": {
+        "max": 0.7173037011162573,
+        "median": 0.4359148072724458,
+        "min": -0.00927839194485655,
+        "n_pairs": 54,
+        "pairs_above_0_5": 24,
+        "periods": 58
+      },
+      "quarter | pnl/10000": {
+        "max": 0.7677830625461767,
+        "median": 0.35925744553428357,
+        "min": -0.02784117487754297,
+        "n_pairs": 54,
+        "pairs_above_0_5": 16,
+        "periods": 117
+      },
+      "quarter | pnl/equity_at_period_start": {
+        "max": 0.7100498683515406,
+        "median": 0.35985428654146606,
+        "min": 0.0029875136691011597,
+        "n_pairs": 54,
+        "pairs_above_0_5": 16,
+        "periods": 117
+      }
+    },
+    "alignment_investigation_summary": {
+      "any_usable_variant_above_0_5": false,
+      "their_median_range": [
+        0.3111224139321022,
+        0.4359148072724458
+      ],
+      "variants_that_can_support_the_spectrum": [
+        "1 month | pnl/10000",
+        "1 month | pnl/equity_at_period_start",
+        "2 months | pnl/10000",
+        "2 months | pnl/equity_at_period_start",
+        "half-year | pnl/10000",
+        "half-year | pnl/equity_at_period_start",
+        "quarter | pnl/10000",
+        "quarter | pnl/equity_at_period_start"
+      ],
+      "variants_too_short_to_support_54_trials": {
+        "1 year | pnl/10000": 29,
+        "1 year | pnl/equity_at_period_start": 29,
+        "2 years | pnl/10000": 14,
+        "2 years | pnl/equity_at_period_start": 14
+      }
+    },
+    "all_above_0_5": false,
+    "by_hold_pair": {
+      "120 vs 480": {
+        "max": 0.5765485510267901,
+        "median": 0.32303437535382307,
+        "min": 0.07645008641383821,
+        "n": 18
+      },
+      "48 vs 120": {
+        "max": 0.7769182812105621,
+        "median": 0.48181659945291494,
+        "min": 0.20046129935744167,
+        "n": 18
+      },
+      "48 vs 480": {
+        "max": 0.6106368564220768,
+        "median": 0.19459021626597484,
+        "min": -0.019899302475605795,
+        "n": 18
+      }
+    },
+    "criterion": "two cells differing only in hold_bars must correlate > 0.5 on the period-return matrix",
+    "max": 0.7769182812105621,
+    "mechanism": {
+      "held_pairs": {
+        "120 vs 480 @ EURUSD 6/15": {
+          "entries_a": 1563,
+          "entries_b": 562,
+          "share_of_a": 0.18234165067178504,
+          "share_of_b": 0.5071174377224199,
+          "shared": 285
+        },
+        "120 vs 480 @ EURUSD 6/2": {
+          "entries_a": 4082,
+          "entries_b": 1875,
+          "share_of_a": 0.29225869671729543,
+          "share_of_b": 0.6362666666666666,
+          "shared": 1193
+        },
+        "120 vs 480 @ EURUSD 6/5": {
+          "entries_a": 2425,
+          "entries_b": 983,
+          "share_of_a": 0.15463917525773196,
+          "share_of_b": 0.3814852492370295,
+          "shared": 375
+        },
+        "120 vs 480 @ EURUSD 8/15": {
+          "entries_a": 1552,
+          "entries_b": 558,
+          "share_of_a": 0.19974226804123713,
+          "share_of_b": 0.5555555555555556,
+          "shared": 310
+        },
+        "120 vs 480 @ EURUSD 8/2": {
+          "entries_a": 3778,
+          "entries_b": 1790,
+          "share_of_a": 0.3028057173107464,
+          "share_of_b": 0.6391061452513966,
+          "shared": 1144
+        },
+        "120 vs 480 @ EURUSD 8/5": {
+          "entries_a": 2297,
+          "entries_b": 936,
+          "share_of_a": 0.173704832390074,
+          "share_of_b": 0.42628205128205127,
+          "shared": 399
+        },
+        "120 vs 480 @ GBPUSD 6/15": {
+          "entries_a": 1537,
+          "entries_b": 563,
+          "share_of_a": 0.1841249186727391,
+          "share_of_b": 0.5026642984014209,
+          "shared": 283
+        },
+        "120 vs 480 @ GBPUSD 6/2": {
+          "entries_a": 4081,
+          "entries_b": 1809,
+          "share_of_a": 0.27101200686106347,
+          "share_of_b": 0.611387506909895,
+          "shared": 1106
+        },
+        "120 vs 480 @ GBPUSD 6/5": {
+          "entries_a": 2399,
+          "entries_b": 938,
+          "share_of_a": 0.1638182576073364,
+          "share_of_b": 0.4189765458422175,
+          "shared": 393
+        },
+        "120 vs 480 @ GBPUSD 8/15": {
+          "entries_a": 1518,
+          "entries_b": 543,
+          "share_of_a": 0.20092226613965744,
+          "share_of_b": 0.5616942909760589,
+          "shared": 305
+        },
+        "120 vs 480 @ GBPUSD 8/2": {
+          "entries_a": 3653,
+          "entries_b": 1779,
+          "share_of_a": 0.3282233780454421,
+          "share_of_b": 0.6739741427768409,
+          "shared": 1199
+        },
+        "120 vs 480 @ GBPUSD 8/5": {
+          "entries_a": 2262,
+          "entries_b": 922,
+          "share_of_a": 0.1786030061892131,
+          "share_of_b": 0.43817787418655096,
+          "shared": 404
+        },
+        "120 vs 480 @ USDCHF 6/15": {
+          "entries_a": 1545,
+          "entries_b": 580,
+          "share_of_a": 0.19676375404530744,
+          "share_of_b": 0.5241379310344828,
+          "shared": 304
+        },
+        "120 vs 480 @ USDCHF 6/2": {
+          "entries_a": 4171,
+          "entries_b": 1910,
+          "share_of_a": 0.26947974106928796,
+          "share_of_b": 0.5884816753926702,
+          "shared": 1124
+        },
+        "120 vs 480 @ USDCHF 6/5": {
+          "entries_a": 2377,
+          "entries_b": 986,
+          "share_of_a": 0.15439629785443837,
+          "share_of_b": 0.372210953346856,
+          "shared": 367
+        },
+        "120 vs 480 @ USDCHF 8/15": {
+          "entries_a": 1539,
+          "entries_b": 571,
+          "share_of_a": 0.20987654320987653,
+          "share_of_b": 0.5656742556917689,
+          "shared": 323
+        },
+        "120 vs 480 @ USDCHF 8/2": {
+          "entries_a": 3873,
+          "entries_b": 1731,
+          "share_of_a": 0.2933126775109734,
+          "share_of_b": 0.6562680531484691,
+          "shared": 1136
+        },
+        "120 vs 480 @ USDCHF 8/5": {
+          "entries_a": 2291,
+          "entries_b": 933,
+          "share_of_a": 0.18725447402880838,
+          "share_of_b": 0.45980707395498394,
+          "shared": 429
+        },
+        "48 vs 120 @ EURUSD 6/15": {
+          "entries_a": 4266,
+          "entries_b": 1563,
+          "share_of_a": 0.32137834036568214,
+          "share_of_b": 0.8771593090211133,
+          "shared": 1371
+        },
+        "48 vs 120 @ EURUSD 6/2": {
+          "entries_a": 6464,
+          "entries_b": 4082,
+          "share_of_a": 0.510519801980198,
+          "share_of_b": 0.8084272415482606,
+          "shared": 3300
+        },
+        "48 vs 120 @ EURUSD 6/5": {
+          "entries_a": 4831,
+          "entries_b": 2425,
+          "share_of_a": 0.34713309873732145,
+          "share_of_b": 0.6915463917525774,
+          "shared": 1677
+        },
+        "48 vs 120 @ EURUSD 8/15": {
+          "entries_a": 3973,
+          "entries_b": 1552,
+          "share_of_a": 0.3546438459602316,
+          "share_of_b": 0.907860824742268,
+          "shared": 1409
+        },
+        "48 vs 120 @ EURUSD 8/2": {
+          "entries_a": 5676,
+          "entries_b": 3778,
+          "share_of_a": 0.5574348132487668,
+          "share_of_b": 0.8374801482265749,
+          "shared": 3164
+        },
+        "48 vs 120 @ EURUSD 8/5": {
+          "entries_a": 4391,
+          "entries_b": 2297,
+          "share_of_a": 0.37850148030061487,
+          "share_of_b": 0.7235524597300828,
+          "shared": 1662
+        },
+        "48 vs 120 @ GBPUSD 6/15": {
+          "entries_a": 4175,
+          "entries_b": 1537,
+          "share_of_a": 0.32550898203592815,
+          "share_of_b": 0.8841899804814574,
+          "shared": 1359
+        },
+        "48 vs 120 @ GBPUSD 6/2": {
+          "entries_a": 6361,
+          "entries_b": 4081,
+          "share_of_a": 0.5084106272598649,
+          "share_of_b": 0.7924528301886793,
+          "shared": 3234
+        },
+        "48 vs 120 @ GBPUSD 6/5": {
+          "entries_a": 4736,
+          "entries_b": 2399,
+          "share_of_a": 0.3530405405405405,
+          "share_of_b": 0.696957065443935,
+          "shared": 1672
+        },
+        "48 vs 120 @ GBPUSD 8/15": {
+          "entries_a": 3824,
+          "entries_b": 1518,
+          "share_of_a": 0.36427824267782427,
+          "share_of_b": 0.9176548089591567,
+          "shared": 1393
+        },
+        "48 vs 120 @ GBPUSD 8/2": {
+          "entries_a": 5460,
+          "entries_b": 3653,
+          "share_of_a": 0.5622710622710623,
+          "share_of_b": 0.8404051464549686,
+          "shared": 3070
+        },
+        "48 vs 120 @ GBPUSD 8/5": {
+          "entries_a": 4225,
+          "entries_b": 2262,
+          "share_of_a": 0.40615384615384614,
+          "share_of_b": 0.7586206896551724,
+          "shared": 1716
+        },
+        "48 vs 120 @ USDCHF 6/15": {
+          "entries_a": 4259,
+          "entries_b": 1545,
+          "share_of_a": 0.3296548485559991,
+          "share_of_b": 0.9087378640776699,
+          "shared": 1404
+        },
+        "48 vs 120 @ USDCHF 6/2": {
+          "entries_a": 6565,
+          "entries_b": 4171,
+          "share_of_a": 0.5064737242955065,
+          "share_of_b": 0.7971709422200911,
+          "shared": 3325
+        },
+        "48 vs 120 @ USDCHF 6/5": {
+          "entries_a": 4749,
+          "entries_b": 2377,
+          "share_of_a": 0.344914718888187,
+          "share_of_b": 0.6891039124947412,
+          "shared": 1638
+        },
+        "48 vs 120 @ USDCHF 8/15": {
+          "entries_a": 3950,
+          "entries_b": 1539,
+          "share_of_a": 0.3549367088607595,
+          "share_of_b": 0.9109811565951916,
+          "shared": 1402
+        },
+        "48 vs 120 @ USDCHF 8/2": {
+          "entries_a": 5740,
+          "entries_b": 3873,
+          "share_of_a": 0.5618466898954704,
+          "share_of_b": 0.8326878388845856,
+          "shared": 3225
+        },
+        "48 vs 120 @ USDCHF 8/5": {
+          "entries_a": 4375,
+          "entries_b": 2291,
+          "share_of_a": 0.3856,
+          "share_of_b": 0.7363596682671323,
+          "shared": 1687
+        },
+        "48 vs 480 @ EURUSD 6/15": {
+          "entries_a": 4266,
+          "entries_b": 562,
+          "share_of_a": 0.07430848570089077,
+          "share_of_b": 0.5640569395017794,
+          "shared": 317
+        },
+        "48 vs 480 @ EURUSD 6/2": {
+          "entries_a": 6464,
+          "entries_b": 1875,
+          "share_of_a": 0.20482673267326731,
+          "share_of_b": 0.7061333333333333,
+          "shared": 1324
+        },
+        "48 vs 480 @ EURUSD 6/5": {
+          "entries_a": 4831,
+          "entries_b": 983,
+          "share_of_a": 0.09811633202235562,
+          "share_of_b": 0.4821973550356053,
+          "shared": 474
+        },
+        "48 vs 480 @ EURUSD 8/15": {
+          "entries_a": 3973,
+          "entries_b": 558,
+          "share_of_a": 0.08985653158822049,
+          "share_of_b": 0.6397849462365591,
+          "shared": 357
+        },
+        "48 vs 480 @ EURUSD 8/2": {
+          "entries_a": 5676,
+          "entries_b": 1790,
+          "share_of_a": 0.22938689217758984,
+          "share_of_b": 0.7273743016759776,
+          "shared": 1302
+        },
+        "48 vs 480 @ EURUSD 8/5": {
+          "entries_a": 4391,
+          "entries_b": 936,
+          "share_of_a": 0.11022546117057617,
+          "share_of_b": 0.5170940170940171,
+          "shared": 484
+        },
+        "48 vs 480 @ GBPUSD 6/15": {
+          "entries_a": 4175,
+          "entries_b": 563,
+          "share_of_a": 0.07664670658682635,
+          "share_of_b": 0.5683836589698046,
+          "shared": 320
+        },
+        "48 vs 480 @ GBPUSD 6/2": {
+          "entries_a": 6361,
+          "entries_b": 1809,
+          "share_of_a": 0.1982392705549442,
+          "share_of_b": 0.6970702045328911,
+          "shared": 1261
+        },
+        "48 vs 480 @ GBPUSD 6/5": {
+          "entries_a": 4736,
+          "entries_b": 938,
+          "share_of_a": 0.10304054054054054,
+          "share_of_b": 0.5202558635394456,
+          "shared": 488
+        },
+        "48 vs 480 @ GBPUSD 8/15": {
+          "entries_a": 3824,
+          "entries_b": 543,
+          "share_of_a": 0.09021966527196652,
+          "share_of_b": 0.6353591160220995,
+          "shared": 345
+        },
+        "48 vs 480 @ GBPUSD 8/2": {
+          "entries_a": 5460,
+          "entries_b": 1779,
+          "share_of_a": 0.24285714285714285,
+          "share_of_b": 0.7453625632377741,
+          "shared": 1326
+        },
+        "48 vs 480 @ GBPUSD 8/5": {
+          "entries_a": 4225,
+          "entries_b": 922,
+          "share_of_a": 0.11644970414201183,
+          "share_of_b": 0.5336225596529284,
+          "shared": 492
+        },
+        "48 vs 480 @ USDCHF 6/15": {
+          "entries_a": 4259,
+          "entries_b": 580,
+          "share_of_a": 0.07795257102606246,
+          "share_of_b": 0.5724137931034483,
+          "shared": 332
+        },
+        "48 vs 480 @ USDCHF 6/2": {
+          "entries_a": 6565,
+          "entries_b": 1910,
+          "share_of_a": 0.19832444782939831,
+          "share_of_b": 0.6816753926701571,
+          "shared": 1302
+        },
+        "48 vs 480 @ USDCHF 6/5": {
+          "entries_a": 4749,
+          "entries_b": 986,
+          "share_of_a": 0.09454622025689619,
+          "share_of_b": 0.4553752535496957,
+          "shared": 449
+        },
+        "48 vs 480 @ USDCHF 8/15": {
+          "entries_a": 3950,
+          "entries_b": 571,
+          "share_of_a": 0.09088607594936708,
+          "share_of_b": 0.6287215411558669,
+          "shared": 359
+        },
+        "48 vs 480 @ USDCHF 8/2": {
+          "entries_a": 5740,
+          "entries_b": 1731,
+          "share_of_a": 0.21846689895470384,
+          "share_of_b": 0.7244367417677643,
+          "shared": 1254
+        },
+        "48 vs 480 @ USDCHF 8/5": {
+          "entries_a": 4375,
+          "entries_b": 933,
+          "share_of_a": 0.10834285714285714,
+          "share_of_b": 0.5080385852090032,
+          "shared": 474
+        }
+      },
+      "summary": {
+        "mean_entry_overlap_48_vs_480_share_of_the_48_cell": 0.13459402980253432,
+        "trade_count_ratio_hold480_over_hold48": {
+          "EURUSD": 0.13173933427097984,
+          "GBPUSD": 0.1348502994011976,
+          "USDCHF": 0.1361822023949284
+        },
+        "why": "run() holds ONE position at a time, so a 481-hour hold blocks ~20 days of new entries while a 49-hour hold blocks ~2. The two cells therefore do not trade the same signal set: the long-hold cell takes a small subset of the short-hold cell's entries and its realised P&L lands in different periods."
+      },
+      "trade_counts": {
+        "EURUSD": {
+          "48": 4266,
+          "120": 1563,
+          "480": 562
+        },
+        "GBPUSD": {
+          "48": 4175,
+          "120": 1537,
+          "480": 563
+        },
+        "USDCHF": {
+          "48": 4259,
+          "120": 1545,
+          "480": 580
+        }
+      }
+    },
+    "median": 0.3170012525517008,
+    "min": -0.019899302475605795,
+    "n_pairs": 54,
+    "pairs": {
+      "120 vs 480 @ EURUSD 6/15": 0.31817244735412564,
+      "120 vs 480 @ EURUSD 6/2": 0.3763456460982654,
+      "120 vs 480 @ EURUSD 6/5": 0.2952707506749841,
+      "120 vs 480 @ EURUSD 8/15": 0.07645008641383821,
+      "120 vs 480 @ EURUSD 8/2": 0.3990238789890404,
+      "120 vs 480 @ EURUSD 8/5": 0.29818245864880694,
+      "120 vs 480 @ GBPUSD 6/15": 0.2585437291957714,
+      "120 vs 480 @ GBPUSD 6/2": 0.250582770013332,
+      "120 vs 480 @ GBPUSD 6/5": 0.3314315320321778,
+      "120 vs 480 @ GBPUSD 8/15": 0.21144717680976577,
+      "120 vs 480 @ GBPUSD 8/2": 0.31583005774927597,
+      "120 vs 480 @ GBPUSD 8/5": 0.32789630335352055,
+      "120 vs 480 @ USDCHF 6/15": 0.5765485510267901,
+      "120 vs 480 @ USDCHF 6/2": 0.5754789333646542,
+      "120 vs 480 @ USDCHF 6/5": 0.5400967575537887,
+      "120 vs 480 @ USDCHF 8/15": 0.28939647591493967,
+      "120 vs 480 @ USDCHF 8/2": 0.35776628220697304,
+      "120 vs 480 @ USDCHF 8/5": 0.40957428395946205,
+      "48 vs 120 @ EURUSD 6/15": 0.24304558700339643,
+      "48 vs 120 @ EURUSD 6/2": 0.5492755093672755,
+      "48 vs 120 @ EURUSD 6/5": 0.41929690991270996,
+      "48 vs 120 @ EURUSD 8/15": 0.2862265438474462,
+      "48 vs 120 @ EURUSD 8/2": 0.5685715600126658,
+      "48 vs 120 @ EURUSD 8/5": 0.5258947249004186,
+      "48 vs 120 @ GBPUSD 6/15": 0.3893412350162532,
+      "48 vs 120 @ GBPUSD 6/2": 0.6360770221495331,
+      "48 vs 120 @ GBPUSD 6/5": 0.49915971364824224,
+      "48 vs 120 @ GBPUSD 8/15": 0.3894120450545724,
+      "48 vs 120 @ GBPUSD 8/2": 0.6762879355701478,
+      "48 vs 120 @ GBPUSD 8/5": 0.4033320244212384,
+      "48 vs 120 @ USDCHF 6/15": 0.6622632201007485,
+      "48 vs 120 @ USDCHF 6/2": 0.7769182812105621,
+      "48 vs 120 @ USDCHF 6/5": 0.20046129935744167,
+      "48 vs 120 @ USDCHF 8/15": 0.352867311983289,
+      "48 vs 120 @ USDCHF 8/2": 0.6821568001535048,
+      "48 vs 120 @ USDCHF 8/5": 0.46447348525758764,
+      "48 vs 480 @ EURUSD 6/15": 0.0907143246183131,
+      "48 vs 480 @ EURUSD 6/2": 0.2600827803526501,
+      "48 vs 480 @ EURUSD 6/5": 0.12169734793758492,
+      "48 vs 480 @ EURUSD 8/15": 0.10502294649997033,
+      "48 vs 480 @ EURUSD 8/2": 0.27565085912361975,
+      "48 vs 480 @ EURUSD 8/5": 0.24640339730230215,
+      "48 vs 480 @ GBPUSD 6/15": 0.06533333772061266,
+      "48 vs 480 @ GBPUSD 6/2": 0.19551182087195912,
+      "48 vs 480 @ GBPUSD 6/5": 0.2776042712434257,
+      "48 vs 480 @ GBPUSD 8/15": 0.06307396450848723,
+      "48 vs 480 @ GBPUSD 8/2": 0.21034128849561082,
+      "48 vs 480 @ GBPUSD 8/5": 0.0959458250017966,
+      "48 vs 480 @ USDCHF 6/15": 0.6106368564220768,
+      "48 vs 480 @ USDCHF 6/2": 0.5363130865979885,
+      "48 vs 480 @ USDCHF 6/5": -0.019899302475605795,
+      "48 vs 480 @ USDCHF 8/15": 0.19366861165999052,
+      "48 vs 480 @ USDCHF 8/2": 0.2937382031679038,
+      "48 vs 480 @ USDCHF 8/5": 0.07140980208286865
+    },
+    "verdict": "FAILED -- hold-only variants correlate 0.32 (median, range -0.02..0.78) on the requested monthly matrix, not > 0.5. Investigated and NOT an alignment defect (see alignment_investigation and mechanism). It does not invalidate the spectrum; it means the declared grid is LESS redundant than the brief assumed, so n_eff is if anything UNDERSTATED and the deflation below is conservative -- and the candidate still fails.",
+    "was_it_an_alignment_defect": false,
+    "why_it_is_not_an_alignment_defect": "The check was re-run at 1/2/3/6/12/24-period buckets under BOTH return conventions (pnl/10000 and pnl/equity_at_period_start) -- 12 variants. At every resolution that can actually support a 54-trial spectrum (T >= 54 periods) the hold-pair median correlation is 0.311 to 0.436, i.e. it never reaches 0.5. The 4 variants that do approach 0.5 have only 14/29 periods -- fewer than the 54 trials, so their correlation matrix is rank-deficient and they are not a usable alignment. No calendrical alignment therefore fixes the check. The cause is structural and measured above: hold_bars changes the number of trades by up to 7.6x because run() allows only ONE position at a time, so a long hold blocks entries a short hold would have taken. The brief's premise -- that cells differing only in hold_bars 'trade nearly the same signal' -- does not hold for this engine. Reported, not tuned away."
+  },
+  "n_eff": {
+    "method_a_participation_ratio": 14.898058034211884,
+    "method_b_spectral_entropy": 26.083754177095766,
+    "primary_monthly": {
+      "largest_eigenvalue": 10.005748783501723,
+      "largest_share_of_variance": 0.18529164413892082,
+      "mean_offdiagonal_correlation": 0.15761469311321033,
+      "method_a_participation_ratio": 14.898058034211884,
+      "method_b_spectral_entropy": 26.083754177095766,
+      "observations": 353,
+      "resolution": "monthly",
+      "smallest_eigenvalue": 0.06286989690425641,
+      "spectral_entropy_nats": 3.261312675207133,
+      "status": "MEASURED",
+      "sum_eigenvalues": 53.99999999999999,
+      "supplementary_average_correlation": 5.773191366630342,
+      "supplementary_kaiser_count": 13,
+      "supplementary_trials": 54,
+      "trials": 54
+    },
+    "secondary_yearly": {
+      "method_a_participation_ratio": 10.563117433819308,
+      "method_b_spectral_entropy": 14.732818205027856,
+      "observations": 30,
+      "reliable": false,
+      "resolution": "yearly",
+      "spectral_entropy_nats": 2.690077536344659,
+      "status": "MEASURED",
+      "sum_eigenvalues": 53.99999999999999,
+      "supplementary_kaiser_count": 13,
+      "supplementary_trials": 54,
+      "trials": 54,
+      "why_not_reliable": "T = 30 observations against N = 54 trials: the correlation matrix has rank <= 29, so at most 29 of the 54 eigenvalues are non-zero and the estimate is rank-deficient. Reported for completeness; NOT the number the verdict reads."
+    },
+    "supplementary_note": "the average-correlation form (5.77) assumes a single equicorrelation factor. This spectrum is not equicorrelated -- one factor carries 18.5% of the variance (lambda_1 = 10.01) over a broad remainder -- so that form is the most pessimistic of the four and is NOT the verdict's number. The Kaiser count (13) is the most optimistic. Both estimators the verdict reads (14.90, 26.08) sit between them.",
+    "which_the_verdict_reads": "both -- a reading that depended on the estimator would be a choice, not a measurement"
+  },
+  "not_measured": [
+    {
+      "missing_input": "sweep_session/cells.jsonl -- pruned from the scratch cache; the file no longer exists, so the 4,785 cells cannot be re-materialised",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "the 4,785 swept cells' own per-period return matrix"
+    },
+    {
+      "missing_input": "sweep_session/portfast.py -- pruned; the formula cannot be read",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "portfast.metrics' exact gross_bps_per_rt"
+    }
+  ],
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "question": "how many INDEPENDENT trials does the 4,785-cell search really amount to, and does the candidate's deflated Sharpe survive at that honest count?",
+  "trial_matrix": {
+    "engine": "tools/entry_controls.py::run, imported unmodified; compound=True, cost 0.178 bps",
+    "engine_reconstruction": "portfast.py (the pf the tools load) was pruned; the pf shim here supplies CONTRACT/BOUNDARY_COMMENT from respec/g4_session_break.py and _prep/ATR from respec/session_break._atr's exact semantics, verified below",
+    "instruments": [
+      "EURUSD",
+      "GBPUSD",
+      "USDCHF"
+    ],
+    "instruments_excluded": [],
+    "source_note": "the 4,785 swept cells' own matrix (sweep_session/cells.jsonl) was pruned from the scratch cache and no longer exists; this is the declared 18-cell grid per book instrument, measured fresh",
+    "trials": 54
+  },
+  "unit": "R29",
+  "validation": {
+    "by_instrument": {
+      "EURUSD": {
+        "atr_check": {
+          "bars_sampled": 12,
+          "identical": true,
+          "max_abs_diff": 8.612034696486859e-15,
+          "mismatches": 0,
+          "reference": "mql5bots.respec.session_break._atr(..., 14)",
+          "status": "MEASURED"
+        },
+        "bars_h1": 173019,
+        "cells": 18,
+        "seconds": 77.7,
+        "status": "MEASURED"
+      },
+      "GBPUSD": {
+        "atr_check": {
+          "bars_sampled": 12,
+          "identical": true,
+          "max_abs_diff": 3.4577375684907707e-15,
+          "mismatches": 0,
+          "reference": "mql5bots.respec.session_break._atr(..., 14)",
+          "status": "MEASURED"
+        },
+        "bars_h1": 170265,
+        "cells": 18,
+        "seconds": 78.0,
+        "status": "MEASURED"
+      },
+      "USDCHF": {
+        "atr_check": {
+          "bars_sampled": 12,
+          "identical": true,
+          "max_abs_diff": 1.246615657923833e-14,
+          "mismatches": 0,
+          "reference": "mql5bots.respec.session_break._atr(..., 14)",
+          "status": "MEASURED"
+        },
+        "bars_h1": 173435,
+        "cells": 18,
+        "seconds": 89.3,
+        "status": "MEASURED"
+      }
+    },
+    "trade_count_all_match_within_2": true,
+    "trade_count_at_R17s_best_cell": {
+      "EURUSD": {
+        "cell": "6|15|480",
+        "cell_is_R17s_best": true,
+        "delta": 1,
+        "matches_within_2": true,
+        "measured_trades": 562,
+        "recorded_trades": 561
+      },
+      "GBPUSD": {
+        "cell": "8|15|480",
+        "cell_is_R17s_best": true,
+        "delta": 0,
+        "matches_within_2": true,
+        "measured_trades": 543,
+        "recorded_trades": 543
+      },
+      "USDCHF": {
+        "cell": "8|2|480",
+        "cell_is_R17s_best": true,
+        "delta": 0,
+        "matches_within_2": true,
+        "measured_trades": 1731,
+        "recorded_trades": 1731
+      }
+    },
+    "validation_limits": "portfast.metrics' exact gross-bps formula is unavailable (the module was pruned) and the H1 history has grown 146 bars beyond the recorded 172,873, so the recorded 27.6661 bps cannot be reproduced to the last digit. What IS reproduced: the ATR exactly (bit-for-bit against respec/session_break._atr) and the TRADE COUNT at R17's own recorded best cell per instrument -- a check that depends on no metric definition. That is reported as measured, and the unreproducible part is stated as a LIMITATION rather than claimed as agreement."
+  },
+  "verdict": "AT THE EFFECTIVE TRIAL COUNT THE CANDIDATE STILL FAILS. The 4,785 raw cells are worth 14.90 independent trials by the participation ratio and 26.08 by the spectral entropy -- 321x and 183x compression. Even at that far smaller count the deflated Sharpe is Phi(z) = 0.4708 and 0.2369 against the 0.97 bar (it was 2.43e-07 at 4,785). Deflation by the honest count is a large improvement and still nowhere near acceptance: the candidate clears 0.97 only at n_trials <= 3, so no defensible effective-trial count rescues it. The fail is real, not an artefact of using 4,785. Caveat: this is at R6's trial-Sharpe variance, measured on the 4,785 cells; substituting the far smaller variance of the 54 reconstructed cells would pass, and that sensitivity is reported and labelled as NOT the gate reading.",
+  "verdict_detail": {
+    "clears_at_honest_count": false,
+    "clears_at_n_eff_a": false,
+    "clears_at_n_eff_b": false,
+    "compression_factor_a": 321.1828004033634,
+    "compression_factor_b": 183.4475193836064,
+    "max_n_trials_at_which_it_still_clears": 3,
+    "n_eff_a": 14.898058034211884,
+    "n_eff_b": 26.083754177095766,
+    "phi_at_n_eff_a": 0.47080872075027724,
+    "phi_at_n_eff_b": 0.2368945975739454,
+    "raw_cells": 4785.0
+  },
+  "wave": "WAVE_PARAMS"
+}

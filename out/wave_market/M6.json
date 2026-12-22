@@ -1,0 +1,233 @@
+{
+  "id": "M6",
+  "kind": "pricing",
+  "wave": "WAVE_MARKET",
+  "unit": "M6",
+  "title": "The pricing decision, read off the live band",
+  "interpreter": "/usr/bin/python3 (3.9.6)",
+  "owns": [
+    "docs/PRICING_DECISION.md",
+    "tools/pricing_model.py",
+    "out/wave_market/M6.json"
+  ],
+  "principle": "Price from the CATEGORY BAND the live listings establish, never from effort. The buyer compares within a category, not against our commit count.",
+  "band": {
+    "tier": "A -- volume utilities",
+    "range_usd": [
+      39,
+      149
+    ],
+    "modal_usd": [
+      99,
+      100
+    ],
+    "cleared_floor_usd": 49,
+    "minimum_paid_price_usd": 30,
+    "anchors": [
+      "Forex Trade Manager MT5 4.98 (686) $99",
+      "Trade Assistant MT5 4.43 (216) $100",
+      "Local Trade Copier EA MT5 4.94 (149) $50",
+      "Telegram to MT5 MultiChannel Copier 4.65 (20) $129.99"
+    ],
+    "tier_b_note": "Tier B enforcement guards run $59-$950 with a maximum of ~35 demo downloads; its two most expensive entries ($700, $950) have zero reviews -- asking prices, not cleared ones. Not an entry band."
+  },
+  "zero_review_rule": "A new listing has ZERO reviews. It cannot price at the top of the band on day one, because the top of the band is what the TOP-REVIEWED listings clear at. Every entry below is under the $99-$100 modal; the modal is earned toward, not opened at.",
+  "commission": {
+    "rate": 0.2,
+    "charged_on": "each sale (MQL5 Market rules, section VII.4)",
+    "minimum_price_of_paid_product_usd": 30,
+    "correction": "The '$30 minimum' in the brief is rule IV.13 -- the minimum PRICE of a paid product -- NOT a minimum commission. The commission is a flat 20%, so $100 nets $80, exactly as the brief states (100 -> 80). A 'max(20%, $30)' reading would give $70 at $100 and is wrong.",
+    "free_option": "a product may also be distributed at no cost (rule IV.12)"
+  },
+  "commission_table": [
+    {
+      "price_usd": 30.0,
+      "commission_usd": 6.0,
+      "net_usd": 24.0
+    },
+    {
+      "price_usd": 39.0,
+      "commission_usd": 7.8,
+      "net_usd": 31.2
+    },
+    {
+      "price_usd": 49.0,
+      "commission_usd": 9.8,
+      "net_usd": 39.2
+    },
+    {
+      "price_usd": 79.0,
+      "commission_usd": 15.8,
+      "net_usd": 63.2
+    },
+    {
+      "price_usd": 99.0,
+      "commission_usd": 19.8,
+      "net_usd": 79.2
+    },
+    {
+      "price_usd": 100.0,
+      "commission_usd": 20.0,
+      "net_usd": 80.0
+    },
+    {
+      "price_usd": 149.0,
+      "commission_usd": 29.8,
+      "net_usd": 119.2
+    },
+    {
+      "price_usd": 347.0,
+      "commission_usd": 69.4,
+      "net_usd": 277.6
+    }
+  ],
+  "products": [
+    {
+      "name": "Panel_Risk",
+      "role": "flagship",
+      "category": "risk management",
+      "category_volume_reviews": 686,
+      "nearest_comparators": [
+        "Forex Trade Manager $99 / 686 rev",
+        "Trade Assistant $100 / 216 rev",
+        "Local Trade Copier $50 / 149 rev"
+      ],
+      "band_usd": [
+        49,
+        99
+      ],
+      "entry_usd": 49,
+      "entry_reason": "Highest-volume category measured (686 reviews). The cleared band is $49-$99, floored by Local Trade Copier $50 / 149 rev and topped by the $99-$100 modal (Forex Trade Manager $99 / 686 rev, Trade Assistant $100 / 216 rev). A listing with zero reviews has no traction to justify the modal, so it enters at the cleared floor, $49 -- the bottom of the band that has transactions in it -- and earns upward.",
+      "moves_it_up": "Traction, measured by the marketplace: review count first, demo downloads the stronger signal where shown. The differentiator that shortens the climb is the enforcement-record artifact -- a tamper-evident record the guard FIRED, which no Tier A or Tier B listing carries.",
+      "ladder": [
+        {
+          "rule": "enter",
+          "price_usd": 49
+        },
+        {
+          "rule": "review base reaches the low tens",
+          "price_usd": 79
+        },
+        {
+          "rule": "review base approaches the smaller incumbent (Local Trade Copier 149)",
+          "price_usd": 99
+        }
+      ]
+    },
+    {
+      "name": "Panel_Journal",
+      "role": "acquisition surface",
+      "category": "journal / dashboard",
+      "category_volume_reviews": null,
+      "nearest_comparators": [
+        "the journal / dashboard band ~$50-$100 (the brief publishes no review count)"
+      ],
+      "band_usd": [
+        39,
+        99
+      ],
+      "entry_usd": 39,
+      "entry_reason": "The lowest-volume of the three categories (~$50-$100 band; the brief publishes no review count for its comparator). It is the acquisition surface, so it takes the Tier A floor, $39 -- the lowest paid point above the $30 minimum price -- to buy the trial that pulls a user toward the paid tiers.",
+      "moves_it_up": "Review count. A paid floor accrues reviews a $0 listing cannot ladder from; if the goal were pure acquisition the listing could instead be free (rule IV.12 allows it), at the cost of the ladder.",
+      "ladder": [
+        {
+          "rule": "enter",
+          "price_usd": 39
+        },
+        {
+          "rule": "review base reaches the low tens",
+          "price_usd": 49
+        },
+        {
+          "rule": "review base reaches the mid tens",
+          "price_usd": 79
+        }
+      ]
+    },
+    {
+      "name": "Panel_News",
+      "role": "defensive counterpart",
+      "category": "news / calendar",
+      "category_volume_reviews": 272,
+      "nearest_comparators": [
+        "News Trade EA $347 / 272 rev"
+      ],
+      "band_usd": [
+        79,
+        347
+      ],
+      "entry_usd": 79,
+      "entry_reason": "The category anchors high -- News Trade EA $347 / 272 rev -- but this is the harder sell: it BLOCKS around the release where the comparator TRADES it. Zero reviews plus a harder sell cap the entry below the $99-$100 modal: $79, above the cleared floor ($49) because the category anchors higher, below the modal because there is no traction to justify it, and well under the $347 anchor.",
+      "moves_it_up": "Review count and the honest-inversion copy (blocks vs trades). The climb is gated on reviews; the $347 anchor is a destination, not an opening price.",
+      "ladder": [
+        {
+          "rule": "enter",
+          "price_usd": 79
+        },
+        {
+          "rule": "review base reaches the low tens",
+          "price_usd": 99
+        },
+        {
+          "rule": "review base reaches the mid tens",
+          "price_usd": 149
+        },
+        {
+          "rule": "review base approaches the comparator (News Trade EA 272)",
+          "price_usd": 347
+        }
+      ]
+    },
+    {
+      "name": "System_A_and_System_B (governance chassis + verification report)",
+      "role": "tool / plumbing for EA authors",
+      "category": "utilities (developer tool)",
+      "category_volume_reviews": null,
+      "nearest_comparators": [
+        "the Tier A utility band $39-$149"
+      ],
+      "band_usd": [
+        39,
+        99
+      ],
+      "entry_usd": 39,
+      "entry_reason": "A tool/plumbing listing for the EA author (ICP C): the governance chassis and the one-command verification report. It is not a signal and carries no track record, so it enters at the Tier A floor, $39, the lowest paid point above the $30 minimum price, and earns up as its review base builds.",
+      "moves_it_up": "Review count among EA authors. It is the credibility layer that a later product listing would lean on, so its floor price is a deliberate acquisition point.",
+      "ladder": [
+        {
+          "rule": "enter",
+          "price_usd": 39
+        },
+        {
+          "rule": "review base reaches the low tens",
+          "price_usd": 49
+        },
+        {
+          "rule": "review base reaches the mid tens",
+          "price_usd": 99
+        }
+      ]
+    }
+  ],
+  "no_commercial_claim": "No customers, subscribers, revenue or AUM is claimed; a competitor's review count measures THEIR market, never our sales. The band is a pricing input, never a revenue forecast.",
+  "new_figures": [
+    {
+      "figure": "20% flat commission; $30 minimum PRICE of a paid product",
+      "source": "https://www.mql5.com/en/market/rules (sections VII.4 and IV.13), re-verified live",
+      "why": "the brief gives 20% and '$30 minimum'; the rules page shows the $30 is a minimum PRICE, not a minimum fee"
+    },
+    {
+      "figure": "the entry prices $49 / $39 / $79 / $39 and the ladder rungs",
+      "source": "this unit's decision, read off the measured band above",
+      "why": "one price per product, each below the $99-$100 modal because a new listing has zero reviews"
+    }
+  ],
+  "evidence_commands": [
+    "/usr/bin/python3 tools/pricing_model.py            # prints + writes out/wave_market/M6.json",
+    "/usr/bin/python3 -m pytest -p no:cacheprovider     # the mandatory green bar"
+  ],
+  "suite": {
+    "command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest -p no:cacheprovider",
+    "note": "the mandatory green bar; this unit re-ran it"
+  }
+}

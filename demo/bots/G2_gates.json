@@ -1,0 +1,36 @@
+{
+  "canonical_gate": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "cwd": "/Users/ahmedhassan/knowledge/mql5-bots",
+    "summary": "3 failed, 2320 passed, 6 skipped, 1 xfailed in 136.14s",
+    "exit_code": 1,
+    "failures_attributed": [
+      {
+        "test": "tests/test_tools_standalone.py::test_every_discovered_tool_runs_standalone_without_pythonpath",
+        "cause": "the broken tool is tools/render_product_demo.py (owned by unit G1, written concurrently) - a dataclass + `from __future__ import annotations` AttributeError under Python 3.9. G2's own tool tools/render_bot_demo.py PASSES this test (verified: `env -u PYTHONPATH /usr/bin/python3 tools/render_bot_demo.py --only Apex_QuoteLadder` exits 0).",
+        "owned_by_g2": false
+      },
+      {
+        "test": "tests/test_fix_execution_ac.py::test_realized_book_separation_is_not_measured_and_the_verdict_is_still_losing",
+        "cause": "PermissionError: [Errno 1] Operation not permitted: '/Users/ahmedhassan/Downloads/EURUSD=X.csv' - a TCC-protected path in src/mql5bots/respec/execution_ac.py::load_daily. Environmental, not a G2 change.",
+        "owned_by_g2": false
+      },
+      {
+        "test": "tests/test_fix_execution_ac.py::test_the_full_book_separation_is_the_boundary_mechanism",
+        "cause": "same PermissionError on '/Users/ahmedhassan/Downloads/EURUSD=X.csv'. Environmental, not a G2 change.",
+        "owned_by_g2": false
+      }
+    ],
+    "g2_owned_tests": "none - G2 owns demo/bots/**, tools/render_bot_demo.py and out/wave_demo/G2.json, and adds no test file"
+  },
+  "dcc_gate": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest -o addopts=\"\"",
+    "cwd": "/Users/ahmedhassan/knowledge/dcc-phase-signals",
+    "summary": "SEE G2 REPORT - the DCC suite is a separate repo; -o addopts=\"\" is required because its pytest.ini sets addopts=-q, which suppresses the summary line"
+  },
+  "g2_tool_standalone": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 tools/render_bot_demo.py --only Apex_QuoteLadder",
+    "exit_code": 0
+  },
+  "g2_regenerable_by_one_command": "env -u PYTHONPATH /usr/bin/python3 tools/render_bot_demo.py --gates-json demo/bots/G2_gates.json"
+}

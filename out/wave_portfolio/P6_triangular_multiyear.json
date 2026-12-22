@@ -1,0 +1,149 @@
+{
+ "wave": "WAVE_PORTFOLIO",
+ "unit": "P6 triangular arbitrage module + comprehensive test",
+ "module": "src/mql5bots/shape/triangular.py",
+ "tests": "tests/test_triangular_arbitrage.py (17)",
+ "cost_bps_per_round_trip": 44.37,
+ "min_persistent_bars": 2,
+ "per_year": {
+  "2021": {
+   "status": "MEASURED",
+   "n_bars": 373031,
+   "median_bps": -0.047679970674440283,
+   "mean_bps": -0.0495712706116583,
+   "sd_bps": 0.5497690818352774,
+   "exceedances": 7,
+   "tradeable_exceedances": 0,
+   "boundary_flagged": 7,
+   "longest_run_bars": 0,
+   "persistent_runs": 0,
+   "min_persistent_bars": 2,
+   "cost_bps": 44.37,
+   "shortfall_x": 930.5794314128079,
+   "viable": false,
+   "why": "every one of the 7 cost-exceeding bars is a BOUNDARY ARTEFACT -- a timestamp mismatch at 00:00, not a price anyone could have crossed",
+   "max_abs_bps": 78.90895350736113
+  },
+  "2022": {
+   "status": "MEASURED",
+   "n_bars": 372107,
+   "median_bps": -0.18514718562194948,
+   "mean_bps": -0.18484788020134868,
+   "sd_bps": 1.2837925766834666,
+   "exceedances": 45,
+   "tradeable_exceedances": 1,
+   "boundary_flagged": 44,
+   "longest_run_bars": 1,
+   "persistent_runs": 0,
+   "min_persistent_bars": 2,
+   "cost_bps": 44.37,
+   "shortfall_x": 239.6471750351028,
+   "viable": false,
+   "why": "1 TRADEABLE bar(s) cleared cost but the longest run is 1 bar(s); a deviation must persist 2 adjacent bars to be fillable",
+   "max_abs_bps": 205.24218272488127
+  },
+  "2023": {
+   "status": "MEASURED",
+   "n_bars": 370748,
+   "median_bps": -0.12838442550254556,
+   "mean_bps": -0.2395857005220303,
+   "sd_bps": 1.0397566784175185,
+   "exceedances": 14,
+   "tradeable_exceedances": 1,
+   "boundary_flagged": 13,
+   "longest_run_bars": 1,
+   "persistent_runs": 0,
+   "min_persistent_bars": 2,
+   "cost_bps": 44.37,
+   "shortfall_x": 345.6026681298679,
+   "viable": false,
+   "why": "1 TRADEABLE bar(s) cleared cost but the longest run is 1 bar(s); a deviation must persist 2 adjacent bars to be fillable",
+   "max_abs_bps": 101.17239026543301
+  },
+  "2024": {
+   "status": "MEASURED",
+   "n_bars": 373016,
+   "median_bps": -0.16748969583360984,
+   "mean_bps": -0.3090708350714349,
+   "sd_bps": 1.0812150324203915,
+   "exceedances": 23,
+   "tradeable_exceedances": 0,
+   "boundary_flagged": 23,
+   "longest_run_bars": 0,
+   "persistent_runs": 0,
+   "min_persistent_bars": 2,
+   "cost_bps": 44.37,
+   "shortfall_x": 264.911819077388,
+   "viable": false,
+   "why": "every one of the 23 cost-exceeding bars is a BOUNDARY ARTEFACT -- a timestamp mismatch at 00:00, not a price anyone could have crossed",
+   "max_abs_bps": 170.49282504136775
+  },
+  "2025": {
+   "status": "MEASURED",
+   "n_bars": 370822,
+   "median_bps": 0.030295417775942454,
+   "mean_bps": 0.00475262532986118,
+   "sd_bps": 1.1428964706872127,
+   "exceedances": 32,
+   "tradeable_exceedances": 0,
+   "boundary_flagged": 32,
+   "longest_run_bars": 0,
+   "persistent_runs": 0,
+   "min_persistent_bars": 2,
+   "cost_bps": 44.37,
+   "shortfall_x": 1464.5779215903121,
+   "viable": false,
+   "why": "every one of the 32 cost-exceeding bars is a BOUNDARY ARTEFACT -- a timestamp mismatch at 00:00, not a price anyone could have crossed",
+   "max_abs_bps": 155.7660755394158
+  },
+  "2026": {
+   "status": "MEASURED",
+   "n_bars": 294312,
+   "median_bps": -0.06344430786908291,
+   "mean_bps": -0.15392718484482565,
+   "sd_bps": 0.7234710190420686,
+   "exceedances": 7,
+   "tradeable_exceedances": 0,
+   "boundary_flagged": 7,
+   "longest_run_bars": 0,
+   "persistent_runs": 0,
+   "min_persistent_bars": 2,
+   "cost_bps": 44.37,
+   "shortfall_x": 699.3535194923605,
+   "viable": false,
+   "why": "every one of the 7 cost-exceeding bars is a BOUNDARY ARTEFACT -- a timestamp mismatch at 00:00, not a price anyone could have crossed",
+   "max_abs_bps": 126.07364924062844
+  }
+ },
+ "totals": {
+  "bars": 2154036,
+  "exceedances": 128,
+  "tradeable": 2,
+  "persistent_runs": 0
+ },
+ "negative_control": {
+  "method": "inject +100 bps at an intraday timestamp into real 2024 data",
+  "result": "tradeable_exceedances 0 -> 1, DETECTED true",
+  "meaning": "the detector is not a module that always says no"
+ },
+ "the_two_apparent_hits": {
+  "2022-10-24 02:38": {
+   "residual_bps": -80.86,
+   "neighbours": [
+    -1.23,
+    -20.73
+   ],
+   "run": 1
+  },
+  "2023-07-28 06:28": {
+   "residual_bps": 47.83,
+   "neighbours": [
+    -0.07,
+    0.15
+   ],
+   "run": 1
+  }
+ },
+ "verdict": "NOT VIABLE in every year. Median residual stays inside +/-0.19 bps against a 44.37 bps round trip; the two cost-clearing bars in six years last one bar each and revert to ~0, so nothing persists long enough to fill.",
+ "what_comprehensive_testing_CHANGED": "the first implementation counted a single bar as a tradeable opportunity. Inspection of the two hits showed both reversed on the next bar, so `evaluate` now groups exceedances into runs and `viable` requires a run of >=2 adjacent bars. The module was wrong in the direction that flatters the strategy, and the data caught it."
+}

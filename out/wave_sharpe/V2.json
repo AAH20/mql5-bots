@@ -1,0 +1,848 @@
+{
+ "baseline_before": {
+  "annualized_sharpe": 0.0814780942001064,
+  "buyhold_total_return": 7936.195022926422,
+  "candidate_id": "xs_lk252_ns10_rb21",
+  "cost_drag": 1.0116360000000042,
+  "deflated_sharpe_bar": 0.2598219681525721,
+  "gross_total_return": 1.9544404257284218,
+  "information_ratio": 0.08147809420010639,
+  "information_ratio_vs_buyhold": -0.9846751748325162,
+  "label": "FETCHED",
+  "measured_cost_bps": 22.185,
+  "n_observations": 9569,
+  "n_trials": 25,
+  "net_total_return": 0.0735420482901501,
+  "raw_kurtosis": 605.6798654955682,
+  "rebalances": 670,
+  "skew": 12.13308180402353,
+  "source": "out/wave_shape/S2.json",
+  "trial_sharpe_variance": 0.010562869681059992,
+  "turnover_total": 456.0,
+  "window": "1988-10-13..2026-10-12"
+ },
+ "benchmark_declaration": {
+  "both_reported": true,
+  "declared_at": "2026-10-18T00:45:00+00:00",
+  "declared_before_the_run": true,
+  "primary_benchmark": "cash",
+  "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+  "why_the_primary_is_cash": "the book is MARKET-NEUTRAL -- its weights sum to zero -- so it holds no net market exposure and the exposure-matched benchmark is cash. Measuring it against buy-and-hold of one leg would be a category error."
+ },
+ "both_benchmarks_reported": true,
+ "candidate": {
+  "annualized_sharpe": 0.1509774300458018,
+  "benchmarks_declared_at": "2026-10-18T00:45:00+00:00",
+  "buyhold_total_return": 7879.876133340856,
+  "cash_total_return": 0.0,
+  "cost_drag": 0.46573943788333616,
+  "deflated_sharpe_bar": 0.2529381991635644,
+  "deflated_sharpe_phi_z": 0.002237308691775548,
+  "execution_lag_sessions": 1,
+  "family": "cross_sectional_no_trade_band",
+  "gap_to_buyhold": -7879.297211484364,
+  "gap_to_cash": 0.5789218564915655,
+  "gross_total_return": 1.510272990480403,
+  "how_the_book_is_formed": "the top 10 equal long against the bottom 10 equal short, dollar-neutral, gross 1.0, on the SAME trailing 252-session ranking and the SAME 21-session cadence as S2; a scheduled rebalance trades a name back to target ONLY when the weight held has drifted past the declared band of 0.0050 (10% of one position)",
+  "hypothesis": "rebalance the S2 cross-sectional book only where a weight has drifted past a declared band: rank the 48 instruments of the corpus by their trailing 252-session return, hold the top 10 equal long against the bottom 10 equal short, dollar-neutral, and at each scheduled 21-session rebalance trade a name back to its equal-weight target ONLY when the weight actually held has drifted from target by more than 10% of one position (0.005 of gross exposure), executing one session late and charging the measured 22.185 bps on the traded notional; the exposure is market-neutral, so the primary benchmark is cash and the equal-weight buy-and-hold of the same universe is reported beside it",
+  "id": "xs_lk252_ns10_rb21_band10pct_of_position",
+  "information_ratio": 0.15097743004580177,
+  "information_ratio_vs_buyhold": -0.9394096484643437,
+  "max_abs_net_exposure": 0.34479157135983995,
+  "measured_cost_bps": 22.185,
+  "n_banded_total": 26017,
+  "n_observations": 9568,
+  "n_traded_total": 6143,
+  "n_trials": 26,
+  "n_trials_source": "registry.n_trials()",
+  "net_total_return": 0.5789218564915655,
+  "params": {
+   "band_basis": "absolute weight in gross-exposure units: trade a name only when |held weight - target weight| exceeds the threshold",
+   "band_threshold": 0.005000000000000001,
+   "lookback_sessions": 252,
+   "measured_cost_bps": 22.185,
+   "n_side": 10,
+   "rebalance_sessions": 21,
+   "universe_declared_symbols": 48,
+   "universe_symbols": 48
+  },
+  "pbo": 0.0,
+  "primary_benchmark": "cash",
+  "promoted": false,
+  "rebalanced_at": "the close of the session, one session after the ranking session",
+  "rebalances": 670,
+  "registered_at": "2026-10-18T04:40:00+00:00",
+  "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+  "source": "out/wave_sharpe/V2.json",
+  "status": "retired",
+  "trial_matrix": {
+   "axis": "the intersection of every variant's measured sessions",
+   "axis_first": "1997-03-06",
+   "axis_last": "2026-10-12",
+   "common_sessions": 7447,
+   "note": "every trial is read on the IDENTICAL sessions -- the intersection of the variants' own measured windows -- so no trial is compared on a different calendar period and none is padded. A variant whose book starts later SHORTENS the common span rather than being dropped, and the span each variant gave up is recorded.",
+   "trials_in_the_matrix": 13,
+   "variant_spans": {
+    "primary": {
+     "first": "1988-10-14",
+     "last": "2026-10-12"
+    },
+    "primary__no_trade_band": {
+     "first": "1988-10-14",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns10_rb21": {
+     "first": "1988-04-18",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns10_rb63": {
+     "first": "1988-06-16",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns12_rb21": {
+     "first": "1996-08-06",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns12_rb63": {
+     "first": "1996-09-05",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns8_rb21": {
+     "first": "1982-07-26",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns8_rb63": {
+     "first": "1982-09-23",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns10_rb63": {
+     "first": "1988-12-14",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns12_rb21": {
+     "first": "1997-02-04",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns12_rb63": {
+     "first": "1997-03-06",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns8_rb21": {
+     "first": "1983-01-21",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns8_rb63": {
+     "first": "1983-03-23",
+     "last": "2026-10-12"
+    }
+   }
+  },
+  "trial_sharpe_variance": 0.0097475548308597,
+  "turnover_total": 209.9343871459708,
+  "version": 1
+ },
+ "candidate_id": "xs_lk252_ns10_rb21_band10pct_of_position",
+ "control_no_band": {
+  "annualized_sharpe": 0.13983890226009862,
+  "buyhold_total_return": 7879.876133340856,
+  "cost_as_fraction_of_gross": 0.34707382657971264,
+  "cost_drag": 0.48215089137913253,
+  "gross_total_return": 1.3891882776945632,
+  "information_ratio": 0.13983890226009862,
+  "information_ratio_vs_buyhold": -0.9459096590622291,
+  "net_total_return": 0.4782911727019943,
+  "rebalances": 670,
+  "turnover_total": 217.33193210688898
+ },
+ "control_note": "the control is the SAME engine at band = 0: a full rebalance at every scheduled session. It isolates the band, because this engine buys and holds between rebalances while S2's held its weights fixed. The difference between the control and the candidate is the band and nothing else; the difference between S2 and the control is the drift accounting, and it is reported rather than netted off.",
+ "cost_decomposition": {
+  "after_the_band": {
+   "annualized_sharpe": 0.1509774300458018,
+   "buyhold_total_return": 7879.876133340856,
+   "cost_as_fraction_of_gross": 0.3083809621300246,
+   "cost_drag": 0.46573943788333616,
+   "gross_total_return": 1.510272990480403,
+   "information_ratio": 0.15097743004580177,
+   "information_ratio_vs_buyhold": -0.9394096484643437,
+   "net_total_return": 0.5789218564915655,
+   "rebalances": 670,
+   "turnover_total": 209.9343871459708
+  },
+  "before_s2": {
+   "annualized_sharpe": 0.0814780942001064,
+   "buyhold_total_return": 7936.195022926422,
+   "cost_as_fraction_of_gross": 0.5176090233719794,
+   "cost_drag": 1.0116360000000042,
+   "gross_total_return": 1.9544404257284218,
+   "information_ratio": 0.08147809420010639,
+   "information_ratio_vs_buyhold": -0.9846751748325162,
+   "net_total_return": 0.0735420482901501,
+   "rebalances": 670,
+   "turnover_total": 456.0
+  },
+  "before_s2_with_the_turnover_read_corrected": {
+   "annualized_sharpe": 0.19312265646915852,
+   "cost_as_fraction_of_gross": 0.20295722232217006,
+   "cost_drag": 0.3966678,
+   "gross_total_return": 1.9544404257284218,
+   "information_ratio": 0.1931226564691585,
+   "information_ratio_vs_buyhold": -0.9212490942015856,
+   "net_total_return": 0.9869750082061213,
+   "rebalances": 670,
+   "turnover_total": 178.8
+  },
+  "control_no_band": {
+   "annualized_sharpe": 0.13983890226009862,
+   "buyhold_total_return": 7879.876133340856,
+   "cost_as_fraction_of_gross": 0.34707382657971264,
+   "cost_drag": 0.48215089137913253,
+   "gross_total_return": 1.3891882776945632,
+   "information_ratio": 0.13983890226009862,
+   "information_ratio_vs_buyhold": -0.9459096590622291,
+   "net_total_return": 0.4782911727019943,
+   "rebalances": 670,
+   "turnover_total": 217.33193210688898
+  },
+  "label": {
+   "after_the_band": "MEASURED here, this engine at the declared threshold",
+   "before_s2": "FETCHED from out/wave_shape/S2.json",
+   "before_s2_with_the_turnover_read_corrected": "MEASURED here, S2's own engine with one read corrected",
+   "control_no_band": "MEASURED here, this engine at band = 0"
+  },
+  "the_drag_in_money_terms": "the cost drag is a return in gross-exposure units, not a currency amount: 1.0116 of gross means the book paid 1.0116 in cost for every 1.9544 of gross return"
+ },
+ "cost_sweep": {
+  "before_s2": {
+   "0.0": {
+    "annualized_sharpe": 0.26511061711816286,
+    "buyhold_total_return": 7936.195022926422,
+    "cost_as_fraction_of_gross": 0.0,
+    "cost_drag": 0.0,
+    "gross_total_return": 1.9544404257284218,
+    "information_ratio": 0.2651106171181628,
+    "information_ratio_vs_buyhold": -0.8801850525654475,
+    "net_total_return": 1.9544404257284218,
+    "rebalances": 670,
+    "turnover_total": 456.0
+   },
+   "22.185": {
+    "annualized_sharpe": 0.0814780942001064,
+    "buyhold_total_return": 7936.195022926422,
+    "cost_as_fraction_of_gross": 0.5176090233719794,
+    "cost_drag": 1.0116360000000042,
+    "gross_total_return": 1.9544404257284218,
+    "information_ratio": 0.08147809420010639,
+    "information_ratio_vs_buyhold": -0.9846751748325162,
+    "net_total_return": 0.0735420482901501,
+    "rebalances": 670,
+    "turnover_total": 456.0
+   },
+   "5.0": {
+    "annualized_sharpe": 0.22374563443585252,
+    "buyhold_total_return": 7936.195022926422,
+    "cost_as_fraction_of_gross": 0.11665743145638444,
+    "cost_drag": 0.22800000000000017,
+    "gross_total_return": 1.9544404257284218,
+    "information_ratio": 0.2237456344358525,
+    "information_ratio_vs_buyhold": -0.9038067777573282,
+    "net_total_return": 1.3521867260309461,
+    "rebalances": 670,
+    "turnover_total": 456.0
+   }
+  },
+  "candidate": {
+   "0.0": {
+    "annualized_sharpe": 0.2331589721913418,
+    "buyhold_total_return": 7879.876133340856,
+    "cost_as_fraction_of_gross": 0.0,
+    "cost_drag": 0.0,
+    "gross_total_return": 1.510272990480403,
+    "information_ratio": 0.23315897219134174,
+    "information_ratio_vs_buyhold": -0.8916163121020756,
+    "net_total_return": 1.510272990480403,
+    "rebalances": 670,
+    "turnover_total": 209.9343871459708
+   },
+   "22.185": {
+    "annualized_sharpe": 0.1509774300458018,
+    "buyhold_total_return": 7879.876133340856,
+    "cost_as_fraction_of_gross": 0.3083809621300246,
+    "cost_drag": 0.46573943788333616,
+    "gross_total_return": 1.510272990480403,
+    "information_ratio": 0.15097743004580177,
+    "information_ratio_vs_buyhold": -0.9394096484643437,
+    "net_total_return": 0.5789218564915655,
+    "rebalances": 670,
+    "turnover_total": 209.9343871459708
+   },
+   "5.0": {
+    "annualized_sharpe": 0.21464635441491403,
+    "buyhold_total_return": 7879.876133340856,
+    "cost_as_fraction_of_gross": 0.06950213255127893,
+    "cost_drag": 0.1049671935729854,
+    "gross_total_return": 1.510272990480403,
+    "information_ratio": 0.21464635441491398,
+    "information_ratio_vs_buyhold": -0.9024049135235064,
+    "net_total_return": 1.2613090752477194,
+    "rebalances": 670,
+    "turnover_total": 209.9343871459708
+   }
+  },
+  "control_no_band": {
+   "0.0": {
+    "annualized_sharpe": 0.22620157893775478,
+    "buyhold_total_return": 7879.876133340856,
+    "cost_as_fraction_of_gross": 0.0,
+    "cost_drag": 0.0,
+    "gross_total_return": 1.3891882776945632,
+    "information_ratio": 0.2262015789377547,
+    "information_ratio_vs_buyhold": -0.8964832739298699,
+    "net_total_return": 1.3891882776945632,
+    "rebalances": 670,
+    "turnover_total": 217.33193210688898
+   },
+   "22.185": {
+    "annualized_sharpe": 0.13983890226009862,
+    "buyhold_total_return": 7879.876133340856,
+    "cost_as_fraction_of_gross": 0.34707382657971264,
+    "cost_drag": 0.48215089137913253,
+    "gross_total_return": 1.3891882776945632,
+    "information_ratio": 0.13983890226009862,
+    "information_ratio_vs_buyhold": -0.9459096590622291,
+    "net_total_return": 0.4782911727019943,
+    "rebalances": 670,
+    "turnover_total": 217.33193210688898
+   },
+   "5.0": {
+    "annualized_sharpe": 0.20674687926296728,
+    "buyhold_total_return": 7879.876133340856,
+    "cost_as_fraction_of_gross": 0.07822263389220488,
+    "cost_drag": 0.10866596605344446,
+    "gross_total_return": 1.3891882776945632,
+    "information_ratio": 0.20674687926296728,
+    "information_ratio_vs_buyhold": -0.9076408861004635,
+    "net_total_return": 1.144290115070865,
+    "rebalances": 670,
+    "turnover_total": 217.33193210688898
+   }
+  },
+  "levels": [
+   0.0,
+   5.0,
+   22.185
+  ],
+  "note": "cost scales with turnover, so the curve is reported rather than one level. S2's own engine is swept at the same levels for the BEFORE side, and it carries the same turnover read as its record, so the BEFORE column of this curve is inflated by the same factor as the drag in the_before_figure_has_a_measured_defect. The candidate and the control are the same engine as each other, so their two columns are comparable to one another."
+ },
+ "declared_at": "2026-10-18T04:40:00+00:00",
+ "deliverable": "the no-trade band: ONE candidate, its threshold declared before the run, attacking the cost drag S2 recorded -- with the before/after cost decomposition, the Sharpe against the bar, the cost sweep at 0 / 5 / 22.185 bps, BOTH benchmarks on every reading, and the unchanged gate",
+ "detector": {
+  "addresses": [
+   "xs_lk252_ns10_rb21"
+  ],
+  "admitted": true,
+  "expressible_failures": [
+   "Apex_ExecutionAC",
+   "Apex_FadeExtreme",
+   "Apex_GoldTrend",
+   "Apex_QuoteLadder",
+   "Apex_SessionBreak",
+   "Apex_VolExpansion",
+   "yield_curve_regime"
+  ],
+  "kind": "admission",
+  "matched_failures": [
+   "xs_lk252_ns10_rb21"
+  ],
+  "reason": "ADMITTED: cause class 'deflated_sharpe_insufficient' in region 'cross_sectional_no_trade_band_10pct_of_position' carries a declared change anchored to xs_lk252_ns10_rb21.",
+  "region_declared_before_evaluation": true
+ },
+ "eliminated_regions": [
+  "cross_sectional_no_trade_band_10pct_of_position"
+ ],
+ "evaluated_at": "2026-10-18T05:06:21.952513+00:00",
+ "evidence_boundary": "MEASURED HERE: the no-trade band on the 48-symbol DCC long-history corpus, the same-engine no-band control, the before/after cost decomposition, the Sharpe against the bar, the cost sweep at 0 / 5 / 22.185 bps, both benchmarks, and the deflated Sharpe and PBO wired from signalterm. NOT MEASURED HERE: no fleet bot was re-run, no MQL5 was compiled, no live or paper trading was performed, and no candidate is promoted.",
+ "evidence_labels": {
+  "FETCHED": [
+   "out/wave_shape/S2.json -- the BEFORE gross, cost drag, net, Sharpe, bar and turnover",
+   "out/wave_alpha/A2.json -- the measured 22.185 bps cost (via S2)"
+  ],
+  "INFERRED": [
+   "that the band is the term that moved the cost drag is read from the control and the candidate being measured by one engine",
+   "the SIZE of the inflation in S2's recorded turnover is MEASURED on S2's own schedule and targets; that it is an unintended read rather than a declared convention is read from the record's own docstring, which declares the sum|w_new - w_old| traded notional"
+  ],
+  "UNVERIFIED": []
+ },
+ "family": "cross_sectional_no_trade_band",
+ "findings_for_the_wave": {
+  "a_band_needs_drift": "in S2's own fixed-weight convention the held weight between rebalances IS the last target, so the target moves in whole position sizes and a band below one position skips nothing -- the band reading of S2's own turnover is identical to the corrected one. A no-trade band only bites on a book that is bought and held between rebalances.",
+  "the_band_does_not_clear_the_benchmark": "the information ratio against the equal-weight buy-and-hold of the same universe stays negative on every reading -- S2's recorded one, the control and the candidate -- so the book does not beat holding its own basket, and the band does not change that.",
+  "the_bar_binds_before_the_cost": "MEASURED, and it is the sharpest reading in this record: at ZERO cost the candidate's raw Sharpe is below the bar. Removing the cost drag entirely does not clear the bar, so the binding constraint on this book is its own raw Sharpe rather than the drag the brief names. The exact figures are in cost_sweep.candidate at the 0.0 level and in sharpe_against_the_bar.",
+  "the_before_figure_has_a_measured_defect": "S2's recorded turnover is a full gross-1.0 rebuild per rebalance holding a book, not the traded notional its docstring declares, so the cost drag the brief targets is overstated. Measured on S2's own engine and schedule; the corrected drag is in cost_decomposition.before_s2_with_the_turnover_read_corrected.",
+  "the_gap": "the candidate's raw Sharpe is below the bar the brief states AND below the bar at the registry's derived n_trials, so the gap does not close; the candidate is retired on the same gate condition S2 failed.",
+  "the_two_engines_are_not_the_same_quantity": "S2's gross is computed as the fixed-weight combination of the held names' returns, which implies the book is reset to target every session at zero cost; this unit's engine buys and holds between scheduled rebalances. The two gross figures are therefore not the same quantity and are NOT netted off each other. The consequence is stated rather than left to be discovered: with the turnover read corrected, S2's OWN gross series carries a Sharpe above this candidate's, so on the Sharpe this candidate does not beat the corrected baseline either. The like-for-like comparison is the candidate against the same engine's no-band control, and that is where the band's effect is read."
+ },
+ "gate_evidence": {
+  "buyhold_total_return": 7879.876133340856,
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": true,
+   "positive_net_at_measured_cost": true
+  },
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.no_trade_band",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": 0.002237308691775548,
+  "gate_passed": false,
+  "information_ratio": 0.15097743004580177,
+  "measured_cost_bps": 22.185,
+  "net_total_return": 0.5789218564915655,
+  "not_measured": [],
+  "pbo": 0.0,
+  "record": "out/wave_sharpe/V2.json",
+  "window": "1988-10-13..2026-10-12"
+ },
+ "gate_evidence_secondary_benchmark": {
+  "buyhold_total_return": 7879.876133340856,
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": false,
+   "positive_net_at_measured_cost": true
+  },
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.no_trade_band",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": 0.002237308691775548,
+  "gate_passed": false,
+  "information_ratio": -0.9394096484643437,
+  "measured_cost_bps": 22.185,
+  "net_total_return": 0.5789218564915655,
+  "not_measured": [],
+  "pbo": 0.0,
+  "record": "out/wave_sharpe/V2.json",
+  "window": "1988-10-13..2026-10-12"
+ },
+ "generated_at": "2026-10-18T05:06:21.963032+00:00",
+ "held_out": {
+  "cpcv_note": null,
+  "cpcv_paths": 28,
+  "definition": "the FIXED rule's chronological holdout: the second half of the measured series, which chose nothing; plus the information ratio inside each purged fold. The rule is pre-registered, so there is no parameter to re-fit.",
+  "embargo_sessions": 1,
+  "in_sample_annualized": 0.05088510153093284,
+  "n_observations": 9568,
+  "n_splits": 6,
+  "out_of_sample_annualized": -0.02524936322828719,
+  "purge_sessions": 21,
+  "purged_folds": [
+   {
+    "annualized_return": 0.14472541774503722,
+    "fold": 0,
+    "information_ratio": 0.7407351048980442,
+    "n_test": 1595
+   },
+   {
+    "annualized_return": 0.08891492486642583,
+    "fold": 1,
+    "information_ratio": 0.6113451357988293,
+    "n_test": 1595
+   },
+   {
+    "annualized_return": -0.0683758181451275,
+    "fold": 2,
+    "information_ratio": -0.46846875490744505,
+    "n_test": 1595
+   },
+   {
+    "annualized_return": -0.0969918579655139,
+    "fold": 3,
+    "information_ratio": -0.95715750848588,
+    "n_test": 1595
+   },
+   {
+    "annualized_return": -0.03988829974195729,
+    "fold": 4,
+    "information_ratio": -0.34121100122075565,
+    "n_test": 1594
+   },
+   {
+    "annualized_return": 0.06757156928971941,
+    "fold": 5,
+    "information_ratio": 0.4877154073945374,
+    "n_test": 1594
+   }
+  ],
+  "walk_forward_efficiency": -0.49620345579812214
+ },
+ "iron_rules_upheld": {
+  "a_failed_candidate_is_retired_with_its_reason_and_its_region_eliminated": true,
+  "both_benchmarks_reported_on_every_candidate": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true,
+  "none_is_not_measured_never_zero": true,
+  "one_candidate_no_variants": true,
+  "the_14_bots_stay_withheld": true,
+  "the_benchmark_is_declared_before_the_run": true,
+  "the_cost_sweep_is_reported_at_every_level": true,
+  "the_gate_is_unchanged_no_raw_return_promotion": true,
+  "the_threshold_is_declared_before_the_run": true
+ },
+ "measurement": {
+  "annualized_sharpe": 0.1509774300458018,
+  "axis_first": "1970-01-02",
+  "axis_last": "2026-10-12",
+  "band": 0.005000000000000001,
+  "band_basis": "absolute weight in gross-exposure units: trade a name only when |held weight - target weight| exceeds the threshold",
+  "band_is_a_full_rebalance": false,
+  "book_formed": true,
+  "buyhold_total_return": 7879.876133340856,
+  "cash_total_return": 0.0,
+  "cost_bps_per_change": 22.185,
+  "cost_drag": 0.46573943788333616,
+  "first_book_date": "1988-10-13",
+  "gross_total_return": 1.510272990480403,
+  "information_ratio": 0.15097743004580177,
+  "information_ratio_vs_buyhold": -0.9394096484643437,
+  "lookback_sessions": 252,
+  "max_abs_net_exposure": 0.34479157135983995,
+  "n_axis": 14316,
+  "n_banded_total": 26017,
+  "n_observations": 9568,
+  "n_ranked_max": 48,
+  "n_ranked_min": 2,
+  "n_side": 10,
+  "n_traded_total": 6143,
+  "n_unmeasured_sessions": 1,
+  "net_total_return": 0.5789218564915655,
+  "primary_benchmark": "cash",
+  "raw_kurtosis": 630.4335587084385,
+  "rebalance_sessions": 21,
+  "rebalances": 670,
+  "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+  "skew": 12.434531270946383,
+  "turnover_total": 209.9343871459708,
+  "unmeasured_sessions": [
+   "1988-10-13"
+  ],
+  "window": "1988-10-13..2026-10-12"
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It records the declared band, what the before/after cost decomposition measured, what the Sharpe against the bar measured, and what the unchanged gate said. Nothing is promoted and no bot is named as passing.",
+ "parameter_region": {
+  "centre": {
+   "band_pct_of_position": 10.0,
+   "lookback_sessions": 252.0,
+   "n_side": 10.0,
+   "rebalance_sessions": 21.0
+  },
+  "declared_at": "2026-10-18T04:40:00+00:00",
+  "declared_before_evaluation": true,
+  "digest": "423b36506ff6914ba46e7a92db9f5e0487ff8881af7cf210f4882cb863f01bc9",
+  "half_width": {
+   "band_pct_of_position": 5.0,
+   "lookback_sessions": 63.0,
+   "n_side": 2.0,
+   "rebalance_sessions": 0.0
+  },
+  "name": "cross_sectional_no_trade_band_10pct_of_position"
+ },
+ "pbo_sensitivity": {
+  "alternative_first_rows_truncation": 0.95,
+  "declared_alignment_intersection": 0.0,
+  "note": "the PBO is a property of the trial matrix and its alignment changes the reading, so both are reported and neither is hidden.",
+  "which_one_the_gate_reads": "declared_alignment_intersection"
+ },
+ "promoted": [],
+ "refusals_measured": [
+  {
+   "candidate_id": "control_repeat_of_the_bands_own_ground",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "xs_lk252_ns10_rb21",
+    "xs_lk252_ns10_rb21_band10pct_of_position"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'deflated_sharpe_insufficient' and parameter region 'cross_sectional_no_trade_band_10pct_of_position' match retired failure(s) xs_lk252_ns10_rb21, xs_lk252_ns10_rb21_band10pct_of_position, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "refused": true,
+   "what_was_attempted": "a repeat of the ground this candidate occupies, with no declared change"
+  }
+ ],
+ "registry": {
+  "candidates_this_unit_adds": 1,
+  "declared_family_size": 12,
+  "n_trials": 26,
+  "n_trials_before_this_unit": 25,
+  "n_trials_source": "registry.n_trials()",
+  "note": "n_trials is DERIVED from the registry. This unit adds exactly ONE candidate, so the bar it faces is the one at S2's family plus one."
+ },
+ "reproduce": {
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.no_trade_band",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_no_trade_band.py -ra"
+ },
+ "sharpe_against_the_bar": {
+  "does_it_close_the_gap": "the raw Sharpe of 0.1510 is BELOW the bar of 0.2529 at n_trials = 26, so the gap does NOT close: a construction that only lowers the cost drag does not reach the bar this book's own search size sets",
+  "does_it_close_the_gap_at_zero_cost": false,
+  "n_trials": 26,
+  "n_trials_the_brief_states": 25,
+  "note": "the bar is a function of the family size, so adding this candidate moves it. Both the bar the brief states and the bar at the registry's own derived n_trials are reported; the gate reads the derived one. The zero-cost row is reported because it separates the two ways a candidate can miss the bar: an edge that cost eats, and an edge that was never there at this breadth.",
+  "raw_sharpe": 0.1509774300458018,
+  "raw_sharpe_at_zero_cost": 0.2331589721913418,
+  "raw_sharpe_over_bar": 0.5968945400301957,
+  "the_bar_at_the_registrys_n_trials": 0.2529381991635644,
+  "the_bar_recomputed_from_s2s_own_nuisance_parameters": 0.2598219681525721,
+  "the_bar_the_brief_states": 0.2598219681525721
+ },
+ "sources": {
+  "before": {
+   "record": "out/wave_shape/S2.json",
+   "sha256_12": "9a5ef89ae416"
+  },
+  "corpus": {
+   "bars": 392321,
+   "dir": "~/knowledge/dcc-phase-signals/data/long_history",
+   "sessions": 14316,
+   "symbols": 48
+  },
+  "cost": {
+   "record": "out/wave_alpha/A2.json",
+   "sha256_12": "d8797378e501",
+   "value": 22.185
+  },
+  "statistics": {
+   "cpcv": "signalterm.backtest.validate.cpcv",
+   "deflated_sharpe": "signalterm.backtest.metrics.deflated",
+   "information_ratio": "signalterm.backtest.metrics.benchmark",
+   "note": "wired, not rebuilt -- the adapter pattern the sibling module dccsignals/validation.py uses, reached through the S2 adapters",
+   "pbo": "signalterm.backtest.metrics.pbo",
+   "purged_kfold": "signalterm.backtest.validate.purged_kfold"
+  }
+ },
+ "tdd": {
+  "green": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_no_trade_band.py -ra",
+  "green_result": "52 passed",
+  "iron_law": "the test file was written FIRST; the module was created as a STUB so the first run failed with ASSERTIONS about the missing behaviour, never an import error",
+  "red": "tests/test_no_trade_band.py against the stub -> 34 failed, 11 passed, 0 collection errors (assertion failures, not ImportError)"
+ },
+ "the_before_figure_has_a_measured_defect": {
+  "label": "MEASURED here: S2's own engine with ONE read corrected",
+  "the_minimal_demonstration": {
+   "reading": "the engine charges one full gross-1.0 rebuild per rebalance holding a book, so the turnover total is the count of those rebalances. The traded notional is the single build.",
+   "rebalance_sessions": 2,
+   "rebalances": 3,
+   "the_traded_notional_after_the_build_is": 0.0,
+   "turnover_total_as_recorded": 3.0,
+   "turnover_total_with_the_previous_weights_held": 1.0,
+   "what_it_is": "a FIXTURE panel whose ranking never changes: AAA > BBB > CCC > DDD on every session, so the target book is identical at every rebalance"
+  },
+  "what_the_brief_states": "cost drag 1.0116, 52% of the gross went to cost, charged on the traded notional sum|w_new - w_old|",
+  "what_this_does_and_does_not_do": "it MEASURES S2's own engine with the turnover read corrected, so the size of the drag the brief targets can be seen for what it is. It does NOT modify out/wave_shape/S2.json, it does NOT re-specify S2, and it does NOT promote anything: the unit that owns that record owns its correction. The corrected figures are reported BESIDE the recorded ones and neither is hidden.",
+  "what_was_measured": {
+   "annualized_sharpe_as_recorded": 0.0814780942001064,
+   "annualized_sharpe_with_the_previous_weights_held": 0.19312265646915852,
+   "cost_drag_as_recorded": 1.0116360000000042,
+   "cost_drag_with_the_previous_weights_held": 0.3966678,
+   "gross_total_return": 1.9544404257284218,
+   "information_ratio_as_recorded": 0.08147809420010639,
+   "information_ratio_vs_buyhold_with_the_previous_weights_held": -0.9212490942015856,
+   "information_ratio_with_the_previous_weights_held": 0.1931226564691585,
+   "label": "MEASURED here: S2's own engine, one read corrected",
+   "mechanism": "S2's book loop reads ``weights[i - 1]`` while it writes ``weights`` only at the rebalance indices, and it holds the book between rebalances in a SECOND pass that runs after the first. At a rebalance whose predecessor is not itself a rebalance -- every cadence above one session, which includes the declared 21 -- that predecessor slot has not been written yet, so the weight the turnover is measured against is ZERO and what is charged is a FULL gross-1.0 rebuild rather than the traded notional. The turnover total is therefore (gross exposure) x (the number of rebalances that hold a book), and the cost drag is that total at the measured rate.",
+   "net_total_return_as_recorded": 0.0735420482901501,
+   "net_total_return_with_the_band_applied": 0.9869750082061213,
+   "net_total_return_with_the_previous_weights_held": 0.9869750082061213,
+   "note": "the band reading is reported because in S2's own convention there is NO drift: the held weight between rebalances is the last target, so the target moves in whole position sizes and a band below one position skips nothing. A band needs a book that is bought and held between rebalances, which is what this unit's engine is.",
+   "rebalances": 670,
+   "rebalances_holding_a_book": 456,
+   "source": "out/wave_shape/S2.json",
+   "the_band_is_inert_without_drift": true,
+   "turnover_overstatement_factor": 2.5503355704697985,
+   "turnover_total_as_recorded": 456.0,
+   "turnover_total_with_the_band_applied_to_the_target_move": 178.8,
+   "turnover_total_with_the_previous_weights_held": 178.8
+  },
+  "why_it_matters_to_this_unit": "the brief's target is the cost drag, and the drag as recorded is not the traded notional the record's own docstring declares. A construction aimed at a figure that is inflated by the accounting is aimed at the accounting, so the size of the inflation is measured here before anything is concluded from the drag."
+ },
+ "the_construction": {
+  "as_fraction_of_a_position": 0.1,
+  "basis": "absolute weight in gross-exposure units: trade a name only when |held weight - target weight| exceeds the threshold",
+  "declared_at": "2026-10-18T04:40:00+00:00",
+  "declared_before_evaluation": true,
+  "note": "ONE declared threshold. It is a rebalancing tolerance -- a stated fraction of one position size -- not a value chosen after a reading was seen.",
+  "position_size": 0.05,
+  "threshold": 0.005000000000000001
+ },
+ "trial_family": [
+  {
+   "annualized_sharpe": 0.13983890226009862,
+   "band": 0.0,
+   "cost_drag": 0.48215089137913253,
+   "information_ratio": 0.13983890226009862,
+   "is_the_declared_candidate": true,
+   "lookback_sessions": 252,
+   "n_side": 10,
+   "name": "primary",
+   "net_total_return": 0.4782911727019943,
+   "rebalance_sessions": 21,
+   "rebalances": 670
+  },
+  {
+   "annualized_sharpe": 0.08914193847682873,
+   "band": 0.0,
+   "cost_drag": 0.7614178771487231,
+   "information_ratio": 0.08914193847682873,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 126,
+   "n_side": 8,
+   "name": "xs_lk126_ns8_rb21",
+   "net_total_return": 0.09272956348015349,
+   "rebalance_sessions": 21,
+   "rebalances": 676
+  },
+  {
+   "annualized_sharpe": 0.18800383008542573,
+   "band": 0.0,
+   "cost_drag": 0.43960329545567145,
+   "information_ratio": 0.1880038300854257,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 126,
+   "n_side": 8,
+   "name": "xs_lk126_ns8_rb63",
+   "net_total_return": 1.2593286557476455,
+   "rebalance_sessions": 63,
+   "rebalances": 226
+  },
+  {
+   "annualized_sharpe": 0.05523758072206076,
+   "band": 0.0,
+   "cost_drag": 0.6343599268747051,
+   "information_ratio": 0.05523758072206075,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 126,
+   "n_side": 10,
+   "name": "xs_lk126_ns10_rb21",
+   "net_total_return": -0.08328874314918966,
+   "rebalance_sessions": 21,
+   "rebalances": 676
+  },
+  {
+   "annualized_sharpe": 0.2166237122959664,
+   "band": 0.0,
+   "cost_drag": 0.36583084536470456,
+   "information_ratio": 0.21662371229596636,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 126,
+   "n_side": 10,
+   "name": "xs_lk126_ns10_rb63",
+   "net_total_return": 1.3087913852770967,
+   "rebalance_sessions": 63,
+   "rebalances": 226
+  },
+  {
+   "annualized_sharpe": -0.1290784171602079,
+   "band": 0.0,
+   "cost_drag": 0.4903611977772388,
+   "information_ratio": -0.12907841716020788,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 126,
+   "n_side": 12,
+   "name": "xs_lk126_ns12_rb21",
+   "net_total_return": -0.5097247752799132,
+   "rebalance_sessions": 21,
+   "rebalances": 676
+  },
+  {
+   "annualized_sharpe": 0.10865602689908553,
+   "band": 0.0,
+   "cost_drag": 0.2835353722096314,
+   "information_ratio": 0.1086560268990855,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 126,
+   "n_side": 12,
+   "name": "xs_lk126_ns12_rb63",
+   "net_total_return": 0.1905214669882298,
+   "rebalance_sessions": 63,
+   "rebalances": 226
+  },
+  {
+   "annualized_sharpe": 0.12804538560635725,
+   "band": 0.0,
+   "cost_drag": 0.5741095997292626,
+   "information_ratio": 0.12804538560635725,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 252,
+   "n_side": 8,
+   "name": "xs_lk252_ns8_rb21",
+   "net_total_return": 0.44950117107415766,
+   "rebalance_sessions": 21,
+   "rebalances": 670
+  },
+  {
+   "annualized_sharpe": 0.06335022447208076,
+   "band": 0.0,
+   "cost_drag": 0.33328835484540936,
+   "information_ratio": 0.06335022447208075,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 252,
+   "n_side": 8,
+   "name": "xs_lk252_ns8_rb63",
+   "net_total_return": -0.04825572167285408,
+   "rebalance_sessions": 63,
+   "rebalances": 224
+  },
+  {
+   "annualized_sharpe": 0.12534520240277844,
+   "band": 0.0,
+   "cost_drag": 0.28004454859645156,
+   "information_ratio": 0.1253452024027784,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 252,
+   "n_side": 10,
+   "name": "xs_lk252_ns10_rb63",
+   "net_total_return": 0.36083916333476274,
+   "rebalance_sessions": 63,
+   "rebalances": 224
+  },
+  {
+   "annualized_sharpe": -0.0978002277582427,
+   "band": 0.0,
+   "cost_drag": 0.37424153225964873,
+   "information_ratio": -0.0978002277582427,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 252,
+   "n_side": 12,
+   "name": "xs_lk252_ns12_rb21",
+   "net_total_return": -0.44158811414314747,
+   "rebalance_sessions": 21,
+   "rebalances": 670
+  },
+  {
+   "annualized_sharpe": -0.05271822399042712,
+   "band": 0.0,
+   "cost_drag": 0.2168311973815941,
+   "information_ratio": -0.0527182239904271,
+   "is_the_declared_candidate": false,
+   "lookback_sessions": 252,
+   "n_side": 12,
+   "name": "xs_lk252_ns12_rb63",
+   "net_total_return": -0.3499069726370657,
+   "rebalance_sessions": 63,
+   "rebalances": 224
+  }
+ ],
+ "trial_family_note": "every variant in this table is measured with NO band (band = 0), so the table is the comparison set the deflated Sharpe and the PBO are corrected for. The DECLARED CANDIDATE is the 'primary' row's own target book at the declared band of 0.0050, and it is reported in full under 'candidate' and in the trial matrix as 'primary__no_trade_band'.",
+ "unit": "V2",
+ "verdict": {
+  "failed_conditions": [
+   "deflated_sharpe_ge_0.97"
+  ],
+  "gate_passed": false,
+  "not_measured": [],
+  "reason": "failed the gate: deflated_sharpe_ge_0.97",
+  "status": "retired",
+  "the_answer_to_the_brief": "THE BEFORE FIGURE FIRST, because the brief's target is derived from it: S2's recorded turnover is 456.0000 over 670 rebalances, which is (gross exposure) x (the rebalances holding a book) -- a full gross-1.0 rebuild charged at every one of them. With the previous weight read as the weight actually held, the traded notional is 178.8000 (a factor of 2.5503 lower) and the cost drag is 0.3967 rather than 1.0116. The defect and its minimal demonstration are in the record; S2's record is not modified here.; THE COST DRAG: S2 recorded 1.0116 on gross 1.9544; the same engine with no band measures 0.4822; with the declared band it measures 0.4657. Against the no-band control the drag moved by +0.0164, and against S2's own record by +0.5459 -- both figures are in the record's cost_decomposition and neither is netted off the other; THE SHARPE: the raw Sharpe is 0.1510 against the bar the brief states (0.2598 at n_trials = 25) and against the bar at this registry's derived n_trials = 26 (0.2529). Lowering the cost drag is not the test: a construction that only lowers it and still sits below the bar has not closed the gap, and that is what these three numbers are here to show.; THE BENCHMARKS: the book is market-neutral, so the declared primary benchmark is cash and the ratio the gate reads is the one against cash (0.1510); against the HARDER benchmark, equal-weight buy-and-hold of the same universe, it is -0.9394, and the gap to buy-and-hold is -7879.2972 return units against a buy-and-hold total of 7879.8761 -- a COMPOUNDED 38-year figure, so the gap in return units is dominated by that compounding and the information ratio, not the gap, is the comparable statistic; the book clears the friendlier benchmark and does NOT clear buy-and-hold -- it is reported exactly that way; the unchanged gate says gate_passed = False, and under the second benchmark gate_passed = False; THE COST SWEEP: at 0.0000 bps the net is 1.5103 and the Sharpe is 0.2332; at 5.0000 bps the net is 1.2613 and the Sharpe is 0.2146; at 22.1850 bps the net is 0.5789 and the Sharpe is 0.1510; THE SHARPEST READING OF THE GAP: at ZERO cost the candidate's raw Sharpe is 0.2332 against the bar of 0.2529 -- so removing the cost drag entirely does not reach the bar either. The binding constraint on this book is its own raw Sharpe, not the drag the brief names, and that is the finding rather than a reason to keep pulling the cost lever."
+ },
+ "wave": "WAVE_SHARPE",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

@@ -1,0 +1,110 @@
+{
+  "builder_validation": {
+    "measured_trades_on_eurusd": 561,
+    "required_trades_on_eurusd": 561,
+    "validated": true
+  },
+  "caveats": [
+    "out-of-sample in INSTRUMENT, not in TIME: the same 1999-2026 window is used where it exists",
+    "the vector was still selected by a 4,785-cell EURUSD search; the deflation finding applies to the family, not to each instrument separately",
+    "an instrument with a shorter history is compared on its own window and its own buy-and-hold"
+  ],
+  "frozen_param_hash": "becb483fc80564f580c8a24081822eb419097ab1cff899d1b719a4e8d8322885",
+  "frozen_vector": {
+    "atr_mult": 15.0,
+    "hold_bars": 480,
+    "mirrored_target": false,
+    "open_hour": 6,
+    "range_bars": 3,
+    "session_gate": "signal",
+    "session_hours": 16
+  },
+  "not_measured_rule": "None where an instrument cannot be built or measured; never 0",
+  "question": "does the frozen vector replicate on instruments it was never fitted to?",
+  "rows": [
+    {
+      "bars_h1": 173019,
+      "boundary_carried": 28,
+      "buy_and_hold_pct": -1.3002987172728853,
+      "first_year": 1997,
+      "gross_bps_per_rt": 27.666073437672043,
+      "gross_usd": 6493.692142857161,
+      "last_year": 2026,
+      "loo_bps": null,
+      "realised_only_bps": 24.9042112682937,
+      "split_h1_bps": 27.26591172350868,
+      "split_h2_bps": 27.893793137283986,
+      "status": "MEASURED",
+      "symbol": "EURUSD",
+      "t_stat": 3.7066157197900895,
+      "trades": 561,
+      "win_rate": null,
+      "years_positive": null
+    },
+    {
+      "bars_h1": 170265,
+      "boundary_carried": 28,
+      "buy_and_hold_pct": -15.985557299843013,
+      "first_year": 1995,
+      "gross_bps_per_rt": 3.5052529184302363,
+      "gross_usd": 834.1050000000081,
+      "last_year": 2026,
+      "loo_bps": null,
+      "realised_only_bps": 2.2978569141451572,
+      "split_h1_bps": 8.023723614644982,
+      "split_h2_bps": 0.5366330704585791,
+      "status": "MEASURED",
+      "symbol": "GBPUSD",
+      "t_stat": 0.4668468601325226,
+      "trades": 563,
+      "win_rate": null,
+      "years_positive": null
+    },
+    {
+      "bars_h1": 173056,
+      "first_year": 1996,
+      "last_year": 2026,
+      "status": "NOT MEASURED",
+      "symbol": "GBPJPY",
+      "why": "the port produced zero trades: POINT=1e-5 and CONTRACT=1e5 are EURUSD-calibrated, so risk sizing floors below MIN_LOT on this instrument. This says the PORT cannot express the rule here, not that the rule loses"
+    },
+    {
+      "bars_h1": 166217,
+      "first_year": 1996,
+      "last_year": 2026,
+      "status": "NOT MEASURED",
+      "symbol": "USDJPY",
+      "why": "the port produced zero trades: POINT=1e-5 and CONTRACT=1e5 are EURUSD-calibrated, so risk sizing floors below MIN_LOT on this instrument. This says the PORT cannot express the rule here, not that the rule loses"
+    },
+    {
+      "bars_h1": 134816,
+      "first_year": 2004,
+      "last_year": 2026,
+      "status": "NOT MEASURED",
+      "symbol": "XAUUSD",
+      "why": "the port produced zero trades: POINT=1e-5 and CONTRACT=1e5 are EURUSD-calibrated, so risk sizing floors below MIN_LOT on this instrument. This says the PORT cannot express the rule here, not that the rule loses"
+    },
+    {
+      "bars_h1": 65834,
+      "first_year": 2012,
+      "last_year": 2026,
+      "status": "NOT MEASURED",
+      "symbol": "US500",
+      "why": "the port produced zero trades: POINT=1e-5 and CONTRACT=1e5 are EURUSD-calibrated, so risk sizing floors below MIN_LOT on this instrument. This says the PORT cannot express the rule here, not that the rule loses"
+    }
+  ],
+  "summary": {
+    "instruments_expressible": 1,
+    "instruments_the_port_cannot_express": [
+      "GBPJPY",
+      "USDJPY",
+      "XAUUSD",
+      "US500"
+    ],
+    "positive_gross": 1,
+    "positive_realised_only": 1,
+    "verdict": "1 of 1 REPLICATION-EXPRESSIBLE instruments are gross-positive and 1 are positive after excluding year-end marks. 4 instruments are NOT MEASURED because the port's EURUSD-calibrated POINT/CONTRACT constants floor the size below MIN_LOT and the rule never fires -- those are not evidence about the instruments"
+  },
+  "unit": "R13",
+  "wave": "WAVE_PARAMS"
+}

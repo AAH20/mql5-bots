@@ -1,0 +1,3323 @@
+{
+  "comparisons": {
+    "calmar_b3_w3": {
+      "adds_value_by_the_rule": false,
+      "book_years": 25,
+      "cagr_delta": -0.937031898611429,
+      "calmar": 0.4500697469056931,
+      "calmar_ratio": 0.6565872813264957,
+      "max_drawdown_delta_pct": 0.781612872931503,
+      "paired_annual_difference": {
+        "mean": -0.009933893240095427,
+        "n": 25,
+        "se": 0.010746688969340435,
+        "t": -0.9243678000206521
+      },
+      "sharpe": 0.6054462856014361,
+      "sharpe_delta": -0.0428239038156375,
+      "static_calmar": 0.6854682685848291,
+      "static_sharpe": 0.6482701894170736,
+      "total_return_delta_pct": -50.97456761469651
+    },
+    "hysteresis10_b3_w3": {
+      "adds_value_by_the_rule": false,
+      "book_years": 25,
+      "cagr_delta": -0.059945502108527116,
+      "calmar": 0.3476412176994684,
+      "calmar_ratio": 0.5071587316757705,
+      "max_drawdown_delta_pct": 5.148023643357969,
+      "paired_annual_difference": {
+        "mean": -0.0006900985702835117,
+        "n": 25,
+        "se": 0.008493207712550285,
+        "t": -0.08125299576316301
+      },
+      "sharpe": 0.6631550778882082,
+      "sharpe_delta": 0.01488488847113456,
+      "static_calmar": 0.6854682685848291,
+      "static_sharpe": 0.6482701894170736,
+      "total_return_delta_pct": -3.6032944322563196
+    },
+    "sharpe_b3_w3": {
+      "adds_value_by_the_rule": false,
+      "book_years": 25,
+      "cagr_delta": -0.33182801745139656,
+      "calmar": 0.5642034839560672,
+      "calmar_ratio": 0.8230920522708997,
+      "max_drawdown_delta_pct": 0.5886163738362704,
+      "paired_annual_difference": {
+        "mean": -0.003591135587674357,
+        "n": 25,
+        "se": 0.007942072657184279,
+        "t": -0.45216604565130364
+      },
+      "sharpe": 0.6542628379818088,
+      "sharpe_delta": 0.005992648564735248,
+      "static_calmar": 0.6854682685848291,
+      "static_sharpe": 0.6482701894170736,
+      "total_return_delta_pct": -19.332398301512825
+    },
+    "top3_b3_w3": {
+      "adds_value_by_the_rule": false,
+      "book_years": 25,
+      "cagr_delta": 0.03259302947467013,
+      "calmar": 0.634217049653446,
+      "calmar_ratio": 0.925231814103966,
+      "max_drawdown_delta_pct": 0.4938287409425035,
+      "paired_annual_difference": {
+        "mean": -0.0005250600264477243,
+        "n": 25,
+        "se": 0.007294162313610625,
+        "t": -0.07198359508232803
+      },
+      "sharpe": 0.9392311674913462,
+      "sharpe_delta": 0.29096097807427257,
+      "static_calmar": 0.6854682685848291,
+      "static_sharpe": 0.6482701894170736,
+      "total_return_delta_pct": 1.9802228343317836
+    },
+    "tr_b1_w3": {
+      "adds_value_by_the_rule": false,
+      "book_years": 25,
+      "cagr_delta": 0.13272190224800084,
+      "calmar": 0.5528349157093443,
+      "calmar_ratio": 0.8065069399210695,
+      "max_drawdown_delta_pct": 1.5536147794841915,
+      "paired_annual_difference": {
+        "mean": 0.0011080594947730736,
+        "n": 25,
+        "se": 0.00946748012125711,
+        "t": 0.11703848126231327
+      },
+      "sharpe": 0.7222486937359669,
+      "sharpe_delta": 0.0739785043188933,
+      "static_calmar": 0.6854682685848291,
+      "static_sharpe": 0.6482701894170736,
+      "total_return_delta_pct": 8.157832128364362
+    }
+  },
+  "cost_bps_round_trip": 0.178,
+  "declared": {
+    "designs": {
+      "calmar_b3_w3": "select the cell by trailing Calmar (geometric CAGR / max drawdown of the window) instead of cumulative return",
+      "hysteresis10_b3_w3": "total-return selection but switch only when the challenger's trailing cumulative value is >= incumbent * 1.10; first block has no incumbent",
+      "sharpe_b3_w3": "select the cell by trailing annual Sharpe (mean/sd of the window's yearly returns) instead of cumulative return",
+      "top3_b3_w3": "hold the equal-weighted top-3 cells by trailing cumulative return instead of the single best cell",
+      "tr_b1_w3": "re-select every year instead of every 3 years; same trailing 3-year window and criterion",
+      "tr_b3_w3": "R25's adaptive policy, re-run as a reproduction check (block 3, warm 3, argmax cumulative return)"
+    },
+    "hysteresis_margin": 0.1,
+    "new_adaptive_variants": [
+      "tr_b1_w3",
+      "sharpe_b3_w3",
+      "calmar_b3_w3",
+      "hysteresis10_b3_w3",
+      "top3_b3_w3"
+    ],
+    "note": "the five new designs and the two reproduction policies were fixed before the sweep was run; all are reported including any that lose",
+    "policies": [
+      "static",
+      "tr_b3_w3",
+      "tr_b1_w3",
+      "sharpe_b3_w3",
+      "calmar_b3_w3",
+      "hysteresis10_b3_w3",
+      "top3_b3_w3"
+    ],
+    "top_k": 3,
+    "value_added_rule": "sharpe >= static sharpe + 0.10 AND calmar >= 0.95 * static calmar (R25's rule, unchanged)"
+  },
+  "grid": {
+    "atr_mults": [
+      2,
+      5,
+      15
+    ],
+    "cells_per_instrument": 18,
+    "hold_bars": [
+      48,
+      120,
+      480
+    ],
+    "open_hours": [
+      6,
+      8
+    ]
+  },
+  "n_trials_declared": {
+    "cells_per_instrument": 18,
+    "instruments": 3,
+    "new_adaptive_designs": 5,
+    "reproduction_policies": 2
+  },
+  "no_performance_claim": "a policy passing the value-added rule is one first reading on 25 annual returns under a declared 5-design multiplicity; the paired annual difference and its SE are recorded beside it and no edge is certified",
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "oos_window": [
+    2002,
+    2026
+  ],
+  "policies": {
+    "calmar_b3_w3": {
+      "adaptation_behaviour": {
+        "EURUSD": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 9
+        },
+        "GBPUSD": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 8
+        },
+        "USDCHF": {
+          "blocks": 9,
+          "changed_blocks": 6,
+          "distinct_choices": 7
+        }
+      },
+      "book": {
+        "cagr_pct": 2.815922306137364,
+        "calmar": 0.4500697469056931,
+        "max_drawdown_pct": 6.256635389286469,
+        "sharpe": 0.6054462856014361,
+        "total_return_pct": 100.220892210737,
+        "vol_pct": 4.827440725082912,
+        "years": 25
+      },
+      "chosen": {
+        "EURUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                480
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                480
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                15,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                15,
+                48
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "GBPUSD": [
+          {
+            "cells": [
+              [
+                8,
+                15,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                8,
+                15,
+                48
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                6,
+                15,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                6,
+                15,
+                120
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "USDCHF": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                8,
+                15,
+                48
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                15,
+                48
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ]
+      },
+      "instruments": {
+        "EURUSD": {
+          "cagr_pct": 2.433950319488898,
+          "calmar": 0.15091224409917678,
+          "max_drawdown_pct": 16.128249460589494,
+          "sharpe": 0.40285213317752794,
+          "total_return_pct": 82.43074652485419,
+          "vol_pct": 6.535876454355548,
+          "years": 25
+        },
+        "GBPUSD": {
+          "cagr_pct": 2.6994306336476814,
+          "calmar": 0.3188003463777889,
+          "max_drawdown_pct": 8.467464556794324,
+          "sharpe": 0.570150317546385,
+          "total_return_pct": 94.6260178342105,
+          "vol_pct": 4.933157034413911,
+          "years": 25
+        },
+        "USDCHF": {
+          "cagr_pct": 2.9587197257905373,
+          "calmar": 0.1503489877921524,
+          "max_drawdown_pct": 19.6790132693196,
+          "sharpe": 0.3708322215787024,
+          "total_return_pct": 107.28999391521637,
+          "vol_pct": 8.959942402640712,
+          "years": 25
+        }
+      },
+      "what_changed": "select the cell by trailing Calmar (geometric CAGR / max drawdown of the window) instead of cumulative return"
+    },
+    "hysteresis10_b3_w3": {
+      "adaptation_behaviour": {
+        "EURUSD": {
+          "blocks": 9,
+          "changed_blocks": 6,
+          "distinct_choices": 6
+        },
+        "GBPUSD": {
+          "blocks": 9,
+          "changed_blocks": 6,
+          "distinct_choices": 6
+        },
+        "USDCHF": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 6
+        }
+      },
+      "book": {
+        "cagr_pct": 3.693008702640266,
+        "calmar": 0.3476412176994684,
+        "max_drawdown_pct": 10.623046159712935,
+        "sharpe": 0.6631550778882082,
+        "total_return_pct": 147.5921653931772,
+        "vol_pct": 5.801260747629044,
+        "years": 25
+      },
+      "chosen": {
+        "EURUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "GBPUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                15,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "USDCHF": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ]
+      },
+      "instruments": {
+        "EURUSD": {
+          "cagr_pct": 4.319387566578969,
+          "calmar": 0.2227009925396386,
+          "max_drawdown_pct": 19.39545718823036,
+          "sharpe": 0.5746056391843718,
+          "total_return_pct": 187.8231480752186,
+          "vol_pct": 8.032181411319037,
+          "years": 25
+        },
+        "GBPUSD": {
+          "cagr_pct": 4.176539143538949,
+          "calmar": 0.2295859083542784,
+          "max_drawdown_pct": 18.191618002504107,
+          "sharpe": 0.5111916940682293,
+          "total_return_pct": 178.13019493674383,
+          "vol_pct": 8.851270697360262,
+          "years": 25
+        },
+        "USDCHF": {
+          "cagr_pct": 1.9534894345188514,
+          "calmar": 0.09218148239641509,
+          "max_drawdown_pct": 21.19177717405445,
+          "sharpe": 0.23779335818200464,
+          "total_return_pct": 62.20056421027533,
+          "vol_pct": 10.098573782104415,
+          "years": 25
+        }
+      },
+      "what_changed": "total-return selection but switch only when the challenger's trailing cumulative value is >= incumbent * 1.10; first block has no incumbent"
+    },
+    "sharpe_b3_w3": {
+      "adaptation_behaviour": {
+        "EURUSD": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 8
+        },
+        "GBPUSD": {
+          "blocks": 9,
+          "changed_blocks": 7,
+          "distinct_choices": 6
+        },
+        "USDCHF": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 7
+        }
+      },
+      "book": {
+        "cagr_pct": 3.4211261872973964,
+        "calmar": 0.5642034839560672,
+        "max_drawdown_pct": 6.063638890191236,
+        "sharpe": 0.6542628379818088,
+        "total_return_pct": 131.8630615239207,
+        "vol_pct": 5.436701604781593,
+        "years": 25
+      },
+      "chosen": {
+        "EURUSD": [
+          {
+            "cells": [
+              [
+                8,
+                5,
+                480
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                15,
+                480
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                8,
+                15,
+                480
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                6,
+                15,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "GBPUSD": [
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                480
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                480
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                15,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "USDCHF": [
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                15,
+                48
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                480
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ]
+      },
+      "instruments": {
+        "EURUSD": {
+          "cagr_pct": 3.445508636923611,
+          "calmar": 0.38985323223611845,
+          "max_drawdown_pct": 8.837963500163582,
+          "sharpe": 0.5271165361832472,
+          "total_return_pct": 133.23352919693926,
+          "vol_pct": 6.940395043137706,
+          "years": 25
+        },
+        "GBPUSD": {
+          "cagr_pct": 4.051411669467164,
+          "calmar": 0.3856906702650179,
+          "max_drawdown_pct": 10.50430301226456,
+          "sharpe": 0.44915531143283083,
+          "total_return_pct": 169.89784499378757,
+          "vol_pct": 9.964251692093724,
+          "years": 25
+        },
+        "USDCHF": {
+          "cagr_pct": 2.19060178722581,
+          "calmar": 0.13330724350611486,
+          "max_drawdown_pct": 16.43272885711815,
+          "sharpe": 0.2965319378784721,
+          "total_return_pct": 71.89922416501568,
+          "vol_pct": 8.556251697293419,
+          "years": 25
+        }
+      },
+      "what_changed": "select the cell by trailing annual Sharpe (mean/sd of the window's yearly returns) instead of cumulative return"
+    },
+    "static": {
+      "adaptation_behaviour": {
+        "EURUSD": {
+          "blocks": 1,
+          "changed_blocks": 0,
+          "distinct_choices": 1
+        },
+        "GBPUSD": {
+          "blocks": 1,
+          "changed_blocks": 0,
+          "distinct_choices": 1
+        },
+        "USDCHF": {
+          "blocks": 1,
+          "changed_blocks": 0,
+          "distinct_choices": 1
+        }
+      },
+      "book": {
+        "cagr_pct": 3.752954204748793,
+        "calmar": 0.6854682685848291,
+        "max_drawdown_pct": 5.475022516354966,
+        "sharpe": 0.6482701894170736,
+        "total_return_pct": 151.19545982543352,
+        "vol_pct": 6.0409154144408586,
+        "years": 25
+      },
+      "chosen": {
+        "EURUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2002,
+            "to": 2026
+          }
+        ],
+        "GBPUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2026
+          }
+        ],
+        "USDCHF": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2026
+          }
+        ]
+      },
+      "instruments": {
+        "EURUSD": {
+          "cagr_pct": 2.0781681088060777,
+          "calmar": 0.11373877131356327,
+          "max_drawdown_pct": 18.2714133870572,
+          "sharpe": 0.27178321239134734,
+          "total_return_pct": 67.23288820657733,
+          "vol_pct": 8.967616557599294,
+          "years": 25
+        },
+        "GBPUSD": {
+          "cagr_pct": 4.761135806509986,
+          "calmar": 0.301698375702238,
+          "max_drawdown_pct": 15.781111832067008,
+          "sharpe": 0.5680231664894461,
+          "total_return_pct": 219.89316333413308,
+          "vol_pct": 9.013701652584723,
+          "years": 25
+        },
+        "USDCHF": {
+          "cagr_pct": 3.793419308735113,
+          "calmar": 0.2280728268470291,
+          "max_drawdown_pct": 16.632491301909457,
+          "sharpe": 0.446757770523085,
+          "total_return_pct": 153.65620065531078,
+          "vol_pct": 9.381363742142716,
+          "years": 25
+        }
+      },
+      "what_changed": "frozen vector: best cell on 1999-2001 by cumulative return"
+    },
+    "top3_b3_w3": {
+      "adaptation_behaviour": {
+        "EURUSD": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 9
+        },
+        "GBPUSD": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 9
+        },
+        "USDCHF": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 9
+        }
+      },
+      "book": {
+        "cagr_pct": 3.785547234223463,
+        "calmar": 0.634217049653446,
+        "max_drawdown_pct": 5.9688512572974695,
+        "sharpe": 0.9392311674913462,
+        "total_return_pct": 153.1756826597653,
+        "vol_pct": 4.113619214369738,
+        "years": 25
+      },
+      "chosen": {
+        "EURUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ],
+              [
+                8,
+                2,
+                120
+              ],
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ],
+              [
+                8,
+                5,
+                48
+              ],
+              [
+                6,
+                5,
+                480
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ],
+              [
+                8,
+                5,
+                48
+              ],
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ],
+              [
+                6,
+                2,
+                120
+              ],
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ],
+              [
+                6,
+                2,
+                120
+              ],
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ],
+              [
+                8,
+                5,
+                120
+              ],
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ],
+              [
+                6,
+                2,
+                48
+              ],
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ],
+              [
+                6,
+                5,
+                48
+              ],
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ],
+              [
+                8,
+                5,
+                48
+              ],
+              [
+                8,
+                5,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "GBPUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ],
+              [
+                6,
+                2,
+                120
+              ],
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ],
+              [
+                8,
+                5,
+                48
+              ],
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ],
+              [
+                8,
+                5,
+                120
+              ],
+              [
+                6,
+                2,
+                480
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ],
+              [
+                6,
+                2,
+                48
+              ],
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ],
+              [
+                8,
+                5,
+                120
+              ],
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ],
+              [
+                8,
+                2,
+                120
+              ],
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ],
+              [
+                6,
+                2,
+                120
+              ],
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ],
+              [
+                6,
+                2,
+                480
+              ],
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                15,
+                480
+              ],
+              [
+                6,
+                15,
+                120
+              ],
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "USDCHF": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ],
+              [
+                8,
+                2,
+                480
+              ],
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ],
+              [
+                8,
+                5,
+                48
+              ],
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ],
+              [
+                8,
+                5,
+                120
+              ],
+              [
+                8,
+                5,
+                480
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ],
+              [
+                6,
+                2,
+                480
+              ],
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ],
+              [
+                6,
+                5,
+                120
+              ],
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ],
+              [
+                6,
+                5,
+                48
+              ],
+              [
+                8,
+                5,
+                480
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ],
+              [
+                8,
+                5,
+                120
+              ],
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ],
+              [
+                6,
+                5,
+                48
+              ],
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ],
+              [
+                6,
+                5,
+                480
+              ],
+              [
+                8,
+                5,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ]
+      },
+      "instruments": {
+        "EURUSD": {
+          "cagr_pct": 4.55547806893819,
+          "calmar": 0.3996510586947424,
+          "max_drawdown_pct": 11.398638812108619,
+          "sharpe": 0.7812181735206295,
+          "total_return_pct": 204.55785371699454,
+          "vol_pct": 6.047246894382704,
+          "years": 25
+        },
+        "GBPUSD": {
+          "cagr_pct": 3.7404985821476666,
+          "calmar": 0.4039339909030966,
+          "max_drawdown_pct": 9.260172865830963,
+          "sharpe": 0.6217702027689256,
+          "total_return_pct": 150.44263966622947,
+          "vol_pct": 6.306029427267054,
+          "years": 25
+        },
+        "USDCHF": {
+          "cagr_pct": 2.710285339327112,
+          "calmar": 0.3071095910358186,
+          "max_drawdown_pct": 8.82514066130552,
+          "sharpe": 0.40571942644677095,
+          "total_return_pct": 95.14094030717179,
+          "vol_pct": 7.26067713460066,
+          "years": 25
+        }
+      },
+      "what_changed": "hold the equal-weighted top-3 cells by trailing cumulative return instead of the single best cell"
+    },
+    "tr_b1_w3": {
+      "adaptation_behaviour": {
+        "EURUSD": {
+          "blocks": 25,
+          "changed_blocks": 17,
+          "distinct_choices": 11
+        },
+        "GBPUSD": {
+          "blocks": 25,
+          "changed_blocks": 11,
+          "distinct_choices": 10
+        },
+        "USDCHF": {
+          "blocks": 25,
+          "changed_blocks": 13,
+          "distinct_choices": 8
+        }
+      },
+      "book": {
+        "cagr_pct": 3.8856761069967938,
+        "calmar": 0.5528349157093443,
+        "max_drawdown_pct": 7.028637295839157,
+        "sharpe": 0.7222486937359669,
+        "total_return_pct": 159.35329195379788,
+        "vol_pct": 5.575574403076095,
+        "years": 25
+      },
+      "chosen": {
+        "EURUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2002,
+            "to": 2002
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2003,
+            "to": 2003
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2004,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2005,
+            "to": 2005
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2006,
+            "to": 2006
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2007,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2008
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2009,
+            "to": 2009
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2010,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2011,
+            "to": 2011
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2012,
+            "to": 2012
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2013,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2014
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2015,
+            "to": 2015
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2016,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2017
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2018,
+            "to": 2018
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2019,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2020,
+            "to": 2020
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2021,
+            "to": 2021
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2022,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2023
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                480
+              ]
+            ],
+            "from": 2024,
+            "to": 2024
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                480
+              ]
+            ],
+            "from": 2025,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "GBPUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2002
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2003,
+            "to": 2003
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2004,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2005,
+            "to": 2005
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2006,
+            "to": 2006
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2007,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2008
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2009,
+            "to": 2009
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2010,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2011,
+            "to": 2011
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2012,
+            "to": 2012
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2013,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2014,
+            "to": 2014
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2015,
+            "to": 2015
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2016,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2017
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2018,
+            "to": 2018
+          },
+          {
+            "cells": [
+              [
+                6,
+                15,
+                48
+              ]
+            ],
+            "from": 2019,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2020,
+            "to": 2020
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2021,
+            "to": 2021
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2022,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2023
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                480
+              ]
+            ],
+            "from": 2024,
+            "to": 2024
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                480
+              ]
+            ],
+            "from": 2025,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                15,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "USDCHF": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2002
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2003,
+            "to": 2003
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2004,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2005,
+            "to": 2005
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2006,
+            "to": 2006
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2007,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2008
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2009,
+            "to": 2009
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                480
+              ]
+            ],
+            "from": 2010,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2011,
+            "to": 2011
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2012,
+            "to": 2012
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2013,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2014
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2015,
+            "to": 2015
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2016,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2017
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2018,
+            "to": 2018
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2019,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2020,
+            "to": 2020
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2021,
+            "to": 2021
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2022,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2023
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2024,
+            "to": 2024
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2025,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ]
+      },
+      "instruments": {
+        "EURUSD": {
+          "cagr_pct": 3.768135144701823,
+          "calmar": 0.28332431584046175,
+          "max_drawdown_pct": 13.299723793645857,
+          "sharpe": 0.5549481622318777,
+          "total_return_pct": 152.1159363420507,
+          "vol_pct": 7.209844321647893,
+          "years": 25
+        },
+        "GBPUSD": {
+          "cagr_pct": 3.655906661794761,
+          "calmar": 0.22385312296848817,
+          "max_drawdown_pct": 16.331720609095115,
+          "sharpe": 0.41681085797407097,
+          "total_return_pct": 145.38689614492137,
+          "vol_pct": 9.757432840392653,
+          "years": 25
+        },
+        "USDCHF": {
+          "cagr_pct": 3.5113954327158803,
+          "calmar": 0.21111662522335195,
+          "max_drawdown_pct": 16.632491301909457,
+          "sharpe": 0.37914264734448083,
+          "total_return_pct": 136.97584648705842,
+          "vol_pct": 10.583774224157441,
+          "years": 25
+        }
+      },
+      "what_changed": "re-select every year instead of every 3 years; same trailing 3-year window and criterion"
+    },
+    "tr_b3_w3": {
+      "adaptation_behaviour": {
+        "EURUSD": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 7
+        },
+        "GBPUSD": {
+          "blocks": 9,
+          "changed_blocks": 7,
+          "distinct_choices": 7
+        },
+        "USDCHF": {
+          "blocks": 9,
+          "changed_blocks": 8,
+          "distinct_choices": 6
+        }
+      },
+      "book": {
+        "cagr_pct": 3.4004892277086363,
+        "calmar": 0.32010490932485264,
+        "max_drawdown_pct": 10.623046159712946,
+        "sharpe": 0.6822987268167497,
+        "total_return_pct": 130.70916079760204,
+        "vol_pct": 5.165927889392022,
+        "years": 25
+      },
+      "chosen": {
+        "EURUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                120
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "GBPUSD": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                48
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                15,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ],
+        "USDCHF": [
+          {
+            "cells": [
+              [
+                8,
+                2,
+                120
+              ]
+            ],
+            "from": 2002,
+            "to": 2004
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2005,
+            "to": 2007
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2008,
+            "to": 2010
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                48
+              ]
+            ],
+            "from": 2011,
+            "to": 2013
+          },
+          {
+            "cells": [
+              [
+                6,
+                2,
+                120
+              ]
+            ],
+            "from": 2014,
+            "to": 2016
+          },
+          {
+            "cells": [
+              [
+                8,
+                5,
+                48
+              ]
+            ],
+            "from": 2017,
+            "to": 2019
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2020,
+            "to": 2022
+          },
+          {
+            "cells": [
+              [
+                6,
+                5,
+                120
+              ]
+            ],
+            "from": 2023,
+            "to": 2025
+          },
+          {
+            "cells": [
+              [
+                8,
+                2,
+                480
+              ]
+            ],
+            "from": 2026,
+            "to": 2026
+          }
+        ]
+      },
+      "instruments": {
+        "EURUSD": {
+          "cagr_pct": 4.152109325305231,
+          "calmar": 0.2140763831968259,
+          "max_drawdown_pct": 19.395457188230345,
+          "sharpe": 0.5531675506025318,
+          "total_return_pct": 176.50420890263013,
+          "vol_pct": 8.042068524149263,
+          "years": 25
+        },
+        "GBPUSD": {
+          "cagr_pct": 3.546754650531203,
+          "calmar": 0.30264963631247177,
+          "max_drawdown_pct": 11.719011771318776,
+          "sharpe": 0.6034940914813257,
+          "total_return_pct": 139.0079219753512,
+          "vol_pct": 6.170951792353153,
+          "years": 25
+        },
+        "USDCHF": {
+          "cagr_pct": 1.9534894345188514,
+          "calmar": 0.09218148239641509,
+          "max_drawdown_pct": 21.19177717405445,
+          "sharpe": 0.23779335818200464,
+          "total_return_pct": 62.20056421027533,
+          "vol_pct": 10.098573782104415,
+          "years": 25
+        }
+      },
+      "what_changed": "R25's adaptive policy, re-run as a reproduction check (block 3, warm 3, argmax cumulative return)"
+    }
+  },
+  "question": "does ANY declared adaptive walk-forward policy design add value against the frozen vector?",
+  "reproduction": {
+    "diagnosis": "the stored R25 numbers are NOT reproduced by the current tool chain. tools/entry_controls.py was modified at 06:34 on 2026-10-23, after R25 was written at 04:11, and the rebuilt walk-forward therefore runs on a moved cell sweep. This record does not edit R25; it reports the drift and takes its own baseline from the CURRENT tool's static policy.",
+    "fields_checked": [
+      "static.years",
+      "static.total_return_pct",
+      "static.cagr_pct",
+      "static.vol_pct",
+      "static.sharpe",
+      "static.max_drawdown_pct",
+      "static.calmar",
+      "tr_b3_w3.years",
+      "tr_b3_w3.total_return_pct",
+      "tr_b3_w3.cagr_pct",
+      "tr_b3_w3.vol_pct",
+      "tr_b3_w3.sharpe",
+      "tr_b3_w3.max_drawdown_pct",
+      "tr_b3_w3.calmar"
+    ],
+    "match": false,
+    "mismatches": [
+      {
+        "field": "static.total_return_pct",
+        "now": 151.19545982543352,
+        "stored_R25": 153.39139335443357
+      },
+      {
+        "field": "static.cagr_pct",
+        "now": 3.752954204748793,
+        "stored_R25": 3.7890828821153244
+      },
+      {
+        "field": "static.vol_pct",
+        "now": 6.0409154144408586,
+        "stored_R25": 6.095818052169289
+      },
+      {
+        "field": "static.sharpe",
+        "now": 0.6482701894170736,
+        "stored_R25": 0.6488532543596299
+      },
+      {
+        "field": "static.max_drawdown_pct",
+        "now": 5.475022516354966,
+        "stored_R25": 5.645620707827903
+      },
+      {
+        "field": "static.calmar",
+        "now": 0.6854682685848291,
+        "stored_R25": 0.6711543474505103
+      },
+      {
+        "field": "tr_b3_w3.total_return_pct",
+        "now": 130.70916079760204,
+        "stored_R25": 132.88193095391696
+      },
+      {
+        "field": "tr_b3_w3.cagr_pct",
+        "now": 3.4004892277086363,
+        "stored_R25": 3.4392663777929044
+      },
+      {
+        "field": "tr_b3_w3.vol_pct",
+        "now": 5.165927889392022,
+        "stored_R25": 5.207784132672622
+      },
+      {
+        "field": "tr_b3_w3.sharpe",
+        "now": 0.6822987268167497,
+        "stored_R25": 0.6846539478525834
+      },
+      {
+        "field": "tr_b3_w3.max_drawdown_pct",
+        "now": 10.623046159712946,
+        "stored_R25": 10.631606876919397
+      },
+      {
+        "field": "tr_b3_w3.calmar",
+        "now": 0.32010490932485264,
+        "stored_R25": 0.3234945025346406
+      }
+    ],
+    "stored_record": "out/wave_params/R25_walk_forward.json"
+  },
+  "unit": "R65",
+  "verdict": "on 2002-2026 OOS, 0 of 5 new declared adaptive designs add value against the frozen vector (static Sharpe 0.65, Calmar 0.69): none. Best new design: top3_b3_w3 -- Sharpe 0.94, Calmar 0.63, max drawdown 5.97%",
+  "wave": "EVOLVING_ALPHA"
+}

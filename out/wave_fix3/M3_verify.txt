@@ -1,0 +1,18 @@
+python: 3.9.6
+rows: 16877  (n_win=8503 n_loss=8374  pairs=71204122)
+header of the source CSV: time,open,high,low,close,tick_volume,spread
+_auc      old: 1.9057 s  ->  0.4865165460505222
+_auc      new: 0.009140 s  ->  0.4865165460505222
+_auc      EQUAL (bit-identical): True
+_auc      speedup: 208.5x
+separation old: 13.4693 s   new: 0.077935 s
+separation IDENTICAL on every feature: True
+   bar_index        auc=0.5035121421762634 n_win=8503 n_loss=8374
+   close_level      auc=0.5009857575380257 n_win=8503 n_loss=8374
+   momentum_20      auc=0.4865165460505222 n_win=8503 n_loss=8374
+   realised_vol_20  auc=0.5072128829844992 n_win=8503 n_loss=8374
+   ret_1            auc=0.4909214244647241 n_win=8503 n_loss=8374
+   ret_2            auc=0.49048666030879506 n_win=8503 n_loss=8374
+   ret_3            auc=0.49621061966047414 n_win=8503 n_loss=8374
+per-feature equality on the real book: OK
+tie-heavy old: 1.9579 s -> 0.4932405317770789   new: 0.006065 s -> 0.4932405317770789   EQUAL: True

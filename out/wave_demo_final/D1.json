@@ -1,0 +1,379 @@
+{
+  "unit": "D1",
+  "wave": "WAVE_DEMO_FINAL",
+  "redispatch": "the previous attempt was killed by an owner exit before any file was written; no prior D1 file existed (out/wave_demo_final/ was empty at start)",
+  "deliverable": "docs/SOLVED_AND_WHAT_WE_LEARNED.md",
+  "owns": ["docs/SOLVED_AND_WHAT_WE_LEARNED.md", "out/wave_demo_final/D1.json"],
+  "job": "the solved-losers demonstration, opening with the correction that the bots were NOT turned into alpha winners, structured around the brief's numbered deep-insight list, one insight per line, each followed by the measurement that proves it",
+  "labels": {
+    "FETCHED": "read from a record file named in this entry",
+    "INFERRED": "derived from records but not stated by any one of them",
+    "UNVERIFIED": "not carried by any record I could fetch; only the brief states it"
+  },
+
+  "first_paragraph_states_the_correction": {
+    "required": true,
+    "text_in_document": "The instruction was to show how the losers were turned into alpha winners. They were not. The gate was applied and it returned no, twice, on independent axes, on held-out data.",
+    "position": "first paragraph, first three sentences",
+    "status": "DONE"
+  },
+
+  "gate": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "run_by": "this unit, backgrounded from the repository root (never a foreground call)",
+    "log": "/tmp/d1_gate.txt",
+    "summary_line": "2460 passed, 11 skipped, 1 xfailed in 123.47s (0:02:03)",
+    "failed": 0,
+    "zero_failed": true,
+    "note": "matches the brief's stated baseline exactly (2460 passed, 11 skipped, 1 xfailed, 0 failed). The new doc docs/SOLVED_AND_WHAT_WE_LEARNED.md is scanned by tests/test_feed_model_fact.py (docs/*.md) and tests/test_grounding_guard.py (tree-wide) and is clean under both.",
+    "label": "FETCHED"
+  },
+
+  "disk": {
+    "command": "df -k /System/Volumes/Data",
+    "result_before_write": "4952028 KB available (~4.95 GB free, 99% used)",
+    "note": "the two files written by this unit total ~16 KB; no large artifact written",
+    "label": "FETCHED"
+  },
+
+  "claims": [
+    {
+      "id": "C-OPEN-1",
+      "claim": "The gate was applied and returned no on two independent axes on held-out data; the bots were NOT turned into alpha winners.",
+      "record": "docs/WAVE_DEMO_FINAL_BRIEF.md (the binding premise) + out/wave_alpha/A1.json (gate_passed=false) + out/wave_alpha/A2.json (survivors_at_measured_cost=[])",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-OPEN-2",
+      "claim": "The 14 bots stay withheld and none is launchable; 14 = 6 FX EAs + 8 DCC phase signals.",
+      "record": "out/wave_verify30/Z2.json (long_horizon_verdict: 'the full 14 withheld (6 FX + 8 DCC)')",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF1-A",
+      "claim": "SendEntry() never set req.type_filling, so the field kept ORDER_FILLING_FOK; on a symbol not advertising FOK every entry was refused with retcode 10030. Measured before the fix: 963,809 refusals at retcode 10030 in one pass, final balance 10,000.00, 0 trades.",
+      "record": "out/wave_polish/H1.json (root_cause.primary_measured)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF1-B",
+      "claim": "A/B on Apex_FadeExtreme, US500 (IOC only): unfixed 87,052 refusals at 10030 and 0 trades; fixed 0 refusals at 10030 and 694 trades.",
+      "record": "out/wave_polish/H4.json (fill_proof)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF1-C",
+      "claim": "The fix is SupportedFillingMode() reading SYMBOL_FILLING_MODE, applied at 13 order-request sites across the nine EAs in H4's blast radius, plus the entry site H1 fixed in Apex_QuoteLadder.",
+      "record": "out/wave_polish/H4.json (blast_radius.order_request_sites_patched.total=13, defective=9) + out/wave_polish/H1.json (Apex_QuoteLadder fix)",
+      "label": "FETCHED",
+      "note": "the brief states '13 request sites across 10 EAs'; the records carry 13 sites across nine EAs plus one further site in the tenth (Apex_QuoteLadder). The document states the record's numbers and flags the difference."
+    },
+    {
+      "id": "C-DEF2-A",
+      "claim": "QuoteLadder's quoted ladder is an absolute price-unit constant (spread = 1.290770); on EURUSD that is 5,867 bps of price and the touch test never fires: 0 touches on both sides over 364,214 ticks, so no entry was attempted.",
+      "record": "out/wave_polish/H1.json (root_cause.secondary_measured_not_reparameterised)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF2-B",
+      "claim": "On US500 Daily, the price scale the ladder is calibrated to, the same EA filled 529 trades.",
+      "record": "out/wave_polish/H1.json (tester_evidence.runs POST-FIX US500 D1 2024-2025, total_trades=529)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF2-C",
+      "claim": "The claim in three docs that the bot is untestable in MT5's tester was refuted by measurement and corrected; the bot's own reference is still a measured loser (395 trades, -20.0%, profit factor 0.0354), and the 529 is a trade count, not a result.",
+      "record": "out/wave_polish/H2.json (doc_corrections, reconciliation, no_performance_claim) + out/wave_polish/H1.json",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF3-A",
+      "claim": "Panel_News drew no row text: MT5 paints chart objects in creation order and its frame was created after its row labels, so the frame painted over them (H5-D1).",
+      "record": "out/wave_polish/H2.json (defects_found_and_fixed H5-D1)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF3-B",
+      "claim": "An OBJ_LABEL whose text is the empty string rendered the literal word 'Label' over the row text (H5-D2).",
+      "record": "out/wave_polish/H2.json (defects_found_and_fixed H5-D2)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF3-C",
+      "claim": "Both render defects are now caught by a runtime guard that measures pixels rather than reading source.",
+      "record": "out/wave_polish/H6.json (item_1_the_runtime_render_guard; tests/test_panel_render_runtime.py)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF4-A",
+      "claim": "Every config writes Model=1 (1-minute OHLC); reports agree independently at about 3.9 ticks per M1 bar (the four O/H/L/C prices per minute).",
+      "record": "docs/FEED_MODEL_CORRECTION.md",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF4-B",
+      "claim": "21 documentation files described a tick-by-tick feed.",
+      "record": "tests/test_feed_model_fact.py (module docstring: 'The programme's documentation claimed \"real ticks\" in 21 files.')",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF4-C",
+      "claim": "The correction note is docs/FEED_MODEL_CORRECTION.md and a test pins it (the phrase is forbidden outside four allowed files).",
+      "record": "docs/FEED_MODEL_CORRECTION.md + tests/test_feed_model_fact.py (ALLOWED set; test_no_document_claims_a_real_tick_feed)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-DEF4-D",
+      "claim": "The brief's figure of '40 phrases across 21 docs corrected'.",
+      "record": "docs/WAVE_DEMO_FINAL_BRIEF.md only; no record file carries the 40-phrase count (the 21-file count is carried by tests/test_feed_model_fact.py)",
+      "label": "UNVERIFIED"
+    },
+
+    {
+      "id": "C-F1-A",
+      "claim": "Yield-curve regime information ratio: DEV 1976-2004 +0.167, held-out TEST 2005-2026 -0.354, a gap of -469.7 pp.",
+      "record": "out/wave_alpha/A1.json (dev_result.information_ratio=0.16724722902500389; gate_evidence.primary_information_ratio=-0.35400809628144414; alternative_gap_pp=-469.6999930744544)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F1-B",
+      "claim": "Full-window information ratio is -0.012, a 50-year tie.",
+      "record": "out/wave_alpha/A1.json (full_window_context.information_ratio=-0.012479226284815435)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F1-C",
+      "claim": "The strategy's own Sharpe is fine: CPCV gives 45 paths with 93.3% positive and purged K-fold gives 90% positive, describing the strategy's own Sharpe rather than the beat-the-market bar.",
+      "record": "out/wave_alpha/A1.json (robustness.cpcv_on_primary_held_out.path_sharpe_distribution.n=45, fraction_positive=0.9333333333333333; purged_kfold fold_sharpe_distribution.fraction_positive=0.9)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F1-D",
+      "claim": "It cuts the maximum drawdown from -77.9% to -61.0% and gives up more return than the drawdown saves.",
+      "record": "out/wave_alpha/A1.json (dev_result.max_drawdown=-0.6103352394942552; dev_result.buyhold_max_drawdown=-0.7793238548355785)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F1-E",
+      "claim": "No MQL5 EA was built for the yield-curve candidate because the gate did not pass.",
+      "record": "out/wave_alpha/A1.json (mql5_ea.built=false)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F2-A",
+      "claim": "Every fleet backtest swept a flat 5.0 bps; the measured mean is 22.185 bps, an optimism ratio of 4.437.",
+      "record": "out/wave_alpha/A2.json (cost_model.published_flat_bps=5.0, measured_mean_bps_per_change=22.185, optimism_ratio=4.437)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F2-B",
+      "claim": "At the measured cost none of the six FX bots survives: every costed net is negative and every information ratio against buy-and-hold is negative.",
+      "record": "out/wave_alpha/A2.json (verdict.statement; survivors_at_measured_cost=[])",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F2-C",
+      "claim": "FadeExtreme and SessionBreak lose before any overlay, at -1.5439 and -1.3081 bps per round trip, so no turnover reduction rescues them.",
+      "record": "out/wave_alpha/A2.json (Apex_FadeExtreme.gross_edge_bps_per_roundtrip=-1.5439; Apex_SessionBreak.gross_edge_bps_per_roundtrip=-1.3081)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F2-D",
+      "claim": "The others would need turnover cuts of 90.35% (VolExpansion), 95.93% (ExecutionAC) and 97.83% (GoldTrend).",
+      "record": "out/wave_alpha/A2.json (required_turnover_reduction_pct['22.185']: VolExpansion=90.35, ExecutionAC=95.93, GoldTrend=97.83)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F2-E",
+      "claim": "Raising the cost lowers the net and worsens the information ratio together, at every level.",
+      "record": "out/wave_alpha/A2.json (verdict.note; ir_own and net_usd series across 0.0 / 5.0 / 22.185)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F3-A",
+      "claim": "ALFRED vintages of T10Y2Y differ from the final series in 0 of 10,892 observations at the 2020-01-01 vintage and 0 of 12,143 at the 2025-01-01 vintage.",
+      "record": "out/wave_alpha/data/alfred_vintage_evidence.json (T10Y2Y.vintages['2020-01-01'].common=10892, n_diff=0; ['2025-01-01'].common=12143, n_diff=0)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F3-B",
+      "claim": "A threshold shift of plus or minus 2 bps moves at most 0.63% of regime days.",
+      "record": "out/wave_alpha/A1.json (fred_look_ahead_disposition.revision_robustness.rows: shift_bps -2 -> 0.6283, +2 -> 0.5488)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-F3-C",
+      "claim": "Residual limit stated: ALFRED archives no T10Y2Y vintage before roughly 2019, so the equality is verified for 2020-2026 and inferred for 1976-2019.",
+      "record": "out/wave_alpha/A1.json (fred_look_ahead_disposition.residual_limit_STATED) + out/wave_alpha/data/alfred_vintage_evidence.json (1990/2000/2010 vintages have vintage_n=0)",
+      "label": "FETCHED"
+    },
+
+    {
+      "id": "C-IN1",
+      "claim": "Insight 1: a bot that never trades is an execution bug, not a strategy that found no setup. 963,809 refusals at retcode 10030 in one pass; A/B 0 trades unfixed vs 694 fixed.",
+      "record": "out/wave_polish/H1.json + out/wave_polish/H4.json",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN2",
+      "claim": "Insight 2: a fleet can hide an execution bug for years when the default test symbol advertises the filling mode it wrongly assumes. EURUSD advertises FOK; nine EAs carried type_filling 0 times before the fix.",
+      "record": "out/wave_polish/H4.json (blast_radius.counts_before; why_the_fleet_survived)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN3",
+      "claim": "Insight 3: testing a strategy on the wrong instrument is indistinguishable from testing a broken one. 28 years of 0 trades on EURUSD was a 5,867-bps quoted spread and 0 touches over 364,214 ticks; the same EA filled 529 trades on the calibrated scale.",
+      "record": "out/wave_polish/H1.json",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN4",
+      "claim": "Insight 4: a cost assumption 4.44x too kind is enough to make an entire fleet look like a coin flip instead of a loss. Swept 5.0 bps vs measured 22.185 bps, ratio 4.437.",
+      "record": "out/wave_alpha/A2.json",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN5",
+      "claim": "Insight 5: the information ratio is the metric that catches a fake improvement. For Apex_ExecutionAC the information ratio against buy-and-hold goes from -1.186 at 5 bps to -1.406 at 22.185 bps.",
+      "record": "out/wave_alpha/A2.json (Apex_ExecutionAC.ir_vs_buyhold['5.0']=-1.1863622627853836, ['22.185']=-1.4058944047794322)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN6",
+      "claim": "Insight 6: a signal that worked for 28 years and stopped is alpha decay, and only a held-out split can show it. +0.167 on DEV to -0.354 on TEST; full window -0.012.",
+      "record": "out/wave_alpha/A1.json",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN7",
+      "claim": "Insight 7: a strategy whose own Sharpe is good can still be worthless if it does not beat holding. TEST net 6.883 vs buy-and-hold 11.580, gap -469.7 pp, strategy Sharpe 0.569, 93.3% of CPCV paths positive.",
+      "record": "out/wave_alpha/A1.json (gate_evidence.primary_net_total_return=6.882602356608736, primary_buyhold_total_return=11.57960228735328, alternative_gap_pp=-469.6999930744544, primary_annualized_sharpe=0.569204873758982)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN8",
+      "claim": "Insight 8: vision can hallucinate content that is not in the pixels. On a pre-fix Panel_News capture vision reported a full set of rows while the panel held about 30 value-tone pixels and no row text.",
+      "record": "out/wave_polish/H2.json (vision_method_note)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN9",
+      "claim": "Insight 9: a guard that has never failed is not a guard. The render guard was broken on purpose, re-rendered through MT5, watched to fail (1 failed, 4 passed), the source restored byte-for-byte with the same sha256 (858ecdeb3028df82b8ed1c16d721f51202282de54ccce4789dd415a331b13f17), and the guard watched to pass (5 passed).",
+      "record": "out/wave_polish/H6.json (sabotage_proof_on_a_LIVE_RENDER)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN10",
+      "claim": "Insight 10: a generator that silently deletes what it does not recognise will undo a wave's work, and it did, three times. One rebuild wiped 15 logo PNGs (S6), five screenshots (T1) and five QUICKSTART.txt (T2); the fix removes the deletion for every file type.",
+      "record": "out/wave_ship/T3.json (the_defect.cost; remedy_chosen id b)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN11-A",
+      "claim": "Insight 11 (missing year): Apex_GoldTrend serves 23 years because 1999-2003 are MISSING.",
+      "record": "out/wave_alpha/A2.json (Apex_GoldTrend.missing_years=[1999,2000,2001,2002,2003], years_served=23)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN11-B",
+      "claim": "Insight 11 (empty book): Apex_QuoteLadder opened 0 trades in every measured year, so its net is None and an empty book is not a P&L of zero.",
+      "record": "out/wave_alpha/A2.json (Apex_QuoteLadder.status='NOT MEASURED ... an EMPTY BOOK is not a P&L of zero', net_usd all null) + out/wave_polish/H1.json (EURUSD empty book)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN12-A",
+      "claim": "Insight 12: /usr/bin/python3 is 3.9.6 and crashed at pytest startup under the exported PYTHONPATH, while the repo venv python is 3.12.14 with pytest 9.1.1.",
+      "record": "out/wave_ttv/R1.json (claims C14)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN12-B",
+      "claim": "Insight 12: the canonical gate now pins both, running env -u PYTHONPATH /usr/bin/python3 -m pytest.",
+      "record": "out/wave_ttv/R2.json (environment_note) + docs/WAVE_DEMO_FINAL_BRIEF.md (canonical gate) + this unit's gate run",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN13-A",
+      "claim": "Insight 13: vision read a panel header as 'mq15-bots panel' while the source says 'mql5-bots panel'.",
+      "record": "out/wave_ship/T1.json (notes) + out/wave_polish/H2.json (notes)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN13-B",
+      "claim": "Insight 13: a vision pass read a different hex string from the enforcement record while the computed sha256 is the authority.",
+      "record": "docs/RUNTIME_EVIDENCE.md ('The fingerprint was verified against a computed value, not against the screen ... it was a transcription artifact of a long hex run')",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-IN13-C",
+      "claim": "Insight 13: the brief states that four such phantom defects were filed and refuted; only two are carried by a record I could fetch.",
+      "record": "docs/WAVE_DEMO_FINAL_BRIEF.md only for the count of four",
+      "label": "UNVERIFIED"
+    },
+
+    {
+      "id": "C-SHIP-1",
+      "claim": "What ships is the governance layer: four panels (Panel_Risk, Panel_Journal, Panel_News and the Panel_Core shell) that compile clean and render read-only with no order path.",
+      "record": "docs/WITHHELD_AND_WHY.md (What LAUNCHES table; Compiled clean: 0 errors, 0 warnings)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-SHIP-2",
+      "claim": "What is withheld is the signals: 14 bots, every one a measured loser.",
+      "record": "out/wave_verify30/Z2.json + docs/WITHHELD_AND_WHY.md",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-SHIP-3",
+      "claim": "The panels carry no performance claim, no customer, no testimonial, no revenue, no assets-under-management figure and no latency figure, because none of those exist.",
+      "record": "docs/WITHHELD_AND_WHY.md + docs/WAVE_DEMO_FINAL_BRIEF.md (hard rules)",
+      "label": "FETCHED"
+    },
+    {
+      "id": "C-NOTMEASURED",
+      "claim": "A value that was not measured is None (NOT MEASURED), never a zero; a year with no report is MISSING, never a loss; QuoteLadder's empty book stays NOT MEASURED rather than becoming a 0.00% performance.",
+      "record": "out/wave_alpha/A2.json (not_measured_rule) + out/wave_polish/H1.json (status 'NOT MEASURED (empty book) ... never a 0.00% performance')",
+      "label": "FETCHED"
+    }
+  ],
+
+  "unverified_items": [
+    {
+      "claim": "40 phrases across 21 docs corrected (the 40-phrase figure)",
+      "why": "only docs/WAVE_DEMO_FINAL_BRIEF.md states it; no record file carries a phrase count. The 21-file count IS carried by tests/test_feed_model_fact.py and is cited as FETCHED.",
+      "handling": "the document states the 21-file figure as FETCHED and marks the 40-phrase figure UNVERIFIED; it is not presented as a finding number."
+    },
+    {
+      "claim": "Four phantom defects were filed from a transcript and refuted by hexdump or pixel measurement",
+      "why": "only docs/WAVE_DEMO_FINAL_BRIEF.md states the count of four; two instances are recorded (out/wave_ship/T1.json + out/wave_polish/H2.json for the 'mq15-bots panel' header reading; docs/RUNTIME_EVIDENCE.md for the hex transcription artifact).",
+      "handling": "the document presents the two recorded instances as FETCHED and marks the count of four UNVERIFIED."
+    }
+  ],
+
+  "hard_rules_held": {
+    "first_paragraph_states_not_alpha_winners": true,
+    "every_number_cites_a_record_or_command": true,
+    "14_bots_stay_withheld_no_launchability_implied": true,
+    "none_is_not_measured_never_zero": true,
+    "missing_year_is_missing_never_a_loss": true,
+    "quoteladder_empty_book_not_a_pnl_of_zero": true,
+    "no_real_ticks_phrase": "verified absent: grep -niE 'real[- ]ticks?' docs/SOLVED_AND_WHAT_WE_LEARNED.md -> no match; the document says 'a tick-by-tick feed' and 'Model=1 (1-minute OHLC)'",
+    "no_customer_testimonial_revenue_aum_latency": true,
+    "no_moderation_pass_claimed": true,
+    "no_certification_claimed": true,
+    "gate_zero_failed": true,
+    "humanizer_applied_to_own_prose": "no superlatives, no significance inflation (testament/pivotal/underscore/landscape), no rule-of-three padding, no em dashes (grep '—' -> no match), no promotional vocabulary, no generic positive conclusion, no reassurance kicker; plain copulas used",
+    "grounded_citations_applied": "inline citations use record-file keys with a Sources block; every claim labelled FETCHED/INFERRED/UNVERIFIED"
+  },
+
+  "files_created_or_modified": {
+    "created": ["docs/SOLVED_AND_WHAT_WE_LEARNED.md", "out/wave_demo_final/D1.json"],
+    "not_touched": ["every other unit's record", "every source, test, panel and doc"]
+  },
+
+  "open_items_for_the_parent": [
+    "Two brief figures (40 phrases; four phantom defects) are not carried by any record this unit could fetch and are marked UNVERIFIED in the document rather than presented as findings.",
+    "The brief's '13 request sites across 10 EAs' is stated in the records as 13 sites across nine EAs plus one site in Apex_QuoteLadder; the document states the record's numbers and flags the difference.",
+    "D2 owns the full alpha-search dossier (gate evidence, CPCV/PBO/deflated-Sharpe detail, look-ahead disposition); D1 cites the same records but does not reproduce that depth."
+  ]
+}

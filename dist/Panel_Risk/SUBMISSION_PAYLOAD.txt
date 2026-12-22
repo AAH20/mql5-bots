@@ -1,0 +1,135 @@
+Panel_Risk - MQL5 MARKET SUBMISSION PAYLOAD (paste-only)
+============================================================
+Prepared 2026-12-19. Blocks are in form order. Everything between a
+[FIELD] header and the next [FIELD] header is exactly what goes in that
+field: ASCII only, no markdown. Text is copied verbatim from listing.txt.
+
+FILES TO UPLOAD
+---------------
+Product file : Panel_Risk.ex5
+               20,342 bytes | v1.02 | built 2026-12-19 13:53
+               sha256 68805911cd5a529ec73da855ad8951a6d4d74bbbd78cf79c3493be661f05468d
+               compile log: 0 errors, 0 warnings
+Logo         : assets/logo_200x200.png (also logo_140x140.png, logo_60x60.png)
+Screenshot   : screenshots/screenshot_1.png
+               231,830 bytes | sha256 3942b509b406cf774e0bf1cdd5e52891586952fa04a5e37cf8eab05d21deba7d
+               status: CANDIDATE ONLY - NOT COMPLIANT WITH SLOT 1. DO NOT UPLOAD. It shows Unrealised P/L NOT MEASURED and lacks the "Unrealised P/L: LOSS <value>" row (no open position at capture).
+
+============================================================
+[FIELD 1] NAME
+============================================================
+MT5 Read Only Risk Panel with Live Loss
+
+============================================================
+[FIELD 2] SHORT DESCRIPTION   (250 chars)
+============================================================
+A read-only MT5 panel that draws six rows over the account's own state: risk amount, position size, exposure, margin estimate, money at the stop, and the live unrealised result, named LOSS when it is a loss. A row it cannot compute says NOT MEASURED.
+
+IF THE FORM CAPS THIS FIELD BELOW 250 CHARACTERS, paste this instead (147 chars):
+Read-only MT5 panel drawing six account rows, including the live unrealised result named LOSS when it is one. It places no order and sizes nothing.
+
+============================================================
+[FIELD 3] FULL DESCRIPTION
+============================================================
+Panel_Risk is a read-only on-chart panel for MetaTrader 5. Attach it to any chart and it draws immediately, with no configuration and nothing to set up. It reads the account's own state and draws six rows over the chart.
+
+The six rows
+
+Risk amount - equity multiplied by the risk percent the user has entered. It is the currency budget that input implies.
+
+Position size - the risk-first lot size, computed as equity multiplied by the risk percent, divided by the stop distance multiplied by the tick value. It is arithmetic on the user's own input, not a pending order.
+
+Exposure - the summed notional of the open positions.
+
+Margin estimate - the sum of OrderCalcMargin over the open positions, read from the terminal's own margin model.
+
+Money at stop - the currency result if every open position's own stop is hit. It is a loss by construction.
+
+Unrealised P/L - the live result, named LOSS when it is one.
+
+Look first at the Unrealised P/L row. It names the losing state, for example: Unrealised P/L: LOSS -123.45. The loss is not hidden behind a bare negative that a reader has to interpret, and it is coloured as a loss.
+
+The NOT MEASURED contract
+
+A row the panel cannot compute renders the literal text NOT MEASURED. It is never a fabricated 0.00 that a reader would take for a measurement. A genuinely measured zero still renders 0.00, so the two stay distinguishable on screen.
+
+Money at stop is all-or-nothing, on purpose
+
+The row is the currency result if every open position's own stop is hit. It is computed per leg and summed. A leg with no stop, or a leg whose tick data cannot be read, voids the whole row. It is not skipped, because reporting the remaining legs would present a partial sum as the total. With nothing open, the row says NOT MEASURED, never 0.00.
+
+Read-only
+
+The panel contains no order path. It does not call OrderSend, PositionOpen, TRADE_ACTION_DEAL or CTrade. It cannot open, close or modify anything. It sizes no position on the account and holds no risk budget. A surface that cannot act cannot be talked into acting.
+
+What this panel is not
+
+It is not a signal, not an Expert Advisor that trades and not a strategy. It makes no performance claim of any kind. It does not know, and does not say, where price is going. It does not itself write an audit record.
+
+Evidence boundary
+
+The panel was compiled with a bundled Wine and MetaEditor toolchain: 0 errors, 0 warnings, and a compiled file was produced. The compiled file is not byte-reproducible: four compiles of the same unchanged source produced four different artifacts, so a byte count or a hash identifies one build, not the source. The panel was not attached to a chart and not run, and no Strategy Tester pass was made, so the runtime arithmetic of the two money rows is not exercised. No live account was traded and no demo account was traded. No order was ever sent, because the panel has no order path. The MT5 build is 6259, read from the terminal's own log.
+
+No performance claim is made for this panel. It reports a read-out of the account's own state, not a return.
+
+============================================================
+[FIELD 4] CATEGORY / TYPE
+============================================================
+Exact category path to submit under:
+
+Market > MetaTrader 5 > Utilities > Risk management
+
+Product category radio: Auxiliary utility
+Type: Expert Advisor
+Closest alternative filter: Panels
+
+The utility filter names are the published MetaTrader 5 Market utility types:
+Order management, Risk management, Chart management, Informers, Data export,
+Graphical objects, Analyzers, Panels, Games. The Type field offers only Expert
+Advisor, Indicator or Script; these panels are not indicators and not scripts.
+Confirm the filter and the Type at submit time.
+
+============================================================
+[FIELD 5] PRICE
+============================================================
+49 USD, for unlimited use.
+
+============================================================
+[FIELD 6] VERSION
+============================================================
+1.02
+
+============================================================
+[FIELD 7] ACCOUNT TYPE
+============================================================
+NOT RECORDED IN THE BUNDLE - choose from the options the live form shows.
+
+============================================================
+[FIELD 8] ACTIVATIONS
+============================================================
+Not fixed in the bundle - leave the form default.
+
+============================================================
+[FIELD 9] TAGS / KEYWORDS  (only if the form exposes such a field; none documented)
+============================================================
+risk management, position size, risk read-out, money at stop, unrealised loss, MT5 panel
+
+============================================================
+SCREENSHOT CHECK AGAINST MODERATION_PREFLIGHT.md sec.6
+============================================================
+screenshot check    BLOCKED - re-capture with a live losing position
+detail              CANDIDATE ONLY - NOT COMPLIANT WITH SLOT 1. DO NOT UPLOAD. It shows Unrealised P/L NOT MEASURED and lacks the "Unrealised P/L: LOSS <value>" row (no open position at capture).
+file                screenshots/screenshot_1.png, 1280x720 PNG, 231,830 bytes
+                     sha256 3942b509b406cf774e0bf1cdd5e52891586952fa04a5e37cf8eab05d21deba7d
+PNG, <=2 MB         PASS
+720 px min / 1920x1080 max  PASS (1280x720)
+English, readable   PASS
+no profit/currency/ticket/backtest  PASS
+not faked           PASS (assets/screenshot_1.png 1277x536 -> padded, centred)
+
+STILL PENDING BEFORE SUBMIT
+----------------------------
+- Seller account verification on mql5.com (user AAH20 has no Seller badge yet).
+- Confirm on the live form: the short-description character limit (UNVERIFIED,
+  main text is 250 chars) and whether the screenshot field enforces
+  640x480 or the 720-minimum rule.
+- The screenshot field is NOT READY for this bundle (see SCREENSHOT CHECK above): DO NOT upload screenshots/screenshot_1.png as-is.

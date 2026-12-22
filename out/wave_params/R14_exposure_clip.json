@@ -1,0 +1,100 @@
+{
+  "declared_trials": 6,
+  "frozen_vector": {
+    "atr_mult": 15.0,
+    "hold_bars": 480,
+    "mirrored_target": false,
+    "open_hour": 6,
+    "range_bars": 3,
+    "session_gate": "signal",
+    "session_hours": 16
+  },
+  "materiality_bar_bps": 12.45210563414685,
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "question": "does the frozen vector's edge survive a shorter hold, or is it time in market?",
+  "rows": [
+    {
+      "gross_bps_per_rt": -0.04864325708982876,
+      "hold_bars": 24,
+      "ir_vs_buy_and_hold": -0.03453925069802166,
+      "net_at_venue_cost_usd": -512.610290559743,
+      "realised_only_bps": -0.06848205806302501,
+      "status": "MEASURED",
+      "t_stat": -0.08422391415131751,
+      "time_in_market_pct": 85.12152805285757,
+      "trades": 7066,
+      "win_rate": null,
+      "years_positive": null
+    },
+    {
+      "gross_bps_per_rt": 0.6551440936667593,
+      "hold_bars": 48,
+      "ir_vs_buy_and_hold": 0.018745576723964874,
+      "net_at_venue_cost_usd": 899.5147997219054,
+      "realised_only_bps": 0.5424999197396018,
+      "status": "MEASURED",
+      "t_stat": 0.6720976379282129,
+      "time_in_market_pct": 86.9559361779665,
+      "trades": 4264,
+      "win_rate": null,
+      "years_positive": null
+    },
+    {
+      "gross_bps_per_rt": 0.841479738008772,
+      "hold_bars": 96,
+      "ir_vs_buy_and_hold": 0.00333544650737026,
+      "net_at_venue_cost_usd": 785.7533538439357,
+      "realised_only_bps": 0.8544326978650066,
+      "status": "MEASURED",
+      "t_stat": 0.4485870600923405,
+      "time_in_market_pct": 91.25497124205789,
+      "trades": 2228,
+      "win_rate": null,
+      "years_positive": null
+    },
+    {
+      "gross_bps_per_rt": 3.9579351288509694,
+      "hold_bars": 120,
+      "ir_vs_buy_and_hold": 0.06697130812567378,
+      "net_at_venue_cost_usd": 2509.2095127385473,
+      "realised_only_bps": 3.7521372817369545,
+      "status": "MEASURED",
+      "t_stat": 1.449509340969949,
+      "time_in_market_pct": 89.48116869741574,
+      "trades": 1563,
+      "win_rate": null,
+      "years_positive": null
+    },
+    {
+      "gross_bps_per_rt": 4.8885978782303345,
+      "hold_bars": 240,
+      "ir_vs_buy_and_hold": 0.04385535128107247,
+      "net_at_venue_cost_usd": 2222.4522395501585,
+      "realised_only_bps": 5.021753647083221,
+      "status": "MEASURED",
+      "t_stat": 1.1799085933794478,
+      "time_in_market_pct": 93.55917164451064,
+      "trades": 1037,
+      "win_rate": null,
+      "years_positive": null
+    },
+    {
+      "gross_bps_per_rt": 27.666073437672043,
+      "hold_bars": 480,
+      "ir_vs_buy_and_hold": 0.19282160175110724,
+      "net_at_venue_cost_usd": 5824.546905772206,
+      "realised_only_bps": 24.9042112682937,
+      "status": "MEASURED",
+      "t_stat": 3.7066157197900895,
+      "time_in_market_pct": 94.46033305341213,
+      "trades": 561,
+      "win_rate": null,
+      "years_positive": null
+    }
+  ],
+  "unit": "R14",
+  "varying_axis": "hold_bars only; every other parameter is the pre-registered value",
+  "venue_cost_bps_used": 0.089,
+  "verdict": "NO shorter hold retains a material fraction (>= 50% of the 24.90 bps full-hold edge and IR >= 0.10). Every shorter hold falls to -0.07-5.02 bps with IR <= 0.067 while remaining in the market 85-94% of the time. On this axis the edge IS time in market, which makes the book a trend-exposure position with a stop, not a session-break alpha",
+  "wave": "WAVE_PARAMS"
+}

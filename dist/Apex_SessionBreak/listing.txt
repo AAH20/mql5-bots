@@ -1,0 +1,164 @@
+DIRECT CHANNEL LISTING — Apex_SessionBreak Expert Advisor (MT5)
+==============================================================
+
+This is NOT an MQL5 Market submission form. It is a direct-channel
+listing (a2zsoc.com, broker channel, direct buyer arrangement). The
+product cannot be submitted to MQL5 Market because
+mql5/Apex_SessionBreak.mq5 line 29 carries
+#property link "https://a2zsoc.com" — rule §IV.10 forbids third-party
+links in #property link, and the EA source hash is pinned by the
+pre-registration amendment.
+
+Every block below is labelled and paste-ready. ASCII only.
+
+========================================================================
+[PRODUCT NAME]
+========================================================================
+MT5 Session Break Opening Range EA
+
+Character count: 37 of a recommended maximum of 50.
+Name rules (MQL5 Market convention, applied here for consistency):
+start with a capital letter; only Latin characters and numbers;
+length not exceeding 50 characters; no version number; no overused
+abbreviations.
+
+========================================================================
+[SHORT DESCRIPTION]
+========================================================================
+Clock-gated opening-range breakout Expert Advisor for MetaTrader 5. Opens
+at the session open hour, gates on the session breakout range, exits on
+stop, time stop, or end of test. The pre-registered frozen preset is
+mandatory; without it the EA runs its compiled defaults, which are the
+measured loser.
+
+Character count: 406. No published short-description limit exists on
+mql5.com; third-party drafts cite 100-300 characters. Trim to fit if
+the publishing platform caps the field.
+
+========================================================================
+[FULL DESCRIPTION]
+========================================================================
+Apex_SessionBreak is an Expert Advisor for MetaTrader 5 that implements
+the session-break opening-range rule: it opens at the declared session
+open hour, evaluates the breakout range over the declared number of bars,
+and manages the position with an ATR-multiplied stop, a fixed hold in
+bars, and an optional mirrored target.
+
+The EA has no opinion on direction beyond the breakout itself. It opens
+at the session open, holds for up to the declared hold bars, and exits
+on the ATR stop, the time stop, or the end of the test window.
+
+The pre-registered frozen preset is mandatory:
+
+  InpOpenHour=6, InpSessionHours=16, InpRangeBars=3,
+  InpAtrMult=15.0, InpHoldBars=480, InpMirroredTarget=false
+
+The EA's compiled defaults differ from the frozen vector on 5 of the 6
+pre-registered inputs (all except InpRangeBars). Attaching without the
+preset runs the shipped defaults, which are the measured loser:
+5,940 trades, 0.385 net bps, t 1.77 (out/wave_params/R47_ea_parity.json).
+
+With the preset loaded, the researched rule reproduces: 561 trades,
+27.666 gross bps, t 3.71 (R47, arms.baseline_no_target).
+
+PERFORMANCE CLAIM: NONE. The researched rule does not clear the
+programme's cost barrier (44.37 bps gross edge per round trip required).
+It is not a certified alpha. It is sold as a rule implementation, not
+as an edge.
+
+VERIFICATION:
+
+  env -u PYTHONPATH /usr/bin/python3 tools/ea_preflight.py
+
+Exit 0 (DEPLOYABLE) confirms the preset sha256
+(4201f3bb…c749e6) and the EA source sha256
+(baabca94…9d8049d6) match the pre-registration, and all six frozen
+inputs are present in the preset at their frozen values. Record:
+out/wave_params/R64_ea_preflight.json.
+
+========================================================================
+[WHY NOT MQL5 MARKET]
+========================================================================
+mql5/Apex_SessionBreak.mq5 line 29 carries
+#property link "https://a2zsoc.com".
+
+Rule §IV.10 of the Rules of Using the Market Service forbids third-party
+links in #property link. The EA source hash is pinned by
+PREREG_session_break_amendment1.json (ea_source_sha256_after =
+baabca94…9d8049d6); removing the link invalidates the pre-registration.
+
+The EA stays as-is and is sold through the direct channel:
+a2zsoc.com, the broker channel, and direct buyer arrangement.
+
+See dist/DIRECT_CHANNEL_OFFER.md for full terms.
+
+========================================================================
+[PRICE]
+========================================================================
+Direct-channel price set at sale time. Not published on MQL5 Market.
+No 20% MQL5 Market commission applies; the seller receives the full
+price.
+
+For reference: MQL5 Market minimum price is 30 USD and the Market
+service commission is 20 percent (seller receives 80%).
+
+========================================================================
+[INSTALLATION]
+========================================================================
+The preset MUST be loaded before the EA is attached:
+
+Strategy Tester:
+  1. Inputs tab → Load → select
+     Apex_SessionBreak_WAVE_PARAMS.set
+  2. Confirm: InpOpenHour 6, InpSessionHours 16, InpRangeBars 3,
+     InpAtrMult 15.0, InpHoldBars 480, InpMirroredTarget false
+  3. Then attach Apex_SessionBreak.
+
+Live / demo chart:
+  1. Drag Apex_SessionBreak onto the chart.
+  2. Inputs tab → Load → select the same .set → OK.
+
+Do NOT attach first and correct inputs afterwards: every OnTick before
+the correction runs the shipped defaults (the measured loser).
+
+Copy the .set to MQL5/Presets/ in the terminal's data folder if the
+Load dialog cannot see it. The file must be byte-for-byte the one in
+this repository.
+
+========================================================================
+[SCREENSHOTS]
+========================================================================
+STATUS: BLOCKED — no compliant screenshot exists.
+
+The programme's demo renders show a withheld bot's recorded backtest
+trade with positive currency figures — the WRONG SUBJECT for this
+listing and a rule §IV.3 exposure. They must not be uploaded.
+
+A compliant capture is a human step on a real desktop. MT5 under Wine
+crashes the Wine server on the authoring host, so the EA cannot be
+attached to a chart and captured here. The capture is not faked and
+not substituted.
+
+========================================================================
+[WHAT THIS PRODUCT DOES NOT CLAIM]
+========================================================================
+- NO PERFORMANCE CLAIM. No return, no profit factor, no win rate as a
+  claim, no drawdown improvement, no edge. Not a certified alpha.
+- NO MODERATION CLAIM. Only a marketplace operator can pass moderation.
+- NO COMMERCIAL CLAIM. No revenue, customer, retention, CAC or
+  unit-economics figure. There are none to claim.
+- NO LATENCY CLAIM. None was measured.
+- NO COMPARISON CLAIM. No other seller's product has been run.
+- NO MQL5 MARKET ELIGIBILITY. §IV.10 link violation; source hash pinned.
+
+========================================================================
+[FILES IN THIS BUNDLE]
+========================================================================
+Apex_SessionBreak.ex5        the compiled Expert Advisor (the product)
+Apex_SessionBreak_WAVE_PARAMS.set   the pre-registered frozen preset
+version.txt                  version number (1.00)
+changelog.md                 version record
+README.txt                   this bundle's install and warning notes
+listing.txt                  this file
+screenshots/                 EMPTY — no compliant screenshot (human step)
+assets/                      logo set placeholder

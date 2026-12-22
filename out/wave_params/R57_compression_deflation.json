@@ -1,0 +1,794 @@
+{
+  "compression_family_redundancy": {
+    "is_the_gate_reading": false,
+    "n_eff_participation_ratio": 2.407370351145622,
+    "n_eff_spectral_entropy": 3.102085143245288,
+    "observations": 28,
+    "reading": "counting 'one test per instrument' would itself be wrong in the rule's favour or against it depending on the estimator; the point of the number is that the instrument cells are NOT independent, so no per-instrument multiplication is honest in either direction. The binding count is the family's, not this family-in-family's.",
+    "spectrum_status": "MEASURED",
+    "trials": 5,
+    "what": "are the 7 instrument cells 7 trials, or fewer?"
+  },
+  "declared_sharpe_basis": {
+    "T": 28,
+    "acceptance_bar_phi_z": 0.97,
+    "no_mixing_rule": "basis A and basis B are never combined: each row of every table names the basis it was computed on",
+    "period": "one year",
+    "raw_kurtosis": 3.1128894081553327,
+    "sharpe": 1.5387542098535834,
+    "skew": 0.5682285353507985,
+    "trial_sharpe_variance_used": 0.2580486855898455,
+    "trial_variance_source": "R6_candidate_gate.json :: trial_sharpe_variance -- the population variance of the per-year Sharpes of the 4,785 swept cells; inherited, NOT re-chosen, so this bar is the one R29 and R51 read",
+    "units": "per_period",
+    "why_this_basis": "per-YEAR Sharpe with T = 28 per-YEAR observations is ONE basis: the Sharpe, the observation count and the trial variance are all per year. An annualised Sharpe paired with a per-trade or per-session observation count is the units defect R29's own docstring records, and it is not used anywhere in this file. The alternative annualisation is reported separately as basis B with its own declaration."
+  },
+  "deflation": {
+    "basis_A_year_clustered": {
+      "acceptance_bar_phi_z": 0.97,
+      "basis": "per-year Sharpe, T = 28, moments from the rule's own yearly series",
+      "rows": [
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 1.0,
+              "required_per_year_sharpe": null,
+              "required_sharpe_note": "None is not missing data: at n_trials = 1 the expected-maximum benchmark is undefined and Phi is identically 1.0, so NO finite Sharpe fails the bar and there is no requirement to invert for.  That vacuity is the reason this count is rejected as a defensible trial count.",
+              "shortfall": null
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 1.0,
+              "required_per_year_sharpe": null,
+              "required_sharpe_note": "None is not missing data: at n_trials = 1 the expected-maximum benchmark is undefined and Phi is identically 1.0, so NO finite Sharpe fails the bar and there is no requirement to invert for.  That vacuity is the reason this count is rejected as a defensible trial count.",
+              "shortfall": null
+            }
+          },
+          "label": "1 trial -- the rule alone, as declared by R54",
+          "n_trials": 1.0,
+          "why_this_count": "the compression hypothesis counted as if it were the only thing ever tested"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999999917855606,
+              "required_per_year_sharpe": 0.5975540104000256,
+              "shortfall": -0.9412001994535577
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999999036609314,
+              "required_per_year_sharpe": 0.6991414824001771,
+              "shortfall": -0.8396127274534062
+            }
+          },
+          "label": "2 trials",
+          "n_trials": 2.0,
+          "why_this_count": "the rule plus one prior, to show the shape of the curve"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999995124395344,
+              "required_per_year_sharpe": 0.772014489492346,
+              "shortfall": -0.7667397203612374
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999851137037172,
+              "required_per_year_sharpe": 0.9461265504514469,
+              "shortfall": -0.5926276594021365
+            }
+          },
+          "label": "3 trials",
+          "n_trials": 3.0,
+          "why_this_count": "R6's own recorded max_trials_for_phi_0_97 = 3"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9977340730532013,
+              "required_per_year_sharpe": 1.284635007946902,
+              "shortfall": -0.25411920190668136
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": false,
+              "phi_z": 0.9104279743296074,
+              "required_per_year_sharpe": 1.6849471509602298,
+              "shortfall": 0.1461929411066465
+            }
+          },
+          "label": "R29 n_eff (participation ratio)",
+          "n_trials": 14.898058034211884,
+          "why_this_count": "the SESSION-BREAK grid's redundancy -- a different family's number"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9887412537709926,
+              "required_per_year_sharpe": 1.4313641162624613,
+              "shortfall": -0.10739009359112206
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": false,
+              "phi_z": 0.7180093953544862,
+              "required_per_year_sharpe": 1.8972443686091904,
+              "shortfall": 0.3584901587556071
+            }
+          },
+          "label": "R29 n_eff (spectral entropy)",
+          "n_trials": 26.083754177095766,
+          "why_this_count": "the SESSION-BREAK grid's redundancy -- a different family's number"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": false,
+              "phi_z": 0.7903934553847293,
+              "required_per_year_sharpe": 1.8328734205669468,
+              "shortfall": 0.29411921071336344
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": false,
+              "phi_z": 0.07340666046448624,
+              "required_per_year_sharpe": 2.475214635582315,
+              "shortfall": 0.9364604257287317
+            }
+          },
+          "label": "150 trials -- R45's recorded family count",
+          "n_trials": 150.0,
+          "why_this_count": "R45's after=150, carried forward (understates by 22; see the ledger)"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": false,
+              "phi_z": 0.7775043288517978,
+              "required_per_year_sharpe": 1.8451141541810165,
+              "shortfall": 0.3063599443274332
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": false,
+              "phi_z": 0.06534121100085648,
+              "required_per_year_sharpe": 2.4927484927322823,
+              "shortfall": 0.9539942828786989
+            }
+          },
+          "label": "159 trials -- R45's 150 plus the later units",
+          "n_trials": 159.0,
+          "why_this_count": "150 + R46 5 + R50 1 + R52 1 + R53 1 + this rule 1"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": false,
+              "phi_z": 0.7488905007148379,
+              "required_per_year_sharpe": 1.870972943707824,
+              "shortfall": 0.3322187338542406
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": false,
+              "phi_z": 0.05059707650432788,
+              "required_per_year_sharpe": 2.529771544255982,
+              "shortfall": 0.9910173344023985
+            }
+          },
+          "label": "180 trials -- the honest family count",
+          "n_trials": 180.0,
+          "why_this_count": "every unit's booked trials, including R42's 9 and R43's 12 that R45's 150 skips"
+        }
+      ]
+    },
+    "basis_B_iid_annualisation": {
+      "acceptance_bar_phi_z": 0.97,
+      "basis": "per-year Sharpe, T = 28, moments from the rule's own yearly series",
+      "rows": [
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 1.0,
+              "required_per_year_sharpe": null,
+              "required_sharpe_note": "None is not missing data: at n_trials = 1 the expected-maximum benchmark is undefined and Phi is identically 1.0, so NO finite Sharpe fails the bar and there is no requirement to invert for.  That vacuity is the reason this count is rejected as a defensible trial count.",
+              "shortfall": null
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 1.0,
+              "required_per_year_sharpe": null,
+              "required_sharpe_note": "None is not missing data: at n_trials = 1 the expected-maximum benchmark is undefined and Phi is identically 1.0, so NO finite Sharpe fails the bar and there is no requirement to invert for.  That vacuity is the reason this count is rejected as a defensible trial count.",
+              "shortfall": null
+            }
+          },
+          "label": "1 trial -- the rule alone, as declared by R54",
+          "n_trials": 1.0,
+          "why_this_count": "the compression hypothesis counted as if it were the only thing ever tested"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999999999997872,
+              "required_per_year_sharpe": 0.5975540104000256,
+              "shortfall": -3.421004883354726
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999999999991404,
+              "required_per_year_sharpe": 0.6991414824001771,
+              "shortfall": -3.3194174113545745
+            }
+          },
+          "label": "2 trials",
+          "n_trials": 2.0,
+          "why_this_count": "the rule plus one prior, to show the shape of the curve"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999999999977511,
+              "required_per_year_sharpe": 0.772014489492346,
+              "shortfall": -3.246544404262406
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.999999999980284,
+              "required_per_year_sharpe": 0.9461265504514469,
+              "shortfall": -3.072432343303305
+            }
+          },
+          "label": "3 trials",
+          "n_trials": 3.0,
+          "why_this_count": "R6's own recorded max_trials_for_phi_0_97 = 3"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999999991475171,
+              "required_per_year_sharpe": 1.284635007946902,
+              "shortfall": -2.7339238858078496
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999999610832957,
+              "required_per_year_sharpe": 1.6849471509602298,
+              "shortfall": -2.3336117427945218
+            }
+          },
+          "label": "R29 n_eff (participation ratio)",
+          "n_trials": 14.898058034211884,
+          "why_this_count": "the SESSION-BREAK grid's redundancy -- a different family's number"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999999962853829,
+              "required_per_year_sharpe": 1.4313641162624613,
+              "shortfall": -2.5871947774922903
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.999999764855672,
+              "required_per_year_sharpe": 1.8972443686091904,
+              "shortfall": -2.121314525145561
+            }
+          },
+          "label": "R29 n_eff (spectral entropy)",
+          "n_trials": 26.083754177095766,
+          "why_this_count": "the SESSION-BREAK grid's redundancy -- a different family's number"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999998616472637,
+              "required_per_year_sharpe": 1.8328734205669468,
+              "shortfall": -2.185685473187805
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999836871425422,
+              "required_per_year_sharpe": 2.475214635582315,
+              "shortfall": -1.5433442581724366
+            }
+          },
+          "label": "150 trials -- R45's recorded family count",
+          "n_trials": 150.0,
+          "why_this_count": "R45's after=150, carried forward (understates by 22; see the ledger)"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999998468151632,
+              "required_per_year_sharpe": 1.8451141541810165,
+              "shortfall": -2.173444739573735
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999816984056918,
+              "required_per_year_sharpe": 2.4927484927322823,
+              "shortfall": -1.5258104010224693
+            }
+          },
+          "label": "159 trials -- R45's 150 plus the later units",
+          "n_trials": 159.0,
+          "why_this_count": "150 + R46 5 + R50 1 + R52 1 + R53 1 + this rule 1"
+        },
+        {
+          "by_trial_variance": {
+            "R6_4785_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999998103343315,
+              "required_per_year_sharpe": 1.870972943707824,
+              "shortfall": -2.1475859500469276
+            },
+            "compression_family_14_cell_variance": {
+              "clears_0_97": true,
+              "phi_z": 0.9999767239770773,
+              "required_per_year_sharpe": 2.529771544255982,
+              "shortfall": -1.4887873494987698
+            }
+          },
+          "label": "180 trials -- the honest family count",
+          "n_trials": 180.0,
+          "why_this_count": "every unit's booked trials, including R42's 9 and R43's 12 that R45's 150 skips"
+        }
+      ]
+    },
+    "breakeven": {
+      "basis_A_with_R6_variance": 40.378604293572465,
+      "basis_A_with_compression_family_variance": 10.392139503117445,
+      "basis_B_note": "None means no crossing exists in [1, 1e6]: under the i.i.d. annualisation the rule clears 0.97 at any trial count, which is itself the reason that basis cannot be the gate reading",
+      "basis_B_with_R6_variance": null,
+      "definition": "largest n_trials at which Phi still clears 0.97"
+    },
+    "trial_sharpe_variance_candidates": {
+      "R29_caution_applied": "R29 warned that V measured across near-copy cells is too small and flatters a reading. Here the family's own V is LARGER than R6's, so the direction of that bias is against the rule, and both are reported.",
+      "R6_4785_cell_variance": 0.2580486855898455,
+      "compression_family_14_cell_variance": 0.488562473982502,
+      "compression_family_sharpes": {
+        "EURUSD::COMPRESSED": 0.7111544428824286,
+        "EURUSD::UNCOMPRESSED": -0.16229768684069776,
+        "GBPJPY::COMPRESSED": 0.6239390917816592,
+        "GBPJPY::UNCOMPRESSED": 0.40623700928992357,
+        "GBPUSD::COMPRESSED": 0.5936109491492724,
+        "GBPUSD::UNCOMPRESSED": 0.10591725605349199,
+        "US500::COMPRESSED": 2.331722528465037,
+        "US500::UNCOMPRESSED": 0.3357727022616269,
+        "USDCHF::COMPRESSED": 0.5961400838889391,
+        "USDCHF::UNCOMPRESSED": -0.034681400952076835,
+        "USDJPY::COMPRESSED": 1.2530041894596395,
+        "USDJPY::UNCOMPRESSED": -0.13717873596028263,
+        "XAUUSD::COMPRESSED": 1.7347507136430145,
+        "XAUUSD::UNCOMPRESSED": 0.1147125555724654
+      },
+      "convention": "the gate reading uses R6's V (population variance) so the bar stays comparable to R29/R51; the compression family's own dispersion is 1.8933x larger, so R6's V is the FRIENDLIER of the two and the stricter reading is reported beside it"
+    }
+  },
+  "effect_on_family_trial_count": 1,
+  "effect_on_family_trial_count_note": "one: the compression rule itself enters the family. R54 already booked that trial; this unit books it once, in the ledger, so the count reported here (180) includes the rule and does not double it.",
+  "gate_reproduction_of_R51": {
+    "checks": [
+      {
+        "abs_delta": 0.0,
+        "n_trials": 14.898058034211884,
+        "recomputed": 0.47080872075027724,
+        "recorded_in_R51": 0.47080872075027724,
+        "what": "Phi(z) at R51 n_eff",
+        "within_1e_9": true
+      },
+      {
+        "abs_delta": 0.0,
+        "n_trials": 26.083754177095766,
+        "recomputed": 0.2368945975739454,
+        "recorded_in_R51": 0.2368945975739454,
+        "what": "Phi(z) at R51 n_eff",
+        "within_1e_9": true
+      }
+    ],
+    "note": "Phi(z) is R51's own statistic, called through R29's _phi.  A PASS proves this unit reads the same basis R51 recorded, so every Phi below is comparable to the 0.97 bar R51 and R29 read.",
+    "raw_kurtosis": 2.2913232171712,
+    "sample_length_T": 28.0,
+    "sharpe_input": 0.8835492522436691,
+    "skew": 0.2483202897338874,
+    "status": "PASS",
+    "tolerance": 1e-09,
+    "trial_sharpe_variance": 0.2580486855898455
+  },
+  "not_measured": [
+    {
+      "missing_input": "per-year trade counts -- R54 records per-year MEAN bps per trade but not the number of trades per year, so yearly P&L cannot be summed",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "the rule's true annual P&L Sharpe (the statistic exactly comparable to R6's 0.8835492522436691)"
+    },
+    {
+      "missing_input": "not written by R54; only per-year means survive, so no higher-resolution (larger T) deflation basis exists for this rule",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "R54's compressed-arm monthly or daily return matrix"
+    },
+    {
+      "missing_input": "R49_session_portfolio.json carries no effect_on_family_trial_count and no trials_in_this_test key",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "R49's contribution to the family count"
+    }
+  ],
+  "not_measured_rule": "None wherever a quantity cannot be computed; never 0",
+  "pbo": {
+    "alignment_audit": [
+      {
+        "arm": "COMPRESSED",
+        "calendar_span_from_provenance": 28,
+        "declared_years": 28,
+        "entries": 28,
+        "provable": true,
+        "symbol": "EURUSD"
+      },
+      {
+        "arm": "COMPRESSED",
+        "calendar_span_from_provenance": 28,
+        "declared_years": 28,
+        "entries": 28,
+        "provable": true,
+        "symbol": "GBPUSD"
+      },
+      {
+        "arm": "COMPRESSED",
+        "calendar_span_from_provenance": 28,
+        "declared_years": 28,
+        "entries": 28,
+        "provable": true,
+        "symbol": "USDCHF"
+      },
+      {
+        "arm": "COMPRESSED",
+        "calendar_span_from_provenance": 28,
+        "declared_years": 28,
+        "entries": 28,
+        "provable": true,
+        "symbol": "USDJPY"
+      },
+      {
+        "arm": "COMPRESSED",
+        "calendar_span_from_provenance": 28,
+        "declared_years": 28,
+        "entries": 28,
+        "provable": true,
+        "symbol": "GBPJPY"
+      }
+    ],
+    "divergence_note": "the variants disagree by construction: with 28 years the five FX cells' per-year means are similar in LEVEL (5.7..9.4 bps) so the in-sample winner is mostly noise and PBO is high; over the 9-entry suffix XAUUSD (+30.5 bps) and US500 (+15.4) dominate by level in both halves, so the same procedure returns 0.0.  The difference is level persistence between the FX cells and the metals/equity cells, not computational disagreement.  Read together they say: the level ordering of instruments is not stable inside the FX block, and the pooled edge is not an artefact of picking one instrument.",
+    "machinery": "mql5bots.analysis.pbo.cscv_pbo (CSCV), reused unmodified",
+    "primary_clears_0_5": false,
+    "primary_pbo": 0.6285714285714286,
+    "primary_variant": "PRIMARY",
+    "statistic": "share of balanced IS/OOS partitions in which the IN-SAMPLE best cell finishes at or below the out-of-sample median",
+    "threshold_used_by_this_programme": {
+      "below": 0.5,
+      "source": "R6 :: conditions.pbo_below_0_5"
+    },
+    "variant_declaration": "PRIMARY is the variant matching R6's recorded convention (7 contiguous 4-year blocks, every 3-of-7 partition) and the only cell set whose year alignment is provable from the file.  Both choices are stated in module constants before any PBO is computed.",
+    "variant_selection_was_declared_in_advance": true,
+    "variants": [
+      {
+        "alignment": "provable: entry count == calendar span for every cell",
+        "block_width": 4.0,
+        "blocks_S": 7,
+        "cells": [
+          "EURUSD::COMPRESSED",
+          "GBPUSD::COMPRESSED",
+          "USDCHF::COMPRESSED",
+          "USDJPY::COMPRESSED",
+          "GBPJPY::COMPRESSED"
+        ],
+        "id": "PRIMARY",
+        "n_cells": 5,
+        "partitions": 35,
+        "pbo": 0.6285714285714286,
+        "period_basis": "R54's per-year mean net bps per trade, one entry per calendar year",
+        "periods": 28,
+        "selection_dimension": "instrument (compressed arm)",
+        "split_dimension": "contiguous 4-year blocks over 1999..2026",
+        "status": "MEASURED",
+        "why": "R6's own PBO convention -- 7 contiguous 4-year blocks, every 3-of-7 partition -- so the number is directly comparable to R6's 0.05714285714285714"
+      },
+      {
+        "alignment": "provable",
+        "block_width": 2.0,
+        "blocks_S": 14,
+        "id": "finer_blocks",
+        "n_cells": 5,
+        "partitions": 3432,
+        "pbo": 0.585955710955711,
+        "periods": 28,
+        "selection_dimension": "instrument (compressed arm)",
+        "split_dimension": "contiguous 2-year blocks",
+        "status": "MEASURED",
+        "why": "resolution sensitivity -- more partitions, same cells"
+      },
+      {
+        "alignment": "provable",
+        "block_width": 7.0,
+        "blocks_S": 4,
+        "id": "coarse_blocks",
+        "n_cells": 5,
+        "partitions": 6,
+        "pbo": 0.8333333333333334,
+        "periods": 28,
+        "selection_dimension": "instrument (compressed arm)",
+        "split_dimension": "contiguous 7-year blocks",
+        "status": "MEASURED",
+        "why": "resolution sensitivity -- only 6 partitions, so the number is coarse"
+      },
+      {
+        "alignment": "ASSUMED: aligned by index from the most recent entry.  XAUUSD and US500 have fewer entries than their calendar span, so a mid-series gap would shift the alignment.  Reported, NOT read by the verdict.",
+        "block_width": 1.0,
+        "blocks_S": 9,
+        "id": "all_7_instruments_9y",
+        "n_cells": 7,
+        "partitions": 126,
+        "pbo": 0.0,
+        "periods": 9,
+        "selection_dimension": "instrument (compressed arm)",
+        "split_dimension": "one-year blocks over the common 9-entry suffix",
+        "status": "MEASURED",
+        "why": "covers all seven measured instruments, at the cost of the alignment assumption"
+      },
+      {
+        "alignment": "ASSUMED, as above.  Reported, NOT read by the verdict.",
+        "block_width": 1.0,
+        "blocks_S": 9,
+        "id": "all_14_cells_9y",
+        "n_cells": 14,
+        "partitions": 126,
+        "pbo": 0.0,
+        "periods": 9,
+        "selection_dimension": "instrument x arm (14 cells)",
+        "split_dimension": "one-year blocks over the common 9-entry suffix",
+        "status": "MEASURED",
+        "why": "the widest cell set the file supports"
+      },
+      {
+        "alignment": "provable",
+        "block_width": 1.0,
+        "blocks_S": 5,
+        "id": "years_as_cells",
+        "n_cells": 28,
+        "partitions": 10,
+        "pbo": 0.0,
+        "periods": 5,
+        "selection_dimension": "year (28 years)",
+        "split_dimension": "the 5 provably-aligned instruments",
+        "status": "MEASURED",
+        "why": "the across-YEARS reading: does the year that looks best on some instruments stay above the median on the others?"
+      }
+    ],
+    "what_the_primary_measures": "whether the rule's ranking ACROSS INSTRUMENTS survives out of sample -- i.e. whether 'this instrument's compression edge is the best one' is a finding or a coin flip.  It does NOT measure whether the pooled compressed-vs-control edge is real; the year-split variants and R54's 8.14 year-clustered t speak to that."
+  },
+  "question": "what trial count did the R54 compression rule honestly cost, and does its per-year Sharpe survive DEFLATION at that count?",
+  "rule_sharpe": {
+    "basis_A_gate_reading": {
+      "T": 28,
+      "cross_check": {
+        "R54_t_stat_years": 8.142321936252552,
+        "equals_sharpe": true,
+        "t_over_sqrt_T": 1.5387542098535831,
+        "why": "mean/sd over T yearly observations IS t/sqrt(T); the agreement proves this Sharpe is the same year-clustered statistic R54 already reports, not a new one chosen for the deflation"
+      },
+      "mean": 10.344102004947716,
+      "observation": "the pooled compressed arm's mean NET bps per trade in that year",
+      "period": "one year",
+      "raw_kurtosis_population": 3.1128894081553327,
+      "raw_kurtosis_sample_adjusted": 3.3852190870548093,
+      "sd_ddof1": 6.722387460393682,
+      "series": [
+        -3.6613711891897833,
+        26.07512388076852,
+        14.655795923201595,
+        17.004901876294515,
+        20.504840143597256,
+        21.626909365962952,
+        12.863150393502009,
+        13.65286383978135,
+        8.877641484977433,
+        23.068772787631996,
+        8.562812309631086,
+        7.927513712136929,
+        9.193194617219312,
+        2.9307195556207044,
+        5.9707095198670785,
+        5.3379526032230995,
+        10.573740123483095,
+        7.13770905455484,
+        4.349102576176772,
+        6.78614732461868,
+        3.3565034920615533,
+        9.486818720112588,
+        7.461443280234444,
+        14.593014596954623,
+        10.94669068399678,
+        6.09992756638366,
+        10.145748888184396,
+        4.106479007548585
+      ],
+      "sharpe": 1.5387542098535834,
+      "skew_population": 0.5682285353507985,
+      "skew_sample_adjusted": 0.6009116019874442,
+      "source": "R54_compression_break.json :: pooled.COMPRESSED.by_year.yearly_means_bps",
+      "status": "MEASURED",
+      "units": "per_period",
+      "why_this_is_the_gate_reading": "it is a per-YEAR statistic on exactly T = 28 yearly observations, so it shares the deflation's period and observation count with no annualisation step; and it is the STRICT reading of the rule -- one observation per year gives no credit for the ~450 trades a year that inside-year averaging would diversify."
+    },
+    "basis_B_sensitivity_iid_annualisation": {
+      "formula": "mean_bps / sd_bps * sqrt(trades / T) -- the annual Sharpe IF trades were i.i.d.",
+      "inputs": {
+        "T_years": 28,
+        "mean_net_bps_per_trade": 9.215997271622259,
+        "sd_net_bps_per_trade": 48.67843549943331,
+        "trades": 12615,
+        "trades_per_year": 450.5357142857143
+      },
+      "period": "one year",
+      "sharpe": 4.018558893754752,
+      "status": "MEASURED",
+      "units": "per_period",
+      "why_it_is_not_the_gate_reading": "it assumes the 12,615 trades are independent draws.  R54's own caveat says they are not: adjacent breakout days sit inside one volatility regime, which is why R54 re-reports its evidence as one observation per year.  With positive serial dependence the annual variance exceeds sd_trade*sqrt(n), so this number is an UPPER bound on the annual Sharpe, not a measurement of it."
+    },
+    "basis_C_true_annual_pnl": {
+      "missing_input": "per-year trade counts -- R54 records the per-year MEAN bps per trade but not the number of trades in each year, so the yearly P&L series (and the annual P&L Sharpe that would be exactly comparable to R6's 0.8835492522436691) cannot be reconstructed from disk",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what_would_settle_it": "book n_trades per year in R54 and rebuild the annual P&L series; the answer lies between basis A and basis B and the crossover that decides the verdict is reported below"
+    }
+  },
+  "trial_count_considered_defensible": {
+    "n_trials": 180,
+    "what_it_is": "the whole family this claim is drawn from -- every booked trial of the programme, plus this rule",
+    "why_R29_n_eff_is_not_defensible_here": "14.898058034211884 and 26.083754177095766 are the effective trial counts of the SESSION-BREAK 18-cell grid measured in R29. They describe how redundant THAT grid is. They are not a measurement of the compression rule's search breadth, and substituting them would import a smaller number from a different family -- the exact move the deflator exists to prevent.",
+    "why_n_trials_1_is_not_defensible": "signalterm's deflated_sharpe_probability short-circuits with `if n == 1.0: return 1.0`, so at one trial the acceptance statistic is 1.0 for ANY Sharpe -- including a negative one, i.e. it cannot tell an edge from an anti-edge, and the 'test' cannot fail. A count whose acceptance statistic is identically 1 is not a test; it is the absence of one. Using it would certify every rule this programme has ever written, including the ones it retired.",
+    "why_this_one": "1) the rule was tested on the same seven instruments and the same 1999..2026 data that produced the 179 prior trials, so its apparent edge inherits that search; 2) pre-registration (R54 declares it) protects against choosing parameters AFTER seeing results, but not against the family-wise selection of WHICH pre-registered idea gets reported -- and 180 such ideas were tested; 3) it is the convention R6 and R51 already apply. The count is set by the search, not by the elegance of the rule."
+  },
+  "trial_ledger": {
+    "R45_recorded_after": 150,
+    "R45_recorded_after_is_an_undercount_by": 29,
+    "R49_note": "R49_session_portfolio.json carries no effect_on_family_trial_count and no trials_in_this_test, so its contribution is NOT MEASURED and is booked as nothing here.  If R49 opened trials the family count rises above the number used below, which lowers Phi -- the direction is stated so the gap cannot be read as a courtesy.",
+    "R49_unbooked": true,
+    "accounting_defect_found": "R45 records before=126 / added=24 / after=150, taking 126 from R17's pooled_trials.  That skips R42's 9 and R43's 12, both of which those units book as new family trials.  Carrying R45's 150 forward therefore understates the count by 30 once R42, R43 and the late units are carried in.  The ledger above carries every unit, so the number used for the verdict (180) is the LARGER one: deflating at the bigger count is the conservative direction, and the verdict is also reported at 150 and 159 so it cannot depend on this bookkeeping choice.",
+    "compression_rule_itself": 1,
+    "family_at_R17_base": 126,
+    "family_before_R54_rule": 179,
+    "honest_family_count": 180,
+    "rows": [
+      {
+        "booked": 126,
+        "running": 126,
+        "source": "R17_family_transfer.json :: pooled_trials",
+        "unit": "R17",
+        "what": "the R17 family-transfer grid -- the base family every later unit counts from"
+      },
+      {
+        "booked": 9,
+        "running": 135,
+        "source": "R42.json :: effect_on_family_trial_count",
+        "unit": "R42",
+        "what": "cost-filter levels -- a new free parameter, 9 cells"
+      },
+      {
+        "booked": 12,
+        "running": 147,
+        "source": "R43.json :: effect_on_family_trial_count",
+        "unit": "R43",
+        "what": "entry-only cells -- R43's own note: '12 new cells enter the family'"
+      },
+      {
+        "booked": 0,
+        "running": 147,
+        "source": "R44.json :: effect_on_family_trial_count",
+        "unit": "R44",
+        "what": "exit attribution: frozen cells, no new parameter"
+      },
+      {
+        "booked": 24,
+        "running": 171,
+        "source": "R45.json :: effect_on_family_trial_count",
+        "unit": "R45",
+        "what": "signal-IC tests on the same data"
+      },
+      {
+        "booked": 5,
+        "running": 176,
+        "source": "R46.json :: effect_on_family_trial_count",
+        "unit": "R46",
+        "what": "swap-cost scenarios"
+      },
+      {
+        "booked": 0,
+        "running": 176,
+        "source": "R47.json :: effect_on_family_trial_count",
+        "unit": "R47",
+        "what": "EA parity: a characterisation of the shipped configuration"
+      },
+      {
+        "booked": 0,
+        "running": 176,
+        "source": "R48.json :: effect_on_family_trial_count",
+        "unit": "R48",
+        "what": "native cost: re-pricing of an existing trade set"
+      },
+      {
+        "booked": 1,
+        "running": 177,
+        "source": "R50.json :: effect_on_family_trial_count",
+        "unit": "R50",
+        "what": "horizon portfolio: one structural trial"
+      },
+      {
+        "booked": 0,
+        "running": 177,
+        "source": "R51.json :: effect_on_family_trial_count",
+        "unit": "R51",
+        "what": "arithmetic on the existing statistic, no candidate selected"
+      },
+      {
+        "booked": 1,
+        "running": 178,
+        "source": "R52.json :: effect_on_family_trial_count",
+        "unit": "R52",
+        "what": "weekend gap: one pre-declared rule"
+      },
+      {
+        "booked": 1,
+        "running": 179,
+        "source": "R53.json :: effect_on_family_trial_count",
+        "unit": "R53",
+        "what": "overnight drift: one pre-declared rule"
+      },
+      {
+        "booked": null,
+        "running": null,
+        "status": "NOT MEASURED -- no effect_on_family_trial_count and no trials_in_this_test in R49_session_portfolio.json",
+        "unit": "R49",
+        "what": "session portfolio -- the file carries NO trial-accounting key, so its contribution is NOT MEASURED and is booked as nothing; if it opened trials the count rises and Phi falls"
+      }
+    ]
+  },
+  "trials_in_this_test": 0,
+  "trials_in_this_test_note": "nothing was simulated, selected or fitted: every number is arithmetic on R54's recorded series and R6's recorded inputs, so no candidate was chosen and no trial was burned",
+  "unit": "R57",
+  "verdict": "THE RULE COSTS ONE TRIAL OF ITS OWN AND 180 OF THE PROGRAMME'S, AND AT 180 IT FAILS THE BAR. On the declared basis (per-year Sharpe, T = 28 yearly observations, the compressed arm's mean net bps per trade clustered by year) the rule's Sharpe is 1.5388, which is the same year-clustered statistic R54 reports as t = 8.1423 over 28 years. The bar at 180 trials is a per-year Sharpe of 1.8710, so Phi(z) = 0.7489 against 0.97 -- a margin of -0.2211 on Phi and 0.3322 on Sharpe. It does clear at n = 1 (Phi = 1.0 exactly: the statistic short-circuits to 1.0 at one trial for ANY Sharpe, even a negative one -- which is precisely why R6 recorded that N = 1 'gives an acceptance statistic of 1.000' and why this rule was pre-registered), at n = 2 (0.99999999) and n = 3 (0.99999951), and it would also clear at R29's effective counts of 14.90 (0.99773) and 26.08 (0.98874). Those two counts are the TEMPTING reading and they are the wrong one: they measure the redundancy of the session-break 18-cell grid, not the number of hypotheses this programme burned before this one, so borrowing them would substitute another family's breadth for this claim's. The rule stops clearing 0.97 at n = 40.38. At the compression family's OWN trial-Sharpe variance (V = 0.4886 across its 14 cells, against R6's 0.2580) it fails far harder: Phi = 0.0506, and it already fails at R29's n_eff = 14.90 (0.9104). The verdict does not depend on the trial-variance choice -- both are failures at the family count. PBO at R6's convention (7 contiguous 4-year blocks, every 3-of-7 partition, 5 compressed cells whose year alignment is provable from the file) is 0.6286, above the 0.5 threshold this programme sets: the ordering of instruments the rule produces is not reproducible out of sample, though the pooled edge is not an artefact of picking one instrument (the 9-entry, 7-instrument variant returns 0.0). ONE CAVEAT, AND IT IS THE HONEST LIMIT OF THIS UNIT: the gate reading uses the year-clustered per-trade yield, because R54 does not record per-year trade counts and the annual P&L Sharpe therefore cannot be rebuilt; the i.i.d. annualisation of the same 12,615 trades gives 4.0186 and would pass at any trial count. The truth is below that upper bound, the crossover that decides it is a per-year Sharpe of 1.8710, and nothing on disk measures whether the rule is above or below it. So the FAIL stands on the conservative and dependence-robust basis, and a PASS requires the i.i.d. assumption that R54's own caveat says the data contradicts. Book the trial count at 180 and treat the rule as NOT CERTIFIED until the annual P&L series exists.",
+  "verdict_detail": {
+    "T": 28,
+    "breakeven_trials": 40.378604293572465,
+    "clears_at_1": true,
+    "clears_at_150": false,
+    "clears_at_159": false,
+    "clears_at_family_count": false,
+    "n_trials_defensible": 180,
+    "pbo_clears_0_5": false,
+    "pbo_primary": 0.6285714285714286,
+    "phi_at_1": 1.0,
+    "phi_at_150": 0.7903934553847293,
+    "phi_at_159": 0.7775043288517978,
+    "phi_at_2": 0.9999999917855606,
+    "phi_at_3": 0.9999995124395344,
+    "phi_at_family_count": 0.7488905007148379,
+    "phi_at_family_count_basis_B": 0.9999998103343315,
+    "phi_at_family_count_with_family_variance": 0.05059707650432788,
+    "required_sharpe_at_family_count": 1.870972943707824,
+    "sharpe_basis_A": 1.5387542098535834,
+    "sharpe_basis_B": 4.018558893754752,
+    "sharpe_shortfall_at_family_count": 0.3322187338542406,
+    "verdict_is_the_same_at_150_159_and_family": true
+  },
+  "wave": "WAVE_PARAMS"
+}

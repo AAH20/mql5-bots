@@ -1,0 +1,2802 @@
+{
+ "cross_module_findings": {
+  "label": "REPORTED, NOT FIXED -- these files are not this unit's to edit",
+  "the_engine_was_modified_concurrently_and_its_tests_now_fail": {
+   "measured_evidence": {
+    "engine_now_returns": 178.8,
+    "test_expectation": "turnover_total_as_recorded == 456.0",
+    "this_units_with_reading": 0.19312265646915852,
+    "w2s_own_record_states": "out/wave_integrity/W2.json :: the_briefs_own_figures_checked.sharpe_corrected_0.1931"
+   },
+   "not_my_files": [
+    "src/mql5bots/shape/cross_sectional.py",
+    "tests/test_no_trade_band.py"
+   ],
+   "what": "the canonical gate reads 4 failed / 3029 passed, and all 4 failures are in tests/test_no_trade_band.py -- a file owned by another unit of this wave. They assert S2's RECORDED turnover of 456.0 (and its derived drag 0.3966678); the engine in the tree now returns 178.8, because W2's one-read correction landed in src/mql5bots/shape/cross_sectional.py during this unit's run. The tests pin the INCOMPLETE state, so the fix invalidated them -- the 'a test that asserts an absence is a test a future fix must rewrite' class.",
+   "who_should_fix_it": "the owner of src/mql5bots/shape/cross_sectional.py and tests/test_no_trade_band.py (W2). This unit owns none of those files and has not touched them."
+  }
+ },
+ "deliverable": "the corpus integrity sweep: a detection rule declared BEFORE the scan, every hit reported with its symbol, date, price pair and size, the rule's own misses reported, and the measured effect of the artefact on S2's book and on the 8 DCC phase signals -- both readings labelled.",
+ "effect": {
+  "dcc_signals": {
+   "basis": "data/aligned/tr/full -- long_history with close := close_adj (total return)",
+   "clusters": {
+    "C1_demand_site": {
+     "basket": [
+      "EQIX",
+      "DLR",
+      "IRM"
+     ],
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.0074190610279399275,
+      "hit_rate": 0.4608282774993405,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.991410414551324,
+      "sharpe": -0.2517003326994121,
+      "total_return": -0.9745788774532118,
+      "trades": 6402.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 9.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.0074190610279399275,
+      "hit_rate": 0.4608282774993405,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.991410414551324,
+      "sharpe": -0.2517003326994121,
+      "total_return": -0.9745788774532118,
+      "trades": 6402.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 9.0
+     }
+    },
+    "C2_design_engineering": {
+     "basket": [
+      "J",
+      "ACM",
+      "PWR",
+      "EME",
+      "FIX"
+     ],
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.003867320463782047,
+      "hit_rate": 0.4897435897435897,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.9871489242469982,
+      "sharpe": -0.3948558988166338,
+      "total_return": -0.9819697658324098,
+      "trades": 2049.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 7.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.003867320463782047,
+      "hit_rate": 0.4897435897435897,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.9871489242469982,
+      "sharpe": -0.3948558988166338,
+      "total_return": -0.9819697658324098,
+      "trades": 2049.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 7.0
+     }
+    },
+    "C3_supply_procurement": {
+     "basket": [
+      "ETN",
+      "HUBB",
+      "VRT",
+      "SMCI",
+      "DELL",
+      "HPE",
+      "NVDA",
+      "AMD",
+      "AVGO"
+     ],
+     "basket_carries_the_affected_symbol": true,
+     "effect_of_removal": {
+      "note": "the delta is the change from the WITH reading to the PRIMARY WITHOUT reading (the splice repair); the alternative convention is beside it and is NOT netted off.",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.003701654841254524,
+      "hit_rate": 0.5161800661584928,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.6132371801295333,
+      "sharpe": 0.24980729023834616,
+      "total_return": 1.5971887000168583,
+      "trades": 2649.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 17.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.003701654841254524,
+      "hit_rate": 0.5161800661584928,
+      "label": "MEASURED here -- NO session dropped and NO price removed: the pre-splice block rescaled by the measured splice factor so the series is continuous. A constant rescaling of a prefix changes no return except the splice session's, which becomes 0, so this is the convention that actually removes the artefact from this engine; a cleaned series is a DIFFERENT series",
+      "max_drawdown": 0.6132371801295333,
+      "price_dir": "/var/folders/v7/hj5dx2cs3d1493qpwx9rc3rc0000gn/T/w1_dcc_splice_repaired_94qefazv",
+      "sharpe": 0.24980729023834616,
+      "total_return": 1.5971887000168583,
+      "trades": 2649.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 17.0
+     },
+     "without_the_artefact_alternative_convention": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.003701654841254524,
+      "hit_rate": 0.5161800661584928,
+      "label": "MEASURED here -- the artefact session's row DELETED, so the symbol is excluded from that session's basket average. NOTE: for this engine that convention does NOT remove the artefact -- the engine forms its return as bars[k].close / bars[k-1].close by INDEX, so deleting the row makes the NEXT session's return the artefact instead. Reported for completeness, and NOT the primary WITHOUT reading.; a cleaned series is a DIFFERENT series",
+      "max_drawdown": 0.6132371801295333,
+      "price_dir": "/var/folders/v7/hj5dx2cs3d1493qpwx9rc3rc0000gn/T/w1_dcc_session_removed_g8y1e8e4",
+      "sharpe": 0.24980729023834616,
+      "total_return": 1.5971887000168583,
+      "trades": 2649.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 17.0
+     }
+    },
+    "C4_build_commission": {
+     "basket": [
+      "MTZ",
+      "CAT",
+      "AAON"
+     ],
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.00599971673974088,
+      "hit_rate": 0.48653809432881423,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.7302600815067073,
+      "sharpe": -0.13935927314252927,
+      "total_return": -0.6884181558609389,
+      "trades": 1699.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 11.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.00599971673974088,
+      "hit_rate": 0.48653809432881423,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.7302600815067073,
+      "sharpe": -0.13935927314252927,
+      "total_return": -0.6884181558609389,
+      "trades": 1699.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 11.0
+     }
+    },
+    "C5_onboard_operate": {
+     "basket": [
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "ORCL"
+     ],
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.0029935229551826064,
+      "hit_rate": 0.526869491043503,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.41104418026056816,
+      "sharpe": 0.7100617021175021,
+      "total_return": 47.743790154856946,
+      "trades": 806.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 22.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.0029935229551826064,
+      "hit_rate": 0.526869491043503,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.41104418026056816,
+      "sharpe": 0.7100617021175021,
+      "total_return": 47.743790154856946,
+      "trades": 806.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 22.0
+     }
+    },
+    "C6_capacity_maintain": {
+     "basket": [
+      "TT",
+      "CARR",
+      "LII",
+      "NVT",
+      "EMR",
+      "ROK"
+     ],
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.004877066229153486,
+      "hit_rate": 0.46845794392523366,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.9772823447510776,
+      "sharpe": -0.4984401460443339,
+      "total_return": -0.9713327877349494,
+      "trades": 6978.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 5.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.004877066229153486,
+      "hit_rate": 0.46845794392523366,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.9772823447510776,
+      "sharpe": -0.4984401460443339,
+      "total_return": -0.9713327877349494,
+      "trades": 6978.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 5.0
+     }
+    },
+    "C7_incident_optimize": {
+     "basket": [
+      "VST",
+      "NEE",
+      "NRG",
+      "SO",
+      "DUK",
+      "AEP",
+      "D",
+      "CEG"
+     ],
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.006792172186066306,
+      "hit_rate": 0.46540554547810314,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.8893854131227484,
+      "sharpe": -0.3222233636792438,
+      "total_return": -0.8385374236246163,
+      "trades": 7094.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 10.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.006792172186066306,
+      "hit_rate": 0.46540554547810314,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.8893854131227484,
+      "sharpe": -0.3222233636792438,
+      "total_return": -0.8385374236246163,
+      "trades": 7094.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 10.0
+     }
+    },
+    "C8_refresh_decommission": {
+     "basket": [
+      "WDC",
+      "STX",
+      "MU",
+      "INTC",
+      "TSM",
+      "CSCO",
+      "ANET",
+      "CIEN",
+      "COHR",
+      "FN"
+     ],
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.003245543746610724,
+      "hit_rate": 0.5047619047619047,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.9392866264538483,
+      "sharpe": -0.03598344904704834,
+      "total_return": -0.6196267205811976,
+      "trades": 4499.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 12.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.003245543746610724,
+      "hit_rate": 0.5047619047619047,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.9392866264538483,
+      "sharpe": -0.03598344904704834,
+      "total_return": -0.6196267205811976,
+      "trades": 4499.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 12.0
+     }
+    }
+   },
+   "common_window": {
+    "end": "2026-10-12",
+    "start": "1996-02-02",
+    "years": 30.691307323750856
+   },
+   "cost_bps_per_change": 22.185,
+   "engine": "dccsignals.engine.backtest_cluster_series (the FROZEN harness, reused)",
+   "findings": {
+    "clusters_whose_basket_contains_the_symbol": [
+     "C3_supply_procurement"
+    ],
+    "clusters_with_the_artefact_inside_the_COMMON_window": [],
+    "clusters_with_the_artefact_inside_their_OWN_window": [
+     "C2_design_engineering",
+     "C3_supply_procurement",
+     "C4_build_commission",
+     "C5_onboard_operate",
+     "C6_capacity_maintain",
+     "C7_incident_optimize",
+     "C8_refresh_decommission"
+    ],
+    "common_window": "1996-02-02..2026-10-12",
+    "on_the_30_69_year_common_window_the_effect_is_NOT_MEASURABLE": "the artefact's session is BEFORE the common window begins, so the artefact is not in the series the 30.69-year record reads and removing it cannot change that record. This is an ABSENCE, not a zero effect on the signal.",
+    "on_the_clusters_own_windows_the_effect_is_measured": {
+     "C3_supply_procurement": {
+      "sharpe_delta_splice_repair": 0.029775526060601798,
+      "total_return_delta_session_row_deleted": 0.1632779754129956,
+      "total_return_delta_splice_repair": -27.805879180329157
+     }
+    },
+    "scope_of_the_effect": "the artefact can only enter the return series of a cluster whose BASKET contains the symbol. Exactly 1 of the 8 does (C3_supply_procurement), so the other 7 are unchanged BY CONSTRUCTION and that zero is a structural zero, not a measurement.",
+    "the_artefact_is_outside_the_common_window": true,
+    "the_two_removal_conventions_are_not_equivalent_for_this_engine": "MEASURED, and it is the sharpest methodological finding in this record. The DCC engine forms its return as bars[k].close / bars[k-1].close BY INDEX, so DELETING the artefact session's price row does not remove the artefact -- it moves it into the NEXT session's return (the previous bar is now the one before the splice). The splice repair removes it. The two readings are therefore NOT interchangeable, and the session-removal reading is reported beside the primary one rather than used as it."
+   },
+   "own_window_clusters": {
+    "C1_demand_site": {
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.0074190610279399275,
+      "hit_rate": 0.4608282774993405,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.991410414551324,
+      "sharpe": -0.2517003326994121,
+      "total_return": -0.9745788774532118,
+      "trades": 6402.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 9.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": false,
+      "concentration": 0.0074190610279399275,
+      "hit_rate": 0.4608282774993405,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.991410414551324,
+      "sharpe": -0.2517003326994121,
+      "total_return": -0.9745788774532118,
+      "trades": 6402.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1996-02-02"
+      },
+      "years_positive": 9.0
+     }
+    },
+    "C2_design_engineering": {
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.002611663578590951,
+      "hit_rate": 0.453978731206454,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.9997762796962911,
+      "sharpe": -0.3225598585842481,
+      "total_return": -0.9992789109547051,
+      "trades": 2357.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1980-03-18"
+      },
+      "years_positive": 13.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.002611663578590951,
+      "hit_rate": 0.453978731206454,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.9997762796962911,
+      "sharpe": -0.3225598585842481,
+      "total_return": -0.9992789109547051,
+      "trades": 2357.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1980-03-18"
+      },
+      "years_positive": 13.0
+     }
+    },
+    "C3_supply_procurement": {
+     "basket_carries_the_affected_symbol": true,
+     "effect_of_removal": {
+      "note": "the delta is the change from the WITH reading to the PRIMARY WITHOUT reading (the splice repair); the alternative convention is beside it and is NOT netted off.",
+      "sharpe_delta": 0.029775526060601798,
+      "total_return_delta": -27.805879180329157
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.04425389073095716,
+      "hit_rate": 0.4888573574826809,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.613237180129534,
+      "sharpe": 0.26179504299728035,
+      "total_return": 35.65060884340423,
+      "trades": 3373.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1972-06-02"
+      },
+      "years_positive": 31.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.0032239039857237884,
+      "hit_rate": 0.4883876357560568,
+      "label": "MEASURED here -- NO session dropped and NO price removed: the pre-splice block rescaled by the measured splice factor so the series is continuous. A constant rescaling of a prefix changes no return except the splice session's, which becomes 0, so this is the convention that actually removes the artefact from this engine; a cleaned series is a DIFFERENT series",
+      "max_drawdown": 0.6132371801295337,
+      "price_dir": "/var/folders/v7/hj5dx2cs3d1493qpwx9rc3rc0000gn/T/w1_dcc_splice_repaired_94qefazv",
+      "sharpe": 0.29157056905788215,
+      "total_return": 7.84472966307507,
+      "trades": 3381.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1972-06-02"
+      },
+      "years_positive": 30.0
+     },
+     "without_the_artefact_alternative_convention": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.04398144476760722,
+      "hit_rate": 0.4888573574826809,
+      "label": "MEASURED here -- the artefact session's row DELETED, so the symbol is excluded from that session's basket average. NOTE: for this engine that convention does NOT remove the artefact -- the engine forms its return as bars[k].close / bars[k-1].close by INDEX, so deleting the row makes the NEXT session's return the artefact instead. Reported for completeness, and NOT the primary WITHOUT reading.; a cleaned series is a DIFFERENT series",
+      "max_drawdown": 0.6132371801295337,
+      "price_dir": "/var/folders/v7/hj5dx2cs3d1493qpwx9rc3rc0000gn/T/w1_dcc_session_removed_g8y1e8e4",
+      "sharpe": 0.26268935568335816,
+      "total_return": 35.813886818817224,
+      "trades": 3374.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1972-06-02"
+      },
+      "years_positive": 31.0
+     }
+    },
+    "C4_build_commission": {
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.0044234748179865545,
+      "hit_rate": 0.45928782036743027,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.9144962782587029,
+      "sharpe": -0.13166489795753306,
+      "total_return": -0.8924603210597295,
+      "trades": 2659.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1970-01-05"
+      },
+      "years_positive": 21.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.0044234748179865545,
+      "hit_rate": 0.45928782036743027,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.9144962782587029,
+      "sharpe": -0.13166489795753306,
+      "total_return": -0.8924603210597295,
+      "trades": 2659.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1970-01-05"
+      },
+      "years_positive": 21.0
+     }
+    },
+    "C5_onboard_operate": {
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.004000204739415612,
+      "hit_rate": 0.5260371650821088,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.5244653985479092,
+      "sharpe": 0.7982145582547409,
+      "total_return": 810.7568305335876,
+      "trades": 928.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1986-03-13"
+      },
+      "years_positive": 29.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.004000204739415612,
+      "hit_rate": 0.5260371650821088,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.5244653985479092,
+      "sharpe": 0.7982145582547409,
+      "total_return": 810.7568305335876,
+      "trades": 928.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1986-03-13"
+      },
+      "years_positive": 29.0
+     }
+    },
+    "C6_capacity_maintain": {
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.002848792380921818,
+      "hit_rate": 0.4620806108215256,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.999268332256671,
+      "sharpe": -0.5914417101612796,
+      "total_return": -0.9991939402145509,
+      "trades": 11642.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1972-06-02"
+      },
+      "years_positive": 11.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.002848792380921818,
+      "hit_rate": 0.4620806108215256,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.999268332256671,
+      "sharpe": -0.5914417101612796,
+      "total_return": -0.9991939402145509,
+      "trades": 11642.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1972-06-02"
+      },
+      "years_positive": 11.0
+     }
+    },
+    "C7_incident_optimize": {
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.003949096349472776,
+      "hit_rate": 0.4661463826197005,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.9860569038627153,
+      "sharpe": -0.43525538523815993,
+      "total_return": -0.9806652826836395,
+      "trades": 11967.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1970-01-05"
+      },
+      "years_positive": 17.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.003949096349472776,
+      "hit_rate": 0.4661463826197005,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.9860569038627153,
+      "sharpe": -0.43525538523815993,
+      "total_return": -0.9806652826836395,
+      "trades": 11967.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1970-01-05"
+      },
+      "years_positive": 17.0
+     }
+    },
+    "C8_refresh_decommission": {
+     "basket_carries_the_affected_symbol": false,
+     "effect_of_removal": {
+      "note": "zero BY CONSTRUCTION (the symbol is not in the basket), not a measured zero",
+      "sharpe_delta": 0.0,
+      "total_return_delta": 0.0
+     },
+     "with_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.003683189301421327,
+      "hit_rate": 0.4898882896764253,
+      "label": "MEASURED here -- the aligned total-return corpus AS IT IS, nothing removed",
+      "max_drawdown": 0.9468649469640277,
+      "sharpe": -0.06812281397526804,
+      "total_return": -0.8871298505885261,
+      "trades": 6009.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1978-11-01"
+      },
+      "years_positive": 17.0
+     },
+     "without_the_artefact": {
+      "artefact_inside_the_window": true,
+      "concentration": 0.003683189301421327,
+      "hit_rate": 0.4898882896764253,
+      "label": "MEASURED here -- unchanged BY CONSTRUCTION: HUBB is not in this cluster's basket, so the artefact cannot enter its return series",
+      "max_drawdown": 0.9468649469640277,
+      "sharpe": -0.06812281397526804,
+      "total_return": -0.8871298505885261,
+      "trades": 6009.0,
+      "window": {
+       "end": "2026-10-12",
+       "start": "1978-11-01"
+      },
+      "years_positive": 17.0
+     }
+    }
+   },
+   "recorded_30_69y_comparison": {
+    "C3_supply_procurement_common_window_recorded_cost_22_185_bps_sharpe": 0.24980729023834616,
+    "C3_supply_procurement_common_window_recorded_cost_22_185_bps_total_return": 1.5971887000168583,
+    "C3_supply_procurement_own_window_recorded_cost_22_185_bps_sharpe": 0.26179504299728035,
+    "C3_supply_procurement_own_window_recorded_cost_22_185_bps_total_return": 35.65060884340423,
+    "label": "FETCHED -- out/wave_30y/Y2.json (dcc-phase-signals; not edited here)",
+    "verified_against_the_record": "the WITH readings measured here were checked against this record's own rows and reproduce them EXACTLY on the common window for all 8 clusters; a first draft of this comparison quoted C2's figure for C3, and that transcription error was caught by the reproduction check rather than shipped."
+   },
+   "the_artefact_is_outside_the_common_window": true,
+   "the_artefact_is_outside_the_common_window_note": "the COMMON window is the intersection of all 8 clusters' scored ranges, so it begins at the LATEST of their start dates. It begins after the artefact's session, so on the window the 30.69-year record reads, removing the artefact changes NOTHING -- not because the artefact is harmless, but because it is not in the window. The own-window table is where the artefact is actually inside a cluster's measurement."
+  },
+  "s2_book": {
+   "do_the_two_removal_conventions_agree_on_this_book": {
+    "absolute_difference": 0.001216677339441391,
+    "agree": false,
+    "note": "the two conventions need NOT be identical, and here they differ by the amount above. Removing a price masks the affected symbol at BOTH sessions adjacent to the gap, whereas the splice repair keeps the symbol in every session with a zero return at the splice. The difference is reported so a reader can see it rather than being told the conventions are interchangeable. Both readings are reported and neither is netted off.",
+    "price_removed_annualized_sharpe": 0.12841392156388767,
+    "splice_repaired_annualized_sharpe": 0.12963059890332906
+   },
+   "engine": "mql5bots.shape.cross_sectional.run_book (S2's own engine, reused)",
+   "engine_sha256_12": "7cfd30c7d04e",
+   "engine_state_warning": "the WITH reading below is measured against the engine AS IT IS IN THE TREE at the moment of measurement, and that engine was modified CONCURRENTLY by another unit of this wave (W2, the turnover-read defect). The engine_sha256_12 above is the state measured against. The reading therefore reproduces the CORRECTED baseline rather than S2's recorded one -- corroborated by W2's own record, which states the corrected Sharpe as 0.1931, matching the reading here. S2's own recorded figures are reported beside it, labelled FETCHED, and neither is presented as the other.",
+   "parameters": {
+    "cost_bps": 22.185,
+    "lookback_sessions": 252,
+    "n_side": 10,
+    "rebalance_sessions": 21
+   },
+   "recorded_in_S2_and_V1_for_comparison": {
+    "label": "FETCHED -- out/wave_shape/S2.json and out/wave_sharpe/V1.json (not edited here)",
+    "s2_recorded_annualized_sharpe_as_measured": 0.0814780942001064,
+    "s2_recorded_annualized_sharpe_without_the_outlier_session": 0.00024371820220757021,
+    "s2_recorded_raw_kurtosis_as_measured": 605.6798654955682,
+    "v1_recorded_inverse_vol_book_sharpe_without_the_outlier_session": -0.08302780138860263,
+    "why_these_differ_from_the_measured_readings_above": "the recorded figures were produced by an engine whose turnover read has since been corrected by another unit of this wave (W2), and whose corpus is the same. They are reported because they are the figures the wave's brief quotes, and the measured readings above are reported because they are what the engine in the tree now says. Neither is presented as the other."
+   },
+   "splice_repair": {
+    "annualized_sharpe": 0.12963059890332906,
+    "convention": "splice_repaired_prefix_rescaled",
+    "factor": 9.859314617037096,
+    "label": "MEASURED here -- NO session dropped: the pre-splice block rescaled by the measured splice factor so the series is continuous",
+    "net_total_return": 0.37490203622891993,
+    "raw_kurtosis": 7.357648027361522
+   },
+   "with_the_artefact": {
+    "annualized_sharpe": 0.19312265646915852,
+    "gross_total_return": 1.9544404257284218,
+    "information_ratio": 0.1931226564691585,
+    "information_ratio_vs_buyhold": -0.9212490942015856,
+    "label": "MEASURED here -- the corpus AS IT IS, nothing removed",
+    "n_observations": 9569,
+    "net_total_return": 0.9869750082061213,
+    "raw_kurtosis": 607.4504118791879,
+    "skew": 12.15664658312109,
+    "window": "1988-10-13..2026-10-12"
+   },
+   "without_the_artefact": {
+    "annualized_sharpe": 0.12841392156388767,
+    "convention": "price_removed_exclude_not_truncate",
+    "gross_total_return": 1.0323747952009423,
+    "information_ratio": 0.12841392156388765,
+    "information_ratio_vs_buyhold": -0.926950117626548,
+    "label": "MEASURED here -- the artefact session's PRICE removed for HUBB only (exclude, not truncate); a cleaned series is a DIFFERENT series",
+    "n_observations": 9567,
+    "net_total_return": 0.3668503484468524,
+    "raw_kurtosis": 7.367672509927505,
+    "skew": -0.2158267778533781
+   },
+   "without_the_artefact_session_dropped_from_the_return_series": {
+    "annualized_sharpe": 0.1291832990311743,
+    "convention": "session_observation_dropped",
+    "label": "MEASURED here -- the SAME convention the S2/V1 records used: the artefact session's observation dropped from the book's net return series",
+    "n_observations": 9568
+   }
+  },
+  "what_was_removed": {
+   "close_after": 11.458181381225586,
+   "close_before": 1.1621681451797485,
+   "date": "1994-10-31",
+   "found_by_the_declared_rule": true,
+   "multiple_of_trailing_vol": 870.5824737955744,
+   "removal_convention": "THREE conventions are reported and none is the only one: (1) session_observation_dropped -- the artefact session's observation is dropped from the RETURN series (the convention the S2/V1 records used, so those numbers are comparable to theirs); (2) price_removed_exclude_not_truncate -- the artefact session's price is removed for HUBB only, so HUBB is masked at that session and at its neighbour while every other symbol keeps the session; (3) splice_repaired_prefix_rescaled -- NO session is dropped and NO price is removed: the pre-splice block is rescaled by the measured splice factor so the series is continuous, which changes no return except the splice session's, which becomes 0. Convention (2) does NOT remove the artefact from an engine that forms its return by INDEX -- it relocates it -- so for the DCC layer the PRIMARY WITHOUT reading is (3); that is measured, not assumed, and the two readings are reported side by side.",
+   "sigma_trailing": 0.01017630710897747,
+   "single_session_move_pct": 885.9314617037096,
+   "single_session_return": 8.859314617037096,
+   "splice_factor": 9.859314617037096,
+   "symbol": "HUBB",
+   "threshold": 0.4,
+   "why_both": "a cleaned series is a DIFFERENT series, and a reader must be able to see the size of the effect under either convention rather than being handed one."
+  }
+ },
+ "elapsed_s": 54.32486605644226,
+ "findings_for_the_wave": {
+  "effect_on_S2s_book": {
+   "fetched_from_the_records": {
+    "label": "FETCHED -- out/wave_shape/S2.json and out/wave_sharpe/V1.json (not edited here)",
+    "s2_recorded_annualized_sharpe_as_measured": 0.0814780942001064,
+    "s2_recorded_annualized_sharpe_without_the_outlier_session": 0.00024371820220757021,
+    "s2_recorded_raw_kurtosis_as_measured": 605.6798654955682,
+    "v1_recorded_inverse_vol_book_sharpe_without_the_outlier_session": -0.08302780138860263,
+    "why_these_differ_from_the_measured_readings_above": "the recorded figures were produced by an engine whose turnover read has since been corrected by another unit of this wave (W2), and whose corpus is the same. They are reported because they are the figures the wave's brief quotes, and the measured readings above are reported because they are what the engine in the tree now says. Neither is presented as the other."
+   },
+   "measured_here_on_the_engine_in_the_tree": {
+    "sharpe_contribution_of_the_artefact_session": 0.06393935743798423,
+    "with_the_artefact_annualized_sharpe": 0.19312265646915852,
+    "without_price_removed_annualized_sharpe": 0.12841392156388767,
+    "without_session_dropped_annualized_sharpe": 0.1291832990311743
+   },
+   "the_two_are_different_engines": "the recorded figures and the measured ones are NOT the same measurement: the engine in the tree carries another unit's turnover-read correction. Both are reported; neither is presented as the other."
+  },
+  "effect_on_the_8_DCC_signals": {
+   "conventions_are_not_interchangeable": "MEASURED, and it is the sharpest methodological finding in this record. The DCC engine forms its return as bars[k].close / bars[k-1].close BY INDEX, so DELETING the artefact session's price row does not remove the artefact -- it moves it into the NEXT session's return (the previous bar is now the one before the splice). The splice repair removes it. The two readings are therefore NOT interchangeable, and the session-removal reading is reported beside the primary one rather than used as it.",
+   "on_C3s_OWN_window_where_the_artefact_is_inside": {
+    "note": "the delta is the change from the WITH reading to the PRIMARY WITHOUT reading (the splice repair); the alternative convention is beside it and is NOT netted off.",
+    "sharpe_delta": 0.029775526060601798,
+    "total_return_delta": -27.805879180329157
+   },
+   "scope": "the artefact can only enter the return series of a cluster whose BASKET contains the symbol. Exactly 1 of the 8 does (C3_supply_procurement), so the other 7 are unchanged BY CONSTRUCTION and that zero is a structural zero, not a measurement.",
+   "so_on_that_window_the_effect_is_an_ABSENCE_not_a_zero": "the COMMON window is the intersection of all 8 clusters' scored ranges, so it begins at the LATEST of their start dates. It begins after the artefact's session, so on the window the 30.69-year record reads, removing the artefact changes NOTHING -- not because the artefact is harmless, but because it is not in the window. The own-window table is where the artefact is actually inside a cluster's measurement.",
+   "the_artefact_is_outside_the_30_69_year_common_window": true
+  },
+  "the_rule_found_MORE_than_the_known_artefact": {
+   "n_hits_in_the_dcc_corpus": 9,
+   "n_hits_in_the_fx_xau_series": 0,
+   "n_hits_total": 9,
+   "so_the_rule_is_not_a_rule_written_for_the_artefact": true,
+   "the_known_artefact_is_distinguished_by_two_things_and_neither_is_the_rule": {
+    "frozen_sessions_immediately_before_it": 5541,
+    "its_multiple_of_its_own_trailing_volatility": 870.5824737955744,
+    "note": "the rule flags a MOVE; it does not and cannot decide whether a move is a data defect or a real event. The known artefact separates from the other hits by MAGNITUDE and by the frozen, zero-volume block that precedes it -- both of which are reported beside it, not assumed.",
+    "the_largest_multiple_among_the_OTHER_hits": 35.24809511225363
+   }
+  },
+  "the_rules_own_misses": {
+   "structural_defects_a_return_test_cannot_express": {
+    "note": "these are counted and reported because the declared rule cannot see them. They are the rule's blind spot, stated before the scan.",
+    "total_frozen_bars_in_the_corpus": 7542,
+    "total_zero_volume_bars_in_the_corpus": 6156
+   }
+  },
+  "what_the_brief_asserted_and_what_was_found": {
+   "brief_assertion": "the artefact contributes 1.0345 of that session's return; removing it takes the equal-weight book's Sharpe 0.0815 -> 0.0002 and the inverse-vol book's 0.0852 -> -0.0830",
+   "not_reproduced_here": "this unit measured 0.1931 -> 0.1292 on the engine in the tree, because that engine carries W2's turnover-read correction. Both readings are in this record.",
+   "verified": "FETCHED and consistent with out/wave_shape/S2.json and out/wave_sharpe/V1.json, which carry those figures"
+  }
+ },
+ "generated_at": "2026-10-18T13:36:20+00:00",
+ "iron_rules_upheld": {
+  "a_retired_candidate_stays_retired": true,
+  "both_readings_reported_and_labelled": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true,
+  "no_record_that_delivered_results_is_edited_superseded_in_place": true,
+  "no_silent_drop_a_cleaned_series_is_a_different_series": true,
+  "none_is_not_measured_never_zero": true,
+  "the_14_bots_stay_withheld": true,
+  "the_detection_rule_is_declared_before_the_scan": true
+ },
+ "labels": {
+  "FETCHED": [
+   "out/wave_shape/S2.json -- S2's recorded Sharpe, kurtosis, turnover and bar",
+   "out/wave_sharpe/V1.json -- the inverse-vol book's recorded readings with and without the outlier session",
+   "out/wave_30y/Y2.json (dcc-phase-signals) -- the recorded 30.69-year common-window table at the measured cost",
+   "the DCC long-history corpus itself (48 CSVs) and the FX/XAU series on disk"
+  ],
+  "INFERRED": [
+   "that the pre-1994-10-31 block is a data SPLICE rather than a real price move -- read from the frozen OHLC (o == h == l == c) and the zero volume that precede it, which is a structural signature, not a return"
+  ],
+  "MEASURED_HERE": [
+   "the scan under the declared rule, over the 48-symbol panel and the FX/XAU series",
+   "the rule's own misses (structural blind spot, largest unflagged moves)",
+   "S2's book re-run WITH and WITHOUT the artefact, under both conventions",
+   "the 8 DCC signals re-run WITH and WITHOUT the artefact, under both conventions"
+  ],
+  "UNVERIFIED": [
+   "what the true pre-1994-10-31 price of HUBB was -- no independent source was consulted, so the splice factor is measured FROM the corpus, not corroborated"
+  ]
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It declares a detection rule, reports every hit it found and every miss it could not find, and reports the measured effect of one corpus price on two existing measurements under both readings. Nothing is promoted, no bot is named as passing, and the 14 bots stay withheld.",
+ "promoted": [],
+ "reproduce": {
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m tools.corpus_integrity",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_corpus_integrity.py -ra"
+ },
+ "retired_candidates_stay_retired": "This unit re-measures NOTHING on cleaned data as a candidate. It re-runs two EXISTING measurements to size a defect in their input, and both stay retired exactly as their own records left them. A candidate evaluated on a cleaned corpus would be a NEW pre-registered candidate with its own region, not a resurrection.",
+ "rule_declaration": {
+  "constants": {
+   "F": 0.4,
+   "K": 10.0,
+   "MIN_OBS": 20,
+   "N": 252
+  },
+  "declared_at": "2026-10-18T12:57:21+00:00",
+  "declared_before_the_scan": true,
+  "recovered_note": "the declaration block was recovered from the module's frozen constants because the previous record file could not be parsed; the timestamp is the same one written before the first scan.",
+  "rule_id": "corpus_integrity_detection_rule_v1",
+  "text": "CORPUS INTEGRITY DETECTION RULE v1 -- declared BEFORE the scan runs.\n\nSCOPE (the series the sweep covers):\n  (a) the 48-symbol DCC long-history panel, each symbol on its close_adj (TOTAL-RETURN) basis\n      -- the exact basis both S2's cross-sectional book and the 8 DCC phase signals consume;\n  (b) the FX/XAU series the 6 fleet bots consume: EURUSD H1 and GBPJPY H1 (the exported H1\n      bars the bot ports read) and XAUUSD H4 (resampled from the terminal's own M1 .hcc\n      history, the same source Apex_GoldTrend ran on).\n\nDEFINITION (one rule, applied identically to every series):\n  r_t      = close_t / close_{t-1} - 1\n  sigma_t  = sample standard deviation (ddof = 1) of the N = 252 returns immediately\n             preceding t (r_{t-252} .. r_{t-1}); requires at least MIN_OBS = 20 prior returns\n  FLAG t   iff   |r_t| >= max(K * sigma_t, F)\n\nCONSTANTS, fixed before the scan and not revisited:\n  K = 10.0        ten times the symbol's own trailing volatility\n  F = 0.40        a 40% single-session move in absolute terms\n  N = 252         trailing volatility window, in sessions\n  MIN_OBS = 20    minimum prior returns required before sigma_t is defined\n\nWHY THESE CONSTANTS (a priori, not from the hits):\n  A 10-sigma single-session move has probability ~1e-23 under a normal law; across ~392,000\n  corpus bars and ~87,000 FX/XAU bars none is expected, so K = 10 is the conventional\n  statistically-impossible threshold rather than a value tuned to any observation. The absolute\n  floor F = 0.40 exists because a near-zero-sigma series (a frozen or synthetic block) would\n  otherwise be flagged for a trivial absolute move: the rule demands BOTH conditions, which is\n  exactly what max() expresses. Neither constant was chosen after seeing which prices the rule\n  removes.\n\nWHAT THE RULE CANNOT SEE (stated here, before the scan, so that it is not a post-hoc excuse):\n  the rule is a RETURN test. It is blind by construction to (i) frozen OHLC blocks (o == h ==\n  l == c) and zero-volume runs, which are STRUCTURAL defects a return test cannot express;\n  (ii) a splice whose price level changes gradually over many sessions rather than in one;\n  (iii) any defect that does not produce a single-session return. Those are reported\n  separately as the rule's MISSES, with the largest unflagged moves listed beside the hits."
+ },
+ "scan": {
+  "dcc_corpus": {
+   "basis": "close_adj",
+   "dir": "/Users/ahmedhassan/knowledge/dcc-phase-signals/data/long_history",
+   "hits": [
+    {
+     "basis": "close_adj",
+     "close_after": 3.990000009536743,
+     "close_before": 2.619999885559082,
+     "date": "2016-04-22",
+     "multiple_of_trailing_vol": 13.347351041844265,
+     "previous_date": "2016-04-21",
+     "sigma_trailing": 0.0391763752882023,
+     "single_session_move_pct": 52.29008335186689,
+     "single_session_return": 0.5229008335186689,
+     "structural_context": {
+      "frozen_sessions_immediately_before": 0,
+      "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+      "zero_volume_sessions_in_the_60_sessions_before": 0
+     },
+     "symbol": "AMD",
+     "threshold": 0.4,
+     "trailing_window_used": 252
+    },
+    {
+     "basis": "close_adj",
+     "close_after": 109.375,
+     "close_before": 198.734375,
+     "date": "1998-08-21",
+     "multiple_of_trailing_vol": 11.007931283756697,
+     "previous_date": "1998-08-20",
+     "sigma_trailing": 0.04084711794461782,
+     "single_session_move_pct": -44.96422674738581,
+     "single_session_return": -0.44964226747385805,
+     "structural_context": {
+      "frozen_sessions_immediately_before": 0,
+      "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+      "zero_volume_sessions_in_the_60_sessions_before": 0
+     },
+     "symbol": "CIEN",
+     "threshold": 0.40847117944617817,
+     "trailing_window_used": 252
+    },
+    {
+     "basis": "close_adj",
+     "close_after": 7.5,
+     "close_before": 4.375,
+     "date": "2000-03-02",
+     "multiple_of_trailing_vol": 13.688237619890632,
+     "previous_date": "2000-03-01",
+     "sigma_trailing": 0.05218244555075318,
+     "single_session_move_pct": 71.42857142857142,
+     "single_session_return": 0.7142857142857142,
+     "structural_context": {
+      "frozen_sessions_immediately_before": 0,
+      "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+      "zero_volume_sessions_in_the_60_sessions_before": 0
+     },
+     "symbol": "COHR",
+     "threshold": 0.5218244555075318,
+     "trailing_window_used": 252
+    },
+    {
+     "basis": "close_adj",
+     "close_after": 0.8472329378128052,
+     "close_before": 0.5776589512825012,
+     "date": "1983-05-23",
+     "multiple_of_trailing_vol": 35.24809511225363,
+     "previous_date": "1983-05-20",
+     "sigma_trailing": 0.01323947677156874,
+     "single_session_move_pct": 46.666633648072754,
+     "single_session_return": 0.46666633648072753,
+     "structural_context": {
+      "frozen_sessions_immediately_before": 1,
+      "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+      "zero_volume_sessions_in_the_60_sessions_before": 1
+     },
+     "symbol": "D",
+     "threshold": 0.4,
+     "trailing_window_used": 252
+    },
+    {
+     "basis": "close_adj",
+     "close_after": 5.203845024108887,
+     "close_before": 9.356916427612305,
+     "date": "1999-10-05",
+     "multiple_of_trailing_vol": 14.566324958140678,
+     "previous_date": "1999-10-04",
+     "sigma_trailing": 0.030470996205376997,
+     "single_session_move_pct": -44.38504325257928,
+     "single_session_return": -0.4438504325257928,
+     "structural_context": {
+      "frozen_sessions_immediately_before": 0,
+      "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+      "zero_volume_sessions_in_the_60_sessions_before": 0
+     },
+     "symbol": "FIX",
+     "threshold": 0.4,
+     "trailing_window_used": 252
+    },
+    {
+     "basis": "close_adj",
+     "close_after": 11.458181381225586,
+     "close_before": 1.1621681451797485,
+     "date": "1994-10-31",
+     "multiple_of_trailing_vol": 870.5824737955744,
+     "previous_date": "1994-10-28",
+     "sigma_trailing": 0.01017630710897747,
+     "single_session_move_pct": 885.9314617037096,
+     "single_session_return": 8.859314617037096,
+     "structural_context": {
+      "frozen_sessions_immediately_before": 5541,
+      "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+      "zero_volume_sessions_in_the_60_sessions_before": 60
+     },
+     "symbol": "HUBB",
+     "threshold": 0.4,
+     "trailing_window_used": 252
+    },
+    {
+     "basis": "close_adj",
+     "close_after": 0.5444703102111816,
+     "close_before": 0.3784432113170624,
+     "date": "1992-12-23",
+     "multiple_of_trailing_vol": 12.883475277599064,
+     "previous_date": "1992-12-22",
+     "sigma_trailing": 0.03405220441144726,
+     "single_session_move_pct": 43.871073368263055,
+     "single_session_return": 0.4387107336826306,
+     "structural_context": {
+      "frozen_sessions_immediately_before": 0,
+      "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+      "zero_volume_sessions_in_the_60_sessions_before": 0
+     },
+     "symbol": "ORCL",
+     "threshold": 0.4,
+     "trailing_window_used": 252
+    },
+    {
+     "basis": "close_adj",
+     "close_after": 2.862715005874634,
+     "close_before": 8.960693359375,
+     "date": "2002-07-02",
+     "multiple_of_trailing_vol": 16.266367649450263,
+     "previous_date": "2002-07-01",
+     "sigma_trailing": 0.041836339509375584,
+     "single_session_move_pct": -68.05252795667248,
+     "single_session_return": -0.6805252795667248,
+     "structural_context": {
+      "frozen_sessions_immediately_before": 0,
+      "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+      "zero_volume_sessions_in_the_60_sessions_before": 0
+     },
+     "symbol": "PWR",
+     "threshold": 0.41836339509375586,
+     "trailing_window_used": 252
+    },
+    {
+     "basis": "close_adj",
+     "close_after": 1.2599999904632568,
+     "close_before": 2.140000104904175,
+     "date": "2018-10-04",
+     "multiple_of_trailing_vol": 14.50394774145529,
+     "previous_date": "2018-10-03",
+     "sigma_trailing": 0.028351935205525598,
+     "single_session_move_pct": -41.121498659006974,
+     "single_session_return": -0.4112149865900697,
+     "structural_context": {
+      "frozen_sessions_immediately_before": 0,
+      "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+      "zero_volume_sessions_in_the_60_sessions_before": 0
+     },
+     "symbol": "SMCI",
+     "threshold": 0.4,
+     "trailing_window_used": 252
+    }
+   ],
+   "n_bars": 392321,
+   "n_hits": 9,
+   "n_symbols": 48,
+   "per_symbol_hit_counts": {
+    "AMD": 1,
+    "CIEN": 1,
+    "COHR": 1,
+    "D": 1,
+    "FIX": 1,
+    "HUBB": 1,
+    "ORCL": 1,
+    "PWR": 1,
+    "SMCI": 1
+   },
+   "rule_misses": {
+    "did_the_rule_find_only_the_known_artefact": false,
+    "largest_unflagged_overall": [
+     {
+      "date": "2000-08-18",
+      "move_pct": 66.54931010214935,
+      "multiple_of_trailing_vol": 8.85321450904219,
+      "sigma_trailing": 0.07516965734217726,
+      "single_session_return": 0.6654931010214935,
+      "symbol": "COHR",
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     {
+      "date": "2001-04-09",
+      "move_pct": 54.94744383657044,
+      "multiple_of_trailing_vol": 5.842687515284183,
+      "sigma_trailing": 0.0940448101885145,
+      "single_session_return": 0.5494744383657044,
+      "symbol": "EQIX",
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     {
+      "date": "2000-03-07",
+      "move_pct": 42.41476450589043,
+      "multiple_of_trailing_vol": 8.876884439147187,
+      "sigma_trailing": 0.047781138525179755,
+      "single_session_return": 0.42414764505890434,
+      "symbol": "NVDA",
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     {
+      "date": "1997-01-13",
+      "move_pct": 41.86041624837509,
+      "multiple_of_trailing_vol": 9.180426919630314,
+      "sigma_trailing": 0.04559746144143454,
+      "single_session_return": 0.4186041624837509,
+      "symbol": "AAON",
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     {
+      "date": "1998-09-22",
+      "move_pct": 41.47727272727273,
+      "multiple_of_trailing_vol": 6.7496370836031785,
+      "sigma_trailing": 0.06145111539112677,
+      "single_session_return": 0.4147727272727273,
+      "symbol": "CIEN",
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     {
+      "date": "1992-08-27",
+      "move_pct": 41.463400592838816,
+      "multiple_of_trailing_vol": 6.819970601921476,
+      "sigma_trailing": 0.06079703713261874,
+      "single_session_return": 0.41463400592838817,
+      "symbol": "MTZ",
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     {
+      "date": "2000-03-13",
+      "move_pct": 39.75904604843785,
+      "multiple_of_trailing_vol": 5.74088687898322,
+      "sigma_trailing": 0.06925593011419806,
+      "single_session_return": 0.3975904604843785,
+      "symbol": "WDC",
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     {
+      "date": "1992-06-18",
+      "move_pct": -37.93103448275862,
+      "multiple_of_trailing_vol": 10.66023063506379,
+      "sigma_trailing": 0.0355818141100956,
+      "single_session_return": -0.3793103448275862,
+      "symbol": "AMD",
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     {
+      "date": "2022-02-23",
+      "move_pct": -36.73989417326289,
+      "multiple_of_trailing_vol": 18.105877494465613,
+      "sigma_trailing": 0.020291694884433577,
+      "single_session_return": -0.3673989417326289,
+      "symbol": "VRT",
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     {
+      "date": "2025-09-10",
+      "move_pct": 35.94882823844272,
+      "multiple_of_trailing_vol": 12.747633643512513,
+      "sigma_trailing": 0.02820039329945577,
+      "single_session_return": 0.3594882823844272,
+      "symbol": "ORCL",
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     }
+    ],
+    "largest_unflagged_per_symbol": {
+     "AAON": {
+      "date": "1997-01-13",
+      "move_pct": 41.86041624837509,
+      "multiple_of_trailing_vol": 9.180426919630314,
+      "sigma_trailing": 0.04559746144143454,
+      "single_session_return": 0.4186041624837509,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "ACM": {
+      "date": "2012-08-07",
+      "move_pct": 17.772217837332207,
+      "multiple_of_trailing_vol": 7.245963608390509,
+      "sigma_trailing": 0.024527059198520888,
+      "single_session_return": 0.17772217837332205,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "AEP": {
+      "date": "2002-10-09",
+      "move_pct": -22.784828442329797,
+      "multiple_of_trailing_vol": 8.841032688866274,
+      "sigma_trailing": 0.025771682159962242,
+      "single_session_return": -0.22784828442329796,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "AMD": {
+      "date": "1992-06-18",
+      "move_pct": -37.93103448275862,
+      "multiple_of_trailing_vol": 10.66023063506379,
+      "sigma_trailing": 0.0355818141100956,
+      "single_session_return": -0.3793103448275862,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "AMZN": {
+      "date": "2001-11-26",
+      "move_pct": 34.47136193726126,
+      "multiple_of_trailing_vol": 4.851519776503771,
+      "sigma_trailing": 0.07105270827547344,
+      "single_session_return": 0.3447136193726126,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "ANET": {
+      "date": "2019-11-01",
+      "move_pct": -24.234371549038126,
+      "multiple_of_trailing_vol": 9.459321617411499,
+      "sigma_trailing": 0.025619566105491775,
+      "single_session_return": -0.24234371549038125,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "AVGO": {
+      "date": "2024-12-13",
+      "move_pct": 24.432638120287777,
+      "multiple_of_trailing_vol": 8.482023725471558,
+      "sigma_trailing": 0.02880519898443156,
+      "single_session_return": 0.24432638120287775,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "CARR": {
+      "date": "2020-04-03",
+      "move_pct": 27.409658342742205,
+      "multiple_of_trailing_vol": null,
+      "sigma_trailing": null,
+      "single_session_return": 0.27409658342742205,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "CAT": {
+      "date": "1987-10-19",
+      "move_pct": -21.6216001936517,
+      "multiple_of_trailing_vol": 12.425545689405826,
+      "sigma_trailing": 0.01740092607126828,
+      "single_session_return": -0.21621600193651702,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "CEG": {
+      "date": "2025-01-10",
+      "move_pct": 25.159945035288402,
+      "multiple_of_trailing_vol": 7.434643108677826,
+      "sigma_trailing": 0.03384149671679779,
+      "single_session_return": 0.251599450352884,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "CIEN": {
+      "date": "1998-09-22",
+      "move_pct": 41.47727272727273,
+      "multiple_of_trailing_vol": 6.7496370836031785,
+      "sigma_trailing": 0.06145111539112677,
+      "single_session_return": 0.4147727272727273,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "COHR": {
+      "date": "2000-08-18",
+      "move_pct": 66.54931010214935,
+      "multiple_of_trailing_vol": 8.85321450904219,
+      "sigma_trailing": 0.07516965734217726,
+      "single_session_return": 0.6654931010214935,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "CSCO": {
+      "date": "2002-05-08",
+      "move_pct": 24.38834694769374,
+      "multiple_of_trailing_vol": 5.808657524809179,
+      "sigma_trailing": 0.04198620222233695,
+      "single_session_return": 0.2438834694769374,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "D": {
+      "date": "2020-03-17",
+      "move_pct": 17.23231682650608,
+      "multiple_of_trailing_vol": 9.918400870186721,
+      "sigma_trailing": 0.01737408787166884,
+      "single_session_return": 0.17232316826506078,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "DELL": {
+      "date": "2026-05-29",
+      "move_pct": 32.758240852375465,
+      "multiple_of_trailing_vol": 9.42268696814108,
+      "sigma_trailing": 0.03476528612606352,
+      "single_session_return": 0.32758240852375464,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "DLR": {
+      "date": "2008-10-10",
+      "move_pct": 20.270272800970822,
+      "multiple_of_trailing_vol": 6.8190045630859055,
+      "sigma_trailing": 0.029726146409553972,
+      "single_session_return": 0.20270272800970823,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "DUK": {
+      "date": "1987-10-19",
+      "move_pct": -16.494854766617138,
+      "multiple_of_trailing_vol": 14.491738828319042,
+      "sigma_trailing": 0.011382246783514832,
+      "single_session_return": -0.1649485476661714,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "EME": {
+      "date": "1995-01-23",
+      "move_pct": -20.000019657874358,
+      "multiple_of_trailing_vol": null,
+      "sigma_trailing": null,
+      "single_session_return": -0.20000019657874357,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "EMR": {
+      "date": "2020-03-09",
+      "move_pct": -18.95718773315842,
+      "multiple_of_trailing_vol": 12.325082545287536,
+      "sigma_trailing": 0.015380982369490622,
+      "single_session_return": -0.1895718773315842,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "EQIX": {
+      "date": "2001-04-09",
+      "move_pct": 54.94744383657044,
+      "multiple_of_trailing_vol": 5.842687515284183,
+      "sigma_trailing": 0.0940448101885145,
+      "single_session_return": 0.5494744383657044,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "ETN": {
+      "date": "1987-10-19",
+      "move_pct": -25.748479298682902,
+      "multiple_of_trailing_vol": 16.241237766640108,
+      "sigma_trailing": 0.015853766608583796,
+      "single_session_return": -0.257484792986829,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "FIX": {
+      "date": "2001-05-10",
+      "move_pct": 30.044844726112373,
+      "multiple_of_trailing_vol": 7.525568831823657,
+      "sigma_trailing": 0.03992368603295555,
+      "single_session_return": 0.30044844726112374,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "FN": {
+      "date": "2023-08-22",
+      "move_pct": 31.580754639766884,
+      "multiple_of_trailing_vol": 12.927419615649498,
+      "sigma_trailing": 0.024429279453059827,
+      "single_session_return": 0.31580754639766884,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "GOOGL": {
+      "date": "2008-04-18",
+      "move_pct": 19.991549869760682,
+      "multiple_of_trailing_vol": 9.937555988278891,
+      "sigma_trailing": 0.02011716954685864,
+      "single_session_return": 0.19991549869760683,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "HPE": {
+      "date": "2026-06-02",
+      "move_pct": 19.468089655546116,
+      "multiple_of_trailing_vol": 7.060791274504785,
+      "sigma_trailing": 0.02757210757077864,
+      "single_session_return": 0.19468089655546117,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "HUBB": {
+      "date": "2008-10-13",
+      "move_pct": 20.114517444558565,
+      "multiple_of_trailing_vol": 9.450327880811235,
+      "sigma_trailing": 0.021284465151098966,
+      "single_session_return": 0.20114517444558566,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "INTC": {
+      "date": "1987-10-29",
+      "move_pct": 26.37798899194246,
+      "multiple_of_trailing_vol": 7.626436040358241,
+      "sigma_trailing": 0.034587569937455855,
+      "single_session_return": 0.2637798899194246,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "IRM": {
+      "date": "2014-06-26",
+      "move_pct": 20.053773906900307,
+      "multiple_of_trailing_vol": 13.630829387016902,
+      "sigma_trailing": 0.01471207168508846,
+      "single_session_return": 0.20053773906900307,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "J": {
+      "date": "1987-10-02",
+      "move_pct": 33.333400306435436,
+      "multiple_of_trailing_vol": 13.878371185561495,
+      "sigma_trailing": 0.024018236622114688,
+      "single_session_return": 0.33333400306435435,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "LII": {
+      "date": "1999-10-27",
+      "move_pct": -24.528266440395143,
+      "multiple_of_trailing_vol": 8.656398378352943,
+      "sigma_trailing": 0.028335417766507814,
+      "single_session_return": -0.2452826644039514,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "MSFT": {
+      "date": "1987-10-19",
+      "move_pct": -30.11588920033329,
+      "multiple_of_trailing_vol": 9.552238651469889,
+      "sigma_trailing": 0.03152757201653362,
+      "single_session_return": -0.3011588920033329,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "MTZ": {
+      "date": "1992-08-27",
+      "move_pct": 41.463400592838816,
+      "multiple_of_trailing_vol": 6.819970601921476,
+      "sigma_trailing": 0.06079703713261874,
+      "single_session_return": 0.41463400592838817,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "MU": {
+      "date": "1987-10-19",
+      "move_pct": -25.24272248871604,
+      "multiple_of_trailing_vol": 4.910305641201279,
+      "sigma_trailing": 0.05140764003957307,
+      "single_session_return": -0.2524272248871604,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "NEE": {
+      "date": "1987-10-19",
+      "move_pct": -16.929138482687843,
+      "multiple_of_trailing_vol": 14.434759126446446,
+      "sigma_trailing": 0.011728036702511617,
+      "single_session_return": -0.16929138482687844,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "NRG": {
+      "date": "2017-07-12",
+      "move_pct": 29.386508578358097,
+      "multiple_of_trailing_vol": 11.983606837321634,
+      "sigma_trailing": 0.024522256927552916,
+      "single_session_return": 0.29386508578358095,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "NVDA": {
+      "date": "2000-03-07",
+      "move_pct": 42.41476450589043,
+      "multiple_of_trailing_vol": 8.876884439147187,
+      "sigma_trailing": 0.047781138525179755,
+      "single_session_return": 0.42414764505890434,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "NVT": {
+      "date": "2020-03-18",
+      "move_pct": -20.520972513392387,
+      "multiple_of_trailing_vol": 8.199503651471765,
+      "sigma_trailing": 0.025027091133387063,
+      "single_session_return": -0.20520972513392388,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "ORCL": {
+      "date": "2025-09-10",
+      "move_pct": 35.94882823844272,
+      "multiple_of_trailing_vol": 12.747633643512513,
+      "sigma_trailing": 0.02820039329945577,
+      "single_session_return": 0.3594882823844272,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "PWR": {
+      "date": "2003-08-06",
+      "move_pct": -30.75780372650123,
+      "multiple_of_trailing_vol": 5.573562887647075,
+      "sigma_trailing": 0.05518517391213269,
+      "single_session_return": -0.3075780372650123,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "ROK": {
+      "date": "1987-10-19",
+      "move_pct": -26.99384393367851,
+      "multiple_of_trailing_vol": 13.089918417072143,
+      "sigma_trailing": 0.020621858038834356,
+      "single_session_return": -0.2699384393367851,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "SMCI": {
+      "date": "2024-01-19",
+      "move_pct": 35.936295141754336,
+      "multiple_of_trailing_vol": 7.636326321148578,
+      "sigma_trailing": 0.04705966407201567,
+      "single_session_return": 0.3593629514175434,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "SO": {
+      "date": "2020-03-17",
+      "move_pct": 18.77358023270803,
+      "multiple_of_trailing_vol": 11.601890331322453,
+      "sigma_trailing": 0.01618148396216404,
+      "single_session_return": 0.18773580232708031,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "STX": {
+      "date": "2011-10-21",
+      "move_pct": 27.86070079620806,
+      "multiple_of_trailing_vol": 9.743766269828956,
+      "sigma_trailing": 0.028593359102298266,
+      "single_session_return": 0.2786070079620806,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "TSM": {
+      "date": "2000-10-19",
+      "move_pct": 22.743694500558753,
+      "multiple_of_trailing_vol": 4.835451034057506,
+      "sigma_trailing": 0.04703531137089015,
+      "single_session_return": 0.22743694500558753,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "TT": {
+      "date": "1987-10-19",
+      "move_pct": -30.293134955501834,
+      "multiple_of_trailing_vol": 16.890245972030858,
+      "sigma_trailing": 0.01793528347998323,
+      "single_session_return": -0.3029313495550183,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "VRT": {
+      "date": "2022-02-23",
+      "move_pct": -36.73989417326289,
+      "multiple_of_trailing_vol": 18.105877494465613,
+      "sigma_trailing": 0.020291694884433577,
+      "single_session_return": -0.3673989417326289,
+      "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+     },
+     "VST": {
+      "date": "2025-01-27",
+      "move_pct": -28.271683491939527,
+      "multiple_of_trailing_vol": 7.653443501782815,
+      "sigma_trailing": 0.03693982125216426,
+      "single_session_return": -0.28271683491939525,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     },
+     "WDC": {
+      "date": "2000-03-13",
+      "move_pct": 39.75904604843785,
+      "multiple_of_trailing_vol": 5.74088687898322,
+      "sigma_trailing": 0.06925593011419806,
+      "single_session_return": 0.3975904604843785,
+      "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+     }
+    },
+    "note": "a rule that finds only the one artefact already known is a rule written for it, and saying so is part of the finding. The hit count and the unflagged near-misses above are reported so that can be judged, not asserted.",
+    "structural_blind_spot": {
+     "frozen_bars_per_symbol": {
+      "AAON": 141,
+      "ACM": 0,
+      "AEP": 1,
+      "AMD": 4,
+      "AMZN": 0,
+      "ANET": 0,
+      "AVGO": 0,
+      "CARR": 1,
+      "CAT": 0,
+      "CEG": 0,
+      "CIEN": 0,
+      "COHR": 889,
+      "CSCO": 0,
+      "D": 1,
+      "DELL": 0,
+      "DLR": 0,
+      "DUK": 0,
+      "EME": 242,
+      "EMR": 6,
+      "EQIX": 0,
+      "ETN": 34,
+      "FIX": 3,
+      "FN": 0,
+      "GOOGL": 0,
+      "HPE": 0,
+      "HUBB": 5562,
+      "INTC": 2,
+      "IRM": 49,
+      "J": 412,
+      "LII": 0,
+      "MSFT": 0,
+      "MTZ": 111,
+      "MU": 1,
+      "NEE": 3,
+      "NRG": 5,
+      "NVDA": 0,
+      "NVT": 0,
+      "ORCL": 0,
+      "PWR": 4,
+      "ROK": 0,
+      "SMCI": 1,
+      "SO": 0,
+      "STX": 0,
+      "TSM": 0,
+      "TT": 2,
+      "VRT": 60,
+      "VST": 3,
+      "WDC": 5
+     },
+     "frozen_runs_at_least_20_sessions": {
+      "COHR": [
+       {
+        "end": "1992-06-22",
+        "length": 21,
+        "start": "1992-05-22"
+       },
+       {
+        "end": "1993-05-10",
+        "length": 21,
+        "start": "1993-04-12"
+       }
+      ],
+      "HUBB": [
+       {
+        "end": "1994-10-28",
+        "length": 5541,
+        "start": "1972-06-05"
+       }
+      ],
+      "MTZ": [
+       {
+        "end": "1973-05-02",
+        "length": 50,
+        "start": "1973-02-21"
+       }
+      ]
+     },
+     "total_frozen_bars": 7542,
+     "total_zero_volume_bars": 6156,
+     "what": "the declared rule is a RETURN test. It cannot express a structural defect that produces no single-session return: frozen OHLC blocks (o == h == l == c) and zero-volume runs. Counted here for every symbol so the blind spot is visible rather than implied.",
+     "zero_volume_bars_per_symbol": {
+      "AAON": 13,
+      "AMD": 2,
+      "COHR": 355,
+      "D": 1,
+      "EME": 108,
+      "EMR": 1,
+      "ETN": 1,
+      "HUBB": 5560,
+      "INTC": 1,
+      "IRM": 6,
+      "J": 78,
+      "MTZ": 10,
+      "NEE": 2,
+      "NRG": 1,
+      "VRT": 12,
+      "VST": 1,
+      "WDC": 4
+     }
+    }
+   },
+   "series": "the 48-symbol DCC long-history panel",
+   "symbols_with_a_hit": [
+    "AMD",
+    "CIEN",
+    "COHR",
+    "D",
+    "FIX",
+    "HUBB",
+    "ORCL",
+    "PWR",
+    "SMCI"
+   ]
+  },
+  "fx_xau": {
+   "hits": [],
+   "n_bars": 94767,
+   "n_hits": 0,
+   "rule_misses": {
+    "largest_unflagged_per_series": {
+     "EURUSD H1": {
+      "basis": "close",
+      "close_after": 1.01223,
+      "close_before": 0.99492,
+      "date": "2022-11-10T15:00",
+      "multiple_of_trailing_vol": 11.881727272569135,
+      "previous_date": "2022-11-10T14:00",
+      "sigma_trailing": 0.0014642975209352234,
+      "single_session_move_pct": 1.7398383789651417,
+      "single_session_return": 0.017398383789651417,
+      "symbol": "EURUSD",
+      "threshold": 0.4,
+      "trailing_window_used": 252
+     },
+     "GBPJPY H1": {
+      "basis": "close",
+      "close_after": 149.543,
+      "close_before": 154.901,
+      "date": "2022-09-26T03:00",
+      "multiple_of_trailing_vol": 16.334168105382382,
+      "previous_date": "2022-09-26T02:00",
+      "sigma_trailing": 0.00211763675839185,
+      "single_session_move_pct": -3.4589834797709496,
+      "single_session_return": -0.034589834797709496,
+      "symbol": "GBPJPY",
+      "threshold": 0.4,
+      "trailing_window_used": 252
+     },
+     "XAUUSD H4": {
+      "basis": "close",
+      "close_after": 1880.61,
+      "close_before": 1958.67,
+      "date": "2020-11-09T12:00",
+      "multiple_of_trailing_vol": 11.065986445288164,
+      "previous_date": "2020-11-09T08:00",
+      "sigma_trailing": 0.0036014479419438617,
+      "single_session_move_pct": -3.985357410896173,
+      "single_session_return": -0.03985357410896173,
+      "symbol": "XAUUSD",
+      "threshold": 0.4,
+      "trailing_window_used": 252
+     }
+    },
+    "note": "the FX/XAU series are the ones the 6 bots actually consumed; a series the bots did not read is out of scope and is not scanned.",
+    "structural_blind_spot": {
+     "frozen_bars_per_series": {
+      "EURUSD H1": 1,
+      "GBPJPY H1": 1,
+      "XAUUSD H4": 0
+     },
+     "frozen_runs_at_least_20_bars": {},
+     "what": "same blind spot as the corpus scan: frozen OHLC blocks and zero-volume runs produce no return and the return rule cannot see them. Reported for each FX/XAU series."
+    }
+   },
+   "series_scanned": [
+    {
+     "basis": "close",
+     "frozen": {
+      "longest_run": 1,
+      "n_frozen_bars": 1,
+      "n_runs": 1,
+      "n_zero_volume_bars": 0,
+      "runs_at_least_20": [],
+      "what": "o == h == l == c for a run of sessions is a STRUCTURAL defect (a frozen, filled or synthetic block). The declared rule is a RETURN test and cannot express it: a frozen block produces no return at all. It is reported here as one of the rule's MISSES, and it is usually the cause of the splice a return test DOES see."
+     },
+     "hits": [],
+     "largest_unflagged": {
+      "basis": "close",
+      "close_after": 1.01223,
+      "close_before": 0.99492,
+      "date": "2022-11-10T15:00",
+      "multiple_of_trailing_vol": 11.881727272569135,
+      "previous_date": "2022-11-10T14:00",
+      "sigma_trailing": 0.0014642975209352234,
+      "single_session_move_pct": 1.7398383789651417,
+      "single_session_return": 0.017398383789651417,
+      "symbol": "EURUSD",
+      "threshold": 0.4,
+      "trailing_window_used": 252
+     },
+     "n_bars": 37320,
+     "n_hits": 0,
+     "n_sessions": 37320,
+     "path": "/Users/ahmedhassan/knowledge/mql5-bots/src/mql5bots/respec/data/eurusd_h1_bars.csv",
+     "series": "EURUSD H1",
+     "sigma_undefined_sessions": 20,
+     "span": {
+      "end": "2024-12-31T23:00",
+      "start": "2019-01-02T00:00"
+     },
+     "symbol": "EURUSD"
+    },
+    {
+     "basis": "close",
+     "frozen": {
+      "longest_run": 1,
+      "n_frozen_bars": 1,
+      "n_runs": 1,
+      "n_zero_volume_bars": 0,
+      "runs_at_least_20": [],
+      "what": "o == h == l == c for a run of sessions is a STRUCTURAL defect (a frozen, filled or synthetic block). The declared rule is a RETURN test and cannot express it: a frozen block produces no return at all. It is reported here as one of the rule's MISSES, and it is usually the cause of the splice a return test DOES see."
+     },
+     "hits": [],
+     "largest_unflagged": {
+      "basis": "close",
+      "close_after": 149.543,
+      "close_before": 154.901,
+      "date": "2022-09-26T03:00",
+      "multiple_of_trailing_vol": 16.334168105382382,
+      "previous_date": "2022-09-26T02:00",
+      "sigma_trailing": 0.00211763675839185,
+      "single_session_move_pct": -3.4589834797709496,
+      "single_session_return": -0.034589834797709496,
+      "symbol": "GBPJPY",
+      "threshold": 0.4,
+      "trailing_window_used": 252
+     },
+     "n_bars": 49713,
+     "n_hits": 0,
+     "n_sessions": 49713,
+     "path": "/Users/ahmedhassan/knowledge/mql5-bots/src/mql5bots/respec/data/gbpjpy_h1_bars.csv",
+     "series": "GBPJPY H1",
+     "sigma_undefined_sessions": 20,
+     "span": {
+      "end": "2025-12-31T23:00",
+      "start": "2018-01-02T00:00"
+     },
+     "symbol": "GBPJPY"
+    },
+    {
+     "basis": "close",
+     "frozen": {
+      "longest_run": 0,
+      "n_frozen_bars": 0,
+      "n_runs": 0,
+      "n_zero_volume_bars": 0,
+      "runs_at_least_20": [],
+      "what": "o == h == l == c for a run of sessions is a STRUCTURAL defect (a frozen, filled or synthetic block). The declared rule is a RETURN test and cannot express it: a frozen block produces no return at all. It is reported here as one of the rule's MISSES, and it is usually the cause of the splice a return test DOES see."
+     },
+     "hits": [],
+     "largest_unflagged": {
+      "basis": "close",
+      "close_after": 1880.61,
+      "close_before": 1958.67,
+      "date": "2020-11-09T12:00",
+      "multiple_of_trailing_vol": 11.065986445288164,
+      "previous_date": "2020-11-09T08:00",
+      "sigma_trailing": 0.0036014479419438617,
+      "single_session_move_pct": -3.985357410896173,
+      "single_session_return": -0.03985357410896173,
+      "symbol": "XAUUSD",
+      "threshold": 0.4,
+      "trailing_window_used": 252
+     },
+     "n_bars": 7734,
+     "n_hits": 0,
+     "n_sessions": 7734,
+     "path": "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history/XAUUSD/<year>.hcc (M1) resampled to H4",
+     "series": "XAUUSD H4",
+     "sigma_undefined_sessions": 20,
+     "span": {
+      "end": "2024-12-31T20:00",
+      "start": "2020-01-02T00:00"
+     },
+     "symbol": "XAUUSD"
+    }
+   ]
+  },
+  "hits": [
+   {
+    "basis": "close_adj",
+    "close_after": 3.990000009536743,
+    "close_before": 2.619999885559082,
+    "date": "2016-04-22",
+    "multiple_of_trailing_vol": 13.347351041844265,
+    "previous_date": "2016-04-21",
+    "sigma_trailing": 0.0391763752882023,
+    "single_session_move_pct": 52.29008335186689,
+    "single_session_return": 0.5229008335186689,
+    "structural_context": {
+     "frozen_sessions_immediately_before": 0,
+     "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+     "zero_volume_sessions_in_the_60_sessions_before": 0
+    },
+    "symbol": "AMD",
+    "threshold": 0.4,
+    "trailing_window_used": 252
+   },
+   {
+    "basis": "close_adj",
+    "close_after": 109.375,
+    "close_before": 198.734375,
+    "date": "1998-08-21",
+    "multiple_of_trailing_vol": 11.007931283756697,
+    "previous_date": "1998-08-20",
+    "sigma_trailing": 0.04084711794461782,
+    "single_session_move_pct": -44.96422674738581,
+    "single_session_return": -0.44964226747385805,
+    "structural_context": {
+     "frozen_sessions_immediately_before": 0,
+     "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+     "zero_volume_sessions_in_the_60_sessions_before": 0
+    },
+    "symbol": "CIEN",
+    "threshold": 0.40847117944617817,
+    "trailing_window_used": 252
+   },
+   {
+    "basis": "close_adj",
+    "close_after": 7.5,
+    "close_before": 4.375,
+    "date": "2000-03-02",
+    "multiple_of_trailing_vol": 13.688237619890632,
+    "previous_date": "2000-03-01",
+    "sigma_trailing": 0.05218244555075318,
+    "single_session_move_pct": 71.42857142857142,
+    "single_session_return": 0.7142857142857142,
+    "structural_context": {
+     "frozen_sessions_immediately_before": 0,
+     "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+     "zero_volume_sessions_in_the_60_sessions_before": 0
+    },
+    "symbol": "COHR",
+    "threshold": 0.5218244555075318,
+    "trailing_window_used": 252
+   },
+   {
+    "basis": "close_adj",
+    "close_after": 0.8472329378128052,
+    "close_before": 0.5776589512825012,
+    "date": "1983-05-23",
+    "multiple_of_trailing_vol": 35.24809511225363,
+    "previous_date": "1983-05-20",
+    "sigma_trailing": 0.01323947677156874,
+    "single_session_move_pct": 46.666633648072754,
+    "single_session_return": 0.46666633648072753,
+    "structural_context": {
+     "frozen_sessions_immediately_before": 1,
+     "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+     "zero_volume_sessions_in_the_60_sessions_before": 1
+    },
+    "symbol": "D",
+    "threshold": 0.4,
+    "trailing_window_used": 252
+   },
+   {
+    "basis": "close_adj",
+    "close_after": 5.203845024108887,
+    "close_before": 9.356916427612305,
+    "date": "1999-10-05",
+    "multiple_of_trailing_vol": 14.566324958140678,
+    "previous_date": "1999-10-04",
+    "sigma_trailing": 0.030470996205376997,
+    "single_session_move_pct": -44.38504325257928,
+    "single_session_return": -0.4438504325257928,
+    "structural_context": {
+     "frozen_sessions_immediately_before": 0,
+     "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+     "zero_volume_sessions_in_the_60_sessions_before": 0
+    },
+    "symbol": "FIX",
+    "threshold": 0.4,
+    "trailing_window_used": 252
+   },
+   {
+    "basis": "close_adj",
+    "close_after": 11.458181381225586,
+    "close_before": 1.1621681451797485,
+    "date": "1994-10-31",
+    "multiple_of_trailing_vol": 870.5824737955744,
+    "previous_date": "1994-10-28",
+    "sigma_trailing": 0.01017630710897747,
+    "single_session_move_pct": 885.9314617037096,
+    "single_session_return": 8.859314617037096,
+    "structural_context": {
+     "frozen_sessions_immediately_before": 5541,
+     "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+     "zero_volume_sessions_in_the_60_sessions_before": 60
+    },
+    "symbol": "HUBB",
+    "threshold": 0.4,
+    "trailing_window_used": 252
+   },
+   {
+    "basis": "close_adj",
+    "close_after": 0.5444703102111816,
+    "close_before": 0.3784432113170624,
+    "date": "1992-12-23",
+    "multiple_of_trailing_vol": 12.883475277599064,
+    "previous_date": "1992-12-22",
+    "sigma_trailing": 0.03405220441144726,
+    "single_session_move_pct": 43.871073368263055,
+    "single_session_return": 0.4387107336826306,
+    "structural_context": {
+     "frozen_sessions_immediately_before": 0,
+     "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+     "zero_volume_sessions_in_the_60_sessions_before": 0
+    },
+    "symbol": "ORCL",
+    "threshold": 0.4,
+    "trailing_window_used": 252
+   },
+   {
+    "basis": "close_adj",
+    "close_after": 2.862715005874634,
+    "close_before": 8.960693359375,
+    "date": "2002-07-02",
+    "multiple_of_trailing_vol": 16.266367649450263,
+    "previous_date": "2002-07-01",
+    "sigma_trailing": 0.041836339509375584,
+    "single_session_move_pct": -68.05252795667248,
+    "single_session_return": -0.6805252795667248,
+    "structural_context": {
+     "frozen_sessions_immediately_before": 0,
+     "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+     "zero_volume_sessions_in_the_60_sessions_before": 0
+    },
+    "symbol": "PWR",
+    "threshold": 0.41836339509375586,
+    "trailing_window_used": 252
+   },
+   {
+    "basis": "close_adj",
+    "close_after": 1.2599999904632568,
+    "close_before": 2.140000104904175,
+    "date": "2018-10-04",
+    "multiple_of_trailing_vol": 14.50394774145529,
+    "previous_date": "2018-10-03",
+    "sigma_trailing": 0.028351935205525598,
+    "single_session_move_pct": -41.121498659006974,
+    "single_session_return": -0.4112149865900697,
+    "structural_context": {
+     "frozen_sessions_immediately_before": 0,
+     "note": "reported so a reader can judge whether a hit is a data defect or a real event. The rule flags a MOVE and does not decide between them.",
+     "zero_volume_sessions_in_the_60_sessions_before": 0
+    },
+    "symbol": "SMCI",
+    "threshold": 0.4,
+    "trailing_window_used": 252
+   }
+  ],
+  "n_hits_total": 9,
+  "rule": {
+   "constants": {
+    "F": 0.4,
+    "K": 10.0,
+    "MIN_OBS": 20,
+    "N": 252
+   },
+   "flag_condition": "abs(r_t) >= max(K * sigma_t, F)",
+   "id": "corpus_integrity_detection_rule_v1"
+  },
+  "rule_misses": {
+   "did_the_rule_find_only_the_known_artefact": false,
+   "fx_xau": {
+    "largest_unflagged_per_series": {
+     "EURUSD H1": {
+      "basis": "close",
+      "close_after": 1.01223,
+      "close_before": 0.99492,
+      "date": "2022-11-10T15:00",
+      "multiple_of_trailing_vol": 11.881727272569135,
+      "previous_date": "2022-11-10T14:00",
+      "sigma_trailing": 0.0014642975209352234,
+      "single_session_move_pct": 1.7398383789651417,
+      "single_session_return": 0.017398383789651417,
+      "symbol": "EURUSD",
+      "threshold": 0.4,
+      "trailing_window_used": 252
+     },
+     "GBPJPY H1": {
+      "basis": "close",
+      "close_after": 149.543,
+      "close_before": 154.901,
+      "date": "2022-09-26T03:00",
+      "multiple_of_trailing_vol": 16.334168105382382,
+      "previous_date": "2022-09-26T02:00",
+      "sigma_trailing": 0.00211763675839185,
+      "single_session_move_pct": -3.4589834797709496,
+      "single_session_return": -0.034589834797709496,
+      "symbol": "GBPJPY",
+      "threshold": 0.4,
+      "trailing_window_used": 252
+     },
+     "XAUUSD H4": {
+      "basis": "close",
+      "close_after": 1880.61,
+      "close_before": 1958.67,
+      "date": "2020-11-09T12:00",
+      "multiple_of_trailing_vol": 11.065986445288164,
+      "previous_date": "2020-11-09T08:00",
+      "sigma_trailing": 0.0036014479419438617,
+      "single_session_move_pct": -3.985357410896173,
+      "single_session_return": -0.03985357410896173,
+      "symbol": "XAUUSD",
+      "threshold": 0.4,
+      "trailing_window_used": 252
+     }
+    },
+    "note": "the FX/XAU series are the ones the 6 bots actually consumed; a series the bots did not read is out of scope and is not scanned.",
+    "structural_blind_spot": {
+     "frozen_bars_per_series": {
+      "EURUSD H1": 1,
+      "GBPJPY H1": 1,
+      "XAUUSD H4": 0
+     },
+     "frozen_runs_at_least_20_bars": {},
+     "what": "same blind spot as the corpus scan: frozen OHLC blocks and zero-volume runs produce no return and the return rule cannot see them. Reported for each FX/XAU series."
+    }
+   },
+   "largest_unflagged_overall": [
+    {
+     "date": "2000-08-18",
+     "move_pct": 66.54931010214935,
+     "multiple_of_trailing_vol": 8.85321450904219,
+     "sigma_trailing": 0.07516965734217726,
+     "single_session_return": 0.6654931010214935,
+     "symbol": "COHR",
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    {
+     "date": "2001-04-09",
+     "move_pct": 54.94744383657044,
+     "multiple_of_trailing_vol": 5.842687515284183,
+     "sigma_trailing": 0.0940448101885145,
+     "single_session_return": 0.5494744383657044,
+     "symbol": "EQIX",
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    {
+     "date": "2000-03-07",
+     "move_pct": 42.41476450589043,
+     "multiple_of_trailing_vol": 8.876884439147187,
+     "sigma_trailing": 0.047781138525179755,
+     "single_session_return": 0.42414764505890434,
+     "symbol": "NVDA",
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    {
+     "date": "1997-01-13",
+     "move_pct": 41.86041624837509,
+     "multiple_of_trailing_vol": 9.180426919630314,
+     "sigma_trailing": 0.04559746144143454,
+     "single_session_return": 0.4186041624837509,
+     "symbol": "AAON",
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    {
+     "date": "1998-09-22",
+     "move_pct": 41.47727272727273,
+     "multiple_of_trailing_vol": 6.7496370836031785,
+     "sigma_trailing": 0.06145111539112677,
+     "single_session_return": 0.4147727272727273,
+     "symbol": "CIEN",
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    {
+     "date": "1992-08-27",
+     "move_pct": 41.463400592838816,
+     "multiple_of_trailing_vol": 6.819970601921476,
+     "sigma_trailing": 0.06079703713261874,
+     "single_session_return": 0.41463400592838817,
+     "symbol": "MTZ",
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    {
+     "date": "2000-03-13",
+     "move_pct": 39.75904604843785,
+     "multiple_of_trailing_vol": 5.74088687898322,
+     "sigma_trailing": 0.06925593011419806,
+     "single_session_return": 0.3975904604843785,
+     "symbol": "WDC",
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    {
+     "date": "1992-06-18",
+     "move_pct": -37.93103448275862,
+     "multiple_of_trailing_vol": 10.66023063506379,
+     "sigma_trailing": 0.0355818141100956,
+     "single_session_return": -0.3793103448275862,
+     "symbol": "AMD",
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    {
+     "date": "2022-02-23",
+     "move_pct": -36.73989417326289,
+     "multiple_of_trailing_vol": 18.105877494465613,
+     "sigma_trailing": 0.020291694884433577,
+     "single_session_return": -0.3673989417326289,
+     "symbol": "VRT",
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    {
+     "date": "2025-09-10",
+     "move_pct": 35.94882823844272,
+     "multiple_of_trailing_vol": 12.747633643512513,
+     "sigma_trailing": 0.02820039329945577,
+     "single_session_return": 0.3594882823844272,
+     "symbol": "ORCL",
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    }
+   ],
+   "largest_unflagged_per_symbol": {
+    "AAON": {
+     "date": "1997-01-13",
+     "move_pct": 41.86041624837509,
+     "multiple_of_trailing_vol": 9.180426919630314,
+     "sigma_trailing": 0.04559746144143454,
+     "single_session_return": 0.4186041624837509,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "ACM": {
+     "date": "2012-08-07",
+     "move_pct": 17.772217837332207,
+     "multiple_of_trailing_vol": 7.245963608390509,
+     "sigma_trailing": 0.024527059198520888,
+     "single_session_return": 0.17772217837332205,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "AEP": {
+     "date": "2002-10-09",
+     "move_pct": -22.784828442329797,
+     "multiple_of_trailing_vol": 8.841032688866274,
+     "sigma_trailing": 0.025771682159962242,
+     "single_session_return": -0.22784828442329796,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "AMD": {
+     "date": "1992-06-18",
+     "move_pct": -37.93103448275862,
+     "multiple_of_trailing_vol": 10.66023063506379,
+     "sigma_trailing": 0.0355818141100956,
+     "single_session_return": -0.3793103448275862,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "AMZN": {
+     "date": "2001-11-26",
+     "move_pct": 34.47136193726126,
+     "multiple_of_trailing_vol": 4.851519776503771,
+     "sigma_trailing": 0.07105270827547344,
+     "single_session_return": 0.3447136193726126,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "ANET": {
+     "date": "2019-11-01",
+     "move_pct": -24.234371549038126,
+     "multiple_of_trailing_vol": 9.459321617411499,
+     "sigma_trailing": 0.025619566105491775,
+     "single_session_return": -0.24234371549038125,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "AVGO": {
+     "date": "2024-12-13",
+     "move_pct": 24.432638120287777,
+     "multiple_of_trailing_vol": 8.482023725471558,
+     "sigma_trailing": 0.02880519898443156,
+     "single_session_return": 0.24432638120287775,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "CARR": {
+     "date": "2020-04-03",
+     "move_pct": 27.409658342742205,
+     "multiple_of_trailing_vol": null,
+     "sigma_trailing": null,
+     "single_session_return": 0.27409658342742205,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "CAT": {
+     "date": "1987-10-19",
+     "move_pct": -21.6216001936517,
+     "multiple_of_trailing_vol": 12.425545689405826,
+     "sigma_trailing": 0.01740092607126828,
+     "single_session_return": -0.21621600193651702,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "CEG": {
+     "date": "2025-01-10",
+     "move_pct": 25.159945035288402,
+     "multiple_of_trailing_vol": 7.434643108677826,
+     "sigma_trailing": 0.03384149671679779,
+     "single_session_return": 0.251599450352884,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "CIEN": {
+     "date": "1998-09-22",
+     "move_pct": 41.47727272727273,
+     "multiple_of_trailing_vol": 6.7496370836031785,
+     "sigma_trailing": 0.06145111539112677,
+     "single_session_return": 0.4147727272727273,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "COHR": {
+     "date": "2000-08-18",
+     "move_pct": 66.54931010214935,
+     "multiple_of_trailing_vol": 8.85321450904219,
+     "sigma_trailing": 0.07516965734217726,
+     "single_session_return": 0.6654931010214935,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "CSCO": {
+     "date": "2002-05-08",
+     "move_pct": 24.38834694769374,
+     "multiple_of_trailing_vol": 5.808657524809179,
+     "sigma_trailing": 0.04198620222233695,
+     "single_session_return": 0.2438834694769374,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "D": {
+     "date": "2020-03-17",
+     "move_pct": 17.23231682650608,
+     "multiple_of_trailing_vol": 9.918400870186721,
+     "sigma_trailing": 0.01737408787166884,
+     "single_session_return": 0.17232316826506078,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "DELL": {
+     "date": "2026-05-29",
+     "move_pct": 32.758240852375465,
+     "multiple_of_trailing_vol": 9.42268696814108,
+     "sigma_trailing": 0.03476528612606352,
+     "single_session_return": 0.32758240852375464,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "DLR": {
+     "date": "2008-10-10",
+     "move_pct": 20.270272800970822,
+     "multiple_of_trailing_vol": 6.8190045630859055,
+     "sigma_trailing": 0.029726146409553972,
+     "single_session_return": 0.20270272800970823,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "DUK": {
+     "date": "1987-10-19",
+     "move_pct": -16.494854766617138,
+     "multiple_of_trailing_vol": 14.491738828319042,
+     "sigma_trailing": 0.011382246783514832,
+     "single_session_return": -0.1649485476661714,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "EME": {
+     "date": "1995-01-23",
+     "move_pct": -20.000019657874358,
+     "multiple_of_trailing_vol": null,
+     "sigma_trailing": null,
+     "single_session_return": -0.20000019657874357,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "EMR": {
+     "date": "2020-03-09",
+     "move_pct": -18.95718773315842,
+     "multiple_of_trailing_vol": 12.325082545287536,
+     "sigma_trailing": 0.015380982369490622,
+     "single_session_return": -0.1895718773315842,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "EQIX": {
+     "date": "2001-04-09",
+     "move_pct": 54.94744383657044,
+     "multiple_of_trailing_vol": 5.842687515284183,
+     "sigma_trailing": 0.0940448101885145,
+     "single_session_return": 0.5494744383657044,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "ETN": {
+     "date": "1987-10-19",
+     "move_pct": -25.748479298682902,
+     "multiple_of_trailing_vol": 16.241237766640108,
+     "sigma_trailing": 0.015853766608583796,
+     "single_session_return": -0.257484792986829,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "FIX": {
+     "date": "2001-05-10",
+     "move_pct": 30.044844726112373,
+     "multiple_of_trailing_vol": 7.525568831823657,
+     "sigma_trailing": 0.03992368603295555,
+     "single_session_return": 0.30044844726112374,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "FN": {
+     "date": "2023-08-22",
+     "move_pct": 31.580754639766884,
+     "multiple_of_trailing_vol": 12.927419615649498,
+     "sigma_trailing": 0.024429279453059827,
+     "single_session_return": 0.31580754639766884,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "GOOGL": {
+     "date": "2008-04-18",
+     "move_pct": 19.991549869760682,
+     "multiple_of_trailing_vol": 9.937555988278891,
+     "sigma_trailing": 0.02011716954685864,
+     "single_session_return": 0.19991549869760683,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "HPE": {
+     "date": "2026-06-02",
+     "move_pct": 19.468089655546116,
+     "multiple_of_trailing_vol": 7.060791274504785,
+     "sigma_trailing": 0.02757210757077864,
+     "single_session_return": 0.19468089655546117,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "HUBB": {
+     "date": "2008-10-13",
+     "move_pct": 20.114517444558565,
+     "multiple_of_trailing_vol": 9.450327880811235,
+     "sigma_trailing": 0.021284465151098966,
+     "single_session_return": 0.20114517444558566,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "INTC": {
+     "date": "1987-10-29",
+     "move_pct": 26.37798899194246,
+     "multiple_of_trailing_vol": 7.626436040358241,
+     "sigma_trailing": 0.034587569937455855,
+     "single_session_return": 0.2637798899194246,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "IRM": {
+     "date": "2014-06-26",
+     "move_pct": 20.053773906900307,
+     "multiple_of_trailing_vol": 13.630829387016902,
+     "sigma_trailing": 0.01471207168508846,
+     "single_session_return": 0.20053773906900307,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "J": {
+     "date": "1987-10-02",
+     "move_pct": 33.333400306435436,
+     "multiple_of_trailing_vol": 13.878371185561495,
+     "sigma_trailing": 0.024018236622114688,
+     "single_session_return": 0.33333400306435435,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "LII": {
+     "date": "1999-10-27",
+     "move_pct": -24.528266440395143,
+     "multiple_of_trailing_vol": 8.656398378352943,
+     "sigma_trailing": 0.028335417766507814,
+     "single_session_return": -0.2452826644039514,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "MSFT": {
+     "date": "1987-10-19",
+     "move_pct": -30.11588920033329,
+     "multiple_of_trailing_vol": 9.552238651469889,
+     "sigma_trailing": 0.03152757201653362,
+     "single_session_return": -0.3011588920033329,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "MTZ": {
+     "date": "1992-08-27",
+     "move_pct": 41.463400592838816,
+     "multiple_of_trailing_vol": 6.819970601921476,
+     "sigma_trailing": 0.06079703713261874,
+     "single_session_return": 0.41463400592838817,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "MU": {
+     "date": "1987-10-19",
+     "move_pct": -25.24272248871604,
+     "multiple_of_trailing_vol": 4.910305641201279,
+     "sigma_trailing": 0.05140764003957307,
+     "single_session_return": -0.2524272248871604,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "NEE": {
+     "date": "1987-10-19",
+     "move_pct": -16.929138482687843,
+     "multiple_of_trailing_vol": 14.434759126446446,
+     "sigma_trailing": 0.011728036702511617,
+     "single_session_return": -0.16929138482687844,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "NRG": {
+     "date": "2017-07-12",
+     "move_pct": 29.386508578358097,
+     "multiple_of_trailing_vol": 11.983606837321634,
+     "sigma_trailing": 0.024522256927552916,
+     "single_session_return": 0.29386508578358095,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "NVDA": {
+     "date": "2000-03-07",
+     "move_pct": 42.41476450589043,
+     "multiple_of_trailing_vol": 8.876884439147187,
+     "sigma_trailing": 0.047781138525179755,
+     "single_session_return": 0.42414764505890434,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "NVT": {
+     "date": "2020-03-18",
+     "move_pct": -20.520972513392387,
+     "multiple_of_trailing_vol": 8.199503651471765,
+     "sigma_trailing": 0.025027091133387063,
+     "single_session_return": -0.20520972513392388,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "ORCL": {
+     "date": "2025-09-10",
+     "move_pct": 35.94882823844272,
+     "multiple_of_trailing_vol": 12.747633643512513,
+     "sigma_trailing": 0.02820039329945577,
+     "single_session_return": 0.3594882823844272,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "PWR": {
+     "date": "2003-08-06",
+     "move_pct": -30.75780372650123,
+     "multiple_of_trailing_vol": 5.573562887647075,
+     "sigma_trailing": 0.05518517391213269,
+     "single_session_return": -0.3075780372650123,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "ROK": {
+     "date": "1987-10-19",
+     "move_pct": -26.99384393367851,
+     "multiple_of_trailing_vol": 13.089918417072143,
+     "sigma_trailing": 0.020621858038834356,
+     "single_session_return": -0.2699384393367851,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "SMCI": {
+     "date": "2024-01-19",
+     "move_pct": 35.936295141754336,
+     "multiple_of_trailing_vol": 7.636326321148578,
+     "sigma_trailing": 0.04705966407201567,
+     "single_session_return": 0.3593629514175434,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "SO": {
+     "date": "2020-03-17",
+     "move_pct": 18.77358023270803,
+     "multiple_of_trailing_vol": 11.601890331322453,
+     "sigma_trailing": 0.01618148396216404,
+     "single_session_return": 0.18773580232708031,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "STX": {
+     "date": "2011-10-21",
+     "move_pct": 27.86070079620806,
+     "multiple_of_trailing_vol": 9.743766269828956,
+     "sigma_trailing": 0.028593359102298266,
+     "single_session_return": 0.2786070079620806,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "TSM": {
+     "date": "2000-10-19",
+     "move_pct": 22.743694500558753,
+     "multiple_of_trailing_vol": 4.835451034057506,
+     "sigma_trailing": 0.04703531137089015,
+     "single_session_return": 0.22743694500558753,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "TT": {
+     "date": "1987-10-19",
+     "move_pct": -30.293134955501834,
+     "multiple_of_trailing_vol": 16.890245972030858,
+     "sigma_trailing": 0.01793528347998323,
+     "single_session_return": -0.3029313495550183,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "VRT": {
+     "date": "2022-02-23",
+     "move_pct": -36.73989417326289,
+     "multiple_of_trailing_vol": 18.105877494465613,
+     "sigma_trailing": 0.020291694884433577,
+     "single_session_return": -0.3673989417326289,
+     "why_not_flagged": "cleared the trailing-volatility multiple but NOT the 0.40 absolute floor"
+    },
+    "VST": {
+     "date": "2025-01-27",
+     "move_pct": -28.271683491939527,
+     "multiple_of_trailing_vol": 7.653443501782815,
+     "sigma_trailing": 0.03693982125216426,
+     "single_session_return": -0.28271683491939525,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    },
+    "WDC": {
+     "date": "2000-03-13",
+     "move_pct": 39.75904604843785,
+     "multiple_of_trailing_vol": 5.74088687898322,
+     "sigma_trailing": 0.06925593011419806,
+     "single_session_return": 0.3975904604843785,
+     "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"
+    }
+   },
+   "note": "a rule that finds only the one artefact already known is a rule written for it, and saying so is part of the finding. The hit count and the unflagged near-misses above are reported so that can be judged, not asserted.",
+   "structural_blind_spot": {
+    "frozen_bars_per_symbol": {
+     "AAON": 141,
+     "ACM": 0,
+     "AEP": 1,
+     "AMD": 4,
+     "AMZN": 0,
+     "ANET": 0,
+     "AVGO": 0,
+     "CARR": 1,
+     "CAT": 0,
+     "CEG": 0,
+     "CIEN": 0,
+     "COHR": 889,
+     "CSCO": 0,
+     "D": 1,
+     "DELL": 0,
+     "DLR": 0,
+     "DUK": 0,
+     "EME": 242,
+     "EMR": 6,
+     "EQIX": 0,
+     "ETN": 34,
+     "FIX": 3,
+     "FN": 0,
+     "GOOGL": 0,
+     "HPE": 0,
+     "HUBB": 5562,
+     "INTC": 2,
+     "IRM": 49,
+     "J": 412,
+     "LII": 0,
+     "MSFT": 0,
+     "MTZ": 111,
+     "MU": 1,
+     "NEE": 3,
+     "NRG": 5,
+     "NVDA": 0,
+     "NVT": 0,
+     "ORCL": 0,
+     "PWR": 4,
+     "ROK": 0,
+     "SMCI": 1,
+     "SO": 0,
+     "STX": 0,
+     "TSM": 0,
+     "TT": 2,
+     "VRT": 60,
+     "VST": 3,
+     "WDC": 5
+    },
+    "frozen_runs_at_least_20_sessions": {
+     "COHR": [
+      {
+       "end": "1992-06-22",
+       "length": 21,
+       "start": "1992-05-22"
+      },
+      {
+       "end": "1993-05-10",
+       "length": 21,
+       "start": "1993-04-12"
+      }
+     ],
+     "HUBB": [
+      {
+       "end": "1994-10-28",
+       "length": 5541,
+       "start": "1972-06-05"
+      }
+     ],
+     "MTZ": [
+      {
+       "end": "1973-05-02",
+       "length": 50,
+       "start": "1973-02-21"
+      }
+     ]
+    },
+    "total_frozen_bars": 7542,
+    "total_zero_volume_bars": 6156,
+    "what": "the declared rule is a RETURN test. It cannot express a structural defect that produces no single-session return: frozen OHLC blocks (o == h == l == c) and zero-volume runs. Counted here for every symbol so the blind spot is visible rather than implied.",
+    "zero_volume_bars_per_symbol": {
+     "AAON": 13,
+     "AMD": 2,
+     "COHR": 355,
+     "D": 1,
+     "EME": 108,
+     "EMR": 1,
+     "ETN": 1,
+     "HUBB": 5560,
+     "INTC": 1,
+     "IRM": 6,
+     "J": 78,
+     "MTZ": 10,
+     "NEE": 2,
+     "NRG": 1,
+     "VRT": 12,
+     "VST": 1,
+     "WDC": 4
+    }
+   }
+  }
+ },
+ "scan_ran_at": "2026-10-18T13:36:20+00:00",
+ "sources": {
+  "dcc_corpus": {
+   "basis": "close_adj",
+   "dir": "/Users/ahmedhassan/knowledge/dcc-phase-signals/data/long_history",
+   "symbols": 48
+  },
+  "dcc_engine": "dccsignals.engine.backtest_cluster_series (frozen harness, reused)",
+  "dcc_signal_basis_dir": "/Users/ahmedhassan/knowledge/dcc-phase-signals/data/aligned/tr/full",
+  "fx_xau": [
+   {
+    "bars": 37320,
+    "path": "/Users/ahmedhassan/knowledge/mql5-bots/src/mql5bots/respec/data/eurusd_h1_bars.csv",
+    "series": "EURUSD H1",
+    "span": {
+     "end": "2024-12-31T23:00",
+     "start": "2019-01-02T00:00"
+    }
+   },
+   {
+    "bars": 49713,
+    "path": "/Users/ahmedhassan/knowledge/mql5-bots/src/mql5bots/respec/data/gbpjpy_h1_bars.csv",
+    "series": "GBPJPY H1",
+    "span": {
+     "end": "2025-12-31T23:00",
+     "start": "2018-01-02T00:00"
+    }
+   },
+   {
+    "bars": 7734,
+    "path": "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history/XAUUSD/<year>.hcc (M1) resampled to H4",
+    "series": "XAUUSD H4",
+    "span": {
+     "end": "2024-12-31T20:00",
+     "start": "2020-01-02T00:00"
+    }
+   }
+  ],
+  "s2_engine": "mql5bots.shape.cross_sectional.run_book (S2's own engine, reused)"
+ },
+ "status": "SCAN RUN",
+ "the_scan_ran_after_the_rule_was_declared": true,
+ "unit": "W1",
+ "wave": "WAVE_INTEGRITY",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

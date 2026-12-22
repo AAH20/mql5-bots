@@ -1,0 +1,134 @@
+Panel_Journal - MQL5 MARKET SUBMISSION PAYLOAD (paste-only)
+============================================================
+Prepared 2026-12-19. Blocks are in form order. Everything between a
+[FIELD] header and the next [FIELD] header is exactly what goes in that
+field: ASCII only, no markdown. Text is copied verbatim from listing.txt.
+
+FILES TO UPLOAD
+---------------
+Product file : Panel_Journal.ex5
+               28,590 bytes | v1.20 | built 2026-12-19 13:53
+               sha256 2469988d6eb472c2bc3a6427321a980f0632fdd52f211e46acc9686fb0286962
+               compile log: 0 errors, 0 warnings
+Logo         : assets/logo_200x200.png (also logo_140x140.png, logo_60x60.png)
+Screenshot   : screenshots/screenshot_1.png
+               1280x720 PNG | 251,449 bytes | sha256 4cce23f9...dbe28c
+               (detail: listing.txt [SCREENSHOTS], MODERATION_PREFLIGHT.md sec.6)
+
+============================================================
+[FIELD 1] NAME
+============================================================
+MT5 Read Only Trade Journal Panel
+
+============================================================
+[FIELD 2] SHORT DESCRIPTION   (219 chars)
+============================================================
+A read-only MT5 panel that renders a trade journal over the account's own closed deals, in four pages of eight rows. Every figure is recomputed at runtime from the deal book; an uncomputable statistic says NOT MEASURED.
+
+IF THE FORM CAPS THIS FIELD BELOW 219 CHARACTERS, paste this instead (135 chars):
+Read-only MT5 panel: a trade journal over the account's own closed deals, four pages of eight rows, every figure recomputed at runtime.
+
+============================================================
+[FIELD 3] FULL DESCRIPTION
+============================================================
+Panel_Journal is a read-only on-chart panel for MetaTrader 5. It renders a trade journal over the account's own closed deals: four pages of eight rows each, switched with the panel's own Prev and Next buttons.
+
+The four pages
+
+Performance - Win rate, Profit factor, Expectancy, Net realised, Gross profit, Gross loss, Payoff ratio, Closed trades.
+
+Distribution - Wins, Losses, Break-even, Average win, Average loss, Largest win, Largest loss, Median trade.
+
+Streaks and drawdown - Max consecutive wins, Max consecutive losses, Max realised drawdown, Recovery factor, Peak realised P&L, Trough realised P&L, Current streak, Closed trades.
+
+Timing - Average trade duration (s), Average win duration (s), Average loss duration (s), Longest trade duration (s), Shortest trade duration (s), Trades timed, Trades untimed, Closed trades.
+
+The names above are the labels the panel draws. They are metric names, not a claim about this product.
+
+Every figure is derived, not stored
+
+Each row is recomputed at runtime from the account's own deal history. Nothing is read from a stored snapshot that the seller controls. A journal whose numbers are typed into a stored figure can be edited to look better; a journal recomputed from the account's own deal book cannot.
+
+It refuses to fabricate
+
+A statistic the deal book genuinely cannot yield renders the literal text NOT MEASURED. A genuinely measured zero still renders 0.0000, so the two stay distinguishable on screen. The rule is structural: every row is written through one function, and that function returns the NOT MEASURED constant for any statistic whose measured flag is false.
+
+Read-only
+
+The panel contains no order path. It does not call OrderSend, OrderClose, OrderModify, OrderDelete, PositionOpen, PositionClose, PositionModify or CTrade. It opens nothing, closes nothing and modifies nothing. It sizes nothing and holds no risk budget.
+
+What this panel is not
+
+It is not a signal, not an Expert Advisor that trades and not a strategy. It makes no performance claim of any kind. It does not write or verify a hash chain; the record it shows is derived from the account's own book at runtime.
+
+Evidence boundary
+
+The panel was compiled with a bundled Wine and MetaEditor toolchain, and the compile log line reads: 0 errors, 0 warnings. The panel has not been attached to a chart on the authoring host, and no Strategy Tester run was made. Its deal-history path has never executed against a real terminal, so the MQL5 arithmetic has not run. No live or demo account was traded, and no order was ever sent, because the panel has no order path. The MT5 build is 6259, read from the terminal's own log.
+
+No performance claim is made for this panel.
+
+============================================================
+[FIELD 4] CATEGORY / TYPE
+============================================================
+Exact category path to submit under:
+
+Market > MetaTrader 5 > Utilities > Analyzers
+
+Product category radio: Auxiliary utility
+Type: Expert Advisor
+Closest alternative filter: Panels
+
+The utility filter names are the published MetaTrader 5 Market utility types:
+Order management, Risk management, Chart management, Informers, Data export,
+Graphical objects, Analyzers, Panels, Games. The Type field offers only Expert
+Advisor, Indicator or Script; these panels are not indicators and not scripts.
+Confirm the filter and the Type at submit time.
+
+============================================================
+[FIELD 5] PRICE
+============================================================
+39 USD, for unlimited use.
+
+============================================================
+[FIELD 6] VERSION
+============================================================
+1.20
+
+============================================================
+[FIELD 7] ACCOUNT TYPE
+============================================================
+NOT RECORDED IN THE BUNDLE - choose from the options the live form shows.
+(Read-only panel; the bundle records no account-side requirement.)
+
+============================================================
+[FIELD 8] ACTIVATIONS
+============================================================
+Not fixed in the bundle - leave the form default.
+
+============================================================
+[FIELD 9] TAGS / KEYWORDS  (only if the form exposes such a field; none documented)
+============================================================
+trade journal, win rate, profit factor, drawdown, deal history, MT5 panel
+
+============================================================
+SCREENSHOT CHECK AGAINST MODERATION_PREFLIGHT.md sec.6
+============================================================
+item                                                result
+PNG/JPEG format                                     PASS (PNG)
+file size <= 2 MB                                   PASS (251,449 bytes)
+min 720 px on at least one side                     PASS (1280x720; 720 on both sides)
+max 1920x1080                                       PASS
+English text, readable                              PASS (panel legible at 1280x720)
+no profit figure / currency amount / order ticket   PASS (all 8 rows NOT MEASURED)
+no backtest result                                  PASS
+not fake, not substituted                           PASS (assets/screenshot_1.png 1277x536 ->
+                                                     padded, centred, on bg (12,13,14))
+640x480 legacy spec                                 NOT USED - would fail the 720-min
+                                                     reading; re-scale at submit only if
+                                                     the live form demands 640x480
+
+STILL PENDING BEFORE SUBMIT
+----------------------------
+- Seller account verification on mql5.com (user AAH20 has no Seller badge yet).
+- Confirm on the live form: the short-description character limit (UNVERIFIED)
+  and whether the screenshot field enforces 640x480 or the 720-minimum rule.

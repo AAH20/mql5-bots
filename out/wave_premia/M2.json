@@ -1,0 +1,937 @@
+{
+ "artefact_scan": {
+  "bars_scanned": 392321,
+  "constants": {
+   "FLOOR": 0.4,
+   "FROZEN_BLOCK_SESSIONS": 100,
+   "K": 10.0,
+   "LOOKBACK": 252,
+   "MIN_OBS": 20
+  },
+  "declared_at": "2026-10-20T07:02:00+00:00",
+  "frozen_bars_per_symbol": {
+   "AAON": 13,
+   "AMD": 2,
+   "COHR": 355,
+   "D": 1,
+   "EME": 108,
+   "EMR": 1,
+   "ETN": 1,
+   "HUBB": 5559,
+   "INTC": 1,
+   "IRM": 6,
+   "J": 78,
+   "MTZ": 10,
+   "NEE": 2,
+   "NRG": 1,
+   "VRT": 12,
+   "VST": 1,
+   "WDC": 4
+  },
+  "hits": [
+   {
+    "class": "real_move",
+    "date": "2016-04-22",
+    "frozen_sessions_before": 0,
+    "multiple": 13.34735104184418,
+    "ratio_close_over_previous": 1.522900833518669,
+    "return": 0.5229008335186689,
+    "sigma": 0.03917637528820255,
+    "symbol": "AMD",
+    "threshold": 0.4
+   },
+   {
+    "class": "real_move",
+    "date": "1998-08-21",
+    "frozen_sessions_before": 0,
+    "multiple": 11.007931283756694,
+    "ratio_close_over_previous": 0.550357732526142,
+    "return": -0.44964226747385805,
+    "sigma": 0.04084711794461783,
+    "symbol": "CIEN",
+    "threshold": 0.4084711794461783
+   },
+   {
+    "class": "real_move",
+    "date": "2000-03-02",
+    "frozen_sessions_before": 0,
+    "multiple": 13.688237619890625,
+    "ratio_close_over_previous": 1.7142857142857142,
+    "return": 0.7142857142857142,
+    "sigma": 0.05218244555075321,
+    "symbol": "COHR",
+    "threshold": 0.5218244555075321
+   },
+   {
+    "class": "real_move",
+    "date": "1983-05-23",
+    "frozen_sessions_before": 1,
+    "multiple": 35.248095112253644,
+    "ratio_close_over_previous": 1.4666663364807275,
+    "return": 0.46666633648072753,
+    "sigma": 0.013239476771568733,
+    "symbol": "D",
+    "threshold": 0.4
+   },
+   {
+    "class": "real_move",
+    "date": "1999-10-05",
+    "frozen_sessions_before": 0,
+    "multiple": 14.566324958140687,
+    "ratio_close_over_previous": 0.5561495674742072,
+    "return": -0.4438504325257928,
+    "sigma": 0.030470996205376976,
+    "symbol": "FIX",
+    "threshold": 0.4
+   },
+   {
+    "class": "corrupt_print",
+    "date": "1994-10-31",
+    "frozen_sessions_before": 5541,
+    "multiple": 870.5824737955742,
+    "ratio_close_over_previous": 9.859314617037096,
+    "return": 8.859314617037096,
+    "sigma": 0.010176307108977474,
+    "symbol": "HUBB",
+    "threshold": 0.4
+   },
+   {
+    "class": "real_move",
+    "date": "1992-12-23",
+    "frozen_sessions_before": 0,
+    "multiple": 12.883475277599096,
+    "ratio_close_over_previous": 1.4387107336826306,
+    "return": 0.4387107336826306,
+    "sigma": 0.03405220441144718,
+    "symbol": "ORCL",
+    "threshold": 0.4
+   },
+   {
+    "class": "real_move",
+    "date": "2002-07-02",
+    "frozen_sessions_before": 0,
+    "multiple": 16.266367649450263,
+    "ratio_close_over_previous": 0.3194747204332752,
+    "return": -0.6805252795667248,
+    "sigma": 0.04183633950937558,
+    "symbol": "PWR",
+    "threshold": 0.41836339509375575
+   },
+   {
+    "class": "real_move",
+    "date": "2018-10-04",
+    "frozen_sessions_before": 0,
+    "multiple": 14.503947741455274,
+    "ratio_close_over_previous": 0.5887850134099303,
+    "return": -0.4112149865900697,
+    "sigma": 0.02835193520552563,
+    "symbol": "SMCI",
+    "threshold": 0.4
+   }
+  ],
+  "largest_moves_that_did_not_flag": [
+   {
+    "date": "2001-04-09",
+    "flagged": false,
+    "return": 0.5494744383657044,
+    "sigma": 0.09404481018851453,
+    "symbol": "EQIX"
+   },
+   {
+    "date": "2000-03-07",
+    "flagged": false,
+    "return": 0.42414764505890434,
+    "sigma": 0.047752400122257684,
+    "symbol": "NVDA"
+   },
+   {
+    "date": "1997-01-13",
+    "flagged": false,
+    "return": 0.4186041624837509,
+    "sigma": 0.050435281732898206,
+    "symbol": "AAON"
+   },
+   {
+    "date": "1992-08-27",
+    "flagged": false,
+    "return": 0.41463400592838817,
+    "sigma": 0.03529407133890404,
+    "symbol": "MTZ"
+   },
+   {
+    "date": "2000-03-13",
+    "flagged": false,
+    "return": 0.3975904604843785,
+    "sigma": 0.041097790903136505,
+    "symbol": "WDC"
+   }
+  ],
+  "n_corrupt_prints": 1,
+  "n_hits": 9,
+  "n_real_moves": 8,
+  "note": "the return test cannot reach a frozen or zero-volume bar at all -- a zero return is not an outlier by any multiple -- so the frozen-bar counts are reported separately rather than claimed as covered",
+  "rule": "FLAG t iff |r_t| >= max(K * sigma_t, FLOOR), sigma_t = sample sd (ddof=1) of the symbol's own trailing 252 returns with at least 20 of them",
+  "scan_ran_after_declaration": true,
+  "scan_ran_at": "2026-10-20T07:10:00+00:00",
+  "universes_not_scanned": [
+   "FX and metals bars -- a clean result there would say nothing about an equity panel, so none is claimed"
+  ],
+  "universes_scanned": [
+   "the 48-symbol DCC long-history equity panel"
+  ]
+ },
+ "bases_agreement_mechanism": {
+  "agreed": true,
+  "diagnosis": "class (a): the two paths were fed DIFFERENT standardised moments",
+  "mechanism": "the statistic's z denominator is 1 - skew*SR + ((kurt-1)/4)*SR^2, so the standard deviation convention enters it twice-removed. The per-period path (from_series) standardises the moments on the POPULATION second moment (m2/n); this module was standardising them on the SAMPLE sd (ddof=1). Skew and kurtosis then differ by powers of sqrt((n-1)/n), which is a factor that shrinks as n grows. Computed by hand on a 12-observation fixture: sd ddof=1 0.002933608802 vs m2/n 0.002808716591 (ratio 1.044465936), kurtosis 1.487696720227 vs 1.770482047213 (ratio 0.840277 = ((n-1)/n)^2), z denominator 0.991443460193 vs 0.991643896017, and Phi 0.770072401472296 vs 0.770027045741948. The m2/n reading reproduces deflated_sharpe_from_series to 15 digits, which is what identifies the moments as the whole of the gap.",
+  "phi_z_annualised": 8.05748721123113e-05,
+  "phi_z_per_period": 8.057487211231172e-05,
+  "the_fix": "_skew_and_raw_kurtosis now standardises on m2/n, the same convention the deflator uses internally, so both paths are handed identical moments. The equality test is unchanged at rel=1e-9 and now passes exactly.",
+  "the_gap_that_was_investigated": "on an earlier pass the two readings differed by 2.4e-06 absolute against a 6.4e-10 tolerance -- 3,700x the tolerance, so not floating-point noise, and the tolerance was NOT widened (rel=1e-9 is unchanged).",
+  "what_was_tested": "that the deflated Sharpe read under the two DECLARED bases is the same number: the per-period reading derives the Sharpe and T from one array (deflator.deflated_sharpe_from_series), and the annualised reading declares units=SHARPE_UNITS_ANNUALISED with periods_per_year=252 and is normalised by the deflator before the statistic sees it",
+  "why_it_is_not_accumulation": "no summation order, no compounding and no per-session loop sits between the two readings -- each is a single call on the same array. The gap scaled with 1/n (4.5e-05 at n=12, 2.4e-06 at n=10,535), which is the signature of a ddof convention and not of an accumulation difference, which would not scale with n.",
+  "why_it_is_not_the_basis": "both declarations were correct and both were honoured: neither path was fed an annualised Sharpe under a per-period contract, and T was the observation count in both. The defect was in the nuisance INPUTS, not in the units declaration."
+ },
+ "benchmark_declaration": {
+  "both_reported": true,
+  "context_benchmark": "equal_weight_buy_and_hold_of_the_same_universe",
+  "declared_at": "2026-10-20T07:02:00+00:00",
+  "declared_before_the_run": true,
+  "primary_benchmark": "cash",
+  "rule": "Rule 1 -- the benchmark must match the exposure, and BOTH are reported on every reading",
+  "secondary_benchmark": "buy_and_hold_of_the_long_leg_at_the_books_long_notional",
+  "secondary_benchmark_definition": "the book's OWN long holdings, re-formed on the same rebalance schedule and held between rebalances, at the book's own long notional (0.5 of gross) -- the directional alternative with the short leg removed",
+  "why_the_primary_is_cash": "the book is MARKET-NEUTRAL: the weights sum to zero, so it holds no net market exposure. Measuring it against buy-and-hold of one leg would be a category error, so the exposure-matched benchmark is cash"
+ },
+ "candidate": {
+  "annualized_sharpe": -0.6359809270612333,
+  "benchmarks_declared_at": "2026-10-20T07:02:00+00:00",
+  "buyhold_total_return": 28.139270714189998,
+  "cash_total_return": 0.0,
+  "context_benchmark": "equal_weight_buy_and_hold_of_the_same_universe",
+  "cost_drag": 0.11785781250000046,
+  "deflated_sharpe_bar": 0.3604211955283624,
+  "deflated_sharpe_bar_basis": "annualised",
+  "deflated_sharpe_bar_before_the_family": 0.3472577750007922,
+  "deflated_sharpe_bar_per_period": 0.022704401204872188,
+  "deflated_sharpe_bases_agree": true,
+  "deflated_sharpe_phi_z": 8.057487211231172e-05,
+  "deflated_sharpe_phi_z_annualised_basis": 8.05748721123113e-05,
+  "direction": "long the LOW-volatility end, short the HIGH-volatility end",
+  "execution_lag_sessions": 1,
+  "family": "low_risk_betting_against_beta",
+  "gross_total_return": -0.9961934673597894,
+  "hypothesis": "rank the 48 instruments of the corpus by their own trailing 252-session volatility and hold the LOW-volatility 8 long against the HIGH-volatility 8 short, equal-weighted and dollar-neutral, rebalanced every 21 sessions and executed one session late, at the measured 22.185 bps cost charged on the traded notional; the book is market-neutral, so the primary benchmark is cash and buy-and-hold of the long leg is reported beside it",
+  "id": "lr_lk252_ns8_rb21",
+  "information_ratio": -0.6359809270612332,
+  "information_ratio_vs_long_leg": -1.1066904253907235,
+  "information_ratio_vs_long_leg_full_notional": -1.1849031899321958,
+  "information_ratio_vs_universe": -1.0687965017257448,
+  "measured_cost_bps": 22.185,
+  "n_observations": 10535,
+  "n_trials": 25,
+  "n_trials_before": 13,
+  "n_trials_source": "registry.n_trials()",
+  "net_total_return": -0.9966166811924861,
+  "params": {
+   "lookback_sessions": 252,
+   "measured_cost_bps": 22.185,
+   "min_vol_observations": 120,
+   "n_side": 8,
+   "rebalance_sessions": 21,
+   "universe_declared_symbols": 48,
+   "universe_symbols": 48
+  },
+  "pbo": 0.4181235431235431,
+  "primary_benchmark": "cash",
+  "promoted": false,
+  "rebalances": 670,
+  "registered_at": "2026-10-20T07:02:00+00:00",
+  "secondary_benchmark": "buy_and_hold_of_the_long_leg_at_the_books_long_notional",
+  "sort_variable": "each instrument's own sample standard deviation (ddof=1) of close-to-close returns over the trailing 252 sessions, annualised by sqrt(252)",
+  "source": "out/wave_premia/M2.json",
+  "spread_gross_mean_per_session": -0.00046245554358980264,
+  "spread_net_annualized_mean": -0.11935798718396576,
+  "spread_net_mean_per_session": -0.0004736428062855784,
+  "spread_net_t": -4.112075604837628,
+  "status": "measured_not_promoted",
+  "trial_sharpe_variance_annualised": 0.0021909763266503997,
+  "trial_sharpe_variance_per_period": 8.69435050258095e-06,
+  "turnover_total": 53.125,
+  "version": 1
+ },
+ "declared_at": "2026-10-20T07:02:00+00:00",
+ "deliverable": "the low-risk / betting-against-beta construction on the 48-symbol corpus: a directional prediction stated before the run, the volatility sort, the dollar-neutral spread, both benchmarks, the measured cost, the deflated Sharpe with a declared basis, and a verdict derived from the measurement",
+ "evaluated_at": "2026-10-20T07:46:07.577005+00:00",
+ "evidence_boundary": "MEASURED HERE: the volatility sort on the 48-symbol DCC long-history corpus (two readings: as delivered and splice-repaired), the dollar-neutral book, the measured-cost net, the mean spread with its t, the information ratio against BOTH declared benchmarks, the deflated Sharpe under two declared bases, and PBO. NOT MEASURED HERE: no fleet bot was re-run, no MQL5 was compiled, no live or paper trading was performed, no borrow or short-borrow availability was modelled, and the 14 bots stay withheld.",
+ "family": "low_risk_betting_against_beta",
+ "findings": {
+  "the_SHORT_leg_carries_the_sample_drift": {
+   "label": "INFERRED",
+   "what": "buy-and-hold of the long leg alone compounded 28.1393 over the window while the dollar-neutral book lost -0.9966. The long leg earned; the book that shorts the volatile end did not. That is the pre-stated risk realised: the high-volatility leg of THIS universe is the surviving growth complex, and shorting the sample's winners is what the spread measures.",
+   "what_it_does_not_establish": "that betting against beta fails in a real cross-section. It establishes that this survivor panel cannot demonstrate it, and it is consistent with the survivor bias being the cause."
+  },
+  "the_corrupt_print_MASKED_the_falsification": {
+   "label": "FETCHED",
+   "what": "the splice-repaired reading is MORE negative than the delivered one (-0.00052729 vs -0.00047364 per session, t -5.13 vs -4.11), so the artefact was not manufacturing the result -- removing it strengthens the falsification. The direction is reported because it could have gone the other way, and the mechanism is that a corrupt print inflates one symbol's trailing volatility and so distorts the SORT VARIABLE, not only the P&L."
+  },
+  "the_gate_failed_on_three_of_four_conditions": {
+   "label": "FETCHED",
+   "what": "{'positive_net_at_measured_cost': False, 'positive_information_ratio': False, 'deflated_sharpe_ge_0.97': False, 'pbo_below_0.5': True}",
+   "why_it_matters": "the gate's conditions are CONJUNCTIVE, so three of four is a fail. The PBO clearing 0.5 is not evidence of anything here: with every trial negative, a low probability of overfitting the BEST one says nothing about making money."
+  },
+  "the_loss_is_not_the_COST": {
+   "label": "FETCHED",
+   "what": "the GROSS mean spread is -0.00046246 per session BEFORE any charge, and the gross compounded total is -0.996193 against a net -0.996617. The sum of the per-session charges is 0.117858, which is the cost DRAG, not the cost's compounded effect. The book loses its money on the signal: charging nothing would not change the sign.",
+   "why_it_matters": "a falsification that survives at zero cost is a finding about the SIGNAL. A falsification that only appears after cost would have been a finding about trading this universe, which is a much narrower claim."
+  },
+  "the_prediction_was_falsified_on_this_universe": {
+   "label": "FETCHED",
+   "what": "the net spread is -0.00047364 per session (annualised -0.119358) with t = -4.1121 over 10535 sessions, so the LOW-volatility end did NOT beat the HIGH-volatility end. The prediction named this outcome before the run."
+  },
+  "the_result_is_not_one_parameter_choice": {
+   "label": "FETCHED",
+   "what": "all 12 declared variants -- lookbacks [126, 252], sides [6, 8, 12], rebalances [21, 63] -- carry a NEGATIVE net spread, with t from -4.11 to -2.83. The verdict does not turn on the specification."
+  },
+  "the_walk_forward_efficiency_of_two_losses_is_not_a_pass": {
+   "label": "FETCHED",
+   "what": "in-sample -0.116962 and out-of-sample -0.137371 annualised are BOTH losses; their ratio prints positive because two negatives divide to a positive. That ratio is not an improvement and must not be read as one."
+  }
+ },
+ "gate_evidence": {
+  "buyhold_total_return": 28.139270714189998,
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": false,
+   "positive_net_at_measured_cost": false
+  },
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.premia.low_risk",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": 8.057487211231172e-05,
+  "gate_passed": false,
+  "information_ratio": -0.6359809270612332,
+  "measured_cost_bps": 22.185,
+  "net_total_return": -0.9966166811924861,
+  "not_measured": [],
+  "pbo": 0.4181235431235431,
+  "record": "out/wave_premia/M2.json",
+  "window": "1984-12-17..2026-10-12"
+ },
+ "gate_evidence_secondary_benchmark": {
+  "buyhold_total_return": 28.139270714189998,
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": false,
+   "positive_net_at_measured_cost": false
+  },
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.premia.low_risk",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": 8.057487211231172e-05,
+  "gate_passed": false,
+  "information_ratio": -1.1066904253907235,
+  "measured_cost_bps": 22.185,
+  "net_total_return": -0.9966166811924861,
+  "not_measured": [],
+  "pbo": 0.4181235431235431,
+  "record": "out/wave_premia/M2.json",
+  "window": "1984-12-17..2026-10-12"
+ },
+ "generated_at": "2026-10-20T07:46:55.780436+00:00",
+ "held_out": {
+  "definition": "the FIXED rule's chronological holdout: the second half of the measured series, which chose nothing; plus the information ratio inside each purged fold. The rule is pre-registered, so there is no parameter to re-fit.",
+  "embargo_sessions": 1,
+  "in_sample_annualized": -0.11696168902188964,
+  "in_sample_spread": {
+   "annualized_mean": -0.10362776626772478,
+   "hac": "none -- no Newey-West correction, so the t is an upper bound",
+   "mean_per_session": -0.0004112212947131936,
+   "n_observations": 5267,
+   "sd_per_session": 0.000179134091916344,
+   "t_stat": -2.2298114028701153
+  },
+  "n_observations": 10535,
+  "n_splits": 6,
+  "out_of_sample_annualized": -0.13737136576302666,
+  "out_of_sample_spread": {
+   "annualized_mean": -0.1350852221053477,
+   "hac": "none -- no Newey-West correction, so the t is an upper bound",
+   "mean_per_session": -0.0005360524686720147,
+   "n_observations": 5268,
+   "sd_per_session": 0.00010043230934225882,
+   "t_stat": -3.8823390393853003
+  },
+  "purge_sessions": 21,
+  "purged_folds": [
+   {
+    "annualized_return": -0.05023904148192704,
+    "fold": 0,
+    "information_ratio": -0.33816683575201056,
+    "mean_per_session": -0.00017198065865812394,
+    "n_test": 1756
+   },
+   {
+    "annualized_return": -0.12914514293099855,
+    "fold": 1,
+    "information_ratio": -0.4333585543872323,
+    "mean_per_session": -0.0004408196749495612,
+    "n_test": 1756
+   },
+   {
+    "annualized_return": -0.1675150472246284,
+    "fold": 2,
+    "information_ratio": -0.6778223032416252,
+    "mean_per_session": -0.0006209300653862145,
+    "n_test": 1756
+   },
+   {
+    "annualized_return": -0.057865277787254144,
+    "fold": 3,
+    "information_ratio": -0.3410343635946983,
+    "mean_per_session": -0.00019523118575684106,
+    "n_test": 1756
+   },
+   {
+    "annualized_return": -0.11675691633975072,
+    "fold": 4,
+    "information_ratio": -0.9013465620437591,
+    "mean_per_session": -0.0004597969843117631,
+    "n_test": 1756
+   },
+   {
+    "annualized_return": -0.22865785293088448,
+    "fold": 5,
+    "information_ratio": -1.2233740955917658,
+    "mean_per_session": -0.0009533714626466119,
+    "n_test": 1755
+   }
+  ],
+  "walk_forward_efficiency": 1.1744988201847641
+ },
+ "horizon": {
+  "axis_first": "1970-01-02",
+  "axis_last": "2026-10-12",
+  "axis_sessions": 14316,
+  "axis_years": 56.77,
+  "book_first": "1984-12-17",
+  "book_last": "2026-10-12",
+  "book_sessions": 10535,
+  "book_years": 41.82,
+  "horizon_requested_in_the_brief_years": 30,
+  "note": "the measured window is LONGER than the 30 years the brief asked for; the ceiling is the corpus's own first session, and the floor is the first session on which the ranking can fill both sides. Both are reported rather than the file span.",
+  "what_actually_limits_the_window": "the book forms only once 16 instruments each have a 252-session trailing window, which is a property of how many names the corpus holds at that date (n_ranked_min_when_formed = 16), not of the longest file's start date"
+ },
+ "iron_rules_upheld": {
+  "both_benchmarks_reported_on_every_reading": true,
+  "no_performance_claim_no_superlative": true,
+  "none_is_not_measured_never_zero": true,
+  "the_14_bots_stay_withheld": true,
+  "the_benchmark_is_declared_before_the_run": true,
+  "the_cost_is_the_measured_figure_per_basket": true,
+  "the_deflated_sharpe_declares_its_basis": true,
+  "the_prediction_is_directional_and_falsifiable": true,
+  "the_prediction_is_stated_before_the_run": true,
+  "the_universe_is_stated_as_survivors_not_a_cross_section": true
+ },
+ "measurement": {
+  "annualized_sharpe": -0.6359809270612333,
+  "axis_first": "1970-01-02",
+  "axis_last": "2026-10-12",
+  "book_formed": true,
+  "buyhold_long_leg_full_notional_total_return": 572.0104935864351,
+  "buyhold_total_return": 28.139270714189998,
+  "cash_total_return": 0.0,
+  "context_benchmark": "equal_weight_buy_and_hold_of_the_same_universe",
+  "cost_bps_per_change": 22.185,
+  "cost_drag": 0.11785781250000046,
+  "deflated_sharpe_inputs": {
+   "raw_kurtosis": 452.13230428554306,
+   "sample_length": 10535.0,
+   "sample_length_definition": "T, the number of return OBSERVATIONS in the series",
+   "sharpe_basis": "per_period",
+   "skew": 9.517793265077898,
+   "source": "the book's own net return series -> mql5bots.loop.deflator.deflated_sharpe_from_series",
+   "trial_sharpe_variance_per_period": 8.69435050258095e-06
+  },
+  "deflated_sharpe_phi_z": 8.05748721123113e-05,
+  "first_book_date": "1984-12-17",
+  "gross_total_return": -0.9961934673597894,
+  "information_ratio": -0.6359809270612332,
+  "information_ratio_vs_long_leg": -1.1066904253907235,
+  "information_ratio_vs_long_leg_full_notional": -1.1849031899321958,
+  "information_ratio_vs_universe": -1.0687965017257448,
+  "lookback_sessions": 252,
+  "min_vol_observations": 120,
+  "n_axis": 14316,
+  "n_observations": 10535,
+  "n_ranked_max": 48,
+  "n_ranked_min": 2,
+  "n_ranked_min_when_formed": 16,
+  "n_ranked_note": "n_ranked_min/max cover EVERY attempted rebalance, including the early ones that could not fill both sides and formed no book (a ranking of 2 names is a refusal, not a book held on 2 names). n_ranked_min_when_formed is the count at the rebalances that DID form one, and that is the number to read beside the book's own window.",
+  "n_side": 8,
+  "n_symbols": 48,
+  "n_unmeasured_sessions": 0,
+  "net_total_return": -0.9966166811924861,
+  "primary_benchmark": "cash",
+  "raw_kurtosis": 452.13230428554306,
+  "rebalance_sessions": 21,
+  "rebalances": 670,
+  "secondary_benchmark": "buy_and_hold_of_the_long_leg_at_the_books_long_notional",
+  "skew": 9.517793265077898,
+  "spread_annualized_mean": -0.11653879698463027,
+  "spread_convention": "the book's own return: 0.5 x the low-volatility leg minus 0.5 x the high-volatility leg, at gross exposure 1.0. Multiply by two for the conventional 100/100 long-short reading",
+  "spread_mean_per_session": -0.00046245554358980264,
+  "spread_net_annualized_mean": -0.11935798718396576,
+  "spread_net_mean_per_session": -0.0004736428062855784,
+  "spread_net_sd_per_session": 0.00013977009137974185,
+  "spread_net_t": -4.112075604837628,
+  "spread_t_hac": "none -- no Newey-West correction, so the t is an upper bound",
+  "spread_t_stat": -4.014781169321779,
+  "turnover_mean_per_rebalance": 0.07929104477611941,
+  "turnover_total": 53.125,
+  "universe_total_return": 18712.00997539702,
+  "unmeasured_sessions": [],
+  "verdict": {
+   "distinguishable": true,
+   "reason": "FALSIFIED: the mean net spread is -0.00047364 per session (t = -4.1121), so the LOW-volatility end did NOT beat the HIGH-volatility end on this universe. The prediction named this outcome in advance; it is a real result, not a failed run.",
+   "state": "falsified"
+  },
+  "window": "1984-12-17..2026-10-12"
+ },
+ "measurement_verdict": {
+  "distinguishable": true,
+  "reason": "FALSIFIED: the mean net spread is -0.00047364 per session (t = -4.1121), so the LOW-volatility end did NOT beat the HIGH-volatility end on this universe. The prediction named this outcome in advance; it is a real result, not a failed run.",
+  "state": "falsified"
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It records a pre-stated directional prediction, the measurement that tested it, both benchmarks, the measured cost, and the verdict the measurement implies. Nothing is promoted, no bot is named as passing, and a negative spread is recorded as a falsification rather than as a failed run.",
+ "prediction": {
+  "claim": "sorting the 48 instruments by their own trailing 252-session volatility and holding the LOW-volatility end long against the HIGH-volatility end short, dollar-neutral at gross 1.0, rebalanced every 21 sessions and executed one session late at the measured 22.185 bps cost, produces a POSITIVE mean net spread -- the low-volatility leg earns more per unit of volatility than the high-volatility leg. This is the directional prediction of the betting-against-beta literature (Frazzini & Pedersen, 'Betting Against Beta', 2014) and of the pre-CRSP cross-section study (3,269 US stocks, 1866-1926).",
+  "decision_rule": "mean net spread > 0 AND |t| >= 1.96 -> supported; mean net spread > 0 with |t| < 1.96 -> indeterminate (right sign, no evidence); mean net spread <= 0 -> falsified",
+  "direction": "positive",
+  "pre_stated_risk": "the high-volatility leg of THIS universe is the surviving high-beta growth complex. If the sample's positive drift sits in exactly those names, the short leg carries the drift and the spread turns negative -- a falsification on this universe that is equally consistent with the survivor bias, and that says nothing about a 3,000-stock cross-section.",
+  "scope": "48 SURVIVORS ARE NOT A CROSS-SECTION. This panel holds the instruments that were still listed and still liquid in 2026, drawn from one modern large- and mid-cap industrial/utility/technology set; it is the set that already won, not a sample of the market. Three things follow, and more sessions do not repair any of them. (1) The high-volatility leg is volatile AMONG SURVIVORS, so it is the volatile winners rather than the junk and micro-caps where the betting-against-beta premium is documented to live. (2) The cross-sectional dispersion of volatility across 48 large caps is far narrower than across ~3,000 stocks, so the sort separates less and the spread is noisier relative to its mean. (3) Every return here is conditional on survival, which biases the panel upward and biases a long-only comparison most. A NEGATIVE spread is therefore a FALSIFICATION ON THIS UNIVERSE and says this corpus cannot demonstrate the anomaly; it does not say the anomaly is absent from a real cross-section. A POSITIVE spread would be evidence the effect is visible even in this thin, survivor-only slice.",
+  "stated_at": "2026-10-20T07:02:00+00:00",
+  "test_statistic": "the mean of the book's own NET return series over the measured window: half the low-volatility leg's return minus half the high-volatility leg's return, after the measured cost",
+  "what_would_falsify_it": "a mean NET spread at or below zero. The low-volatility end did not beat the high-volatility end on this universe, and the anomaly is FALSIFIED here. That is a real result, not a failed run.",
+  "what_would_not_falsify_it": "a negative information ratio against buy-and-hold of the long leg. A dollar-neutral book holds no net equity exposure, so losing to a rising equity market in total return is ARITHMETIC, not evidence about beta; that ratio is declared SECONDARY and is reported on every reading beside the cash ratio that matches the exposure."
+ },
+ "prediction_declared_at": "2026-10-20T07:02:00+00:00",
+ "prediction_restated_at_evaluation": {
+  "claim": "sorting the 48 instruments by their own trailing 252-session volatility and holding the LOW-volatility end long against the HIGH-volatility end short, dollar-neutral at gross 1.0, rebalanced every 21 sessions and executed one session late at the measured 22.185 bps cost, produces a POSITIVE mean net spread -- the low-volatility leg earns more per unit of volatility than the high-volatility leg. This is the directional prediction of the betting-against-beta literature (Frazzini & Pedersen, 'Betting Against Beta', 2014) and of the pre-CRSP cross-section study (3,269 US stocks, 1866-1926).",
+  "decision_rule": "mean net spread > 0 AND |t| >= 1.96 -> supported; mean net spread > 0 with |t| < 1.96 -> indeterminate (right sign, no evidence); mean net spread <= 0 -> falsified",
+  "direction": "positive",
+  "pre_stated_risk": "the high-volatility leg of THIS universe is the surviving high-beta growth complex. If the sample's positive drift sits in exactly those names, the short leg carries the drift and the spread turns negative -- a falsification on this universe that is equally consistent with the survivor bias, and that says nothing about a 3,000-stock cross-section.",
+  "scope": "48 SURVIVORS ARE NOT A CROSS-SECTION. This panel holds the instruments that were still listed and still liquid in 2026, drawn from one modern large- and mid-cap industrial/utility/technology set; it is the set that already won, not a sample of the market. Three things follow, and more sessions do not repair any of them. (1) The high-volatility leg is volatile AMONG SURVIVORS, so it is the volatile winners rather than the junk and micro-caps where the betting-against-beta premium is documented to live. (2) The cross-sectional dispersion of volatility across 48 large caps is far narrower than across ~3,000 stocks, so the sort separates less and the spread is noisier relative to its mean. (3) Every return here is conditional on survival, which biases the panel upward and biases a long-only comparison most. A NEGATIVE spread is therefore a FALSIFICATION ON THIS UNIVERSE and says this corpus cannot demonstrate the anomaly; it does not say the anomaly is absent from a real cross-section. A POSITIVE spread would be evidence the effect is visible even in this thin, survivor-only slice.",
+  "stated_at": "2026-10-20T07:02:00+00:00",
+  "test_statistic": "the mean of the book's own NET return series over the measured window: half the low-volatility leg's return minus half the high-volatility leg's return, after the measured cost",
+  "what_would_falsify_it": "a mean NET spread at or below zero. The low-volatility end did not beat the high-volatility end on this universe, and the anomaly is FALSIFIED here. That is a real result, not a failed run.",
+  "what_would_not_falsify_it": "a negative information ratio against buy-and-hold of the long leg. A dollar-neutral book holds no net equity exposure, so losing to a rising equity market in total return is ARITHMETIC, not evidence about beta; that ratio is declared SECONDARY and is reported on every reading beside the cash ratio that matches the exposure."
+ },
+ "prediction_stated_before_the_run": true,
+ "promoted": [],
+ "provenance_of_this_test": {
+  "claim": "the low-risk / betting-against-beta construction has never been run in this programme before this unit",
+  "how_it_was_verified": "a case-insensitive search for low-risk / low-volatility / betting-against-beta vocabulary across every JSON record under out/ returned ZERO files before this record existed, and the programme's registry holds 13 candidates -- 6 bot re-specifications, 4 turnover-cut derivations and 2 yield-curve derivations -- none of which sorts on volatility. The same search now returns this record and nothing else. A claim of novelty is the easiest one to get wrong, so it is recorded with the search that backs it.",
+  "label": "FETCHED"
+ },
+ "registry": {
+  "declared_family_size": 12,
+  "n_trials": 25,
+  "n_trials_before": 13,
+  "n_trials_source": "registry.n_trials()",
+  "note": "n_trials is DERIVED. The declared low-risk family adds 12 trials, so the deflated-Sharpe bar is the one at the family's own breadth."
+ },
+ "reproduce": {
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.premia.low_risk",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_premia_low_risk.py -ra"
+ },
+ "sensitivity": {
+  "information_ratio": -0.7936417020652055,
+  "information_ratio_vs_long_leg": -1.106666686213899,
+  "measurement": {
+   "annualized_sharpe": -0.7936417020652056,
+   "axis_first": "1970-01-02",
+   "axis_last": "2026-10-12",
+   "book_formed": true,
+   "buyhold_long_leg_full_notional_total_return": 269.0272966221819,
+   "buyhold_total_return": 17.687941304352513,
+   "cash_total_return": 0.0,
+   "context_benchmark": "equal_weight_buy_and_hold_of_the_same_universe",
+   "cost_bps_per_change": 22.185,
+   "cost_drag": 0.11591662500000045,
+   "deflated_sharpe_inputs": {
+    "raw_kurtosis": 7.836805193183796,
+    "sample_length": 10535.0,
+    "sample_length_definition": "T, the number of return OBSERVATIONS in the series",
+    "sharpe_basis": "per_period",
+    "skew": -0.09729072528133416,
+    "source": "the book's own net return series -> mql5bots.loop.deflator.deflated_sharpe_from_series",
+    "trial_sharpe_variance_per_period": 8.69435050258095e-06
+   },
+   "deflated_sharpe_phi_z": 4.809235772067855e-09,
+   "first_book_date": "1984-12-17",
+   "gross_total_return": -0.9975889391552939,
+   "information_ratio": -0.7936417020652055,
+   "information_ratio_vs_long_leg": -1.106666686213899,
+   "information_ratio_vs_long_leg_full_notional": -1.2065861644189824,
+   "information_ratio_vs_universe": -1.0812006546846833,
+   "lookback_sessions": 252,
+   "min_vol_observations": 120,
+   "n_axis": 14316,
+   "n_observations": 10535,
+   "n_ranked_max": 48,
+   "n_ranked_min": 2,
+   "n_ranked_min_when_formed": 16,
+   "n_ranked_note": "n_ranked_min/max cover EVERY attempted rebalance, including the early ones that could not fill both sides and formed no book (a ranking of 2 names is a refusal, not a book held on 2 names). n_ranked_min_when_formed is the count at the rebalances that DID form one, and that is the number to read beside the book's own window.",
+   "n_side": 8,
+   "n_symbols": 48,
+   "n_unmeasured_sessions": 0,
+   "net_total_return": -0.9978528313164169,
+   "primary_benchmark": "cash",
+   "raw_kurtosis": 7.836805193183796,
+   "rebalance_sessions": 21,
+   "rebalances": 670,
+   "secondary_benchmark": "buy_and_hold_of_the_long_leg_at_the_books_long_notional",
+   "skew": -0.09729072528133416,
+   "spread_annualized_mean": -0.13010381066391305,
+   "spread_convention": "the book's own return: 0.5 x the low-volatility leg minus 0.5 x the high-volatility leg, at gross exposure 1.0. Multiply by two for the conventional 100/100 long-short reading",
+   "spread_mean_per_session": -0.0005162849629520359,
+   "spread_net_annualized_mean": -0.13287656714231827,
+   "spread_net_mean_per_session": -0.0005272879648504694,
+   "spread_net_sd_per_session": 0.00011123649570384852,
+   "spread_net_t": -5.131466280167122,
+   "spread_t_hac": "none -- no Newey-West correction, so the t is an upper bound",
+   "spread_t_stat": -5.024083527680025,
+   "turnover_mean_per_rebalance": 0.07798507462686567,
+   "turnover_total": 52.25,
+   "universe_total_return": 13341.666467915917,
+   "unmeasured_sessions": [],
+   "verdict": {
+    "distinguishable": true,
+    "reason": "FALSIFIED: the mean net spread is -0.00052729 per session (t = -5.1315), so the LOW-volatility end did NOT beat the HIGH-volatility end on this universe. The prediction named this outcome in advance; it is a real result, not a failed run.",
+    "state": "falsified"
+   },
+   "window": "1984-12-17..2026-10-12"
+  },
+  "net_total_return": -0.9978528313164169,
+  "phi_z_annualised_basis": 4.809235772067855e-09,
+  "phi_z_bases_agree": true,
+  "phi_z_per_period": 4.809235772067855e-09,
+  "reading": "splice_repaired_corpus",
+  "repairs_applied": [
+   {
+    "date": "1994-10-31",
+    "factor": 9.859314617037096,
+    "return_removed": 8.859314617037096,
+    "rows_removed": 0,
+    "sessions_rescaled": 5541,
+    "symbol": "HUBB",
+    "total_return_after": 244.60619467594347,
+    "total_return_before": 2420.508745203388
+   }
+  ],
+  "spread_net_mean_per_session": -0.0005272879648504694,
+  "spread_net_t": -5.131466280167122,
+  "turnover_total": 52.25,
+  "verdict": {
+   "distinguishable": true,
+   "reason": "FALSIFIED: the mean net spread is -0.00052729 per session (t = -5.1315), so the LOW-volatility end did NOT beat the HIGH-volatility end on this universe. The prediction named this outcome in advance; it is a real result, not a failed run.",
+   "state": "falsified"
+  },
+  "why_it_is_reported": "a corrupt print inflates one symbol's trailing VOLATILITY, and volatility is the sort variable here, so the artefact distorts the ranking itself rather than only the P&L. Both readings are reported; the verdict above comes from the corpus as delivered, declared before the run."
+ },
+ "sources": {
+  "corpus": {
+   "bars": 392321,
+   "dir": "~/knowledge/dcc-phase-signals/data/long_history",
+   "manifest": "coverage_manifest.json",
+   "sessions": 14316,
+   "symbols": 48
+  },
+  "cost": {
+   "field": "cost_model.measured_mean_bps_per_change",
+   "record": "out/wave_alpha/A2.json",
+   "sha256_12": "d8797378e501",
+   "value": 22.185
+  },
+  "literature": {
+   "betting_against_beta": "Frazzini & Pedersen, 'Betting Against Beta', Journal of Financial Economics 111(1), 2014 -- the canonical construction; a PRIOR, not a result",
+   "pre_crsp": "'The Cross-Section of Stock Returns before CRSP' -- 3,269 US stocks, 1866-1926; low-risk is one of the four premia it finds, and it is a PRIOR, not a result"
+  },
+  "statistics": {
+   "deflated_sharpe": "signalterm.backtest.metrics.deflated (via mql5bots.loop.deflator)",
+   "gate": "tools.eval_runner.gate_checks via mql5bots.loop.derivations.gate_for",
+   "information_ratio": "signalterm.backtest.metrics.benchmark",
+   "pbo": "signalterm.backtest.metrics.pbo",
+   "purged_kfold": "signalterm.backtest.validate.purged_kfold",
+   "walk_forward": "signalterm.backtest.validate.walkforward"
+  }
+ },
+ "spread_table": [
+  {
+   "information_ratio": -0.6359809270612332,
+   "information_ratio_vs_long_leg": -1.1066904253907235,
+   "lookback_sessions": 252,
+   "n_side": 8,
+   "name": "primary",
+   "net_total_return": -0.9966166811924861,
+   "rebalance_sessions": 21,
+   "spread_net_mean_per_session": -0.0004736428062855784,
+   "spread_net_t": -4.112075604837628,
+   "state": "falsified",
+   "variant_id": "lr_lk252_ns8_rb21",
+   "window": "1984-12-17..2026-10-12"
+  },
+  {
+   "information_ratio": -0.4485466948571392,
+   "information_ratio_vs_long_leg": -0.9322179853139846,
+   "lookback_sessions": 126,
+   "n_side": 6,
+   "name": "lr_lk126_ns6_rb21",
+   "net_total_return": -0.9954489619257255,
+   "rebalance_sessions": 21,
+   "spread_net_mean_per_session": -0.0003809015919369152,
+   "spread_net_t": -3.044028215305443,
+   "state": "falsified",
+   "variant_id": "lr_lk126_ns6_rb21",
+   "window": "1980-09-23..2026-10-12"
+  },
+  {
+   "information_ratio": -0.41736426280828415,
+   "information_ratio_vs_long_leg": -0.918960044831134,
+   "lookback_sessions": 126,
+   "n_side": 6,
+   "name": "lr_lk126_ns6_rb63",
+   "net_total_return": -0.9937741121204988,
+   "rebalance_sessions": 63,
+   "spread_net_mean_per_session": -0.00035410624177664496,
+   "spread_net_t": -2.832410998933374,
+   "state": "falsified",
+   "variant_id": "lr_lk126_ns6_rb63",
+   "window": "1980-09-23..2026-10-12"
+  },
+  {
+   "information_ratio": -0.557763232773308,
+   "information_ratio_vs_long_leg": -1.0175878605386686,
+   "lookback_sessions": 126,
+   "n_side": 8,
+   "name": "lr_lk126_ns8_rb21",
+   "net_total_return": -0.9937489825635051,
+   "rebalance_sessions": 21,
+   "spread_net_mean_per_session": -0.00041539581672843536,
+   "spread_net_t": -3.6063417709092134,
+   "state": "falsified",
+   "variant_id": "lr_lk126_ns8_rb21",
+   "window": "1984-12-17..2026-10-12"
+  },
+  {
+   "information_ratio": -0.5549558193771142,
+   "information_ratio_vs_long_leg": -1.0322740293657802,
+   "lookback_sessions": 126,
+   "n_side": 8,
+   "name": "lr_lk126_ns8_rb63",
+   "net_total_return": -0.9935170178970169,
+   "rebalance_sessions": 63,
+   "spread_net_mean_per_session": -0.0004122948371568923,
+   "spread_net_t": -3.5881898175282734,
+   "state": "falsified",
+   "variant_id": "lr_lk126_ns8_rb63",
+   "window": "1984-12-17..2026-10-12"
+  },
+  {
+   "information_ratio": -0.7305237125354653,
+   "information_ratio_vs_long_leg": -1.0067637674234668,
+   "lookback_sessions": 126,
+   "n_side": 12,
+   "name": "lr_lk126_ns12_rb21",
+   "net_total_return": -0.9720902479281504,
+   "rebalance_sessions": 21,
+   "spread_net_mean_per_session": -0.00042782419340642227,
+   "spread_net_t": -4.010494603106296,
+   "state": "falsified",
+   "variant_id": "lr_lk126_ns12_rb21",
+   "window": "1996-08-05..2026-10-12"
+  },
+  {
+   "information_ratio": -0.734104387025711,
+   "information_ratio_vs_long_leg": -1.0091324128312653,
+   "lookback_sessions": 126,
+   "n_side": 12,
+   "name": "lr_lk126_ns12_rb63",
+   "net_total_return": -0.9709068146430667,
+   "rebalance_sessions": 63,
+   "spread_net_mean_per_session": -0.00042469592059087214,
+   "spread_net_t": -4.024576615539576,
+   "state": "falsified",
+   "variant_id": "lr_lk126_ns12_rb63",
+   "window": "1996-09-04..2026-10-12"
+  },
+  {
+   "information_ratio": -0.52235302933791,
+   "information_ratio_vs_long_leg": -1.0182058010040371,
+   "lookback_sessions": 252,
+   "n_side": 6,
+   "name": "lr_lk252_ns6_rb21",
+   "net_total_return": -0.9978235900964545,
+   "rebalance_sessions": 21,
+   "spread_net_mean_per_session": -0.0004441628577425459,
+   "spread_net_t": -3.544909321338992,
+   "state": "falsified",
+   "variant_id": "lr_lk252_ns6_rb21",
+   "window": "1980-09-23..2026-10-12"
+  },
+  {
+   "information_ratio": -0.5148648775302187,
+   "information_ratio_vs_long_leg": -1.0088295953163282,
+   "lookback_sessions": 252,
+   "n_side": 6,
+   "name": "lr_lk252_ns6_rb63",
+   "net_total_return": -0.9976505887638946,
+   "rebalance_sessions": 63,
+   "spread_net_mean_per_session": -0.00043763143629430387,
+   "spread_net_t": -3.4940915455211092,
+   "state": "falsified",
+   "variant_id": "lr_lk252_ns6_rb63",
+   "window": "1980-09-23..2026-10-12"
+  },
+  {
+   "information_ratio": -0.5851851391852774,
+   "information_ratio_vs_long_leg": -1.0549164758665124,
+   "lookback_sessions": 252,
+   "n_side": 8,
+   "name": "lr_lk252_ns8_rb63",
+   "net_total_return": -0.9948620984360502,
+   "rebalance_sessions": 63,
+   "spread_net_mean_per_session": -0.00043439140441001715,
+   "spread_net_t": -3.783644182973441,
+   "state": "falsified",
+   "variant_id": "lr_lk252_ns8_rb63",
+   "window": "1984-12-17..2026-10-12"
+  },
+  {
+   "information_ratio": -0.7041282359637758,
+   "information_ratio_vs_long_leg": -0.9771657586041422,
+   "lookback_sessions": 252,
+   "n_side": 12,
+   "name": "lr_lk252_ns12_rb21",
+   "net_total_return": -0.968126707935073,
+   "rebalance_sessions": 21,
+   "spread_net_mean_per_session": -0.0004106913205527994,
+   "spread_net_t": -3.86558634821917,
+   "state": "falsified",
+   "variant_id": "lr_lk252_ns12_rb21",
+   "window": "1996-08-05..2026-10-12"
+  },
+  {
+   "information_ratio": -0.6929658840802542,
+   "information_ratio_vs_long_leg": -0.9812007032383367,
+   "lookback_sessions": 252,
+   "n_side": 12,
+   "name": "lr_lk252_ns12_rb63",
+   "net_total_return": -0.9657396095338777,
+   "rebalance_sessions": 63,
+   "spread_net_mean_per_session": -0.0004027243950470158,
+   "spread_net_t": -3.799043217457876,
+   "state": "falsified",
+   "variant_id": "lr_lk252_ns12_rb63",
+   "window": "1996-09-04..2026-10-12"
+  }
+ ],
+ "survivorship": {
+  "is_a_cross_section": false,
+  "statement": "48 SURVIVORS ARE NOT A CROSS-SECTION. This panel holds the instruments that were still listed and still liquid in 2026, drawn from one modern large- and mid-cap industrial/utility/technology set; it is the set that already won, not a sample of the market. Three things follow, and more sessions do not repair any of them. (1) The high-volatility leg is volatile AMONG SURVIVORS, so it is the volatile winners rather than the junk and micro-caps where the betting-against-beta premium is documented to live. (2) The cross-sectional dispersion of volatility across 48 large caps is far narrower than across ~3,000 stocks, so the sort separates less and the spread is noisier relative to its mean. (3) Every return here is conditional on survival, which biases the panel upward and biases a long-only comparison most. A NEGATIVE spread is therefore a FALSIFICATION ON THIS UNIVERSE and says this corpus cannot demonstrate the anomaly; it does not say the anomaly is absent from a real cross-section. A POSITIVE spread would be evidence the effect is visible even in this thin, survivor-only slice.",
+  "universe_symbols": 48,
+  "what_it_means_for_this_test": "the sort is over survivors, so the high-volatility leg is volatile winners and the dispersion is compressed; a negative spread falsifies the anomaly on this universe and a positive spread is evidence it survives a thin slice. Neither reading transfers to a 3,000-stock cross-section."
+ },
+ "trial_matrix": {
+  "axis": "the intersection of every variant's measured sessions",
+  "axis_first": "1996-09-04",
+  "axis_last": "2026-10-12",
+  "common_sessions": 7574,
+  "note": "every trial is read on the IDENTICAL sessions, so no trial is compared on a different calendar period and none is padded",
+  "trials_in_the_matrix": 12,
+  "variant_spans": {
+   "lr_lk126_ns12_rb21": {
+    "first": "1996-08-05",
+    "last": "2026-10-12"
+   },
+   "lr_lk126_ns12_rb63": {
+    "first": "1996-09-04",
+    "last": "2026-10-12"
+   },
+   "lr_lk126_ns6_rb21": {
+    "first": "1980-09-23",
+    "last": "2026-10-12"
+   },
+   "lr_lk126_ns6_rb63": {
+    "first": "1980-09-23",
+    "last": "2026-10-12"
+   },
+   "lr_lk126_ns8_rb21": {
+    "first": "1984-12-17",
+    "last": "2026-10-12"
+   },
+   "lr_lk126_ns8_rb63": {
+    "first": "1984-12-17",
+    "last": "2026-10-12"
+   },
+   "lr_lk252_ns12_rb21": {
+    "first": "1996-08-05",
+    "last": "2026-10-12"
+   },
+   "lr_lk252_ns12_rb63": {
+    "first": "1996-09-04",
+    "last": "2026-10-12"
+   },
+   "lr_lk252_ns6_rb21": {
+    "first": "1980-09-23",
+    "last": "2026-10-12"
+   },
+   "lr_lk252_ns6_rb63": {
+    "first": "1980-09-23",
+    "last": "2026-10-12"
+   },
+   "lr_lk252_ns8_rb63": {
+    "first": "1984-12-17",
+    "last": "2026-10-12"
+   },
+   "primary": {
+    "first": "1984-12-17",
+    "last": "2026-10-12"
+   }
+  }
+ },
+ "unit": "M2",
+ "verdict": {
+  "distinguishable": true,
+  "reason": "FALSIFIED: the mean net spread is -0.00047364 per session (t = -4.1121), so the LOW-volatility end did NOT beat the HIGH-volatility end on this universe. The prediction named this outcome in advance; it is a real result, not a failed run.",
+  "state": "falsified",
+  "which_reading": "corpus_as_delivered"
+ },
+ "verification": {
+  "gate_state_at_the_time_of_writing": {
+   "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+   "label": "FETCHED",
+   "result": "3 failed, 3272 passed, 11 skipped, 1 xfailed, 94 errors",
+   "the_94_errors_are_a_HOST_condition": "FileNotFoundError on '/private/var/folders/.../pytest-107': the shared pytest tmp base was REMOVED MID-RUN while four pytest processes were running concurrently on this host, so every tmp_path fixture after that point failed to set up. It is not a defect in any unit's code and it disappears when the same file is run with an isolated --basetemp, which is how the 44 passed above was measured.",
+   "the_failures_are_NOT_in_this_units_paths": [
+    "src/mql5bots/premia/seasonality.py:932 -- deflation_bar(...) declares no units (unit M3's file, caught by tests/test_deflator_call_sites.py:932)",
+    "tests/test_premia_breadth.py:476 -- breadth.write_record(record) with no path= (unit M1's file, caught by the suite-wide write-site scan)",
+    "tests/test_premia_breadth.py -- two assertions on the paired-difference decomposition (unit M1's file)"
+   ],
+   "this_units_file": "44 of 44 passed inside that same run (43 passed and one tmp_path SETUP error from the host condition below)",
+   "what_this_unit_did_NOT_do": "it did not edit another unit's file, widen a guard, or add an exemption to reach green. The three failures and the collision are recorded so the next run can tell them from a regression caused by this one."
+  },
+  "green": "44 passed",
+  "owned_tests": "tests/test_premia_low_risk.py",
+  "red": "38 failed, 6 passed, 0 collection errors against the STUB -- assertion failures about missing behaviour, never an ImportError"
+ },
+ "wave": "WAVE_PREMIA",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

@@ -1,0 +1,214 @@
+{
+  "unit": "S6",
+  "wave": "WAVE_SHIP",
+  "deliverable": "Fix the Name field, produce (or honestly block) the logo set, and settle the screenshot requirement per product.",
+  "generated": "2026-10-16 06:51 EEST (date on this host)",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "owned_paths": [
+    "dist/*/listing.txt (the Name and Screenshot fields only)",
+    "dist/*/assets/**",
+    "docs/ASSET_SPEC.md",
+    "out/wave_ship/S6.json"
+  ],
+  "brief_premise_corrections": [
+    {
+      "brief_claimed": "MQL5 requires a logo at 200x140, 140x100 and 60x60.",
+      "verified": false,
+      "actual": "200x200, 140x140 and 60x60",
+      "why": "No page fetched this unit states 200x140 or 140x100. The live requirement on every fetched page is 200x200 / 140x140 / 60x60.",
+      "sources": [
+        "https://www.metatrader5.com/en/terminal/help/market/market_sell (Help, 'Logo and Description')",
+        "https://www.mql5.com/en/articles/385",
+        "https://www.mql5.com/en/articles/999"
+      ]
+    },
+    {
+      "brief_claimed": "Screenshot requirement is at least 720px on the long edge, or 640x480, depending on which page you read.",
+      "verified": "both readings are live and mutually exclusive; settled in favour of the 720-minimum spec",
+      "detail": "See screenshot_spec below."
+    }
+  ],
+  "rule_verification": {
+    "name": {
+      "source_url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+      "source_section": "How to Publish a Product -> Name",
+      "fetched_live_this_unit": true,
+      "quote": "A product name should start with a capital letter and be clear for non-professionals. Only Latin characters and numbers are allowed. The length should not exceed 50 characters. Please do not use unreadable or short names. Also, do not insert the version number into the name and do not overuse abbreviations and acronyms.",
+      "limit": 50,
+      "charset": "Latin letters, digits, and the spaces between words; punctuation (underscore, hyphen, em-dash, comma, full stop, brackets) is not admissible",
+      "no_version_number": true,
+      "verified_by": "fetching the page live this unit (not taken from the brief text)"
+    },
+    "logo": {
+      "source_url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+      "source_section": "How to Publish a Product -> Logo and Description",
+      "fetched_live_this_unit": true,
+      "quote": "You will need images with three different sizes: 200x200, 140x140 and 60x60. This requirement provides proper logo display in all showcases. If you only have one image sized 200x200, you can select the automated generation of other sizes.",
+      "sizes": ["200x200", "140x140", "60x60"],
+      "corroborating_sources": [
+        "https://www.mql5.com/en/articles/385 (200x200, 140x140 and 60x60)",
+        "https://www.mql5.com/en/articles/999 (large logo 200x200; small client-terminal logo 60x60)"
+      ],
+      "format": "PNG recommended; GIF/JPG/JPEG allowed but not desirable (articles 385, 999)",
+      "background_rule": "Products on the Market showcases are displayed on a white background, so a contrasting logo background is recommended (article 385)",
+      "content_rule": "The logo must not contain images of money or valuables in any form (article 385; rules IV.3 https://www.mql5.com/en/market/rules)"
+    },
+    "screenshot": {
+      "source_a": {
+        "url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+        "fetched_live_this_unit": true,
+        "quote": "Text in the screenshots should be in English. The required screenshot size is 640 * 480 pixels. You can upload up to 12 images. Try not to scale the screenshots to preserve the readability of text."
+      },
+      "source_b": {
+        "urls": [
+          "https://www.mql5.com/en/articles/385",
+          "https://www.mql5.com/en/articles/999"
+        ],
+        "fetched_live_this_unit": true,
+        "quote": "Minimum size: 720 pixels at least on one side. Maximum size: 1920x1080 pixels. Maximum file size: 2 MB. Format: GIF, PNG, JPG, JPEG. All text in the screenshots should be in English and well readable. Maximum number of screenshots: 12."
+      },
+      "conflict": "640x480 (Help page) and '>=720 on one side, <=1920x1080' (articles) are mutually exclusive: 640x480 has neither side >=720.",
+      "which_is_current": "source_b (the 720-minimum spec)",
+      "current_evidence": "https://www.mql5.com/en/forum/446528 (2023): a moderator records the change - 'It used to be that it had to be 640x480 (no more and no less). However, now it seems to have different rules for screenshots' - followed by the 720-minimum list. The Help page's 640x480 is the older form and its text has not been updated.",
+      "recommended_capture": "PNG at 1280x720 (16:9, within the 1920x1080 maximum and >=720 on both sides), English text, under 2 MB. A 1920x1080 capture is also compliant.",
+      "unresolved": "If the live form still hard-requires exactly 640x480, re-capture at that size. This can only be closed against the live form at submit time; it is stated, not guessed."
+    }
+  },
+  "name_field": {
+    "status": "DONE - all five bundle Names rewritten in dist/*/listing.txt",
+    "original_titles_measured_by_S2": [
+      {"product": "Panel_Risk", "title": "Panel_Risk - Risk Read-Out with Live Unrealised Loss (MT5)", "length": 58, "non_admissible_chars": "_ - ( )"},
+      {"product": "Panel_Journal", "title": "Panel_Journal - the trade journal that is a record, not a dashboard.", "length": 68, "non_admissible_chars": "_ - , ."},
+      {"product": "Panel_News", "title": "Panel_News - the news blackout window. It blocks the release; it does not trade it.", "length": 83, "non_admissible_chars": "_ - . ;"},
+      {"product": "Panel_Enforcement", "title": "Panel_Enforcement - the Enforcement Record on the Chart (MT5)", "length": 61, "non_admissible_chars": "_ - ( )"},
+      {"product": "System A", "title": "Verifiable Risk Governance for MT5 - one gate ... every refusal.", "length": 146, "non_admissible_chars": "- , ."},
+      {"product": "System B", "title": "The Verification Report - one command, any bot, an honest report. ...", "length": 98, "non_admissible_chars": "- , ."}
+    ],
+    "second_defect_found": "The bundle's own shortened name 'Panel Risk Read-Out with Live Loss MT5' carried a hyphen in 'Read-Out' (not admissible). Fixed.",
+    "names": [
+      {"bundle": "Panel_Risk", "name": "MT5 Read Only Risk Panel with Live Loss", "chars": 39, "starts_capital": true, "charset": "Latin letters, digits, spaces", "has_version_number": false, "has_underscore": false, "superlative": false, "profit_hint": false},
+      {"bundle": "Panel_Journal", "name": "MT5 Read Only Trade Journal Panel", "chars": 33, "starts_capital": true, "charset": "Latin letters, digits, spaces", "has_version_number": false, "has_underscore": false, "superlative": false, "profit_hint": false},
+      {"bundle": "Panel_News", "name": "MT5 Read Only News Blackout Panel", "chars": 33, "starts_capital": true, "charset": "Latin letters, digits, spaces", "has_version_number": false, "has_underscore": false, "superlative": false, "profit_hint": false},
+      {"bundle": "Panel_Enforcement", "name": "MT5 Read Only Enforcement Record Panel", "chars": 38, "starts_capital": true, "charset": "Latin letters, digits, spaces", "has_version_number": false, "has_underscore": false, "superlative": false, "profit_hint": false},
+      {"bundle": "System_A_B", "name": "Verifiable Risk Governance for MT5", "chars": 34, "starts_capital": true, "charset": "Latin letters, digits, spaces", "has_version_number": false, "has_underscore": false, "superlative": false, "profit_hint": false}
+    ],
+    "command": "env -u PYTHONPATH /usr/bin/python3 (length + charset check): all pass",
+    "uniqueness": "NOT proven here. MetaQuotes requires unique names (article 557: 'Products with the same name are not allowed'). The Market is not queryable from this host; the operator must confirm each Name is free at submit time.",
+    "system_a_b_note": "System_A_B has no compiled EX5/EX4 and cannot be uploaded as assembled (rules I.1, IV.1); its Name is recorded for completeness only."
+  },
+  "logo_set": {
+    "status": "PRODUCED - 15 real PNG files at the verified sizes (200x200, 140x140, 60x60) x 5 bundles",
+    "tool": "Pillow 11.3.0, env -u PYTHONPATH /usr/bin/python3, Arial Bold (/System/Library/Fonts/Supplemental/Arial Bold.ttf)",
+    "generator": "/Users/ahmedhassan/.hermes/cache/scratch/s6_make_logos.py",
+    "design": "A rounded-square dark-slate background (contrasting on the Market's white showcase) carrying a simple read-out-panel motif - a white rounded-rectangle frame with three horizontal bars, the top bar in the product's single accent colour - and, at 140 and 200 px, the product's short label in white uppercase. The 60 px mark is the motif alone.",
+    "labels": {"Panel_Risk": "RISK", "Panel_Journal": "JOURNAL", "Panel_News": "NEWS", "Panel_Enforcement": "ENFORCEMENT", "System_A_B": "GOVERNANCE"},
+    "honesty_verified": "Read with vision_analyze on the 200 px marks: no dollar sign, no currency symbol, no coin, no upward arrow, no candlestick, no rising chart, no performance or profit imagery; plain uppercase Latin ASCII text; few coordinated colours. No stock image, no third-party brand, no brand claimed.",
+    "files": [
+      {"path": "dist/Panel_Risk/assets/logo_200x200.png", "w": 200, "h": 200, "bytes": 2900, "sha256": "65fb7e74f2d8a4d1f6f66cb66237f3457dd1b29bf770c34ef2033b658e50a3c3"},
+      {"path": "dist/Panel_Risk/assets/logo_140x140.png", "w": 140, "h": 140, "bytes": 1920, "sha256": "c93402dd459a5931c11d7272a8d921dbae2e9388fefe3eada5df4d63df799a21"},
+      {"path": "dist/Panel_Risk/assets/logo_60x60.png", "w": 60, "h": 60, "bytes": 390, "sha256": "8a24f5fb1290d50aefcc9dfb89ec44efed0cd996057a2e7d146e1bdb0367757d"},
+      {"path": "dist/Panel_Journal/assets/logo_200x200.png", "w": 200, "h": 200, "bytes": 3522, "sha256": "cb76db1b5338d8078b0c816c6a5586741fa7c5a0750451e50b38b913ac2a8b7f"},
+      {"path": "dist/Panel_Journal/assets/logo_140x140.png", "w": 140, "h": 140, "bytes": 2429, "sha256": "d9c163f4c1f6babed09e9d166fc5bad290e2f0abc055ef5ff58e60c045322cba"},
+      {"path": "dist/Panel_Journal/assets/logo_60x60.png", "w": 60, "h": 60, "bytes": 394, "sha256": "bf9ff6d0b5f215f49c81d9712d49f9b58f35d67a6bb7e3a423fdf85a3c46c33e"},
+      {"path": "dist/Panel_News/assets/logo_200x200.png", "w": 200, "h": 200, "bytes": 3009, "sha256": "9b8341f4af783dd944a9c32864d02d37ebe0a80c7801f26fce60677b5968b8db"},
+      {"path": "dist/Panel_News/assets/logo_140x140.png", "w": 140, "h": 140, "bytes": 2056, "sha256": "9a31e19850e8e94e9849727a785f8a57ca18938a9c775be3a9012a942378eea8"},
+      {"path": "dist/Panel_News/assets/logo_60x60.png", "w": 60, "h": 60, "bytes": 394, "sha256": "bc34e26dfe803261cee0752b841e631ee7181b8451071b35a7ce1170ecce3e7d"},
+      {"path": "dist/Panel_Enforcement/assets/logo_200x200.png", "w": 200, "h": 200, "bytes": 3379, "sha256": "16e3448181f76062027be6938b5fdcd29f67a0048b5ebf84e87e116f2cfdccac"},
+      {"path": "dist/Panel_Enforcement/assets/logo_140x140.png", "w": 140, "h": 140, "bytes": 2291, "sha256": "9e525538a5d3cfb98e0c396df999ef42f8913e652f37dbc610a92b28626c2e96"},
+      {"path": "dist/Panel_Enforcement/assets/logo_60x60.png", "w": 60, "h": 60, "bytes": 390, "sha256": "3a48cc0f0b88f5eef66e74c79a60d6e4a9e560ad3094ad5b5b465cd2a06bb0b6"},
+      {"path": "dist/System_A_B/assets/logo_200x200.png", "w": 200, "h": 200, "bytes": 4230, "sha256": "dc2acf3b55bd8a67035f35e23d05cf49cb700ebed30dc473f7f53853059e93f5"},
+      {"path": "dist/System_A_B/assets/logo_140x140.png", "w": 140, "h": 140, "bytes": 2968, "sha256": "61369884fca1115b5722c834b0bc94cde6fbf691c25af07687ba19347389852b"},
+      {"path": "dist/System_A_B/assets/logo_60x60.png", "w": 60, "h": 60, "bytes": 391, "sha256": "17be6843d3932ce5a8558ccd344982e2c12105e35df863e76d553973cf591912"}
+    ],
+    "designer_brief_if_hand_made": [
+      "Deliverables: logo_200x200.png, logo_140x140.png, logo_60x60.png (PNG; prepare each size by hand rather than letting the system downscale).",
+      "Background: solid or near-solid contrasting colour (the showcase is white).",
+      "Colour: 3-4 coordinated colours; no gradients or glare.",
+      "Content: a simple mark that describes the product (a panel / rows / a read-out) plus the product's short label; no fine detail (illegible at 60 px).",
+      "Forbidden: any image of money or valuables; any performance or profit symbol; any third-party brand or stock image; any emoji or special character.",
+      "Labels to use: RISK, JOURNAL, NEWS, ENFORCEMENT, GOVERNANCE."
+    ]
+  },
+  "screenshot_spec": {
+    "status": "BLOCKED on this host - capture brief written per product; no image substituted",
+    "why_blocked": "MetaTrader 5 runs under Wine on this host and launching the terminal crashes the Wine server, so no panel can be attached to a chart and captured. The capture is a human step on a real desktop.",
+    "existing_renders_are_wrong_subject": {
+      "files": [
+        "docs/demo/position_render_buy.png",
+        "docs/demo/position_render_sell.png",
+        "docs/demo/levels_and_money_card.png",
+        "dist/Panel_Risk/screenshots/*.png",
+        "dist/System_A_B/screenshots/*.png"
+      ],
+      "dimensions": ["1650x990", "1650x990", "768x768"],
+      "problem": "All three show a single recorded trade of Apex_FadeExtreme - a WITHHELD bot - carrying positive currency figures (+$54.81, +$48.48 at target). None shows the panel. This is the wrong subject for a read-only panel listing and is a rule IV.3 exposure ('present trading strategy backtest results as real trading results'; 'hint at profits through the Product name, logo, screenshots or description').",
+      "action": "NOT reused. The listing Screenshot fields now say so. The image files remain in dist/*/screenshots/ (a path this unit does not own); they must be removed from any submission bundle by whoever owns that path."
+    },
+    "per_product_capture": [
+      {"bundle": "Panel_Risk", "slot_1": "A live MT5 chart with Panel_Risk attached, drawing its six rows. Must include the 'Unrealised P/L: LOSS <value>' row and at least one 'NOT MEASURED' row. No order ticket, no position-opening control, no profit figure."},
+      {"bundle": "Panel_Journal", "slot_1": "A live MT5 chart with Panel_Journal attached, drawing its four pages x eight rows over the account's own closed deals, with the Prev/Next buttons visible; show at least one full page."},
+      {"bundle": "Panel_News", "slot_1": "A live MT5 chart with Panel_News attached, showing the BLOCKED state, the 'blackout lifts in N min' row and the blocked currencies. Live chart only - the calendar API is forbidden in the Strategy Tester (FUNCTION_NOT_ALLOWED 4014)."},
+      {"bundle": "Panel_Enforcement", "slot_1": "A live MT5 chart with Panel_Enforcement attached, a record file present in the terminal's MQL5/Files, and the refusals row with the gate's own reason strings plus the record identity (chain length, head, seal)."},
+      {"bundle": "System_A_B", "slot_1": "NOT APPLICABLE YET - no compiled EX5/EX4 exists; the product cannot be uploaded as assembled (rules I.1, IV.1). If it ever gets a compiled form, capture the read-only operator console as for the panels."}
+    ]
+  },
+  "files_modified": [
+    "dist/Panel_Risk/listing.txt (PRODUCT NAME and SCREENSHOTS fields)",
+    "dist/Panel_Journal/listing.txt (PRODUCT NAME and SCREENSHOTS fields)",
+    "dist/Panel_News/listing.txt (PRODUCT NAME and SCREENSHOTS fields)",
+    "dist/Panel_Enforcement/listing.txt (PRODUCT NAME and SCREENSHOTS fields)",
+    "dist/System_A_B/listing.txt (PRODUCT NAME and SCREENSHOTS fields)"
+  ],
+  "files_created": [
+    "dist/Panel_Risk/assets/logo_200x200.png, logo_140x140.png, logo_60x60.png",
+    "dist/Panel_Journal/assets/logo_200x200.png, logo_140x140.png, logo_60x60.png",
+    "dist/Panel_News/assets/logo_200x200.png, logo_140x140.png, logo_60x60.png",
+    "dist/Panel_Enforcement/assets/logo_200x200.png, logo_140x140.png, logo_60x60.png",
+    "dist/System_A_B/assets/logo_200x200.png, logo_140x140.png, logo_60x60.png",
+    "docs/ASSET_SPEC.md",
+    "out/wave_ship/S6.json"
+  ],
+  "hard_rules_held": {
+    "no_superlatives": "None of the five Names or any logo contains a superlative.",
+    "no_profit_hint": "Names describe the product's function; the logo carries no profit or performance symbol; a loss is named, not a gain.",
+    "read_only_claim_true": "The read-only property is factual (0 order-path lines; read_only_violations() == {}) and is stated in the Names and the capture brief.",
+    "no_fabricated_requirement": "Every requirement is quoted from a page fetched live this unit; the two-page screenshot conflict is stated, not resolved by guessing; the brief's logo-size figure is corrected against the page.",
+    "no_economics": "No revenue, CAC, LTV or retention figure anywhere.",
+    "no_moderation_claim": "Nothing here asserts a moderation pass.",
+    "no_stock_image_no_brand": "The logos are generated geometry and text; no stock image, no third-party brand, no brand claimed."
+  },
+  "concurrency_hazard": {
+    "what": "dist/_generator/build_ship_bundles.py (unit S1's path) hard-codes the OLD product names - e.g. line 51 name=\"Panel Risk Read-Out with Live Loss MT5\" - and rebuilds dist/ from scratch.",
+    "observed": "It was re-run at ~06:50 this unit and overwrote dist/ (deleted assets/, reverted listing.txt to the old names). The S6 edits and the logo set were re-applied afterwards and verified present.",
+    "consequence": "If that generator is run again it will revert the Name/Screenshot fields and delete the logo set. The generator's hard-coded names must be aligned to the S6 names (or the generator must not be re-run) for these fields to hold.",
+    "owned_by_this_unit": false,
+    "not_edited_by_this_unit": "dist/_generator/build_ship_bundles.py (S1's path)"
+  },
+  "test_gate": {
+    "canonical": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "run_by_this_unit": true,
+    "how": "backgrounded (a full-suite run exceeds the foreground tool timeout)",
+    "why_unaffected": "This unit wrote only files under dist/ and docs/ and out/wave_ship/. It changed no Python, MQL5 or test source. No test reads dist/ or dist/*/listing.txt (verified: grep for 'dist/' and 'listing.txt' in tests/ returns nothing)."
+  },
+  "honesty_boundary": {
+    "did": [
+      "fetched the live pages and quoted the Name, Logo and Screenshot rules from them",
+      "verified the Name limit and the Latin+number rule from the page, not the brief",
+      "corrected the brief's logo-size figure against the page",
+      "produced 15 real logo PNGs at the verified sizes",
+      "wrote the per-product capture brief",
+      "edited the Name and Screenshot fields of the five listing.txt files"
+    ],
+    "did_not": [
+      "pass moderation (only MetaQuotes can)",
+      "publish, upload or submit anything",
+      "run or attach any panel",
+      "produce a screenshot (blocked; not faked, not substituted)",
+      "invent a marketplace requirement",
+      "put any revenue, CAC, LTV or retention figure anywhere",
+      "use a stock image or claim a brand",
+      "put a profit or performance symbol in a logo",
+      "reuse the withheld-bot renders"
+    ]
+  }
+}

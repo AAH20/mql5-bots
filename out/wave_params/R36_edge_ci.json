@@ -1,0 +1,830 @@
+{
+  "baseline_reproduction": {
+    "checks": {
+      "BOOK": {
+        "gross_bps_measured": 13.552548462444358,
+        "gross_bps_recorded": 13.552548462452808,
+        "net_bps_measured": 13.374548462444357,
+        "net_bps_recorded": 13.37454846245281,
+        "ok": true,
+        "trades_measured": 2835,
+        "trades_recorded": 2835,
+        "venue_cost_bps_round_trip": 0.178
+      },
+      "EURUSD": {
+        "abs_diff_bps": 3.716138508025324e-12,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 6,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "gross_bps_measured": 27.666073437668327,
+        "gross_bps_recorded": 27.666073437672043,
+        "ok": true,
+        "trades_measured": 561,
+        "trades_recorded": 561
+      },
+      "GBPUSD": {
+        "abs_diff_bps": 1.638866820030671e-11,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "gross_bps_measured": 14.279216003824192,
+        "gross_bps_recorded": 14.279216003840581,
+        "ok": true,
+        "trades_measured": 543,
+        "trades_recorded": 543
+      },
+      "USDCHF": {
+        "abs_diff_bps": 8.062883694037737e-12,
+        "cell": {
+          "atr_mult": 2.0,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "gross_bps_measured": 11.476450009892865,
+        "gross_bps_recorded": 11.476450009900928,
+        "ok": true,
+        "trades_measured": 1731,
+        "trades_recorded": 1731
+      }
+    },
+    "passed": true
+  },
+  "block_bootstrap_notes": {
+    "bias_direction": "a k-block bootstrap SD is biased LOW by sqrt((k-1)/k) because the resample space has only k distinct blocks",
+    "block_choice_agreement": "month blocks (334 of them) give SE 2.691 against the year block's 2.568 -- the interval is not an artefact of the block length",
+    "blocks": 28,
+    "ci95_width_bias_corrected_bps": 10.250579132416659,
+    "effect_on_the_reading": "none: the corrected width (10.251 bps) still sits far below the distance to zero (13.375 bps) and still straddles the round-trip budget (13.375 bps)",
+    "resolution_limit": "with 28 blocks the 2.5th/97.5th percentiles are read off a discrete distribution; the interval is a measurement, not a continuum, and its endpoints should not be quoted to more than ~1 bps",
+    "sd_multiplier_correcting_the_bias": 1.0183501544346312,
+    "se_bias_corrected_bps": 2.6149917073150117,
+    "trades_needed_if_using_corrected_se": 6661.186640512098
+  },
+  "caveats": {
+    "conditional_on_selection": "the three cells were chosen on this same history (R17), so this interval conditions on that choice and does not price selection. R29 is the tool for that and at 14.9-26.1 effective trials the candidate fails. A CI that excludes zero after in-sample cell selection is not evidence of an out-of-sample edge",
+    "fixed_trade_path": "the trade set is held fixed: resampling moves only WHICH years are drawn, never which trades the rule would take. Path dependence under a different history is outside this measurement",
+    "precision_uncertainty": "the trade-level bps dispersion, not the year clustering, is what makes this interval wide -- which is why the block design barely moves it"
+  },
+  "declared_before_run": {
+    "block_reason": "one position at a time, holds up to 480 hours, three instruments on one tape: trades inside a year are not independent draws, and resampling individual trades would understate the interval",
+    "ci_level": 0.95,
+    "month_block_sensitivity_resamples": 2000,
+    "primary_estimator": "notional-weighted mean per-round-trip bps (sum pnl / sum notional * 1e4)",
+    "primary_interval": "block bootstrap, calendar-year blocks, 10,000 resamples",
+    "resamples": 10000,
+    "seed": 20261023,
+    "sensitivity_declared": "calendar-month blocks, same seed+1, reported but NOT the primary",
+    "thresholds_declared": {
+      "slippage_budget_per_leg_bps": 6.687274231226405,
+      "slippage_budget_round_trip_bps": 13.37454846245281,
+      "zero_bps": 0.0
+    }
+  },
+  "effect_on_family_trial_count": 0,
+  "groups": {
+    "EURUSD": {
+      "analytic": {
+        "ci95_delta_of_ratio": [
+          12.928040921170657,
+          42.048105954166
+        ],
+        "ci95_naive_iid": [
+          11.318062650459542,
+          43.658084224877115
+        ],
+        "note": "the naive SE treats all 561 trades as independent draws of equal weight; the year-block bootstrap is the primary interval because it does not",
+        "se_delta_of_ratio_bps": 7.428724523177644,
+        "se_naive_iid_of_ratio_bps": 8.25015710225074
+      },
+      "bootstrap_month_block_sensitivity": {
+        "block_unit": "calendar month",
+        "blocks": 334,
+        "mean_of_ratio": 27.47763612299617,
+        "mean_of_simple": 25.971335066834655,
+        "mean_trades_per_resample": 560.8855,
+        "ratio_median": 27.259980124373104,
+        "ratio_p2_5": 13.130249171474832,
+        "ratio_p97_5": 42.482473606834176,
+        "resamples": 2000,
+        "resamples_effective": 2000,
+        "rng": "random.Random(seed) / Mersenne Twister, blocks drawn with replacement",
+        "sd_of_ratio": 7.626107638484583,
+        "sd_of_simple": 8.652547586419638,
+        "seed": 20261024,
+        "simple_p2_5": 10.151283933845594,
+        "simple_p97_5": 43.38938733081848,
+        "status": "MEASURED"
+      },
+      "bootstrap_year_block": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "mean_of_ratio": 27.80506127546356,
+        "mean_of_simple": 26.206229891618882,
+        "mean_trades_per_resample": 560.9306,
+        "ratio_median": 27.719639159228084,
+        "ratio_p2_5": 16.48361826816875,
+        "ratio_p97_5": 40.030908438815615,
+        "resamples": 10000,
+        "resamples_effective": 10000,
+        "rng": "random.Random(seed) / Mersenne Twister, blocks drawn with replacement",
+        "sd_of_ratio": 6.0374499764328275,
+        "sd_of_simple": 7.7154075662389126,
+        "seed": 20261023,
+        "simple_p2_5": 11.929004827343675,
+        "simple_p97_5": 42.11641671836998,
+        "status": "MEASURED"
+      },
+      "design_effect_of_year_blocks": 0.6605087619528716,
+      "estimator": "notional-weighted mean of per-trade bps = sum(pnl)/sum(lots*unit*entry)*1e4, less the venue spread (a constant per round trip, so it shifts the mean and the interval by exactly that constant and changes the width not at all)",
+      "gross_scale": {
+        "ci95": [
+          16.661618268168752,
+          40.20890843881561
+        ],
+        "note": "the trades' pnl is gross of the venue spread; R27's 13.375 is net",
+        "point_estimate_bps": 27.666073437668327
+      },
+      "interval_95": {
+        "hi": 39.85290843881562,
+        "lo": 16.30561826816875,
+        "width": 23.547290170646864
+      },
+      "notional_usd_per_trade_median": 3728.9999999999995,
+      "point_estimate_bps": 27.488073437668326,
+      "status": "MEASURED",
+      "thresholds": {
+        "declared_realistic_slippage": {
+          "equivalent_gross_threshold_bps": 2.178,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 1.0,
+          "mass_below": 0.0,
+          "threshold_net_bps": 2.0
+        },
+        "slippage_budget_per_leg": {
+          "equivalent_gross_threshold_bps": 13.922036718836022,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 0.9923,
+          "mass_below": 0.0077,
+          "threshold_net_bps": 13.744036718836021
+        },
+        "slippage_budget_round_trip": {
+          "equivalent_gross_threshold_bps": 27.666073437672043,
+          "interval_contains_threshold": true,
+          "mass_at_or_above": 0.5033000000000001,
+          "mass_below": 0.4967,
+          "threshold_net_bps": 27.488073437672043
+        },
+        "zero": {
+          "equivalent_gross_threshold_bps": 0.178,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 1.0,
+          "mass_below": 0.0,
+          "threshold_net_bps": 0.0
+        }
+      },
+      "trades": 561,
+      "unweighted_mean_bps": 25.937800829598896,
+      "venue_cost_deducted_bps_per_round_trip": 0.178,
+      "weighted_minus_unweighted_bps": 1.550272608069431,
+      "years_with_trades": 28
+    },
+    "GBPUSD": {
+      "analytic": {
+        "ci95_delta_of_ratio": [
+          -1.145717349093907,
+          29.34814935674229
+        ],
+        "ci95_naive_iid": [
+          -2.784878997852939,
+          30.987311005501322
+        ],
+        "note": "the naive SE treats all 543 trades as independent draws of equal weight; the year-block bootstrap is the primary interval because it does not",
+        "se_delta_of_ratio_bps": 7.779190573492148,
+        "se_naive_iid_of_ratio_bps": 8.61551290476381
+      },
+      "bootstrap_month_block_sensitivity": {
+        "block_unit": "calendar month",
+        "blocks": 330,
+        "mean_of_ratio": 14.189238947139314,
+        "mean_of_simple": 7.814178562580819,
+        "mean_trades_per_resample": 543.0195,
+        "ratio_median": 14.235488021662196,
+        "ratio_p2_5": -0.1946060778886073,
+        "ratio_p97_5": 29.704714593789063,
+        "resamples": 2000,
+        "resamples_effective": 2000,
+        "rng": "random.Random(seed) / Mersenne Twister, blocks drawn with replacement",
+        "sd_of_ratio": 7.762122008970664,
+        "sd_of_simple": 8.542921332976743,
+        "seed": 20261024,
+        "simple_p2_5": -9.132989970475426,
+        "simple_p97_5": 24.0431537133839,
+        "status": "MEASURED"
+      },
+      "bootstrap_year_block": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "mean_of_ratio": 14.29199862165256,
+        "mean_of_simple": 8.028072623536671,
+        "mean_trades_per_resample": 542.8874,
+        "ratio_median": 14.426858874892154,
+        "ratio_p2_5": 2.495226724571541,
+        "ratio_p97_5": 25.93165272093019,
+        "resamples": 10000,
+        "resamples_effective": 10000,
+        "rng": "random.Random(seed) / Mersenne Twister, blocks drawn with replacement",
+        "sd_of_ratio": 5.94055236700561,
+        "sd_of_simple": 5.755433453466527,
+        "seed": 20261023,
+        "simple_p2_5": -3.413799245603337,
+        "simple_p97_5": 19.235695583652173,
+        "status": "MEASURED"
+      },
+      "design_effect_of_year_blocks": 0.5831561168920378,
+      "estimator": "notional-weighted mean of per-trade bps = sum(pnl)/sum(lots*unit*entry)*1e4, less the venue spread (a constant per round trip, so it shifts the mean and the interval by exactly that constant and changes the width not at all)",
+      "gross_scale": {
+        "ci95": [
+          2.673226724571541,
+          26.109652720930193
+        ],
+        "note": "the trades' pnl is gross of the venue spread; R27's 13.375 is net",
+        "point_estimate_bps": 14.279216003824192
+      },
+      "interval_95": {
+        "hi": 25.75365272093019,
+        "lo": 2.317226724571541,
+        "width": 23.43642599635865
+      },
+      "notional_usd_per_trade_median": 3672.8,
+      "point_estimate_bps": 14.101216003824192,
+      "status": "MEASURED",
+      "thresholds": {
+        "declared_realistic_slippage": {
+          "equivalent_gross_threshold_bps": 2.178,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 0.9779,
+          "mass_below": 0.0221,
+          "threshold_net_bps": 2.0
+        },
+        "slippage_budget_per_leg": {
+          "equivalent_gross_threshold_bps": 7.22860800192029,
+          "interval_contains_threshold": true,
+          "mass_at_or_above": 0.8833,
+          "mass_below": 0.1167,
+          "threshold_net_bps": 7.05060800192029
+        },
+        "slippage_budget_round_trip": {
+          "equivalent_gross_threshold_bps": 14.279216003840581,
+          "interval_contains_threshold": true,
+          "mass_at_or_above": 0.5095000000000001,
+          "mass_below": 0.4905,
+          "threshold_net_bps": 14.10121600384058
+        },
+        "zero": {
+          "equivalent_gross_threshold_bps": 0.178,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 0.9903,
+          "mass_below": 0.0097,
+          "threshold_net_bps": 0.0
+        }
+      },
+      "trades": 543,
+      "unweighted_mean_bps": 7.714330984519464,
+      "venue_cost_deducted_bps_per_round_trip": 0.178,
+      "weighted_minus_unweighted_bps": 6.386885019304728,
+      "years_with_trades": 28
+    },
+    "POOLED": {
+      "analytic": {
+        "ci95_delta_of_ratio": [
+          8.114687780576064,
+          18.63440914431265
+        ],
+        "ci95_naive_iid": [
+          7.697050498724402,
+          19.052046426164313
+        ],
+        "note": "the naive SE treats all 2835 trades as independent draws of equal weight; the year-block bootstrap is the primary interval because it does not",
+        "se_delta_of_ratio_bps": 2.683651701438089,
+        "se_naive_iid_of_ratio_bps": 2.8967358627522417
+      },
+      "bootstrap_month_block_sensitivity": {
+        "block_unit": "calendar month",
+        "blocks": 334,
+        "mean_of_ratio": 13.550711481381725,
+        "mean_of_simple": 13.071547530370221,
+        "mean_trades_per_resample": 2835.847,
+        "ratio_median": 13.570558016544599,
+        "ratio_p2_5": 8.587803018472112,
+        "ratio_p97_5": 18.991728737878134,
+        "resamples": 2000,
+        "resamples_effective": 2000,
+        "rng": "random.Random(seed) / Mersenne Twister, blocks drawn with replacement",
+        "sd_of_ratio": 2.6909922809869156,
+        "sd_of_simple": 3.1760962265849026,
+        "seed": 20261024,
+        "simple_p2_5": 7.0166398453247725,
+        "simple_p97_5": 19.174558824384157,
+        "status": "MEASURED"
+      },
+      "bootstrap_year_block": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "mean_of_ratio": 13.610066986389345,
+        "mean_of_simple": 13.139999679883793,
+        "mean_trades_per_resample": 2834.1489,
+        "ratio_median": 13.52208965699852,
+        "ratio_p2_5": 8.871659228885916,
+        "ratio_p97_5": 18.864203937004067,
+        "resamples": 10000,
+        "resamples_effective": 10000,
+        "rng": "random.Random(seed) / Mersenne Twister, blocks drawn with replacement",
+        "sd_of_ratio": 2.567870880097039,
+        "sd_of_simple": 2.620607827858158,
+        "seed": 20261023,
+        "simple_p2_5": 8.412317288862964,
+        "simple_p97_5": 18.639355810124897,
+        "status": "MEASURED"
+      },
+      "design_effect_of_year_blocks": 0.9155752927874237,
+      "estimator": "notional-weighted mean of per-trade bps = sum(pnl)/sum(lots*unit*entry)*1e4, less the venue spread (a constant per round trip, so it shifts the mean and the interval by exactly that constant and changes the width not at all)",
+      "gross_scale": {
+        "ci95": [
+          9.049659228885917,
+          19.042203937004068
+        ],
+        "note": "the trades' pnl is gross of the venue spread; R27's 13.375 is net",
+        "point_estimate_bps": 13.552548462444358
+      },
+      "interval_95": {
+        "hi": 18.686203937004066,
+        "lo": 8.693659228885915,
+        "width": 9.992544708118151
+      },
+      "notional_usd_per_trade_median": 8165.160000000001,
+      "point_estimate_bps": 13.374548462444357,
+      "status": "MEASURED",
+      "thresholds": {
+        "declared_realistic_slippage": {
+          "equivalent_gross_threshold_bps": 2.178,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 1.0,
+          "mass_below": 0.0,
+          "threshold_net_bps": 2.0
+        },
+        "slippage_budget_per_leg": {
+          "equivalent_gross_threshold_bps": 6.865274231226405,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 0.9974,
+          "mass_below": 0.0026,
+          "threshold_net_bps": 6.687274231226405
+        },
+        "slippage_budget_round_trip": {
+          "equivalent_gross_threshold_bps": 13.55254846245281,
+          "interval_contains_threshold": true,
+          "mass_at_or_above": 0.4951,
+          "mass_below": 0.5049,
+          "threshold_net_bps": 13.37454846245281
+        },
+        "zero": {
+          "equivalent_gross_threshold_bps": 0.178,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 1.0,
+          "mass_below": 0.0,
+          "threshold_net_bps": 0.0
+        }
+      },
+      "trades": 2835,
+      "unweighted_mean_bps": 12.90731182992612,
+      "venue_cost_deducted_bps_per_round_trip": 0.178,
+      "weighted_minus_unweighted_bps": 0.46723663251823666,
+      "year_level": {
+        "1999": {
+          "bps": 38.04082107423598,
+          "notional_usd": 670570.9999999998,
+          "trades": 80
+        },
+        "2000": {
+          "bps": 36.35007673382917,
+          "notional_usd": 831287.2999999999,
+          "trades": 88
+        },
+        "2001": {
+          "bps": -6.214936965980502,
+          "notional_usd": 909479.4,
+          "trades": 93
+        },
+        "2002": {
+          "bps": 44.083428302778934,
+          "notional_usd": 672145.9999999998,
+          "trades": 77
+        },
+        "2003": {
+          "bps": 15.34688226301661,
+          "notional_usd": 811523.6000000002,
+          "trades": 98
+        },
+        "2004": {
+          "bps": -2.924402139955599,
+          "notional_usd": 799137.7,
+          "trades": 102
+        },
+        "2005": {
+          "bps": 9.261024402073787,
+          "notional_usd": 693320.4,
+          "trades": 90
+        },
+        "2006": {
+          "bps": 3.7688018730871526,
+          "notional_usd": 905649.7000000001,
+          "trades": 107
+        },
+        "2007": {
+          "bps": 0.032448837006167894,
+          "notional_usd": 1098432.5,
+          "trades": 121
+        },
+        "2008": {
+          "bps": 45.16311675714964,
+          "notional_usd": 609886.1000000001,
+          "trades": 91
+        },
+        "2009": {
+          "bps": 2.990967888571755,
+          "notional_usd": 741384.47,
+          "trades": 105
+        },
+        "2010": {
+          "bps": 28.250340226824072,
+          "notional_usd": 755546.4000000001,
+          "trades": 108
+        },
+        "2011": {
+          "bps": 33.36628535114758,
+          "notional_usd": 538586.8600000001,
+          "trades": 92
+        },
+        "2012": {
+          "bps": 1.726333157203225,
+          "notional_usd": 721814.8200000001,
+          "trades": 103
+        },
+        "2013": {
+          "bps": 8.913747436871693,
+          "notional_usd": 758856.7200000003,
+          "trades": 107
+        },
+        "2014": {
+          "bps": 5.5487005788496,
+          "notional_usd": 1144185.5200000003,
+          "trades": 149
+        },
+        "2015": {
+          "bps": 19.010817549366706,
+          "notional_usd": 648451.86,
+          "trades": 97
+        },
+        "2016": {
+          "bps": 9.666315473813874,
+          "notional_usd": 763478.23,
+          "trades": 108
+        },
+        "2017": {
+          "bps": 11.88329680686806,
+          "notional_usd": 754031.37,
+          "trades": 102
+        },
+        "2018": {
+          "bps": 16.347560916220825,
+          "notional_usd": 715393.3100000004,
+          "trades": 103
+        },
+        "2019": {
+          "bps": 5.925237553700372,
+          "notional_usd": 750658.27,
+          "trades": 100
+        },
+        "2020": {
+          "bps": 3.4710284740738344,
+          "notional_usd": 756367.0099999998,
+          "trades": 110
+        },
+        "2021": {
+          "bps": 6.353196286973419,
+          "notional_usd": 889491.5300000004,
+          "trades": 121
+        },
+        "2022": {
+          "bps": 4.303522785912489,
+          "notional_usd": 623163.89,
+          "trades": 99
+        },
+        "2023": {
+          "bps": 18.218543740101072,
+          "notional_usd": 738902.9500000002,
+          "trades": 106
+        },
+        "2024": {
+          "bps": 14.107186315994234,
+          "notional_usd": 816658.7500000001,
+          "trades": 110
+        },
+        "2025": {
+          "bps": 24.670931977669003,
+          "notional_usd": 560658.94,
+          "trades": 91
+        },
+        "2026": {
+          "bps": 18.557502318699296,
+          "notional_usd": 508070.22,
+          "trades": 77
+        }
+      },
+      "years_with_trades": 28
+    },
+    "USDCHF": {
+      "analytic": {
+        "ci95_delta_of_ratio": [
+          5.25663588313281,
+          17.34026413665292
+        ],
+        "ci95_naive_iid": [
+          5.7421438917258465,
+          16.854756128059883
+        ],
+        "note": "the naive SE treats all 1731 trades as independent draws of equal weight; the year-block bootstrap is the primary interval because it does not",
+        "se_delta_of_ratio_bps": 3.0826148717104567,
+        "se_naive_iid_of_ratio_bps": 2.834902152281599
+      },
+      "bootstrap_month_block_sensitivity": {
+        "block_unit": "calendar month",
+        "blocks": 334,
+        "mean_of_ratio": 11.496477836754396,
+        "mean_of_simple": 10.496284830169277,
+        "mean_trades_per_resample": 1732.052,
+        "ratio_median": 11.450282769458177,
+        "ratio_p2_5": 6.008777694958562,
+        "ratio_p97_5": 17.492349913215758,
+        "resamples": 2000,
+        "resamples_effective": 2000,
+        "rng": "random.Random(seed) / Mersenne Twister, blocks drawn with replacement",
+        "sd_of_ratio": 2.9701802981062913,
+        "sd_of_simple": 2.7321960539374013,
+        "seed": 20261024,
+        "simple_p2_5": 5.429415528169217,
+        "simple_p97_5": 16.007284528503742,
+        "status": "MEASURED"
+      },
+      "bootstrap_year_block": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "mean_of_ratio": 11.521833557796882,
+        "mean_of_simple": 10.560098212545775,
+        "mean_trades_per_resample": 1730.3309,
+        "ratio_median": 11.40059037897294,
+        "ratio_p2_5": 5.829621211685814,
+        "ratio_p97_5": 17.86550048487574,
+        "resamples": 10000,
+        "resamples_effective": 10000,
+        "rng": "random.Random(seed) / Mersenne Twister, blocks drawn with replacement",
+        "sd_of_ratio": 3.082447581637772,
+        "sd_of_simple": 2.699941982010478,
+        "seed": 20261023,
+        "simple_p2_5": 5.5619490541968695,
+        "simple_p97_5": 16.140794762436165,
+        "status": "MEASURED"
+      },
+      "design_effect_of_year_blocks": 0.9998914651746496,
+      "estimator": "notional-weighted mean of per-trade bps = sum(pnl)/sum(lots*unit*entry)*1e4, less the venue spread (a constant per round trip, so it shifts the mean and the interval by exactly that constant and changes the width not at all)",
+      "gross_scale": {
+        "ci95": [
+          6.007621211685814,
+          18.04350048487574
+        ],
+        "note": "the trades' pnl is gross of the venue spread; R27's 13.375 is net",
+        "point_estimate_bps": 11.476450009892865
+      },
+      "interval_95": {
+        "hi": 17.687500484875738,
+        "lo": 5.651621211685814,
+        "width": 12.035879273189924
+      },
+      "notional_usd_per_trade_median": 8874.36,
+      "point_estimate_bps": 11.298450009892864,
+      "status": "MEASURED",
+      "thresholds": {
+        "declared_realistic_slippage": {
+          "equivalent_gross_threshold_bps": 2.178,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 0.9999,
+          "mass_below": 0.0001,
+          "threshold_net_bps": 2.0
+        },
+        "slippage_budget_per_leg": {
+          "equivalent_gross_threshold_bps": 5.8272250049504635,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 0.975,
+          "mass_below": 0.025,
+          "threshold_net_bps": 5.6492250049504635
+        },
+        "slippage_budget_round_trip": {
+          "equivalent_gross_threshold_bps": 11.476450009900928,
+          "interval_contains_threshold": true,
+          "mass_at_or_above": 0.48950000000000005,
+          "mass_below": 0.5105,
+          "threshold_net_bps": 11.298450009900927
+        },
+        "zero": {
+          "equivalent_gross_threshold_bps": 0.178,
+          "interval_contains_threshold": false,
+          "mass_at_or_above": 1.0,
+          "mass_below": 0.0,
+          "threshold_net_bps": 0.0
+        }
+      },
+      "trades": 1731,
+      "unweighted_mean_bps": 10.313253060567014,
+      "venue_cost_deducted_bps_per_round_trip": 0.178,
+      "weighted_minus_unweighted_bps": 0.9851969493258501,
+      "years_with_trades": 28
+    }
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "pooled_read": {
+    "analytic_ci95_bps": [
+      8.114687780576064,
+      18.63440914431265
+    ],
+    "ci95_month_block_sensitivity": {
+      "hi": 18.991728737878134,
+      "lo": 8.587803018472112,
+      "note": "same statistic, finer blocks: a month block keeps dependence inside a month but breaks it across months, so this interval is NARROWER than the year block if year-to-year regime dispersion is real. Year blocks stay primary."
+    },
+    "ci95_year_block": {
+      "hi": 18.686203937004066,
+      "lo": 8.693659228885915,
+      "width": 9.992544708118151
+    },
+    "design_effect_of_year_blocks": 0.9155752927874237,
+    "implied_breakeven_slippage_per_leg_ci": {
+      "derivation": "the round trip pays two legs of extra slippage and the quoted net bps is already net of the venue spread, so net = 2 x (extra slippage per leg) at break-even: divide the interval endpoints by 2",
+      "hi": 9.343101968502033,
+      "lo": 4.3468296144429575,
+      "reading": "the slippage the book can absorb is itself only known to this range; it brackets R27's declared 2.0 bps/leg realistic band from above, which is why the survives-realistic-slippage claim holds and the survives-break-even claim does not"
+    },
+    "point_estimate_bps": 13.374548462444357,
+    "thresholds": {
+      "declared_realistic_slippage": {
+        "equivalent_gross_threshold_bps": 2.178,
+        "interval_contains_threshold": false,
+        "mass_at_or_above": 1.0,
+        "mass_below": 0.0,
+        "threshold_net_bps": 2.0
+      },
+      "slippage_budget_per_leg": {
+        "equivalent_gross_threshold_bps": 6.865274231226405,
+        "interval_contains_threshold": false,
+        "mass_at_or_above": 0.9974,
+        "mass_below": 0.0026,
+        "threshold_net_bps": 6.687274231226405
+      },
+      "slippage_budget_round_trip": {
+        "equivalent_gross_threshold_bps": 13.55254846245281,
+        "interval_contains_threshold": true,
+        "mass_at_or_above": 0.4951,
+        "mass_below": 0.5049,
+        "threshold_net_bps": 13.37454846245281
+      },
+      "zero": {
+        "equivalent_gross_threshold_bps": 0.178,
+        "interval_contains_threshold": false,
+        "mass_at_or_above": 1.0,
+        "mass_below": 0.0,
+        "threshold_net_bps": 0.0
+      }
+    }
+  },
+  "provenance": {
+    "r27_breakeven_slippage_bps_per_leg": 6.687274231226405,
+    "r27_net_bps_used": 13.37454846245281,
+    "r27_venue_cost_bps_round_trip": 0.178,
+    "r29_context": "at the honest effective trial count the candidate needs a per-year Sharpe of 1.298-1.438 and delivers 0.884; a tight interval on 13.375 bps does not change that reading",
+    "trades": "entry_controls.run, frozen R17 cells, portable per-instrument sizing"
+  },
+  "question": "the book's 13.375 bps is a point estimate from 2,835 trades -- how precise is it, and is it statistically distinguishable from the 6.687 bps/leg slippage budget?",
+  "sample_size_to_sharpen": {
+    "caveat": "extrapolates the measured design effect; it assumes the added sample carries the SAME between-year dispersion, which a longer history may not. It is a lower bound on the cost of the precision, not a forecast",
+    "current_se_bps": 2.567870880097039,
+    "current_width_bps": 9.992544708118151,
+    "scaling_law": "width proportional to 1/sqrt(n): n_new = n * (se/se_target)^2, design held fixed",
+    "status": "MEASURED",
+    "target_se_bps": 1.7059686514585908,
+    "target_width_bps": 6.687274231226405,
+    "trades_needed": 6423.287117636667,
+    "trades_needed_multiple": 2.265709741670782,
+    "years_needed_at_current_trades_per_year": 63.43987276678189
+  },
+  "trial_accounting_reason": "this test adds no candidate cell to the search family: it re-uses the three cells R17 already selected and measures the precision of their pooled estimate. Bootstrap resamples are not trials -- they add no selection, so R29's effective-trial deflation is unchanged. It does NOT rescue the candidate: R36 says how tightly 13.375 is known, not whether the search that produced it was honest.",
+  "trials_in_this_test": 1,
+  "unit": "R36",
+  "unit_identity": {
+    "abs_diff_vs_r27_net_bps": 8.451905841866392e-12,
+    "book_gross_bps_r27": 13.552548462444358,
+    "book_net_bps_r27": 13.374548462444357,
+    "point_estimate_gross_bps_of_per_trade_unit": 13.552548462444358,
+    "point_estimate_net_bps_of_per_trade_unit": 13.374548462444357,
+    "reproduces_r27_net": true,
+    "unweighted_mean_net_bps": 12.90731182992612,
+    "unweighted_minus_weighted_bps": 0.46723663251823666,
+    "weights": "notional_i = lots_i * unit_i * entry_price_i, i.e. exactly the denominator of the bps unit, so the weighted mean IS sum(pnl)/sum(notional)*1e4 and not an approximation",
+    "why_they_differ": "the book's 13.375 is a NOTIONAL-WEIGHTED mean (sum pnl / sum notional); the per-trade ratios are also averaged unweighted here. Size is risk/stop, so wide-stop trades carry smaller notional and the two means are not the same estimator of the same quantity. The weighted one is the number R27 quotes, and it reproduces that number exactly."
+  },
+  "verdict": "The book's +13.375 bps per round trip is known to a 95% year-block interval of [+8.694, +18.686] (width 9.993 bps, SE 2.568, design effect 0.92x the naive iid SE). It EXCLUDES zero (0.0% of the bootstrap mass sits below 0). Against the per-leg budget of 6.687 bps the interval EXCLUDES it, with 0.3% of the mass below. Against the round-trip budget of 13.375 bps (2 x 6.687, the R27 break-even cost) the interval INCLUDES it, with 50.5% of the mass below -- so after paying the measured break-even slippage the net edge is NOT statistically distinguishable from zero. Against R27's own declared realistic band of 2.0 bps/leg the interval is 3.7 SE clear, with 0.00% of the mass below it -- 'it survives realistic slippage' is the one claim the precision supports, and it is a different claim from 'it survives the break-even'. Shrinking the interval width below 6.687 bps needs about 6423 trades (2.3x the current sample, roughly 63 years at the current 101 trades/year) -- the sample is not the constraint on a decision, the interval is. Per instrument: EURUSD +27.49 bps [+16.31, +39.85] against its own 13.74 bps/leg break-even (+27.49 bps round trip), interval INCLUDES it; GBPUSD +14.10 bps [+2.32, +25.75] against its own 7.05 bps/leg break-even (+14.10 bps round trip), interval INCLUDES it; USDCHF +11.30 bps [+5.65, +17.69] against its own 5.65 bps/leg break-even (+11.30 bps round trip), interval INCLUDES it. Read this carefully -- each instrument's own break-even is DERIVED from that instrument's own gross edge (R27 interpolates where its net crosses zero), so every point estimate sits on its own break-even BY CONSTRUCTION; 'does not clear' here is not a discovery, it is the arithmetic. What the intervals add is resolution: none of the three puts its break-even outside the 95% interval, so no single sleeve is shown to survive its own cost of trading either -- the pooled book is merely the tightest of the four estimates because it is the sum of the three.",
+  "verdict_detail": {
+    "edge_distinguishable_from_per_leg_budget_at_95": true,
+    "edge_distinguishable_from_round_trip_budget_at_95": false,
+    "edge_distinguishable_from_zero_at_95": true,
+    "instruments_not_surviving_own_breakeven_at_95": [
+      "EURUSD",
+      "GBPUSD",
+      "USDCHF"
+    ],
+    "instruments_surviving_own_breakeven_at_95": [],
+    "interval_width_bps": 9.992544708118151,
+    "interval_width_exceeds_budget": true,
+    "per_instrument": {
+      "EURUSD": {
+        "ci95": {
+          "hi": 39.85290843881562,
+          "lo": 16.30561826816875,
+          "width": 23.547290170646864
+        },
+        "excludes_zero_at_95": true,
+        "interval_contains_own_breakeven": true,
+        "mass_below_own_round_trip_budget": 0.4967,
+        "mass_below_zero": 0.0,
+        "own_breakeven_bps_per_leg": 13.744036718836021,
+        "own_breakeven_bps_round_trip": 27.488073437672043,
+        "point_estimate_net_bps": 27.488073437668326,
+        "survives_own_breakeven_at_95": false
+      },
+      "GBPUSD": {
+        "ci95": {
+          "hi": 25.75365272093019,
+          "lo": 2.317226724571541,
+          "width": 23.43642599635865
+        },
+        "excludes_zero_at_95": true,
+        "interval_contains_own_breakeven": true,
+        "mass_below_own_round_trip_budget": 0.4905,
+        "mass_below_zero": 0.0097,
+        "own_breakeven_bps_per_leg": 7.05060800192029,
+        "own_breakeven_bps_round_trip": 14.10121600384058,
+        "point_estimate_net_bps": 14.101216003824192,
+        "survives_own_breakeven_at_95": false
+      },
+      "POOLED": {
+        "ci95": {
+          "hi": 18.686203937004066,
+          "lo": 8.693659228885915,
+          "width": 9.992544708118151
+        },
+        "excludes_zero_at_95": true,
+        "interval_contains_own_breakeven": true,
+        "mass_below_own_round_trip_budget": 0.5049,
+        "mass_below_zero": 0.0,
+        "own_breakeven_bps_per_leg": 6.687274231226405,
+        "own_breakeven_bps_round_trip": 13.37454846245281,
+        "point_estimate_net_bps": 13.374548462444357,
+        "survives_own_breakeven_at_95": false
+      },
+      "USDCHF": {
+        "ci95": {
+          "hi": 17.687500484875738,
+          "lo": 5.651621211685814,
+          "width": 12.035879273189924
+        },
+        "excludes_zero_at_95": true,
+        "interval_contains_own_breakeven": true,
+        "mass_below_own_round_trip_budget": 0.5105,
+        "mass_below_zero": 0.0,
+        "own_breakeven_bps_per_leg": 5.6492250049504635,
+        "own_breakeven_bps_round_trip": 11.298450009900927,
+        "point_estimate_net_bps": 11.298450009892864,
+        "survives_own_breakeven_at_95": false
+      }
+    },
+    "reading": "a point estimate that sits on top of its own break-even cost, with an interval that straddles it, is not an edge that has been shown to survive the cost of trading it"
+  },
+  "wave": "WAVE_PARAMS"
+}

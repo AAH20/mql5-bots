@@ -1,0 +1,48 @@
+{
+ "candidate": {
+  "hypothesis": "Bot #1 \u2014 FadeExtreme. The deliberate inverse of the measured loser. -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+  "id": "Apex_FadeExtreme",
+  "params": {
+   "measured_cost_bps": 22.185,
+   "missing_years": [],
+   "period": "H1",
+   "symbol": "EURUSD",
+   "thesis_source": "src/mql5bots/fade_extreme.py",
+   "years_served": 28
+  },
+  "registered_at": "2026-10-17T20:47:04.421402+00:00",
+  "source": "out/wave_alpha/A2.json",
+  "status": "retired",
+  "version": 1
+ },
+ "candidate_id": "Apex_FadeExtreme",
+ "disposition": "fails-gate",
+ "gate_evidence": {
+  "buyhold_total_return": -0.0461,
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": false,
+   "positive_information_ratio": false,
+   "positive_net_at_measured_cost": false
+  },
+  "command": "python tools/true_cost_retest.py",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": null,
+  "gate_passed": false,
+  "information_ratio": -6.17655250061285,
+  "measured_cost_bps": 22.185,
+  "n_trials": 7,
+  "net_total_return": -42.334604532819995,
+  "not_measured": [
+   "deflated_sharpe_ge_0.97",
+   "pbo_below_0.5"
+  ],
+  "pbo": null,
+  "record": "out/wave_alpha/A2.json",
+  "window": "1999-01-01..2026-12-31"
+ },
+ "note": "the runner EVALUATES: gate_passed is the only pass signal, and this runner never promotes on a raw return. None is NOT MEASURED, never 0.",
+ "promoted": false,
+ "unit": "L1",
+ "wave": "WAVE_LOOP"
+}

@@ -1,0 +1,73 @@
+QUICKSTART -- Verifiable Risk Governance for MT5
+================================================
+
+READ THIS FIRST
+  This bundle is not a single chart panel. It has no .ex5 file for the product
+  itself. Do not look for one.
+
+WHAT THIS BUNDLE HOLDS
+  - Three Python tools:
+      src/mql5bots/system/chassis.py     the governance chassis
+      src/mql5bots/system/console.py     the operator console
+      tools/verification_report.py       the verification report
+  - An MQL5 include header: mql5/include/RiskGovernance.mqh
+  - An MQL5 panel source file: mql5/panel/RiskGovernancePanel.mq5 (source only,
+    not compiled).
+  - Four compiled panels that are the console's tabs: Panel_Core.ex5,
+    Panel_Journal.ex5, Panel_News.ex5, Panel_Risk.ex5.
+
+  There is no compiled EX5 or EX4 for the chassis, the console or the verification
+  report. So there is nothing here to attach to a chart for the product itself, and
+  this bundle cannot be submitted to the MQL5 Market as it stands: the Market accepts
+  only compiled MQL5 or MQL4 programs (Rules of Using the Market Service, section
+  I.1, and section IV.1).
+
+IF YOU WANT TO USE THE PYTHON TOOLS
+  1. Install Python 3 on your computer.
+  2. Open a terminal window (Command Prompt on Windows, Terminal on macOS) in this
+     folder.
+  3. Run the verification report on a bot definition file. For example:
+       python3 tools/verification_report.py BOT.json
+     It reads the bot's own book and prints a five-section report in a fixed order,
+     including when the answer is no. It places no trade, runs no Expert Advisor and
+     starts no Strategy Tester grid.
+  4. Where a value cannot be computed, it prints the literal text NOT MEASURED,
+     never a fabricated 0.00.
+
+IF YOU WANT THE MQL5 INCLUDE HEADER
+  1. Copy mql5/include/RiskGovernance.mqh into your terminal's MQL5\Include folder
+     (File > Open Data Folder, then MQL5, then Include).
+  2. Import it from your own MQL5 code. The header declares the gate and the
+     detector as an importable library.
+  Note: the header has not been compiled or run on the authoring host. It is a
+  translation of a measured Python gate, not a re-measurement.
+
+IF YOU WANT TO SEE THE CONSOLE'S PANEL TABS ON A CHART
+  The four .ex5 files are the console's tabs: Panel_Core (the shared shell),
+  Panel_Journal, Panel_News and Panel_Risk. To see one on a chart:
+  1. In MetaTrader 5, open File > Open Data Folder.
+  2. Open MQL5, then Experts. Copy the .ex5 files into that folder.
+  3. In the Navigator (press Ctrl+N if hidden), right-click Expert Advisors and
+     choose Refresh.
+  4. Drag one of the panels onto a chart.
+  Panel_Core is the shared shell and is not sold on its own. Panel_Journal,
+  Panel_News and Panel_Risk are also sold as separate products.
+
+WHAT "READ-ONLY" MEANS
+  The console and the verification report can read a book and draw or print what they
+  see, but they cannot place, close or change any trade: no part of this bundle has
+  an order path.
+
+WHAT THIS PRODUCT DOES NOT DO
+  It does not trade and it is not a signal, an Expert Advisor or a strategy. It does
+  not tell anyone what to trade and it does not predict price. The verification report
+  reads a bot's own book; it does not run an Expert Advisor or fetch market data. It
+  makes no performance claim of any kind, for itself or for any strategy it governs.
+
+IF SOMETHING DOES NOT WORK
+  - The Python tool: check that Python 3 is installed by running: python3 --version
+    If the command is not found, install Python 3 and try again.
+  - A panel tab on a chart: check the file is in MQL5\Experts, refresh the Navigator,
+    and look at all four corners of the chart.
+  - The MQL5 header: it has not been compiled here, so compile it with MetaEditor
+    before use.

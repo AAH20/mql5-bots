@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/ahmedhassan/knowledge/mql5-bots
+configfile: pytest.ini
+collected 10 items
+
+tests/test_listing_time_to_value.py .FFFF.....                           [100%]
+
+=================================== FAILURES ===================================
+___________ test_every_listing_doc_carries_the_time_to_value_section ___________
+
+    def test_every_listing_doc_carries_the_time_to_value_section():
+        """Every listing doc must carry the section; the assertion names the ones that do not."""
+        missing = [os.path.basename(p) for p in listing_docs() if ttv_section(_read(p)) is None]
+>       assert missing == [], (
+            "listing doc(s) missing the '%s' section: %r" % (TTV_HEADING, missing))
+E       AssertionError: listing doc(s) missing the 'What you see in the first 60 seconds' section: ['LISTING_COPY.md', 'LISTING_PANEL_ENFORCEMENT.md', 'LISTING_PANEL_JOURNAL_NEWS.md', 'LISTING_PANEL_RISK.md', 'LISTING_SYSTEM_AND_VERIFICATION.md']
+E       assert ['LISTING_COP...IFICATION.md'] == []
+E         
+E         Left contains 5 more items, first extra item: 'LISTING_COPY.md'
+E         Use -v to get more diff
+
+tests/test_listing_time_to_value.py:166: AssertionError
+___ test_every_time_to_value_section_states_the_immediate_no_config_surface ____
+
+    def test_every_time_to_value_section_states_the_immediate_no_config_surface():
+        for path in listing_docs():
+            body = ttv_section(_read(path))
+>           assert body is not None, "%s: no '%s' section" % (path, TTV_HEADING)
+E           AssertionError: /Users/ahmedhassan/knowledge/mql5-bots/docs/LISTING_COPY.md: no 'What you see in the first 60 seconds' section
+E           assert None is not None
+
+tests/test_listing_time_to_value.py:173: AssertionError
+_________ test_every_time_to_value_section_states_read_only_no_trades __________
+
+    def test_every_time_to_value_section_states_read_only_no_trades():
+        for path in listing_docs():
+            body = ttv_section(_read(path))
+>           assert body is not None, "%s: no '%s' section" % (path, TTV_HEADING)
+E           AssertionError: /Users/ahmedhassan/knowledge/mql5-bots/docs/LISTING_COPY.md: no 'What you see in the first 60 seconds' section
+E           assert None is not None
+
+tests/test_listing_time_to_value.py:184: AssertionError
+_________ test_every_time_to_value_section_says_what_to_look_at_first __________
+
+    def test_every_time_to_value_section_says_what_to_look_at_first():
+        for path in listing_docs():
+            body = ttv_section(_read(path))
+>           assert body is not None, "%s: no '%s' section" % (path, TTV_HEADING)
+E           AssertionError: /Users/ahmedhassan/knowledge/mql5-bots/docs/LISTING_COPY.md: no 'What you see in the first 60 seconds' section
+E           assert None is not None
+
+tests/test_listing_time_to_value.py:195: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_listing_time_to_value.py::test_every_listing_doc_carries_the_time_to_value_section
+FAILED tests/test_listing_time_to_value.py::test_every_time_to_value_section_states_the_immediate_no_config_surface
+FAILED tests/test_listing_time_to_value.py::test_every_time_to_value_section_states_read_only_no_trades
+FAILED tests/test_listing_time_to_value.py::test_every_time_to_value_section_says_what_to_look_at_first
+========================= 4 failed, 6 passed in 0.04s ==========================

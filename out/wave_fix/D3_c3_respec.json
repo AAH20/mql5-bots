@@ -1,0 +1,143 @@
+{
+  "attribution": {
+    "auc_table": {
+      "dist_ma": 0.5270542811233111,
+      "realised_vol_20": 0.4956936813234239,
+      "realised_vol_60": 0.49204624864399044,
+      "signal_value": 0.5249385436785268,
+      "slope_100": 0.5274451502330851,
+      "trend_align": 0.5030725053394495,
+      "turnover": 0.49943231449340314
+    },
+    "max_abs_auc_minus_half": 0.027445150233085136,
+    "n_periods": 15222,
+    "separating_features": [],
+    "separation": {
+      "dist_ma": 0.5270542811233111,
+      "realised_vol_20": 0.4956936813234239,
+      "realised_vol_60": 0.49204624864399044,
+      "signal_value": 0.5249385436785268,
+      "slope_100": 0.5274451502330851,
+      "trend_align": 0.5030725053394495,
+      "turnover": 0.49943231449340314
+    },
+    "threshold": 0.1,
+    "win_loss_counts": {
+      "dist_ma": [
+        7612,
+        7610
+      ],
+      "realised_vol_20": [
+        7612,
+        7610
+      ],
+      "realised_vol_60": [
+        7612,
+        7610
+      ],
+      "signal_value": [
+        7612,
+        7610
+      ],
+      "slope_100": [
+        7612,
+        7610
+      ],
+      "trend_align": [
+        7612,
+        7610
+      ],
+      "turnover": [
+        7612,
+        7610
+      ]
+    },
+    "window": "DEV 2010-01-01..2020-10-13"
+  },
+  "bot_id": "C3_supply_procurement",
+  "buyhold_total_return_test": 12.124825139815206,
+  "cost": {
+    "flat_baseline_bps": 5.0,
+    "measured_mean_bps_headline": 22.2,
+    "model_mean_bps_recomputed": 30.336541002290794,
+    "size_aware_test": {
+      "gross": 1.1048358565390832,
+      "n_changes": 989,
+      "n_unpriceable": 0,
+      "net": 0.42432164056086696
+    },
+    "sweep_dev": {
+      "0.0": 0.31453003049212724,
+      "10.0": 0.05352066668184108,
+      "20.0": -0.15570931592126436,
+      "5.0": 0.17681917482706422,
+      "50.0": -0.5655928049242366
+    },
+    "sweep_test": {
+      "0.0": 1.1048358565390832,
+      "10.0": 0.8714314481172578,
+      "20.0": 0.6638629453490683,
+      "5.0": 0.9847124121888808,
+      "50.0": 0.16916545380851833
+    }
+  },
+  "data": {
+    "dev": "/Users/ahmedhassan/knowledge/dcc-phase-signals/data/heldout/prices",
+    "test": "/Users/ahmedhassan/knowledge/dcc-phase-signals/data/prices"
+  },
+  "dev_result": {
+    "gate_passed": false,
+    "sharpe": -0.019781416754447584,
+    "total_return": -0.1958527265374067
+  },
+  "dev_window": [
+    "2010-01-01",
+    "2020-10-13"
+  ],
+  "disclosure": "no window in this programme is virgin; DEV and TEST have both been read before by earlier waves. The protocol is a discipline, not a claim of uncontaminated data. The basket is hindsight-selected, which inflates the buy-and-hold benchmark, making the comparison conservative.",
+  "gate_conditions": {
+    "beats_buyhold": -11.50344993101756,
+    "brief_gate_3_passed": true,
+    "buyhold_total_return": 12.124825139815206,
+    "concentration": 0.012476709120897343,
+    "cond_beats_basket": false,
+    "cond_concentration": true,
+    "cond_net": true,
+    "cond_years": true,
+    "gate_passed": false,
+    "information_ratio": -1.0151723544390694,
+    "information_ratio_5bps": -0.9252811123155121,
+    "net_total_return": 0.6213752087976461,
+    "years_positive": 4.0
+  },
+  "information_ratio_test_22_2bps": -1.0151723544390694,
+  "information_ratio_test_5bps": -0.9252811123155121,
+  "mql5_port": "NOT DONE - the re-spec did not clear the gate",
+  "owner_files": [
+    "src/dccsignals/respec/c3.py",
+    "docs/FIX_C3_supply_procurement.md",
+    "tests/test_fix_c3.py"
+  ],
+  "params": {
+    "N": 100,
+    "cost_bps": 22.2,
+    "features_used": [],
+    "long_short": "as v1",
+    "tuned": false
+  },
+  "pre_registered": true,
+  "prereg_sha256": "9515f8943159ec4947eb5a3ba915b7b441955cded85b59025ef3a77360116d2e",
+  "rule": "NULL re-spec (no feature separates): unchanged v1 C3 signal, evaluated as a control",
+  "substantive_verdict": "not-fixable-this-way",
+  "test_result": {
+    "gate_passed": false,
+    "sharpe": 0.4507762342761027,
+    "total_return": 0.6213752087976461
+  },
+  "test_window": [
+    "2020-10-14",
+    "2026-10-13"
+  ],
+  "unit": "D3",
+  "verdict": "improved-not-passing"
+}

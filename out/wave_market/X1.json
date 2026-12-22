@@ -1,0 +1,224 @@
+{
+  "closes": {
+    "finding": "The intersection is empty. Tier A (volume utilities, 687/216/170/149 reviews; 12,946-38,417 demo downloads) has the demand and NO enforcement record. Tier B (risk-enforcement guards) has the mechanism but a ~35 demo-download maximum, zero reviews on its two most expensive entries, and no record that the guard FIRED. The record (M4, Python) and the panel (MQL5) were two sibling artefacts a buyer had to take on trust as connected.",
+    "source": "docs/WAVE_MARKET_POSITIONING.md section 3.3; docs/WAVE_MARKET_BRIEF.md (the measured opportunity table)"
+  },
+  "compile": {
+    "command": "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_Enforcement.mq5",
+    "errors": 0,
+    "ex5_produced": true,
+    "log_result_line": "Result: 0 errors, 0 warnings, 1405 ms elapsed, cpu='X64 Regular'",
+    "note": "this MetaEditor build returns exit 1 EVEN ON A CLEAN COMPILE; the authoritative signal is the log's 'Result: N errors' line together with the .ex5 on disk, and both were read.",
+    "source": "the compile log, read verbatim (iconv from the UTF-16LE log), and ls of mql5/Panel_Enforcement.ex5",
+    "toolchain_ok_line": "ok  compiled: 0 errors, 0 warnings -> Panel_Enforcement.ex5 ( 32K)",
+    "warnings": 0
+  },
+  "id": "X1",
+  "kind": "build",
+  "may_not_use": [
+    "any performance claim for this panel or for any of the 14 bots",
+    "a competitor's review or download count presented as our own traction",
+    "any commercial figure for us (no customers, no subscribers, no revenue, no AUM)",
+    "superlative-degree feature words; the prohibited vocabulary (outperforms, faster than, institutional-grade, sub-millisecond, zero-latency, AI-driven)",
+    "any claim that the panel places an order, verifies the chain, or emits the chain",
+    "any claim that the displayed enforcement state is proven genuine by the panel alone"
+  ],
+  "may_use": [
+    "the compile: Result: 0 errors, 0 warnings; an .ex5 produced (31114 bytes)",
+    "the panel is read-only with no order path",
+    "the panel renders the enforcement state and the literal token NOT MEASURED",
+    "the panel does NOT verify the chain or the seal; verification is enforcement_record.py verify (Python)",
+    "the record file sha256 row is a fingerprint of the file bytes, NOT the seal",
+    "the record's own measured facts: 702 chain entries; 700 gate events; 2 approvals; 698 refusals (404 enforcement-firing, 294 declined); per-rule tallies hard_gate_drawdown 399, stop_always 1, sizing_zero 1, correlation_cap 1, position_count_cap 1, total_open_risk_cap 1; chain head f0774ab9...; seal 0068c2ef...; record file sha256 51b38563...",
+    "35 new tests; suite 2248 passed / 0 failed",
+    "the market shape (category traction, not our results): Tier A leaders 12,946-38,417 demo downloads; Tier B maximum ~35; the disclosure gap 0 of 4"
+  ],
+  "not_done": [
+    "The panel was NOT attached to a chart and NOT run; no Strategy Tester pass was made, so the runtime file read and the runtime render are not exercised here.",
+    "No live or demo account was traded -- the panel has no order path.",
+    "No screenshot or session capture was produced by this unit.",
+    "The terminal's own CryptEncode computation was not run on this host; the panel's fingerprint row is mirrored in Python (sha256 of the record bytes) and the panel is compiled, but the MQL5 runtime hash is not exercised.",
+    "No test was reworded or weakened: tests/test_feed_model_fact.py, tests/test_grounding_guard.py, and the may-use traceability guard in tests/test_listings_panel_suite.py are untouched. Panel_Risk.mq5, its doc and its suites are untouched.",
+    "The console registry (src/mql5bots/system/console.py) is a System A contract naming four panels; it was NOT edited, so it does not list Panel_Enforcement."
+  ],
+  "owns": [
+    "mql5/Panel_Enforcement.mq5",
+    "docs/PANEL_ENFORCEMENT.md",
+    "tests/test_panel_enforcement.py",
+    "out/wave_market/X1.json"
+  ],
+  "produced_artifacts": [
+    {
+      "bytes": 22001,
+      "lines": 539,
+      "note": "the panel source; new file, Panel_Risk.mq5 untouched",
+      "path": "mql5/Panel_Enforcement.mq5",
+      "sha256": "a452ef3946b845ef3aa048901086322022074290812cf96538edca3212111004"
+    },
+    {
+      "bytes": 31114,
+      "note": "the compiled artifact; a byte count or hash identifies ONE build, not the source (the sibling panels' .ex5 files are likewise not byte-reproducible)",
+      "path": "mql5/Panel_Enforcement.ex5",
+      "sha256": "869dffdbdad0c12dca6f2966f4e279c5fd7e1cb93523cc9dd7f69998ff684b22"
+    },
+    {
+      "bytes": 13025,
+      "note": "the doc is the evidence boundary, in the house style",
+      "path": "docs/PANEL_ENFORCEMENT.md",
+      "sha256": "7170f9935a9fc05f0091f0e590905b6a2040341ea083f144e636bb57643c5101"
+    },
+    {
+      "bytes": 20224,
+      "note": "the source-level contract + the Python mirror of the panel's record parser",
+      "path": "tests/test_panel_enforcement.py",
+      "sha256": "3a67f96e834252880af040d0951695214205f2a4f5e406a2051078c30802ae17",
+      "tests": 35
+    },
+    {
+      "note": "this record",
+      "path": "out/wave_market/X1.json"
+    }
+  ],
+  "read_only_invariant": {
+    "asserted_by": "tests/test_panel_enforcement.py::test_panel_has_no_order_path (source-text assertion, the same invariant tests/test_panel_risk_product.py holds for Panel_Risk)",
+    "marker": "INVARIANT: read-only-account is declared in the source",
+    "order_path_tokens_absent": [
+      "OrderSend",
+      "PositionOpen",
+      "TRADE_ACTION_DEAL",
+      "CTrade",
+      "trade.Buy",
+      "trade.Sell"
+    ],
+    "statement": "The panel is READ-ONLY and places no orders. It reads one file (MQL5/Files) and draws text; there is no order path and none was added."
+  },
+  "static_gates": [
+    {
+      "gate": "harness.mq5_lint.lint_mq5(mql5/Panel_Enforcement.mq5)",
+      "result": "[] (zero problems)",
+      "source": "/usr/bin/python3 -c 'from harness.mq5_lint import lint_mq5; print(lint_mq5(\"mql5/Panel_Enforcement.mq5\"))'"
+    },
+    {
+      "gate": "harness.parity.check_ea(mql5/Panel_Enforcement.mq5)",
+      "result": "[] (every mandatory INVARIANT marker + BOOK-REF present)",
+      "source": "/usr/bin/python3 -c 'from harness import parity; print(parity.check_ea(\"mql5/Panel_Enforcement.mq5\"))'"
+    },
+    {
+      "gate": "tests/test_mq5_panel_conformance.py",
+      "result": "the new Panel*.mq5 is discovered by name and passes the panel contract (handlers, symmetric EventSetTimer<->EventKillTimer, no blocking Sleep(, at least one #property)",
+      "source": "tests/test_mq5_panel_conformance.py (discover_panels over mql5/)"
+    }
+  ],
+  "tests": {
+    "includes": [
+      "pure predicates with teeth (row presence, order-path, NOT MEASURED branch, claim-word, discovery)",
+      "the panel declares its handlers, has no order path, renders every enforcement row, carries the NOT MEASURED branch",
+      "the panel passes lint_mq5 and parity.check_ea, and the linter is proven non-vacuous on a mutated copy",
+      "a Python MIRROR of the panel's flat-object reader run against the REAL sealed record: it recovers counts.refusals / governance_refusals / declined_refusals / gate_events / approvals, chain.length, chain.head, seal.commitment, and the rule + reason tallies, each equal to the record's own JSON",
+      "the record the panel reads really did make the guard fire (governance_refusals >= 1; hard_gate_drawdown and stop_always present)",
+      "the file fingerprint equals the file's own SHA-256 (the record is pure ASCII -- the precondition that makes the fingerprint row honest)",
+      "the doc's evidence boundary, read-only boundary, no-verify statement, NOT MEASURED rule, compile line, may-use/may-not-use, and no-performance-claim (via harness.claim_audit)"
+    ],
+    "new_file": "tests/test_panel_enforcement.py",
+    "new_tests": 35,
+    "result": "35 passed",
+    "suite": {
+      "after": "2248 passed, 6 skipped, 1 xfailed, 0 failed",
+      "baseline": "2213 passed, 6 skipped, 1 xfailed, 0 failed",
+      "command": "/usr/bin/python3 -m pytest -p no:cacheprovider -o addopts=\"\" -q",
+      "delta": "+35 passed, 0 failed",
+      "source": "the pytest summary line"
+    }
+  },
+  "the_honest_boundary": {
+    "file_hash_is_not_the_seal": "The 'record file sha256' row is the SHA-256 of the record file bytes, computed by the terminal's own CryptEncode. It binds the display to the exact bytes read. It is a different object from the record's seal.commitment. The panel labels the row 'NOT the seal' on the chart.",
+    "no_performance_claim": "This is a governance read-out, never a signal. No performance claim is made for the panel or for any of the 14 bots.",
+    "not_measured_contract": "A value the panel cannot compute renders the literal token 'NOT MEASURED' -- never a fabricated 0. A genuinely measured zero still renders 0.",
+    "panel_does_not_verify": "The panel does NOT verify the chain or the seal. MQL5 cannot reproduce the Python canonical-JSON seal or the hash links without reimplementing that exact serialisation, so the panel renders the record's DECLARED state. Verification is the Python verifier's job: /usr/bin/python3 tools/enforcement_record.py verify RECORD. The panel draws the line 'NOT VERIFIED HERE - verify: enforcement_record.py verify'."
+  },
+  "the_honest_shape_chosen": {
+    "decision": "a NEW panel, mql5/Panel_Enforcement.mq5 -- NOT a modification of mql5/Panel_Risk.mq5",
+    "scope_statement": "The panel is MQL5; the sealed chain is Python. The panel RENDERS the enforcement state (refusals, the rule each named, the gate's own reason, counts, and the record identity: chain length, head, seal) read from the record file. It does NOT verify the chain or the seal -- that is the Python verifier's job. What CAN live in MQL5 is the display and a terminal-computed file fingerprint; what CANNOT is the canonical-JSON seal and the hash-link verification.",
+    "why": [
+      "Panel_Risk is a distinct listing product with a six-account-row contract, its own test suites, and its own document (docs/PRODUCT_PANEL_RISK.md) that explicitly declares the panel does NOT carry or write the record. Adding enforcement rows would blur two products and contradict that panel's own evidence boundary.",
+      "The intersection product is a dedicated on-chart surface whose whole body IS the enforcement record -- that is honestly 'one product', not two. Panel_Risk is left exactly as it was."
+    ]
+  },
+  "title": "The enforcement record ON the panel: the empty intersection (Tier A's shape + Tier B's unclaimed asset) built into one on-chart product",
+  "unit": "X1",
+  "wave": "WAVE_MARKET",
+  "what_the_panel_renders": [
+    {
+      "row": "refusals",
+      "source_field": "counts.refusals",
+      "value_in_the_record": 698
+    },
+    {
+      "row": "enforcement firing",
+      "source_field": "counts.governance_refusals",
+      "value_in_the_record": 404
+    },
+    {
+      "row": "strategy declined",
+      "source_field": "counts.declined_refusals",
+      "value_in_the_record": 294
+    },
+    {
+      "row": "gate events",
+      "source_field": "counts.gate_events",
+      "value_in_the_record": 700
+    },
+    {
+      "row": "approvals",
+      "source_field": "counts.approvals",
+      "value_in_the_record": 2
+    },
+    {
+      "row": "chain entries",
+      "source_field": "chain.length",
+      "value_in_the_record": 702
+    },
+    {
+      "row": "chain head",
+      "source_field": "chain.head",
+      "value_in_the_record": "f0774ab9926e8f5b18c83258b573d7d961fe30c37113531547d4837391da9094"
+    },
+    {
+      "row": "seal commitment",
+      "source_field": "seal.commitment",
+      "value_in_the_record": "0068c2ef8fa9a40895f2041d601b0f6d0d6ed1267f25b99d847c91b96f3acfca"
+    },
+    {
+      "row": "rules that fired",
+      "source_field": "enforcement_rules_fired",
+      "value_in_the_record": {
+        "correlation_cap": 1,
+        "hard_gate_drawdown": 399,
+        "position_count_cap": 1,
+        "sizing_zero": 1,
+        "stop_always": 1,
+        "total_open_risk_cap": 1
+      }
+    },
+    {
+      "row": "reasons (the gate's own string)",
+      "source_field": "refusal_reasons",
+      "value_in_the_record": {
+        "correlated above 0.70 with a holder": 1,
+        "drawdown limit 0.01 breached": 399,
+        "entry without stop rejected": 1,
+        "holding": 42,
+        "no setup": 252,
+        "position limit 2 reached": 1,
+        "total open risk cap 0.0110": 1,
+        "zero stop distance": 1
+      }
+    },
+    {
+      "note": "a fingerprint of the FILE bytes -- NOT the seal",
+      "row": "record file sha256",
+      "source_field": "computed by the panel via CryptEncode(CRYPT_HASH_SHA256) over the bytes read",
+      "value_in_the_record": "51b38563bff7ef8ff5886af1e6d6aa553320951f12313b22a1e36f66545b0445"
+    }
+  ]
+}

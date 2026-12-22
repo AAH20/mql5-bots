@@ -1,0 +1,169 @@
+{
+ "final_series": {
+  "DEXUSEU": {
+   "path": "out/wave_shape/data/DEXUSEU.csv",
+   "sha256_12": "50bcb5bfe81b",
+   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU"
+  },
+  "DGS3MO": {
+   "path": "out/wave_shape/data/DGS3MO.csv",
+   "sha256_12": "4cd6865f17a3",
+   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO"
+  },
+  "IR3TIB01EZM156N": {
+   "path": "out/wave_shape/data/IR3TIB01EZM156N.csv",
+   "sha256_12": "bda18d6a61bc",
+   "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01EZM156N"
+  }
+ },
+ "vintages": {
+  "DEXUSEU_vintage_2010-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2010-01-01.csv",
+   "common": 6965,
+   "differences": 0,
+   "max_abs_diff": 0.0,
+   "sha256_12": "9ed3f9223c53",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2010-01-01",
+   "vintage": "2010-01-01",
+   "vintage_last_observation": "2026-10-09"
+  },
+  "DEXUSEU_vintage_2014-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2014-01-01.csv",
+   "common": 6965,
+   "differences": 0,
+   "max_abs_diff": 0.0,
+   "sha256_12": "9ed3f9223c53",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2014-01-01",
+   "vintage": "2014-01-01",
+   "vintage_last_observation": "2026-10-09"
+  },
+  "DEXUSEU_vintage_2016-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2016-01-01.csv",
+   "common": 4269,
+   "differences": 0,
+   "max_abs_diff": 0.0,
+   "sha256_12": "a541893ef4d6",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2016-01-01",
+   "vintage": "2016-01-01",
+   "vintage_last_observation": "2015-12-24"
+  },
+  "DEXUSEU_vintage_2020-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2020-01-01.csv",
+   "common": 5269,
+   "differences": 0,
+   "max_abs_diff": 0.0,
+   "sha256_12": "9e8212c1a379",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2020-01-01",
+   "vintage": "2020-01-01",
+   "vintage_last_observation": "2019-12-27"
+  },
+  "DEXUSEU_vintage_2025-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2025-01-01.csv",
+   "common": 6518,
+   "differences": 0,
+   "max_abs_diff": 0.0,
+   "sha256_12": "d5c478be6284",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2025-01-01",
+   "vintage": "2025-01-01",
+   "vintage_last_observation": "2024-12-27"
+  },
+  "DGS3MO_vintage_2010-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DGS3MO_2010-01-01.csv",
+   "common": 6998,
+   "differences": 1,
+   "max_abs_diff": 0.10000000000000053,
+   "sha256_12": "a9ddbcf6f3bd",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2010-01-01",
+   "vintage": "2010-01-01",
+   "vintage_last_observation": "2009-12-29"
+  },
+  "DGS3MO_vintage_2014-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DGS3MO_2014-01-01.csv",
+   "common": 8000,
+   "differences": 1,
+   "max_abs_diff": 0.10000000000000053,
+   "sha256_12": "e6d1feabffdc",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2014-01-01",
+   "vintage": "2014-01-01",
+   "vintage_last_observation": "2013-12-30"
+  },
+  "DGS3MO_vintage_2016-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DGS3MO_2016-01-01.csv",
+   "common": 8501,
+   "differences": 1,
+   "max_abs_diff": 0.10000000000000053,
+   "sha256_12": "182cd9372a2e",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2016-01-01",
+   "vintage": "2016-01-01",
+   "vintage_last_observation": "2015-12-30"
+  },
+  "DGS3MO_vintage_2020-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DGS3MO_2020-01-01.csv",
+   "common": 9500,
+   "differences": 1,
+   "max_abs_diff": 0.10000000000000053,
+   "sha256_12": "a2927758d681",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2020-01-01",
+   "vintage": "2020-01-01",
+   "vintage_last_observation": "2019-12-30"
+  },
+  "DGS3MO_vintage_2025-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_DGS3MO_2025-01-01.csv",
+   "common": 10832,
+   "differences": 0,
+   "max_abs_diff": 0.0,
+   "sha256_12": "4032bbbfd356",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2025-01-01",
+   "vintage": "2025-01-01",
+   "vintage_last_observation": "2024-12-30"
+  },
+  "IR3TIB01EZM156N_vintage_2010-01-01": {
+   "NOT_MEASURED": "no cached ALFRED vintage at this date on disk; this module does not fetch, so this vintage is NOT MEASURED",
+   "common": 0,
+   "differences": 0,
+   "max_abs_diff": 0.0,
+   "vintage": "2010-01-01"
+  },
+  "IR3TIB01EZM156N_vintage_2014-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2014-01-01.csv",
+   "common": 238,
+   "differences": 154,
+   "max_abs_diff": 0.00022608695652201471,
+   "sha256_12": "9c75c571c006",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2014-01-01",
+   "vintage": "2014-01-01",
+   "vintage_last_observation": "2013-10-01"
+  },
+  "IR3TIB01EZM156N_vintage_2016-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2016-01-01.csv",
+   "common": 240,
+   "differences": 155,
+   "max_abs_diff": 7.368421052600382e-05,
+   "sha256_12": "acfd66926efb",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2016-01-01",
+   "vintage": "2016-01-01",
+   "vintage_last_observation": "2013-12-01"
+  },
+  "IR3TIB01EZM156N_vintage_2020-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2020-01-01.csv",
+   "common": 309,
+   "differences": 212,
+   "max_abs_diff": 5.000000000032756e-05,
+   "sha256_12": "8fdbab95c0bd",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2020-01-01",
+   "vintage": "2020-01-01",
+   "vintage_last_observation": "2019-09-01"
+  },
+  "IR3TIB01EZM156N_vintage_2025-01-01": {
+   "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2025-01-01.csv",
+   "common": 371,
+   "differences": 0,
+   "max_abs_diff": 0.0,
+   "sha256_12": "2a0491cec51e",
+   "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2025-01-01",
+   "vintage": "2025-01-01",
+   "vintage_last_observation": "2024-11-01"
+  }
+ },
+ "why": "the ALFRED vintages were fetched ONCE, outside the testable tree, and cached here so the module and the suite stay HERMETIC; the module reads these files and never fetches, because tests/test_no_network.py pins tests/, src/ and harness/ as network-free"
+}

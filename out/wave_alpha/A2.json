@@ -1,0 +1,2962 @@
+{
+  "cost_model": {
+    "applied_to": "the bot's measured net over the full horizon (out/wave_30y/Y1.json); the tester's own spread is ALREADY in those fills, so this overlay is an ADDITIONAL stress, applied as the wave convention requires and as the sibling FX respec units document",
+    "measured_mean_bps_per_change": 22.185,
+    "model": "dccsignals.costs_impl.SpreadImpactModel @ $1M notional (WAVE_ENHANCE E6)",
+    "optimism_ratio": 4.437,
+    "published_flat_bps": 5.0,
+    "round_trip": "TWO position changes -> 2 * c bps of traded notional per round trip"
+  },
+  "data": {
+    "buyhold_source": "the terminal's own .hcc history for the bot's symbol, same date axis",
+    "feed": "MT5 Strategy Tester Model=1 (1-minute OHLC, bar-modelled), deposit 10000 USD, leverage 1:1",
+    "gbpusd_median_for_gbpjpy_notional": 1.2757,
+    "horizon_record": "out/wave_30y/Y1.json",
+    "median_notional_source": "the bot's archived 6-year Strategy Tester grid, entry deal lots x contract_size x price"
+  },
+  "horizon": {
+    "eurusd_gbpjpy_years": 28,
+    "xauusd_years": 23
+  },
+  "not_measured_rule": "None = NOT MEASURED, never 0. Apex_QuoteLadder opened 0 trades in all 28 measured years -- an EMPTY BOOK is not a P&L of zero. A NO REPORT year is MISSING, never a loss (GoldTrend 1999-2003).",
+  "owner_files": [
+    "tools/true_cost_retest.py",
+    "docs/TRUE_COST_RETEST.md",
+    "out/wave_alpha/A2.json"
+  ],
+  "per_bot": {
+    "Apex_ExecutionAC": {
+      "bot": "Apex_ExecutionAC",
+      "buyhold_total_return": -0.0461,
+      "cost_bps_levels": [
+        0.0,
+        5.0,
+        22.185
+      ],
+      "first_year": 1999,
+      "gross_edge_bps_per_roundtrip": 1.8074,
+      "gross_net_usd": 1459.98,
+      "ir_own": {
+        "0.0": 0.05725111039029422,
+        "22.185": -0.7219520637259842,
+        "5.0": -0.22044316479757375
+      },
+      "ir_vs_buyhold": {
+        "0.0": 0.1876186683033784,
+        "22.185": -1.4058944047794322,
+        "5.0": -1.1863622627853836
+      },
+      "last_year": 2026,
+      "median_trade_notional_usd": 2385.6,
+      "missing_years": [],
+      "net_usd": {
+        "0.0": 1459.98,
+        "22.185": -34380.52,
+        "5.0": -6617.66
+      },
+      "per_level": {
+        "0.0": {
+          "cost_total_usd": 0.0,
+          "per_year": {
+            "1999": {
+              "cost": 0.0,
+              "gross_net": -1610.74,
+              "net": -1610.74,
+              "trades": 297.0
+            },
+            "2000": {
+              "cost": 0.0,
+              "gross_net": -667.52,
+              "net": -667.52,
+              "trades": 300.0
+            },
+            "2001": {
+              "cost": 0.0,
+              "gross_net": -762.95,
+              "net": -762.95,
+              "trades": 171.0
+            },
+            "2002": {
+              "cost": 0.0,
+              "gross_net": 1745.16,
+              "net": 1745.16,
+              "trades": 75.0
+            },
+            "2003": {
+              "cost": 0.0,
+              "gross_net": 1800.13,
+              "net": 1800.13,
+              "trades": 24.0
+            },
+            "2004": {
+              "cost": 0.0,
+              "gross_net": 607.07,
+              "net": 607.07,
+              "trades": 158.0
+            },
+            "2005": {
+              "cost": 0.0,
+              "gross_net": -1207.78,
+              "net": -1207.78,
+              "trades": 266.0
+            },
+            "2006": {
+              "cost": 0.0,
+              "gross_net": 1060.34,
+              "net": 1060.34,
+              "trades": 7.0
+            },
+            "2007": {
+              "cost": 0.0,
+              "gross_net": 1138.4,
+              "net": 1138.4,
+              "trades": 40.0
+            },
+            "2008": {
+              "cost": 0.0,
+              "gross_net": -211.77,
+              "net": -211.77,
+              "trades": 211.0
+            },
+            "2009": {
+              "cost": 0.0,
+              "gross_net": 417.39,
+              "net": 417.39,
+              "trades": 168.0
+            },
+            "2010": {
+              "cost": 0.0,
+              "gross_net": -519.15,
+              "net": -519.15,
+              "trades": 217.0
+            },
+            "2011": {
+              "cost": 0.0,
+              "gross_net": -439.44,
+              "net": -439.44,
+              "trades": 133.0
+            },
+            "2012": {
+              "cost": 0.0,
+              "gross_net": 266.89,
+              "net": 266.89,
+              "trades": 85.0
+            },
+            "2013": {
+              "cost": 0.0,
+              "gross_net": 426.69,
+              "net": 426.69,
+              "trades": 56.0
+            },
+            "2014": {
+              "cost": 0.0,
+              "gross_net": -954.87,
+              "net": -954.87,
+              "trades": 190.0
+            },
+            "2015": {
+              "cost": 0.0,
+              "gross_net": -742.26,
+              "net": -742.26,
+              "trades": 200.0
+            },
+            "2016": {
+              "cost": 0.0,
+              "gross_net": -322.29,
+              "net": -322.29,
+              "trades": 66.0
+            },
+            "2017": {
+              "cost": 0.0,
+              "gross_net": 1332.9,
+              "net": 1332.9,
+              "trades": 24.0
+            },
+            "2018": {
+              "cost": 0.0,
+              "gross_net": -436.34,
+              "net": -436.34,
+              "trades": 102.0
+            },
+            "2019": {
+              "cost": 0.0,
+              "gross_net": -175.65,
+              "net": -175.65,
+              "trades": 55.0
+            },
+            "2020": {
+              "cost": 0.0,
+              "gross_net": 953.32,
+              "net": 953.32,
+              "trades": 56.0
+            },
+            "2021": {
+              "cost": 0.0,
+              "gross_net": -624.78,
+              "net": -624.78,
+              "trades": 138.0
+            },
+            "2022": {
+              "cost": 0.0,
+              "gross_net": -321.11,
+              "net": -321.11,
+              "trades": 144.0
+            },
+            "2023": {
+              "cost": 0.0,
+              "gross_net": 315.17,
+              "net": 315.17,
+              "trades": 32.0
+            },
+            "2024": {
+              "cost": 0.0,
+              "gross_net": -514.59,
+              "net": -514.59,
+              "trades": 62.0
+            },
+            "2025": {
+              "cost": 0.0,
+              "gross_net": 1359.05,
+              "net": 1359.05,
+              "trades": 19.0
+            },
+            "2026": {
+              "cost": 0.0,
+              "gross_net": -451.29,
+              "net": -451.29,
+              "trades": 90.0
+            }
+          },
+          "positive_years": 12,
+          "total_return": 0.145998
+        },
+        "22.185": {
+          "cost_total_usd": 35840.5,
+          "per_year": {
+            "1999": {
+              "cost": 3143.72,
+              "gross_net": -1610.74,
+              "net": -4754.46,
+              "trades": 297.0
+            },
+            "2000": {
+              "cost": 3175.47,
+              "gross_net": -667.52,
+              "net": -3842.99,
+              "trades": 300.0
+            },
+            "2001": {
+              "cost": 1810.02,
+              "gross_net": -762.95,
+              "net": -2572.97,
+              "trades": 171.0
+            },
+            "2002": {
+              "cost": 793.87,
+              "gross_net": 1745.16,
+              "net": 951.29,
+              "trades": 75.0
+            },
+            "2003": {
+              "cost": 254.04,
+              "gross_net": 1800.13,
+              "net": 1546.09,
+              "trades": 24.0
+            },
+            "2004": {
+              "cost": 1672.42,
+              "gross_net": 607.07,
+              "net": -1065.35,
+              "trades": 158.0
+            },
+            "2005": {
+              "cost": 2815.59,
+              "gross_net": -1207.78,
+              "net": -4023.37,
+              "trades": 266.0
+            },
+            "2006": {
+              "cost": 74.09,
+              "gross_net": 1060.34,
+              "net": 986.25,
+              "trades": 7.0
+            },
+            "2007": {
+              "cost": 423.4,
+              "gross_net": 1138.4,
+              "net": 715.0,
+              "trades": 40.0
+            },
+            "2008": {
+              "cost": 2233.42,
+              "gross_net": -211.77,
+              "net": -2445.19,
+              "trades": 211.0
+            },
+            "2009": {
+              "cost": 1778.26,
+              "gross_net": 417.39,
+              "net": -1360.87,
+              "trades": 168.0
+            },
+            "2010": {
+              "cost": 2296.92,
+              "gross_net": -519.15,
+              "net": -2816.07,
+              "trades": 217.0
+            },
+            "2011": {
+              "cost": 1407.79,
+              "gross_net": -439.44,
+              "net": -1847.23,
+              "trades": 133.0
+            },
+            "2012": {
+              "cost": 899.72,
+              "gross_net": 266.89,
+              "net": -632.83,
+              "trades": 85.0
+            },
+            "2013": {
+              "cost": 592.75,
+              "gross_net": 426.69,
+              "net": -166.06,
+              "trades": 56.0
+            },
+            "2014": {
+              "cost": 2011.13,
+              "gross_net": -954.87,
+              "net": -2966.0,
+              "trades": 190.0
+            },
+            "2015": {
+              "cost": 2116.98,
+              "gross_net": -742.26,
+              "net": -2859.24,
+              "trades": 200.0
+            },
+            "2016": {
+              "cost": 698.6,
+              "gross_net": -322.29,
+              "net": -1020.89,
+              "trades": 66.0
+            },
+            "2017": {
+              "cost": 254.04,
+              "gross_net": 1332.9,
+              "net": 1078.86,
+              "trades": 24.0
+            },
+            "2018": {
+              "cost": 1079.66,
+              "gross_net": -436.34,
+              "net": -1516.0,
+              "trades": 102.0
+            },
+            "2019": {
+              "cost": 582.17,
+              "gross_net": -175.65,
+              "net": -757.82,
+              "trades": 55.0
+            },
+            "2020": {
+              "cost": 592.75,
+              "gross_net": 953.32,
+              "net": 360.57,
+              "trades": 56.0
+            },
+            "2021": {
+              "cost": 1460.72,
+              "gross_net": -624.78,
+              "net": -2085.5,
+              "trades": 138.0
+            },
+            "2022": {
+              "cost": 1524.23,
+              "gross_net": -321.11,
+              "net": -1845.34,
+              "trades": 144.0
+            },
+            "2023": {
+              "cost": 338.72,
+              "gross_net": 315.17,
+              "net": -23.55,
+              "trades": 32.0
+            },
+            "2024": {
+              "cost": 656.26,
+              "gross_net": -514.59,
+              "net": -1170.85,
+              "trades": 62.0
+            },
+            "2025": {
+              "cost": 201.11,
+              "gross_net": 1359.05,
+              "net": 1157.94,
+              "trades": 19.0
+            },
+            "2026": {
+              "cost": 952.64,
+              "gross_net": -451.29,
+              "net": -1403.93,
+              "trades": 90.0
+            }
+          },
+          "positive_years": 7,
+          "total_return": -3.4380515779200005
+        },
+        "5.0": {
+          "cost_total_usd": 8077.64,
+          "per_year": {
+            "1999": {
+              "cost": 708.52,
+              "gross_net": -1610.74,
+              "net": -2319.26,
+              "trades": 297.0
+            },
+            "2000": {
+              "cost": 715.68,
+              "gross_net": -667.52,
+              "net": -1383.2,
+              "trades": 300.0
+            },
+            "2001": {
+              "cost": 407.94,
+              "gross_net": -762.95,
+              "net": -1170.89,
+              "trades": 171.0
+            },
+            "2002": {
+              "cost": 178.92,
+              "gross_net": 1745.16,
+              "net": 1566.24,
+              "trades": 75.0
+            },
+            "2003": {
+              "cost": 57.25,
+              "gross_net": 1800.13,
+              "net": 1742.88,
+              "trades": 24.0
+            },
+            "2004": {
+              "cost": 376.92,
+              "gross_net": 607.07,
+              "net": 230.15,
+              "trades": 158.0
+            },
+            "2005": {
+              "cost": 634.57,
+              "gross_net": -1207.78,
+              "net": -1842.35,
+              "trades": 266.0
+            },
+            "2006": {
+              "cost": 16.7,
+              "gross_net": 1060.34,
+              "net": 1043.64,
+              "trades": 7.0
+            },
+            "2007": {
+              "cost": 95.42,
+              "gross_net": 1138.4,
+              "net": 1042.98,
+              "trades": 40.0
+            },
+            "2008": {
+              "cost": 503.36,
+              "gross_net": -211.77,
+              "net": -715.13,
+              "trades": 211.0
+            },
+            "2009": {
+              "cost": 400.78,
+              "gross_net": 417.39,
+              "net": 16.61,
+              "trades": 168.0
+            },
+            "2010": {
+              "cost": 517.68,
+              "gross_net": -519.15,
+              "net": -1036.83,
+              "trades": 217.0
+            },
+            "2011": {
+              "cost": 317.28,
+              "gross_net": -439.44,
+              "net": -756.72,
+              "trades": 133.0
+            },
+            "2012": {
+              "cost": 202.78,
+              "gross_net": 266.89,
+              "net": 64.11,
+              "trades": 85.0
+            },
+            "2013": {
+              "cost": 133.59,
+              "gross_net": 426.69,
+              "net": 293.1,
+              "trades": 56.0
+            },
+            "2014": {
+              "cost": 453.26,
+              "gross_net": -954.87,
+              "net": -1408.13,
+              "trades": 190.0
+            },
+            "2015": {
+              "cost": 477.12,
+              "gross_net": -742.26,
+              "net": -1219.38,
+              "trades": 200.0
+            },
+            "2016": {
+              "cost": 157.45,
+              "gross_net": -322.29,
+              "net": -479.74,
+              "trades": 66.0
+            },
+            "2017": {
+              "cost": 57.25,
+              "gross_net": 1332.9,
+              "net": 1275.65,
+              "trades": 24.0
+            },
+            "2018": {
+              "cost": 243.33,
+              "gross_net": -436.34,
+              "net": -679.67,
+              "trades": 102.0
+            },
+            "2019": {
+              "cost": 131.21,
+              "gross_net": -175.65,
+              "net": -306.86,
+              "trades": 55.0
+            },
+            "2020": {
+              "cost": 133.59,
+              "gross_net": 953.32,
+              "net": 819.73,
+              "trades": 56.0
+            },
+            "2021": {
+              "cost": 329.21,
+              "gross_net": -624.78,
+              "net": -953.99,
+              "trades": 138.0
+            },
+            "2022": {
+              "cost": 343.53,
+              "gross_net": -321.11,
+              "net": -664.64,
+              "trades": 144.0
+            },
+            "2023": {
+              "cost": 76.34,
+              "gross_net": 315.17,
+              "net": 238.83,
+              "trades": 32.0
+            },
+            "2024": {
+              "cost": 147.91,
+              "gross_net": -514.59,
+              "net": -662.5,
+              "trades": 62.0
+            },
+            "2025": {
+              "cost": 45.33,
+              "gross_net": 1359.05,
+              "net": 1313.72,
+              "trades": 19.0
+            },
+            "2026": {
+              "cost": 214.7,
+              "gross_net": -451.29,
+              "net": -665.99,
+              "trades": 90.0
+            }
+          },
+          "positive_years": 12,
+          "total_return": -0.66176616
+        }
+      },
+      "period": "H1",
+      "reading_A_y1_is_the_5bps_baseline": {
+        "ir_own": {
+          "22.185": -0.6217648743937614,
+          "5.0": -0.22044316479757375
+        },
+        "ir_vs_buyhold": {
+          "22.185": -1.400104533506013,
+          "5.0": -1.1863622627853836
+        },
+        "net_usd": {
+          "22.185": -26302.87,
+          "5.0": 1459.98
+        },
+        "note": "the recorded fleet backtests are taken AS the 5 bps result, so the re-test charges only the MARGINAL 17.185 bps; the same verdict holds",
+        "required_roundtrips_at_measured": 178.06,
+        "survives_at_measured": false
+      },
+      "required_roundtrips": {
+        "22.185": 137.93,
+        "5.0": 612.0
+      },
+      "required_turnover_reduction_pct": {
+        "22.185": 95.93,
+        "5.0": 81.93
+      },
+      "status": "MEASURED",
+      "survives": {
+        "22.185": false,
+        "5.0": false
+      },
+      "symbol": "EURUSD",
+      "trades_total": 3386.0,
+      "turnover_notional_usd": 8077641.6,
+      "years_served": 28
+    },
+    "Apex_FadeExtreme": {
+      "bot": "Apex_FadeExtreme",
+      "buyhold_total_return": -0.0461,
+      "cost_bps_levels": [
+        0.0,
+        5.0,
+        22.185
+      ],
+      "first_year": 1999,
+      "gross_edge_bps_per_roundtrip": -1.5439,
+      "gross_net_usd": -14235.04,
+      "ir_own": {
+        "0.0": -0.7903591786968477,
+        "22.185": -6.797981443040724,
+        "5.0": -4.822132369179401
+      },
+      "ir_vs_buyhold": {
+        "0.0": -0.40309940336528893,
+        "22.185": -6.17655250061285,
+        "5.0": -2.7737233974365365
+      },
+      "last_year": 2026,
+      "median_trade_notional_usd": 7866.6,
+      "missing_years": [],
+      "net_usd": {
+        "0.0": -14235.04,
+        "22.185": -423346.05,
+        "5.0": -106439.46
+      },
+      "per_level": {
+        "0.0": {
+          "cost_total_usd": 0.0,
+          "per_year": {
+            "1999": {
+              "cost": 0.0,
+              "gross_net": -1053.88,
+              "net": -1053.88,
+              "trades": 420.0
+            },
+            "2000": {
+              "cost": 0.0,
+              "gross_net": -1509.37,
+              "net": -1509.37,
+              "trades": 483.0
+            },
+            "2001": {
+              "cost": 0.0,
+              "gross_net": -1803.19,
+              "net": -1803.19,
+              "trades": 547.0
+            },
+            "2002": {
+              "cost": 0.0,
+              "gross_net": -1757.45,
+              "net": -1757.45,
+              "trades": 394.0
+            },
+            "2003": {
+              "cost": 0.0,
+              "gross_net": -1684.91,
+              "net": -1684.91,
+              "trades": 394.0
+            },
+            "2004": {
+              "cost": 0.0,
+              "gross_net": -1186.32,
+              "net": -1186.32,
+              "trades": 446.0
+            },
+            "2005": {
+              "cost": 0.0,
+              "gross_net": -152.84,
+              "net": -152.84,
+              "trades": 367.0
+            },
+            "2006": {
+              "cost": 0.0,
+              "gross_net": -1084.64,
+              "net": -1084.64,
+              "trades": 399.0
+            },
+            "2007": {
+              "cost": 0.0,
+              "gross_net": -616.08,
+              "net": -616.08,
+              "trades": 429.0
+            },
+            "2008": {
+              "cost": 0.0,
+              "gross_net": -471.86,
+              "net": -471.86,
+              "trades": 378.0
+            },
+            "2009": {
+              "cost": 0.0,
+              "gross_net": -682.13,
+              "net": -682.13,
+              "trades": 323.0
+            },
+            "2010": {
+              "cost": 0.0,
+              "gross_net": -78.09,
+              "net": -78.09,
+              "trades": 355.0
+            },
+            "2011": {
+              "cost": 0.0,
+              "gross_net": -405.43,
+              "net": -405.43,
+              "trades": 320.0
+            },
+            "2012": {
+              "cost": 0.0,
+              "gross_net": -658.32,
+              "net": -658.32,
+              "trades": 413.0
+            },
+            "2013": {
+              "cost": 0.0,
+              "gross_net": -26.4,
+              "net": -26.4,
+              "trades": 454.0
+            },
+            "2014": {
+              "cost": 0.0,
+              "gross_net": 363.77,
+              "net": 363.77,
+              "trades": 536.0
+            },
+            "2015": {
+              "cost": 0.0,
+              "gross_net": 20.85,
+              "net": 20.85,
+              "trades": 430.0
+            },
+            "2016": {
+              "cost": 0.0,
+              "gross_net": -500.49,
+              "net": -500.49,
+              "trades": 349.0
+            },
+            "2017": {
+              "cost": 0.0,
+              "gross_net": -22.14,
+              "net": -22.14,
+              "trades": 446.0
+            },
+            "2018": {
+              "cost": 0.0,
+              "gross_net": -746.76,
+              "net": -746.76,
+              "trades": 385.0
+            },
+            "2019": {
+              "cost": 0.0,
+              "gross_net": -122.74,
+              "net": -122.74,
+              "trades": 410.0
+            },
+            "2020": {
+              "cost": 0.0,
+              "gross_net": -303.28,
+              "net": -303.28,
+              "trades": 394.0
+            },
+            "2021": {
+              "cost": 0.0,
+              "gross_net": -1.71,
+              "net": -1.71,
+              "trades": 518.0
+            },
+            "2022": {
+              "cost": 0.0,
+              "gross_net": 200.24,
+              "net": 200.24,
+              "trades": 398.0
+            },
+            "2023": {
+              "cost": 0.0,
+              "gross_net": 539.63,
+              "net": 539.63,
+              "trades": 511.0
+            },
+            "2024": {
+              "cost": 0.0,
+              "gross_net": 93.03,
+              "net": 93.03,
+              "trades": 448.0
+            },
+            "2025": {
+              "cost": 0.0,
+              "gross_net": -325.98,
+              "net": -325.98,
+              "trades": 453.0
+            },
+            "2026": {
+              "cost": 0.0,
+              "gross_net": -258.55,
+              "net": -258.55,
+              "trades": 321.0
+            }
+          },
+          "positive_years": 5,
+          "total_return": -1.423504
+        },
+        "22.185": {
+          "cost_total_usd": 409111.01,
+          "per_year": {
+            "1999": {
+              "cost": 14659.72,
+              "gross_net": -1053.88,
+              "net": -15713.6,
+              "trades": 420.0
+            },
+            "2000": {
+              "cost": 16858.68,
+              "gross_net": -1509.37,
+              "net": -18368.05,
+              "trades": 483.0
+            },
+            "2001": {
+              "cost": 19092.54,
+              "gross_net": -1803.19,
+              "net": -20895.73,
+              "trades": 547.0
+            },
+            "2002": {
+              "cost": 13752.22,
+              "gross_net": -1757.45,
+              "net": -15509.67,
+              "trades": 394.0
+            },
+            "2003": {
+              "cost": 13752.22,
+              "gross_net": -1684.91,
+              "net": -15437.13,
+              "trades": 394.0
+            },
+            "2004": {
+              "cost": 15567.23,
+              "gross_net": -1186.32,
+              "net": -16753.55,
+              "trades": 446.0
+            },
+            "2005": {
+              "cost": 12809.81,
+              "gross_net": -152.84,
+              "net": -12962.65,
+              "trades": 367.0
+            },
+            "2006": {
+              "cost": 13926.74,
+              "gross_net": -1084.64,
+              "net": -15011.38,
+              "trades": 399.0
+            },
+            "2007": {
+              "cost": 14973.86,
+              "gross_net": -616.08,
+              "net": -15589.94,
+              "trades": 429.0
+            },
+            "2008": {
+              "cost": 13193.75,
+              "gross_net": -471.86,
+              "net": -13665.61,
+              "trades": 378.0
+            },
+            "2009": {
+              "cost": 11274.03,
+              "gross_net": -682.13,
+              "net": -11956.16,
+              "trades": 323.0
+            },
+            "2010": {
+              "cost": 12390.96,
+              "gross_net": -78.09,
+              "net": -12469.05,
+              "trades": 355.0
+            },
+            "2011": {
+              "cost": 11169.31,
+              "gross_net": -405.43,
+              "net": -11574.74,
+              "trades": 320.0
+            },
+            "2012": {
+              "cost": 14415.4,
+              "gross_net": -658.32,
+              "net": -15073.72,
+              "trades": 413.0
+            },
+            "2013": {
+              "cost": 15846.46,
+              "gross_net": -26.4,
+              "net": -15872.86,
+              "trades": 454.0
+            },
+            "2014": {
+              "cost": 18708.6,
+              "gross_net": 363.77,
+              "net": -18344.83,
+              "trades": 536.0
+            },
+            "2015": {
+              "cost": 15008.76,
+              "gross_net": 20.85,
+              "net": -14987.91,
+              "trades": 430.0
+            },
+            "2016": {
+              "cost": 12181.53,
+              "gross_net": -500.49,
+              "net": -12682.02,
+              "trades": 349.0
+            },
+            "2017": {
+              "cost": 15567.23,
+              "gross_net": -22.14,
+              "net": -15589.37,
+              "trades": 446.0
+            },
+            "2018": {
+              "cost": 13438.08,
+              "gross_net": -746.76,
+              "net": -14184.84,
+              "trades": 385.0
+            },
+            "2019": {
+              "cost": 14310.68,
+              "gross_net": -122.74,
+              "net": -14433.42,
+              "trades": 410.0
+            },
+            "2020": {
+              "cost": 13752.22,
+              "gross_net": -303.28,
+              "net": -14055.5,
+              "trades": 394.0
+            },
+            "2021": {
+              "cost": 18080.33,
+              "gross_net": -1.71,
+              "net": -18082.04,
+              "trades": 518.0
+            },
+            "2022": {
+              "cost": 13891.83,
+              "gross_net": 200.24,
+              "net": -13691.59,
+              "trades": 398.0
+            },
+            "2023": {
+              "cost": 17836.0,
+              "gross_net": 539.63,
+              "net": -17296.37,
+              "trades": 511.0
+            },
+            "2024": {
+              "cost": 15637.04,
+              "gross_net": 93.03,
+              "net": -15544.01,
+              "trades": 448.0
+            },
+            "2025": {
+              "cost": 15811.56,
+              "gross_net": -325.98,
+              "net": -16137.54,
+              "trades": 453.0
+            },
+            "2026": {
+              "cost": 11204.22,
+              "gross_net": -258.55,
+              "net": -11462.77,
+              "trades": 321.0
+            }
+          },
+          "positive_years": 0,
+          "total_return": -42.334604532819995
+        },
+        "5.0": {
+          "cost_total_usd": 92204.42,
+          "per_year": {
+            "1999": {
+              "cost": 3303.97,
+              "gross_net": -1053.88,
+              "net": -4357.85,
+              "trades": 420.0
+            },
+            "2000": {
+              "cost": 3799.57,
+              "gross_net": -1509.37,
+              "net": -5308.94,
+              "trades": 483.0
+            },
+            "2001": {
+              "cost": 4303.03,
+              "gross_net": -1803.19,
+              "net": -6106.22,
+              "trades": 547.0
+            },
+            "2002": {
+              "cost": 3099.44,
+              "gross_net": -1757.45,
+              "net": -4856.89,
+              "trades": 394.0
+            },
+            "2003": {
+              "cost": 3099.44,
+              "gross_net": -1684.91,
+              "net": -4784.35,
+              "trades": 394.0
+            },
+            "2004": {
+              "cost": 3508.5,
+              "gross_net": -1186.32,
+              "net": -4694.82,
+              "trades": 446.0
+            },
+            "2005": {
+              "cost": 2887.04,
+              "gross_net": -152.84,
+              "net": -3039.88,
+              "trades": 367.0
+            },
+            "2006": {
+              "cost": 3138.77,
+              "gross_net": -1084.64,
+              "net": -4223.41,
+              "trades": 399.0
+            },
+            "2007": {
+              "cost": 3374.77,
+              "gross_net": -616.08,
+              "net": -3990.85,
+              "trades": 429.0
+            },
+            "2008": {
+              "cost": 2973.57,
+              "gross_net": -471.86,
+              "net": -3445.43,
+              "trades": 378.0
+            },
+            "2009": {
+              "cost": 2540.91,
+              "gross_net": -682.13,
+              "net": -3223.04,
+              "trades": 323.0
+            },
+            "2010": {
+              "cost": 2792.64,
+              "gross_net": -78.09,
+              "net": -2870.73,
+              "trades": 355.0
+            },
+            "2011": {
+              "cost": 2517.31,
+              "gross_net": -405.43,
+              "net": -2922.74,
+              "trades": 320.0
+            },
+            "2012": {
+              "cost": 3248.91,
+              "gross_net": -658.32,
+              "net": -3907.23,
+              "trades": 413.0
+            },
+            "2013": {
+              "cost": 3571.44,
+              "gross_net": -26.4,
+              "net": -3597.84,
+              "trades": 454.0
+            },
+            "2014": {
+              "cost": 4216.5,
+              "gross_net": 363.77,
+              "net": -3852.73,
+              "trades": 536.0
+            },
+            "2015": {
+              "cost": 3382.64,
+              "gross_net": 20.85,
+              "net": -3361.79,
+              "trades": 430.0
+            },
+            "2016": {
+              "cost": 2745.44,
+              "gross_net": -500.49,
+              "net": -3245.93,
+              "trades": 349.0
+            },
+            "2017": {
+              "cost": 3508.5,
+              "gross_net": -22.14,
+              "net": -3530.64,
+              "trades": 446.0
+            },
+            "2018": {
+              "cost": 3028.64,
+              "gross_net": -746.76,
+              "net": -3775.4,
+              "trades": 385.0
+            },
+            "2019": {
+              "cost": 3225.31,
+              "gross_net": -122.74,
+              "net": -3348.05,
+              "trades": 410.0
+            },
+            "2020": {
+              "cost": 3099.44,
+              "gross_net": -303.28,
+              "net": -3402.72,
+              "trades": 394.0
+            },
+            "2021": {
+              "cost": 4074.9,
+              "gross_net": -1.71,
+              "net": -4076.61,
+              "trades": 518.0
+            },
+            "2022": {
+              "cost": 3130.91,
+              "gross_net": 200.24,
+              "net": -2930.67,
+              "trades": 398.0
+            },
+            "2023": {
+              "cost": 4019.83,
+              "gross_net": 539.63,
+              "net": -3480.2,
+              "trades": 511.0
+            },
+            "2024": {
+              "cost": 3524.24,
+              "gross_net": 93.03,
+              "net": -3431.21,
+              "trades": 448.0
+            },
+            "2025": {
+              "cost": 3563.57,
+              "gross_net": -325.98,
+              "net": -3889.55,
+              "trades": 453.0
+            },
+            "2026": {
+              "cost": 2525.18,
+              "gross_net": -258.55,
+              "net": -2783.73,
+              "trades": 321.0
+            }
+          },
+          "positive_years": 0,
+          "total_return": -10.643945859999999
+        }
+      },
+      "period": "H1",
+      "reading_A_y1_is_the_5bps_baseline": {
+        "ir_own": {
+          "22.185": -6.704950244886603,
+          "5.0": -4.822132369179401
+        },
+        "ir_vs_buyhold": {
+          "22.185": -5.7558894071712,
+          "5.0": -2.7737233974365365
+        },
+        "net_usd": {
+          "22.185": -331141.63,
+          "5.0": -14235.04
+        },
+        "note": "the recorded fleet backtests are taken AS the 5 bps result, so the re-test charges only the MARGINAL 17.185 bps; the same verdict holds",
+        "required_roundtrips_at_measured": null,
+        "survives_at_measured": false
+      },
+      "required_roundtrips": {
+        "22.185": null,
+        "5.0": null
+      },
+      "required_turnover_reduction_pct": {
+        "22.185": null,
+        "5.0": null
+      },
+      "status": "MEASURED",
+      "survives": {
+        "22.185": false,
+        "5.0": false
+      },
+      "symbol": "EURUSD",
+      "trades_total": 11721.0,
+      "turnover_notional_usd": 92204418.6,
+      "years_served": 28
+    },
+    "Apex_GoldTrend": {
+      "bot": "Apex_GoldTrend",
+      "buyhold_total_return": 2.9106,
+      "cost_bps_levels": [
+        0.0,
+        5.0,
+        22.185
+      ],
+      "first_year": 2004,
+      "gross_edge_bps_per_roundtrip": 0.9642,
+      "gross_net_usd": 2011.35,
+      "ir_own": {
+        "0.0": 0.1065765409759946,
+        "22.185": -5.2528429023627625,
+        "5.0": -1.0820790471114552
+      },
+      "ir_vs_buyhold": {
+        "0.0": -0.9129671223363429,
+        "22.185": -2.9617205215032967,
+        "5.0": -1.468108714585643
+      },
+      "last_year": 2026,
+      "median_trade_notional_usd": 7539.07,
+      "missing_years": [
+        1999,
+        2000,
+        2001,
+        2002,
+        2003
+      ],
+      "net_usd": {
+        "0.0": 2011.35,
+        "22.185": -90547.22,
+        "5.0": -18849.27
+      },
+      "per_level": {
+        "0.0": {
+          "cost_total_usd": 0.0,
+          "per_year": {
+            "2004": {
+              "cost": 0.0,
+              "gross_net": -405.14,
+              "net": -405.14,
+              "trades": 47.0
+            },
+            "2005": {
+              "cost": 0.0,
+              "gross_net": 275.43,
+              "net": 275.43,
+              "trades": 131.0
+            },
+            "2006": {
+              "cost": 0.0,
+              "gross_net": 718.04,
+              "net": 718.04,
+              "trades": 121.0
+            },
+            "2007": {
+              "cost": 0.0,
+              "gross_net": -520.3,
+              "net": -520.3,
+              "trades": 124.0
+            },
+            "2008": {
+              "cost": 0.0,
+              "gross_net": 2276.66,
+              "net": 2276.66,
+              "trades": 139.0
+            },
+            "2009": {
+              "cost": 0.0,
+              "gross_net": -602.36,
+              "net": -602.36,
+              "trades": 121.0
+            },
+            "2010": {
+              "cost": 0.0,
+              "gross_net": 341.98,
+              "net": 341.98,
+              "trades": 123.0
+            },
+            "2011": {
+              "cost": 0.0,
+              "gross_net": 659.64,
+              "net": 659.64,
+              "trades": 135.0
+            },
+            "2012": {
+              "cost": 0.0,
+              "gross_net": -529.06,
+              "net": -529.06,
+              "trades": 119.0
+            },
+            "2013": {
+              "cost": 0.0,
+              "gross_net": 6.92,
+              "net": 6.92,
+              "trades": 124.0
+            },
+            "2014": {
+              "cost": 0.0,
+              "gross_net": -454.38,
+              "net": -454.38,
+              "trades": 114.0
+            },
+            "2015": {
+              "cost": 0.0,
+              "gross_net": -1141.36,
+              "net": -1141.36,
+              "trades": 108.0
+            },
+            "2016": {
+              "cost": 0.0,
+              "gross_net": -140.35,
+              "net": -140.35,
+              "trades": 115.0
+            },
+            "2017": {
+              "cost": 0.0,
+              "gross_net": 368.53,
+              "net": 368.53,
+              "trades": 142.0
+            },
+            "2018": {
+              "cost": 0.0,
+              "gross_net": -235.47,
+              "net": -235.47,
+              "trades": 111.0
+            },
+            "2019": {
+              "cost": 0.0,
+              "gross_net": -255.0,
+              "net": -255.0,
+              "trades": 132.0
+            },
+            "2020": {
+              "cost": 0.0,
+              "gross_net": 335.28,
+              "net": 335.28,
+              "trades": 131.0
+            },
+            "2021": {
+              "cost": 0.0,
+              "gross_net": -938.78,
+              "net": -938.78,
+              "trades": 109.0
+            },
+            "2022": {
+              "cost": 0.0,
+              "gross_net": -39.15,
+              "net": -39.15,
+              "trades": 123.0
+            },
+            "2023": {
+              "cost": 0.0,
+              "gross_net": -465.53,
+              "net": -465.53,
+              "trades": 118.0
+            },
+            "2024": {
+              "cost": 0.0,
+              "gross_net": 173.63,
+              "net": 173.63,
+              "trades": 127.0
+            },
+            "2025": {
+              "cost": 0.0,
+              "gross_net": 2072.98,
+              "net": 2072.98,
+              "trades": 149.0
+            },
+            "2026": {
+              "cost": 0.0,
+              "gross_net": 509.14,
+              "net": 509.14,
+              "trades": 104.0
+            }
+          },
+          "positive_years": 11,
+          "total_return": 0.20113499999999998
+        },
+        "22.185": {
+          "cost_total_usd": 92558.57,
+          "per_year": {
+            "2004": {
+              "cost": 1572.19,
+              "gross_net": -405.14,
+              "net": -1977.33,
+              "trades": 47.0
+            },
+            "2005": {
+              "cost": 4382.06,
+              "gross_net": 275.43,
+              "net": -4106.63,
+              "trades": 131.0
+            },
+            "2006": {
+              "cost": 4047.56,
+              "gross_net": 718.04,
+              "net": -3329.52,
+              "trades": 121.0
+            },
+            "2007": {
+              "cost": 4147.91,
+              "gross_net": -520.3,
+              "net": -4668.21,
+              "trades": 124.0
+            },
+            "2008": {
+              "cost": 4649.67,
+              "gross_net": 2276.66,
+              "net": -2373.01,
+              "trades": 139.0
+            },
+            "2009": {
+              "cost": 4047.56,
+              "gross_net": -602.36,
+              "net": -4649.92,
+              "trades": 121.0
+            },
+            "2010": {
+              "cost": 4114.46,
+              "gross_net": 341.98,
+              "net": -3772.48,
+              "trades": 123.0
+            },
+            "2011": {
+              "cost": 4515.87,
+              "gross_net": 659.64,
+              "net": -3856.23,
+              "trades": 135.0
+            },
+            "2012": {
+              "cost": 3980.65,
+              "gross_net": -529.06,
+              "net": -4509.71,
+              "trades": 119.0
+            },
+            "2013": {
+              "cost": 4147.91,
+              "gross_net": 6.92,
+              "net": -4140.99,
+              "trades": 124.0
+            },
+            "2014": {
+              "cost": 3813.4,
+              "gross_net": -454.38,
+              "net": -4267.78,
+              "trades": 114.0
+            },
+            "2015": {
+              "cost": 3612.69,
+              "gross_net": -1141.36,
+              "net": -4754.05,
+              "trades": 108.0
+            },
+            "2016": {
+              "cost": 3846.85,
+              "gross_net": -140.35,
+              "net": -3987.2,
+              "trades": 115.0
+            },
+            "2017": {
+              "cost": 4750.02,
+              "gross_net": 368.53,
+              "net": -4381.49,
+              "trades": 142.0
+            },
+            "2018": {
+              "cost": 3713.05,
+              "gross_net": -235.47,
+              "net": -3948.52,
+              "trades": 111.0
+            },
+            "2019": {
+              "cost": 4415.52,
+              "gross_net": -255.0,
+              "net": -4670.52,
+              "trades": 132.0
+            },
+            "2020": {
+              "cost": 4382.06,
+              "gross_net": 335.28,
+              "net": -4046.78,
+              "trades": 131.0
+            },
+            "2021": {
+              "cost": 3646.15,
+              "gross_net": -938.78,
+              "net": -4584.93,
+              "trades": 109.0
+            },
+            "2022": {
+              "cost": 4114.46,
+              "gross_net": -39.15,
+              "net": -4153.61,
+              "trades": 123.0
+            },
+            "2023": {
+              "cost": 3947.2,
+              "gross_net": -465.53,
+              "net": -4412.73,
+              "trades": 118.0
+            },
+            "2024": {
+              "cost": 4248.26,
+              "gross_net": 173.63,
+              "net": -4074.63,
+              "trades": 127.0
+            },
+            "2025": {
+              "cost": 4984.18,
+              "gross_net": 2072.98,
+              "net": -2911.2,
+              "trades": 149.0
+            },
+            "2026": {
+              "cost": 3478.89,
+              "gross_net": 509.14,
+              "net": -2969.75,
+              "trades": 104.0
+            }
+          },
+          "positive_years": 0,
+          "total_return": -9.0547223269425
+        },
+        "5.0": {
+          "cost_total_usd": 20860.62,
+          "per_year": {
+            "2004": {
+              "cost": 354.34,
+              "gross_net": -405.14,
+              "net": -759.48,
+              "trades": 47.0
+            },
+            "2005": {
+              "cost": 987.62,
+              "gross_net": 275.43,
+              "net": -712.19,
+              "trades": 131.0
+            },
+            "2006": {
+              "cost": 912.23,
+              "gross_net": 718.04,
+              "net": -194.19,
+              "trades": 121.0
+            },
+            "2007": {
+              "cost": 934.85,
+              "gross_net": -520.3,
+              "net": -1455.15,
+              "trades": 124.0
+            },
+            "2008": {
+              "cost": 1047.93,
+              "gross_net": 2276.66,
+              "net": 1228.73,
+              "trades": 139.0
+            },
+            "2009": {
+              "cost": 912.23,
+              "gross_net": -602.36,
+              "net": -1514.59,
+              "trades": 121.0
+            },
+            "2010": {
+              "cost": 927.31,
+              "gross_net": 341.98,
+              "net": -585.33,
+              "trades": 123.0
+            },
+            "2011": {
+              "cost": 1017.78,
+              "gross_net": 659.64,
+              "net": -358.14,
+              "trades": 135.0
+            },
+            "2012": {
+              "cost": 897.15,
+              "gross_net": -529.06,
+              "net": -1426.21,
+              "trades": 119.0
+            },
+            "2013": {
+              "cost": 934.85,
+              "gross_net": 6.92,
+              "net": -927.93,
+              "trades": 124.0
+            },
+            "2014": {
+              "cost": 859.45,
+              "gross_net": -454.38,
+              "net": -1313.83,
+              "trades": 114.0
+            },
+            "2015": {
+              "cost": 814.22,
+              "gross_net": -1141.36,
+              "net": -1955.58,
+              "trades": 108.0
+            },
+            "2016": {
+              "cost": 866.99,
+              "gross_net": -140.35,
+              "net": -1007.34,
+              "trades": 115.0
+            },
+            "2017": {
+              "cost": 1070.55,
+              "gross_net": 368.53,
+              "net": -702.02,
+              "trades": 142.0
+            },
+            "2018": {
+              "cost": 836.84,
+              "gross_net": -235.47,
+              "net": -1072.31,
+              "trades": 111.0
+            },
+            "2019": {
+              "cost": 995.16,
+              "gross_net": -255.0,
+              "net": -1250.16,
+              "trades": 132.0
+            },
+            "2020": {
+              "cost": 987.62,
+              "gross_net": 335.28,
+              "net": -652.34,
+              "trades": 131.0
+            },
+            "2021": {
+              "cost": 821.76,
+              "gross_net": -938.78,
+              "net": -1760.54,
+              "trades": 109.0
+            },
+            "2022": {
+              "cost": 927.31,
+              "gross_net": -39.15,
+              "net": -966.46,
+              "trades": 123.0
+            },
+            "2023": {
+              "cost": 889.61,
+              "gross_net": -465.53,
+              "net": -1355.14,
+              "trades": 118.0
+            },
+            "2024": {
+              "cost": 957.46,
+              "gross_net": 173.63,
+              "net": -783.83,
+              "trades": 127.0
+            },
+            "2025": {
+              "cost": 1123.32,
+              "gross_net": 2072.98,
+              "net": 949.66,
+              "trades": 149.0
+            },
+            "2026": {
+              "cost": 784.06,
+              "gross_net": 509.14,
+              "net": -274.92,
+              "trades": 104.0
+            }
+          },
+          "positive_years": 2,
+          "total_return": -1.8849270525000004
+        }
+      },
+      "period": "H4",
+      "reading_A_y1_is_the_5bps_baseline": {
+        "ir_own": {
+          "22.185": -4.233008331093818,
+          "5.0": -1.0820790471114552
+        },
+        "ir_vs_buyhold": {
+          "22.185": -2.5839314958701136,
+          "5.0": -1.468108714585643
+        },
+        "net_usd": {
+          "22.185": -69686.6,
+          "5.0": 2011.35
+        },
+        "note": "the recorded fleet backtests are taken AS the 5 bps result, so the re-test charges only the MARGINAL 17.185 bps; the same verdict holds",
+        "required_roundtrips_at_measured": 77.62,
+        "survives_at_measured": false
+      },
+      "required_roundtrips": {
+        "22.185": 60.13,
+        "5.0": 266.79
+      },
+      "required_turnover_reduction_pct": {
+        "22.185": 97.83,
+        "5.0": 90.36
+      },
+      "status": "MEASURED",
+      "survives": {
+        "22.185": false,
+        "5.0": false
+      },
+      "symbol": "XAUUSD",
+      "trades_total": 2767.0,
+      "turnover_notional_usd": 20860620.52,
+      "years_served": 23
+    },
+    "Apex_QuoteLadder": {
+      "bot": "Apex_QuoteLadder",
+      "buyhold_total_return": null,
+      "cost_bps_levels": [
+        0.0,
+        5.0,
+        22.185
+      ],
+      "first_year": 1999,
+      "gross_edge_bps_per_roundtrip": null,
+      "gross_net_usd": null,
+      "ir_own": {
+        "0.0": null,
+        "22.185": null,
+        "5.0": null
+      },
+      "ir_vs_buyhold": {
+        "0.0": null,
+        "22.185": null,
+        "5.0": null
+      },
+      "last_year": 2026,
+      "median_trade_notional_usd": null,
+      "missing_years": [],
+      "net_usd": {
+        "0.0": null,
+        "22.185": null,
+        "5.0": null
+      },
+      "period": "H1",
+      "required_roundtrips": {
+        "22.185": null,
+        "5.0": null
+      },
+      "required_turnover_reduction_pct": {
+        "22.185": null,
+        "5.0": null
+      },
+      "status": "NOT MEASURED -- the EA opened 0 trades in every measured year; its net is None, an EMPTY BOOK is not a P&L of zero, and no costed figure exists",
+      "survives": {
+        "22.185": null,
+        "5.0": null
+      },
+      "symbol": "EURUSD",
+      "trades_total": 0.0,
+      "turnover_notional_usd": null,
+      "years_served": 28
+    },
+    "Apex_SessionBreak": {
+      "bot": "Apex_SessionBreak",
+      "buyhold_total_return": -0.0461,
+      "cost_bps_levels": [
+        0.0,
+        5.0,
+        22.185
+      ],
+      "first_year": 1999,
+      "gross_edge_bps_per_roundtrip": -1.3081,
+      "gross_net_usd": -6204.83,
+      "ir_own": {
+        "0.0": -0.6895161273570747,
+        "22.185": -13.921518474690018,
+        "5.0": -7.260542977726786
+      },
+      "ir_vs_buyhold": {
+        "0.0": -0.23957171504902172,
+        "22.185": -7.646737493173848,
+        "5.0": -1.9597130259900006
+      },
+      "last_year": 2026,
+      "median_trade_notional_usd": 8009.82,
+      "missing_years": [],
+      "net_usd": {
+        "0.0": -6204.83,
+        "22.185": -216670.17,
+        "5.0": -53638.98
+      },
+      "per_level": {
+        "0.0": {
+          "cost_total_usd": 0.0,
+          "per_year": {
+            "1999": {
+              "cost": 0.0,
+              "gross_net": -601.9,
+              "net": -601.9,
+              "trades": 186.0
+            },
+            "2000": {
+              "cost": 0.0,
+              "gross_net": -592.75,
+              "net": -592.75,
+              "trades": 198.0
+            },
+            "2001": {
+              "cost": 0.0,
+              "gross_net": -902.9,
+              "net": -902.9,
+              "trades": 180.0
+            },
+            "2002": {
+              "cost": 0.0,
+              "gross_net": -1113.16,
+              "net": -1113.16,
+              "trades": 179.0
+            },
+            "2003": {
+              "cost": 0.0,
+              "gross_net": -341.97,
+              "net": -341.97,
+              "trades": 180.0
+            },
+            "2004": {
+              "cost": 0.0,
+              "gross_net": -504.9,
+              "net": -504.9,
+              "trades": 202.0
+            },
+            "2005": {
+              "cost": 0.0,
+              "gross_net": -239.95,
+              "net": -239.95,
+              "trades": 201.0
+            },
+            "2006": {
+              "cost": 0.0,
+              "gross_net": -226.59,
+              "net": -226.59,
+              "trades": 201.0
+            },
+            "2007": {
+              "cost": 0.0,
+              "gross_net": -152.5,
+              "net": -152.5,
+              "trades": 209.0
+            },
+            "2008": {
+              "cost": 0.0,
+              "gross_net": -321.05,
+              "net": -321.05,
+              "trades": 211.0
+            },
+            "2009": {
+              "cost": 0.0,
+              "gross_net": -280.42,
+              "net": -280.42,
+              "trades": 226.0
+            },
+            "2010": {
+              "cost": 0.0,
+              "gross_net": -267.86,
+              "net": -267.86,
+              "trades": 211.0
+            },
+            "2011": {
+              "cost": 0.0,
+              "gross_net": -23.61,
+              "net": -23.61,
+              "trades": 216.0
+            },
+            "2012": {
+              "cost": 0.0,
+              "gross_net": 333.08,
+              "net": 333.08,
+              "trades": 211.0
+            },
+            "2013": {
+              "cost": 0.0,
+              "gross_net": -130.54,
+              "net": -130.54,
+              "trades": 219.0
+            },
+            "2014": {
+              "cost": 0.0,
+              "gross_net": -161.04,
+              "net": -161.04,
+              "trades": 213.0
+            },
+            "2015": {
+              "cost": 0.0,
+              "gross_net": 25.23,
+              "net": 25.23,
+              "trades": 227.0
+            },
+            "2016": {
+              "cost": 0.0,
+              "gross_net": 63.06,
+              "net": 63.06,
+              "trades": 204.0
+            },
+            "2017": {
+              "cost": 0.0,
+              "gross_net": 40.23,
+              "net": 40.23,
+              "trades": 213.0
+            },
+            "2018": {
+              "cost": 0.0,
+              "gross_net": 29.92,
+              "net": 29.92,
+              "trades": 237.0
+            },
+            "2019": {
+              "cost": 0.0,
+              "gross_net": -143.29,
+              "net": -143.29,
+              "trades": 229.0
+            },
+            "2020": {
+              "cost": 0.0,
+              "gross_net": 371.13,
+              "net": 371.13,
+              "trades": 227.0
+            },
+            "2021": {
+              "cost": 0.0,
+              "gross_net": 3.09,
+              "net": 3.09,
+              "trades": 246.0
+            },
+            "2022": {
+              "cost": 0.0,
+              "gross_net": -292.33,
+              "net": -292.33,
+              "trades": 221.0
+            },
+            "2023": {
+              "cost": 0.0,
+              "gross_net": -53.84,
+              "net": -53.84,
+              "trades": 237.0
+            },
+            "2024": {
+              "cost": 0.0,
+              "gross_net": -249.46,
+              "net": -249.46,
+              "trades": 241.0
+            },
+            "2025": {
+              "cost": 0.0,
+              "gross_net": -404.31,
+              "net": -404.31,
+              "trades": 217.0
+            },
+            "2026": {
+              "cost": 0.0,
+              "gross_net": -66.2,
+              "net": -66.2,
+              "trades": 180.0
+            }
+          },
+          "positive_years": 7,
+          "total_return": -0.620483
+        },
+        "22.185": {
+          "cost_total_usd": 210465.34,
+          "per_year": {
+            "1999": {
+              "cost": 6610.36,
+              "gross_net": -601.9,
+              "net": -7212.26,
+              "trades": 186.0
+            },
+            "2000": {
+              "cost": 7036.84,
+              "gross_net": -592.75,
+              "net": -7629.59,
+              "trades": 198.0
+            },
+            "2001": {
+              "cost": 6397.12,
+              "gross_net": -902.9,
+              "net": -7300.02,
+              "trades": 180.0
+            },
+            "2002": {
+              "cost": 6361.58,
+              "gross_net": -1113.16,
+              "net": -7474.74,
+              "trades": 179.0
+            },
+            "2003": {
+              "cost": 6397.12,
+              "gross_net": -341.97,
+              "net": -6739.09,
+              "trades": 180.0
+            },
+            "2004": {
+              "cost": 7178.99,
+              "gross_net": -504.9,
+              "net": -7683.89,
+              "trades": 202.0
+            },
+            "2005": {
+              "cost": 7143.45,
+              "gross_net": -239.95,
+              "net": -7383.4,
+              "trades": 201.0
+            },
+            "2006": {
+              "cost": 7143.45,
+              "gross_net": -226.59,
+              "net": -7370.04,
+              "trades": 201.0
+            },
+            "2007": {
+              "cost": 7427.77,
+              "gross_net": -152.5,
+              "net": -7580.27,
+              "trades": 209.0
+            },
+            "2008": {
+              "cost": 7498.85,
+              "gross_net": -321.05,
+              "net": -7819.9,
+              "trades": 211.0
+            },
+            "2009": {
+              "cost": 8031.94,
+              "gross_net": -280.42,
+              "net": -8312.36,
+              "trades": 226.0
+            },
+            "2010": {
+              "cost": 7498.85,
+              "gross_net": -267.86,
+              "net": -7766.71,
+              "trades": 211.0
+            },
+            "2011": {
+              "cost": 7676.55,
+              "gross_net": -23.61,
+              "net": -7700.16,
+              "trades": 216.0
+            },
+            "2012": {
+              "cost": 7498.85,
+              "gross_net": 333.08,
+              "net": -7165.77,
+              "trades": 211.0
+            },
+            "2013": {
+              "cost": 7783.17,
+              "gross_net": -130.54,
+              "net": -7913.71,
+              "trades": 219.0
+            },
+            "2014": {
+              "cost": 7569.93,
+              "gross_net": -161.04,
+              "net": -7730.97,
+              "trades": 213.0
+            },
+            "2015": {
+              "cost": 8067.48,
+              "gross_net": 25.23,
+              "net": -8042.25,
+              "trades": 227.0
+            },
+            "2016": {
+              "cost": 7250.07,
+              "gross_net": 63.06,
+              "net": -7187.01,
+              "trades": 204.0
+            },
+            "2017": {
+              "cost": 7569.93,
+              "gross_net": 40.23,
+              "net": -7529.7,
+              "trades": 213.0
+            },
+            "2018": {
+              "cost": 8422.88,
+              "gross_net": 29.92,
+              "net": -8392.96,
+              "trades": 237.0
+            },
+            "2019": {
+              "cost": 8138.56,
+              "gross_net": -143.29,
+              "net": -8281.85,
+              "trades": 229.0
+            },
+            "2020": {
+              "cost": 8067.48,
+              "gross_net": 371.13,
+              "net": -7696.35,
+              "trades": 227.0
+            },
+            "2021": {
+              "cost": 8742.73,
+              "gross_net": 3.09,
+              "net": -8739.64,
+              "trades": 246.0
+            },
+            "2022": {
+              "cost": 7854.25,
+              "gross_net": -292.33,
+              "net": -8146.58,
+              "trades": 221.0
+            },
+            "2023": {
+              "cost": 8422.88,
+              "gross_net": -53.84,
+              "net": -8476.72,
+              "trades": 237.0
+            },
+            "2024": {
+              "cost": 8565.04,
+              "gross_net": -249.46,
+              "net": -8814.5,
+              "trades": 241.0
+            },
+            "2025": {
+              "cost": 7712.09,
+              "gross_net": -404.31,
+              "net": -8116.4,
+              "trades": 217.0
+            },
+            "2026": {
+              "cost": 6397.12,
+              "gross_net": -66.2,
+              "net": -6463.32,
+              "trades": 180.0
+            }
+          },
+          "positive_years": 0,
+          "total_return": -21.667017147548005
+        },
+        "5.0": {
+          "cost_total_usd": 47434.15,
+          "per_year": {
+            "1999": {
+              "cost": 1489.83,
+              "gross_net": -601.9,
+              "net": -2091.73,
+              "trades": 186.0
+            },
+            "2000": {
+              "cost": 1585.94,
+              "gross_net": -592.75,
+              "net": -2178.69,
+              "trades": 198.0
+            },
+            "2001": {
+              "cost": 1441.77,
+              "gross_net": -902.9,
+              "net": -2344.67,
+              "trades": 180.0
+            },
+            "2002": {
+              "cost": 1433.76,
+              "gross_net": -1113.16,
+              "net": -2546.92,
+              "trades": 179.0
+            },
+            "2003": {
+              "cost": 1441.77,
+              "gross_net": -341.97,
+              "net": -1783.74,
+              "trades": 180.0
+            },
+            "2004": {
+              "cost": 1617.98,
+              "gross_net": -504.9,
+              "net": -2122.88,
+              "trades": 202.0
+            },
+            "2005": {
+              "cost": 1609.97,
+              "gross_net": -239.95,
+              "net": -1849.92,
+              "trades": 201.0
+            },
+            "2006": {
+              "cost": 1609.97,
+              "gross_net": -226.59,
+              "net": -1836.56,
+              "trades": 201.0
+            },
+            "2007": {
+              "cost": 1674.05,
+              "gross_net": -152.5,
+              "net": -1826.55,
+              "trades": 209.0
+            },
+            "2008": {
+              "cost": 1690.07,
+              "gross_net": -321.05,
+              "net": -2011.12,
+              "trades": 211.0
+            },
+            "2009": {
+              "cost": 1810.22,
+              "gross_net": -280.42,
+              "net": -2090.64,
+              "trades": 226.0
+            },
+            "2010": {
+              "cost": 1690.07,
+              "gross_net": -267.86,
+              "net": -1957.93,
+              "trades": 211.0
+            },
+            "2011": {
+              "cost": 1730.12,
+              "gross_net": -23.61,
+              "net": -1753.73,
+              "trades": 216.0
+            },
+            "2012": {
+              "cost": 1690.07,
+              "gross_net": 333.08,
+              "net": -1356.99,
+              "trades": 211.0
+            },
+            "2013": {
+              "cost": 1754.15,
+              "gross_net": -130.54,
+              "net": -1884.69,
+              "trades": 219.0
+            },
+            "2014": {
+              "cost": 1706.09,
+              "gross_net": -161.04,
+              "net": -1867.13,
+              "trades": 213.0
+            },
+            "2015": {
+              "cost": 1818.23,
+              "gross_net": 25.23,
+              "net": -1793.0,
+              "trades": 227.0
+            },
+            "2016": {
+              "cost": 1634.0,
+              "gross_net": 63.06,
+              "net": -1570.94,
+              "trades": 204.0
+            },
+            "2017": {
+              "cost": 1706.09,
+              "gross_net": 40.23,
+              "net": -1665.86,
+              "trades": 213.0
+            },
+            "2018": {
+              "cost": 1898.33,
+              "gross_net": 29.92,
+              "net": -1868.41,
+              "trades": 237.0
+            },
+            "2019": {
+              "cost": 1834.25,
+              "gross_net": -143.29,
+              "net": -1977.54,
+              "trades": 229.0
+            },
+            "2020": {
+              "cost": 1818.23,
+              "gross_net": 371.13,
+              "net": -1447.1,
+              "trades": 227.0
+            },
+            "2021": {
+              "cost": 1970.42,
+              "gross_net": 3.09,
+              "net": -1967.33,
+              "trades": 246.0
+            },
+            "2022": {
+              "cost": 1770.17,
+              "gross_net": -292.33,
+              "net": -2062.5,
+              "trades": 221.0
+            },
+            "2023": {
+              "cost": 1898.33,
+              "gross_net": -53.84,
+              "net": -1952.17,
+              "trades": 237.0
+            },
+            "2024": {
+              "cost": 1930.37,
+              "gross_net": -249.46,
+              "net": -2179.83,
+              "trades": 241.0
+            },
+            "2025": {
+              "cost": 1738.13,
+              "gross_net": -404.31,
+              "net": -2142.44,
+              "trades": 217.0
+            },
+            "2026": {
+              "cost": 1441.77,
+              "gross_net": -66.2,
+              "net": -1507.97,
+              "trades": 180.0
+            }
+          },
+          "positive_years": 0,
+          "total_return": -5.363898404000002
+        }
+      },
+      "period": "H1",
+      "reading_A_y1_is_the_5bps_baseline": {
+        "ir_own": {
+          "22.185": -14.145095038110366,
+          "5.0": -7.260542977726786
+        },
+        "ir_vs_buyhold": {
+          "22.185": -6.19551958698701,
+          "5.0": -1.9597130259900006
+        },
+        "net_usd": {
+          "22.185": -169236.02,
+          "5.0": -6204.83
+        },
+        "note": "the recorded fleet backtests are taken AS the 5 bps result, so the re-test charges only the MARGINAL 17.185 bps; the same verdict holds",
+        "required_roundtrips_at_measured": null,
+        "survives_at_measured": false
+      },
+      "required_roundtrips": {
+        "22.185": null,
+        "5.0": null
+      },
+      "required_turnover_reduction_pct": {
+        "22.185": null,
+        "5.0": null
+      },
+      "status": "MEASURED",
+      "survives": {
+        "22.185": false,
+        "5.0": false
+      },
+      "symbol": "EURUSD",
+      "trades_total": 5922.0,
+      "turnover_notional_usd": 47434154.04,
+      "years_served": 28
+    },
+    "Apex_VolExpansion": {
+      "bot": "Apex_VolExpansion",
+      "buyhold_total_return": 0.1298,
+      "cost_bps_levels": [
+        0.0,
+        5.0,
+        22.185
+      ],
+      "first_year": 1999,
+      "gross_edge_bps_per_roundtrip": 4.2796,
+      "gross_net_usd": 1418.37,
+      "ir_own": {
+        "0.0": 0.04742674920575117,
+        "22.185": -0.33989747806924264,
+        "5.0": -0.05960325729282199
+      },
+      "ir_vs_buyhold": {
+        "0.0": -0.043513550669069104,
+        "22.185": -0.29014812325652195,
+        "5.0": -0.10368057752332964
+      },
+      "last_year": 2026,
+      "median_trade_notional_usd": 7654.2,
+      "missing_years": [],
+      "net_usd": {
+        "0.0": 1418.37,
+        "22.185": -13287.04,
+        "5.0": -1895.9
+      },
+      "per_level": {
+        "0.0": {
+          "cost_total_usd": 0.0,
+          "per_year": {
+            "1999": {
+              "cost": 0.0,
+              "gross_net": -1685.21,
+              "net": -1685.21,
+              "trades": 24.0
+            },
+            "2000": {
+              "cost": 0.0,
+              "gross_net": -776.19,
+              "net": -776.19,
+              "trades": 8.0
+            },
+            "2001": {
+              "cost": 0.0,
+              "gross_net": -293.83,
+              "net": -293.83,
+              "trades": 16.0
+            },
+            "2002": {
+              "cost": 0.0,
+              "gross_net": -438.75,
+              "net": -438.75,
+              "trades": 12.0
+            },
+            "2003": {
+              "cost": 0.0,
+              "gross_net": -421.96,
+              "net": -421.96,
+              "trades": 9.0
+            },
+            "2004": {
+              "cost": 0.0,
+              "gross_net": -602.08,
+              "net": -602.08,
+              "trades": 17.0
+            },
+            "2005": {
+              "cost": 0.0,
+              "gross_net": 201.38,
+              "net": 201.38,
+              "trades": 6.0
+            },
+            "2006": {
+              "cost": 0.0,
+              "gross_net": -234.65,
+              "net": -234.65,
+              "trades": 10.0
+            },
+            "2007": {
+              "cost": 0.0,
+              "gross_net": 461.18,
+              "net": 461.18,
+              "trades": 15.0
+            },
+            "2008": {
+              "cost": 0.0,
+              "gross_net": 3821.19,
+              "net": 3821.19,
+              "trades": 1.0
+            },
+            "2009": {
+              "cost": 0.0,
+              "gross_net": 197.75,
+              "net": 197.75,
+              "trades": 8.0
+            },
+            "2010": {
+              "cost": 0.0,
+              "gross_net": 334.12,
+              "net": 334.12,
+              "trades": 13.0
+            },
+            "2011": {
+              "cost": 0.0,
+              "gross_net": -747.1,
+              "net": -747.1,
+              "trades": 26.0
+            },
+            "2012": {
+              "cost": 0.0,
+              "gross_net": 1146.44,
+              "net": 1146.44,
+              "trades": 2.0
+            },
+            "2013": {
+              "cost": 0.0,
+              "gross_net": 717.98,
+              "net": 717.98,
+              "trades": 15.0
+            },
+            "2014": {
+              "cost": 0.0,
+              "gross_net": -315.49,
+              "net": -315.49,
+              "trades": 29.0
+            },
+            "2015": {
+              "cost": 0.0,
+              "gross_net": 374.86,
+              "net": 374.86,
+              "trades": 7.0
+            },
+            "2016": {
+              "cost": 0.0,
+              "gross_net": 1588.58,
+              "net": 1588.58,
+              "trades": 1.0
+            },
+            "2017": {
+              "cost": 0.0,
+              "gross_net": 497.76,
+              "net": 497.76,
+              "trades": 7.0
+            },
+            "2018": {
+              "cost": 0.0,
+              "gross_net": -1267.84,
+              "net": -1267.84,
+              "trades": 38.0
+            },
+            "2019": {
+              "cost": 0.0,
+              "gross_net": 473.73,
+              "net": 473.73,
+              "trades": 11.0
+            },
+            "2020": {
+              "cost": 0.0,
+              "gross_net": -1432.69,
+              "net": -1432.69,
+              "trades": 52.0
+            },
+            "2021": {
+              "cost": 0.0,
+              "gross_net": 592.93,
+              "net": 592.93,
+              "trades": 1.0
+            },
+            "2022": {
+              "cost": 0.0,
+              "gross_net": -671.5,
+              "net": -671.5,
+              "trades": 25.0
+            },
+            "2023": {
+              "cost": 0.0,
+              "gross_net": 793.55,
+              "net": 793.55,
+              "trades": 6.0
+            },
+            "2024": {
+              "cost": 0.0,
+              "gross_net": 316.77,
+              "net": 316.77,
+              "trades": 12.0
+            },
+            "2025": {
+              "cost": 0.0,
+              "gross_net": -612.83,
+              "net": -612.83,
+              "trades": 21.0
+            },
+            "2026": {
+              "cost": 0.0,
+              "gross_net": -599.73,
+              "net": -599.73,
+              "trades": 41.0
+            }
+          },
+          "positive_years": 14,
+          "total_return": 0.141837
+        },
+        "22.185": {
+          "cost_total_usd": 14705.41,
+          "per_year": {
+            "1999": {
+              "cost": 815.08,
+              "gross_net": -1685.21,
+              "net": -2500.29,
+              "trades": 24.0
+            },
+            "2000": {
+              "cost": 271.69,
+              "gross_net": -776.19,
+              "net": -1047.88,
+              "trades": 8.0
+            },
+            "2001": {
+              "cost": 543.39,
+              "gross_net": -293.83,
+              "net": -837.22,
+              "trades": 16.0
+            },
+            "2002": {
+              "cost": 407.54,
+              "gross_net": -438.75,
+              "net": -846.29,
+              "trades": 12.0
+            },
+            "2003": {
+              "cost": 305.66,
+              "gross_net": -421.96,
+              "net": -727.62,
+              "trades": 9.0
+            },
+            "2004": {
+              "cost": 577.35,
+              "gross_net": -602.08,
+              "net": -1179.43,
+              "trades": 17.0
+            },
+            "2005": {
+              "cost": 203.77,
+              "gross_net": 201.38,
+              "net": -2.39,
+              "trades": 6.0
+            },
+            "2006": {
+              "cost": 339.62,
+              "gross_net": -234.65,
+              "net": -574.27,
+              "trades": 10.0
+            },
+            "2007": {
+              "cost": 509.43,
+              "gross_net": 461.18,
+              "net": -48.25,
+              "trades": 15.0
+            },
+            "2008": {
+              "cost": 33.96,
+              "gross_net": 3821.19,
+              "net": 3787.23,
+              "trades": 1.0
+            },
+            "2009": {
+              "cost": 271.69,
+              "gross_net": 197.75,
+              "net": -73.94,
+              "trades": 8.0
+            },
+            "2010": {
+              "cost": 441.5,
+              "gross_net": 334.12,
+              "net": -107.38,
+              "trades": 13.0
+            },
+            "2011": {
+              "cost": 883.0,
+              "gross_net": -747.1,
+              "net": -1630.1,
+              "trades": 26.0
+            },
+            "2012": {
+              "cost": 67.92,
+              "gross_net": 1146.44,
+              "net": 1078.52,
+              "trades": 2.0
+            },
+            "2013": {
+              "cost": 509.43,
+              "gross_net": 717.98,
+              "net": 208.55,
+              "trades": 15.0
+            },
+            "2014": {
+              "cost": 984.89,
+              "gross_net": -315.49,
+              "net": -1300.38,
+              "trades": 29.0
+            },
+            "2015": {
+              "cost": 237.73,
+              "gross_net": 374.86,
+              "net": 137.13,
+              "trades": 7.0
+            },
+            "2016": {
+              "cost": 33.96,
+              "gross_net": 1588.58,
+              "net": 1554.62,
+              "trades": 1.0
+            },
+            "2017": {
+              "cost": 237.73,
+              "gross_net": 497.76,
+              "net": 260.03,
+              "trades": 7.0
+            },
+            "2018": {
+              "cost": 1290.54,
+              "gross_net": -1267.84,
+              "net": -2558.38,
+              "trades": 38.0
+            },
+            "2019": {
+              "cost": 373.58,
+              "gross_net": 473.73,
+              "net": 100.15,
+              "trades": 11.0
+            },
+            "2020": {
+              "cost": 1766.01,
+              "gross_net": -1432.69,
+              "net": -3198.7,
+              "trades": 52.0
+            },
+            "2021": {
+              "cost": 33.96,
+              "gross_net": 592.93,
+              "net": 558.97,
+              "trades": 1.0
+            },
+            "2022": {
+              "cost": 849.04,
+              "gross_net": -671.5,
+              "net": -1520.54,
+              "trades": 25.0
+            },
+            "2023": {
+              "cost": 203.77,
+              "gross_net": 793.55,
+              "net": 589.78,
+              "trades": 6.0
+            },
+            "2024": {
+              "cost": 407.54,
+              "gross_net": 316.77,
+              "net": -90.77,
+              "trades": 12.0
+            },
+            "2025": {
+              "cost": 713.2,
+              "gross_net": -612.83,
+              "net": -1326.03,
+              "trades": 21.0
+            },
+            "2026": {
+              "cost": 1392.43,
+              "gross_net": -599.73,
+              "net": -1992.16,
+              "trades": 41.0
+            }
+          },
+          "positive_years": 9,
+          "total_return": -1.32870397782
+        },
+        "5.0": {
+          "cost_total_usd": 3314.27,
+          "per_year": {
+            "1999": {
+              "cost": 183.7,
+              "gross_net": -1685.21,
+              "net": -1868.91,
+              "trades": 24.0
+            },
+            "2000": {
+              "cost": 61.23,
+              "gross_net": -776.19,
+              "net": -837.42,
+              "trades": 8.0
+            },
+            "2001": {
+              "cost": 122.47,
+              "gross_net": -293.83,
+              "net": -416.3,
+              "trades": 16.0
+            },
+            "2002": {
+              "cost": 91.85,
+              "gross_net": -438.75,
+              "net": -530.6,
+              "trades": 12.0
+            },
+            "2003": {
+              "cost": 68.89,
+              "gross_net": -421.96,
+              "net": -490.85,
+              "trades": 9.0
+            },
+            "2004": {
+              "cost": 130.12,
+              "gross_net": -602.08,
+              "net": -732.2,
+              "trades": 17.0
+            },
+            "2005": {
+              "cost": 45.93,
+              "gross_net": 201.38,
+              "net": 155.45,
+              "trades": 6.0
+            },
+            "2006": {
+              "cost": 76.54,
+              "gross_net": -234.65,
+              "net": -311.19,
+              "trades": 10.0
+            },
+            "2007": {
+              "cost": 114.81,
+              "gross_net": 461.18,
+              "net": 346.37,
+              "trades": 15.0
+            },
+            "2008": {
+              "cost": 7.65,
+              "gross_net": 3821.19,
+              "net": 3813.54,
+              "trades": 1.0
+            },
+            "2009": {
+              "cost": 61.23,
+              "gross_net": 197.75,
+              "net": 136.52,
+              "trades": 8.0
+            },
+            "2010": {
+              "cost": 99.5,
+              "gross_net": 334.12,
+              "net": 234.62,
+              "trades": 13.0
+            },
+            "2011": {
+              "cost": 199.01,
+              "gross_net": -747.1,
+              "net": -946.11,
+              "trades": 26.0
+            },
+            "2012": {
+              "cost": 15.31,
+              "gross_net": 1146.44,
+              "net": 1131.13,
+              "trades": 2.0
+            },
+            "2013": {
+              "cost": 114.81,
+              "gross_net": 717.98,
+              "net": 603.17,
+              "trades": 15.0
+            },
+            "2014": {
+              "cost": 221.97,
+              "gross_net": -315.49,
+              "net": -537.46,
+              "trades": 29.0
+            },
+            "2015": {
+              "cost": 53.58,
+              "gross_net": 374.86,
+              "net": 321.28,
+              "trades": 7.0
+            },
+            "2016": {
+              "cost": 7.65,
+              "gross_net": 1588.58,
+              "net": 1580.93,
+              "trades": 1.0
+            },
+            "2017": {
+              "cost": 53.58,
+              "gross_net": 497.76,
+              "net": 444.18,
+              "trades": 7.0
+            },
+            "2018": {
+              "cost": 290.86,
+              "gross_net": -1267.84,
+              "net": -1558.7,
+              "trades": 38.0
+            },
+            "2019": {
+              "cost": 84.2,
+              "gross_net": 473.73,
+              "net": 389.53,
+              "trades": 11.0
+            },
+            "2020": {
+              "cost": 398.02,
+              "gross_net": -1432.69,
+              "net": -1830.71,
+              "trades": 52.0
+            },
+            "2021": {
+              "cost": 7.65,
+              "gross_net": 592.93,
+              "net": 585.28,
+              "trades": 1.0
+            },
+            "2022": {
+              "cost": 191.36,
+              "gross_net": -671.5,
+              "net": -862.86,
+              "trades": 25.0
+            },
+            "2023": {
+              "cost": 45.93,
+              "gross_net": 793.55,
+              "net": 747.62,
+              "trades": 6.0
+            },
+            "2024": {
+              "cost": 91.85,
+              "gross_net": 316.77,
+              "net": 224.92,
+              "trades": 12.0
+            },
+            "2025": {
+              "cost": 160.74,
+              "gross_net": -612.83,
+              "net": -773.57,
+              "trades": 21.0
+            },
+            "2026": {
+              "cost": 313.82,
+              "gross_net": -599.73,
+              "net": -913.55,
+              "trades": 41.0
+            }
+          },
+          "positive_years": 14,
+          "total_return": -0.18958986000000005
+        }
+      },
+      "period": "H1",
+      "reading_A_y1_is_the_5bps_baseline": {
+        "ir_own": {
+          "22.185": -0.2704383927518534,
+          "5.0": -0.05960325729282199
+        },
+        "ir_vs_buyhold": {
+          "22.185": -0.2393121086639975,
+          "5.0": -0.10368057752332964
+        },
+        "net_usd": {
+          "22.185": -9972.77,
+          "5.0": 1418.37
+        },
+        "note": "the recorded fleet backtests are taken AS the 5 bps result, so the re-test charges only the MARGINAL 17.185 bps; the same verdict holds",
+        "required_roundtrips_at_measured": 53.92,
+        "survives_at_measured": false
+      },
+      "required_roundtrips": {
+        "22.185": 41.76,
+        "5.0": 185.31
+      },
+      "required_turnover_reduction_pct": {
+        "22.185": 90.35,
+        "5.0": 57.2
+      },
+      "status": "MEASURED",
+      "survives": {
+        "22.185": false,
+        "5.0": false
+      },
+      "symbol": "GBPJPY",
+      "trades_total": 433.0,
+      "turnover_notional_usd": 3314268.6,
+      "years_served": 28
+    }
+  },
+  "purpose": "re-test the 6 FX bots at the measured 22.185 bps cost against the 5 bps convention over the full served horizon, and state the turnover each would need for its edge to survive",
+  "unit": "A2",
+  "verdict": {
+    "note": "A bot whose net rises while its information ratio falls has NOT improved. No bot's logic was modified; this unit MEASURES only. Any re-spec would have to be PRE-REGISTERED through harness/fix_contract.py before it is run.",
+    "statement": "NONE of the 6 FX bots survives at the measured 22.185 bps cost -- every bot's costed net is negative and every bot's IR against buy-and-hold is negative at the measured cost. The answer holds under BOTH cost bases (the overlay applied to the raw tester net, and Y1 taken as the recorded 5 bps result so only the marginal 17.185 bps is charged).",
+    "survivors_at_measured_cost": [],
+    "survivors_under_reading_A": []
+  },
+  "wave": "WAVE_ALPHA"
+}

@@ -1,0 +1,234 @@
+{
+ "unit": "F3",
+ "wave": "WAVE_INTEGRITY",
+ "deliverable": "Fix the two NAMING defects unit F1 reported but did not own: F-1, the no-trade band's repeat guard declared a FROZEN cause class no recorded failure carried any more; F-2, keys named 'as_recorded' held the CORRECTED readings. TDD, failing test first.",
+ "generated_at": "2026-10-18T17:08:00+03:00",
+ "declared_at": "2026-10-18T13:35:00+03:00",
+
+ "the_rule_applied": {
+  "statement": "A guard whose NAME is false is worse than no guard, because it certifies the defect (strategy-backtesting: 'a guard must validate the construct its NAME claims'). So: (1) a value that must describe the detector's state is DERIVED from the detector, never pinned to a literal that was true of one state; (2) a key named 'as_recorded' holds the RECORDED reading, and the live engine's readings travel under names that say they are the live engine's.",
+  "also_applied": [
+   "A test asserting a false claim is REWRITTEN, never deleted and never relaxed. The two tests in tests/test_no_trade_band.py that assert the false claim about 'as_recorded' are named below with the exact re-point; that file is owned by unit F2 and was NOT edited by this unit.",
+   "W2's one-read fix STAYS. It is not reverted and no evidence was found that it is wrong.",
+   "None equals NOT MEASURED, never 0. No absent slot was filled with a zero.",
+   "The 14 bots stay WITHHELD; nothing here promotes anything and no performance claim or superlative is made."
+  ]
+ },
+
+ "F-1": {
+  "what": "src/mql5bots/shape/no_trade_band.py pinned CAUSE_CLASS = 'deflated_sharpe_insufficient' as a module-level literal. The repeat guard is (cause class AND parameter region), so the guard's correctness depended on that literal naming a class carried by a failure occupying this candidate's ground.",
+  "before": {
+   "declaration": "module-level literal CAUSE_CLASS: str = 'deflated_sharpe_insufficient', used by candidate_declaration() and by the repeat control in run_v2()",
+   "measured_consequence": "While the cited record stood corrected (out/wave_shape/S2.json carrying turnover_total 178.8, gate_passed true, all four checks true), the detector held on the band's ground was ('information_ratio_insufficient',) alone. The module's declared class was 'deflated_sharpe_insufficient', which that state carries NOWHERE, so a repeat of the band's own ground declaring it was ADMITTED.",
+   "how_measured": "RED run of tests/test_no_trade_band_guard.py against the unmodified module, with the record in that state: 9 failed, 2 passed, 0 collection errors -- all failures ASSERTIONS, none an import error. Unit F1 measured the same thing independently at 16:40 and reported it as F-1 (out/wave_integrity/F1.json).",
+   "why_it_is_not_a_regression_of_W2": "The refusal RULE is intact and was measured refusing on the class the record does carry. The stale thing is the constant V2 froze at declaration time, and it went stale because a record's gate is a property of that record."
+  },
+  "after": {
+   "the_literal_is_gone": "no module-level CAUSE_CLASS exists (measured: hasattr(nt, 'CAUSE_CLASS') is False)",
+   "derivation": "ground_cause_classes(detector=...) returns EVERY cause class the detector holds on this candidate's DECLARED region; declared_cause_class(detector=...) returns the one class the candidate's own declaration carries and RAISES (rd.UnattributableFailure) rather than defaulting when the ground carries none, because a guard with no class refuses nothing.",
+   "more_to_match_on_never_less": "the repeat control in run_v2() is now built once per class the ground carries, and the record's refusals_measured carries one control per class in BOTH directions (measured: 4 controls on the real corpus, 2 classes x 2 directions)",
+   "the_value_now": "on the delivered record as it stands, the detector holds ('deflated_sharpe_insufficient', 'information_ratio_insufficient') on the band's ground and the derived declared class is 'deflated_sharpe_insufficient'",
+   "provenance_recorded": "run_v2() writes detector.cause_class_is_derived, detector.declared_cause_class, detector.classes_the_detector_holds_on_this_ground and detector.cause_class_provenance (which prints the classes derived from the cited record's own failing checks AND the class re-used from the cited module's declaration, so a change in either source is visible rather than silent)"
+  },
+  "the_both_directions_proof": {
+   "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 <scratch>/probe.py  (output kept at <scratch>/probe_out.json)",
+   "direction_1_a_genuine_repeat_IS_refused": [
+    "class 'deflated_sharpe_insufficient' in the band's declared region -> admitted=False, kind='repeat_refused', matched=['xs_lk252_ns10_rb21']",
+    "class 'information_ratio_insufficient' in the band's declared region -> admitted=False, kind='repeat_refused', matched=['xs_lk252_ns10_rb21']"
+   ],
+   "direction_2_the_guard_does_NOT_fire_on_unrelated_ground": [
+    "class 'deflated_sharpe_insufficient' in a region sharing NO axis with the band's -> admitted=True, kind='admission'",
+    "class 'information_ratio_insufficient' in that same unrelated region -> admitted=True, kind='admission'"
+   ],
+   "the_state_the_defect_was_measured_in_reproduced_from_its_cause": {
+    "why": "the corrected-record state no longer exists on disk, so the defect is reproduced from the construct that caused it rather than from today's file",
+    "setup": "a detector holding ONE retirement on the band's ground carrying ('information_ratio_insufficient',) only",
+    "a_repeat_declaring_the_OLD_PINNED_class": "admitted=True, kind='admission' -- the guard refused NOTHING, which is the defect",
+    "the_DERIVED_class_in_that_state": "'information_ratio_insufficient'",
+    "a_repeat_declaring_the_DERIVED_class": "admitted=False, kind='repeat_refused' -- the guard refuses",
+    "the_DERIVED_class_on_unrelated_ground": "admitted=True, kind='admission' -- and it still does not fire where it should not"
+   },
+   "the_other_derivation_probe": "a control detector holding a class this module NEVER pinned ('cost_exceeds_edge') moves declared_cause_class() to that class and refuses a repeat declaring it -- a frozen literal cannot follow that"
+  },
+  "files": ["src/mql5bots/shape/no_trade_band.py"]
+ },
+
+ "F-2": {
+  "what": "defect_demonstration()'s turnover_total_as_recorded and s2_corrected_reading()'s *_as_recorded slots were read from the LIVE engine. Once the engine's turnover read was corrected those slots returned the CORRECTED readings under names that promise the RECORDED ones: the minimal demonstration came to show 1.0 against 1.0 where it exists to show 3.0 against 1.0.",
+  "direction_chosen": "THE VALUES COME FROM THE RECORDED READ, and the live engine's readings were RENAMED. Concretely: every key named '*_as_recorded' now holds the RECORDED read -- reconstructed on the SAME panel from S2's own schedule and targets (s2_turnover_readings, which reproduces the read the recorded loop performs) -- and every value taken from the engine in the tree is published under a '*_of_the_live_engine' key.",
+  "why_this_direction": [
+   "The name is made TRUE rather than deleted: 'as_recorded' holds the recorded reading, and it reproduces the delivered record's own figures to full precision (measured below), so a reader can check it.",
+   "The reconstruction is PANEL-CONSISTENT. Fetching the delivered record instead would mix a fixture panel's corrected reading with the real corpus's recorded figures in one dict, which is the same class of defect wearing a different hat.",
+   "The reconstruction keeps working when the record is superseded. A correction belongs in a labelled record BESIDE the delivered one (W2 wrote out/wave_shape/S2_SUPERSEDED.json), so the recorded read must survive independently of what any one file currently says.",
+   "The pair is restored to a COMPARISON. as_recorded vs with_the_previous_weights_held exists to show the difference between the two reads; collapsed to equal values it demonstrated nothing, which is exactly the defect F-2 names.",
+   "A reader can now tell the two apart by name alone, which the old keys made impossible."
+  ],
+  "before": {
+   "defect_demonstration": {
+    "turnover_total_as_recorded": "1.0, read from the LIVE engine (xs.run_book) under a key promising the recorded read",
+    "turnover_total_with_the_previous_weights_held": "1.0",
+    "consequence": "the demonstration showed 1.0 against 1.0 and demonstrated nothing"
+   },
+   "s2_corrected_reading": {
+    "cost_drag_as_recorded": "0.3966677999999998, read from the LIVE engine under a key promising the recorded read",
+    "net_total_return_as_recorded / annualized_sharpe_as_recorded / information_ratio_as_recorded": "the LIVE engine's corrected readings under the same false promise",
+    "turnover_total_as_recorded": "456.0 -- this one was ALREADY the reconstruction and already true; it was left alone"
+   }
+  },
+  "after": {
+   "defect_demonstration": {
+    "turnover_total_as_recorded": "3.0 -- the RECORDED read, reconstructed from the same schedule and targets; strictly above the corrected reading, which is the defect the demonstration exists to name",
+    "turnover_total_of_the_live_engine": "1.0 -- what the engine in the tree charges, under a key that says so",
+    "turnover_total_with_the_previous_weights_held": "1.0"
+   },
+   "s2_corrected_reading": {
+    "turnover_total_as_recorded": 456.0,
+    "cost_drag_as_recorded": 1.0116360000000042,
+    "net_total_return_as_recorded": 0.0735420482901501,
+    "annualized_sharpe_as_recorded": 0.0814780942001064,
+    "information_ratio_as_recorded": 0.08147809420010639,
+    "turnover_total_of_the_live_engine": 178.8,
+    "cost_drag_of_the_live_engine": 0.3966677999999998,
+    "net_total_return_of_the_live_engine": 0.9869750082061213,
+    "annualized_sharpe_of_the_live_engine": 0.19312265646915852,
+    "information_ratio_of_the_live_engine": 0.1931226564691585,
+    "as_recorded_is": "a declared field naming WHAT the recorded read is and that the '*_of_the_live_engine' keys carry the other reading"
+   },
+   "the_name_is_now_checkable": {
+    "the_recorded_read_reproduces_the_superseded_V2_record_exactly": {
+     "turnover_total_as_recorded": true,
+     "cost_drag_as_recorded": true,
+     "net_total_return_as_recorded": true,
+     "annualized_sharpe_as_recorded": true,
+     "information_ratio_as_recorded": true,
+     "note": "out/wave_sharpe/V2.json on disk was written BEFORE the read was corrected and carries the readings the recorded read produced; the reconstruction reproduces every one of them to full precision (bit-identical, not approximate)"
+    },
+    "the_recorded_read_matches_the_DELIVERED_record": {
+     "turnover_total_as_recorded == delivered turnover_total": true,
+     "cost_drag_as_recorded == delivered cost_drag": true,
+     "net_total_return_as_recorded == delivered net_total_return": true,
+     "annualized_sharpe_as_recorded == delivered annualized_sharpe": true
+    }
+   },
+   "the_delivered_record_is_not_rewritten": "out/wave_shape/V2.json is NOT in this unit's ownership and was NOT rewritten: it is the evidence the recorded read existed. The module now also names the labelled supersession BESIDE the delivered S2 record (out/wave_shape/S2_SUPERSEDED.json, written by W2) so a reader can see where the corrected reading is kept."
+  },
+  "files": ["src/mql5bots/shape/no_trade_band.py"]
+ },
+
+ "tests_this_unit_created": {
+  "path": "tests/test_no_trade_band_guard.py",
+  "written_first": true,
+  "red": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_no_trade_band_guard.py -ra -> 9 failed, 2 passed in 2.66s, 0 collection errors, every failure an ASSERTION (the module was unmodified)",
+  "green": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_no_trade_band_guard.py -ra -> 13 passed",
+  "what_the_13_pin": [
+   "the declared class is one the detector ACTUALLY holds on this ground",
+   "no frozen module-level CAUSE_CLASS literal exists",
+   "the derivation exists and agrees with the detector",
+   "a repeat of the band's own ground IS refused, on the class the guard declares",
+   "EVERY class the ground carries refuses a repeat of it",
+   "the guard does NOT fire on ground the band does not occupy (the same class, admitted elsewhere)",
+   "the class FOLLOWS the detector rather than a fixed value (a control detector carrying a class this module never pinned)",
+   "the measured failure state is reproduced from its cause: the pinned class refuses nothing there, the derived class refuses",
+   "the record reports the derived class and BOTH refusal directions it measured",
+   "the minimal demonstration reports the recorded read ABOVE the corrected one",
+   "the minimal demonstration names the live engine's own total",
+   "the recorded slots hold the recorded read and the engine's readings are named for the engine",
+   "the reconstructed recorded read reproduces the figures the superseded record carried"
+  ],
+  "mutation_checks": [
+   "RED -- the declaration frozen to a class the detector does NOT hold: 3 failed",
+   "RED -- the demonstration's 'as_recorded' read from the LIVE engine again: 1 failed",
+   "RED -- 'cost_drag_as_recorded' read from the LIVE engine again: 2 failed",
+   "RED -- the derivation removed (ground_cause_classes renamed): 7 failed",
+   "GREEN -- the unmutated module: 13 passed"
+  ]
+ },
+
+ "tests_that_asserted_the_false_claim": {
+  "file": "tests/test_no_trade_band.py",
+  "owner": "unit F2 (working in parallel on this file). NOT edited by this unit -- the re-point below was made by its owner.",
+  "why": "two tests asserted the FALSE claim F-2 exists to remove -- that the key named 'as_recorded' holds the CORRECTED reading. No honest fix of the name can leave them green; they had to be REWRITTEN at the corrected construct, never deleted and never relaxed.",
+  "outcome": "BOTH WERE RE-POINTED BY THEIR OWNER at 17:08, with coverage WIDENED and nothing deleted: tests/test_no_trade_band.py + tests/test_no_trade_band_guard.py -> 67 passed, 0 failed. The before/after of each is recorded below because the false assertion is the evidence the defect existed.",
+  "test_1": {
+   "test": "tests/test_no_trade_band.py::test_the_defect_is_demonstrated_on_a_panel_whose_ranking_never_changes",
+   "asserted_before": [
+    "demonstration['turnover_total_as_recorded'] == approx(initial_build)   [the CORRECTED reading]",
+    "demonstration['turnover_total_as_recorded'] == approx(demonstration['turnover_total_with_the_previous_weights_held'])   [the two asserted EQUAL -- the collapsed pair]",
+    "and the message 'a constant ranking must not be charged a full gross-1.0 rebuild at every rebalance' was attached to the wrong slot: the RECORDED read IS charged a rebuild per rebalance; it is the ENGINE that is not"
+   ],
+   "observed_when_this_unit_s_module_change_landed": "assert 3.0 == 1.0 +/- 1.0e-06",
+   "asserts_now": [
+    "rebalances == 3 and the_traded_notional_after_the_build_is == 0.0  [unchanged, true]",
+    "turnover_total_with_the_previous_weights_held == approx(initial_build)  [the corrected read]",
+    "turnover_total_of_the_live_engine == approx(initial_build)",
+    "turnover_total_of_the_live_engine == approx(turnover_total_with_the_previous_weights_held)",
+    "turnover_total_as_recorded == approx(rebalances * initial_build)  [the recorded read: one rebuild per rebalance]",
+    "turnover_total_as_recorded > turnover_total_of_the_live_engine  [the recorded read is the larger one]"
+   ],
+   "assertion_count": "4 -> 7, widened not relaxed"
+  },
+  "test_2": {
+   "test": "tests/test_no_trade_band.py::test_the_traded_notional_is_below_the_recorded_turnover",
+   "asserted_before": [
+    "measured['cost_drag_as_recorded'] == approx(measured['cost_drag_with_the_previous_weights_held']), commented 'and the engine charges the corrected drag' -- true of the ENGINE and false of the RECORDED read"
+   ],
+   "observed_when_this_unit_s_module_change_landed": "assert 1.0116360000000042 == 0.3966677999999998 +/- 4.0e-07",
+   "asserts_now": [
+    "the five assertions above it are unchanged and were already true (traded < defective, factor > 1, factor == defective/traded, rate*defective > corrected, rate*defective == factor*corrected)",
+    "cost_drag_of_the_live_engine == approx(cost_drag_with_the_previous_weights_held)  [the ENGINE charges the corrected drag -- the statement that W2's fix landed in the engine]",
+    "cost_drag_as_recorded > cost_drag_of_the_live_engine  [the recorded read is the larger one; the two are different quantities]"
+   ],
+   "assertion_count": "6 -> 7, widened not relaxed"
+  },
+  "no_test_was_deleted_or_relaxed": {"deleted": 0, "relaxed": 0, "in_the_two_files": "tests/test_no_trade_band.py 54 tests, tests/test_no_trade_band_guard.py 13 tests (new)"}
+ },
+
+ "what_this_unit_did_NOT_change": {
+  "w2_fix": "src/mql5bots/shape/cross_sectional.py was NOT touched. The engine still charges the traded notional (measured: s2_corrected_reading(panel)['cost_drag_of_the_live_engine'] == 0.3966677999999998 == rate * 178.8).",
+  "the_repeat_detector": "src/mql5bots/loop/repeat_detector.py was NOT touched. The guard matches on MORE values than before, never fewer.",
+  "the_delivered_records": "out/wave_shape/S2.json and out/wave_sharpe/V2.json were NOT written by this unit. S2.json was restored to its delivered state by unit F2 while this unit ran; this unit's record now names out/wave_shape/S2_SUPERSEDED.json as where the correction lives.",
+  "not_owned_not_edited": ["tests/test_no_trade_band.py", "tests/test_cross_sectional.py", "src/mql5bots/shape/cross_sectional.py"]
+ },
+
+ "footprint": {
+  "files_owned_and_touched": {
+   "src/mql5bots/shape/no_trade_band.py": "MODIFIED -- F-1: the frozen CAUSE_CLASS literal replaced by a DERIVED class (ground_cause_classes / declared_cause_class / cause_class_provenance), the repeat control built once per held class in BOTH directions, and the provenance recorded. F-2: every '*_as_recorded' slot now holds the RECORDED read and every engine reading is published under a '*_of_the_live_engine' key.",
+   "tests/test_no_trade_band_guard.py": "NEW -- 13 tests, written BEFORE the fix, RED first (9 failed / 2 passed, all assertions) then GREEN",
+   "out/wave_integrity/F3.json": "THIS RECORD"
+  },
+  "disk_checked_before_writing": "df -k /System/Volumes/Data: 4053456 KB available (~3960 MB) at the start of this unit"
+ },
+
+ "canonical_gate": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "how_run": "BACKGROUND (the foreground form is killed at this duration)",
+  "result": "3050 passed, 11 skipped, 1 xfailed in 259.15s (0:04:19)",
+  "failed": 0,
+  "errors": 0,
+  "target": "0 failed -- MET",
+  "the_two_files_this_unit_touches": {
+   "tests/test_no_trade_band_guard.py": "13 passed (NEW, written first, RED then GREEN)",
+   "tests/test_no_trade_band.py": "54 passed, 0 failed (owned by unit F2; its two re-points landed at 17:08 and this unit did not edit it)"
+  },
+  "an_earlier_run_recorded_because_it_was_the_state_when_the_module_change_landed": {
+   "result": "2 failed, 3048 passed, 11 skipped, 1 xfailed in 266.36s",
+   "the_two_failures": [
+    "tests/test_no_trade_band.py::test_the_defect_is_demonstrated_on_a_panel_whose_ranking_never_changes",
+    "tests/test_no_trade_band.py::test_the_traded_notional_is_below_the_recorded_turnover"
+   ],
+   "classification": "NOT regressions of this unit's change: both asserted the false claim F-2 exists to remove (that the key named 'as_recorded' holds the CORRECTED reading). They were re-pointed at the corrected construct by their owner, with coverage WIDENED (4 -> 7 and 6 -> 7 assertions), nothing deleted and nothing relaxed. The second run above is the final state."
+  },
+  "skips_and_the_xfail_are_pre_existing_and_unrelated": "the 11 skips are the MQL5 compile / live-capture / onnxruntime gates (env vars not set on this host) and the 1 xfail is the chassis-contract margin-sizing gap declared in Wave 0; none of them is in a file this unit touched"
+ },
+
+ "not_done": [
+  "the two tests named in tests_that_asserted_the_false_claim were RED for part of this unit's run; their owner (unit F2) re-pointed both at the corrected construct and the final gate is 0 failed. This unit did not edit that file.",
+  "out/wave_sharpe/V2.json is the DELIVERED record and was NOT regenerated, so the record on disk does not yet carry the two new keys this unit's module produces (the_minimal_demonstration.turnover_total_of_the_live_engine, and s2_corrected_reading's '*_of_the_live_engine' slots). It is the evidence the recorded read existed, and it is not in this unit's ownership.",
+  "the class the detector holds on this ground travels from cross_sectional.CAUSE_CLASS when the delivered S2 record reports no failing check; that constant is the S2 module's own declaration and is NOT this unit's to change. The provenance is recorded so the dependency is visible.",
+  "no control (zero-drift walk, reversed series) was run on any reading: this unit changed NAMES and a derivation, not a strategy, and no strategy result is claimed anywhere here",
+  "the record's own DECLARED_CHANGE prose quotes the cited failure's readings (a raw Sharpe of 0.0815 against a bar of 0.2598). Those are the DELIVERED record's own figures and were verified against out/wave_shape/S2.json as it stands; the pre-registered declaration text was NOT rewritten, because moving a declaration after the fact is its own defect."
+ ],
+
+ "no_performance_claim": "This record makes no performance claim, no superlative and no promise of a positive result. It records two naming defects, the derivation that replaces a frozen literal, the direction chosen for the second, both directions of the guard's proof, and the gate count. Nothing is promoted.",
+ "withheld": {"bots_withheld": true, "count_withheld": 14, "promoted": []}
+}

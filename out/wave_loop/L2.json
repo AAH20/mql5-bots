@@ -1,0 +1,76 @@
+{
+ "after": {
+  "deflated_sharpe_bar": 0.17229346254086703,
+  "expected_max_sharpe": 0.14517200815501977,
+  "n_trials": 8,
+  "n_trials_source": "registry.n_trials()",
+  "phi_at_bar": 0.9699999999999999,
+  "registry": "default_registry() + one extra declared candidate (id='wave_loop_probe')"
+ },
+ "artifacts": {
+  "deflator": "src/mql5bots/loop/deflator.py",
+  "depends_on": "src/mql5bots/loop/registry.py (unit L1), tools/eval_runner.py (unit L1)",
+  "record": "out/wave_loop/L2.json",
+  "tests": "tests/test_loop_deflator.py (31 tests)"
+ },
+ "bar_movement": {
+  "deflated_sharpe_bar_after": 0.17229346254086703,
+  "deflated_sharpe_bar_before": 0.16499844737783087,
+  "delta_bar": 0.007295015163036156,
+  "expected_max_sharpe_after": 0.14517200815501977,
+  "expected_max_sharpe_before": 0.13798416102845287,
+  "n_trials_after": 8,
+  "n_trials_before": 7,
+  "reading": "adding ONE candidate to the family raised the raw Sharpe needed to clear the gate. The bar moves WITHOUT anyone remembering to update it, which is the property the brief requires."
+ },
+ "before": {
+  "deflated_sharpe_bar": 0.16499844737783087,
+  "expected_max_sharpe": 0.13798416102845287,
+  "n_trials": 7,
+  "n_trials_source": "registry.n_trials()",
+  "phi_at_bar": 0.9699999999999999,
+  "registry": "default_registry() -- the 7 candidates seeded from out/wave_alpha/A1.json and A2.json"
+ },
+ "deflated_sharpe_threshold": 0.97,
+ "deliverable": "the auto-derived deflator and the kill rule, with the bar's movement measured",
+ "gate_condition_deflated": "deflated_sharpe_phi_z >= 0.97 (the wave's own gate, out/wave_alpha/A1.json)",
+ "generated_at": "2026-10-18T00:06:43.167468+00:00",
+ "iron_rules_upheld": {
+  "candidate_evaluated_under_the_gate_or_not_at_all": true,
+  "n_trials_derived_never_hand_entered": true,
+  "no_performance_claim": true,
+  "no_superlative": true,
+  "none_is_not_measured_never_zero": true,
+  "the_14_bots_stay_withheld": true
+ },
+ "kill_rule": {
+  "never_promotes": "the kill rule retires failures; it promotes nothing (a pass is left untouched).",
+  "no_quiet_edit": "Candidate is a frozen dataclass, so there is no attribute-level edit path: a failed candidate cannot be quietly re-parameterised, only explicitly re-entered under a new hypothesis.",
+  "reason_is_derived": "apply_kill_rule() derives the reason from the evaluation result's own checks/not_measured lists -- the code names what failed, no human types the reason.",
+  "reentry_is_a_new_trial": "a genuine re-entry registers a NEW declared candidate (new id, next version), so n_trials grows and the bar moves. The retired candidate is left untouched: its retirement stands as the record.",
+  "reentry_requires_a_new_hypothesis": "reenter() is refused when the hypothesis is empty, when it is IDENTICAL to the retired one, when what_changed is empty, or when the candidate is not retired.",
+  "retirement_requires_a_reason": "retire_candidate() REFUSES an empty/whitespace reason with MissingRetirementReason. Recording WHY is the explicit act; a reasonless retirement is a quiet deletion."
+ },
+ "n_trials_is_derived": {
+  "enforcement": "deflated_sharpe_probability / deflation_bar take a registry and read its n_trials(); a hand-entered n_trials that DISAGREES with the registry raises ValueError rather than silently overriding the derived number.",
+  "rule": "n_trials = registry.n_trials() -- the number of declared candidates. It is never typed.",
+  "source": "registry.n_trials()"
+ },
+ "nuisance_parameters": {
+  "note": "held FIXED across before/after so the only thing that moves is n_trials; that is what isolates the deflation. A1's own measured n_trials was 8.0 (its 8-trial family); the registry derives the PROGRAMME-wide search family, which is the count this deflator uses.",
+  "raw_kurtosis": 12.25936299080604,
+  "sample_length": 5438.0,
+  "skew": -0.2729400310846381,
+  "source": "out/wave_alpha/A1.json :: gate_evidence.deflated_sharpe_inputs",
+  "trial_sharpe_variance": 0.009900264662162655
+ },
+ "reproduce": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_loop_deflator.py -ra",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest"
+ },
+ "unit": "L2",
+ "verdict_one_line": "n_trials is derived from the registry (never hand-entered) and fed to signalterm's deflated Sharpe automatically; registering ONE extra candidate raised the raw-Sharpe bar required to clear the gate from 0.1649984474 (n_trials=7) to 0.1722934625 (n_trials=8), a rise of 0.0072950152. The deflation is live and the movement is measured, not asserted.",
+ "wave": "WAVE_LOOP",
+ "what_is_the_bar": "the RAW annualized Sharpe a candidate must reach for the gate's deflated-Sharpe condition Phi(z) >= 0.97 to hold at the current n_trials, holding the measured nuisance parameters fixed. It is obtained by inverting signalterm's own deflated_sharpe_probability (monotonic in the raw Sharpe); it is a measurement, not an invented constant.",
+ "what_this_does_NOT_do": "It does not create alpha and it does not certify one. It is a falsification mechanism: it deflates a family's significance automatically and retires failures with their reasons. No promotion path exists in this module, and no candidate here passed the gate."
+}

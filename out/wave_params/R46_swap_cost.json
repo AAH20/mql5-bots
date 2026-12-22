@@ -1,0 +1,809 @@
+{
+  "assumption_disclosure": {
+    "not_an_assumption": "no swap rate was invented and presented as the venue's",
+    "what_is_an_assumption": [
+      "the 0.8 / 1.1 / 1.4 bps-per-night levels are a DECLARED MODEL, not a measurement: a 2.9% / 4.0% / 5.1% annualised rate differential charged against the position on every night held. Zero is included so the un-costed baseline is always visible",
+      "the Wednesday triple weights three nights into one rollover; the venue's own logs are consistent with it but do not prove it, so `wed1` is carried alongside",
+      "applying the EURUSD measured rate to GBPUSD and USDCHF is EXTRAPOLATION: neither appears in any archived report holding a position overnight, so their venue rate is NOT MEASURED",
+      "the venue figure is MetaQuotes-Demo over 2017-2024, a demo feed: it is what that venue booked, not what a live prime broker or a 1999-2012 account would have charged, and it is not an interest-rate differential at all (the demo schedule charges BOTH sides, at ~0.07-0.09 bps/night, far below any real differential)",
+      "financing is charged on the entry notional, the same base the bps metric uses, so it is additive to gross bps by construction"
+    ],
+    "what_is_measured": [
+      "the trade set, its entry/exit times, lots and notionals (the R17 cells, unmodified)",
+      "the nights held per trade (counted from the position's own open/close timestamps)",
+      "the venue's booked swap in bps per night for EURUSD (its own tester deal logs, 617 closed overnight positions)"
+    ]
+  },
+  "break_even": {
+    "primary_wed3": {
+      "nights_convention": "wed3",
+      "per_instrument": {
+        "EURUSD": {
+          "break_even_annualised_pct": 5.769632853837181,
+          "break_even_bps_per_night": 1.5807213298184057,
+          "net_before_financing_bps": 27.488073437668326,
+          "nights_notional_weighted_mean": 17.389575834233966
+        },
+        "GBPUSD": {
+          "break_even_annualised_pct": 2.840065909619075,
+          "break_even_bps_per_night": 0.7781002492107054,
+          "net_before_financing_bps": 14.101216003824192,
+          "nights_notional_weighted_mean": 18.122621112290194
+        },
+        "USDCHF": {
+          "break_even_annualised_pct": 7.2226138916274,
+          "break_even_bps_per_night": 1.9787983264732603,
+          "net_before_financing_bps": 11.298450009892864,
+          "nights_notional_weighted_mean": 5.709753166220672
+        }
+      },
+      "pooled_break_even_annualised_pct": 5.913560490488266,
+      "pooled_break_even_bps_per_night": 1.6201535590378813,
+      "pooled_net_before_financing_bps": 13.374548462444357,
+      "pooled_nights_notional_weighted_mean": 8.255111614473602
+    },
+    "wed1_variant": {
+      "nights_convention": "wed1",
+      "per_instrument": {
+        "EURUSD": {
+          "break_even_annualised_pct": 8.07673245614654,
+          "break_even_bps_per_night": 2.212803412642888,
+          "net_before_financing_bps": 27.488073437668326,
+          "nights_notional_weighted_mean": 12.422284456276042
+        },
+        "GBPUSD": {
+          "break_even_annualised_pct": 3.9803494149073164,
+          "break_even_bps_per_night": 1.0905066890157031,
+          "net_before_financing_bps": 14.101216003824192,
+          "nights_notional_weighted_mean": 12.930884464864695
+        },
+        "USDCHF": {
+          "break_even_annualised_pct": 10.132184138397843,
+          "break_even_bps_per_night": 2.7759408598350253,
+          "net_before_financing_bps": 11.298450009892864,
+          "nights_notional_weighted_mean": 4.0701335440425535
+        }
+      },
+      "pooled_break_even_annualised_pct": 8.289923815629066,
+      "pooled_break_even_bps_per_night": 2.271212004281936,
+      "pooled_net_before_financing_bps": 13.374548462444357,
+      "pooled_nights_notional_weighted_mean": 5.888727444742809
+    }
+  },
+  "caveats": {
+    "carried_trades": "year-boundary 'end of test' marks are financed for the nights they actually held, like any other trade; they are not special-cased",
+    "demo_feed": "the venue measurement is a demo server's schedule and cannot stand in for a live broker or for the 1999-2012 rate regime",
+    "nights_convention_is_a_convention": "the venue's own charges do NOT identify it: a through-origin fit of the EURUSD swaps over 3+ nights gives R2 0.982 under weekday+Wednesday-triple, 0.982 under weekday-only and 0.982 under plain calendar-day counting -- indistinguishable, because all three counts are near-collinear with elapsed time. Wednesday triple is the MT5 convention and is used; dropping it (wed1) moves the pooled break-even from 1.62 to 2.27 bps/night and changes no verdict",
+    "no_intraday_offset": "the model charges every night against the position in both directions. That matches THIS venue, whose own schedule was measured to charge both sides (EURUSD long 0.068, short 0.091 bps/night); a live prime broker would credit the carry-receiving side instead, so the net figures here are the conservative case",
+    "selection": "the three cells were selected on this history by R17, so the gross level is selection-inflated; financing is a proportional cost and does not interact with that selection in either direction",
+    "single_currency_of_account": "financing is charged in account currency on notional; no conversion cost is added"
+  },
+  "effect_on_family_trial_count": 5,
+  "effect_on_family_trial_count_note": "adds five cost scenarios to the family. They are sensitivity levels of one estimator, not five strategies, but a reader who reports the best of them must count them as five",
+  "falsification_criterion": "the hypothesis fails if the net stays above half of 13.375 bps at the declared model mid (1.1 bps/night)",
+  "gate_baseline_reproduction": {
+    "passed": true,
+    "per_instrument": {
+      "EURUSD": {
+        "measured_bps": 27.666073437668327,
+        "measured_trades": 561,
+        "ok": true,
+        "recorded_bps": 27.666073437672043,
+        "recorded_trades": 561
+      },
+      "GBPUSD": {
+        "measured_bps": 14.279216003824192,
+        "measured_trades": 543,
+        "ok": true,
+        "recorded_bps": 14.279216003840581,
+        "recorded_trades": 543
+      },
+      "USDCHF": {
+        "measured_bps": 11.476450009892865,
+        "measured_trades": 1731,
+        "ok": true,
+        "recorded_bps": 11.476450009900928,
+        "recorded_trades": 1731
+      }
+    },
+    "pooled_gross_bps": 13.552548462444358,
+    "pooled_net_bps": 13.374548462444357,
+    "r27_gross_reproduced": true,
+    "r27_net_reproduced": true,
+    "r27_recorded_gross_bps": 13.552548462452808,
+    "r27_recorded_net_bps": 13.37454846245281,
+    "r27_recorded_trades": 2835,
+    "trades_reproduced": true
+  },
+  "hypothesis_pre_registered": true,
+  "instrument_survival": {
+    "EURUSD": {
+      "break_even_bps_per_night": 1.5807213298184057,
+      "net_at_model_low": 13.576412770281154,
+      "survives_model_low": true,
+      "survives_model_mid": true,
+      "survives_venue": true
+    },
+    "GBPUSD": {
+      "break_even_bps_per_night": 0.7781002492107054,
+      "net_at_model_low": -0.3968808860079811,
+      "survives_model_low": false,
+      "survives_model_mid": false,
+      "survives_venue": true
+    },
+    "USDCHF": {
+      "break_even_bps_per_night": 1.9787983264732603,
+      "net_at_model_low": 6.730647476916331,
+      "survives_model_low": true,
+      "survives_model_mid": true,
+      "survives_venue": true
+    }
+  },
+  "levels_killing_the_edge": [],
+  "levels_surviving": [
+    "model_zero",
+    "model_low",
+    "model_mid",
+    "model_high",
+    "venue_observed"
+  ],
+  "nights": {
+    "per_instrument": {
+      "EURUSD": {
+        "gross_bps": 27.666073437668327,
+        "gross_usd": 6493.692142856289,
+        "nights_max": 22,
+        "nights_mean": 17.939393939393938,
+        "nights_median": 20,
+        "nights_notional_weighted_mean": 17.389575834233966,
+        "nights_p90": 21,
+        "nights_total": 10064,
+        "share_of_trades_carrying": 0.9964349376114082,
+        "trades": 561,
+        "trades_with_at_least_one_night": 559,
+        "turnover_usd": 2347167.97
+      },
+      "GBPUSD": {
+        "gross_bps": 14.279216003824192,
+        "gross_usd": 3050.0935714250845,
+        "nights_max": 95,
+        "nights_mean": 18.40515653775322,
+        "nights_median": 20,
+        "nights_notional_weighted_mean": 18.122621112290194,
+        "nights_p90": 21,
+        "nights_total": 9994,
+        "share_of_trades_carrying": 0.996316758747698,
+        "trades": 543,
+        "trades_with_at_least_one_night": 541,
+        "turnover_usd": 2136037.139999999
+      },
+      "USDCHF": {
+        "gross_bps": 11.476450009892865,
+        "gross_usd": 19170.18142855792,
+        "nights_max": 21,
+        "nights_mean": 5.58001155401502,
+        "nights_median": 2,
+        "nights_notional_weighted_mean": 5.709753166220672,
+        "nights_p90": 20,
+        "nights_total": 9659,
+        "share_of_trades_carrying": 0.7169266320046216,
+        "trades": 1731,
+        "trades_with_at_least_one_night": 1241,
+        "turnover_usd": 16703929.709999999
+      }
+    },
+    "per_instrument_wed1_variant": {
+      "EURUSD": {
+        "gross_bps": 27.666073437668327,
+        "gross_usd": 6493.692142856289,
+        "nights_max": 16,
+        "nights_mean": 12.81283422459893,
+        "nights_median": 14,
+        "nights_notional_weighted_mean": 12.422284456276042,
+        "nights_p90": 15,
+        "nights_total": 7188,
+        "share_of_trades_carrying": 0.9964349376114082,
+        "trades": 561,
+        "trades_with_at_least_one_night": 559,
+        "turnover_usd": 2347167.97
+      },
+      "GBPUSD": {
+        "gross_bps": 14.279216003824192,
+        "gross_usd": 3050.0935714250845,
+        "nights_max": 67,
+        "nights_mean": 13.14548802946593,
+        "nights_median": 14,
+        "nights_notional_weighted_mean": 12.930884464864695,
+        "nights_p90": 15,
+        "nights_total": 7138,
+        "share_of_trades_carrying": 0.996316758747698,
+        "trades": 543,
+        "trades_with_at_least_one_night": 541,
+        "turnover_usd": 2136037.139999999
+      },
+      "USDCHF": {
+        "gross_bps": 11.476450009892865,
+        "gross_usd": 19170.18142855792,
+        "nights_max": 15,
+        "nights_mean": 3.97631426920855,
+        "nights_median": 1,
+        "nights_notional_weighted_mean": 4.0701335440425535,
+        "nights_p90": 14,
+        "nights_total": 6883,
+        "share_of_trades_carrying": 0.7169266320046216,
+        "trades": 1731,
+        "trades_with_at_least_one_night": 1241,
+        "turnover_usd": 16703929.709999999
+      }
+    },
+    "pooled": {
+      "gross_bps": 13.552548462444358,
+      "gross_usd": 28713.967142839258,
+      "nights_max": 95,
+      "nights_mean": 10.482186948853615,
+      "nights_median": 9,
+      "nights_notional_weighted_mean": 8.255111614473602,
+      "nights_p90": 21,
+      "nights_total": 29717,
+      "share_of_trades_carrying": 0.8257495590828924,
+      "trades": 2835,
+      "trades_with_at_least_one_night": 2341,
+      "turnover_usd": 21187134.82000002
+    },
+    "pooled_wed1_variant": {
+      "gross_bps": 13.552548462444358,
+      "gross_usd": 28713.967142839258,
+      "nights_max": 67,
+      "nights_mean": 7.481128747795414,
+      "nights_median": 7,
+      "nights_notional_weighted_mean": 5.888727444742809,
+      "nights_p90": 15,
+      "nights_total": 21209,
+      "share_of_trades_carrying": 0.8257495590828924,
+      "trades": 2835,
+      "trades_with_at_least_one_night": 2341,
+      "turnover_usd": 21187134.82000002
+    }
+  },
+  "nights_definition": {
+    "night": "a server-date boundary (00:00 server wall-clock) crossed while the position is open; the .hcc timeline is already server wall-clock, so no offset conversion",
+    "no_double_count": "an entry and its exit inside one server day cross no boundary and are charged nothing, which is why zero is a real level and not a placeholder",
+    "wed1_variant": "the same count with no triple, reported beside every total",
+    "weekday_weighting": "Mon/Tue/Thu/Fri = 1; Wednesday = 3 (triple rollover covers the weekend); Saturday/Sunday = 0"
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0. Fields that are NOT MEASURED say so; the declared model levels carry an explicit ASSUMPTION label",
+  "overnight_component_cross_check": {
+    "break_even_bps_per_night_for_the_overnight_component_alone": 0.6736908853372695,
+    "financing_over_overnight_pnl_at_model_mid": 1.632796322380565,
+    "financing_over_overnight_pnl_at_venue": 0.11773072070471644,
+    "financing_usd_at_model_mid": 19239.237900300035,
+    "overnight_bps": 5.561393452112697,
+    "overnight_pnl_usd": 11782.999285697704,
+    "overnight_share_of_gross": 0.4103577616803176,
+    "reading": "at the model mid the nights cost 19239 USD against the 11783 USD R40 attributes to overnight holding (1.63x of it); the overnight component on its own stops paying at 0.67 bps/night, 2.40x below the book's pooled break-even, because it is only 41.0% of the gross",
+    "status": "MEASURED (R40 carry_attribution, reused not re-derived)"
+  },
+  "pre_registered_hypothesis": "financing is the largest unmodelled cost in the programme and will consume a large share of the 13.375 net bps, because 82.6% of trades carry overnight for a median ~212 hours",
+  "provenance": {
+    "bars": "tools/portable_replication.py h1_bars(symbol) over the MT5 .hcc M1 history",
+    "cells": "out/wave_params/R17_family_transfer.json best cells, reused not re-selected",
+    "engine": "tools/entry_controls.py run() -- unmodified; cost_bps_round_trip=0.0 in the run and the 0.178 bps venue spread deducted afterwards, exactly as R27 does",
+    "plumbing": "tools/portfast.py (pf) -- unmodified",
+    "sizing": "tools/portable_replication.py make_sizing(symbol)",
+    "swap_measurement": "MT5 Strategy Tester Reports (Deals table, Swap column) under /Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5"
+  },
+  "purpose": "price the rollover on the 41.0% of gross P&L that R40 attributes to holding overnight, which the engine has never charged",
+  "question": "what does overnight FINANCING cost the book on the identical trade set, and what survives it?",
+  "sensitivity": {
+    "model_high": {
+      "annualised_rate_pct": 5.109999999999999,
+      "financing_bps": 11.557156260263,
+      "financing_usd": 24486.30278219994,
+      "gross_bps": 13.552548462444358,
+      "label": "model_high",
+      "net_bps": 1.8173922021813578,
+      "net_usd": 3850.5333608433175,
+      "note": "ASSUMPTION ~5.1%/yr of notional charged per night",
+      "per_instrument": {
+        "EURUSD": {
+          "effective_rate_bps_per_night": 1.3999999999999997,
+          "financing_bps": 24.345406167927546,
+          "financing_usd": 5714.275757399999,
+          "gross_bps": 27.666073437668327,
+          "net_bps": 3.1426672697407803,
+          "net_usd": 737.6367955902906,
+          "share_of_net_surviving": 0.11432839325269777
+        },
+        "GBPUSD": {
+          "effective_rate_bps_per_night": 1.4000000000000017,
+          "financing_bps": 25.371669557206303,
+          "financing_usd": 5419.4828478,
+          "gross_bps": 14.279216003824192,
+          "net_bps": -11.270453553382112,
+          "net_usd": -2407.4107374669156,
+          "share_of_net_surviving": -0.7992540182581142
+        },
+        "USDCHF": {
+          "effective_rate_bps_per_night": 1.3999999999999995,
+          "financing_bps": 7.993654432708938,
+          "financing_usd": 13352.544177000003,
+          "gross_bps": 11.476450009892865,
+          "net_bps": 3.304795577183926,
+          "net_usd": 5520.307302719917,
+          "share_of_net_surviving": 0.29249990700408146
+        }
+      },
+      "rate_bps_per_night": 1.4,
+      "rate_source": "DECLARED MODEL -- ASSUMPTION",
+      "share_of_gross_consumed": 0.852766274349742,
+      "share_of_net_surviving": 0.13588437824907382
+    },
+    "model_low": {
+      "annualised_rate_pct": 2.92,
+      "financing_bps": 6.604089291578857,
+      "financing_usd": 13992.173018399966,
+      "gross_bps": 13.552548462444358,
+      "label": "model_low",
+      "net_bps": 6.7704591708655,
+      "net_usd": 14344.66312464329,
+      "note": "ASSUMPTION ~2.9%/yr of notional charged per night",
+      "per_instrument": {
+        "EURUSD": {
+          "effective_rate_bps_per_night": 0.7999999999999999,
+          "financing_bps": 13.911660667387173,
+          "financing_usd": 3265.3004327999997,
+          "gross_bps": 27.666073437668327,
+          "net_bps": 13.576412770281154,
+          "net_usd": 3186.6121201902897,
+          "share_of_net_surviving": 0.49390193900154145
+        },
+        "GBPUSD": {
+          "effective_rate_bps_per_night": 0.8000000000000009,
+          "financing_bps": 14.498096889832173,
+          "financing_usd": 3096.8473415999997,
+          "gross_bps": 14.279216003824192,
+          "net_bps": -0.3968808860079811,
+          "net_usd": -84.7752312669154,
+          "share_of_net_surviving": -0.028145153290350892
+        },
+        "USDCHF": {
+          "effective_rate_bps_per_night": 0.7999999999999993,
+          "financing_bps": 4.5678025329765335,
+          "financing_usd": 7630.025243999997,
+          "gross_bps": 11.476450009892865,
+          "net_bps": 6.730647476916331,
+          "net_usd": 11242.826235719924,
+          "share_of_net_surviving": 0.5957142325737611
+        }
+      },
+      "rate_bps_per_night": 0.8,
+      "rate_source": "DECLARED MODEL -- ASSUMPTION",
+      "share_of_gross_consumed": 0.4872950139141383,
+      "share_of_net_surviving": 0.5062196447137565
+    },
+    "model_mid": {
+      "annualised_rate_pct": 4.015000000000001,
+      "financing_bps": 9.080622775920967,
+      "financing_usd": 19239.237900300035,
+      "gross_bps": 13.552548462444358,
+      "label": "model_mid",
+      "net_bps": 4.293925686523391,
+      "net_usd": 9097.59824274322,
+      "note": "ASSUMPTION ~4.0%/yr of notional charged per night",
+      "per_instrument": {
+        "EURUSD": {
+          "effective_rate_bps_per_night": 1.1000000000000016,
+          "financing_bps": 19.12853341765739,
+          "financing_usd": 4489.788095100006,
+          "gross_bps": 27.666073437668327,
+          "net_bps": 8.359540020010936,
+          "net_usd": 1962.1244578902833,
+          "share_of_net_surviving": 0.3041151661271185
+        },
+        "GBPUSD": {
+          "effective_rate_bps_per_night": 1.1000000000000019,
+          "financing_bps": 19.934883223519247,
+          "financing_usd": 4258.165094700002,
+          "gross_bps": 14.279216003824192,
+          "net_bps": -5.833667219695055,
+          "net_usd": -1246.0929843669173,
+          "share_of_net_surviving": -0.41369958577423316
+        },
+        "USDCHF": {
+          "effective_rate_bps_per_night": 1.0999999999999983,
+          "financing_bps": 6.280728482842729,
+          "financing_usd": 10491.28471049999,
+          "gross_bps": 11.476450009892865,
+          "net_bps": 5.017721527050135,
+          "net_usd": 8381.566769219931,
+          "share_of_net_surviving": 0.44410706978892184
+        }
+      },
+      "rate_bps_per_night": 1.1,
+      "rate_source": "DECLARED MODEL -- ASSUMPTION",
+      "share_of_gross_consumed": 0.670030644131943,
+      "share_of_net_surviving": 0.32105201148141227
+    },
+    "model_zero": {
+      "annualised_rate_pct": 0.0,
+      "financing_bps": 0.0,
+      "financing_usd": 0.0,
+      "gross_bps": 13.552548462444358,
+      "label": "model_zero",
+      "net_bps": 13.374548462444357,
+      "net_usd": 28336.836143043256,
+      "note": "no financing: the engine as it stands",
+      "per_instrument": {
+        "EURUSD": {
+          "effective_rate_bps_per_night": 0.0,
+          "financing_bps": 0.0,
+          "financing_usd": 0.0,
+          "gross_bps": 27.666073437668327,
+          "net_bps": 27.488073437668326,
+          "net_usd": 6451.912552990289,
+          "share_of_net_surviving": 1.0
+        },
+        "GBPUSD": {
+          "effective_rate_bps_per_night": 0.0,
+          "financing_bps": 0.0,
+          "financing_usd": 0.0,
+          "gross_bps": 14.279216003824192,
+          "net_bps": 14.101216003824192,
+          "net_usd": 3012.0721103330843,
+          "share_of_net_surviving": 1.0
+        },
+        "USDCHF": {
+          "effective_rate_bps_per_night": 0.0,
+          "financing_bps": 0.0,
+          "financing_usd": 0.0,
+          "gross_bps": 11.476450009892865,
+          "net_bps": 11.298450009892864,
+          "net_usd": 18872.85147971992,
+          "share_of_net_surviving": 1.0
+        }
+      },
+      "rate_bps_per_night": 0.0,
+      "rate_source": "DECLARED MODEL -- ASSUMPTION",
+      "share_of_gross_consumed": 0.0,
+      "share_of_net_surviving": 1.0
+    },
+    "venue_observed": {
+      "annualised_rate_pct": 0.2894965141397865,
+      "financing_bps": 0.6547468592397186,
+      "financing_usd": 1387.2209979683496,
+      "gross_bps": 13.552548462444358,
+      "label": "venue_observed",
+      "net_bps": 12.719801603204639,
+      "net_usd": 26949.615145074906,
+      "note": "side-specific EURUSD rates applied to EURUSD trades; the average of the two EURUSD sides applied to GBPUSD and USDCHF, whose venue rate is NOT MEASURED",
+      "per_instrument": {
+        "EURUSD": {
+          "effective_rate_bps_per_night": 0.07957455152003902,
+          "financing_bps": 1.3837676981328761,
+          "financing_usd": 324.7935218978116,
+          "gross_bps": 27.666073437668327,
+          "net_bps": 26.10430573953545,
+          "net_usd": 6127.119031092478,
+          "share_of_net_surviving": 0.9496593422136079
+        },
+        "GBPUSD": {
+          "effective_rate_bps_per_night": 0.07923483513707576,
+          "financing_bps": 1.435942896084002,
+          "financing_usd": 306.72273569545877,
+          "gross_bps": 14.279216003824192,
+          "net_bps": 12.66527310774019,
+          "net_usd": 2705.3493746376257,
+          "share_of_net_surviving": 0.8981688603525696
+        },
+        "USDCHF": {
+          "effective_rate_bps_per_night": 0.07923483513707553,
+          "financing_bps": 0.45241135079889,
+          "financing_usd": 755.7047403750811,
+          "gross_bps": 11.476450009892865,
+          "net_bps": 10.846038659093974,
+          "net_usd": 18117.14673934484,
+          "share_of_net_surviving": 0.9599581048371448
+        }
+      },
+      "rate_bps_per_night": 0.07931411346295521,
+      "rate_source": "MEASURED on EURUSD (both sides, pooled over the venue's own booked swap); EURUSD-proxy ASSUMPTION for GBPUSD/USDCHF",
+      "share_of_gross_consumed": 0.04831171502939806,
+      "share_of_net_surviving": 0.9510453110938105,
+      "symbols_using_the_eurusd_proxy": [
+        "GBPUSD",
+        "USDCHF"
+      ]
+    }
+  },
+  "swap_data_status": {
+    "rate_table": "SWAP_DATA NOT AVAILABLE",
+    "rate_table_detail": "no symbol specification file yields swap_long/swap_short: the record region of symbols-*.dat is a high-entropy container (8.00 bits/byte) with no symbol name in any encoding, and the only 'swap' strings anywhere under the terminal are the MQL5 API headers (MQL5/Include/Trade/SymbolInfo.mqh, MQL5/Scripts/Examples/SymbolInfo/*.mq5), which carry field NAMES and no rates",
+    "venue_charges": "MEASURED",
+    "venue_charges_scope": "EURUSD only (both sides). GBPUSD: NOT MEASURED. USDCHF: NOT MEASURED"
+  },
+  "swap_rate_table": {
+    "candidate_files": [
+      {
+        "bytes": 4870144,
+        "path": "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/bases/Default/symbols/symbols-0.dat",
+        "plaintext_symbol_names": {
+          "EURUSD": false,
+          "GBPUSD": false,
+          "USDCHF": false
+        },
+        "readable": true,
+        "record_region_entropy_bits_per_byte": 7.999,
+        "swap_fields_parsed": 0,
+        "symbols_parsed": 0
+      },
+      {
+        "bytes": 5521408,
+        "path": "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/bases/MetaQuotes-Demo/symbols/symbols-10013122864.dat",
+        "plaintext_symbol_names": {
+          "EURUSD": false,
+          "GBPUSD": false,
+          "USDCHF": false
+        },
+        "readable": true,
+        "record_region_entropy_bits_per_byte": 7.9989,
+        "swap_fields_parsed": 0,
+        "symbols_parsed": 0
+      }
+    ],
+    "fallback": "venue_observed charges (below) for the symbols the venue has actually traded; declared model otherwise",
+    "reason": "no symbol specification file yields swap_long/swap_short: the record region of symbols-*.dat is a high-entropy container (8.00 bits/byte) with no symbol name in any encoding, and the only 'swap' strings anywhere under the terminal are the MQL5 API headers (MQL5/Include/Trade/SymbolInfo.mqh, MQL5/Scripts/Examples/SymbolInfo/*.mq5), which carry field NAMES and no rates",
+    "searched_root": "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/bases",
+    "status": "SWAP_DATA NOT AVAILABLE"
+  },
+  "thresholds": {
+    "gross_bps_at_baseline": 13.552548462444358,
+    "half_of_net_bps": 6.687274231222179,
+    "net_bps_at_baseline": 13.374548462444357,
+    "zero_bps": 0.0
+  },
+  "trials_in_this_test": 5,
+  "trials_note": "five financing levels (zero, three declared model levels, one venue-measured) priced on ONE fixed trade set; no parameter was searched, no trade was added or dropped, and the levels were declared before the run",
+  "unit": "R46",
+  "venue_observed_charges": {
+    "convention_check": {
+      "EURUSD": {
+        "through_origin_fit": {
+          "cal": {
+            "implied_bps_per_night": 0.05574924393528011,
+            "n_pairs": 297,
+            "r2_through_origin": 0.9821313221460398
+          },
+          "wed1": {
+            "implied_bps_per_night": 0.10049641346489616,
+            "n_pairs": 58,
+            "r2_through_origin": 0.9822165831756747
+          },
+          "wed3": {
+            "implied_bps_per_night": 0.07168019677937629,
+            "n_pairs": 169,
+            "r2_through_origin": 0.982346899841812
+          }
+        },
+        "wed1_bps_per_night": 0.10579061000003649,
+        "wed1_rate_sd_across_trades": 0.06133371184427752,
+        "wed3_bps_per_night": 0.07588469750835788,
+        "wed3_rate_sd_across_trades": 0.0684328507314455
+      },
+      "US500": {
+        "through_origin_fit": {
+          "cal": {
+            "implied_bps_per_night": 0.4306046690758381,
+            "n_pairs": 130,
+            "r2_through_origin": 0.818144161834584
+          },
+          "wed1": {
+            "status": "NOT MEASURED -- fewer than 10 pairs over 3 nights"
+          },
+          "wed3": {
+            "implied_bps_per_night": 0.28315488199422456,
+            "n_pairs": 67,
+            "r2_through_origin": 0.7343388208727459
+          }
+        },
+        "wed1_bps_per_night": 0.8895368485431906,
+        "wed1_rate_sd_across_trades": 0.5489947477188656,
+        "wed3_bps_per_night": 0.6417663108211147,
+        "wed3_rate_sd_across_trades": 0.6044383725945807
+      },
+      "XAUUSD": {
+        "through_origin_fit": {
+          "cal": {
+            "implied_bps_per_night": 0.3332209611837735,
+            "n_pairs": 37,
+            "r2_through_origin": 0.716317424946221
+          },
+          "wed1": {
+            "status": "NOT MEASURED -- fewer than 10 pairs over 3 nights"
+          },
+          "wed3": {
+            "implied_bps_per_night": 0.4330187051223487,
+            "n_pairs": 20,
+            "r2_through_origin": 0.724360159106237
+          }
+        },
+        "wed1_bps_per_night": 0.6850847900884005,
+        "wed1_rate_sd_across_trades": 0.4453279694534276,
+        "wed3_bps_per_night": 0.4820967041362818,
+        "wed3_rate_sd_across_trades": 0.42999183534900653
+      }
+    },
+    "pairs_with_swap": 968,
+    "rates": {
+      "EURUSD/buy": {
+        "bps_per_night_median": 0.07125744649244553,
+        "bps_per_night_pooled": 0.0679994294539138,
+        "by_year": {
+          "2017": {
+            "bps_per_night": 0.07444610486136988,
+            "n": 52
+          },
+          "2019": {
+            "bps_per_night": 0.0656044752759493,
+            "n": 60
+          },
+          "2021": {
+            "bps_per_night": 0.06770987949551704,
+            "n": 63
+          },
+          "2024": {
+            "bps_per_night": 0.07010815928411367,
+            "n": 121
+          }
+        },
+        "n": 304,
+        "nights_per_pair_median": 1.0,
+        "notional_nights": 23931746.35999998,
+        "side": "buy",
+        "sum_bps": 225.14611092190856,
+        "sum_nights": 3311,
+        "symbol": "EURUSD"
+      },
+      "EURUSD/sell": {
+        "bps_per_night_median": 0.09067991802535409,
+        "bps_per_night_pooled": 0.09047024082023754,
+        "by_year": {
+          "2017": {
+            "bps_per_night": 0.0844693739188928,
+            "n": 56
+          },
+          "2019": {
+            "bps_per_night": 0.09412776508085575,
+            "n": 85
+          },
+          "2021": {
+            "bps_per_night": 0.08240529516909223,
+            "n": 59
+          },
+          "2024": {
+            "bps_per_night": 0.09447346072685721,
+            "n": 104
+          }
+        },
+        "n": 313,
+        "nights_per_pair_median": 1,
+        "notional_nights": 13356342.709999992,
+        "side": "sell",
+        "sum_bps": 161.94173106822518,
+        "sum_nights": 1790,
+        "symbol": "EURUSD"
+      },
+      "US500/buy": {
+        "bps_per_night_median": 0.7405814759072123,
+        "bps_per_night_pooled": 0.7076587858188843,
+        "by_year": {
+          "2021": {
+            "bps_per_night": 0.7670493437308352,
+            "n": 119
+          },
+          "2024": {
+            "bps_per_night": 0.613433381439346,
+            "n": 64
+          }
+        },
+        "n": 183,
+        "nights_per_pair_median": 1,
+        "notional_nights": 1239644.0500000007,
+        "side": "buy",
+        "sum_bps": 190.36021338527988,
+        "sum_nights": 269,
+        "symbol": "US500"
+      },
+      "US500/sell": {
+        "bps_per_night_median": 0.5024144880879458,
+        "bps_per_night_pooled": 0.5368842056471514,
+        "by_year": {
+          "2021": {
+            "bps_per_night": 0.5960453978159842,
+            "n": 15
+          },
+          "2024": {
+            "bps_per_night": 0.5275642918123352,
+            "n": 84
+          }
+        },
+        "n": 99,
+        "nights_per_pair_median": 1,
+        "notional_nights": 881117.8799999997,
+        "side": "sell",
+        "sum_bps": 90.7334307543686,
+        "sum_nights": 169,
+        "symbol": "US500"
+      },
+      "XAUUSD/buy": {
+        "bps_per_night_median": 0.6996245041079245,
+        "bps_per_night_pooled": 0.6750070136718701,
+        "by_year": {
+          "2022": {
+            "bps_per_night": 0.6750070136718701,
+            "n": 36
+          }
+        },
+        "n": 36,
+        "nights_per_pair_median": 1.0,
+        "notional_nights": 592236.9,
+        "side": "buy",
+        "sum_bps": 50.62552602539026,
+        "sum_nights": 75,
+        "symbol": "XAUUSD"
+      },
+      "XAUUSD/sell": {
+        "bps_per_night_median": 0.25231003857540146,
+        "bps_per_night_pooled": 0.24095881721679652,
+        "by_year": {
+          "2022": {
+            "bps_per_night": 0.24095881721679652,
+            "n": 33
+          }
+        },
+        "n": 33,
+        "nights_per_pair_median": 2,
+        "notional_nights": 475586.42,
+        "side": "sell",
+        "sum_bps": 14.457529033007791,
+        "sum_nights": 60,
+        "symbol": "XAUUSD"
+      }
+    },
+    "report_names": [
+      "AAH20_T2.htm",
+      "FadeR.htm",
+      "Filt.htm",
+      "G1Fade.htm",
+      "G4R_BASE_2019.htm",
+      "G4R_BASE_2020.htm",
+      "G4R_BASE_2021.htm",
+      "G4R_BASE_2022.htm",
+      "G4R_BASE_2023.htm",
+      "G4R_BASE_2024.htm",
+      "G4R_FIX_2019.htm",
+      "G4R_FIX_2020.htm",
+      "G4R_FIX_2021.htm",
+      "G4R_FIX_2022.htm",
+      "G4R_FIX_2023.htm",
+      "G4R_FIX_2024.htm",
+      "H4_FadeExtreme_US500_fixed.htm",
+      "K3Fade.htm",
+      "K4R.htm",
+      "Multi.htm",
+      "Probe.htm",
+      "SpecR.htm",
+      "U1probe.htm",
+      "Y1_y1_probe_2017.htm"
+    ],
+    "reports_scanned": 34,
+    "reports_with_deals": 24,
+    "source": "MT5 Strategy Tester Reports (Deals table, Swap column) under /Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5",
+    "status": "MEASURED",
+    "what_this_is": "the venue's REALISED swap charge per night of notional, booked on the closing deal of a position whose open time is in the same report",
+    "what_this_is_not": "not the swap RATE TABLE (unreadable, see swap_rate_table) and not this book's instruments: GBPUSD and USDCHF have no closed overnight deal in any archived report, so their venue rate is NOT MEASURED",
+    "window": "2017-2024 (the years the archived reports cover); the per-side rate is stable across those years, see rates[*].by_year"
+  },
+  "verdict": "POOLED, THE EDGE SURVIVES FINANCING AT EVERY LEVEL TESTED -- but NOT on every leg. The book holds a notional-weighted 8.26 nights per round trip (median 9, p90 21, max 95) and earns 13.553 gross / 13.375 net bps for them. Declared model mid (1.1 bps/night, ~4.0%/yr) costs 9.081 bps and leaves 4.294 net (32.1% of the spread-net figure); model high (1.4) leaves 1.817 (13.6%); the venue's own booked swap, 0.079 bps/night, costs 0.655 bps and leaves 12.720 (95.1%). The pooled break-even is 1.62 bps per night (5.9% annualised) = 1.5x the model mid and 20x the venue's charge. Split by instrument the answer is not one answer: USDCHF breaks even at 1.98 bps/night over 5.7 nights, EURUSD at 1.58 over 17.4, and GBPUSD at 0.78 over 18.1 -- GBPUSD dies BELOW the model-low level (-0.397 net at 0.8), so the instrument that holds longest cannot pay 2.9%/yr for its carry while the one that holds least can pay 4%. Two further readings the pooled figure hides: the overnight component does not pay for itself even pooled (at the model mid the nights cost 19239 USD against the 11783 USD R40 attributes to overnight holding, 1.63x), so above ~0.67 bps/night the carry the book earns stops covering the carry it pays; and the total does not collapse because the intraday share carries it. Financing is therefore NOT the programme's largest unmodelled cost: the pre-registered hypothesis is FALSIFIED, the book survives all 5 levels, and what the test delivers instead is the break-even rate -- 1.62 bps/night pooled, 0.78 for its weakest leg.",
+  "verdict_short": "survives at model_zero, model_low, model_mid, model_high, venue_observed; dies only above 1.62 bps/night (5.9%/yr)",
+  "wave": "WAVE_PARAMS"
+}

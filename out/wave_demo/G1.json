@@ -1,0 +1,1744 @@
+{
+  "unit": "G1",
+  "wave": "WAVE_DEMO",
+  "task": "a demo GIF per PRODUCT - Panel_Risk, Panel_Journal, Panel_News, Panel_Enforcement and the System - rendered from the shipped code",
+  "generator": "tools/render_product_demo.py",
+  "regenerate": "python3 tools/render_product_demo.py",
+  "render_geometry": {
+    "canvas_px": [
+      2320,
+      1320
+    ],
+    "body_pointsize": 22,
+    "font": "/System/Library/Fonts/Menlo.ttc",
+    "note": "~2x the reference 900x520/14pt recipe so text survives scaling; drawn with ImageMagick primitives, never SVG"
+  },
+  "assembly": "magick -delay 1000 -loop 0 -dispose background frames/f*.png <slug>.gif \u2014 NOT ffmpeg's palettegen/paletteuse chain",
+  "verification": {
+    "intermediate_pngs": "every frame: exact 2320x1320 size and an opaque background corner pixel srgb(13,27,46), read with magick f.png -format '%[pixel:p{5,5}]' info:",
+    "gif": "canvas size, frame count, format and the corner pixel of the first and last frame are re-read from the assembled GIF; a mismatch raises"
+  },
+  "rules_carried": [
+    "Every displayed value is a RETURN VALUE of shipped code; nothing is typed by hand.",
+    "None renders NOT MEASURED (warning colour); a measured zero stays 0.00 (normal colour).",
+    "Two frames per concept: the measured value beside the same value NOT MEASURED.",
+    "The unflattering state is included (refusals, empty book, CLEAR, LOSS, NOT CERTIFIED).",
+    "Every frame carries its provenance in its own footer.",
+    "No performance claim, no superlative, no fabricated value."
+  ],
+  "products": [
+    {
+      "product": "Panel_Risk",
+      "gif": "demo/products/panel_risk/panel_risk.gif",
+      "gif_bytes": 427685,
+      "gif_canvas": "2320x1320",
+      "gif_frames": 5,
+      "gif_corner_pixels": {
+        "frame_0": "srgb(13,27,46)",
+        "frame_4": "srgb(13,27,46)"
+      },
+      "assembly": "magick -delay 1000 -loop 0 -dispose background frames/f*.png panel_risk.gif",
+      "frames": [
+        {
+          "frame": 1,
+          "png": "demo/products/panel_risk/frames/f01.png",
+          "title": "Panel_Risk - a measured account, one open position",
+          "state": "MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_risk_panel",
+            "mql5bots.panel.risk_view.risk_rows",
+            "mql5bots.panel.risk_view.format_rows",
+            "mql5bots.system.console.loss_cell",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "mql5bots.system.console.render_risk_panel(10000.0, 0.01, 10.0, [{'lots': 0.5, 'entry': 1.1}], money_at_stop=45.67, unrealised=45.67, width=44)",
+          "displayed_values": [
+            {
+              "row": "Risk amount",
+              "value": "100.00"
+            },
+            {
+              "row": "Position size",
+              "value": "10.00"
+            },
+            {
+              "row": "Exposure",
+              "value": "0.55"
+            },
+            {
+              "row": "Margin estimate",
+              "value": "0.01"
+            },
+            {
+              "row": "Money at stop",
+              "value": "45.67"
+            },
+            {
+              "row": "Unrealised P/L",
+              "value": "45.67"
+            }
+          ],
+          "displayed_lines": [
+            "+--------------------------------+",
+            "|              RISK              |",
+            "+--------------------------------+",
+            "|Risk amount               100.00|",
+            "|Position size              10.00|",
+            "|Exposure                    0.55|",
+            "|Margin estimate             0.01|",
+            "|Money at stop              45.67|",
+            "|Unrealised P/L             45.67|",
+            "+--------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 1,
+            "png": "demo/products/panel_risk/frames/f01.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 140240,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 2,
+          "png": "demo/products/panel_risk/frames/f02.png",
+          "title": "Panel_Risk - the same panel with risk 0% and no position",
+          "state": "ZERO",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_risk_panel",
+            "mql5bots.panel.risk_view.risk_rows",
+            "mql5bots.panel.risk_view.format_rows",
+            "mql5bots.system.console.loss_cell",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "mql5bots.system.console.render_risk_panel(10000.0, 0.0, 10.0, [], money_at_stop=None, unrealised=None, width=44)",
+          "displayed_values": [
+            {
+              "row": "Risk amount",
+              "value": "0.00"
+            },
+            {
+              "row": "Position size",
+              "value": "0.00"
+            },
+            {
+              "row": "Exposure",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Margin estimate",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Money at stop",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Unrealised P/L",
+              "value": "NOT MEASURED"
+            }
+          ],
+          "displayed_lines": [
+            "+--------------------------------+",
+            "|              RISK              |",
+            "+--------------------------------+",
+            "|Risk amount                 0.00|",
+            "|Position size               0.00|",
+            "|Exposure            NOT MEASURED|",
+            "|Margin estimate     NOT MEASURED|",
+            "|Money at stop       NOT MEASURED|",
+            "|Unrealised P/L      NOT MEASURED|",
+            "+--------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 2,
+            "png": "demo/products/panel_risk/frames/f02.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 156519,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 3,
+          "png": "demo/products/panel_risk/frames/f03.png",
+          "title": "Panel_Risk - the same panel with nothing to measure",
+          "state": "NOT MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_risk_panel",
+            "mql5bots.panel.risk_view.risk_rows",
+            "mql5bots.panel.risk_view.format_rows",
+            "mql5bots.system.console.loss_cell",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "mql5bots.system.console.render_risk_panel(None, None, None, [], money_at_stop=None, unrealised=None, width=44)",
+          "displayed_values": [
+            {
+              "row": "Risk amount",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Position size",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Exposure",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Margin estimate",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Money at stop",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Unrealised P/L",
+              "value": "NOT MEASURED"
+            }
+          ],
+          "displayed_lines": [
+            "+--------------------------------+",
+            "|              RISK              |",
+            "+--------------------------------+",
+            "|Risk amount         NOT MEASURED|",
+            "|Position size       NOT MEASURED|",
+            "|Exposure            NOT MEASURED|",
+            "|Margin estimate     NOT MEASURED|",
+            "|Money at stop       NOT MEASURED|",
+            "|Unrealised P/L      NOT MEASURED|",
+            "+--------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 3,
+            "png": "demo/products/panel_risk/frames/f03.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 158923,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 4,
+          "png": "demo/products/panel_risk/frames/f04.png",
+          "title": "Panel_Risk - the same panel on a losing account",
+          "state": "LOSS",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_risk_panel",
+            "mql5bots.panel.risk_view.risk_rows",
+            "mql5bots.panel.risk_view.format_rows",
+            "mql5bots.system.console.loss_cell",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "mql5bots.system.console.render_risk_panel(4200.0, 0.01, 10.0, [{'lots': 0.5, 'entry': 1.1}], money_at_stop=-123.45, unrealised=-88.2, width=44)",
+          "displayed_values": [
+            {
+              "row": "Risk amount",
+              "value": "42.00"
+            },
+            {
+              "row": "Position size",
+              "value": "4.20"
+            },
+            {
+              "row": "Exposure",
+              "value": "0.55"
+            },
+            {
+              "row": "Margin estimate",
+              "value": "0.01"
+            },
+            {
+              "row": "Money at stop",
+              "value": "LOSS -123.45"
+            },
+            {
+              "row": "Unrealised P/L",
+              "value": "LOSS -88.20"
+            }
+          ],
+          "displayed_lines": [
+            "+--------------------------------+",
+            "|              RISK              |",
+            "+--------------------------------+",
+            "|Risk amount                42.00|",
+            "|Position size               4.20|",
+            "|Exposure                    0.55|",
+            "|Margin estimate             0.01|",
+            "|Money at stop       LOSS -123.45|",
+            "|Unrealised P/L       LOSS -88.20|",
+            "+--------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 4,
+            "png": "demo/products/panel_risk/frames/f04.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 146197,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 5,
+          "png": "demo/products/panel_risk/frames/f05.png",
+          "title": "Panel_Risk on a live chart",
+          "state": "CAPTURE",
+          "provenance": "SCREEN CAPTURE",
+          "code_paths": [
+            "dist/Panel_Risk/assets/screenshot_1.png",
+            "out/wave_ship/T1.json (unit T1 capture record)"
+          ],
+          "value_source_call": "mql5/Panel_Risk.mq5 rendered on a live MT5 chart; captured by unit T1",
+          "displayed_values": [],
+          "displayed_lines": [],
+          "capture_source": "dist/Panel_Risk/assets/screenshot_1.png",
+          "png_verified": {
+            "frame": 5,
+            "png": "demo/products/panel_risk/frames/f05.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 2968983,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        }
+      ]
+    },
+    {
+      "product": "Panel_Journal",
+      "gif": "demo/products/panel_journal/panel_journal.gif",
+      "gif_bytes": 482960,
+      "gif_canvas": "2320x1320",
+      "gif_frames": 5,
+      "gif_corner_pixels": {
+        "frame_0": "srgb(13,27,46)",
+        "frame_4": "srgb(13,27,46)"
+      },
+      "assembly": "magick -delay 1000 -loop 0 -dispose background frames/f*.png panel_journal.gif",
+      "frames": [
+        {
+          "frame": 1,
+          "png": "demo/products/panel_journal/frames/f01.png",
+          "title": "Panel_Journal - the Performance page over 5 closed trades",
+          "state": "MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.panel.journal_view.journal_stats_extended",
+            "mql5bots.panel.journal_view.render_journal_pages_md",
+            "mql5bots.system.console.render_journal_panel"
+          ],
+          "value_source_call": "mql5bots.panel.journal_view.render_journal_pages_md(mql5bots.panel.journal_view.journal_stats_extended([10.0, -5.0, 8.0, -3.0, 12.0]))  -> page 'Performance'",
+          "displayed_values": [
+            {
+              "row": "Win rate",
+              "value": "0.6000"
+            },
+            {
+              "row": "Profit factor",
+              "value": "3.7500"
+            },
+            {
+              "row": "Expectancy",
+              "value": "4.4000"
+            },
+            {
+              "row": "Net realised",
+              "value": "22.0000"
+            },
+            {
+              "row": "Gross profit",
+              "value": "30.0000"
+            },
+            {
+              "row": "Gross loss",
+              "value": "8.0000"
+            },
+            {
+              "row": "Payoff ratio",
+              "value": "2.5000"
+            },
+            {
+              "row": "Closed trades",
+              "value": "5.0000"
+            }
+          ],
+          "displayed_lines": [
+            "| metric | value |",
+            "|---|---|",
+            "| Win rate | 0.6000 |",
+            "| Profit factor | 3.7500 |",
+            "| Expectancy | 4.4000 |",
+            "| Net realised | 22.0000 |",
+            "| Gross profit | 30.0000 |",
+            "| Gross loss | 8.0000 |",
+            "| Payoff ratio | 2.5000 |",
+            "| Closed trades | 5.0000 |"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 1,
+            "png": "demo/products/panel_journal/frames/f01.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 153910,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 2,
+          "png": "demo/products/panel_journal/frames/f02.png",
+          "title": "Panel_Journal - the same page over an empty book",
+          "state": "NOT MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.panel.journal_view.journal_stats_extended",
+            "mql5bots.panel.journal_view.render_journal_pages_md",
+            "mql5bots.system.console.render_journal_panel"
+          ],
+          "value_source_call": "mql5bots.panel.journal_view.render_journal_pages_md(mql5bots.panel.journal_view.journal_stats_extended([]))  -> page 'Performance'",
+          "displayed_values": [
+            {
+              "row": "Win rate",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Profit factor",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Expectancy",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Net realised",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Gross profit",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Gross loss",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Payoff ratio",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Closed trades",
+              "value": "NOT MEASURED"
+            }
+          ],
+          "displayed_lines": [
+            "| metric | value |",
+            "|---|---|",
+            "| Win rate | NOT MEASURED |",
+            "| Profit factor | NOT MEASURED |",
+            "| Expectancy | NOT MEASURED |",
+            "| Net realised | NOT MEASURED |",
+            "| Gross profit | NOT MEASURED |",
+            "| Gross loss | NOT MEASURED |",
+            "| Payoff ratio | NOT MEASURED |",
+            "| Closed trades | NOT MEASURED |"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 2,
+            "png": "demo/products/panel_journal/frames/f02.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 180865,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 3,
+          "png": "demo/products/panel_journal/frames/f03.png",
+          "title": "Panel_Journal - the Distribution page over a book with no winners",
+          "state": "LOSS",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.panel.journal_view.journal_stats_extended",
+            "mql5bots.panel.journal_view.render_journal_pages_md",
+            "mql5bots.system.console.render_journal_panel"
+          ],
+          "value_source_call": "mql5bots.panel.journal_view.render_journal_pages_md(mql5bots.panel.journal_view.journal_stats_extended([-10.0, -5.0, -8.0]))  -> page 'Distribution'",
+          "displayed_values": [
+            {
+              "row": "Wins",
+              "value": "0.0000"
+            },
+            {
+              "row": "Losses",
+              "value": "3.0000"
+            },
+            {
+              "row": "Break-even",
+              "value": "0.0000"
+            },
+            {
+              "row": "Average win",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Average loss",
+              "value": "7.6667"
+            },
+            {
+              "row": "Largest win",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Largest loss",
+              "value": "10.0000"
+            },
+            {
+              "row": "Median trade",
+              "value": "-8.0000"
+            }
+          ],
+          "displayed_lines": [
+            "| metric | value |",
+            "|---|---|",
+            "| Wins | 0.0000 |",
+            "| Losses | 3.0000 |",
+            "| Break-even | 0.0000 |",
+            "| Average win | NOT MEASURED |",
+            "| Average loss | 7.6667 |",
+            "| Largest win | NOT MEASURED |",
+            "| Largest loss | 10.0000 |",
+            "| Median trade | -8.0000 |"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 3,
+            "png": "demo/products/panel_journal/frames/f03.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 162480,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 4,
+          "png": "demo/products/panel_journal/frames/f04.png",
+          "title": "Panel_Journal - the Timing page over a book nobody timed",
+          "state": "NOT MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.panel.journal_view.journal_stats_extended",
+            "mql5bots.panel.journal_view.render_journal_pages_md",
+            "mql5bots.system.console.render_journal_panel"
+          ],
+          "value_source_call": "mql5bots.panel.journal_view.render_journal_pages_md(mql5bots.panel.journal_view.journal_stats_extended([10.0, -5.0, 8.0, -3.0, 12.0]))  -> page 'Timing'",
+          "displayed_values": [
+            {
+              "row": "Average trade duration (s)",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Average win duration (s)",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Average loss duration (s)",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Longest trade duration (s)",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Shortest trade duration (s)",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Trades timed",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Trades untimed",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Closed trades",
+              "value": "5.0000"
+            }
+          ],
+          "displayed_lines": [
+            "| metric | value |",
+            "|---|---|",
+            "| Average trade duration (s) | NOT MEASURED |",
+            "| Average win duration (s) | NOT MEASURED |",
+            "| Average loss duration (s) | NOT MEASURED |",
+            "| Longest trade duration (s) | NOT MEASURED |",
+            "| Shortest trade duration (s) | NOT MEASURED |",
+            "| Trades timed | NOT MEASURED |",
+            "| Trades untimed | NOT MEASURED |",
+            "| Closed trades | 5.0000 |"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 4,
+            "png": "demo/products/panel_journal/frames/f04.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 197133,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 5,
+          "png": "demo/products/panel_journal/frames/f05.png",
+          "title": "Panel_Journal on a live chart",
+          "state": "CAPTURE",
+          "provenance": "SCREEN CAPTURE",
+          "code_paths": [
+            "dist/Panel_Journal/assets/screenshot_1.png",
+            "out/wave_ship/T1.json (unit T1 capture record)"
+          ],
+          "value_source_call": "mql5/Panel_Journal.mq5 rendered on a live MT5 chart; captured by unit T1",
+          "displayed_values": [],
+          "displayed_lines": [],
+          "capture_source": "dist/Panel_Journal/assets/screenshot_1.png",
+          "png_verified": {
+            "frame": 5,
+            "png": "demo/products/panel_journal/frames/f05.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 2987483,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        }
+      ]
+    },
+    {
+      "product": "Panel_News",
+      "gif": "demo/products/panel_news/panel_news.gif",
+      "gif_bytes": 386808,
+      "gif_canvas": "2320x1320",
+      "gif_frames": 5,
+      "gif_corner_pixels": {
+        "frame_0": "srgb(13,27,46)",
+        "frame_4": "srgb(13,27,46)"
+      },
+      "assembly": "magick -delay 1000 -loop 0 -dispose background frames/f*.png panel_news.gif",
+      "frames": [
+        {
+          "frame": 1,
+          "png": "demo/products/panel_news/frames/f01.png",
+          "title": "Panel_News - the blackout window is OPEN",
+          "state": "BLOCKED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_news_status",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "mql5bots.system.console.render_news_status((True, 12, 2, ['USD', 'EUR']), width=44)",
+          "displayed_values": [
+            {
+              "row": "status",
+              "value": "BLOCKED"
+            },
+            {
+              "row": "blackout lifts in",
+              "value": "12 min"
+            },
+            {
+              "row": "blackout events",
+              "value": "2"
+            },
+            {
+              "row": "blocked currencies",
+              "value": "USD EUR"
+            }
+          ],
+          "displayed_lines": [
+            "+------------------------------------------+",
+            "|                   NEWS                   |",
+            "+------------------------------------------+",
+            "|status                             BLOCKED|",
+            "|blackout lifts in                   12 min|",
+            "|blackout events                          2|",
+            "|blocked currencies                 USD EUR|",
+            "+------------------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 1,
+            "png": "demo/products/panel_news/frames/f01.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 128072,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 2,
+          "png": "demo/products/panel_news/frames/f02.png",
+          "title": "Panel_News - the window is clear",
+          "state": "CLEAR",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_news_status",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "mql5bots.system.console.render_news_status((False,), width=44)",
+          "displayed_values": [
+            {
+              "row": "status",
+              "value": "CLEAR"
+            }
+          ],
+          "displayed_lines": [
+            "+------------------------------------------+",
+            "|                   NEWS                   |",
+            "+------------------------------------------+",
+            "|status                               CLEAR|",
+            "+------------------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 2,
+            "png": "demo/products/panel_news/frames/f02.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 98168,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 3,
+          "png": "demo/products/panel_news/frames/f03.png",
+          "title": "Panel_News - the calendar could not be read",
+          "state": "NOT MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_news_status",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "mql5bots.system.console.render_news_status((None,), width=44)",
+          "displayed_values": [
+            {
+              "row": "status",
+              "value": "NOT MEASURED"
+            }
+          ],
+          "displayed_lines": [
+            "+------------------------------------------+",
+            "|                   NEWS                   |",
+            "+------------------------------------------+",
+            "|status                        NOT MEASURED|",
+            "+------------------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 3,
+            "png": "demo/products/panel_news/frames/f03.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 101831,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 4,
+          "png": "demo/products/panel_news/frames/f04.png",
+          "title": "Panel_News - blocked, but the lift time is unknown",
+          "state": "BLOCKED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_news_status",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "mql5bots.system.console.render_news_status((True, None, None, []), width=44)",
+          "displayed_values": [
+            {
+              "row": "status",
+              "value": "BLOCKED"
+            },
+            {
+              "row": "blackout lifts in",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "blackout events",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "blocked currencies",
+              "value": "NOT MEASURED"
+            }
+          ],
+          "displayed_lines": [
+            "+------------------------------------------+",
+            "|                   NEWS                   |",
+            "+------------------------------------------+",
+            "|status                             BLOCKED|",
+            "|blackout lifts in             NOT MEASURED|",
+            "|blackout events               NOT MEASURED|",
+            "|blocked currencies            NOT MEASURED|",
+            "+------------------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 4,
+            "png": "demo/products/panel_news/frames/f04.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 141226,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 5,
+          "png": "demo/products/panel_news/frames/f05.png",
+          "title": "Panel_News on a live chart",
+          "state": "CAPTURE",
+          "provenance": "SCREEN CAPTURE",
+          "code_paths": [
+            "dist/Panel_News/assets/screenshot_1.png",
+            "out/wave_ship/T1.json (unit T1 capture record)"
+          ],
+          "value_source_call": "mql5/Panel_News.mq5 rendered on a live MT5 chart; captured by unit T1",
+          "displayed_values": [],
+          "displayed_lines": [],
+          "capture_source": "dist/Panel_News/assets/screenshot_1.png",
+          "png_verified": {
+            "frame": 5,
+            "png": "demo/products/panel_news/frames/f05.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 2808047,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        }
+      ]
+    },
+    {
+      "product": "Panel_Enforcement",
+      "gif": "demo/products/panel_enforcement/panel_enforcement.gif",
+      "gif_bytes": 564243,
+      "gif_canvas": "2320x1320",
+      "gif_frames": 6,
+      "gif_corner_pixels": {
+        "frame_0": "srgb(13,27,46)",
+        "frame_5": "srgb(13,27,46)"
+      },
+      "assembly": "magick -delay 1000 -loop 0 -dispose background frames/f*.png panel_enforcement.gif",
+      "frames": [
+        {
+          "frame": 1,
+          "png": "demo/products/panel_enforcement/frames/f01.png",
+          "title": "Panel_Enforcement - what the guard refused",
+          "state": "MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "tools.enforcement_record.build_record",
+            "tools.enforcement_record.derive_counts",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "tools.enforcement_record.build_record()  [chassis = mql5bots.system.chassis.Chassis over the governed synthetic session]",
+          "displayed_values": [
+            {
+              "row": "refusals",
+              "value": "698"
+            },
+            {
+              "row": "enforcement firing",
+              "value": "404"
+            },
+            {
+              "row": "strategy declined",
+              "value": "294"
+            },
+            {
+              "row": "gate events",
+              "value": "700"
+            },
+            {
+              "row": "approvals",
+              "value": "2"
+            },
+            {
+              "row": "chain entries",
+              "value": "702"
+            }
+          ],
+          "displayed_lines": [
+            "+--------------------------------------------+",
+            "|             ENFORCEMENT RECORD             |",
+            "+--------------------------------------------+",
+            "|refusals                                 698|",
+            "|enforcement firing                       404|",
+            "|strategy declined                        294|",
+            "|gate events                              700|",
+            "|approvals                                  2|",
+            "|chain entries                            702|",
+            "+--------------------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 1,
+            "png": "demo/products/panel_enforcement/frames/f01.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 137019,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 2,
+          "png": "demo/products/panel_enforcement/frames/f02.png",
+          "title": "Panel_Enforcement - the rules that fired",
+          "state": "MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "tools.enforcement_record.build_record",
+            "tools.enforcement_record._classify",
+            "mql5bots.panel.render.render_table"
+          ],
+          "value_source_call": "tools.enforcement_record.build_record()  [chassis = mql5bots.system.chassis.Chassis over the governed synthetic session]",
+          "displayed_values": [
+            {
+              "row": "hard_gate_drawdown",
+              "value": "399"
+            },
+            {
+              "row": "correlation_cap",
+              "value": "1"
+            },
+            {
+              "row": "position_count_cap",
+              "value": "1"
+            },
+            {
+              "row": "sizing_zero",
+              "value": "1"
+            },
+            {
+              "row": "stop_always",
+              "value": "1"
+            },
+            {
+              "row": "total_open_risk_cap",
+              "value": "1"
+            }
+          ],
+          "displayed_lines": [
+            "+-----------------------------+----------------------------+",
+            "|rule that fired              |count                       |",
+            "+-----------------------------+----------------------------+",
+            "|hard_gate_drawdown           |399                         |",
+            "|correlation_cap              |1                           |",
+            "|position_count_cap           |1                           |",
+            "|sizing_zero                  |1                           |",
+            "|stop_always                  |1                           |",
+            "|total_open_risk_cap          |1                           |",
+            "+-----------------------------+----------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 2,
+            "png": "demo/products/panel_enforcement/frames/f02.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 133764,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 3,
+          "png": "demo/products/panel_enforcement/frames/f03.png",
+          "title": "Panel_Enforcement - the gate's own reason strings",
+          "state": "MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "tools.enforcement_record.build_record",
+            "mql5bots.system.chassis.GovernanceGate.evaluate",
+            "mql5bots.panel.render.render_table"
+          ],
+          "value_source_call": "tools.enforcement_record.build_record()  [chassis = mql5bots.system.chassis.Chassis over the governed synthetic session]",
+          "displayed_values": [
+            {
+              "row": "drawdown limit 0.01 breached",
+              "value": "399"
+            },
+            {
+              "row": "no setup",
+              "value": "252"
+            },
+            {
+              "row": "holding",
+              "value": "42"
+            },
+            {
+              "row": "correlated above 0.70 with a holder",
+              "value": "1"
+            },
+            {
+              "row": "entry without stop rejected",
+              "value": "1"
+            },
+            {
+              "row": "position limit 2 reached",
+              "value": "1"
+            },
+            {
+              "row": "total open risk cap 0.0110",
+              "value": "1"
+            },
+            {
+              "row": "zero stop distance",
+              "value": "1"
+            }
+          ],
+          "displayed_lines": [
+            "+--------------------------------------+-------------------------------------+",
+            "|the gate's own reason string          |count                                |",
+            "+--------------------------------------+-------------------------------------+",
+            "|drawdown limit 0.01 breached          |399                                  |",
+            "|no setup                              |252                                  |",
+            "|holding                               |42                                   |",
+            "|correlated above 0.70 with a holder   |1                                    |",
+            "|entry without stop rejected           |1                                    |",
+            "|position limit 2 reached              |1                                    |",
+            "|total open risk cap 0.0110            |1                                    |",
+            "|zero stop distance                    |1                                    |",
+            "+--------------------------------------+-------------------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 3,
+            "png": "demo/products/panel_enforcement/frames/f03.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 157672,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 4,
+          "png": "demo/products/panel_enforcement/frames/f04.png",
+          "title": "Panel_Enforcement - the counters the session did not move",
+          "state": "ZERO",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.chassis.GovernanceGate.stats",
+            "tools.enforcement_record.build_record",
+            "mql5bots.panel.render.render_table"
+          ],
+          "value_source_call": "tools.enforcement_record.build_record()  [chassis = mql5bots.system.chassis.Chassis over the governed synthetic session]",
+          "displayed_values": [
+            {
+              "row": "blocked_daily_loss",
+              "value": "0"
+            },
+            {
+              "row": "blocked_kill",
+              "value": "0"
+            },
+            {
+              "row": "blocked_strategy_dd",
+              "value": "0"
+            }
+          ],
+          "displayed_lines": [
+            "+-----------------------------+----------------------------+",
+            "|counter the session did no...|count                       |",
+            "+-----------------------------+----------------------------+",
+            "|blocked_daily_loss           |0                           |",
+            "|blocked_kill                 |0                           |",
+            "|blocked_strategy_dd          |0                           |",
+            "+-----------------------------+----------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 4,
+            "png": "demo/products/panel_enforcement/frames/f04.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 122238,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 5,
+          "png": "demo/products/panel_enforcement/frames/f05.png",
+          "title": "Panel_Enforcement - the record's identity, and the honest boundary",
+          "state": "NOT MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "tools.enforcement_record.build_record",
+            "tools.enforcement_record.verify_record",
+            "mql5bots.panel.render.render_panel"
+          ],
+          "value_source_call": "tools.enforcement_record.verify_record(tools.enforcement_record.build_record()) -> verified=True, 13 checks",
+          "displayed_values": [
+            {
+              "row": "record format",
+              "value": "mql5bots.enforcement_record/1"
+            },
+            {
+              "row": "chain length",
+              "value": "702"
+            },
+            {
+              "row": "chain head",
+              "value": "f0774ab9926e8f5b..."
+            },
+            {
+              "row": "seal commitment",
+              "value": "0068c2ef8fa9a408..."
+            },
+            {
+              "row": "verified on this panel",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "verified by the instrument",
+              "value": "VERIFIED 13/13 checks"
+            }
+          ],
+          "displayed_lines": [
+            "+--------------------------------------------------+",
+            "|                 RECORD IDENTITY                  |",
+            "+--------------------------------------------------+",
+            "|record format        mql5bots.enforcement_record/1|",
+            "|chain length                                   702|",
+            "|chain head                     f0774ab9926e8f5b...|",
+            "|seal commitment                0068c2ef8fa9a408...|",
+            "|verified on this panel                NOT MEASURED|",
+            "|verified by the instrument   VERIFIED 13/13 checks|",
+            "+--------------------------------------------------+",
+            "",
+            "the chain head and the seal commitment are shown to 16 hex chars only \u2014",
+            "a hash is never asserted from an image; verify with:",
+            "  python3 tools/enforcement_record.py verify RECORD.json   (exit 0 = VERIFIED)"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 5,
+            "png": "demo/products/panel_enforcement/frames/f05.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 200652,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 6,
+          "png": "demo/products/panel_enforcement/frames/f06.png",
+          "title": "Panel_Enforcement on a live chart",
+          "state": "CAPTURE",
+          "provenance": "SCREEN CAPTURE",
+          "code_paths": [
+            "dist/Panel_Enforcement/assets/screenshot_1.png",
+            "out/wave_ship/T1.json (unit T1 capture record)"
+          ],
+          "value_source_call": "mql5/Panel_Enforcement.mq5 rendered on a live MT5 chart; captured by unit T1",
+          "displayed_values": [],
+          "displayed_lines": [],
+          "capture_source": "dist/Panel_Enforcement/assets/screenshot_1.png",
+          "png_verified": {
+            "frame": 6,
+            "png": "demo/products/panel_enforcement/frames/f06.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 3473674,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        }
+      ]
+    },
+    {
+      "product": "The System",
+      "gif": "demo/products/system/system.gif",
+      "gif_bytes": 688435,
+      "gif_canvas": "2320x1320",
+      "gif_frames": 6,
+      "gif_corner_pixels": {
+        "frame_0": "srgb(13,27,46)",
+        "frame_5": "srgb(13,27,46)"
+      },
+      "assembly": "magick -delay 1000 -loop 0 -dispose background frames/f*.png system.gif",
+      "frames": [
+        {
+          "frame": 1,
+          "png": "demo/products/system/frames/f01.png",
+          "title": "The System - the operator console",
+          "state": "READ-ONLY",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_console",
+            "mql5bots.system.console.render_tabs",
+            "mql5bots.panel.render.render_table"
+          ],
+          "value_source_call": "mql5bots.system.console.render_console(72)",
+          "displayed_values": [
+            {
+              "row": "1",
+              "value": "Panel_Core"
+            },
+            {
+              "row": "2",
+              "value": "Panel_Journal"
+            },
+            {
+              "row": "3",
+              "value": "Panel_News"
+            },
+            {
+              "row": "4",
+              "value": "Panel_Risk"
+            }
+          ],
+          "displayed_lines": [
+            "System A - operator console (READ-ONLY)",
+            "",
+            "Tabs:",
+            "+-----------------+-----------------+-----------------+----------------+",
+            "|#                |panel            |role             |category        |",
+            "+-----------------+-----------------+-----------------+----------------+",
+            "|1                |Panel_Core       |shell            |panel shell     |",
+            "|2                |Panel_Journal    |tab              |journal / das...|",
+            "|3                |Panel_News       |tab              |news / calendar |",
+            "|4                |Panel_Risk       |tab              |risk management |",
+            "+-----------------+-----------------+-----------------+----------------+",
+            "",
+            "What the operator sees:",
+            "  Panel_Core: bordered panel, title, tab buttons, status",
+            "  Panel_Journal: Performance, Distribution, Streaks and drawdown, Timing",
+            "  Panel_News: status, detail, window, blackout lifts in N min, blackout events: N, blocked currencies, book, calendar changes since poll: N",
+            "  Panel_Risk: Risk amount, Position size, Exposure, Margin estimate, Money at stop, Unrealised P/L",
+            "",
+            "What the operator CANNOT do:",
+            "  - place an order from any panel \u2014 no panel has an order path",
+            "  - size a position on the account \u2014 the Risk panel's Position size row is an arithmetic read-out of the user's own input, not a pending order",
+            "  - hold or widen a risk budget \u2014 the panels hold none; the risk caps live in the trading EAs, never in a panel",
+            "  - close, modify or delete a position \u2014 the panels have no order path at all",
+            "  - trade a news event \u2014 the News panel BLOCKS around it; the veto is shown as a value, never sent as a position",
+            "  - change any value the account holds \u2014 the panels render the account's state; they do not control it"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 1,
+            "png": "demo/products/system/frames/f01.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 280146,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 2,
+          "png": "demo/products/system/frames/f02.png",
+          "title": "The System - the long-horizon verdict, inside the product",
+          "state": "WITHHELD",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.console.render_long_horizon",
+            "mql5bots.system.console.horizon_table",
+            "mql5bots.system.console.horizon_net_cell",
+            "mql5bots.system.chassis.long_horizon_verdict"
+          ],
+          "value_source_call": "mql5bots.system.console.render_long_horizon(140)",
+          "displayed_values": [
+            {
+              "row": "Apex_FadeExtreme.bot",
+              "value": "Apex_FadeExtreme"
+            },
+            {
+              "row": "Apex_FadeExtreme.symbol",
+              "value": "EURUSD"
+            },
+            {
+              "row": "Apex_FadeExtreme.served",
+              "value": "1999-2026"
+            },
+            {
+              "row": "Apex_FadeExtreme.years",
+              "value": "28"
+            },
+            {
+              "row": "Apex_FadeExtreme.net USD",
+              "value": "LOSS -14235.04"
+            },
+            {
+              "row": "Apex_FadeExtreme.pos yrs",
+              "value": "5/28"
+            },
+            {
+              "row": "Apex_FadeExtreme.trades",
+              "value": "11721"
+            },
+            {
+              "row": "Apex_GoldTrend.bot",
+              "value": "Apex_GoldTrend"
+            },
+            {
+              "row": "Apex_GoldTrend.symbol",
+              "value": "XAUUSD"
+            },
+            {
+              "row": "Apex_GoldTrend.served",
+              "value": "2004-2026"
+            },
+            {
+              "row": "Apex_GoldTrend.years",
+              "value": "23"
+            },
+            {
+              "row": "Apex_GoldTrend.net USD",
+              "value": "2011.35"
+            },
+            {
+              "row": "Apex_GoldTrend.pos yrs",
+              "value": "11/23"
+            },
+            {
+              "row": "Apex_GoldTrend.trades",
+              "value": "2767"
+            },
+            {
+              "row": "Apex_VolExpansion.bot",
+              "value": "Apex_VolExpansion"
+            },
+            {
+              "row": "Apex_VolExpansion.symbol",
+              "value": "GBPJPY"
+            },
+            {
+              "row": "Apex_VolExpansion.served",
+              "value": "1999-2026"
+            },
+            {
+              "row": "Apex_VolExpansion.years",
+              "value": "28"
+            },
+            {
+              "row": "Apex_VolExpansion.net USD",
+              "value": "1418.37"
+            },
+            {
+              "row": "Apex_VolExpansion.pos yrs",
+              "value": "14/28"
+            },
+            {
+              "row": "Apex_VolExpansion.trades",
+              "value": "433"
+            },
+            {
+              "row": "Apex_SessionBreak.bot",
+              "value": "Apex_SessionBreak"
+            },
+            {
+              "row": "Apex_SessionBreak.symbol",
+              "value": "EURUSD"
+            },
+            {
+              "row": "Apex_SessionBreak.served",
+              "value": "1999-2026"
+            },
+            {
+              "row": "Apex_SessionBreak.years",
+              "value": "28"
+            },
+            {
+              "row": "Apex_SessionBreak.net USD",
+              "value": "LOSS -6204.83"
+            },
+            {
+              "row": "Apex_SessionBreak.pos yrs",
+              "value": "7/28"
+            },
+            {
+              "row": "Apex_SessionBreak.trades",
+              "value": "5922"
+            },
+            {
+              "row": "Apex_ExecutionAC.bot",
+              "value": "Apex_ExecutionAC"
+            },
+            {
+              "row": "Apex_ExecutionAC.symbol",
+              "value": "EURUSD"
+            },
+            {
+              "row": "Apex_ExecutionAC.served",
+              "value": "1999-2026"
+            },
+            {
+              "row": "Apex_ExecutionAC.years",
+              "value": "28"
+            },
+            {
+              "row": "Apex_ExecutionAC.net USD",
+              "value": "1459.98"
+            },
+            {
+              "row": "Apex_ExecutionAC.pos yrs",
+              "value": "12/28"
+            },
+            {
+              "row": "Apex_ExecutionAC.trades",
+              "value": "3386"
+            },
+            {
+              "row": "Apex_QuoteLadder.bot",
+              "value": "Apex_QuoteLadder"
+            },
+            {
+              "row": "Apex_QuoteLadder.symbol",
+              "value": "EURUSD"
+            },
+            {
+              "row": "Apex_QuoteLadder.served",
+              "value": "1999-2026"
+            },
+            {
+              "row": "Apex_QuoteLadder.years",
+              "value": "28"
+            },
+            {
+              "row": "Apex_QuoteLadder.net USD",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Apex_QuoteLadder.pos yrs",
+              "value": "NOT MEASURED"
+            },
+            {
+              "row": "Apex_QuoteLadder.trades",
+              "value": "0"
+            }
+          ],
+          "displayed_lines": [
+            "System A - LONG-HORIZON verdict (all 14 bots WITHHELD)",
+            "",
+            "FX  : MT5 Strategy Tester Model=1 (1-minute OHLC, bar-modelled) -- NOT a tick feed; lev 1:1; deposit 10000 USD",
+            "      served: EURUSD/GBPJPY 1999-2026 (28 measured years), XAUUSD 2004-2026 (23 measured years)",
+            "      a MISSING year is not a loss: Apex_GoldTrend 1999-2003 MISSING (denominator 23, not 28)",
+            "+-------------------+-------------------+-------------------+-------------------+-------------------+-------------------+------------------+",
+            "|bot                |symbol             |served             |years              |net USD            |pos yrs            |trades            |",
+            "+-------------------+-------------------+-------------------+-------------------+-------------------+-------------------+------------------+",
+            "|Apex_FadeExtreme   |EURUSD             |1999-2026          |28                 |LOSS -14235.04     |5/28               |11721             |",
+            "|Apex_GoldTrend     |XAUUSD             |2004-2026          |23                 |2011.35            |11/23              |2767              |",
+            "|Apex_VolExpansion  |GBPJPY             |1999-2026          |28                 |1418.37            |14/28              |433               |",
+            "|Apex_SessionBreak  |EURUSD             |1999-2026          |28                 |LOSS -6204.83      |7/28               |5922              |",
+            "|Apex_ExecutionAC   |EURUSD             |1999-2026          |28                 |1459.98            |12/28              |3386              |",
+            "|Apex_QuoteLadder   |EURUSD             |1999-2026          |28                 |NOT MEASURED       |NOT MEASURED       |0                 |",
+            "+-------------------+-------------------+-------------------+-------------------+-------------------+-------------------+------------------+",
+            "",
+            "DCC : 1996-02-02 -> 2026-10-12 (30.69 years) -- PRICE-ONLY, TOTAL RETURN (dividends reinvested)",
+            "      8 signals; 8 with a negative IR at every cost; 6 of 8 negative in absolute terms at the measured 22.185 bps",
+            "",
+            "No performance claim. Every one of the 14 is withheld; this reports, it does not re-tune."
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 2,
+            "png": "demo/products/system/frames/f02.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 334549,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 3,
+          "png": "demo/products/system/frames/f03.png",
+          "title": "The System - the chassis, and the gate refusing",
+          "state": "REFUSED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.chassis.GovernanceGate.evaluate",
+            "mql5bots.system.chassis.Broker.send",
+            "mql5bots.system.chassis.Broker._verify",
+            "tools.enforcement_record.build_record"
+          ],
+          "value_source_call": "mql5bots.system.chassis.Broker.send(<raw dict | None | forged GateReceipt>) -> GateBypassError each time",
+          "displayed_values": [],
+          "displayed_lines": [
+            "the gate's own refusal strings, from the governed session:",
+            "     399  drawdown limit 0.01 breached",
+            "     252  no setup",
+            "      42  holding",
+            "       1  correlated above 0.70 with a holder",
+            "       1  entry without stop rejected",
+            "       1  position limit 2 reached",
+            "       1  total open risk cap 0.0110",
+            "       1  zero stop distance",
+            "",
+            "the broker's own refusal log \u2014 three bypass attempts, all refused:",
+            "  REFUSED  a raw dict, not a receipt -> broker refuses 'dict': an order reaches the broker only as a GateReceipt minted by the gate",
+            "  REFUSED  None -> broker refuses 'NoneType': an order reaches the broker only as a GateReceipt minted by the gate",
+            "  REFUSED  a forged receipt (tag does not verify) -> broker refuses a receipt whose tag does not verify: this receipt was not minted by this gate (forged or foreign)",
+            "",
+            "receipts the broker accepted in this probe: 0"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 3,
+            "png": "demo/products/system/frames/f03.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 241983,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 4,
+          "png": "demo/products/system/frames/f04.png",
+          "title": "The System - one governed run through the chassis",
+          "state": "MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "mql5bots.system.chassis.build_default_portfolio",
+            "mql5bots.system.chassis.Chassis.run",
+            "mql5bots.system.chassis.RunResult",
+            "mql5bots.system.chassis.GovernanceGate.stats"
+          ],
+          "value_source_call": "mql5bots.system.chassis.build_default_portfolio().run(<240 deterministic in-process bars>)",
+          "displayed_values": [
+            {
+              "row": "bars",
+              "value": "240"
+            },
+            {
+              "row": "strategies",
+              "value": "6"
+            },
+            {
+              "row": "orders",
+              "value": "1"
+            },
+            {
+              "row": "approvals",
+              "value": "1"
+            },
+            {
+              "row": "gate refusals",
+              "value": "1439"
+            },
+            {
+              "row": "broker refusals",
+              "value": "0"
+            },
+            {
+              "row": "chain ok",
+              "value": "true"
+            },
+            {
+              "row": "chain entries",
+              "value": "1441"
+            },
+            {
+              "row": "accepted",
+              "value": "1"
+            },
+            {
+              "row": "blocked_correlation",
+              "value": "0"
+            },
+            {
+              "row": "blocked_daily_loss",
+              "value": "0"
+            },
+            {
+              "row": "blocked_drawdown",
+              "value": "0"
+            },
+            {
+              "row": "blocked_hold",
+              "value": "1439"
+            },
+            {
+              "row": "blocked_kill",
+              "value": "0"
+            },
+            {
+              "row": "blocked_max_positions",
+              "value": "0"
+            },
+            {
+              "row": "blocked_no_stop",
+              "value": "0"
+            },
+            {
+              "row": "blocked_strategy_dd",
+              "value": "0"
+            },
+            {
+              "row": "blocked_total_risk",
+              "value": "0"
+            },
+            {
+              "row": "blocked_zero_size",
+              "value": "0"
+            },
+            {
+              "row": "closed",
+              "value": "0"
+            },
+            {
+              "row": "killed",
+              "value": "0"
+            }
+          ],
+          "displayed_lines": [
+            "+-------------------------+------------------------+",
+            "|the governed run         |value                   |",
+            "+-------------------------+------------------------+",
+            "|bars                     |240                     |",
+            "|strategies               |6                       |",
+            "|orders                   |1                       |",
+            "|approvals                |1                       |",
+            "|gate refusals            |1439                    |",
+            "|broker refusals          |0                       |",
+            "|chain ok                 |true                    |",
+            "|chain entries            |1441                    |",
+            "+-------------------------+------------------------+",
+            "",
+            "+-----------------------------+----------------------------+",
+            "|gate counter                 |count                       |",
+            "+-----------------------------+----------------------------+",
+            "|accepted                     |1                           |",
+            "|blocked_correlation          |0                           |",
+            "|blocked_daily_loss           |0                           |",
+            "|blocked_drawdown             |0                           |",
+            "|blocked_hold                 |1439                        |",
+            "|blocked_kill                 |0                           |",
+            "|blocked_max_positions        |0                           |",
+            "|blocked_no_stop              |0                           |",
+            "|blocked_strategy_dd          |0                           |",
+            "|blocked_total_risk           |0                           |",
+            "|blocked_zero_size            |0                           |",
+            "|closed                       |0                           |",
+            "|killed                       |0                           |",
+            "+-----------------------------+----------------------------+"
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 4,
+            "png": "demo/products/system/frames/f04.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 233103,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 5,
+          "png": "demo/products/system/frames/f05.png",
+          "title": "The System - the verification instrument",
+          "state": "NOT MEASURED",
+          "provenance": "RENDERED FROM SHIPPED CODE",
+          "code_paths": [
+            "tools.verification_report.build_report",
+            "tools.verification_report.render",
+            "harness.fix_contract.ReSpec.strict_verdict"
+          ],
+          "value_source_call": "tools.verification_report.render(tools.verification_report.build_report(tools.verification_report._example_definition()))",
+          "displayed_values": [],
+          "displayed_lines": [
+            "1. REALISED / CARRIED SPLIT \u2014 MT5 force-closes at the window boundary ('end of test')",
+            "----------------------------------------------------------------------------------------------------",
+            "  YEAR     CLOSED  REALISED  CARRIED  WINS(R)    REPORTED$     CARRIED$    REALISED$",
+            "  2019          3         3        0        2       290.00         0.00       290.00",
+            "  2020          3         3        0        2       290.00         0.00       290.00",
+            "  2021          3         3        0        2       290.00         0.00       290.00",
+            "  2022          3         3        0        2       290.00         0.00       290.00",
+            "  2023          4         3        1        2       490.00       200.00       290.00",
+            "  2024          4         3        1        2       490.00       200.00       290.00",
+            "  SUM          20        18        2       12      2140.00       400.00      1740.00",
+            "  carried/reported ratio: 0.1869x",
+            "  FLEET REFERENCE (measured, cited): +16405.81 carried on -19684.62 realised \u2014 tools/report_realised.py over docs/multi_year*/*.htm (49 archived real-tick per-year reports)",
+            "  The reported net is carry + realised; a profit that is CARRY is not edge.",
+            "",
+            "5. DECISIVE GATE \u2014 strict_verdict() (beat the alternative, or it is not a pass)",
+            "----------------------------------------------------------------------------------------------------",
+            "  TEST total_return ........ 0.026980",
+            "  baseline (unmodified) .... 0.010000",
+            "  ALTERNATIVE (buy-and-hold) 0.300000   on the SAME window and axis",
+            "  gap vs alternative ....... -27.30 pp",
+            "  beats the alternative .... no",
+            "",
+            "  verdict()          : fixed   (profitability gate, back-compatible)",
+            "  strict_verdict()   : loses-to-alternative   <-- DECISIVE",
+            "  NOT CERTIFIED: the decisive gate did not return 'fixed'. This report tells the truth",
+            "  about a bot that does not beat the alternative it could have been spent on instead."
+          ],
+          "capture_source": null,
+          "png_verified": {
+            "frame": 5,
+            "png": "demo/products/system/frames/f05.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 313953,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        },
+        {
+          "frame": 6,
+          "png": "demo/products/system/frames/f06.png",
+          "title": "The System - Panel_Core on a live chart",
+          "state": "CAPTURE",
+          "provenance": "SCREEN CAPTURE",
+          "code_paths": [
+            "dist/Panel_Core/assets/screenshot_1.png",
+            "out/wave_ship/T1.json (unit T1 capture record)"
+          ],
+          "value_source_call": "mql5/Panel_Core.mq5 rendered on a live MT5 chart; captured by unit T1",
+          "displayed_values": [],
+          "displayed_lines": [],
+          "capture_source": "dist/Panel_Core/assets/screenshot_1.png",
+          "png_verified": {
+            "frame": 6,
+            "png": "demo/products/system/frames/f06.png",
+            "size": "2320x1320",
+            "corner_pixel": "srgba(13,27,46,1)",
+            "bytes": 2873587,
+            "lines_clipped": 0,
+            "clipped": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+; Apex_SessionBreak — WAVE_PARAMS candidate preset (PRE-REGISTERED 2026-10-21)
+; Selected by the WAVE_PARAMS sweep of 4,785 cells; PBO 0.0571; leave-one-out +26.55 bps.
+; NOT a certified alpha: it fails the programme's own 44.37 bps cost reading. See
+; out/wave_params/PREREG_session_break.json and docs/WAVE_PARAMS_VERDICT.md.
+; The SHIPPED defaults are unchanged — load this preset explicitly.
+InpMaxRiskPerTrade=0.01
+InpMaxDrawdown=0.20
+InpMaxDailyLoss=0.05
+InpMaxPositions=3
+InpMaxLot=1.00
+InpOpenHour=6
+InpSessionHours=16
+InpRangeBars=3
+InpAtrMult=15.0
+InpHoldBars=480
+InpMirroredTarget=false
+InpMagic=20261014
+InpSlippagePoints=20

@@ -1,0 +1,123 @@
+{
+  "attribution": {
+    "chosen_feature": "touch_dist_bps",
+    "chosen_threshold": 68.9534,
+    "dev_auc": 0.6170798898071626,
+    "fill_model": "realised (strict stop)",
+    "separation": {
+      "bar_move_bps": {
+        "auc": 0.4696969696969697,
+        "n_loss": 121,
+        "n_win": 6
+      },
+      "ref": {
+        "auc": 0.5151515151515151,
+        "n_loss": 121,
+        "n_win": 6
+      },
+      "reward_risk": {
+        "auc": 0.4049586776859504,
+        "n_loss": 121,
+        "n_win": 6
+      },
+      "sigma": {
+        "auc": 0.581267217630854,
+        "n_loss": 121,
+        "n_win": 6
+      },
+      "sigma_bps": {
+        "auc": 0.581267217630854,
+        "n_loss": 121,
+        "n_win": 6
+      },
+      "spread": {
+        "auc": 0.581267217630854,
+        "n_loss": 121,
+        "n_win": 6
+      },
+      "spread_bps": {
+        "auc": 0.48484848484848486,
+        "n_loss": 121,
+        "n_win": 6
+      },
+      "stop_dist_bps": {
+        "auc": 0.581267217630854,
+        "n_loss": 121,
+        "n_win": 6
+      },
+      "take_dist_bps": {
+        "auc": 0.48484848484848486,
+        "n_loss": 121,
+        "n_win": 6
+      },
+      "touch_dist_bps": {
+        "auc": 0.6170798898071626,
+        "n_loss": 121,
+        "n_win": 6
+      }
+    },
+    "window": "DEV 2019-01-01..2022-12-31"
+  },
+  "bot_id": "Apex_QuoteLadder",
+  "cost_bps_per_side": 22.185,
+  "data": "/Users/ahmedhassan/knowledge/mql5-bots/out/data/sp500_fred.csv",
+  "deflated_haircut": 1.6987647159788035,
+  "dev_result": {
+    "gate_passed": false,
+    "sharpe": -2.9561209055193536,
+    "total_return": -0.20012683278624943
+  },
+  "dev_window": [
+    "2019-01-01",
+    "2022-12-31"
+  ],
+  "diagnosis": {
+    "bars": 2512,
+    "bars_where_both_sides_unsatisfiable": 2511,
+    "flat_bars": 2512,
+    "reference_measurable": false,
+    "reference_trades": 0,
+    "unsatisfiable_share": 1.0
+  },
+  "disclosure": "no window in this programme is virgin; DEV and TEST have both been read before by earlier waves. The protocol is a discipline, not a claim of uncontaminated data.",
+  "mql5_port": "NOT DONE \u2014 the re-spec did not clear the gate",
+  "owner_files": [
+    "mql5/Apex_QuoteLadder.mq5",
+    "src/mql5bots/respec/quote_ladder.py",
+    "docs/FIX_Apex_QuoteLadder.md",
+    "tests/test_fix_quote_ladder.py"
+  ],
+  "params": {
+    "min_touch_bps": 68.9534
+  },
+  "pre_registered": true,
+  "rule": "quote the ladder from the last COMPLETED bar (history[-1].close) and observe the fill against the current bar; enter only when the touch distance to the quoted level is >= 68.95 bps of the reference close",
+  "search_trials": 9,
+  "test_harness_model": {
+    "concentration": 0.06144346625039074,
+    "gate_passed": true,
+    "sharpe": 1.5405999374464048,
+    "total_return": 0.11558564893974244,
+    "years_positive": 2,
+    "years_total": 2
+  },
+  "test_realised_model": {
+    "concentration": 0.25081414811379843,
+    "gate_passed": false,
+    "sharpe": -6.383653897783784,
+    "total_return": -0.2005112195715757,
+    "years_positive": 0,
+    "years_total": 2
+  },
+  "test_result": {
+    "gate_passed": false,
+    "sharpe": -6.383653897783784,
+    "total_return": -0.2005112195715757
+  },
+  "test_window": [
+    "2023-01-01",
+    "2024-12-31"
+  ],
+  "unit": "F6",
+  "verdict": "still-losing"
+}

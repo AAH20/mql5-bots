@@ -1,0 +1,140 @@
+Panel_Enforcement - MQL5 MARKET SUBMISSION PAYLOAD (paste-only)
+============================================================
+Prepared 2026-12-19. Blocks are in form order. Everything between a
+[FIELD] header and the next [FIELD] header is exactly what goes in that
+field: ASCII only, no markdown. Text is copied verbatim from listing.txt.
+
+FILES TO UPLOAD
+---------------
+Product file : Panel_Enforcement.ex5
+               35,314 bytes | v1.02 | built 2026-12-19 13:53
+               sha256 27fc328131cb92d8dc1a563ce89bf4e4cf725502782e425ebba276fefb95276a
+               compile log: 0 errors, 0 warnings
+Logo         : assets/logo_200x200.png (also logo_140x140.png, logo_60x60.png)
+Screenshot   : screenshots/screenshot_1.png
+               294,868 bytes | sha256 3eaf0b7a26307825357d4fee63a620d024a003dddc53dfd6fdab7b80a973d8d1
+               status: PASS - 1280x720 PNG, padded from assets/screenshot_1.png (1277x536, 2026-10-17 09:40); record file shown; no profit figure/ticket/backtest.
+
+============================================================
+[FIELD 1] NAME
+============================================================
+MT5 Read Only Enforcement Record Panel
+
+============================================================
+[FIELD 2] SHORT DESCRIPTION   (223 chars)
+============================================================
+A read-only MT5 panel that reads a sealed enforcement record and draws the enforcement state: the refusals, the rule each named, the gate's own reason, and the record's identity. A value it cannot compute says NOT MEASURED.
+
+IF THE FORM CAPS THIS FIELD BELOW 223 CHARACTERS, paste this instead (118 chars):
+Read-only MT5 panel: it draws the refusals in a sealed enforcement record, each rule named with the gate's own reason.
+
+============================================================
+[FIELD 3] FULL DESCRIPTION
+============================================================
+Panel_Enforcement is a read-only on-chart panel for MetaTrader 5. It reads one file and draws the enforcement state on the chart: the refusals, the rule each named, the gate's own reason string, and the record's identity.
+
+What it draws
+
+refusals - every gate refusal in the record.
+
+enforcement firing - the refusals that are the enforcement firing, that is, a governance rule.
+
+strategy declined - a hold, a strategy that declined rather than the guard firing.
+
+gate events and approvals - every gate verdict, and the orders that reached the broker.
+
+chain entries - the length of the SHA-256 hash chain.
+
+rules that fired - one row per governance rule, with its count.
+
+reasons - one row per refusal reason, the gate's own string, with its count.
+
+chain head and seal commitment - the record's identity.
+
+record file sha256 - the terminal's own SHA-256 of the bytes it read.
+
+Look first at the refusals row and the reasons below it. That is the product: the record that the guard fired, each refusal carrying the gate's own reason string, not a paraphrase.
+
+The NOT MEASURED contract
+
+A value the panel cannot compute renders the literal text NOT MEASURED. It is never a fabricated 0 that a reader would take for a measurement. A genuinely measured zero still renders 0, so the two stay distinguishable.
+
+Read-only
+
+The panel contains no order path. It does not call OrderSend, PositionOpen, TRADE_ACTION_DEAL or CTrade. It reads a file and draws text. It sizes no position on the account and holds no risk budget.
+
+It displays the record; it does not verify it
+
+The panel is MQL5 and the sealed chain is Python. MQL5 cannot reproduce the Python canonical-JSON seal or the hash links without reimplementing that exact serialisation, so the panel renders the record's declared state. Verification is the verifier's job, and the panel draws that line on the chart. The record file sha256 row is not the seal: it is the SHA-256 of the record file bytes, computed by the terminal's own hash function. It is a fingerprint that binds the displayed state to the exact bytes the panel read, but it is a different object from the record's seal commitment, and the panel labels the row NOT the seal on the chart.
+
+What this panel is not
+
+It is not a signal, not an Expert Advisor that trades and not a strategy. It makes no performance claim of any kind. It does not know, and does not say, where price is going. It does not prove that the record is genuine; the verifier is what proves it.
+
+Evidence boundary
+
+The panel was compiled with a bundled Wine and MetaEditor toolchain: 0 errors, 0 warnings, and a compiled file was produced. The panel was not attached to a chart and not run, and no Strategy Tester pass was made, so the runtime file read and the runtime render are not exercised. No live account was traded and no demo account was traded, because the panel has no order path. The terminal's own hash computation is not exercised on the authoring host. The MT5 build is 6259, read from the terminal's own log.
+
+No performance claim is made for this panel. It reports an enforcement event, not a return.
+
+============================================================
+[FIELD 4] CATEGORY / TYPE
+============================================================
+Exact category path to submit under:
+
+Market > MetaTrader 5 > Utilities > Risk management
+
+Product category radio: Auxiliary utility
+Type: Expert Advisor
+Closest alternative filter: Panels
+
+The utility filter names are the published MetaTrader 5 Market utility types:
+Order management, Risk management, Chart management, Informers, Data export,
+Graphical objects, Analyzers, Panels, Games. The Type field offers only Expert
+Advisor, Indicator or Script; these panels are not indicators and not scripts.
+Confirm the filter and the Type at submit time.
+
+============================================================
+[FIELD 5] PRICE
+============================================================
+59 USD, for unlimited use.
+
+============================================================
+[FIELD 6] VERSION
+============================================================
+1.02
+
+============================================================
+[FIELD 7] ACCOUNT TYPE
+============================================================
+NOT RECORDED IN THE BUNDLE - choose from the options the live form shows.
+
+============================================================
+[FIELD 8] ACTIVATIONS
+============================================================
+Not fixed in the bundle - leave the form default.
+
+============================================================
+[FIELD 9] TAGS / KEYWORDS  (only if the form exposes such a field; none documented)
+============================================================
+risk enforcement, refusal record, audit chain, governance, risk management, MT5 panel
+
+============================================================
+SCREENSHOT CHECK AGAINST MODERATION_PREFLIGHT.md sec.6
+============================================================
+screenshot check    PASS
+detail              PASS - 1280x720 PNG, padded from assets/screenshot_1.png (1277x536, 2026-10-17 09:40); record file shown; no profit figure/ticket/backtest.
+file                screenshots/screenshot_1.png, 1280x720 PNG, 294,868 bytes
+                     sha256 3eaf0b7a26307825357d4fee63a620d024a003dddc53dfd6fdab7b80a973d8d1
+PNG, <=2 MB         PASS
+720 px min / 1920x1080 max  PASS (1280x720)
+English, readable   PASS
+no profit/currency/ticket/backtest  PASS
+not faked           PASS (assets/screenshot_1.png 1277x536 -> padded, centred)
+
+STILL PENDING BEFORE SUBMIT
+----------------------------
+- Seller account verification on mql5.com (user AAH20 has no Seller badge yet).
+- Confirm on the live form: the short-description character limit (UNVERIFIED,
+  main text is 223 chars) and whether the screenshot field enforces
+  640x480 or the 720-minimum rule.

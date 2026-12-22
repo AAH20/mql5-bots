@@ -1,0 +1,404 @@
+{
+ "benchmark_declaration": {
+  "both_reported": true,
+  "declared_at": "2026-10-20T07:00:00+00:00",
+  "declared_before_the_run": true,
+  "primary_benchmark": "cash",
+  "rule": "the benchmark must match the exposure, and BOTH are reported on every reading",
+  "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+  "secondary_benchmark_definition": "the equal-weight average of the SAME 48 symbols' monthly returns on the SAME months, rebalanced monthly and charged no cost -- the market this book is neutral to, and the harder of the two. It is a rebalanced equal-weight index, not a fixed basket held from the first month, and it is labelled that way because the two are different benchmarks",
+  "why_the_primary_is_cash": "the book is market-neutral: the weights sum to zero, so it holds no net market exposure and measuring it against buy-and-hold of one leg would be a category error. The ratio against the equal-weight average is reported beside it on every reading, and it is the harder of the two"
+ },
+ "calendar_month_summary": {
+  "expected_under_the_null": 0.6000000000000001,
+  "familywise_false_positive_rate": 0.45963991233736334,
+  "months_with_abs_t_ge_2": 3,
+  "n_tests": 12,
+  "reading": "twelve independent tests at 5% produce at least one significant-looking month about half the time when nothing is there, so the count is compared against that rate and not against zero"
+ },
+ "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.premia.seasonality",
+ "corpus": {
+  "bars": 392321,
+  "declared_bars": 392321,
+  "declared_symbols": 48,
+  "dir": "~/knowledge/dcc-phase-signals/data/long_history",
+  "symbols": 48
+ },
+ "declared_at": "2026-10-20T07:00:00+00:00",
+ "deflation": {
+  "bar_annualised": null,
+  "n_trials": 3,
+  "note": "n_trials is the DECLARED family of three book depths, not a wider search. With three trials the trial-Sharpe variance is a two-degree-of-freedom estimate and the bar it produces is correspondingly unstable; it is reported and not leaned on.",
+  "phi_z": 0.9521384615703226,
+  "trial_sharpe_variance": 0.0032713972041297037,
+  "units": "per_period (monthly), T = observation count, as the statistic documents"
+ },
+ "drift_control": {
+  "drift_gross_mean_monthly": 0.0011040924566347709,
+  "drift_information_ratio_cash": 0.0665969209071193,
+  "drift_information_ratio_vs_buyhold": -0.8387359435098679,
+  "drift_net_mean_monthly": 0.001052478375002118,
+  "n_months": 490,
+  "reading": "the drift book is the same construction with the calendar removed. If it earns most of the seasonal book's spread, the spread is a drift tilt and not a seasonal effect",
+  "seasonal_gross_mean_monthly": 0.008405310088698777,
+  "seasonal_minus_drift_gross": 0.007301217632064006,
+  "seasonal_net_mean_monthly": 0.004979305880281943,
+  "window": {
+   "first": "1986-01",
+   "last": "2026-10"
+  }
+ },
+ "evaluated_at": "2026-10-20T08:01:40.956720+00:00",
+ "evidence_boundary": "MEASURED HERE: the seasonal book on the 48-symbol adjusted-close corpus, its gross and net monthly series, both benchmarks, the per-calendar-month table, the permutation null and the minimum detectable effect. NOT MEASURED HERE: no fleet bot was re-run, no MQL5 was compiled, no live or paper trading was performed, no value or liquidity sort was formed, and no candidate is promoted.",
+ "family": "calendar_month_seasonality",
+ "gate": {
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": false,
+   "positive_information_ratio": true,
+   "positive_net_at_measured_cost": true
+  },
+  "definition": "positive net at the measured cost; positive information ratio against the declared primary benchmark (cash); deflated Sharpe Phi(z) >= 0.97; PBO < 0.5. A gate is conjunctive, so 3 of 4 is a fail",
+  "failed_conditions": [
+   "deflated_sharpe_ge_0.97",
+   "pbo_below_0.5"
+  ],
+  "gate_passed": false,
+  "not_measured": []
+ },
+ "generated_at": "2026-10-20T08:01:40.957413+00:00",
+ "held_out": {
+  "halves": {
+   "first_half": {
+    "annualized_sharpe_gross": 0.889580907616783,
+    "annualized_sharpe_net": 0.6616395892933701,
+    "gross_mean_monthly": 0.012132790838305391,
+    "information_ratio_cash": 0.6616395892933702,
+    "information_ratio_vs_buyhold": -0.6457878941518151,
+    "n_months": 249,
+    "net_mean_monthly": 0.009016199272040332,
+    "permutation_n": 200,
+    "permutation_p_value": 0.004975124378109453,
+    "window": [
+     "1985-04",
+     "2005-12"
+    ]
+   },
+   "second_half": {
+    "annualized_sharpe_gross": 0.47577482185195996,
+    "annualized_sharpe_net": 0.09724396407826993,
+    "gross_mean_monthly": 0.004692739262090576,
+    "information_ratio_cash": 0.09724396407826996,
+    "information_ratio_vs_buyhold": -0.9200009981595478,
+    "n_months": 250,
+    "net_mean_monthly": 0.000958560062090581,
+    "permutation_n": 200,
+    "permutation_p_value": 0.029850746268656716,
+    "window": [
+     "2006-01",
+     "2026-10"
+    ]
+   }
+  },
+  "split_at": "2006-01"
+ },
+ "hypothesis": "rank the 48 instruments of the corpus at the start of each calendar month by the mean of their own returns in that same calendar month over prior years, hold the top 5 equal long against the bottom 5 equal short, dollar-neutral at gross 1.0, rebalance monthly at the measured 22.185 bps, and report the gross and net book against cash (the exposure-matched benchmark) and against the equal-weight average of the same symbols on the same months",
+ "iron_rules_upheld": {
+  "both_benchmarks_reported": true,
+  "every_literature_claim_cited": true,
+  "information_ratio_beside_every_spread": true,
+  "no_premium_claimed_because_a_paper_found_one": true,
+  "no_promise_of_a_positive_result": true,
+  "none_is_not_measured_never_zero": true,
+  "the_14_bots_stay_withheld": true
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It records what one construction did on one historical panel, what the permutation null said about it, and what effect sizes 30 years of data could have detected. Nothing is promoted and no bot is named as passing.",
+ "not_measured": [
+  "value: the corpus carries adjusted closes and nothing else. No book value, no earnings, no fundamentals, so no HML-style sort can be formed. NOT MEASURED, and not a zero",
+  "illiquidity and high-idiosyncratic-risk sorts: the corpus is 48 large-cap survivors with no turnover, spread or float history, so the characteristics those sorts need do not exist here. NOT MEASURED"
+ ],
+ "pbo": {
+  "reason": null,
+  "value": 0.8051948051948052
+ },
+ "per_calendar_month": [
+  {
+   "mean": 0.021186140088142166,
+   "month": 1,
+   "n": 41,
+   "positive_years": 26,
+   "t_stat": 2.2354179990259078
+  },
+  {
+   "mean": 0.01534343128047036,
+   "month": 2,
+   "n": 41,
+   "positive_years": 29,
+   "t_stat": 2.005405711230317
+  },
+  {
+   "mean": 0.0014777342283920298,
+   "month": 3,
+   "n": 41,
+   "positive_years": 24,
+   "t_stat": 0.3222466406800322
+  },
+  {
+   "mean": -4.289082500872367e-06,
+   "month": 4,
+   "n": 42,
+   "positive_years": 23,
+   "t_stat": -0.0009953965344935611
+  },
+  {
+   "mean": 0.005696760934733357,
+   "month": 5,
+   "n": 42,
+   "positive_years": 18,
+   "t_stat": 0.9687718160759468
+  },
+  {
+   "mean": 0.007898935881847528,
+   "month": 6,
+   "n": 42,
+   "positive_years": 27,
+   "t_stat": 1.2932979432875757
+  },
+  {
+   "mean": -0.0014432388597175765,
+   "month": 7,
+   "n": 42,
+   "positive_years": 19,
+   "t_stat": -0.2570189441990456
+  },
+  {
+   "mean": 0.004919404549755929,
+   "month": 8,
+   "n": 42,
+   "positive_years": 24,
+   "t_stat": 0.8237708831728365
+  },
+  {
+   "mean": 0.009423102479359388,
+   "month": 9,
+   "n": 42,
+   "positive_years": 27,
+   "t_stat": 1.796452176267555
+  },
+  {
+   "mean": -0.0015020136307359612,
+   "month": 10,
+   "n": 42,
+   "positive_years": 21,
+   "t_stat": -0.2057994313018185
+  },
+  {
+   "mean": 0.006874646171780999,
+   "month": 11,
+   "n": 41,
+   "positive_years": 23,
+   "t_stat": 0.8949368260887514
+  },
+  {
+   "mean": -0.009878297651577396,
+   "month": 12,
+   "n": 41,
+   "positive_years": 14,
+   "t_stat": -2.1291623059490883
+  }
+ ],
+ "permutation": {
+  "exceedances": 0,
+  "n_permutations": 200,
+  "n_side": 5,
+  "null_max_abs": 0.005829746995152285,
+  "null_mean": 7.827903244284926e-05,
+  "null_median": -9.022485162511263e-06,
+  "null_p05": -0.0027514133806253865,
+  "null_p95": 0.0028906325368504592,
+  "observed_gross_mean": 0.008405310088698777,
+  "p_value": 0.004975124378109453,
+  "seed": 20261020,
+  "statistic": "gross_mean_monthly_return_of_the_seasonal_book",
+  "what_the_null_destroys": "the cross-year alignment of each symbol's own same-month returns, which is the object the seasonal hypothesis asserts"
+ },
+ "power": {
+  "book_monthly_sigma": 0.04133961549349625,
+  "note": "The pooled figure overstates the information available: the months are not independent draws of one effect, because each is scored from overlapping prior years and the seasonal hypothesis is a per-calendar-month statement. The per-calendar-month row is the binding one, and it is the number to compare against any effect size the literature reports.",
+  "per_calendar_month": {
+   "mde": 0.01786075523901555,
+   "mde_over_sigma": 0.43204937989385733,
+   "n_observations": 42,
+   "sigma": 0.04133961549349625,
+   "standard_error": 0.006378841156791268
+  },
+  "per_calendar_month_as_annualised_sharpe": 1.4966629547095764,
+  "pooled_months": {
+   "mde": 0.005181722979235853,
+   "mde_over_sigma": 0.12534521469003665,
+   "n_observations": 499,
+   "sigma": 0.04133961549349625,
+   "standard_error": 0.0018506153497270903
+  },
+  "pooled_months_as_annualised_sharpe": 0.43420856065754454,
+  "typical_n_per_calendar_month": 42
+ },
+ "primary": {
+  "alpha_beta": {
+   "alpha_gross_monthly": 0.006850217526064712,
+   "alpha_net_monthly": 0.0034088962319177756,
+   "beta_gross": 0.07433750619107381,
+   "beta_net": 0.07506970309217792
+  },
+  "annualized_return_gross": 0.0947762827536216,
+  "annualized_return_net": 0.05090106112098347,
+  "annualized_sharpe_gross": 0.7042849828148976,
+  "annualized_sharpe_net": 0.4172467822024921,
+  "breadth": {
+   "excluded_reasons": {
+    "fewer than 10 rankable symbols": 171,
+    "no prior year to score from": 11
+   },
+   "median_rankable": 32,
+   "months_excluded": 182,
+   "n_rankable_max": 47,
+   "n_rankable_min": 14
+  },
+  "buyhold_annualized_sharpe": 1.1443502323225314,
+  "buyhold_mean_monthly": 0.020919353396614136,
+  "cost_as_share_of_gross": 0.4075999781403922,
+  "cost_bps": 22.185,
+  "cost_drag_total": 1.709576100000003,
+  "first_month": "1985-04",
+  "gross_mean_monthly": 0.008405310088698777,
+  "gross_vol_monthly": 0.041342423826247726,
+  "information_ratio_cash": 0.4172467822024921,
+  "information_ratio_vs_buyhold": -0.7719184430705051,
+  "last_month": "2026-10",
+  "legs": {
+   "benchmark_mean_monthly": 0.020919353396614136,
+   "benchmark_minus_short": 0.006805513757712165,
+   "long_mean_monthly": 0.03092445981629953,
+   "long_minus_benchmark": 0.010005106419685394,
+   "note": "the legs are reported because a dollar-neutral book is not a beta-neutral one: a long-short spread assembled from five high-drift names against five low-drift names can earn a spread that is a risk tilt rather than a seasonal effect, and the decomposition is what makes that visible",
+   "short_mean_monthly": 0.01411383963890197
+  },
+  "min_history_years": 5,
+  "n_months": 499,
+  "n_side": 5,
+  "n_symbols": 48,
+  "net_mean_monthly": 0.004979305880281943,
+  "net_vol_monthly": 0.04133961549349625,
+  "periods_per_year": 12.0,
+  "t_stat_gross": 4.541591600348492,
+  "t_stat_net": 2.690621733477051,
+  "turnover_per_rebalance": 1.5442885771543076,
+  "turnover_total": 770.5999999999995
+ },
+ "primary_series": {
+  "keys": null,
+  "stored": false,
+  "why": "the monthly series is not stored in the record; it is reproducible from the command, and a stored path would be a second thing to drift"
+ },
+ "reproduce": {
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.premia.seasonality",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_premia_seasonality.py -ra"
+ },
+ "the_question": "does the corpus contain a persistent same-calendar-month effect in the cross-section, of the kind the pre-CRSP study reports for 1866-1926, and if it does not show one, is that because the effect is absent or because 30 years cannot resolve it",
+ "trial_family": [
+  {
+   "annualized_return_net": 0.049566296183235714,
+   "annualized_sharpe_gross": 0.6103120637395644,
+   "annualized_sharpe_net": 0.3586170006597521,
+   "breadth": {
+    "excluded_reasons": {
+     "fewer than 10 rankable symbols": 171,
+     "no prior year to score from": 11
+    },
+    "median_rankable": 32,
+    "months_excluded": 182,
+    "n_rankable_max": 47,
+    "n_rankable_min": 14
+   },
+   "cost_drag_total": 1.874632499999999,
+   "gross_mean_monthly": 0.009092193575814993,
+   "information_ratio_cash": 0.35861700065975216,
+   "information_ratio_vs_buyhold": -0.6911076150791118,
+   "n_months": 499,
+   "n_side": 3,
+   "net_mean_monthly": 0.005335415018700763,
+   "turnover_per_rebalance": 1.6933867735470922
+  },
+  {
+   "annualized_return_net": 0.05090106112098347,
+   "annualized_sharpe_gross": 0.7042849828148976,
+   "annualized_sharpe_net": 0.4172467822024921,
+   "breadth": {
+    "excluded_reasons": {
+     "fewer than 10 rankable symbols": 171,
+     "no prior year to score from": 11
+    },
+    "median_rankable": 32,
+    "months_excluded": 182,
+    "n_rankable_max": 47,
+    "n_rankable_min": 14
+   },
+   "cost_drag_total": 1.709576100000003,
+   "gross_mean_monthly": 0.008405310088698777,
+   "information_ratio_cash": 0.4172467822024921,
+   "information_ratio_vs_buyhold": -0.7719184430705051,
+   "n_months": 499,
+   "n_side": 5,
+   "net_mean_monthly": 0.004979305880281943,
+   "turnover_per_rebalance": 1.5442885771543076
+  },
+  {
+   "annualized_return_net": 0.028952528661557286,
+   "annualized_sharpe_gross": 0.5900922538995392,
+   "annualized_sharpe_net": 0.3028666038598863,
+   "breadth": {
+    "excluded_reasons": {
+     "fewer than 20 rankable symbols": 262,
+     "no prior year to score from": 11
+    },
+    "median_rankable": 35.5,
+    "months_excluded": 273,
+    "n_rankable_max": 47,
+    "n_rankable_min": 20
+   },
+   "cost_drag_total": 1.1999866499999976,
+   "gross_mean_monthly": 0.006046381522456307,
+   "information_ratio_cash": 0.3028666038598863,
+   "information_ratio_vs_buyhold": -0.8456371836353996,
+   "n_months": 408,
+   "n_side": 10,
+   "net_mean_monthly": 0.0031052377724563067,
+   "turnover_per_rebalance": 1.3257352941176468
+  }
+ ],
+ "unit": "M3",
+ "verdict": {
+  "failed_conditions": [
+   "deflated_sharpe_ge_0.97",
+   "pbo_below_0.5"
+  ],
+  "gate_passed": false,
+  "not_measured": [],
+  "status": "retired",
+  "the_answer_to_the_brief": "the gross book averaged 0.008405 a month over 499 months and the net 0.004979 at the measured 22.185 bps; the permutation null on the identical code path returned p = 0.0050 with 0 of 200 shuffles at or above the observation, so the calendar alignment carries measurable information on this panel. The drift control, the same book ranked on each symbol's unconditional prior mean return instead of its same-month return, earns 0.001104, so the spread is not the survivor panel's drift. It is also not a tradable result: the second half (2006-01 .. 2026-10) nets 0.000959 a month, the information ratio against holding the same names is -0.7719, and the gate fails on the deflated Sharpe (0.9521) and on the PBO (0.8052). A per-calendar-month effect would have to reach about 0.0179 a month to be detectable at 42 observations, so WHICH months carry the effect is NOT MEASURED and the pooled reading is the one the evidence supports."
+ },
+ "wave": "WAVE_PREMIA",
+ "window": {
+  "first_month": "1985-04",
+  "last_month": "2026-10",
+  "n_months": 499,
+  "n_symbols": 48,
+  "n_years": 41.58
+ },
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

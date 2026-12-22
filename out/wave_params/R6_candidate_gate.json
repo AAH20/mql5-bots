@@ -1,0 +1,76 @@
+{
+  "annualised_sharpe_per_year": 0.8835492522436691,
+  "candidate": {
+    "boundary_carried": 28,
+    "gross_bps_per_round_trip": 27.666073437672043,
+    "loo_bps": 26.55196484662817,
+    "params": {
+      "atr_mult": 15.0,
+      "hold_bars": 480,
+      "mirrored_target": false,
+      "open_hour": 6,
+      "range_bars": 3,
+      "session_gate": "signal",
+      "session_hours": 16
+    },
+    "realised_only_bps": 24.9042112682937,
+    "t_stat": 3.7066157197900895,
+    "trades": 561,
+    "years": 28,
+    "years_positive": 21
+  },
+  "cells_searched": 4785,
+  "conditions": {
+    "deflated_sharpe_ge_0_97": {
+      "basis": "period = one year, n = 28, n_trials = 4785 searched cells, trial variance from those cells' own yearly Sharpes",
+      "passed": false,
+      "value": 2.4284410063758395e-07
+    },
+    "pbo_below_0_5": {
+      "basis": "CSCV, 7 contiguous 4-year blocks, every 3-of-7 partition",
+      "passed": true,
+      "value": 0.05714285714285714
+    },
+    "positive_information_ratio": {
+      "basis": "yearly excess over a constant buy-and-hold rate implied by EURUSD -4.61% over 28y",
+      "passed": true,
+      "value": 0.947711923448826
+    },
+    "positive_net_at_measured_cost": {
+      "basis": "A2's stated model: TWO position changes per round trip",
+      "passed": false,
+      "value": -3920.69214003284
+    },
+    "positive_net_under_one_leg_reading": {
+      "basis": "the cheaper reading K2 uses: 22.185 bps per round trip",
+      "passed": true,
+      "value": 1286.5000014121606
+    }
+  },
+  "conditions_passed": 3,
+  "cost_reduction_needed_pct": 37.646893311534726,
+  "deflation_by_declared_trials": {
+    "1": 1.0,
+    "10": 0.6656294930887627,
+    "100": 0.019920791844630175,
+    "2": 0.9992322193885367,
+    "4785": 2.4284410063758395e-07,
+    "5": 0.9222179275873419,
+    "50": 0.08153315833745664,
+    "500": 0.00032349495824272553
+  },
+  "gate_passed": false,
+  "independent_edges_needed_at_measured_sharpe": 7.467394133121882,
+  "ir_vs_cash": 0.8835492522436691,
+  "max_trials_for_phi_0_97": 3,
+  "measured_round_trip_cost_bps": 44.37,
+  "not_measured_rule": "None where a statistic cannot be computed; never 0",
+  "raw_kurtosis": 2.2913232171712,
+  "required_cost_per_leg_bps": 13.833036718836022,
+  "required_round_trip_cost_bps": 27.666073437672043,
+  "required_sharpe_for_phi_0_97": 2.4144337920006365,
+  "skew": 0.2483202897338874,
+  "trial_sharpe_variance": 0.2580486855898455,
+  "unit": "R6",
+  "wave": "WAVE_PARAMS"
+}

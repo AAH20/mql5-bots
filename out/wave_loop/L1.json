@@ -1,0 +1,440 @@
+{
+ "unit": "L1",
+ "wave": "WAVE_LOOP",
+ "deliverable": "a DECLARED, VERSIONED registry of candidate specifications (each with a hypothesis stated in words, its parameters, its registration timestamp and its status) and a runner that evaluates one or all of them under the gate and writes a machine-readable result per candidate",
+ "artifacts": {
+  "registry": "src/mql5bots/loop/registry.py",
+  "package": "src/mql5bots/loop/__init__.py",
+  "runner": "tools/eval_runner.py",
+  "tests": "tests/test_loop_registry.py",
+  "results_dir": "out/wave_loop/results/",
+  "record": "out/wave_loop/L1.json"
+ },
+ "tdd": {
+  "iron_law": "the test file was written FIRST; the modules were then created as stubs so the first run failed with ASSERTIONS, not an import error",
+  "red": "tests/test_loop_registry.py run against module stubs -> 40 failed, 13 passed, 0 collection errors (the failures are assertion/refusal failures, not ImportError)",
+  "green": "53 passed",
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_loop_registry.py"
+ },
+ "registry": {
+  "schema_version": "1.0",
+  "statuses": [
+   "live",
+   "retired",
+   "promoted"
+  ],
+  "refusal": "a candidate with no stated hypothesis is REFUSED at construction (MissingHypothesis): a candidate without a hypothesis is a parameter search wearing a name",
+  "n_trials_derived": 7,
+  "n_trials_rule": "n_trials() is DERIVED from the registry (the count of registered candidates), never hand-entered, so a family that grows cannot test a new candidate against an un-deflated bar",
+  "seed": "taken from the records this programme actually produced - out/wave_alpha/A1.json (the yield-curve macro regime) and out/wave_alpha/A2.json (the six FX bots re-tested at the measured cost) - not invented",
+  "candidate_count": 7,
+  "live_count": 0,
+  "candidates": [
+   {
+    "id": "Apex_ExecutionAC",
+    "hypothesis": "Bot #3 \u2014 Execution Scheduling (Almgren-Chriss style). -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+    "params": {
+     "symbol": "EURUSD",
+     "years_served": 28,
+     "period": "H1",
+     "measured_cost_bps": 22.185,
+     "missing_years": [],
+     "thesis_source": "src/mql5bots/execution_almgren_chriss.py"
+    },
+    "registered_at": "2026-10-17T20:47:04.421402+00:00",
+    "status": "retired",
+    "status_reason": "NONE of the 6 FX bots survives at the measured 22.185 bps cost -- every bot's costed net is negative and every bot's IR against buy-and-hold is negative at the measured cost. The answer holds under BOTH cost bases (the overlay applied to the raw tester net, and Y1 taken as the recorded 5 bps result so only the marginal 17.185 bps is charged).",
+    "source": "out/wave_alpha/A2.json",
+    "evidence": {
+     "record": "out/wave_alpha/A2.json",
+     "command": "python tools/true_cost_retest.py",
+     "window": "1999-01-01..2026-12-31",
+     "measured_cost_bps": 22.185,
+     "net_total_return": -3.4380515779200005,
+     "buyhold_total_return": -0.0461,
+     "information_ratio": -1.4058944047794322,
+     "deflated_sharpe_phi_z": null,
+     "pbo": null
+    }
+   },
+   {
+    "id": "Apex_FadeExtreme",
+    "hypothesis": "Bot #1 \u2014 FadeExtreme. The deliberate inverse of the measured loser. -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+    "params": {
+     "symbol": "EURUSD",
+     "years_served": 28,
+     "period": "H1",
+     "measured_cost_bps": 22.185,
+     "missing_years": [],
+     "thesis_source": "src/mql5bots/fade_extreme.py"
+    },
+    "registered_at": "2026-10-17T20:47:04.421402+00:00",
+    "status": "retired",
+    "status_reason": "NONE of the 6 FX bots survives at the measured 22.185 bps cost -- every bot's costed net is negative and every bot's IR against buy-and-hold is negative at the measured cost. The answer holds under BOTH cost bases (the overlay applied to the raw tester net, and Y1 taken as the recorded 5 bps result so only the marginal 17.185 bps is charged).",
+    "source": "out/wave_alpha/A2.json",
+    "evidence": {
+     "record": "out/wave_alpha/A2.json",
+     "command": "python tools/true_cost_retest.py",
+     "window": "1999-01-01..2026-12-31",
+     "measured_cost_bps": 22.185,
+     "net_total_return": -42.334604532819995,
+     "buyhold_total_return": -0.0461,
+     "information_ratio": -6.17655250061285,
+     "deflated_sharpe_phi_z": null,
+     "pbo": null
+    }
+   },
+   {
+    "id": "Apex_GoldTrend",
+    "hypothesis": "Bot \u2014 GoldTrend. The Donchian breakout held FIXED across two different instruments. -- tested at the measured 22.185 bps cost against buy-and-hold on XAUUSD (2004-01-01..2026-12-31)",
+    "params": {
+     "symbol": "XAUUSD",
+     "years_served": 23,
+     "period": "H4",
+     "measured_cost_bps": 22.185,
+     "missing_years": [
+      1999,
+      2000,
+      2001,
+      2002,
+      2003
+     ],
+     "thesis_source": "src/mql5bots/gold_trend.py"
+    },
+    "registered_at": "2026-10-17T20:47:04.421402+00:00",
+    "status": "retired",
+    "status_reason": "NONE of the 6 FX bots survives at the measured 22.185 bps cost -- every bot's costed net is negative and every bot's IR against buy-and-hold is negative at the measured cost. The answer holds under BOTH cost bases (the overlay applied to the raw tester net, and Y1 taken as the recorded 5 bps result so only the marginal 17.185 bps is charged).",
+    "source": "out/wave_alpha/A2.json",
+    "evidence": {
+     "record": "out/wave_alpha/A2.json",
+     "command": "python tools/true_cost_retest.py",
+     "window": "2004-01-01..2026-12-31",
+     "measured_cost_bps": 22.185,
+     "net_total_return": -9.0547223269425,
+     "buyhold_total_return": 2.9106,
+     "information_ratio": -2.9617205215032967,
+     "deflated_sharpe_phi_z": null,
+     "pbo": null
+    }
+   },
+   {
+    "id": "Apex_QuoteLadder",
+    "hypothesis": "Bot #5 \u2014 Inventory-Controlled Quote Ladder. -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+    "params": {
+     "symbol": "EURUSD",
+     "years_served": 28,
+     "period": "H1",
+     "measured_cost_bps": 22.185,
+     "missing_years": [],
+     "thesis_source": "src/mql5bots/quote_ladder.py"
+    },
+    "registered_at": "2026-10-17T20:47:04.421402+00:00",
+    "status": "retired",
+    "status_reason": "NONE of the 6 FX bots survives at the measured 22.185 bps cost -- every bot's costed net is negative and every bot's IR against buy-and-hold is negative at the measured cost. The answer holds under BOTH cost bases (the overlay applied to the raw tester net, and Y1 taken as the recorded 5 bps result so only the marginal 17.185 bps is charged).",
+    "source": "out/wave_alpha/A2.json",
+    "evidence": {
+     "record": "out/wave_alpha/A2.json",
+     "command": "python tools/true_cost_retest.py",
+     "window": "1999-01-01..2026-12-31",
+     "measured_cost_bps": 22.185,
+     "net_total_return": null,
+     "buyhold_total_return": null,
+     "information_ratio": null,
+     "deflated_sharpe_phi_z": null,
+     "pbo": null
+    }
+   },
+   {
+    "id": "Apex_SessionBreak",
+    "hypothesis": "Bot \u2014 SessionBreak. The edge is in the SESSION OPEN, not in the candle. -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+    "params": {
+     "symbol": "EURUSD",
+     "years_served": 28,
+     "period": "H1",
+     "measured_cost_bps": 22.185,
+     "missing_years": [],
+     "thesis_source": "src/mql5bots/session_break.py"
+    },
+    "registered_at": "2026-10-17T20:47:04.421402+00:00",
+    "status": "retired",
+    "status_reason": "NONE of the 6 FX bots survives at the measured 22.185 bps cost -- every bot's costed net is negative and every bot's IR against buy-and-hold is negative at the measured cost. The answer holds under BOTH cost bases (the overlay applied to the raw tester net, and Y1 taken as the recorded 5 bps result so only the marginal 17.185 bps is charged).",
+    "source": "out/wave_alpha/A2.json",
+    "evidence": {
+     "record": "out/wave_alpha/A2.json",
+     "command": "python tools/true_cost_retest.py",
+     "window": "1999-01-01..2026-12-31",
+     "measured_cost_bps": 22.185,
+     "net_total_return": -21.667017147548005,
+     "buyhold_total_return": -0.0461,
+     "information_ratio": -7.646737493173848,
+     "deflated_sharpe_phi_z": null,
+     "pbo": null
+    }
+   },
+   {
+    "id": "Apex_VolExpansion",
+    "hypothesis": "Bot \u2014 VolExpansion. Trade the VOLATILITY REGIME, not the price level. -- tested at the measured 22.185 bps cost against buy-and-hold on GBPJPY (1999-01-01..2026-12-31)",
+    "params": {
+     "symbol": "GBPJPY",
+     "years_served": 28,
+     "period": "H1",
+     "measured_cost_bps": 22.185,
+     "missing_years": [],
+     "thesis_source": "src/mql5bots/vol_expansion.py"
+    },
+    "registered_at": "2026-10-17T20:47:04.421402+00:00",
+    "status": "retired",
+    "status_reason": "NONE of the 6 FX bots survives at the measured 22.185 bps cost -- every bot's costed net is negative and every bot's IR against buy-and-hold is negative at the measured cost. The answer holds under BOTH cost bases (the overlay applied to the raw tester net, and Y1 taken as the recorded 5 bps result so only the marginal 17.185 bps is charged).",
+    "source": "out/wave_alpha/A2.json",
+    "evidence": {
+     "record": "out/wave_alpha/A2.json",
+     "command": "python tools/true_cost_retest.py",
+     "window": "1999-01-01..2026-12-31",
+     "measured_cost_bps": 22.185,
+     "net_total_return": -1.32870397782,
+     "buyhold_total_return": 0.1298,
+     "information_ratio": -0.29014812325652195,
+     "deflated_sharpe_phi_z": null,
+     "pbo": null
+    }
+   },
+   {
+    "id": "yield_curve_regime",
+    "hypothesis": "the yield-curve macro regime (FRED 10Y-2Y spread) as a risk dial",
+    "params": {
+     "threshold_sessions": 20,
+     "scale": 0.0,
+     "direction": "dial",
+     "dev_window": [
+      "1976-06-01",
+      "2004-12-31"
+     ],
+     "test_window": [
+      "2005-01-01",
+      "2026-10-16"
+     ],
+     "measured_cost_bps": 22.185,
+     "trial_family_size": 8
+    },
+    "registered_at": "2026-10-17T20:57:03.419365+00:00",
+    "status": "retired",
+    "status_reason": "FAIL - the gate did not pass. No MQL5 EA was built.",
+    "source": "out/wave_alpha/A1.json",
+    "evidence": {
+     "record": "out/wave_alpha/A1.json",
+     "command": "python out/wave_alpha/measure_a1.py",
+     "window": "2005-01-01..2026-10-16",
+     "measured_cost_bps": 22.185,
+     "net_total_return": 6.882602356608736,
+     "buyhold_total_return": 11.57960228735328,
+     "information_ratio": -0.35400809628144414,
+     "deflated_sharpe_phi_z": 1.0,
+     "pbo": 0.0,
+     "n_trials": 8.0
+    }
+   }
+  ]
+ },
+ "runner": {
+  "gate_definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "conditions": [
+   "positive_net_at_measured_cost",
+   "positive_information_ratio",
+   "deflated_sharpe_ge_0.97",
+   "pbo_below_0.5"
+  ],
+  "thresholds": {
+   "deflated_sharpe_phi_z": 0.97,
+   "pbo": 0.5,
+   "net": "> 0 at the MEASURED cost",
+   "information_ratio": "> 0 against buy-and-hold on the IDENTICAL window"
+  },
+  "never_promotes": "the runner EVALUATES: gate_passed is the only pass signal, and the result carries promoted=false unconditionally - there is no path to a promotion on a raw return",
+  "none_is_not_measured": "a None input fails its condition AND is named in not_measured; it is never read as 0",
+  "wired_not_rebuilt": "the runner does not recompute the statistics; it applies the gate to the MEASURED numbers and cites the record and command behind each result",
+  "run": {
+   "command": "python tools/eval_runner.py",
+   "candidates_evaluated": 7,
+   "gate_passed": 0,
+   "promoted": 0,
+   "n_trials": 7
+  },
+  "results": [
+   {
+    "candidate_id": "Apex_ExecutionAC",
+    "gate_passed": false,
+    "disposition": "fails-gate",
+    "checks": {
+     "positive_net_at_measured_cost": false,
+     "positive_information_ratio": false,
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false
+    },
+    "not_measured": [
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "net_total_return": -3.4380515779200005,
+    "buyhold_total_return": -0.0461,
+    "information_ratio": -1.4058944047794322,
+    "deflated_sharpe_phi_z": null,
+    "pbo": null,
+    "measured_cost_bps": 22.185,
+    "record": "out/wave_alpha/A2.json",
+    "command": "python tools/true_cost_retest.py",
+    "promoted": false
+   },
+   {
+    "candidate_id": "Apex_FadeExtreme",
+    "gate_passed": false,
+    "disposition": "fails-gate",
+    "checks": {
+     "positive_net_at_measured_cost": false,
+     "positive_information_ratio": false,
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false
+    },
+    "not_measured": [
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "net_total_return": -42.334604532819995,
+    "buyhold_total_return": -0.0461,
+    "information_ratio": -6.17655250061285,
+    "deflated_sharpe_phi_z": null,
+    "pbo": null,
+    "measured_cost_bps": 22.185,
+    "record": "out/wave_alpha/A2.json",
+    "command": "python tools/true_cost_retest.py",
+    "promoted": false
+   },
+   {
+    "candidate_id": "Apex_GoldTrend",
+    "gate_passed": false,
+    "disposition": "fails-gate",
+    "checks": {
+     "positive_net_at_measured_cost": false,
+     "positive_information_ratio": false,
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false
+    },
+    "not_measured": [
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "net_total_return": -9.0547223269425,
+    "buyhold_total_return": 2.9106,
+    "information_ratio": -2.9617205215032967,
+    "deflated_sharpe_phi_z": null,
+    "pbo": null,
+    "measured_cost_bps": 22.185,
+    "record": "out/wave_alpha/A2.json",
+    "command": "python tools/true_cost_retest.py",
+    "promoted": false
+   },
+   {
+    "candidate_id": "Apex_QuoteLadder",
+    "gate_passed": false,
+    "disposition": "fails-gate",
+    "checks": {
+     "positive_net_at_measured_cost": false,
+     "positive_information_ratio": false,
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false
+    },
+    "not_measured": [
+     "positive_net_at_measured_cost",
+     "positive_information_ratio",
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "net_total_return": null,
+    "buyhold_total_return": null,
+    "information_ratio": null,
+    "deflated_sharpe_phi_z": null,
+    "pbo": null,
+    "measured_cost_bps": 22.185,
+    "record": "out/wave_alpha/A2.json",
+    "command": "python tools/true_cost_retest.py",
+    "promoted": false
+   },
+   {
+    "candidate_id": "Apex_SessionBreak",
+    "gate_passed": false,
+    "disposition": "fails-gate",
+    "checks": {
+     "positive_net_at_measured_cost": false,
+     "positive_information_ratio": false,
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false
+    },
+    "not_measured": [
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "net_total_return": -21.667017147548005,
+    "buyhold_total_return": -0.0461,
+    "information_ratio": -7.646737493173848,
+    "deflated_sharpe_phi_z": null,
+    "pbo": null,
+    "measured_cost_bps": 22.185,
+    "record": "out/wave_alpha/A2.json",
+    "command": "python tools/true_cost_retest.py",
+    "promoted": false
+   },
+   {
+    "candidate_id": "Apex_VolExpansion",
+    "gate_passed": false,
+    "disposition": "fails-gate",
+    "checks": {
+     "positive_net_at_measured_cost": false,
+     "positive_information_ratio": false,
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false
+    },
+    "not_measured": [
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "net_total_return": -1.32870397782,
+    "buyhold_total_return": 0.1298,
+    "information_ratio": -0.29014812325652195,
+    "deflated_sharpe_phi_z": null,
+    "pbo": null,
+    "measured_cost_bps": 22.185,
+    "record": "out/wave_alpha/A2.json",
+    "command": "python tools/true_cost_retest.py",
+    "promoted": false
+   },
+   {
+    "candidate_id": "yield_curve_regime",
+    "gate_passed": false,
+    "disposition": "fails-gate",
+    "checks": {
+     "positive_net_at_measured_cost": true,
+     "positive_information_ratio": false,
+     "deflated_sharpe_ge_0.97": true,
+     "pbo_below_0.5": true
+    },
+    "not_measured": [],
+    "net_total_return": 6.882602356608736,
+    "buyhold_total_return": 11.57960228735328,
+    "information_ratio": -0.35400809628144414,
+    "deflated_sharpe_phi_z": 1.0,
+    "pbo": 0.0,
+    "measured_cost_bps": 22.185,
+    "record": "out/wave_alpha/A1.json",
+    "command": "python out/wave_alpha/measure_a1.py",
+    "promoted": false
+   }
+  ]
+ },
+ "findings": [
+  "The registry is seeded with the 7 candidates the programme has actually evaluated; all 7 are retired with their record's verdict as the reason, and 0 are live.",
+  "Evaluated under the gate, 0 of the 7 pass. A1's yield-curve regime passes 3 of the 4 conditions and fails the information-ratio condition (IR -0.354 against buy-and-hold on the identical window); the 6 FX bots fail at the measured 22.185 bps cost, consistent with A2's own verdict (survivors_at_measured_cost: []).",
+  "The 6 A2 bots have NO deflated Sharpe and NO PBO measured; both are recorded as NOT MEASURED (None) and fail the gate rather than being read as a passing 0.",
+  "Apex_QuoteLadder's net and information ratio are None (an EMPTY BOOK is not a P&L of zero) and are reported as NOT MEASURED, never 0."
+ ],
+ "evidence_boundary": "IMPLEMENTED: the registry, its seed from the records, the gate, and the runner that writes a result per candidate. NOT IMPLEMENTED HERE: any strategy, any backtest, any market data, and any promotion. The runner computes no performance figure; it applies the gate to the MEASURED numbers recorded by the waves and cites the record and command behind each result. The 14 bots stay withheld - no candidate in this unit passes the gate.",
+ "no_performance_claim": "This record makes no performance claim and no superlative. It records what was tried, what each candidate scored, and that none passes the gate."
+}

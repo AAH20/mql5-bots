@@ -1,0 +1,265 @@
+{
+  "baseline_breakeven_per_leg_bps_from_R27": 6.687274231226405,
+  "effect_on_family_trial_count": "this exploration adds to the family of tried ideas and therefore further deflates any historical claim; it does not create a new one",
+  "hypothesis_pre_registered": true,
+  "method_limit": "entry re-priced only; exits left where the engine put them. A better entry would move an ATR stop anchored to entry, which this does NOT model, so this is the value of the fill price, not the value of the strategy",
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "question": "does a passive limit entry widen the slippage budget, net of missed signals?",
+  "reproduction_check": {
+    "EURUSD": {
+      "abs_diff": 3.716138508025324e-12,
+      "gross_bps": 27.666073437668327,
+      "ok": true,
+      "r17_gross_bps": 27.666073437672043,
+      "trades": 561
+    },
+    "GBPUSD": {
+      "abs_diff": 1.638866820030671e-11,
+      "gross_bps": 14.279216003824192,
+      "ok": true,
+      "r17_gross_bps": 14.279216003840581,
+      "trades": 543
+    },
+    "USDCHF": {
+      "abs_diff": 8.062883694037737e-12,
+      "gross_bps": 11.476450009892865,
+      "ok": true,
+      "r17_gross_bps": 11.476450009900928,
+      "trades": 1731
+    }
+  },
+  "response_monotone_in_delta": false,
+  "results": {
+    "0.00": {
+      "book": {
+        "breakeven_extra_slippage_per_leg_bps": 6.687274231222179,
+        "fill_rate_pct": 100.0,
+        "gross_bps": 13.552548462444358,
+        "gross_usd": 28713.967142839258,
+        "missed": 0,
+        "net_bps": 13.374548462444357,
+        "signals": 2835,
+        "trades": 2835,
+        "turnover_usd": 21187134.82000002
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "fill_rate_pct": 100.0,
+          "gross_bps": 27.666073437668327,
+          "gross_usd": 6493.692142856289,
+          "missed": 0,
+          "net_bps": 27.488073437668326,
+          "signals": 561,
+          "trades": 561,
+          "turnover_usd": 2347167.97
+        },
+        "GBPUSD": {
+          "fill_rate_pct": 100.0,
+          "gross_bps": 14.279216003824192,
+          "gross_usd": 3050.0935714250845,
+          "missed": 0,
+          "net_bps": 14.101216003824192,
+          "signals": 543,
+          "trades": 543,
+          "turnover_usd": 2136037.139999999
+        },
+        "USDCHF": {
+          "fill_rate_pct": 100.0,
+          "gross_bps": 11.476450009892865,
+          "gross_usd": 19170.18142855792,
+          "missed": 0,
+          "net_bps": 11.298450009892864,
+          "signals": 1731,
+          "trades": 1731,
+          "turnover_usd": 16703929.709999999
+        }
+      }
+    },
+    "0.10": {
+      "book": {
+        "breakeven_extra_slippage_per_leg_bps": 6.000433599643885,
+        "fill_rate_pct": 82.50440917107584,
+        "gross_bps": 12.17886719928777,
+        "gross_usd": 21162.678428556334,
+        "missed": 496,
+        "net_bps": 12.00086719928777,
+        "signals": 2835,
+        "trades": 2339,
+        "turnover_usd": 17376557.344999988
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "fill_rate_pct": 83.77896613190731,
+          "gross_bps": 25.054053162777834,
+          "gross_usd": 4863.822571427777,
+          "missed": 91,
+          "net_bps": 24.876053162777833,
+          "signals": 561,
+          "trades": 470,
+          "turnover_usd": 1941331.6239999975
+        },
+        "GBPUSD": {
+          "fill_rate_pct": 85.6353591160221,
+          "gross_bps": 17.907386098550127,
+          "gross_usd": 3279.648142854245,
+          "missed": 78,
+          "net_bps": 17.729386098550126,
+          "signals": 543,
+          "trades": 465,
+          "turnover_usd": 1831449.9529999983
+        },
+        "USDCHF": {
+          "fill_rate_pct": 81.10918544194108,
+          "gross_bps": 9.570289849160277,
+          "gross_usd": 13019.207714274304,
+          "missed": 327,
+          "net_bps": 9.392289849160276,
+          "signals": 1731,
+          "trades": 1404,
+          "turnover_usd": 13603775.768000009
+        }
+      }
+    },
+    "0.25": {
+      "book": {
+        "breakeven_extra_slippage_per_leg_bps": 4.778583616390295,
+        "fill_rate_pct": 64.93827160493827,
+        "gross_bps": 9.73516723278059,
+        "gross_usd": 13187.877142845857,
+        "missed": 994,
+        "net_bps": 9.55716723278059,
+        "signals": 2835,
+        "trades": 1841,
+        "turnover_usd": 13546636.464999987
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "fill_rate_pct": 68.27094474153297,
+          "gross_bps": 20.484934068056944,
+          "gross_usd": 3259.7928571434754,
+          "missed": 178,
+          "net_bps": 20.306934068056943,
+          "signals": 561,
+          "trades": 383,
+          "turnover_usd": 1591312.3499999999
+        },
+        "GBPUSD": {
+          "fill_rate_pct": 68.13996316758748,
+          "gross_bps": 19.77819968597718,
+          "gross_usd": 2863.024999997725,
+          "missed": 173,
+          "net_bps": 19.60019968597718,
+          "signals": 543,
+          "trades": 370,
+          "turnover_usd": 1447566.0300000007
+        },
+        "USDCHF": {
+          "fill_rate_pct": 62.85384170999422,
+          "gross_bps": 6.723660012491278,
+          "gross_usd": 7065.0592857046395,
+          "missed": 643,
+          "net_bps": 6.545660012491278,
+          "signals": 1731,
+          "trades": 1088,
+          "turnover_usd": 10507758.084999995
+        }
+      }
+    },
+    "0.50": {
+      "book": {
+        "breakeven_extra_slippage_per_leg_bps": 6.786854477933393,
+        "fill_rate_pct": 42.786596119929456,
+        "gross_bps": 13.751708955866787,
+        "gross_usd": 12027.72499999492,
+        "missed": 1622,
+        "net_bps": 13.573708955866786,
+        "signals": 2835,
+        "trades": 1213,
+        "turnover_usd": 8746349.299999999
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "fill_rate_pct": 45.09803921568628,
+          "gross_bps": 15.161241179850897,
+          "gross_usd": 1611.0778571432695,
+          "missed": 308,
+          "net_bps": 14.983241179850896,
+          "signals": 561,
+          "trades": 253,
+          "turnover_usd": 1062629.2650000001
+        },
+        "GBPUSD": {
+          "fill_rate_pct": 48.80294659300184,
+          "gross_bps": 24.354524956609655,
+          "gross_usd": 2460.8557142849454,
+          "missed": 278,
+          "net_bps": 24.176524956609654,
+          "signals": 543,
+          "trades": 265,
+          "turnover_usd": 1010430.5950000003
+        },
+        "USDCHF": {
+          "fill_rate_pct": 40.15020219526286,
+          "gross_bps": 11.921843792477103,
+          "gross_usd": 7955.7914285667,
+          "missed": 1036,
+          "net_bps": 11.743843792477103,
+          "signals": 1731,
+          "trades": 695,
+          "turnover_usd": 6673289.44
+        }
+      }
+    },
+    "1.00": {
+      "book": {
+        "breakeven_extra_slippage_per_leg_bps": -0.3688124654888211,
+        "fill_rate_pct": 2.1164021164021163,
+        "gross_bps": -0.5596249309776422,
+        "gross_usd": -24.54714285668352,
+        "missed": 2775,
+        "net_bps": -0.7376249309776421,
+        "signals": 2835,
+        "trades": 60,
+        "turnover_usd": 438635.6199999999
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "fill_rate_pct": 2.3172905525846703,
+          "gross_bps": -31.51710395723421,
+          "gross_usd": -204.9399999990194,
+          "missed": 548,
+          "net_bps": -31.69510395723421,
+          "signals": 561,
+          "trades": 13,
+          "turnover_usd": 65025.009999999995
+        },
+        "GBPUSD": {
+          "fill_rate_pct": 2.394106813996317,
+          "gross_bps": -19.749281635641832,
+          "gross_usd": -100.48428571430075,
+          "missed": 530,
+          "net_bps": -19.927281635641833,
+          "signals": 543,
+          "trades": 13,
+          "turnover_usd": 50879.97
+        },
+        "USDCHF": {
+          "fill_rate_pct": 1.9641825534373194,
+          "gross_bps": 8.703144605564468,
+          "gross_usd": 280.87714285663674,
+          "missed": 1697,
+          "net_bps": 8.525144605564467,
+          "signals": 1731,
+          "trades": 34,
+          "turnover_usd": 322730.6399999999
+        }
+      }
+    }
+  },
+  "trials_in_this_test": 15,
+  "unit": "R30",
+  "venue_bps_rt": 0.178,
+  "verdict": "no passive variant that keeps >=80% of the signals beats the market entry: the best viable delta is 0.10 with 12.001 bps net at a 82.5% fill rate against 13.375 bps at 100% fill. The only delta that nominally exceeds it (0.50, 13.574 bps) keeps just 42.8% of the signal set and the response is non-monotone (NOT monotone in delta), so those survivors are a selected subset rather than a better fill -- a +0.20 bps move bought with 42.8% of the signals is not an improvement. The budget stays at 6.69 bps/leg against R27's 6.69.",
+  "viable_fill_rate_floor_pct": 80.0,
+  "wave": "WAVE_PARAMS"
+}

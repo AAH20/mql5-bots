@@ -1,0 +1,33 @@
+{
+  "amended_at": "2026-10-21",
+  "amends": "PREREG_session_break.json",
+  "compile": "0 errors, 0 warnings",
+  "ea_source_sha256_after": "baabca949a5f4b73b0d82b6337cc1a0ae2b22bd8c59c59150f22153c9d8049d6",
+  "ea_source_sha256_before": null,
+  "ea_source_sha256_before_reason": "the repo is not under version control and the pre-amendment source was not hashed before editing; the 'before' state is therefore NOT MEASURED, not equal to the after",
+  "effect_on_the_gate": "none -- it records; forward.py decides",
+  "frozen_parameters_unchanged": true,
+  "hypothesis_unchanged": true,
+  "no_data_existed_at_amendment": "forward_from is 2026-10-21 and no forward fill had been produced on this host, so the amendment cannot have been fitted to forward outcomes",
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "param_hash_sha256_unchanged": "becb483fc80564f580c8a24081822eb419097ab1cff899d1b719a4e8d8322885",
+  "preset_sha256": "4201f3bbff623e972ad3ace2dbb8b93484efe008001b77d10d4b3d6408c749e6",
+  "unit": "PREREG_SESSION_BREAK_AMENDMENT_1",
+  "wave": "WAVE_PARAMS",
+  "what_changed": [
+    "input InpForwardJournal",
+    "input InpJournalFile",
+    "JournalOpen()",
+    "JournalClose()",
+    "JournalFill(ticket)",
+    "OnTradeTransaction()"
+  ],
+  "what_did_not_change": [
+    "every input listed as frozen in the pre-registration",
+    "the entry rule",
+    "the exit rule",
+    "the sizing rule",
+    "the .set file"
+  ],
+  "why": "the forward gate can only be read from realised forward fills, and the EA wrote none; the journal records deals and takes no decision"
+}

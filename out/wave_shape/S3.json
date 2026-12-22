@@ -1,0 +1,605 @@
+{
+ "declared_at": "2026-10-18T05:00:00+00:00",
+ "deliverable": "the pre-registered spread (JOB A) and the detector's numeric-axis fix so cross-instrument repeats are catchable (JOB B)",
+ "evaluated_at": "2026-10-18T06:00:00+00:00",
+ "generated_at": "2026-10-18T04:13:03.484384+00:00",
+ "iron_rules_upheld": {
+  "both_benchmarks_reported": true,
+  "no_raw_return_promotion": true,
+  "none_is_not_measured_never_zero": true,
+  "the_14_bots_stay_withheld": true,
+  "the_benchmark_is_declared_before_the_run": true,
+  "the_detector_is_not_loosened": true,
+  "the_gate_is_unchanged": true,
+  "the_selection_rule_is_fixed_before_the_run": true
+ },
+ "reproduce": [
+  "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.spread_prereg",
+  "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_spread_prereg.py tests/test_region_axis.py -ra"
+ ],
+ "sources": {
+  "/Users/ahmedhassan/knowledge/macro-data/T10Y2Y.csv": {
+   "sha256_12": "b589142e78fa"
+  },
+  "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_alpha/A1.json": {
+   "sha256_12": "d1856e426e5a"
+  },
+  "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_alpha/A2.json": {
+   "sha256_12": "d8797378e501"
+  },
+  "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_alpha/data/DGS10.csv": {
+   "sha256_12": "b972c9a2bbfb"
+  },
+  "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_alpha/data/NASDAQCOM.csv": {
+   "sha256_12": "b1c65ade2486"
+  },
+  "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_evolve/M1.json": {
+   "sha256_12": "1369b46df285"
+  },
+  "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_evolve2/E1.json": {
+   "sha256_12": "cfa9398c99a5"
+  }
+ },
+ "the_detectors_blind_spot_closed": {
+  "measured": {
+   "after_the_declared_axes": {
+    "expressible": 6,
+    "instrument_in_the_key": 6,
+    "per_record": [
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "EURUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "f0c758ccafd88e40f8936be26d209fe34af2a9fcd321fa37757c1daf05ea0d5b",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=EURUSD;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_ExecutionAC",
+      "declared_region": "instrument=EURUSD;period=H1"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "EURUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "638640e045c8dd6ca134e4d39e099eac10c43216941e86476d2e49e768ce9b2f",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=EURUSD;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_FadeExtreme",
+      "declared_region": "instrument=EURUSD;period=H1"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "XAUUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "a784f564f1fccf78c5418fafe9649e7eb18827aca16b711ed1d5021d0b65ea06",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=XAUUSD;period=H4' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_GoldTrend",
+      "declared_region": "instrument=XAUUSD;period=H4"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "EURUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "777080bd2175afcf683cfa8f4321688719cdb3191b735453708f3a4078932551",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=EURUSD;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_QuoteLadder",
+      "declared_region": "instrument=EURUSD;period=H1"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "EURUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "2c902ebe95516ee04bff779e6306890f460004fec19d0f8752dc6cbc607c1746",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=EURUSD;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_SessionBreak",
+      "declared_region": "instrument=EURUSD;period=H1"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "GBPJPY"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "14e3299f049d5b10afcd3e79b78d27619fbc7f7145239fd58a312aec8969f5a0",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=GBPJPY;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_VolExpansion",
+      "declared_region": "instrument=GBPJPY;period=H1"
+     }
+    ],
+    "refused": 0
+   },
+   "before_the_landed_join": {
+    "expressible": 0,
+    "instrument_in_the_key": false,
+    "per_record": [
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "EURUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "f0c758ccafd88e40f8936be26d209fe34af2a9fcd321fa37757c1daf05ea0d5b",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=EURUSD;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_ExecutionAC",
+      "declared_region": "instrument=EURUSD;period=H1"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "EURUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "638640e045c8dd6ca134e4d39e099eac10c43216941e86476d2e49e768ce9b2f",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=EURUSD;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_FadeExtreme",
+      "declared_region": "instrument=EURUSD;period=H1"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "XAUUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "a784f564f1fccf78c5418fafe9649e7eb18827aca16b711ed1d5021d0b65ea06",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=XAUUSD;period=H4' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_GoldTrend",
+      "declared_region": "instrument=XAUUSD;period=H4"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "EURUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "777080bd2175afcf683cfa8f4321688719cdb3191b735453708f3a4078932551",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=EURUSD;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_QuoteLadder",
+      "declared_region": "instrument=EURUSD;period=H1"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "EURUSD"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "2c902ebe95516ee04bff779e6306890f460004fec19d0f8752dc6cbc607c1746",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=EURUSD;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_SessionBreak",
+      "declared_region": "instrument=EURUSD;period=H1"
+     },
+     {
+      "after": "expressible",
+      "after_axes": [
+       "instrument",
+       "measured_cost_bps",
+       "period",
+       "years_served"
+      ],
+      "after_book": [
+       "GBPJPY"
+      ],
+      "after_instrument_in_key": true,
+      "after_region_digest": "14e3299f049d5b10afcd3e79b78d27619fbc7f7145239fd58a312aec8969f5a0",
+      "before": "InvalidRegion",
+      "before_reason": "declared region 'instrument=GBPJPY;period=H1' has no numeric axis at all: there is no neighbourhood to check",
+      "candidate_id": "Apex_VolExpansion",
+      "declared_region": "instrument=GBPJPY;period=H1"
+     }
+    ],
+    "refused_as_InvalidRegion": 6
+   },
+   "records_declaring_an_instrument": 6,
+   "records_in_the_ledger": 7,
+   "the_cross_instrument_repeat": {
+    "after": {
+     "axes": [
+      "instrument_0",
+      "instrument_1"
+     ],
+     "book": [
+      "EURUSD",
+      "GBPJPY"
+     ],
+     "genuine_cross_instrument_derivation": "admission",
+     "genuine_derivation_admitted": true,
+     "genuine_derivation_reason": "ADMITTED: cause class 'cost_exceeds_edge' in region 'spread_other_pair' carries a declared change anchored to spread_pair_failure.",
+     "region_expressible": true,
+     "repeat_caught": true,
+     "repeat_of_the_same_pair": "repeat_refused",
+     "same_pair_and_other_pair_are_one_region": false,
+     "the_pair_is_in_the_key": true
+    },
+    "before": {
+     "candidate_region_axes": [
+      "lag_sessions"
+     ],
+     "reason": "declared region 'instrument_0=EURUSD;instrument_1=GBPJPY' has no numeric axis at all: there is no neighbourhood to check",
+     "region_expressible": false,
+     "repeat_caught": false,
+     "repeat_of_the_same_pair": "admission",
+     "retired_failure_region_axes": [
+      "measured_cost_bps",
+      "years_served"
+     ],
+     "same_pair_and_other_pair_are_one_region": true,
+     "shared_axes_with_a_candidate": [],
+     "the_pair_is_in_the_key": false
+    },
+    "candidate_declared_parameters": {
+     "instrument_0": "EURUSD",
+     "instrument_1": "GBPJPY",
+     "lag_sessions": 1
+    },
+    "cause_class": "cost_exceeds_edge",
+    "declared_pair": [
+     "EURUSD",
+     "GBPJPY"
+    ],
+    "declared_region": "instrument_0=EURUSD;instrument_1=GBPJPY",
+    "reading": "a repeat whose book is ACROSS TWO DIFFERENT INSTRUMENTS is caught now and was not before. Before, the two-instrument region could not be expressed at all (InvalidRegion) and the landed workaround kept only the record's numeric metadata, which a candidate does not declare: the pair's failure shared no axis with the candidate, the repeat was ADMITTED, and a repeat of the pair and a repeat of a different pair were ONE region. Now the pair IS the key: the same pair is REFUSED, a different pair is a different region and is ADMITTED as a declared derivation.",
+    "the_other_pair": [
+     "EURUSD",
+     "XAUUSD"
+    ]
+   },
+   "the_detector_is_unchanged": true,
+   "the_instrument_blind_collision": {
+    "added_to_match_on": [
+     "instrument",
+     "period"
+    ],
+    "after_axes_first": [
+     "instrument",
+     "measured_cost_bps",
+     "period",
+     "years_served"
+    ],
+    "after_axes_second": [
+     "instrument",
+     "measured_cost_bps",
+     "period",
+     "years_served"
+    ],
+    "after_reading": "the two books are DIFFERENT regions: the declared instrument axis is in the key and it differs",
+    "after_same_region": false,
+    "before_axes_first": [
+     "measured_cost_bps",
+     "years_served"
+    ],
+    "before_axes_second": [
+     "measured_cost_bps",
+     "years_served"
+    ],
+    "before_reading": "the two books are the SAME region to the detector: the instrument is not in the key, so it cannot tell EURUSD from GBPJPY",
+    "before_same_region": true,
+    "no_looser": true,
+    "the_two_records": {
+     "first": "Apex_FadeExtreme",
+     "first_declared_region": "instrument=EURUSD;period=H1",
+     "second": "Apex_VolExpansion",
+     "second_declared_region": "instrument=GBPJPY;period=H1"
+    }
+   }
+  },
+  "no_loosening": "the declared-axis region's axis set is a SUPERSET of the numeric-only region's, and the detector intersects only when two regions share an axis AND overlap on every shared axis -- so an added axis can only REMOVE a match.",
+  "the_detector_is_unchanged": true,
+  "the_fix": "src/mql5bots/loop/region_axis.py gives EVERY region a DECLARED axis: a categorical value (EURUSD, H1) is mapped to a DECLARED integer code and becomes a numeric coordinate, so the instrument is IN the matching key. Nothing is dropped and no axis is removed, so the detector is given MORE to match on, never less.",
+  "the_limitation_this_fixes": "E1 recorded it plainly under the_detectors_reach: the detector cannot tell the EURUSD book from the GBPJPY book by region, because 6 of 7 recorded regions carry NO NUMERIC AXIS and the categorical instrument is dropped, so a repeat across instruments could slip through."
+ },
+ "the_reading_of_the_result": {
+  "the_annualized_sharpe_and_the_primary_information_ratio_coincide": "the primary benchmark is CASH, so the information ratio against it IS the annualized Sharpe of the net series. That is what a market-neutral book's primary benchmark means (brief Rule 1), not a duplication: the SECONDARY benchmark is the buy-and-hold of leg 0, and it is reported beside it.",
+  "the_direction_of_the_spread": "the book is long one leg and short the other at the same size, so its net exposure is zero by construction; the measured net return is a spread return, and it is NOT compared to buy-and-hold of either leg as if the exposure were the same.",
+  "the_held_out_half": "both halves of the declared split are reported. The brief withholds the 14 bots unless a candidate passes on held-out data; this candidate does not pass the gate on the whole window, so no bot is named and none is promoted.",
+  "the_pbo_is_read_plainly": "E1-a's PBO was 1.0 -- the worst possible -- because the selection was made after seeing the data. This unit's PBO is 0.0, and it is reported as measured rather than as a clearance: it is a property of the DECLARED family (the registered reading, its mirror, and the cited failure's own rotation), whose membership was fixed in the registration, and the evaluated candidate is the pre-registered member rather than the family's best. The family's best is not evaluated here at all: ``select`` refuses.",
+  "what_passed_and_what_failed": "the gate's four conditions, measured on the whole registered window: positive net at the measured cost, positive information ratio against the declared CASH benchmark, and PBO below 0.5 are each true; the deflated Sharpe Phi(z) is not. The candidate is RETIRED with its reason and its region eliminated. That is the result."
+ },
+ "the_registration": {
+  "also_reported": [
+   "buy-and-hold of leg 1 (the 10Y par-bond duration proxy), on the identical axis",
+   "the cited failure's own derived shape (E1-a's rotation), measured by the same machinery so the two numbers are comparable"
+  ],
+  "cause_class": "information_ratio_insufficient",
+  "charges_both_legs": true,
+  "cites": [
+   "yield_curve_regime",
+   "yield_curve_two_asset"
+  ],
+  "cost_bps_per_change": 22.185,
+  "declared_change": "E1-a's recorded cause was the information ratio, and its recorded DEFECT was the selection: PBO 1.0, meaning the reading was arrived at after seeing the data. What differs is NOT the shape -- the two-asset direction is kept -- but the SELECTION RULE, which is stated in full before the run: the PAIR is the equity index against the 10Y par-bond duration proxy (the two instruments this programme holds series for), the DIRECTION RULE is long-leg-0 / short-leg-1 while risk_on and the mirror while risk_off, and the THRESHOLD is the cited failure's own 20 sustained sessions, carried over rather than chosen. What also differs is the EXPOSURE: E1-a rotated (one asset or the other, net exposure 1), while this book is long one leg and short the other (net exposure 0), so the benchmark that matches its exposure is CASH and not buy-and-hold. The change follows from the cause because a market-neutral book's active return is not beta given up: the two legs' betas offset, so the comparison is no longer the same shape that lost to buy-and-hold.",
+  "digest": "e036aa4eaf32a29701a576f387d45a7f16fb9c1596545682e09607ecf315506f",
+  "direction_rule": "risk_on (no sustained inversion at the registered threshold): leg 0 LONG (+1), leg 1 SHORT (-1). risk_off (sustained inversion): leg 1 LONG (+1), leg 0 SHORT (-1). Net exposure 0 at every session; gross exposure 2.",
+  "family": "S3",
+  "family_readings": [
+   "spread_prereg",
+   "spread_prereg_flipped",
+   "rotation_incumbent"
+  ],
+  "gate_conditions": [
+   "positive_net_at_measured_cost",
+   "positive_information_ratio",
+   "deflated_sharpe_ge_0.97",
+   "pbo_below_0.5"
+  ],
+  "gate_definition": "positive net at the MEASURED cost; positive information ratio against the DECLARED benchmark on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "hypothesis": "a market-neutral SPREAD on a pair, driven by the yield-curve state: while the curve is risk_on hold leg 0 (the equity index) LONG and leg 1 (the 10Y par-bond duration proxy) SHORT; while it is risk_off hold leg 1 LONG and leg 0 SHORT. The book is long one and short the other at the same size, so its net exposure is zero, and it is executed one session late at the measured cost charged on BOTH legs of every rotation",
+  "id": "yield_curve_spread_prereg",
+  "lag_sessions": 1,
+  "pair": [
+   {
+    "instrument": "NASDAQCOM",
+    "leg": "leg_0"
+   },
+   {
+    "instrument": "DGS10",
+    "leg": "leg_1"
+   }
+  ],
+  "parameter_region": {
+   "centre": {
+    "lag_sessions": 1.0,
+    "threshold_sessions": 20.0
+   },
+   "declared_at": "2026-10-18T05:00:00+00:00",
+   "declared_before_evaluation": true,
+   "digest": "2505ac6d2fa602a48cf055f11c98e7123f58e75cfdfd1ee5abb77928d856f300",
+   "half_width": {
+    "lag_sessions": 0.0,
+    "threshold_sessions": 5.0
+   },
+   "name": "spread_prereg_threshold_sessions_20"
+  },
+  "primary_benchmark": "cash",
+  "reading": "spread_prereg",
+  "registered_at": "2026-10-18T05:00:00+00:00",
+  "secondary_benchmark": "buy-and-hold of leg 0 (NASDAQCOM), on the identical window and axis",
+  "split_rule": "the aligned axis of the registered window is split at its MEDIAN SESSION into an in-sample half and a held-out half. A rule, declared in advance, not a cut chosen after seeing where the result came from.",
+  "threshold_sessions": 20,
+  "window": [
+   "2005-01-01",
+   "2026-10-16"
+  ]
+ },
+ "the_result": {
+  "benchmarks": {
+   "cash_primary": {
+    "information_ratio_vs_cash": 0.27702550550310834,
+    "note": "CASH is the primary benchmark: the book is long one leg and short the other, so its net exposure is zero by construction and buy-and-hold is not the exposure it carries.",
+    "total_return": 0.0
+   },
+   "leg_0_buyhold_secondary": {
+    "information_ratio_vs_leg_0_buyhold": -0.4925555485749574,
+    "instrument": "NASDAQCOM",
+    "total_return": 11.57960228735328
+   },
+   "leg_1_buyhold_reported": {
+    "information_ratio_vs_leg_1_buyhold": 0.14463383815793432,
+    "instrument": "DGS10",
+    "total_return": 0.6782943314978267
+   }
+  },
+  "family_readings": [
+   {
+    "annualized_sharpe": 0.27702550550310834,
+    "bench_duration_total_return": 0.6782943314978267,
+    "bench_equity_total_return": 11.57960228735328,
+    "cash_total_return": 0.0,
+    "cost_drag": 0.053244,
+    "gross_exposure": 2.0,
+    "gross_total_return": 1.3817180748493367,
+    "information_ratio_vs_cash": 0.27702550550310834,
+    "information_ratio_vs_leg_0_buyhold": -0.4925555485749574,
+    "information_ratio_vs_leg_1_buyhold": 0.14463383815793432,
+    "n_observations": 5438,
+    "net_exposure": 0.0,
+    "net_total_return": 1.2564617095445811,
+    "reading": "spread_prereg",
+    "switches": 6
+   },
+   {
+    "annualized_sharpe": -0.2975287300859634,
+    "bench_duration_total_return": 0.6782943314978267,
+    "bench_equity_total_return": 11.57960228735328,
+    "cash_total_return": 0.0,
+    "cost_drag": 0.053244,
+    "gross_exposure": 2.0,
+    "gross_total_return": -0.8834360010622935,
+    "information_ratio_vs_cash": -0.2975287300859634,
+    "information_ratio_vs_leg_0_buyhold": -0.4892419564187154,
+    "information_ratio_vs_leg_1_buyhold": -0.44839573033872354,
+    "n_observations": 5438,
+    "net_exposure": 0.0,
+    "net_total_return": -0.8894484638575593,
+    "reading": "spread_prereg_flipped",
+    "switches": 6
+   },
+   {
+    "annualized_sharpe": 0.566298820254817,
+    "bench_duration_total_return": 0.6782943314978267,
+    "bench_equity_total_return": 11.57960228735328,
+    "cash_total_return": 0.0,
+    "cost_drag": 0.026622,
+    "gross_exposure": 1.0,
+    "gross_total_return": 7.12468016361346,
+    "information_ratio_vs_cash": 0.5662988202548169,
+    "information_ratio_vs_leg_0_buyhold": -0.3378564371634332,
+    "information_ratio_vs_leg_1_buyhold": 0.3889490845594178,
+    "n_observations": 5438,
+    "net_exposure": 1.0,
+    "net_total_return": 6.909964584274704,
+    "reading": "rotation_incumbent",
+    "switches": 6
+   }
+  ],
+  "gate_evidence": {
+   "checks": {
+    "deflated_sharpe_ge_0.97": false,
+    "pbo_below_0.5": true,
+    "positive_information_ratio": true,
+    "positive_net_at_measured_cost": true
+   },
+   "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.spread_prereg",
+   "definition": "positive net at the MEASURED cost; positive information ratio against the DECLARED benchmark on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+   "deflated_sharpe_phi_z": 1.4918427957514815e-227,
+   "gate_passed": false,
+   "information_ratio": 0.27702550550310834,
+   "measured_cost_bps": 22.185,
+   "net_total_return": 1.2564617095445811,
+   "not_measured": [],
+   "pbo": 0.0,
+   "record": "out/wave_shape/S3.json",
+   "window": "2005-01-01..2026-10-16"
+  },
+  "gate_passed": false,
+  "held_out_split": {
+   "held_out": {
+    "annualized_sharpe": 0.40986909291150847,
+    "first_session": "2015-11-19",
+    "information_ratio_vs_cash": 0.4098690929115084,
+    "last_session": "2026-10-09",
+    "n_observations": 2719,
+    "net_total_return": 1.0918987825884447
+   },
+   "in_sample": {
+    "annualized_sharpe": 0.15473572315248654,
+    "first_session": "2005-01-03",
+    "information_ratio_vs_cash": 0.15473572315248652,
+    "last_session": "2015-11-18",
+    "n_observations": 2719,
+    "net_total_return": 0.07866677313733184
+   },
+   "rule": "the aligned axis of the registered window is split at its MEDIAN SESSION into an in-sample half and a held-out half. A rule, declared in advance, not a cut chosen after seeing where the result came from."
+  },
+  "measurement": {
+   "annualized_sharpe": 0.27702550550310834,
+   "axis_first": "2005-01-03",
+   "axis_last": "2026-10-09",
+   "charges_both_legs": true,
+   "cost_bps_per_change": 22.185,
+   "cost_drag": 0.053244,
+   "deflated_sharpe_phi_z": 1.4918427957514815e-227,
+   "gross_exposure": 2.0,
+   "gross_total_return": 1.3817180748493367,
+   "lag_sessions": 1,
+   "n_observations": 5438,
+   "n_trials": 14,
+   "n_trials_source": "registry.n_trials()",
+   "net_exposure": 0.0,
+   "net_total_return": 1.2564617095445811,
+   "pbo": 0.0,
+   "raw_kurtosis": 10.044417230043505,
+   "skew": -0.2644349297049212,
+   "switches": 6,
+   "threshold_sessions": 20,
+   "trial_sharpe_variance": 0.19333160949808958
+  },
+  "promoted": false,
+  "reading": "spread_prereg",
+  "reproduces_the_cited_derivation": {
+   "delta_information_ratio": 0.0,
+   "delta_net_total_return": 0.0,
+   "derivation": "yield_curve_two_asset",
+   "measured": true,
+   "measured_information_ratio_vs_buyhold": -0.3378564371634332,
+   "measured_net_total_return": 6.909964584274704,
+   "reading": "rotation_incumbent",
+   "record": "out/wave_evolve2/E1.json",
+   "record_information_ratio_vs_buyhold": -0.3378564371634332,
+   "record_net_total_return": 6.909964584274704
+  },
+  "retired": true,
+  "retirement_reason": "failed the gate: deflated_sharpe_ge_0.97",
+  "window": "2005-01-01..2026-10-16"
+ },
+ "unit": "S3",
+ "wave": "WAVE_SHAPE",
+ "what_this_does_NOT_claim": [
+  "no performance claim and no superlative: the measured figures are reported, not characterised",
+  "no promise of a positive result: a failed candidate is retired with its reason and its region eliminated, and that is a result",
+  "the deflated Sharpe and the PBO are the wave's own wired statistics, read from the registry's derived trial count; where they cannot be measured the condition FAILS and is NAMED in not_measured rather than read as zero",
+  "the region-axis fix makes the detector able to tell one book from another. It claims nothing about any strategy, and it promotes nothing"
+ ]
+}

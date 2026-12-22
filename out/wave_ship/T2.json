@@ -1,0 +1,185 @@
+{
+  "unit": "T2",
+  "wave": "WAVE_SHIP2",
+  "deliverable": "A per-bundle QUICKSTART.txt for the five bundles, and a rule-cited free-tier options paper ranked by time to first invoice.",
+  "generated": "2026-10-17 03:18 EEST (date on this host)",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "owned_paths": [
+    "dist/Panel_Risk/QUICKSTART.txt",
+    "dist/Panel_Journal/QUICKSTART.txt",
+    "dist/Panel_News/QUICKSTART.txt",
+    "dist/Panel_Enforcement/QUICKSTART.txt",
+    "dist/System_A_B/QUICKSTART.txt",
+    "docs/FREE_TIER_OPTIONS.md",
+    "out/wave_ship/T2.json"
+  ],
+  "read_first": [
+    "docs/MODERATION_PREFLIGHT.md (S2: 272 cited verdicts; rules R01-R34)",
+    "docs/ASSET_SPEC.md (S6: Name field, logo set, screenshot spec)",
+    "docs/PRICING_DECISION.md (M6/X2: entry prices, flat 20% commission)",
+    "docs/WAVE_MARKET_POSITIONING.md (V1: demand signals, ranking by demo downloads)",
+    "dist/*/listing.txt (the paste-ready submission text, incl. Type: Expert Advisor and price)"
+  ],
+
+  "gap_1_quickstart": {
+    "finding": "None of the five bundles carried a quickstart. The listing says why to buy; nothing said how to install.",
+    "delivered": "One plain-text ASCII QUICKSTART.txt per bundle, written for a non-technical buyer, covering: where the .ex5 goes, how to attach it, what appears on the chart and when, what READ-ONLY means in one sentence, and what to check if nothing appears.",
+    "files": [
+      {"bundle": "Panel_Risk", "path": "dist/Panel_Risk/QUICKSTART.txt", "bytes": 3731, "ascii_only": true, "ex5": "Panel_Risk.ex5", "install_dir": "MQL5\\Experts", "name": "MT5 Read Only Risk Panel with Live Loss", "price_usd": 49},
+      {"bundle": "Panel_Journal", "path": "dist/Panel_Journal/QUICKSTART.txt", "bytes": 4360, "ascii_only": true, "ex5": "Panel_Journal.ex5", "install_dir": "MQL5\\Experts", "name": "MT5 Read Only Trade Journal Panel", "price_usd": 39},
+      {"bundle": "Panel_News", "path": "dist/Panel_News/QUICKSTART.txt", "bytes": 4222, "ascii_only": true, "ex5": "Panel_News.ex5", "install_dir": "MQL5\\Experts", "name": "MT5 Read Only News Blackout Panel", "price_usd": 79},
+      {"bundle": "Panel_Enforcement", "path": "dist/Panel_Enforcement/QUICKSTART.txt", "bytes": 4515, "ascii_only": true, "ex5": "Panel_Enforcement.ex5", "install_dir": "MQL5\\Experts (+ record file into MQL5\\Files)", "name": "MT5 Read Only Enforcement Record Panel", "price_usd": 59},
+      {"bundle": "System_A_B", "path": "dist/System_A_B/QUICKSTART.txt", "bytes": 3755, "ascii_only": true, "ex5": "none for the product itself (the four bundled .ex5 are the console's tabs)", "install_dir": "MQL5\\Include for the .mqh; MQL5\\Experts for the four tab .ex5; Python tools run from the bundle folder", "name": "Verifiable Risk Governance for MT5", "price_usd": 39}
+    ],
+    "content_decisions": {
+      "install_location": "File > Open Data Folder > MQL5 > Experts, because every panel's listing.txt [CATEGORY] block records Type: Expert Advisor. Stated host-agnostically (the menu item opens the correct folder on any OS) so no host path is invented.",
+      "market_install_note": "Stated that a Market purchase installs the panel automatically and it is already in the Navigator, so the copy step is skipped.",
+      "read_only_sentence": "The single sentence used: the panel can look at the account and draw what it sees, but it cannot place, close or change any trade - it has no order path in it. This is a TRUE statement of fact (S2: 0 order-path lines; read_only_violations() == {}) and it is the selling point.",
+      "what_appears": "The rows are described from each panel's own listing full description (six risk rows; four pages x eight journal rows; three news states; the enforcement rows). They are described as what the panel draws, and the metric names are labelled as labels, not claims.",
+      "not_measured_contract": "Each quickstart states that an uncomputable row renders NOT MEASURED and that a measured zero still renders 0.00 (0.0000 for the journal, 0 for the enforcement panel), so the two stay distinguishable. This is the panel's own documented contract, not an outcome promise.",
+      "troubleshooting": "Ordered checks: file in the wrong folder; Navigator not refreshed / terminal not restarted; chart still loading; the panel's own position input (all four corners); the Algo Trading button, then re-attach; NOT MEASURED rows are normal when there is nothing to measure; the Experts tab in the Toolbox (Ctrl+T); re-attach. Panel-specific: Panel_News is live-chart-only and needs the terminal calendar loaded; Panel_Enforcement needs the record file in MQL5\\Files.",
+      "no_outcome_promise": "No quickstart promises a trading outcome. Each closes with a 'WHAT THIS PANEL DOES NOT DO' block: no trade, not a signal, not a strategy, no price prediction, no performance claim. The read-only property is stated as fact and is the selling point."
+    },
+    "system_a_b_honesty": "System_A_B has no compiled EX5 for the product itself. Its quickstart says so first, states it cannot be submitted to the MQL5 Market as assembled (rules I.1, IV.1), and then documents how to use the Python tools (python3 tools/verification_report.py BOT.json), where the .mqh header goes (MQL5\\Include), and that the four bundled .ex5 are the console's tabs that install like any panel (MQL5\\Experts)."
+  },
+
+  "gap_2_free_tier": {
+    "finding": "The free tier was unresolved, and the rules constrain it tightly.",
+    "delivered": "docs/FREE_TIER_OPTIONS.md - an options paper (not a decision), with the constraining rules quoted, three lawful shapes with tradeoffs, a ranking by time to first invoice, and the choice named as the owner's.",
+    "rules_relied_on": [
+      {"id": "R17", "section": "IV.12", "quote": "The Seller can distribute Products through the Market service at no cost (free of charge).", "use": "permits free distribution - the basis of the whole question"},
+      {"id": "R14", "section": "IV.9", "quote": "shall not 'limit Product functionality under separate demo versions'; spam list includes 'products having words Demo, Free, Trial, Light or similar in their name' and 'products with functional restrictions'", "use": "forbids Free/Demo/Trial/Light names and functionally restricted builds"},
+      {"id": "R22", "section": "V.6", "quote": "'A demo version of an Expert Advisor cannot be run on an online chart'; 'A demo version of an indicator cannot be run and seen on an online chart'", "use": "the panels are Type: Expert Advisor, so a demo of a panel cannot run on a chart - the panels cannot be demo-versioned at all"},
+      {"id": "R18", "section": "IV.13", "quote": "The minimum price of a paid Product that can be offered through the Market service is $30.", "use": "the paid floor; the free option is permitted, not required"},
+      {"id": "R13", "section": "IV.8", "quote": "shall not 'publish multiple copies of Products, which are based on the same idea and differ only in input parameter settings, symbols, and/or timeframes'", "use": "a free product must not be a parameter variant of a paid one"},
+      {"id": "R23", "section": "VII.4", "quote": "the 20% commission fee from the payment is charged automatically (flat: $100 -> $80)", "use": "a free product raises no payment and therefore no commission"},
+      {"id": "R24", "section": "VII.5", "quote": "The payment ... shall be frozen for a week for approval.", "use": "applies to a paid sale, not to a free listing"},
+      {"id": "R01", "section": "I.1", "quote": "a service for safe purchasing and selling of programs written in the MQL5/MQL4 language", "use": "bounds what a free product can be on the Market"},
+      {"id": "R02", "section": "IV.1", "quote": "The Product offered through the Market service can be provided only as a compiled file with the EX5/EX4 extension.", "use": "a free product must be a compiled EX5 too"}
+    ],
+    "the_deduction": "Section IV.12 permits free distribution. Section IV.9 spam-lists names containing Demo/Free/Trial/Light AND products with functional restrictions. Section V.6 says a demo Expert Advisor cannot be run on an online chart, and the panels are Expert Advisors (each listing.txt [CATEGORY] block records Type: Expert Advisor). Therefore the only lawful free tier is a SEPARATELY-NAMED, FULLY-FUNCTIONAL free product - never a demo, never a restricted build, never a name containing Free or Demo.",
+    "rank_instrument_note": {
+      "measured": "WAVE_MARKET_POSITIONING.md section 1.1 (re-verified live 2026-10-15) ranks the marketplace's visible demand signals as: demo downloads first, then review count, then rating. The Tier A leaders display 12,946 (Forex Trade Manager) and 38,417 (Trade Assistant) demo downloads; the whole Tier B enforcement tier's maximum is ~35.",
+      "consequence": "A free product is a RANK INSTRUMENT, not only a giveaway - it puts a download count and a review base in front of buyers.",
+      "not_verified": "No rule on the Market rules page states that the marketplace's own ranking algorithm uses demo downloads. That was NOT verified and is NOT asserted. What is measured is the demand signal the page displays and the programme's decision rule to rank by it.",
+      "compliant_form": "A free product which is fully functional in itself is the only compliant form of that instrument, for the IV.9 / V.6 reasons above."
+    },
+    "options": [
+      {
+        "id": "A",
+        "shape": "A fully-functional free product under a compliant name, with the paid tiers above it.",
+        "relies_on": ["IV.12 (free permitted)", "IV.9 (compliant name, no functional restriction)", "IV.8 (not a parameter variant of a paid product)"],
+        "cost_work": "Build or repackage one product as free; give it a compliant Name, a logo and a real screenshot; upload and pass moderation; the paid tiers must then still convert.",
+        "risk": "Competes with a paid sibling if same product/same category; IV.8 exposure if it looks like a parameter variant; raises NO invoice itself - the invoice still comes from a paid listing, after downloads and reviews accrue."
+      },
+      {
+        "id": "B",
+        "shape": "The lowest-priced listing as the acquisition surface, with no free tier at all.",
+        "relies_on": ["IV.13 (paid minimum $30)", "IV.12 read the other way - free is permitted, not required"],
+        "cost_work": "Nothing new to build. dist/Panel_Journal ($39) already exists; it needs only the shared human steps and an upload.",
+        "risk": "Gives up the rank instrument: no free download count accrues, and a zero-review paid listing opens with the least visibility."
+      },
+      {
+        "id": "C",
+        "shape": "A free product from a DIFFERENT category than the paid ones, so it does not cannibalise them.",
+        "relies_on": ["IV.12 (free permitted)", "IV.8 read conservatively - a genuinely different category is a direct answer to the same-idea spam rule"],
+        "cost_work": "A product built for a category this programme has not built for, with its own Name, logo, screenshot and run - a new build, not a repackaging.",
+        "risk": "The free product's downloads do not sit in the paid products' category, so its rank value does not transfer; the path from free to paid is longer; the new build is the least certain of the three."
+      }
+    ],
+    "ranking_by_time_to_first_invoice": {
+      "criterion": "The house criterion (WAVE_SHIP_BRIEF; apex-project-manager section 5b; DIRECT_CHANNEL_OFFER.md section 4.1): ordered by how many things outside this programme must be true before an invoice can be raised - fewest first. No duration was measured and none is promised; the ranking is this unit's decision.",
+      "order": [
+        {"rank": 1, "option": "B", "why": "Fewest dependencies: the paid listing already exists in a bundle; nothing new is built; the free product (which raises no invoice) is skipped entirely."},
+        {"rank": 2, "option": "A", "why": "One more thing to build than B, plus the downloads-and-reviews cycle that makes the paid listing visible; the free product itself raises no invoice."},
+        {"rank": 3, "option": "C", "why": "The largest build of the three, and the free product's traction does not sit in the paid products' category."}
+      ],
+      "choice": "B, first - the path with the fewest dependencies to a first invoice. The free tier is a rank instrument and pays off only after downloads and reviews accrue, so it is the SECOND move: once B has produced a first invoice and a first review base, Option A is the way the rules allow the free tier to widen visibility.",
+      "decision_owner": "The decision is the OWNER'S. The paper names a preference and the reasoning; it does not decide."
+    },
+    "shared_gate_under_all_options": "Every upload - free or paid - inherits the same open human steps recorded by S2 and S6: seller account + KYC (II, R30), a unique compliant Name (R26), the logo set (R27, produced by S6), a real capture of the product on a chart (R28, BLOCKED on this host), and a chart-attached run (V.1/V.8, R20). A free product removes none of these; it adds its own Name, logo and screenshot. So none of the three options is 'upload tomorrow' - the ranking is relative.",
+    "shapes_rejected": [
+      "A demo or trial build - unlawful: V.6 (demo EA cannot run online) and IV.9 (functional restrictions are spam-listed).",
+      "A product named Free / Demo / Trial / Light - IV.9 spam-lists those names.",
+      "A free product that is a parameter variant of a paid one - IV.8 treats same-idea parameter copies as spam.",
+      "A tester-only demo - V.6 confines a demo to the tester; for a panel that draws on a chart this shows the wrong thing; Panel_News's calendar path does not exist in the tester (FUNCTION_NOT_ALLOWED 4014), so a tester demo of it could not run at all."
+    ]
+  },
+
+  "rule_verification": {
+    "source_url": "https://www.mql5.com/en/market/rules",
+    "read_by": "unit S2 (docs/MODERATION_PREFLIGHT.md section 2), fetched live 2026-10-16",
+    "quoted_not_fetched_this_unit": true,
+    "note": "T2 did NOT re-fetch the rules page this unit. Every rule quote in docs/FREE_TIER_OPTIONS.md is carried from S2's live reading, cited to S2. The one rule T2 could NOT find (a published ranking rule for demo downloads) is stated as NOT VERIFIED rather than guessed."
+  },
+
+  "observations_recorded_not_edited": [
+    {
+      "what": "The five Panel_*.mq5 no longer carry the #property link external link that S2 reported as R15 FAIL. Measured this unit: grep -rn '#property link' over mql5/ returns only mql5/panel/RiskGovernancePanel.mq5 (System A's panel shape) and the withheld Apex_* bots. The five Panel_*.mq5 (Core/Risk/Journal/News/Enforcement) carry no #property link.",
+      "why_it_matters": "S2 section 3.2 marked R15 FAIL for every panel; that appears to have been fixed since S2 (the dist .ex5 were recompiled at 06:48-06:49, after S2's 06:34 run). T2 does not claim this as verified-fixed: the compiled .ex5 binaries were not disassembled, so whether the shipped .ex5 still carry the link is NOT MEASURED.",
+      "edited_by_this_unit": false
+    },
+    {
+      "what": "The bundle generator dist/_generator/build_ship_bundles.py rebuilds dist/ from scratch (S6 recorded that it overwrote dist/ at ~06:50 and deleted assets/ and reverted listing.txt).",
+      "consequence": "If that generator is run again it will delete dist/*/QUICKSTART.txt. The generator is NOT this unit's path and was NOT edited.",
+      "edited_by_this_unit": false
+    }
+  ],
+
+  "files_created": [
+    "dist/Panel_Risk/QUICKSTART.txt",
+    "dist/Panel_Journal/QUICKSTART.txt",
+    "dist/Panel_News/QUICKSTART.txt",
+    "dist/Panel_Enforcement/QUICKSTART.txt",
+    "dist/System_A_B/QUICKSTART.txt",
+    "docs/FREE_TIER_OPTIONS.md",
+    "out/wave_ship/T2.json"
+  ],
+  "files_modified": [],
+  "files_not_edited": [
+    "dist/_generator/build_ship_bundles.py (S1's path)",
+    "dist/*/listing.txt (S6's fields)",
+    "any .mq5 / .mqh / .py / test source"
+  ],
+
+  "hard_rules_held": {
+    "no_superlatives": "Swept docs/FREE_TIER_OPTIONS.md for 24 superlative stems: the only hit is 'lowest-priced', which is a factual descriptor of price rank (the term the wave brief itself uses), not a product-feature superlative. The five QUICKSTART.txt are pure ASCII and carry no superlative.",
+    "no_profit_hint": "No quickstart or the options paper hints at, guarantees or promises a profit. The options paper does not use the word 'profit' at all; the quickstarts describe rows the panel draws and label them as labels, not claims.",
+    "no_performance_claim": "No return, win rate, drawdown improvement, edge or strategy result is asserted anywhere. Each quickstart closes with an explicit no-performance-claim block.",
+    "read_only_claim_is_true_and_is_the_selling_point": "The READ-ONLY sentence is stated in all five quickstarts and is a verified fact (S2: 0 order-path lines; read_only_violations() == {}). It is named as the product, not as a limitation.",
+    "no_fabricated_rule": "Every rule is quoted from S2's live reading of https://www.mql5.com/en/market/rules; the one rule T2 could not find (a ranking rule for demo downloads) is stated NOT VERIFIED.",
+    "no_economics": "No revenue, CAC, LTV or retention figure anywhere. The options paper states the absence explicitly.",
+    "no_moderation_claim": "Nothing claims a moderation pass; only MetaQuotes can pass moderation.",
+    "no_outcome_promise": "No quickstart promises that anything will work; the troubleshooting sections name what to check when nothing appears."
+  },
+
+  "test_gate": {
+    "canonical": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "how": "backgrounded (a full-suite run exceeds the foreground tool timeout)",
+    "why_unaffected": "This unit wrote only dist/*/QUICKSTART.txt (.txt), docs/FREE_TIER_OPTIONS.md (.md) and out/wave_ship/T2.json (.json). It changed no .py, .mq5 or test source. The grounding guard (tests/test_grounding_guard.py) scans .py/.md tree-wide; the new .md was audited clean with harness.claim_audit.audit_file and a manual banned-phrase / quantified-commercial-claim sweep before the gate. No test reads dist/*/QUICKSTART.txt."
+  },
+
+  "honesty_boundary": {
+    "did": [
+      "wrote one plain-text ASCII quickstart per bundle, with the install path, the attach steps, the on-chart rows, the one-sentence read-only definition and an ordered troubleshooting list",
+      "read each panel's own listing.txt to describe the rows it draws, rather than inventing behaviour",
+      "wrote the free-tier options paper with the constraining rules quoted and cited to S2",
+      "stated the only lawful free tier as a separately-named, fully-functional free product, and said why a demo is unlawful for these panels",
+      "noted the demo-download rank instrument and flagged the algorithmic claim as NOT VERIFIED",
+      "ranked the three options by time to first invoice and named the owner as the decider",
+      "recorded two observations (the #property link change; the generator hazard) without editing those paths"
+    ],
+    "did_not": [
+      "run or attach any panel (MetaTrader 5 is not driven on this host)",
+      "claim that any panel was attached to a chart or that its runtime arithmetic was exercised",
+      "publish, upload or submit anything, or make a sale",
+      "claim a moderation pass",
+      "re-fetch the Market rules page (the rule quotes are carried from S2's live reading and cited as such)",
+      "invent a marketplace requirement or a ranking rule",
+      "write a revenue, CAC, LTV or retention figure",
+      "write a performance claim for any product or bot",
+      "promise an outcome in any quickstart",
+      "edit any file outside the owned paths"
+    ]
+  }
+}

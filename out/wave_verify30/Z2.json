@@ -1,0 +1,189 @@
+{
+  "unit": "Z2",
+  "wave": "WAVE_VERIFY30",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "generated_utc": "2026-10-15T22:47:35Z",
+  "purpose": "Bring the 30-year evidence inside the product boundary: the governance chassis and the operator console now expose the 14 withheld bots WITH their long-horizon reasons.",
+  "gap_measured_before": {
+    "command": "grep -rn 'horizon|1999|30y|30-year' src/mql5bots/system/*.py",
+    "result": "NO MATCHES (exit 1) -- the chassis and console carried the 6-year verdict and knew nothing about the 28/30-year evidence"
+  },
+  "tdd": {
+    "red_first": true,
+    "red_command": "/usr/bin/python3 -m pytest tests/test_chassis_30y.py -ra",
+    "red_result": "13 failed, 4 passed -- every failure an AssertionError, e.g. \"AssertionError: mql5bots.system.console must expose 'render_long_horizon'\". No ModuleNotFoundError: the RED is an assertion failure on the existing modules.",
+    "green_command": "/usr/bin/python3 -m pytest tests/test_chassis_30y.py -ra",
+    "green_result": "17 passed"
+  },
+  "deliverables": {
+    "test": "tests/test_chassis_30y.py (17 tests)",
+    "src": [
+      "src/mql5bots/system/chassis.py",
+      "src/mql5bots/system/console.py"
+    ],
+    "record": "out/wave_verify30/Z2.json"
+  },
+  "surface": {
+    "chassis": {
+      "HorizonRecord": "frozen dataclass; net_usd None == NOT MEASURED; positive_year_ratio() denominator is the MEASURED count, never the span",
+      "FX_LONG_HORIZON": "6 records, one per FX bot, each with a withheld_reason",
+      "long_horizon_verdict()": "the full 14 withheld (6 FX + 8 DCC)",
+      "DCC constants": {
+        "DCC_WINDOW": "1996-02-02 -> 2026-10-12",
+        "DCC_YEARS": 30.69,
+        "DCC_VARIANT": "PRICE-ONLY",
+        "DCC_SIGNAL_COUNT": 8,
+        "DCC_NEGATIVE_IR_COUNT": 8,
+        "DCC_NEGATIVE_ABSOLUTE_AT_MEASURED_COST": 6,
+        "DCC_MEASURED_COST_BPS": 22.185
+      }
+    },
+    "console": {
+      "horizon_net_cell(None)": "NOT MEASURED",
+      "functions": [
+        "horizon_net_cell",
+        "horizon_table",
+        "render_long_horizon"
+      ],
+      "delegates_to": "loss_cell (the console's shared renderer) -- so the horizon surface cannot drift from the panels on the None-vs-0 rule"
+    }
+  },
+  "facts_carried": {
+    "fx": {
+      "feed": "MT5 Strategy Tester Model=1 (1-minute OHLC, bar-modelled) -- NOT a tick feed",
+      "leverage": "1:1",
+      "deposit_usd": 10000.0,
+      "records": [
+        {
+          "bot": "Apex_FadeExtreme",
+          "symbol": "EURUSD",
+          "timeframe": "H1",
+          "years_measured": 28,
+          "served": "1999-2026",
+          "net_usd": -14235.04,
+          "positive_years": 5,
+          "positive_year_ratio": "5/28",
+          "worst_maxdd_usd": 2052.08,
+          "worst_maxdd_pct": 20.02,
+          "trades": 11721,
+          "missing_years": [],
+          "measured": true,
+          "withheld_reason": "net -14,235.04 USD over 28 measured years, positive in only 5/28 (11,721 trades); the sign is exposed to cost \u2014 a bar-modelled feed understates it \u2014 and the 6-year TEST pass was a window artefact"
+        },
+        {
+          "bot": "Apex_GoldTrend",
+          "symbol": "XAUUSD",
+          "timeframe": "H4",
+          "years_measured": 23,
+          "served": "2004-2026",
+          "net_usd": 2011.35,
+          "positive_years": 11,
+          "positive_year_ratio": "11/23",
+          "worst_maxdd_usd": 1412.86,
+          "worst_maxdd_pct": 13.76,
+          "trades": 2767,
+          "missing_years": [
+            1999,
+            2000,
+            2001,
+            2002,
+            2003
+          ],
+          "measured": true,
+          "withheld_reason": "net +2,011.35 USD over 23 measured years (1999-2003 MISSING \u2014 no XAUUSD data, not losses), positive in only 11/23; the churn fix removed a net-positive behaviour, it supplied no edge"
+        },
+        {
+          "bot": "Apex_VolExpansion",
+          "symbol": "GBPJPY",
+          "timeframe": "H1",
+          "years_measured": 28,
+          "served": "1999-2026",
+          "net_usd": 1418.37,
+          "positive_years": 14,
+          "positive_year_ratio": "14/28",
+          "worst_maxdd_usd": 1772.19,
+          "worst_maxdd_pct": 17.72,
+          "trades": 433,
+          "missing_years": [],
+          "measured": true,
+          "withheld_reason": "net +1,418.37 USD over 28 measured years, positive in only 14/28; no variant beats the unmodified baseline net of cost"
+        },
+        {
+          "bot": "Apex_SessionBreak",
+          "symbol": "EURUSD",
+          "timeframe": "H1",
+          "years_measured": 28,
+          "served": "1999-2026",
+          "net_usd": -6204.83,
+          "positive_years": 7,
+          "positive_year_ratio": "7/28",
+          "worst_maxdd_usd": 1155.27,
+          "worst_maxdd_pct": 11.52,
+          "trades": 5922,
+          "missing_years": [],
+          "measured": true,
+          "withheld_reason": "net -6,204.83 USD over 28 measured years, positive in only 7/28"
+        },
+        {
+          "bot": "Apex_ExecutionAC",
+          "symbol": "EURUSD",
+          "timeframe": "H1",
+          "years_measured": 28,
+          "served": "1999-2026",
+          "net_usd": 1459.98,
+          "positive_years": 12,
+          "positive_year_ratio": "12/28",
+          "worst_maxdd_usd": 1821.33,
+          "worst_maxdd_pct": 18.21,
+          "trades": 3386,
+          "missing_years": [],
+          "measured": true,
+          "withheld_reason": "net +1,459.98 USD over 28 measured years, positive in only 12/28; not a strategy (unconditional per-bar buy) \u2014 withheld as a strategy"
+        },
+        {
+          "bot": "Apex_QuoteLadder",
+          "symbol": "EURUSD",
+          "timeframe": "H1",
+          "years_measured": 28,
+          "served": "1999-2026",
+          "net_usd": null,
+          "positive_years": null,
+          "positive_year_ratio": null,
+          "worst_maxdd_usd": null,
+          "worst_maxdd_pct": null,
+          "trades": 0,
+          "missing_years": [],
+          "measured": false,
+          "withheld_reason": "opened 0 trades in all 28 measured years \u2014 an EMPTY BOOK, so its net is NOT MEASURED, never 0"
+        }
+      ]
+    },
+    "dcc": {
+      "window": "1996-02-02 -> 2026-10-12",
+      "years": 30.69,
+      "basis": "TOTAL RETURN (dividends reinvested)",
+      "variant": "PRICE-ONLY",
+      "signal_count": 8,
+      "negative_ir_count": 8,
+      "negative_absolute_at_measured_cost": 6,
+      "measured_cost_bps": 22.185,
+      "withheld_reason": "all 8 phase signals have a NEGATIVE information ratio against their own buy-and-hold over 30.69 years, at every cost level tested (PRICE-ONLY); 6 of 8 are negative in absolute terms at the measured 22.185 bps"
+    },
+    "withheld_count": 14,
+    "all_withheld": true
+  },
+  "iron_rules_honoured": [
+    "None = NOT MEASURED, never 0: Apex_QuoteLadder.net_usd is None; horizon_net_cell(None) == 'NOT MEASURED'; a measured 0.0 still renders '0.00' (both asserted).",
+    "A MISSING year is not a loss: Apex_GoldTrend years_measured=23, missing_years=(1999..2003), positive_year_ratio '11/23' (asserted != '11/28').",
+    "The DCC run is PRICE-ONLY: DCC_VARIANT=='PRICE-ONLY' and the rendered block carries the label.",
+    "No re-tune: a reporting surface only; nothing searches for an edge.",
+    "No performance claim: all 14 stay withheld; grounding audit clean over both modules."
+  ],
+  "existing_tests_unchanged": "tests/test_system_a_chassis.py (34) and tests/test_system_a_console.py (40) untouched and green.",
+  "suite": {
+    "note": "45 failures/errors are PRE-EXISTING and data-availability only (the scratch tester-report dir ~/.hermes/cache/scratch/g1_reports was pruned): proven by reverting the Z2 src edits and re-running the 3 affected modules -> identical 13 failed / 32 errors. None of the affected modules import system.chassis or system.console.",
+    "z2_added": "17 passing tests",
+    "verified": "91 passed (chassis 34 + console 40 + Z2 17)"
+  },
+  "rendered_readout": "System A - LONG-HORIZON verdict (all 14 bots WITHHELD)\n\nFX  : MT5 Strategy Tester Model=1 (1-minute OHLC, bar-modelled) -- NOT a tick feed; lev 1:1; deposit 10000 USD\n      served: EURUSD/GBPJPY 1999-2026 (28 measured years), XAUUSD 2004-2026 (23 measured years)\n      a MISSING year is not a loss: Apex_GoldTrend 1999-2003 MISSING (denominator 23, not 28)\n+-------------------+-------------------+-------------------+-------------------+-------------------+-------------------+------------------+\n|bot                |symbol             |served             |years              |net USD            |pos yrs            |trades            |\n+-------------------+-------------------+-------------------+-------------------+-------------------+-------------------+------------------+\n|Apex_FadeExtreme   |EURUSD             |1999-2026          |28                 |LOSS -14235.04     |5/28               |11721             |\n|Apex_GoldTrend     |XAUUSD             |2004-2026          |23                 |2011.35            |11/23              |2767              |\n|Apex_VolExpansion  |GBPJPY             |1999-2026          |28                 |1418.37            |14/28              |433               |\n|Apex_SessionBreak  |EURUSD             |1999-2026          |28                 |LOSS -6204.83      |7/28               |5922              |\n|Apex_ExecutionAC   |EURUSD             |1999-2026          |28                 |1459.98            |12/28              |3386              |\n|Apex_QuoteLadder   |EURUSD             |1999-2026          |28                 |NOT MEASURED       |NOT MEASURED       |0                 |\n+-------------------+-------------------+-------------------+-------------------+-------------------+-------------------+------------------+\n\nDCC : 1996-02-02 -> 2026-10-12 (30.69 years) -- PRICE-ONLY, TOTAL RETURN (dividends reinvested)\n      8 signals; 8 with a negative IR at every cost; 6 of 8 negative in absolute terms at the measured 22.185 bps\n\nNo performance claim. Every one of the 14 is withheld; this reports, it does not re-tune.\n"
+}

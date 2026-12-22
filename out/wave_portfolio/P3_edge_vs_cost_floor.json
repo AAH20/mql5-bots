@@ -1,0 +1,77 @@
+{
+ "wave": "WAVE_PORTFOLIO",
+ "unit": "P3 gross edge against the cost floor",
+ "question": "Can ANY of the 14 bots be enhanced into an alpha?",
+ "answer": "No. The best of the five trading bots earns 4.28 bps gross per round trip. A round trip costs 44.37 bps at the measured rate and 10 bps at the kindest published rate. Nothing can be tuned across that.",
+ "unit_note": "A2 records the convention explicitly: 'round_trip: TWO position changes -> 2 * c bps'. So the floor is 2 x 22.185 = 44.37 bps/rt measured, and 2 x 5.0 = 10 bps/rt at the published flat rate. Stating it per CHANGE would understate the hurdle by half, which is the error this table exists to prevent.",
+ "table": [
+  {
+   "bot": "Apex_ExecutionAC",
+   "gross_bps_per_rt": 1.8074,
+   "cost_per_rt_measured_bps": 44.37,
+   "cost_per_rt_flat_bps": 10.0,
+   "edge_needed_x_at_measured": 24.55,
+   "edge_needed_x_at_flat": 5.53
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "gross_bps_per_rt": -1.5439,
+   "cost_per_rt_measured_bps": 44.37,
+   "cost_per_rt_flat_bps": 10.0,
+   "edge_needed_x_at_measured": null,
+   "edge_needed_x_at_flat": null
+  },
+  {
+   "bot": "Apex_GoldTrend",
+   "gross_bps_per_rt": 0.9642,
+   "cost_per_rt_measured_bps": 44.37,
+   "cost_per_rt_flat_bps": 10.0,
+   "edge_needed_x_at_measured": 46.02,
+   "edge_needed_x_at_flat": 10.37
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "gross_bps_per_rt": null,
+   "cost_per_rt_measured_bps": 44.37,
+   "cost_per_rt_flat_bps": 10.0,
+   "edge_needed_x_at_measured": null,
+   "edge_needed_x_at_flat": null
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "gross_bps_per_rt": -1.3081,
+   "cost_per_rt_measured_bps": 44.37,
+   "cost_per_rt_flat_bps": 10.0,
+   "edge_needed_x_at_measured": null,
+   "edge_needed_x_at_flat": null
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "gross_bps_per_rt": 4.2796,
+   "cost_per_rt_measured_bps": 44.37,
+   "cost_per_rt_flat_bps": 10.0,
+   "edge_needed_x_at_measured": 10.37,
+   "edge_needed_x_at_flat": 2.34
+  }
+ ],
+ "multiples_needed": {
+  "at_measured_cost_44_37_bps": "VolExpansion 10.4x, ExecutionAC 24.5x, GoldTrend 46.0x; SessionBreak and FadeExtreme are gross-NEGATIVE, so no multiple exists",
+  "at_published_flat_10_bps": "VolExpansion still 2.34x short -- the KINDEST cost basis in the programme, and it still fails",
+  "conclusion": "there is no cost basis recorded anywhere in this programme at which the best bot clears. The bottleneck is not the parameter, the instrument, the regime, the combination, or the measurement -- it is that the rule earns a fraction of what the market charges to take the trade."
+ },
+ "what_this_closes": [
+  "parameter tuning",
+  "instrument substitution",
+  "regime overlays",
+  "turnover cuts (E1-b measured that cutting trades does not raise edge per round trip)",
+  "combination (P1: books hedge at -0.038, mean unchanged)",
+  "exit engineering (P2: the mirrored target costs 592.88 on correct bars)"
+ ],
+ "what_it_does_NOT_close": [
+  "a rule with a different economic basis -- none has been tested that does not read price shape on one or two instruments",
+  "data this host does not have: a survivor-inclusive cross-section, intraday granularity"
+ ],
+ "not_measured": [
+  "QuoteLadder: 0 trades, no edge to measure -- excluded, never 0"
+ ]
+}

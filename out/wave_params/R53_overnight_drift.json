@@ -1,0 +1,464 @@
+{
+  "caveats": {
+    "correlated_pooling": "the stacked t treats five instruments on the same days as independent; the equal-weight cross-instrument figure is the conservative reading and is reported next to it",
+    "demo_feed": "the charge is a demo server's schedule over 2017-2024, not a live prime broker's and not the rate regime of the earlier years",
+    "no_execution_cost": "no spread, commission or slippage; the leg is mid-to-mid on the venue's own bars, so all figures are gross of execution",
+    "no_short_leg": "the rule is long-only as declared. A short overnight leg would be a second hypothesis and a second trial",
+    "single_test": "this is ONE trial. No second boundary, no short leg, no filter and no year subset was run and then preferred",
+    "weekend_leg": "the Friday cycle holds a 58-hour gap under one night's charge; the weekday-only decomposition is reported beside the primary"
+  },
+  "cost_model": {
+    "application": "a CHARGE against the long position, one night per overnight leg",
+    "charge_is_measured_on_eurusd_only": "EURUSD is the only symbol the venue has booked an overnight swap on; the same 0.079 is applied to the other four as a stated assumption",
+    "not_in_the_net": {
+      "note": "the test is stated net of the swap charge only. R27/R8 measured this venue's spread at 0.178 bps per round trip; it is NOT subtracted here and a reader who wants total economics must subtract it",
+      "venue_spread_bps_per_round_trip": 0.178
+    },
+    "one_night_per_leg_justification": "five session gaps a week and five charges a week on this venue's schedule, with the weekend rolled into the Wednesday triple, so a Friday-to-Monday hold pays one night, not three",
+    "swap_bps_per_night": 0.079,
+    "swap_source": "MEASURED -- R46, this venue's own booked swap on 617 closed EURUSD overnight positions; long 0.068, short 0.090, pooled 0.079"
+  },
+  "effect_on_family_trial_count": 1,
+  "falsification_criterion": "the hypothesis is accepted only if the pooled overnight net-of-swap mean is positive with t >= 1.96 on the stacked legs; anything else is a null and is reported as one",
+  "hypothesis_accepted": false,
+  "hypothesis_pre_registered": true,
+  "not_measured_rule": "None where a quantity cannot be computed, never 0.0; an instrument below the cycle floor is reported NOT MEASURED, not thinly measured",
+  "per_instrument": {
+    "EURUSD": {
+      "boundary_quality": {
+        "entry_bar_not_at_2159": 341,
+        "exit_bar_not_at_0800": 40,
+        "note": "cycles whose boundary bar is not exactly 21:59 / 08:00 because that minute is absent from the feed; the price used is the last/first bar actually stamped inside the boundary hour"
+      },
+      "cycles": 7166,
+      "excluded": {
+        "at_series_end": 1,
+        "gap_too_long": 0,
+        "no_entry_close": 434,
+        "no_exit_close": 24,
+        "no_exit_open": 8
+      },
+      "first_cycle": "1999-01-04",
+      "intraday": {
+        "mean_bps": -0.45980359168206525,
+        "median_bps": -0.6907174242648528,
+        "n": 7166,
+        "sd_bps": 53.45676499075567,
+        "se_bps": 0.6314867919577511,
+        "t_stat": -0.728128596730536,
+        "win_rate": 0.4902316494557633
+      },
+      "last_cycle": "2026-10-19",
+      "overnight": {
+        "charged_bps_per_leg": 0.079,
+        "mean_bps": 0.5432316786389692,
+        "median_bps": 0.46470713763402394,
+        "n": 7166,
+        "net_mean_bps": 0.46423167863896914,
+        "net_t_stat": 1.687311664990355,
+        "sd_bps": 23.290449256203857,
+        "se_bps": 0.2751309602554207,
+        "t_stat": 1.974447652618427,
+        "win_rate": 0.5076751325704717
+      },
+      "paired_difference_overnight_minus_intraday": {
+        "mean_bps": 1.0030352703210346,
+        "median_bps": 1.92395095464315,
+        "n": 7166,
+        "sd_bps": 59.331464385177476,
+        "se_bps": 0.7008848386772095,
+        "t_stat": 1.431098541401007,
+        "win_rate": 0.5168852916550377
+      },
+      "session_days_parsed": 7633,
+      "status": "MEASURED",
+      "usd_per_1_00_lot_measured_legs": 7166,
+      "usd_per_1_00_lot_per_overnight_leg": 6.503070053028204,
+      "weekend_cycles": 1439
+    },
+    "GBPJPY": {
+      "boundary_quality": {
+        "entry_bar_not_at_2159": 419,
+        "exit_bar_not_at_0800": 79,
+        "note": "cycles whose boundary bar is not exactly 21:59 / 08:00 because that minute is absent from the feed; the price used is the last/first bar actually stamped inside the boundary hour"
+      },
+      "cycles": 7150,
+      "excluded": {
+        "at_series_end": 1,
+        "gap_too_long": 0,
+        "no_entry_close": 690,
+        "no_exit_close": 28,
+        "no_exit_open": 10
+      },
+      "first_cycle": "1999-01-07",
+      "intraday": {
+        "mean_bps": 1.4062280062955097,
+        "median_bps": 1.980142290743947,
+        "n": 7150,
+        "sd_bps": 62.92136198564785,
+        "se_bps": 0.7441236262925962,
+        "t_stat": 1.8897773926379378,
+        "win_rate": 0.517902097902098
+      },
+      "last_cycle": "2026-10-15",
+      "overnight": {
+        "charged_bps_per_leg": 0.079,
+        "mean_bps": -0.8601496690544344,
+        "median_bps": 0.4793329842600613,
+        "n": 7150,
+        "net_mean_bps": -0.9391496690544343,
+        "net_t_stat": -1.9164161567177231,
+        "sd_bps": 41.43792567431907,
+        "se_bps": 0.4900551823059826,
+        "t_stat": -1.7552098214877578,
+        "win_rate": 0.5051748251748251
+      },
+      "paired_difference_overnight_minus_intraday": {
+        "mean_bps": -2.2663776753499443,
+        "median_bps": -1.5700958038011859,
+        "n": 7150,
+        "sd_bps": 76.66967292936373,
+        "se_bps": 0.9067145599912274,
+        "t_stat": -2.499549224589348,
+        "win_rate": 0.4888111888111888
+      },
+      "session_days_parsed": 7879,
+      "status": "MEASURED",
+      "usd_per_1_00_lot_measured_legs": 6858,
+      "usd_per_1_00_lot_per_overnight_leg": -16.207514848401352,
+      "weekend_cycles": 1434
+    },
+    "GBPUSD": {
+      "boundary_quality": {
+        "entry_bar_not_at_2159": 452,
+        "exit_bar_not_at_0800": 80,
+        "note": "cycles whose boundary bar is not exactly 21:59 / 08:00 because that minute is absent from the feed; the price used is the last/first bar actually stamped inside the boundary hour"
+      },
+      "cycles": 7014,
+      "excluded": {
+        "at_series_end": 1,
+        "gap_too_long": 5,
+        "no_entry_close": 967,
+        "no_exit_close": 34,
+        "no_exit_open": 12
+      },
+      "first_cycle": "1999-01-04",
+      "intraday": {
+        "mean_bps": 0.0729816224552667,
+        "median_bps": 0.0,
+        "n": 7014,
+        "sd_bps": 51.882074623296475,
+        "se_bps": 0.6194902182313781,
+        "t_stat": 0.1178091603506292,
+        "win_rate": 0.49871685201026517
+      },
+      "last_cycle": "2026-10-19",
+      "overnight": {
+        "charged_bps_per_leg": 0.079,
+        "mean_bps": -0.2547503814389681,
+        "median_bps": 0.0,
+        "n": 7014,
+        "net_mean_bps": -0.3337503814389681,
+        "net_t_stat": -1.1327215225345597,
+        "sd_bps": 24.67638281381639,
+        "se_bps": 0.2946446896251901,
+        "t_stat": -0.8646019779383416,
+        "win_rate": 0.4945822640433419
+      },
+      "paired_difference_overnight_minus_intraday": {
+        "mean_bps": -0.3277320038942348,
+        "median_bps": -0.4887049513602193,
+        "n": 7014,
+        "sd_bps": 58.78026734639392,
+        "se_bps": 0.701857065479905,
+        "t_stat": -0.4669497822468215,
+        "win_rate": 0.4974337040205304
+      },
+      "session_days_parsed": 8033,
+      "status": "MEASURED",
+      "usd_per_1_00_lot_measured_legs": 7014,
+      "usd_per_1_00_lot_per_overnight_leg": -4.181066438551483,
+      "weekend_cycles": 1408
+    },
+    "USDCHF": {
+      "boundary_quality": {
+        "entry_bar_not_at_2159": 427,
+        "exit_bar_not_at_0800": 89,
+        "note": "cycles whose boundary bar is not exactly 21:59 / 08:00 because that minute is absent from the feed; the price used is the last/first bar actually stamped inside the boundary hour"
+      },
+      "cycles": 7151,
+      "excluded": {
+        "at_series_end": 1,
+        "gap_too_long": 0,
+        "no_entry_close": 974,
+        "no_exit_close": 30,
+        "no_exit_open": 10
+      },
+      "first_cycle": "1999-01-04",
+      "intraday": {
+        "mean_bps": -0.07419953972375988,
+        "median_bps": 0.8128759551295772,
+        "n": 7151,
+        "sd_bps": 57.44415855681856,
+        "se_bps": 0.6793013587055136,
+        "t_stat": -0.10922919374864139,
+        "win_rate": 0.5069221087959725
+      },
+      "last_cycle": "2026-10-19",
+      "overnight": {
+        "charged_bps_per_leg": 0.079,
+        "mean_bps": -0.14943297003661116,
+        "median_bps": 0.0,
+        "n": 7151,
+        "net_mean_bps": -0.22843297003661117,
+        "net_t_stat": -0.8562084439303221,
+        "sd_bps": 22.56122459387406,
+        "se_bps": 0.2667959790118596,
+        "t_stat": -0.5601020322347834,
+        "win_rate": 0.49741294923786883
+      },
+      "paired_difference_overnight_minus_intraday": {
+        "mean_bps": -0.07523343031285129,
+        "median_bps": -0.6971634726338181,
+        "n": 7151,
+        "sd_bps": 62.1012756308803,
+        "se_bps": 0.734373728734777,
+        "t_stat": -0.1024456994703064,
+        "win_rate": 0.4953153405118165
+      },
+      "session_days_parsed": 8166,
+      "status": "MEASURED",
+      "usd_per_1_00_lot_measured_legs": 7151,
+      "usd_per_1_00_lot_per_overnight_leg": -2.0036896546771463,
+      "weekend_cycles": 1431
+    },
+    "USDJPY": {
+      "boundary_quality": {
+        "entry_bar_not_at_2159": 460,
+        "exit_bar_not_at_0800": 61,
+        "note": "cycles whose boundary bar is not exactly 21:59 / 08:00 because that minute is absent from the feed; the price used is the last/first bar actually stamped inside the boundary hour"
+      },
+      "cycles": 6856,
+      "excluded": {
+        "at_series_end": 1,
+        "gap_too_long": 8,
+        "no_entry_close": 697,
+        "no_exit_close": 35,
+        "no_exit_open": 11
+      },
+      "first_cycle": "1999-01-04",
+      "intraday": {
+        "mean_bps": 1.287233532646205,
+        "median_bps": 2.451262891965955,
+        "n": 6856,
+        "sd_bps": 51.82254461903187,
+        "se_bps": 0.6258688395938055,
+        "t_stat": 2.0567145242150593,
+        "win_rate": 0.5262543757292882
+      },
+      "last_cycle": "2026-10-19",
+      "overnight": {
+        "charged_bps_per_leg": 0.079,
+        "mean_bps": -0.6435398712362629,
+        "median_bps": 0.0,
+        "n": 6856,
+        "net_mean_bps": -0.7225398712362628,
+        "net_t_stat": -1.7534890688684708,
+        "sd_bps": 34.11883227709642,
+        "se_bps": 0.41205838351904805,
+        "t_stat": -1.5617686642856867,
+        "win_rate": 0.4985414235705951
+      },
+      "paired_difference_overnight_minus_intraday": {
+        "mean_bps": -1.9307734038824678,
+        "median_bps": -2.472503042365572,
+        "n": 6856,
+        "sd_bps": 61.65564917816317,
+        "se_bps": 0.7446247552916988,
+        "t_stat": -2.5929481798199254,
+        "win_rate": 0.4765169194865811
+      },
+      "session_days_parsed": 7608,
+      "status": "MEASURED",
+      "usd_per_1_00_lot_measured_legs": 6856,
+      "usd_per_1_00_lot_per_overnight_leg": -7.602117973824165,
+      "weekend_cycles": 1376
+    }
+  },
+  "per_year_count": 28,
+  "per_year_pooled_overnight_bps": {
+    "1999": -0.8868298566226089,
+    "2000": -0.7818683323485582,
+    "2001": 1.8181809591102716,
+    "2002": -0.27662447218382397,
+    "2003": 0.08521740724881292,
+    "2004": -0.10002695707510877,
+    "2005": 1.0288567980515455,
+    "2006": -0.2124534912339426,
+    "2007": -2.274371822275832,
+    "2008": -5.257941676595919,
+    "2009": -3.4061370522192096,
+    "2010": 0.2924880657819237,
+    "2011": 1.7119963710409443,
+    "2012": 0.7577734738430884,
+    "2013": 1.2117976383658606,
+    "2014": 1.0667262078494821,
+    "2015": -0.19491113107559624,
+    "2016": -3.159937177827702,
+    "2017": 0.5490478272347804,
+    "2018": 0.49330344209245675,
+    "2019": -0.3716575545743676,
+    "2020": -1.3112848215836728,
+    "2021": 1.445641777574,
+    "2022": 0.9920962208344287,
+    "2023": 0.2292921439428712,
+    "2024": 0.3059056158266483,
+    "2025": -1.139359123265644,
+    "2026": -0.17728679398074582
+  },
+  "per_year_positive": 14,
+  "pooled": {
+    "equal_weight_across_instruments": {
+      "intraday": {
+        "mean_bps": 0.44648800599823124,
+        "n_instruments": 5,
+        "per_instrument_means": [
+          -0.45980359168206525,
+          0.0729816224552667,
+          -0.07419953972375988,
+          1.287233532646205,
+          1.4062280062955097
+        ],
+        "sd_bps": 0.84556799070099,
+        "se_bps": 0.37814950136106473,
+        "t_stat": 1.1807182196226553
+      },
+      "note": "the instrument is the unit; n = instruments. Conservative, because five instruments are a small sample of the FX cross-section",
+      "overnight": {
+        "mean_bps": -0.27292824262546145,
+        "n_instruments": 5,
+        "per_instrument_means": [
+          0.5432316786389692,
+          -0.2547503814389681,
+          -0.14943297003661116,
+          -0.6435398712362629,
+          -0.8601496690544344
+        ],
+        "sd_bps": 0.5394164710560616,
+        "se_bps": 0.2412343794928803,
+        "t_stat": -1.1313820326903967
+      },
+      "paired_difference": {
+        "mean_bps": -0.7194162486236927,
+        "n_instruments": 5,
+        "per_instrument_means": [
+          1.0030352703210346,
+          -0.3277320038942348,
+          -0.07523343031285129,
+          -1.9307734038824678,
+          -2.2663776753499443
+        ],
+        "sd_bps": 1.359752100519313,
+        "se_bps": 0.6080996258618622,
+        "t_stat": -1.1830565552545127
+      }
+    },
+    "pooled_stacked_legs": {
+      "intraday": {
+        "mean_bps": 0.440505504094242,
+        "median_bps": 0.8602150537639908,
+        "n": 35337,
+        "sd_bps": 55.71264573265496,
+        "se_bps": 0.2963732105970411,
+        "t_stat": 1.4863202487392424,
+        "win_rate": 0.5078812576053429
+      },
+      "note": "every leg is one observation. The instruments trade the same days, so this t treats correlated observations as independent -- an UPPER bound",
+      "overnight": {
+        "charged_bps_per_leg": 0.079,
+        "mean_bps": -0.2695417162167954,
+        "median_bps": 0.08112142254601551,
+        "n": 35337,
+        "net_mean_bps": -0.3485417162167954,
+        "net_t_stat": -2.175182085095109,
+        "sd_bps": 30.121319023290706,
+        "se_bps": 0.1602356504336305,
+        "t_stat": -1.6821582181453396,
+        "win_rate": 0.5007216232277782
+      },
+      "paired_difference": {
+        "mean_bps": -0.7100472203110374,
+        "median_bps": -0.6829333082158939,
+        "n": 35337,
+        "sd_bps": 64.09413520770251,
+        "se_bps": 0.3409600169250911,
+        "t_stat": -2.0824940904054294,
+        "win_rate": 0.49514673005631493
+      }
+    }
+  },
+  "pre_registered_hypothesis": "in FX the overnight drift differs from the intraday drift and is positive, because risk is transferred while the market is thin; tested as a long-only overnight hold",
+  "provenance": {
+    "bars": "MT5 .hcc M1 history, read by mql5bots.respec.session_break.parse_hcc_m1 with portable_replication.RANGE price bands, the same reader and bands portable_replication.h1_bars uses",
+    "history_root": "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history",
+    "instruments": [
+      "EURUSD",
+      "GBPUSD",
+      "USDCHF",
+      "USDJPY",
+      "GBPJPY"
+    ],
+    "plumbing": "tools/portable_replication.py SPEC (contract size, quote currency)",
+    "swap": "out/wave_params/R46_swap_cost.json venue_observed_charges"
+  },
+  "purpose": "test ONE pre-registered hypothesis -- that FX carries a positive overnight drift distinct from the intraday leg -- with a single declared rule and no parameter search",
+  "question": "does the close-to-open leg of the FX day pay a positive drift that survives the venue's measured overnight charge, and does it differ from the open-to-close leg?",
+  "sensitivity_declared": {
+    "declared_before_run": "no boundary or rule alternative is run. This one decomposition separates the legs that are a single night from the Friday leg, which holds a 58-hour weekend under ONE night's charge",
+    "weekday_only_legs": {
+      "intraday": {
+        "mean_bps": 0.4544199318248997,
+        "median_bps": 0.9237021984120908,
+        "n": 28249,
+        "sd_bps": 56.95381834868277,
+        "se_bps": 0.33886078020086696,
+        "t_stat": 1.3410225035648344,
+        "win_rate": 0.5081241813869517
+      },
+      "overnight": {
+        "charged_bps_per_leg": 0.079,
+        "mean_bps": -0.2247374487045495,
+        "median_bps": 0.0,
+        "n": 28249,
+        "net_mean_bps": -0.3037374487045495,
+        "net_t_stat": -1.7633847594718142,
+        "sd_bps": 28.95028190440128,
+        "se_bps": 0.17224683783448816,
+        "t_stat": -1.304740635764237,
+        "win_rate": 0.49906191369606
+      }
+    }
+  },
+  "session_split": {
+    "boundary_evidence": "mean absolute 1-minute move per server hour (--profile): 0.33-0.73 bps 00:00-08:00, 0.76-2.14 bps 09:00 onward, 0.45-1.00 bps after 22:00 on EURUSD 2010/2015/2021",
+    "boundary_was_searched": false,
+    "clock": "the venue's server wall-clock, the same clock R46 defines a night on",
+    "intraday_leg": "the open of the 08:00 bar to the close of the 21:xx bar on that same next session day, i.e. the negative control",
+    "limitation": "the boundary is a fixed server hour: for the half of the year in which the venue clock and the London session are offset by an hour it lands an hour early or late, and the measured step sits at 08:00 in the 2010 file but at 09:00 in the 2021 file",
+    "overnight_leg": "entry at the close of the 21:xx bar (the price at 22:00 server) of day D, exit at the open of the 08:00 bar of the next session day",
+    "tiling": "overnight is [22:00 D, 08:00 D+1] and intraday is [08:00 D+1, 22:00 D+1]; together they are the whole 24-hour cycle [22:00 D, 22:00 D+1] with no gap and no overlap, so the decomposition is additive and neither leg is favoured by construction",
+    "why_not_a_date_boundary": "the venue timeline is continuous 00:00..23:59 Mon-Fri, so a calendar close-to-open at 00:00 is a one-minute window with no overnight risk -- a null by construction"
+  },
+  "the_rule": {
+    "one_trial_rationale": "R6 measured the deflated-Sharpe acceptance statistic at n_trials = 1 as 1.000 and the maximum passing trial count as 3; a single pre-declared test faces a far lower bar than the 4785-cell search R51 prices",
+    "parameters": "none",
+    "searched": false,
+    "statement": "long from each session close to the next session open, flat intraday; fixed 1.00 lot; no stop, no target, no condition",
+    "variants_run": 0
+  },
+  "trials_in_this_test": 1,
+  "unit": "R53",
+  "verdict": "NULL -- the pre-registered hypothesis is NOT supported. The long-only overnight rule pays -0.270 bps per leg over 35337 legs (se 0.160, t -1.68). Charged the venue's 0.079 bps per night -- R46's measurement, not an assumption -- that is -0.349 bps net (t -2.18), on the negative side of zero. The negative control, the open-to-close leg of the SAME 35337 cycles, pays +0.441 bps (t +1.49); the paired difference is -0.710 bps (t -2.08), so the intraday leg is the stronger of the two. Gross-positive in 1 of 5 instruments; the strongest is EURUSD at +0.543 bps gross and +0.464 bps net (t +1.69). Reporting EURUSD alone would be a SECOND trial on the same bars -- the selection this programme exists to stop -- so the pooled figure, not the best instrument, is the result. Acceptance required a POSITIVE pooled net with t >= 1.96; the pooled net is -0.349 with t -2.18. The conservative reading -- equal weight across instruments, instrument as the unit -- is -0.273 bps (t -1.13), against the stacked t above, which treats correlated instruments as independent and is therefore an upper bound on significance. One pre-declared rule, one trial, reported as it fell; a null is a complete result and no second boundary was tried.",
+  "verdict_short": "NULL: overnight -0.270 bps pooled, -0.349 after the 0.079 bps swap charge (t -2.18); intraday control +0.441 bps",
+  "wave": "WAVE_PARAMS"
+}

@@ -1,0 +1,79 @@
+QUICKSTART -- MT5 Read Only Risk Panel with Live Loss
+=====================================================
+
+This takes about a minute. Read it once before you start.
+
+WHAT THIS IS
+  A panel for MetaTrader 5. You attach it to a chart. It reads your account's own
+  numbers and draws six rows of text on the chart. It places no trades.
+
+WHAT YOU NEED
+  - MetaTrader 5, installed and open, on a desktop computer.
+  - The file Panel_Risk.ex5. It is in this folder, next to this file.
+
+STEP 1 -- PUT THE FILE WHERE THE TERMINAL CAN SEE IT
+  1. In MetaTrader 5, open the menu File > Open Data Folder. A folder window opens.
+  2. In that window, open the folder named MQL5, then the folder named Experts.
+  3. Copy Panel_Risk.ex5 into the Experts folder.
+  4. Back in MetaTrader 5, look at the Navigator panel on the left side. If you
+     cannot see it, press Ctrl+N.
+  5. In the Navigator, find Expert Advisors. Right-click it and choose Refresh.
+     The panel should now appear in the list.
+     If it does not appear, close MetaTrader 5 completely and open it again.
+
+  If you bought this panel on the MQL5 Market, the terminal installs it for you and
+  it is already in the Navigator. Then go straight to Step 2.
+
+STEP 2 -- ATTACH IT TO A CHART
+  1. Open a chart: menu File > New Chart, then pick a symbol (for example EURUSD).
+  2. Drag the panel's name from the Navigator onto the chart, or double-click the
+     name in the Navigator.
+  3. MetaTrader 5 normally shows the attached program's name in the top-right corner
+     of the chart. The panel draws its rows as text on the chart. It draws as soon as
+     it is attached, with nothing to configure, and the rows refresh as your
+     account's own numbers change.
+
+WHAT YOU SHOULD SEE ON THE CHART
+  Six rows, read from your own account:
+    - Risk amount
+    - Position size
+    - Exposure
+    - Margin estimate
+    - Money at stop
+    - Unrealised P/L
+
+  The Unrealised P/L row is written as LOSS when the open result is a loss, for
+  example: Unrealised P/L: LOSS -123.45. The panel names the losing state instead of
+  leaving you to read a bare minus sign.
+
+  A row the panel cannot compute says NOT MEASURED. That is a real answer, not a
+  fault: it means there is nothing it can measure for that row. A measured zero still
+  shows 0.00, so the two stay different on screen.
+
+WHAT "READ-ONLY" MEANS
+  The panel can look at your account and draw what it sees, but it cannot place,
+  close or change any trade: it has no order path in it.
+
+IF NOTHING APPEARS
+  Check these, in this order:
+  1. Is the file in the MQL5\Experts folder? Not the Downloads folder, not the
+     Desktop.
+  2. Did you right-click Expert Advisors in the Navigator and choose Refresh, or
+     restart MetaTrader 5?
+  3. Is the chart still loading? Wait a moment and look again.
+  4. Look at all four corners of the chart. The panel's position is set by its own
+     input. To change it: right-click the chart, then Expert Advisors, then
+     Properties, and open the Inputs tab.
+  5. Try the Algo Trading button on the main toolbar. Switch it on, then remove the
+     panel from the chart and attach it again.
+  6. Several rows reading NOT MEASURED is normal when there is little to measure:
+     with no open position there is nothing to size against. That is the panel
+     working, not failing.
+  7. Open the Experts tab in the Toolbox at the bottom of the terminal (press Ctrl+T
+     if the Toolbox is hidden). Any message the panel printed is listed there.
+  8. If it still does not draw, remove the panel from the chart and attach it again.
+
+WHAT THIS PANEL DOES NOT DO
+  It does not trade. It is not a signal and not a strategy, and it does not predict
+  price. It sizes no position on your account and holds no risk budget. It makes no
+  performance claim of any kind: it reports a read-out of your account's own state.

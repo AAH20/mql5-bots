@@ -1,0 +1,2395 @@
+{
+  "unit": "T1",
+  "wave": "WAVE_PAIRS",
+  "task": "GBPUSD and USDJPY: measure each pair's served history, charge each pair's OWN cost, run the six bots UNCHANGED, and report net, max drawdown (absolute and relative), the positive-year ratio, trade count, and the information ratio against buy-and-hold on the identical window.",
+  "feed": "MT5 Strategy Tester Model=1 -- 1-minute OHLC, BAR-MODELLED. NOT a tick feed. Every run. It understates cost, so a NEGATIVE result is a LOWER BOUND on the loss and a positive result is OPTIMISTIC.",
+  "model_label": "Model=1 (1-minute OHLC, bar-modelled)",
+  "leverage": "1:1",
+  "deposit_usd": 10000.0,
+  "currency": "USD",
+  "optimization": 0,
+  "runner": "tools/run_pairs.py -> out/wave_pairs/run_pass_pairs.sh -> ~/knowledge/mt5-install/tester_lock.sh",
+  "serialization": "every tester run behind bash ~/knowledge/mt5-install/tester_lock.sh (one Wine tester at a time; concurrent runs OOM-kill each other and produce NO REPORT, which is not a measurement). Exit 75 = NOT MEASURED, never a bot failure. Unit T2 ran a USDCHF grid in parallel behind the same lock.",
+  "no_reparameterisation": "no threshold, parameter, timeframe or line of logic was changed. Each bot runs on the timeframe it was registered on in WAVE_30Y/Y1 (H1 for five, H4 for GoldTrend), so the ONLY variable is the instrument.",
+  "measured_horizon": {
+    "GBPUSD": {
+      "first_served_year": 1999,
+      "years_served": [
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "years_run_in_grid": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "probe_by_year": {
+        "1998": {
+          "bars": 259.0,
+          "ticks": 1036.0,
+          "history_quality": "0%",
+          "ticks_per_bar_minute": 0.0667,
+          "trades": 12.0,
+          "net_profit": -190.72,
+          "report": "out/wave_pairs/probe/FadeExtreme_GBPUSD_H1_1998.htm",
+          "status": "NOT_MEASURED_DEGENERATE_HISTORY"
+        },
+        "1999": {
+          "bars": 6132.0,
+          "ticks": 801083.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 2.1773,
+          "trades": 375.0,
+          "net_profit": -399.32,
+          "report": "out/wave_pairs/probe/FadeExtreme_GBPUSD_H1_1999.htm",
+          "status": "MEASURED"
+        }
+      },
+      "how_probed": "the earliest candidate years (1998 and 1999 for each pair) were RUN and each report's own Bars:, Ticks:, History Quality: read back. 1998 returned a report, and the report is why 1998 is EXCLUDED rather than counted: 259 bars at History Quality 0% and 0.0667 ticks/bar/minute, against ~2.2-2.6 for the same pair's 1999 pass -- a sparse non-M1 stub, not a trading year."
+    },
+    "USDJPY": {
+      "first_served_year": 1999,
+      "years_served": [
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "years_run_in_grid": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "probe_by_year": {
+        "1998": {
+          "bars": 259.0,
+          "ticks": 1036.0,
+          "history_quality": "0%",
+          "ticks_per_bar_minute": 0.0667,
+          "trades": 13.0,
+          "net_profit": -526.97,
+          "report": "out/wave_pairs/probe/FadeExtreme_USDJPY_H1_1998.htm",
+          "status": "NOT_MEASURED_DEGENERATE_HISTORY"
+        },
+        "1999": {
+          "bars": 6140.0,
+          "ticks": 953950.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 2.5894,
+          "trades": 269.0,
+          "net_profit": -1957.85,
+          "report": "out/wave_pairs/probe/FadeExtreme_USDJPY_H1_1999.htm",
+          "status": "MEASURED"
+        }
+      },
+      "how_probed": "the earliest candidate years (1998 and 1999 for each pair) were RUN and each report's own Bars:, Ticks:, History Quality: read back. 1998 returned a report, and the report is why 1998 is EXCLUDED rather than counted: 259 bars at History Quality 0% and 0.0667 ticks/bar/minute, against ~2.2-2.6 for the same pair's 1999 pass -- a sparse non-M1 stub, not a trading year."
+    }
+  },
+  "horizon_actually_measured": {
+    "grid_years_run": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "why_not_1999_2026": "the grid could not proceed past 2024 without an account: from that point every pass returned NO REPORT for this reason, and a NO REPORT is an absence of data, never a losing year.",
+    "status": "PARTIAL -- see `blocker`. The floors are measured to 1999; the BOT GRID covers only the years in `grid_years_run`."
+  },
+  "blocker": {
+    "what": "the MT5 Strategy Tester stopped accepting every pass at 21:36 with 'tester not started because the account is not specified'",
+    "evidence": "PF 2 21:36:26 Tester: tester not started because the account is not specified / Terminal: tester didn't start / exit with code -1000012353. The terminal log's last successful authorization reads '10013122864: authorized on MetaQuotes-Demo'.",
+    "root_cause": "the saved demo login (`accounts.dat`) is no longer present anywhere under the Wine prefix; without it the terminal starts with no account and the tester refuses to run, which is the first of the three silent no-ops the skill names.",
+    "why_the_grid_stopped": "the grid could not proceed past 2024 without an account: from that point every pass returned NO REPORT for this reason, and a NO REPORT is an absence of data, never a losing year.",
+    "not_a_bot_failure": "no bot was implicated; the same pass that failed was already producing reports earlier in the same session.",
+    "next_action_required": "the owner performs ONE interactive login (File -> Login to Trade Account) on MetaQuotes-Demo; every run after that is headless again. No credential was invented or guessed here.",
+    "recovery_attempted": [
+      "killed stray terminal64/metatester processes (the skill's Trap 3 sweep) -- no change",
+      "removed the 38 accumulated Tester/Agent-127.0.0.1-* directories (state bloat, ~380 KB each) -- no change",
+      "reverted the runner to the proven `ShutdownTerminal=1` shape -- the log then named the account explicitly, which is how the cause was found"
+    ]
+  },
+  "exclusions": {
+    "bars_zero_is_NOT_MEASURED": "a report with Bars: 0 measures nothing; excluded and shown, never counted as a year.",
+    "degenerate_density_is_NOT_MEASURED": "a cell whose ticks/bars/minute is an order of magnitude below its own pair's median did not receive M1 data. Measured: GBPUSD 1998 and USDJPY 1998 ran 259 bars at History Quality 0% and 0.0667 ticks/bar/min against ~2.2-2.6 for their 1999 siblings.",
+    "no_report_is_MISSING": "a window the tester returns nothing for is MISSING -- absence of data, never a loss, never averaged in.",
+    "zero_trades_is_NOT_MEASURED": "an EA that opens 0 trades has no P&L; its tester net 0.00 is an EMPTY BOOK, not a result.",
+    "deal_symbol_mismatch_is_NOT_MEASURED": "a report whose deal table names a different instrument than the chart symbol is not a measurement of this pair, whatever its net."
+  },
+  "cost": {
+    "GBPUSD": {
+      "symbol": "GBPUSD",
+      "point_size": 1e-05,
+      "contract_size": 100000.0,
+      "per_year": {
+        "1999": {
+          "full_spread_bps_median": 3.0918,
+          "full_spread_bps_mean": 3.0898,
+          "half_spread_bps_median": 1.5459,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 1.6172,
+          "m1_bars": 257235,
+          "m1_bars_with_spread": 257235
+        },
+        "2000": {
+          "full_spread_bps_median": 3.3247,
+          "full_spread_bps_mean": 3.3067,
+          "half_spread_bps_median": 1.6623,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 1.5039,
+          "m1_bars": 312133,
+          "m1_bars_with_spread": 312133
+        },
+        "2001": {
+          "full_spread_bps_median": 3.472,
+          "full_spread_bps_mean": 3.4726,
+          "half_spread_bps_median": 1.736,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 1.4401,
+          "m1_bars": 336223,
+          "m1_bars_with_spread": 336223
+        },
+        "2002": {
+          "full_spread_bps_median": 3.2808,
+          "full_spread_bps_mean": 3.3324,
+          "half_spread_bps_median": 1.6404,
+          "spread_points_median": 50.0,
+          "spread_points_p95": 50,
+          "price_median": 1.524,
+          "m1_bars": 346878,
+          "m1_bars_with_spread": 346878
+        },
+        "2003": {
+          "full_spread_bps_median": 3.0826,
+          "full_spread_bps_mean": 3.0611,
+          "half_spread_bps_median": 1.5413,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 1.622,
+          "m1_bars": 355093,
+          "m1_bars_with_spread": 355093
+        },
+        "2004": {
+          "full_spread_bps_median": 2.7339,
+          "full_spread_bps_mean": 2.7293,
+          "half_spread_bps_median": 1.3669,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 1.8289,
+          "m1_bars": 369669,
+          "m1_bars_with_spread": 369669
+        },
+        "2005": {
+          "full_spread_bps_median": 2.2008,
+          "full_spread_bps_mean": 2.2009,
+          "half_spread_bps_median": 1.1004,
+          "spread_points_median": 40,
+          "spread_points_p95": 40,
+          "price_median": 1.8175,
+          "m1_bars": 370047,
+          "m1_bars_with_spread": 370047
+        },
+        "2006": {
+          "full_spread_bps_median": 1.6167,
+          "full_spread_bps_mean": 1.6321,
+          "half_spread_bps_median": 0.8084,
+          "spread_points_median": 30.0,
+          "spread_points_p95": 30,
+          "price_median": 1.8556,
+          "m1_bars": 360174,
+          "m1_bars_with_spread": 360174
+        },
+        "2007": {
+          "full_spread_bps_median": 1.0002,
+          "full_spread_bps_mean": 0.9987,
+          "half_spread_bps_median": 0.5001,
+          "spread_points_median": 20.0,
+          "spread_points_p95": 20,
+          "price_median": 1.9997,
+          "m1_bars": 302912,
+          "m1_bars_with_spread": 302912
+        },
+        "2008": {
+          "full_spread_bps_median": 1.023,
+          "full_spread_bps_mean": 1.094,
+          "half_spread_bps_median": 0.5115,
+          "spread_points_median": 20.0,
+          "spread_points_p95": 20,
+          "price_median": 1.955,
+          "m1_bars": 329210,
+          "m1_bars_with_spread": 329210
+        },
+        "2009": {
+          "full_spread_bps_median": 1.3275,
+          "full_spread_bps_mean": 1.3553,
+          "half_spread_bps_median": 0.6638,
+          "spread_points_median": 20,
+          "spread_points_p95": 28,
+          "price_median": 1.60782,
+          "m1_bars": 355335,
+          "m1_bars_with_spread": 355335
+        },
+        "2010": {
+          "full_spread_bps_median": 1.6296,
+          "full_spread_bps_mean": 1.628,
+          "half_spread_bps_median": 0.8148,
+          "spread_points_median": 25,
+          "spread_points_p95": 28,
+          "price_median": 1.54778,
+          "m1_bars": 367557,
+          "m1_bars_with_spread": 367557
+        },
+        "2011": {
+          "full_spread_bps_median": 1.3647,
+          "full_spread_bps_mean": 1.5465,
+          "half_spread_bps_median": 0.6823,
+          "spread_points_median": 22,
+          "spread_points_p95": 37,
+          "price_median": 1.60814,
+          "m1_bars": 368609,
+          "m1_bars_with_spread": 368609
+        },
+        "2012": {
+          "full_spread_bps_median": 1.0257,
+          "full_spread_bps_mean": 1.0249,
+          "half_spread_bps_median": 0.5128,
+          "spread_points_median": 16.0,
+          "spread_points_p95": 28,
+          "price_median": 1.58567,
+          "m1_bars": 369904,
+          "m1_bars_with_spread": 369904
+        },
+        "2013": {
+          "full_spread_bps_median": 0.4885,
+          "full_spread_bps_mean": 0.5207,
+          "half_spread_bps_median": 0.2442,
+          "spread_points_median": 8.0,
+          "spread_points_p95": 15,
+          "price_median": 1.55703,
+          "m1_bars": 368682,
+          "m1_bars_with_spread": 368682
+        },
+        "2014": {
+          "full_spread_bps_median": 0.4091,
+          "full_spread_bps_mean": 0.4312,
+          "half_spread_bps_median": 0.2045,
+          "spread_points_median": 7,
+          "spread_points_p95": 15,
+          "price_median": 1.6596,
+          "m1_bars": 368048,
+          "m1_bars_with_spread": 365819
+        },
+        "2015": {
+          "full_spread_bps_median": 0.8329,
+          "full_spread_bps_mean": 0.9307,
+          "half_spread_bps_median": 0.4164,
+          "spread_points_median": 13,
+          "spread_points_p95": 23,
+          "price_median": 1.52959,
+          "m1_bars": 370876,
+          "m1_bars_with_spread": 370813
+        },
+        "2016": {
+          "full_spread_bps_median": 0.982,
+          "full_spread_bps_mean": 1.1576,
+          "half_spread_bps_median": 0.491,
+          "spread_points_median": 13.0,
+          "spread_points_p95": 24,
+          "price_median": 1.33438,
+          "m1_bars": 373110,
+          "m1_bars_with_spread": 372674
+        },
+        "2017": {
+          "full_spread_bps_median": 0.9035,
+          "full_spread_bps_mean": 0.9173,
+          "half_spread_bps_median": 0.4517,
+          "spread_points_median": 11.0,
+          "spread_points_p95": 20,
+          "price_median": 1.29226,
+          "m1_bars": 370247,
+          "m1_bars_with_spread": 358370
+        },
+        "2018": {
+          "full_spread_bps_median": 0.6107,
+          "full_spread_bps_mean": 0.7138,
+          "half_spread_bps_median": 0.3053,
+          "spread_points_median": 8,
+          "spread_points_p95": 18,
+          "price_median": 1.32332,
+          "m1_bars": 371927,
+          "m1_bars_with_spread": 371921
+        },
+        "2019": {
+          "full_spread_bps_median": 0.9174,
+          "full_spread_bps_mean": 0.9427,
+          "half_spread_bps_median": 0.4587,
+          "spread_points_median": 12,
+          "spread_points_p95": 21,
+          "price_median": 1.2852,
+          "m1_bars": 371476,
+          "m1_bars_with_spread": 371117
+        },
+        "2020": {
+          "full_spread_bps_median": 0.4635,
+          "full_spread_bps_mean": 0.6306,
+          "half_spread_bps_median": 0.2318,
+          "spread_points_median": 6,
+          "spread_points_p95": 20,
+          "price_median": 1.2931,
+          "m1_bars": 372994,
+          "m1_bars_with_spread": 358681
+        },
+        "2021": {
+          "full_spread_bps_median": 0.3787,
+          "full_spread_bps_mean": 0.7059,
+          "half_spread_bps_median": 0.1893,
+          "spread_points_median": 5.0,
+          "spread_points_p95": 43,
+          "price_median": 1.37821,
+          "m1_bars": 373119,
+          "m1_bars_with_spread": 203544
+        },
+        "2022": {
+          "full_spread_bps_median": 0.2508,
+          "full_spread_bps_mean": 0.6813,
+          "half_spread_bps_median": 0.1254,
+          "spread_points_median": 3.0,
+          "spread_points_p95": 28,
+          "price_median": 1.22236,
+          "m1_bars": 372704,
+          "m1_bars_with_spread": 249674
+        },
+        "2023": {
+          "full_spread_bps_median": 0.3318,
+          "full_spread_bps_mean": 0.5533,
+          "half_spread_bps_median": 0.1659,
+          "spread_points_median": 4.0,
+          "spread_points_p95": 17,
+          "price_median": 1.24358,
+          "m1_bars": 371212,
+          "m1_bars_with_spread": 352396
+        },
+        "2024": {
+          "full_spread_bps_median": 0.4495,
+          "full_spread_bps_mean": 0.5646,
+          "half_spread_bps_median": 0.2247,
+          "spread_points_median": 6,
+          "spread_points_p95": 18,
+          "price_median": 1.27208,
+          "m1_bars": 373200,
+          "m1_bars_with_spread": 323567
+        },
+        "2025": {
+          "full_spread_bps_median": 0.4874,
+          "full_spread_bps_mean": 0.9879,
+          "half_spread_bps_median": 0.2437,
+          "spread_points_median": 6.0,
+          "spread_points_p95": 21,
+          "price_median": 1.33298,
+          "m1_bars": 370873,
+          "m1_bars_with_spread": 370826
+        },
+        "2026": {
+          "full_spread_bps_median": 0.2992,
+          "full_spread_bps_mean": 0.5345,
+          "half_spread_bps_median": 0.1496,
+          "spread_points_median": 4.0,
+          "spread_points_p95": 21,
+          "price_median": 1.3436,
+          "m1_bars": 298603,
+          "m1_bars_with_spread": 159398
+        }
+      },
+      "charged_bps_per_position_change": 0.1659,
+      "charged_bps_per_round_trip": 0.3318,
+      "sensitivity_charged_at_MEAN_spread": 0.5059,
+      "median_spread_points_all_years": 14.5,
+      "buyhold_annual_pct": {
+        "1999": -2.35,
+        "2000": -7.58,
+        "2001": -2.57,
+        "2002": 10.66,
+        "2003": 10.95,
+        "2004": 7.46,
+        "2005": -10.22,
+        "2006": 13.69,
+        "2007": 1.3,
+        "2008": -26.74,
+        "2009": 11.06,
+        "2010": -3.31,
+        "2011": -0.47,
+        "2012": 4.53,
+        "2013": 1.99,
+        "2014": -5.95,
+        "2015": -5.45,
+        "2016": -16.34,
+        "2017": 9.6,
+        "2018": -5.65,
+        "2019": 3.93,
+        "2020": 3.24,
+        "2021": -1.11,
+        "2022": -10.59,
+        "2023": 5.29,
+        "2024": -1.73,
+        "2025": 7.69,
+        "2026": -0.69
+      },
+      "_span": [
+        1999,
+        2026
+      ],
+      "charged_over_years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "whole_served_span_bps_per_position_change": 0.4955,
+      "whole_served_span_years": [
+        1999
+      ]
+    },
+    "USDJPY": {
+      "symbol": "USDJPY",
+      "point_size": 0.001,
+      "contract_size": 100000.0,
+      "per_year": {
+        "1999": {
+          "full_spread_bps_median": 4.3691,
+          "full_spread_bps_mean": 4.4278,
+          "half_spread_bps_median": 2.1846,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 114.44,
+          "m1_bars": 294491,
+          "m1_bars_with_spread": 294491
+        },
+        "2000": {
+          "full_spread_bps_median": 4.6438,
+          "full_spread_bps_mean": 4.6405,
+          "half_spread_bps_median": 2.3219,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 107.67,
+          "m1_bars": 328927,
+          "m1_bars_with_spread": 328927
+        },
+        "2001": {
+          "full_spread_bps_median": 4.1075,
+          "full_spread_bps_mean": 4.1177,
+          "half_spread_bps_median": 2.0537,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 121.73,
+          "m1_bars": 353833,
+          "m1_bars_with_spread": 353833
+        },
+        "2002": {
+          "full_spread_bps_median": 4.0258,
+          "full_spread_bps_mean": 4.0005,
+          "half_spread_bps_median": 2.0129,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 124.2,
+          "m1_bars": 358173,
+          "m1_bars_with_spread": 358173
+        },
+        "2003": {
+          "full_spread_bps_median": 4.2445,
+          "full_spread_bps_mean": 4.3207,
+          "half_spread_bps_median": 2.1222,
+          "spread_points_median": 50,
+          "spread_points_p95": 50,
+          "price_median": 117.8,
+          "m1_bars": 360285,
+          "m1_bars_with_spread": 360285
+        },
+        "2004": {
+          "full_spread_bps_median": 3.6812,
+          "full_spread_bps_mean": 3.7006,
+          "half_spread_bps_median": 1.8406,
+          "spread_points_median": 40.0,
+          "spread_points_p95": 40,
+          "price_median": 108.66,
+          "m1_bars": 347320,
+          "m1_bars_with_spread": 347320
+        },
+        "2005": {
+          "full_spread_bps_median": 2.7385,
+          "full_spread_bps_mean": 2.7288,
+          "half_spread_bps_median": 1.3692,
+          "spread_points_median": 30,
+          "spread_points_p95": 30,
+          "price_median": 109.55,
+          "m1_bars": 370609,
+          "m1_bars_with_spread": 370609
+        },
+        "2006": {
+          "full_spread_bps_median": 2.572,
+          "full_spread_bps_mean": 2.5815,
+          "half_spread_bps_median": 1.286,
+          "spread_points_median": 30.0,
+          "spread_points_p95": 30,
+          "price_median": 116.64,
+          "m1_bars": 359138,
+          "m1_bars_with_spread": 359138
+        },
+        "2007": {
+          "full_spread_bps_median": 2.537,
+          "full_spread_bps_mean": 2.5531,
+          "half_spread_bps_median": 1.2685,
+          "spread_points_median": 30,
+          "spread_points_p95": 30,
+          "price_median": 118.25,
+          "m1_bars": 326143,
+          "m1_bars_with_spread": 326143
+        },
+        "2008": {
+          "full_spread_bps_median": 2.8601,
+          "full_spread_bps_mean": 2.912,
+          "half_spread_bps_median": 1.4301,
+          "spread_points_median": 30,
+          "spread_points_p95": 30,
+          "price_median": 104.89,
+          "m1_bars": 346363,
+          "m1_bars_with_spread": 346363
+        },
+        "2009": {
+          "full_spread_bps_median": 3.1433,
+          "full_spread_bps_mean": 3.0291,
+          "half_spread_bps_median": 1.5717,
+          "spread_points_median": 30.0,
+          "spread_points_p95": 30,
+          "price_median": 93.7,
+          "m1_bars": 352656,
+          "m1_bars_with_spread": 352656
+        },
+        "2010": {
+          "full_spread_bps_median": 1.9584,
+          "full_spread_bps_mean": 1.9895,
+          "half_spread_bps_median": 0.9792,
+          "spread_points_median": 17,
+          "spread_points_p95": 23,
+          "price_median": 88.504,
+          "m1_bars": 367049,
+          "m1_bars_with_spread": 367049
+        },
+        "2011": {
+          "full_spread_bps_median": 2.1949,
+          "full_spread_bps_mean": 2.4036,
+          "half_spread_bps_median": 1.0975,
+          "spread_points_median": 18,
+          "spread_points_p95": 29,
+          "price_median": 80.169,
+          "m1_bars": 368497,
+          "m1_bars_with_spread": 368497
+        },
+        "2012": {
+          "full_spread_bps_median": 1.6555,
+          "full_spread_bps_mean": 1.7466,
+          "half_spread_bps_median": 0.8277,
+          "spread_points_median": 13,
+          "spread_points_p95": 20,
+          "price_median": 79.465,
+          "m1_bars": 369645,
+          "m1_bars_with_spread": 369645
+        },
+        "2013": {
+          "full_spread_bps_median": 0.384,
+          "full_spread_bps_mean": 0.4787,
+          "half_spread_bps_median": 0.192,
+          "spread_points_median": 4,
+          "spread_points_p95": 15,
+          "price_median": 98.27,
+          "m1_bars": 368682,
+          "m1_bars_with_spread": 368681
+        },
+        "2014": {
+          "full_spread_bps_median": 0.4882,
+          "full_spread_bps_mean": 0.5375,
+          "half_spread_bps_median": 0.2441,
+          "spread_points_median": 5.0,
+          "spread_points_p95": 12,
+          "price_median": 102.657,
+          "m1_bars": 367840,
+          "m1_bars_with_spread": 366096
+        },
+        "2015": {
+          "full_spread_bps_median": 0.7504,
+          "full_spread_bps_mean": 0.8277,
+          "half_spread_bps_median": 0.3752,
+          "spread_points_median": 9,
+          "spread_points_p95": 16,
+          "price_median": 120.526,
+          "m1_bars": 370855,
+          "m1_bars_with_spread": 366117
+        },
+        "2016": {
+          "full_spread_bps_median": 0.8811,
+          "full_spread_bps_mean": 0.9712,
+          "half_spread_bps_median": 0.4406,
+          "spread_points_median": 9.0,
+          "spread_points_p95": 15,
+          "price_median": 108.651,
+          "m1_bars": 373328,
+          "m1_bars_with_spread": 372920
+        },
+        "2017": {
+          "full_spread_bps_median": 0.8081,
+          "full_spread_bps_mean": 0.7532,
+          "half_spread_bps_median": 0.404,
+          "spread_points_median": 9,
+          "spread_points_p95": 12,
+          "price_median": 112.306,
+          "m1_bars": 370562,
+          "m1_bars_with_spread": 331351
+        },
+        "2018": {
+          "full_spread_bps_median": 0.374,
+          "full_spread_bps_mean": 0.4873,
+          "half_spread_bps_median": 0.187,
+          "spread_points_median": 4.0,
+          "spread_points_p95": 10,
+          "price_median": 110.802,
+          "m1_bars": 371938,
+          "m1_bars_with_spread": 371928
+        },
+        "2019": {
+          "full_spread_bps_median": 0.7152,
+          "full_spread_bps_mean": 0.6012,
+          "half_spread_bps_median": 0.3576,
+          "spread_points_median": 8,
+          "spread_points_p95": 10,
+          "price_median": 108.781,
+          "m1_bars": 371473,
+          "m1_bars_with_spread": 371473
+        },
+        "2020": {
+          "full_spread_bps_median": 0.3672,
+          "full_spread_bps_mean": 0.4242,
+          "half_spread_bps_median": 0.1836,
+          "spread_points_median": 4,
+          "spread_points_p95": 9,
+          "price_median": 106.827,
+          "m1_bars": 372985,
+          "m1_bars_with_spread": 354913
+        },
+        "2021": {
+          "full_spread_bps_median": 0.1762,
+          "full_spread_bps_mean": 0.6004,
+          "half_spread_bps_median": 0.0881,
+          "spread_points_median": 2.0,
+          "spread_points_p95": 33,
+          "price_median": 109.823,
+          "m1_bars": 373116,
+          "m1_bars_with_spread": 96464
+        },
+        "2022": {
+          "full_spread_bps_median": 0.1568,
+          "full_spread_bps_mean": 0.564,
+          "half_spread_bps_median": 0.0784,
+          "spread_points_median": 2,
+          "spread_points_p95": 33,
+          "price_median": 133.819,
+          "m1_bars": 372697,
+          "m1_bars_with_spread": 152583
+        },
+        "2023": {
+          "full_spread_bps_median": 0.2149,
+          "full_spread_bps_mean": 0.4727,
+          "half_spread_bps_median": 0.1075,
+          "spread_points_median": 3,
+          "spread_points_p95": 23,
+          "price_median": 140.896,
+          "m1_bars": 371140,
+          "m1_bars_with_spread": 262083
+        },
+        "2024": {
+          "full_spread_bps_median": 0.2687,
+          "full_spread_bps_mean": 0.4325,
+          "half_spread_bps_median": 0.1343,
+          "spread_points_median": 4,
+          "spread_points_p95": 17,
+          "price_median": 151.402,
+          "m1_bars": 373135,
+          "m1_bars_with_spread": 366473
+        },
+        "2025": {
+          "full_spread_bps_median": 0.3223,
+          "full_spread_bps_mean": 0.7576,
+          "half_spread_bps_median": 0.1611,
+          "spread_points_median": 5,
+          "spread_points_p95": 20,
+          "price_median": 148.565,
+          "m1_bars": 370862,
+          "m1_bars_with_spread": 370801
+        },
+        "2026": {
+          "full_spread_bps_median": 0.1917,
+          "full_spread_bps_mean": 0.3629,
+          "half_spread_bps_median": 0.0958,
+          "spread_points_median": 3,
+          "spread_points_p95": 15,
+          "price_median": 158.748,
+          "m1_bars": 298712,
+          "m1_bars_with_spread": 157479
+        }
+      },
+      "charged_bps_per_position_change": 0.1075,
+      "charged_bps_per_round_trip": 0.215,
+      "sensitivity_charged_at_MEAN_spread": 0.6794,
+      "median_spread_points_all_years": 11.0,
+      "buyhold_annual_pct": {
+        "1999": -8.37,
+        "2000": 11.84,
+        "2001": 15.14,
+        "2002": -9.8,
+        "2003": -9.74,
+        "2004": -4.42,
+        "2005": 14.85,
+        "2006": 1.16,
+        "2007": -6.17,
+        "2008": -18.66,
+        "2009": 2.5,
+        "2010": -12.89,
+        "2011": -5.23,
+        "2012": 12.65,
+        "2013": 21.52,
+        "2014": 13.86,
+        "2015": 0.31,
+        "2016": -2.82,
+        "2017": -3.53,
+        "2018": -2.74,
+        "2019": -0.86,
+        "2020": -4.97,
+        "2021": 11.46,
+        "2022": 13.92,
+        "2023": 7.54,
+        "2024": 11.44,
+        "2025": -0.3,
+        "2026": 0.96
+      },
+      "_span": [
+        1999,
+        2026
+      ],
+      "charged_over_years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "whole_served_span_bps_per_position_change": 0.6341,
+      "whole_served_span_years": [
+        1999
+      ]
+    }
+  },
+  "cost_convention": {
+    "unit": "bps of traded notional PER POSITION CHANGE (a round trip pays 2x this = one full spread), charged on the bot's OWN measured median entry notional",
+    "what_is_charged": "the median of the `spread` field of every M1 record in that pair's own .hcc history -- the same feed the tester ran on",
+    "why_not_22_185": "cost is PER BASKET, not one programme-wide constant. 22.185 bps is the FX basket's measured figure INCLUDING market impact at $1M notional; this unit charges each pair its own feed-measured spread and states that the impact term is NOT measured here.",
+    "direction_of_the_error": "SPREAD ONLY, no impact term, and Model=1 cannot simulate intrabar slippage -> UNDERSTATES cost. A negative net is a LOWER BOUND on the loss; a positive net is OPTIMISTIC."
+  },
+  "buyhold_control": {
+    "what": "buy-and-hold of the SAME pair, year-end to year-end, from the same .hcc history the tester ran on -- the SAME date axis and window as each bot",
+    "annual_return_pct": {
+      "GBPUSD": {
+        "1999": -2.35,
+        "2000": -7.58,
+        "2001": -2.57,
+        "2002": 10.66,
+        "2003": 10.95,
+        "2004": 7.46,
+        "2005": -10.22,
+        "2006": 13.69,
+        "2007": 1.3,
+        "2008": -26.74,
+        "2009": 11.06,
+        "2010": -3.31,
+        "2011": -0.47,
+        "2012": 4.53,
+        "2013": 1.99,
+        "2014": -5.95,
+        "2015": -5.45,
+        "2016": -16.34,
+        "2017": 9.6,
+        "2018": -5.65,
+        "2019": 3.93,
+        "2020": 3.24,
+        "2021": -1.11,
+        "2022": -10.59,
+        "2023": 5.29,
+        "2024": -1.73,
+        "2025": 7.69,
+        "2026": -0.69
+      },
+      "USDJPY": {
+        "1999": -8.37,
+        "2000": 11.84,
+        "2001": 15.14,
+        "2002": -9.8,
+        "2003": -9.74,
+        "2004": -4.42,
+        "2005": 14.85,
+        "2006": 1.16,
+        "2007": -6.17,
+        "2008": -18.66,
+        "2009": 2.5,
+        "2010": -12.89,
+        "2011": -5.23,
+        "2012": 12.65,
+        "2013": 21.52,
+        "2014": 13.86,
+        "2015": 0.31,
+        "2016": -2.82,
+        "2017": -3.53,
+        "2018": -2.74,
+        "2019": -0.86,
+        "2020": -4.97,
+        "2021": 11.46,
+        "2022": 13.92,
+        "2023": 7.54,
+        "2024": 11.44,
+        "2025": -0.3,
+        "2026": 0.96
+      }
+    },
+    "note": "a rule that sits flat part of the time MUST beat always-long; if it does not, its timing subtracted value and the trader should have been always long."
+  },
+  "window_caveat": {
+    "what_the_window_is": "the grid covers 2023-2026 (with 2022 attempted and returned NO REPORT) -- NOT 1999-2026, and 2026 is YEAR-TO-DATE, measured to the last served bar. Per cell that is 2-4 measured years, so every `positive_year_ratio` here is an n/2 to n/4 and is reported as measured, never as an edge.",
+    "the_rule_it_violates_if_quoted_as_a_result": "a SHORT-WINDOW POSITIVE IS A HYPOTHESIS THE LONG WINDOW CAN DESTROY. In this programme the bot that six years made look like the best candidate (+366.79) lost 14,235.04 over 28 years and was positive in 5 of 28.",
+    "what_it_still_supports": "a per-instrument comparison at a matched window, and the instrument-specific cost and drawdown behaviour -- those are relative measurements on the same feed and are unaffected by the window being short.",
+    "not_virgin": "2024 has been read by earlier waves in this programme; the window is a discipline, not a claim of uncontaminated out-of-sample data."
+  },
+  "summary_table": [
+    {
+      "bot": "Apex_ExecutionAC",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "traded_instrument": "GBPUSD",
+      "performance": "MEASURED",
+      "net_usd": -26.0,
+      "maxdd_balance_abs": 14.0,
+      "maxdd_balance_rel_pct": 0.14,
+      "maxdd_equity_abs": 25.34,
+      "maxdd_equity_rel_pct": 0.25,
+      "trades": 2,
+      "positive_years": "0/2",
+      "ir_vs_buyhold_annual": -0.6111,
+      "net_usd_at_measured_cost": -26.56,
+      "ir_vs_buyhold_at_measured_cost": -0.6116,
+      "buyhold_pct_same_window": 6.95
+    },
+    {
+      "bot": "Apex_ExecutionAC",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "traded_instrument": "USDJPY",
+      "performance": "MEASURED",
+      "net_usd": -37.98,
+      "maxdd_balance_abs": 15.0,
+      "maxdd_balance_rel_pct": 0.15,
+      "maxdd_equity_abs": 1184.74,
+      "maxdd_equity_rel_pct": 10.61,
+      "trades": 3,
+      "positive_years": "0/3",
+      "ir_vs_buyhold_annual": -0.6434,
+      "net_usd_at_measured_cost": -38.56,
+      "ir_vs_buyhold_at_measured_cost": -0.6437,
+      "buyhold_pct_same_window": 12.17
+    },
+    {
+      "bot": "Apex_FadeExtreme",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "traded_instrument": "GBPUSD",
+      "performance": "MEASURED",
+      "net_usd": -153.21,
+      "maxdd_balance_abs": 630.22,
+      "maxdd_balance_rel_pct": 6.26,
+      "maxdd_equity_abs": 656.54,
+      "maxdd_equity_rel_pct": 6.5,
+      "trades": 1450,
+      "positive_years": "1/4",
+      "ir_vs_buyhold_annual": -0.4217,
+      "net_usd_at_measured_cost": -541.6,
+      "ir_vs_buyhold_at_measured_cost": -0.5566,
+      "buyhold_pct_same_window": 10.66
+    },
+    {
+      "bot": "Apex_FadeExtreme",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "traded_instrument": "USDJPY",
+      "performance": "MEASURED",
+      "net_usd": -1281.09,
+      "maxdd_balance_abs": 943.88,
+      "maxdd_balance_rel_pct": 9.07,
+      "maxdd_equity_abs": 963.09,
+      "maxdd_equity_rel_pct": 9.25,
+      "trades": 963,
+      "positive_years": "0/3",
+      "ir_vs_buyhold_annual": -0.9762,
+      "net_usd_at_measured_cost": -1446.73,
+      "ir_vs_buyhold_at_measured_cost": -1.0388,
+      "buyhold_pct_same_window": 12.17
+    },
+    {
+      "bot": "Apex_GoldTrend",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "traded_instrument": "XAUUSD",
+      "performance": "NOT MEASURED ON GBPUSD -- the EA names its own instrument (`InpSymbol`), so a GBPUSD chart produced a report whose DEAL TABLE names XAUUSD",
+      "net_usd": null,
+      "maxdd_balance_abs": 507.68,
+      "maxdd_balance_rel_pct": 5.05,
+      "maxdd_equity_abs": 534.64,
+      "maxdd_equity_rel_pct": 5.32,
+      "trades": 112,
+      "positive_years": "1/1",
+      "ir_vs_buyhold_annual": null,
+      "net_usd_at_measured_cost": null,
+      "ir_vs_buyhold_at_measured_cost": null,
+      "buyhold_pct_same_window": -1.73
+    },
+    {
+      "bot": "Apex_GoldTrend",
+      "symbol": "USDJPY",
+      "timeframe": "H4",
+      "traded_instrument": "XAUUSD",
+      "performance": "NOT MEASURED ON USDJPY -- the EA names its own instrument (`InpSymbol`), so a USDJPY chart produced a report whose DEAL TABLE names XAUUSD",
+      "net_usd": null,
+      "maxdd_balance_abs": 507.68,
+      "maxdd_balance_rel_pct": 5.05,
+      "maxdd_equity_abs": 534.64,
+      "maxdd_equity_rel_pct": 5.32,
+      "trades": 112,
+      "positive_years": "1/1",
+      "ir_vs_buyhold_annual": null,
+      "net_usd_at_measured_cost": null,
+      "ir_vs_buyhold_at_measured_cost": null,
+      "buyhold_pct_same_window": 11.44
+    },
+    {
+      "bot": "Apex_QuoteLadder",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "traded_instrument": null,
+      "performance": "NOT MEASURED (no year produced a tradable book)",
+      "net_usd": null,
+      "maxdd_balance_abs": null,
+      "maxdd_balance_rel_pct": null,
+      "maxdd_equity_abs": null,
+      "maxdd_equity_rel_pct": null,
+      "trades": null,
+      "positive_years": null,
+      "ir_vs_buyhold_annual": null,
+      "net_usd_at_measured_cost": null,
+      "ir_vs_buyhold_at_measured_cost": null,
+      "buyhold_pct_same_window": null
+    },
+    {
+      "bot": "Apex_QuoteLadder",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "traded_instrument": "USDJPY",
+      "performance": "MEASURED",
+      "net_usd": 253.83,
+      "maxdd_balance_abs": 318.32,
+      "maxdd_balance_rel_pct": 3.13,
+      "maxdd_equity_abs": 342.8,
+      "maxdd_equity_rel_pct": 3.37,
+      "trades": 782,
+      "positive_years": "1/2",
+      "ir_vs_buyhold_annual": 0.4523,
+      "net_usd_at_measured_cost": 102.51,
+      "ir_vs_buyhold_at_measured_cost": 0.0913,
+      "buyhold_pct_same_window": 0.66
+    },
+    {
+      "bot": "Apex_SessionBreak",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "traded_instrument": "GBPUSD",
+      "performance": "MEASURED",
+      "net_usd": -672.88,
+      "maxdd_balance_abs": 526.62,
+      "maxdd_balance_rel_pct": 5.26,
+      "maxdd_equity_abs": 536.17,
+      "maxdd_equity_rel_pct": 5.35,
+      "trades": 417,
+      "positive_years": "0/2",
+      "ir_vs_buyhold_annual": -0.8673,
+      "net_usd_at_measured_cost": -784.36,
+      "ir_vs_buyhold_at_measured_cost": -0.9299,
+      "buyhold_pct_same_window": 6.95
+    },
+    {
+      "bot": "Apex_SessionBreak",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "traded_instrument": "USDJPY",
+      "performance": "MEASURED",
+      "net_usd": 140.25,
+      "maxdd_balance_abs": 262.39,
+      "maxdd_balance_rel_pct": 2.62,
+      "maxdd_equity_abs": 272.74,
+      "maxdd_equity_rel_pct": 2.72,
+      "trades": 583,
+      "positive_years": "2/3",
+      "ir_vs_buyhold_annual": -0.7684,
+      "net_usd_at_measured_cost": 27.44,
+      "ir_vs_buyhold_at_measured_cost": -0.8479,
+      "buyhold_pct_same_window": 12.17
+    },
+    {
+      "bot": "Apex_VolExpansion",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "traded_instrument": "GBPUSD",
+      "performance": "MEASURED",
+      "net_usd": -895.04,
+      "maxdd_balance_abs": 810.53,
+      "maxdd_balance_rel_pct": 8.11,
+      "maxdd_equity_abs": 827.48,
+      "maxdd_equity_rel_pct": 8.26,
+      "trades": 423,
+      "positive_years": "1/3",
+      "ir_vs_buyhold_annual": -0.4758,
+      "net_usd_at_measured_cost": -1008.09,
+      "ir_vs_buyhold_at_measured_cost": -0.5123,
+      "buyhold_pct_same_window": 5.1
+    },
+    {
+      "bot": "Apex_VolExpansion",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "traded_instrument": "USDJPY",
+      "performance": "MEASURED",
+      "net_usd": -966.2,
+      "maxdd_balance_abs": 908.17,
+      "maxdd_balance_rel_pct": 9.04,
+      "maxdd_equity_abs": 932.64,
+      "maxdd_equity_rel_pct": 9.27,
+      "trades": 666,
+      "positive_years": "0/3",
+      "ir_vs_buyhold_annual": -0.6828,
+      "net_usd_at_measured_cost": -1080.75,
+      "ir_vs_buyhold_at_measured_cost": -0.7073,
+      "buyhold_pct_same_window": 12.17
+    }
+  ],
+  "claim_labels": {
+    "FETCHED": [
+      "every per-year figure is read from that year's own .htm report in out/wave_pairs/reports/ and verified field by field",
+      "the floors (1999 for both pairs) are the earliest years whose own report carries M1-density bars: GBPUSD 6,132 bars / 100% quality, USDJPY 6,140 bars / 100% quality",
+      "the exclusion of 1998 rests on its own report: 259 bars, History Quality 0%, 0.0667 ticks/bar/minute, against ~2.2-2.6 for the 1999 pass on the same pair",
+      "each pair's cost is the median of the `spread` field of every M1 record in its own .hcc history -- the same feed the tester ran on",
+      "the instrument each book holds is read from the report's own DEAL TABLE (Symbol column), not from the report header",
+      "the tester's refusal is read from the terminal's own log: 'tester not started because the account is not specified'"
+    ],
+    "INFERRED": [
+      "that Apex_GoldTrend's GBPUSD/USDJPY cells cannot be measured on those pairs at all: its deals name XAUUSD on BOTH charts, which is consistent with the hard-coded `InpSymbol`, but the exclusion is of the CELL, not a judgement about the bot",
+      "that the account state was lost rather than never present: the same install authorized as 10013122864 on MetaQuotes-Demo earlier in this session"
+    ],
+    "UNVERIFIED": [
+      "each pair's cost at $1M notional, which would add a market-impact term this unit cannot measure; the charged figure is SPREAD ONLY",
+      "the intrabar path: Model=1 cannot simulate it, so the true cost is higher than charged and every negative net is a LOWER BOUND rather than an estimate"
+    ]
+  },
+  "evidence_boundary": {
+    "RUN": "53 Strategy Tester passes on GBPUSD/USDJPY behind tester_lock.sh: 47 grid cells recorded in T1_progress.jsonl (30 produced a report, 16 returned NO REPORT, 1 returned a report carrying Bars: 0), 4 floor probes (1998 and 1999 on each pair) and 2 diagnostic retries. A NO REPORT is recorded as MISSING and never as a loss.",
+    "REPORTS_ON_DISK": "31 .htm under out/wave_pairs/reports/ and 4 under out/wave_pairs/probe/; every measured year-row in this record resolves to a file that exists.",
+    "READ": "the per-year .htm reports, both pairs' .hcc history (bars and spread fields), the terminal and tester logs, and the report deal tables.",
+    "NOT_DONE": [
+      "THE GRID IS NOT 1999-2026. It reaches 2022-2026 only, because the tester lost its demo login mid-session (see `blocker`). The 28-year horizon is MEASURED FOR THE DATA and NOT MEASURED FOR THE BOTS -- those are two different facts.",
+      "no bot was re-parameterised, so nothing here is a candidate for the programme gate",
+      "no deflated Sharpe / PBO / MinBTL: this unit measures an INSTRUMENT, it does not certify a candidate, and a 2-4 year window could not support MinBTL in any case",
+      "no tick-level feed and no impact model, so every cost figure is a LOWER bound",
+      "the window is not virgin: 2024 has been read by earlier waves",
+      "no reproduction cross-check exists for these pairs -- no earlier unit ever ran them, which is the whole reason this unit exists"
+    ]
+  },
+  "gate": {
+    "canonical": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "result": "3372 passed, 11 skipped, 1 xfailed, 0 failed in 541.29s (0:09:01) -- matches the canonical bar exactly, run on the tree that CONTAINS this record",
+    "also": "an earlier run of the same command: 3372 passed, 11 skipped, 1 xfailed in 552.84s. Both clean; the second was taken after the record existed so the delivered-record byte guard saw the file in place.",
+    "run_after_this_unit_stopped_writing": "the record is never written during a suite run: a delivered record rewritten mid-run trips the byte guard and reads as a test defect when it is a coordination hazard. No CODE changed after the run quoted above; only this record's own prose was finalised."
+  },
+  "disk": {
+    "before": "df -k /System/Volumes/Data -> 3,601,556 KB available (~3.4 GiB) at the start",
+    "during": "fell to 3,406,256 KB, then recovered to 8,890,304 KB as the volume reclaimed; the tester writes its own .hcc history and one log per pass",
+    "reclaimed_by_this_unit": "removed 38 accumulated Tester/Agent-127.0.0.1-* directories (state bloat left by every pass, ~380 KB each)",
+    "never_touched": "out/ records, the user's caches, and any sibling unit's output",
+    "footprint": "31 reports + 4 probes = 19 MB total"
+  },
+  "cells": {
+    "Apex_ExecutionAC|GBPUSD": {
+      "bot": "Apex_ExecutionAC",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [
+        "GBPUSD"
+      ],
+      "traded_on_the_chart_symbol": true,
+      "measured_years": [
+        2025,
+        2026
+      ],
+      "measured_year_count": 2,
+      "not_measured_years": {
+        "2023": "NOT MEASURED (the tester returned no report -- absence of data)",
+        "2024": "NOT MEASURED (the tester returned no report -- absence of data)"
+      },
+      "per_year": {
+        "2025": {
+          "trades": 1.0,
+          "net_profit_usd": -14.0,
+          "profit_factor": 0.0,
+          "maxdd_balance_abs": 14.0,
+          "maxdd_balance_rel_pct": 0.14,
+          "maxdd_equity_abs": 25.34,
+          "maxdd_equity_rel_pct": 0.25,
+          "buyhold_pct": 7.69,
+          "bars": 6172.0,
+          "ticks": 1462096.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9482,
+          "report": "out/wave_pairs/reports/Apex_ExecutionAC_GBPUSD_2025.htm"
+        },
+        "2026": {
+          "trades": 1.0,
+          "net_profit_usd": -12.0,
+          "profit_factor": 0.0,
+          "maxdd_balance_abs": 12.0,
+          "maxdd_balance_rel_pct": 0.12,
+          "maxdd_equity_abs": 22.8,
+          "maxdd_equity_rel_pct": 0.23,
+          "buyhold_pct": -0.69,
+          "bars": 4959.0,
+          "ticks": 1183038.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9761,
+          "report": "out/wave_pairs/reports/Apex_ExecutionAC_GBPUSD_2026.htm"
+        }
+      },
+      "per_year_labels": {
+        "2026": "PARTIAL: 4959 bars vs 5565 median for this cell, History Quality 100%; YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "MEASURED",
+        "net_profit_usd": -26.0,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": 2,
+        "positive_years": 0,
+        "positive_year_ratio": "0/2",
+        "worst_maxdd_balance": {
+          "abs": 14.0,
+          "rel_pct": 0.14
+        },
+        "worst_maxdd_equity": {
+          "abs": 25.34,
+          "rel_pct": 0.25
+        },
+        "ir_own_annual": -9.1924,
+        "ir_vs_buyhold_annual": -0.6111,
+        "buyhold_total_pct_same_window": 6.95,
+        "trade_adequacy": "A BIG RETURN ON FEW TRADES IS NOT A RESULT: 2 trades over 2 years (1.0/year). One fill can carry the whole figure."
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1659,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.3318,
+        "median_entry_notional_usd": 8425.42,
+        "charge_usd": 0.56,
+        "net_usd_at_measured_cost": -26.56,
+        "ir_vs_buyhold_at_measured_cost": -0.6116,
+        "whole_served_span_bps_per_position_change": 0.4955,
+        "net_usd_at_whole_span_cost": -27.67,
+        "ir_vs_buyhold_at_whole_span_cost": -0.6125
+      },
+      "concentration": {
+        "largest_profit_trade": 0,
+        "gross_profit": 0,
+        "largest_pct_of_gross_profit": null,
+        "note": "a single trade carrying the whole gross profit is not an edge; NULL here means this book had no winner, which is NOT 'diversified'"
+      }
+    },
+    "Apex_ExecutionAC|USDJPY": {
+      "bot": "Apex_ExecutionAC",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [
+        "USDJPY"
+      ],
+      "traded_on_the_chart_symbol": true,
+      "measured_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "measured_year_count": 3,
+      "not_measured_years": {
+        "2023": "NOT MEASURED (the tester returned no report -- absence of data)"
+      },
+      "per_year": {
+        "2024": {
+          "trades": 1.0,
+          "net_profit_usd": -15.0,
+          "profit_factor": 0.0,
+          "maxdd_balance_abs": 15.0,
+          "maxdd_balance_rel_pct": 0.15,
+          "maxdd_equity_abs": 1184.74,
+          "maxdd_equity_rel_pct": 10.61,
+          "buyhold_pct": 11.44,
+          "bars": 6202.0,
+          "ticks": 1466584.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9412,
+          "report": "out/wave_pairs/reports/Apex_ExecutionAC_USDJPY_2024.htm"
+        },
+        "2025": {
+          "trades": 1.0,
+          "net_profit_usd": -11.48,
+          "profit_factor": 0.0,
+          "maxdd_balance_abs": 11.48,
+          "maxdd_balance_rel_pct": 0.11,
+          "maxdd_equity_abs": 43.92,
+          "maxdd_equity_rel_pct": 0.44,
+          "buyhold_pct": -0.3,
+          "bars": 6173.0,
+          "ticks": 1463911.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9525,
+          "report": "out/wave_pairs/reports/Apex_ExecutionAC_USDJPY_2025.htm"
+        },
+        "2026": {
+          "trades": 1.0,
+          "net_profit_usd": -11.5,
+          "profit_factor": 0.0,
+          "maxdd_balance_abs": 11.5,
+          "maxdd_balance_rel_pct": 0.12,
+          "maxdd_equity_abs": 17.52,
+          "maxdd_equity_rel_pct": 0.18,
+          "buyhold_pct": 0.96,
+          "bars": 4960.0,
+          "ticks": 1181745.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9709,
+          "report": "out/wave_pairs/reports/Apex_ExecutionAC_USDJPY_2026.htm"
+        }
+      },
+      "per_year_labels": {
+        "2026": "PARTIAL: 4960 bars vs 6173 median for this cell, History Quality 100%; YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "MEASURED",
+        "net_profit_usd": -37.98,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": 3,
+        "positive_years": 0,
+        "positive_year_ratio": "0/3",
+        "worst_maxdd_balance": {
+          "abs": 15.0,
+          "rel_pct": 0.15
+        },
+        "worst_maxdd_equity": {
+          "abs": 1184.74,
+          "rel_pct": 10.61
+        },
+        "ir_own_annual": -6.2471,
+        "ir_vs_buyhold_annual": -0.6434,
+        "buyhold_total_pct_same_window": 12.17,
+        "trade_adequacy": "A BIG RETURN ON FEW TRADES IS NOT A RESULT: 3 trades over 3 years (1.0/year). One fill can carry the whole figure."
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1075,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.215,
+        "median_entry_notional_usd": 9000.0,
+        "charge_usd": 0.58,
+        "net_usd_at_measured_cost": -38.56,
+        "ir_vs_buyhold_at_measured_cost": -0.6437,
+        "whole_served_span_bps_per_position_change": 0.6341,
+        "net_usd_at_whole_span_cost": -41.4,
+        "ir_vs_buyhold_at_whole_span_cost": -0.6452
+      },
+      "concentration": {
+        "largest_profit_trade": 0,
+        "gross_profit": 0,
+        "largest_pct_of_gross_profit": null,
+        "note": "a single trade carrying the whole gross profit is not an edge; NULL here means this book had no winner, which is NOT 'diversified'"
+      }
+    },
+    "Apex_FadeExtreme|GBPUSD": {
+      "bot": "Apex_FadeExtreme",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [
+        "GBPUSD"
+      ],
+      "traded_on_the_chart_symbol": true,
+      "measured_years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "measured_year_count": 4,
+      "not_measured_years": {
+        "2022": "NOT MEASURED (the tester returned no report -- absence of data)"
+      },
+      "per_year": {
+        "2023": {
+          "trades": 383.0,
+          "net_profit_usd": -63.95,
+          "profit_factor": 0.98,
+          "maxdd_balance_abs": 423.06,
+          "maxdd_balance_rel_pct": 4.16,
+          "maxdd_equity_abs": 459.33,
+          "maxdd_equity_rel_pct": 4.51,
+          "buyhold_pct": 5.29,
+          "bars": 6208.0,
+          "ticks": 1467397.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9395,
+          "report": "out/wave_pairs/reports/Apex_FadeExtreme_GBPUSD_2023.htm"
+        },
+        "2024": {
+          "trades": 356.0,
+          "net_profit_usd": 373.97,
+          "profit_factor": 1.19,
+          "maxdd_balance_abs": 315.97,
+          "maxdd_balance_rel_pct": 3.01,
+          "maxdd_equity_abs": 330.28,
+          "maxdd_equity_rel_pct": 3.15,
+          "buyhold_pct": -1.73,
+          "bars": 6202.0,
+          "ticks": 1461177.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9266,
+          "report": "out/wave_pairs/reports/Apex_FadeExtreme_GBPUSD_2024.htm"
+        },
+        "2025": {
+          "trades": 353.0,
+          "net_profit_usd": -351.2,
+          "profit_factor": 0.82,
+          "maxdd_balance_abs": 630.22,
+          "maxdd_balance_rel_pct": 6.26,
+          "maxdd_equity_abs": 656.54,
+          "maxdd_equity_rel_pct": 6.5,
+          "buyhold_pct": 7.69,
+          "bars": 6172.0,
+          "ticks": 1462096.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9482,
+          "report": "out/wave_pairs/reports/Apex_FadeExtreme_GBPUSD_2025.htm"
+        },
+        "2026": {
+          "trades": 358.0,
+          "net_profit_usd": -112.03,
+          "profit_factor": 0.93,
+          "maxdd_balance_abs": 250.8,
+          "maxdd_balance_rel_pct": 2.51,
+          "maxdd_equity_abs": 301.16,
+          "maxdd_equity_rel_pct": 3.01,
+          "buyhold_pct": -0.69,
+          "bars": 4959.0,
+          "ticks": 1183038.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9761,
+          "report": "out/wave_pairs/reports/Apex_FadeExtreme_GBPUSD_2026.htm"
+        }
+      },
+      "per_year_labels": {
+        "2026": "PARTIAL: 4959 bars vs 6187 median for this cell, History Quality 100%; YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "MEASURED",
+        "net_profit_usd": -153.21,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": 1450,
+        "positive_years": 1,
+        "positive_year_ratio": "1/4",
+        "worst_maxdd_balance": {
+          "abs": 630.22,
+          "rel_pct": 6.26
+        },
+        "worst_maxdd_equity": {
+          "abs": 656.54,
+          "rel_pct": 6.5
+        },
+        "ir_own_annual": -0.1267,
+        "ir_vs_buyhold_annual": -0.4217,
+        "buyhold_total_pct_same_window": 10.66,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1659,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.3318,
+        "median_entry_notional_usd": 8072.82,
+        "charge_usd": 388.39,
+        "net_usd_at_measured_cost": -541.6,
+        "ir_vs_buyhold_at_measured_cost": -0.5566,
+        "whole_served_span_bps_per_position_change": 0.4955,
+        "net_usd_at_whole_span_cost": -1313.23,
+        "ir_vs_buyhold_at_whole_span_cost": -0.824
+      },
+      "concentration": {
+        "largest_profit_trade": 93.87,
+        "gross_profit": 8041.33,
+        "largest_pct_of_gross_profit": 1.17,
+        "note": null
+      }
+    },
+    "Apex_FadeExtreme|USDJPY": {
+      "bot": "Apex_FadeExtreme",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [
+        "USDJPY"
+      ],
+      "traded_on_the_chart_symbol": true,
+      "measured_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "measured_year_count": 3,
+      "not_measured_years": {
+        "2022": "NOT MEASURED (the tester returned no report -- absence of data)",
+        "2023": "NOT MEASURED (the tester returned no report -- absence of data)"
+      },
+      "per_year": {
+        "2024": {
+          "trades": 328.0,
+          "net_profit_usd": -663.67,
+          "profit_factor": 0.72,
+          "maxdd_balance_abs": 847.08,
+          "maxdd_balance_rel_pct": 8.32,
+          "maxdd_equity_abs": 867.23,
+          "maxdd_equity_rel_pct": 8.5,
+          "buyhold_pct": 11.44,
+          "bars": 6202.0,
+          "ticks": 1466584.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9412,
+          "report": "out/wave_pairs/reports/Apex_FadeExtreme_USDJPY_2024.htm"
+        },
+        "2025": {
+          "trades": 361.0,
+          "net_profit_usd": -456.92,
+          "profit_factor": 0.83,
+          "maxdd_balance_abs": 943.88,
+          "maxdd_balance_rel_pct": 9.07,
+          "maxdd_equity_abs": 963.09,
+          "maxdd_equity_rel_pct": 9.25,
+          "buyhold_pct": -0.3,
+          "bars": 6173.0,
+          "ticks": 1463911.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9525,
+          "report": "out/wave_pairs/reports/Apex_FadeExtreme_USDJPY_2025.htm"
+        },
+        "2026": {
+          "trades": 274.0,
+          "net_profit_usd": -160.5,
+          "profit_factor": 0.87,
+          "maxdd_balance_abs": 403.49,
+          "maxdd_balance_rel_pct": 4.02,
+          "maxdd_equity_abs": 416.62,
+          "maxdd_equity_rel_pct": 4.15,
+          "buyhold_pct": 0.96,
+          "bars": 4960.0,
+          "ticks": 1181745.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9709,
+          "report": "out/wave_pairs/reports/Apex_FadeExtreme_USDJPY_2026.htm"
+        }
+      },
+      "per_year_labels": {
+        "2026": "PARTIAL: 4960 bars vs 6173 median for this cell, History Quality 100%; YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "MEASURED",
+        "net_profit_usd": -1281.09,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": 963,
+        "positive_years": 0,
+        "positive_year_ratio": "0/3",
+        "worst_maxdd_balance": {
+          "abs": 943.88,
+          "rel_pct": 9.07
+        },
+        "worst_maxdd_equity": {
+          "abs": 963.09,
+          "rel_pct": 9.25
+        },
+        "ir_own_annual": -1.6884,
+        "ir_vs_buyhold_annual": -0.9762,
+        "buyhold_total_pct_same_window": 12.17,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1075,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.215,
+        "median_entry_notional_usd": 8000.0,
+        "charge_usd": 165.64,
+        "net_usd_at_measured_cost": -1446.73,
+        "ir_vs_buyhold_at_measured_cost": -1.0388,
+        "whole_served_span_bps_per_position_change": 0.6341,
+        "net_usd_at_whole_span_cost": -2258.11,
+        "ir_vs_buyhold_at_whole_span_cost": -1.3407
+      },
+      "concentration": {
+        "largest_profit_trade": 153.46,
+        "gross_profit": 5033.93,
+        "largest_pct_of_gross_profit": 3.05,
+        "note": null
+      }
+    },
+    "Apex_GoldTrend|GBPUSD": {
+      "bot": "Apex_GoldTrend",
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "period_minutes": "H4",
+      "traded_symbols_in_deal_table": [
+        "XAUUSD"
+      ],
+      "traded_on_the_chart_symbol": false,
+      "measured_years": [
+        2024
+      ],
+      "measured_year_count": 1,
+      "not_measured_years": {},
+      "per_year": {
+        "2024": {
+          "trades": 112.0,
+          "net_profit_usd": 230.01,
+          "profit_factor": 1.08,
+          "maxdd_balance_abs": 507.68,
+          "maxdd_balance_rel_pct": 5.05,
+          "maxdd_equity_abs": 534.64,
+          "maxdd_equity_rel_pct": 5.32,
+          "buyhold_pct": -1.73,
+          "bars": 1553.0,
+          "ticks": 1461177.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9203,
+          "report": "out/wave_pairs/reports/Apex_GoldTrend_GBPUSD_2024.htm"
+        }
+      },
+      "per_year_labels": {
+        "2024": "YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "NOT MEASURED ON GBPUSD -- the EA names its own instrument (`InpSymbol`), so a GBPUSD chart produced a report whose DEAL TABLE names XAUUSD",
+        "net_profit_usd": null,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": 230.01,
+        "trades": 112,
+        "positive_years": 1,
+        "positive_year_ratio": "1/1",
+        "worst_maxdd_balance": {
+          "abs": 507.68,
+          "rel_pct": 5.05
+        },
+        "worst_maxdd_equity": {
+          "abs": 534.64,
+          "rel_pct": 5.32
+        },
+        "ir_own_annual": null,
+        "ir_vs_buyhold_annual": null,
+        "buyhold_total_pct_same_window": -1.73,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1659,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.3318,
+        "median_entry_notional_usd": null,
+        "charge_usd": null,
+        "net_usd_at_measured_cost": null,
+        "ir_vs_buyhold_at_measured_cost": null,
+        "whole_served_span_bps_per_position_change": 0.4955,
+        "net_usd_at_whole_span_cost": null,
+        "ir_vs_buyhold_at_whole_span_cost": null
+      },
+      "concentration": {
+        "largest_profit_trade": 87.07,
+        "gross_profit": 3216.47,
+        "largest_pct_of_gross_profit": 2.71,
+        "note": null
+      }
+    },
+    "Apex_GoldTrend|USDJPY": {
+      "bot": "Apex_GoldTrend",
+      "symbol": "USDJPY",
+      "timeframe": "H4",
+      "period_minutes": "H4",
+      "traded_symbols_in_deal_table": [
+        "XAUUSD"
+      ],
+      "traded_on_the_chart_symbol": false,
+      "measured_years": [
+        2024
+      ],
+      "measured_year_count": 1,
+      "not_measured_years": {},
+      "per_year": {
+        "2024": {
+          "trades": 112.0,
+          "net_profit_usd": 230.01,
+          "profit_factor": 1.08,
+          "maxdd_balance_abs": 507.68,
+          "maxdd_balance_rel_pct": 5.05,
+          "maxdd_equity_abs": 534.64,
+          "maxdd_equity_rel_pct": 5.32,
+          "buyhold_pct": 11.44,
+          "bars": 1553.0,
+          "ticks": 1466584.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9348,
+          "report": "out/wave_pairs/reports/Apex_GoldTrend_USDJPY_2024.htm"
+        }
+      },
+      "per_year_labels": {
+        "2024": "YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "NOT MEASURED ON USDJPY -- the EA names its own instrument (`InpSymbol`), so a USDJPY chart produced a report whose DEAL TABLE names XAUUSD",
+        "net_profit_usd": null,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": 230.01,
+        "trades": 112,
+        "positive_years": 1,
+        "positive_year_ratio": "1/1",
+        "worst_maxdd_balance": {
+          "abs": 507.68,
+          "rel_pct": 5.05
+        },
+        "worst_maxdd_equity": {
+          "abs": 534.64,
+          "rel_pct": 5.32
+        },
+        "ir_own_annual": null,
+        "ir_vs_buyhold_annual": null,
+        "buyhold_total_pct_same_window": 11.44,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1075,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.215,
+        "median_entry_notional_usd": null,
+        "charge_usd": null,
+        "net_usd_at_measured_cost": null,
+        "ir_vs_buyhold_at_measured_cost": null,
+        "whole_served_span_bps_per_position_change": 0.6341,
+        "net_usd_at_whole_span_cost": null,
+        "ir_vs_buyhold_at_whole_span_cost": null
+      },
+      "concentration": {
+        "largest_profit_trade": 87.07,
+        "gross_profit": 3216.47,
+        "largest_pct_of_gross_profit": 2.71,
+        "note": null
+      }
+    },
+    "Apex_QuoteLadder|GBPUSD": {
+      "bot": "Apex_QuoteLadder",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [],
+      "traded_on_the_chart_symbol": null,
+      "measured_years": [],
+      "measured_year_count": 0,
+      "not_measured_years": {
+        "2023": "NOT MEASURED (the tester returned no report -- absence of data)",
+        "2024": "NOT MEASURED (0 trades -- an empty book is not a P&L of zero)",
+        "2025": "NOT MEASURED (0 trades -- an empty book is not a P&L of zero)",
+        "2026": "NOT MEASURED (0 trades -- an empty book is not a P&L of zero)"
+      },
+      "per_year": {},
+      "per_year_labels": {},
+      "totals": {
+        "performance": "NOT MEASURED (no year produced a tradable book)",
+        "net_profit_usd": null,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": null,
+        "positive_years": null,
+        "positive_year_ratio": null,
+        "worst_maxdd_balance": null,
+        "worst_maxdd_equity": null,
+        "ir_own_annual": null,
+        "ir_vs_buyhold_annual": null,
+        "buyhold_total_pct_same_window": null,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1659,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.3318,
+        "median_entry_notional_usd": null,
+        "charge_usd": null,
+        "net_usd_at_measured_cost": null,
+        "ir_vs_buyhold_at_measured_cost": null,
+        "whole_served_span_bps_per_position_change": 0.4955,
+        "net_usd_at_whole_span_cost": null,
+        "ir_vs_buyhold_at_whole_span_cost": null
+      },
+      "concentration": {
+        "largest_profit_trade": null,
+        "gross_profit": null,
+        "largest_pct_of_gross_profit": null,
+        "note": "a single trade carrying the whole gross profit is not an edge; NULL here means this book had no winner, which is NOT 'diversified'"
+      }
+    },
+    "Apex_QuoteLadder|USDJPY": {
+      "bot": "Apex_QuoteLadder",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [
+        "USDJPY"
+      ],
+      "traded_on_the_chart_symbol": true,
+      "measured_years": [
+        2025,
+        2026
+      ],
+      "measured_year_count": 2,
+      "not_measured_years": {
+        "2023": "NOT MEASURED (the tester returned no report -- absence of data)",
+        "2024": "NOT MEASURED (the tester returned no report -- absence of data)"
+      },
+      "per_year": {
+        "2025": {
+          "trades": 363.0,
+          "net_profit_usd": -82.91,
+          "profit_factor": 0.96,
+          "maxdd_balance_abs": 318.32,
+          "maxdd_balance_rel_pct": 3.13,
+          "maxdd_equity_abs": 342.8,
+          "maxdd_equity_rel_pct": 3.37,
+          "buyhold_pct": -0.3,
+          "bars": 6173.0,
+          "ticks": 1463911.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9525,
+          "report": "out/wave_pairs/reports/Apex_QuoteLadder_USDJPY_2025.htm"
+        },
+        "2026": {
+          "trades": 419.0,
+          "net_profit_usd": 336.74,
+          "profit_factor": 1.17,
+          "maxdd_balance_abs": 161.73,
+          "maxdd_balance_rel_pct": 1.58,
+          "maxdd_equity_abs": 193.38,
+          "maxdd_equity_rel_pct": 1.89,
+          "buyhold_pct": 0.96,
+          "bars": 4960.0,
+          "ticks": 1181745.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9709,
+          "report": "out/wave_pairs/reports/Apex_QuoteLadder_USDJPY_2026.htm"
+        }
+      },
+      "per_year_labels": {
+        "2026": "PARTIAL: 4960 bars vs 5566 median for this cell, History Quality 100%; YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "MEASURED",
+        "net_profit_usd": 253.83,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": 782,
+        "positive_years": 1,
+        "positive_year_ratio": "1/2",
+        "worst_maxdd_balance": {
+          "abs": 318.32,
+          "rel_pct": 3.13
+        },
+        "worst_maxdd_equity": {
+          "abs": 342.8,
+          "rel_pct": 3.37
+        },
+        "ir_own_annual": 0.4277,
+        "ir_vs_buyhold_annual": 0.4523,
+        "buyhold_total_pct_same_window": 0.66,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1075,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.215,
+        "median_entry_notional_usd": 9000.0,
+        "charge_usd": 151.32,
+        "net_usd_at_measured_cost": 102.51,
+        "ir_vs_buyhold_at_measured_cost": 0.0913,
+        "whole_served_span_bps_per_position_change": 0.6341,
+        "net_usd_at_whole_span_cost": -638.73,
+        "ir_vs_buyhold_at_whole_span_cost": -2.1691
+      },
+      "concentration": {
+        "largest_profit_trade": 45.1,
+        "gross_profit": 4090.0099999999998,
+        "largest_pct_of_gross_profit": 1.1,
+        "note": null
+      }
+    },
+    "Apex_SessionBreak|GBPUSD": {
+      "bot": "Apex_SessionBreak",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [
+        "GBPUSD"
+      ],
+      "traded_on_the_chart_symbol": true,
+      "measured_years": [
+        2025,
+        2026
+      ],
+      "measured_year_count": 2,
+      "not_measured_years": {
+        "2023": "NOT MEASURED (the tester returned no report -- absence of data)",
+        "2024": "NOT MEASURED (the tester returned no report -- absence of data)"
+      },
+      "per_year": {
+        "2025": {
+          "trades": 226.0,
+          "net_profit_usd": -477.1,
+          "profit_factor": 0.7,
+          "maxdd_balance_abs": 526.62,
+          "maxdd_balance_rel_pct": 5.26,
+          "maxdd_equity_abs": 536.17,
+          "maxdd_equity_rel_pct": 5.35,
+          "buyhold_pct": 7.69,
+          "bars": 6172.0,
+          "ticks": 1462096.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9482,
+          "report": "out/wave_pairs/reports/Apex_SessionBreak_GBPUSD_2025.htm"
+        },
+        "2026": {
+          "trades": 191.0,
+          "net_profit_usd": -195.78,
+          "profit_factor": 0.82,
+          "maxdd_balance_abs": 253.86,
+          "maxdd_balance_rel_pct": 2.54,
+          "maxdd_equity_abs": 261.84,
+          "maxdd_equity_rel_pct": 2.61,
+          "buyhold_pct": -0.69,
+          "bars": 4959.0,
+          "ticks": 1183038.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9761,
+          "report": "out/wave_pairs/reports/Apex_SessionBreak_GBPUSD_2026.htm"
+        }
+      },
+      "per_year_labels": {
+        "2026": "PARTIAL: 4959 bars vs 5565 median for this cell, History Quality 100%; YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "MEASURED",
+        "net_profit_usd": -672.88,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": 417,
+        "positive_years": 0,
+        "positive_year_ratio": "0/2",
+        "worst_maxdd_balance": {
+          "abs": 526.62,
+          "rel_pct": 5.26
+        },
+        "worst_maxdd_equity": {
+          "abs": 536.17,
+          "rel_pct": 5.35
+        },
+        "ir_own_annual": -1.6913,
+        "ir_vs_buyhold_annual": -0.8673,
+        "buyhold_total_pct_same_window": 6.95,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1659,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.3318,
+        "median_entry_notional_usd": 8057.16,
+        "charge_usd": 111.48,
+        "net_usd_at_measured_cost": -784.36,
+        "ir_vs_buyhold_at_measured_cost": -0.9299,
+        "whole_served_span_bps_per_position_change": 0.4955,
+        "net_usd_at_whole_span_cost": -1005.84,
+        "ir_vs_buyhold_at_whole_span_cost": -1.0514
+      },
+      "concentration": {
+        "largest_profit_trade": 38.58,
+        "gross_profit": 2048.34,
+        "largest_pct_of_gross_profit": 1.88,
+        "note": null
+      }
+    },
+    "Apex_SessionBreak|USDJPY": {
+      "bot": "Apex_SessionBreak",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [
+        "USDJPY"
+      ],
+      "traded_on_the_chart_symbol": true,
+      "measured_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "measured_year_count": 3,
+      "not_measured_years": {
+        "2023": "NOT MEASURED (the tester returned no report -- absence of data)"
+      },
+      "per_year": {
+        "2024": {
+          "trades": 214.0,
+          "net_profit_usd": 309.51,
+          "profit_factor": 1.21,
+          "maxdd_balance_abs": 192.97,
+          "maxdd_balance_rel_pct": 1.92,
+          "maxdd_equity_abs": 201.04,
+          "maxdd_equity_rel_pct": 2.0,
+          "buyhold_pct": 11.44,
+          "bars": 6202.0,
+          "ticks": 1466584.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9412,
+          "report": "out/wave_pairs/reports/Apex_SessionBreak_USDJPY_2024.htm"
+        },
+        "2025": {
+          "trades": 209.0,
+          "net_profit_usd": 62.23,
+          "profit_factor": 1.04,
+          "maxdd_balance_abs": 253.27,
+          "maxdd_balance_rel_pct": 2.47,
+          "maxdd_equity_abs": 266.1,
+          "maxdd_equity_rel_pct": 2.6,
+          "buyhold_pct": -0.3,
+          "bars": 6173.0,
+          "ticks": 1463911.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9525,
+          "report": "out/wave_pairs/reports/Apex_SessionBreak_USDJPY_2025.htm"
+        },
+        "2026": {
+          "trades": 160.0,
+          "net_profit_usd": -231.49,
+          "profit_factor": 0.76,
+          "maxdd_balance_abs": 262.39,
+          "maxdd_balance_rel_pct": 2.62,
+          "maxdd_equity_abs": 272.74,
+          "maxdd_equity_rel_pct": 2.72,
+          "buyhold_pct": 0.96,
+          "bars": 4960.0,
+          "ticks": 1181745.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9709,
+          "report": "out/wave_pairs/reports/Apex_SessionBreak_USDJPY_2026.htm"
+        }
+      },
+      "per_year_labels": {
+        "2026": "PARTIAL: 4960 bars vs 6173 median for this cell, History Quality 100%; YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "MEASURED",
+        "net_profit_usd": 140.25,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": 583,
+        "positive_years": 2,
+        "positive_year_ratio": "2/3",
+        "worst_maxdd_balance": {
+          "abs": 262.39,
+          "rel_pct": 2.62
+        },
+        "worst_maxdd_equity": {
+          "abs": 272.74,
+          "rel_pct": 2.72
+        },
+        "ir_own_annual": 0.1726,
+        "ir_vs_buyhold_annual": -0.7684,
+        "buyhold_total_pct_same_window": 12.17,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1075,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.215,
+        "median_entry_notional_usd": 9000.0,
+        "charge_usd": 112.81,
+        "net_usd_at_measured_cost": 27.44,
+        "ir_vs_buyhold_at_measured_cost": -0.8479,
+        "whole_served_span_bps_per_position_change": 0.6341,
+        "net_usd_at_whole_span_cost": -525.17,
+        "ir_vs_buyhold_at_whole_span_cost": -1.2308
+      },
+      "concentration": {
+        "largest_profit_trade": 56.36,
+        "gross_profit": 4341.64,
+        "largest_pct_of_gross_profit": 1.3,
+        "note": null
+      }
+    },
+    "Apex_VolExpansion|GBPUSD": {
+      "bot": "Apex_VolExpansion",
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [
+        "GBPUSD"
+      ],
+      "traded_on_the_chart_symbol": true,
+      "measured_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "measured_year_count": 3,
+      "not_measured_years": {
+        "2022": "NOT MEASURED (the tester returned no report -- absence of data)"
+      },
+      "per_year": {
+        "2024": {
+          "trades": 146.0,
+          "net_profit_usd": 182.71,
+          "profit_factor": 1.16,
+          "maxdd_balance_abs": 150.34,
+          "maxdd_balance_rel_pct": 1.47,
+          "maxdd_equity_abs": 158.31,
+          "maxdd_equity_rel_pct": 1.55,
+          "buyhold_pct": -1.73,
+          "bars": 6202.0,
+          "ticks": 1461177.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9266,
+          "report": "out/wave_pairs/reports/Apex_VolExpansion_GBPUSD_2024.htm"
+        },
+        "2025": {
+          "trades": 157.0,
+          "net_profit_usd": -810.0,
+          "profit_factor": 0.45,
+          "maxdd_balance_abs": 810.53,
+          "maxdd_balance_rel_pct": 8.11,
+          "maxdd_equity_abs": 827.48,
+          "maxdd_equity_rel_pct": 8.26,
+          "buyhold_pct": 7.69,
+          "bars": 6172.0,
+          "ticks": 1462096.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9482,
+          "report": "out/wave_pairs/reports/Apex_VolExpansion_GBPUSD_2025.htm"
+        },
+        "2026": {
+          "trades": 120.0,
+          "net_profit_usd": -267.75,
+          "profit_factor": 0.75,
+          "maxdd_balance_abs": 279.92,
+          "maxdd_balance_rel_pct": 2.8,
+          "maxdd_equity_abs": 305.65,
+          "maxdd_equity_rel_pct": 3.05,
+          "buyhold_pct": -0.69,
+          "bars": 4959.0,
+          "ticks": 1183038.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9761,
+          "report": "out/wave_pairs/reports/Apex_VolExpansion_GBPUSD_2026.htm"
+        }
+      },
+      "per_year_labels": {
+        "2026": "PARTIAL: 4959 bars vs 6172 median for this cell, History Quality 100%; YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "MEASURED",
+        "net_profit_usd": -895.04,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": 423,
+        "positive_years": 1,
+        "positive_year_ratio": "1/3",
+        "worst_maxdd_balance": {
+          "abs": 810.53,
+          "rel_pct": 8.11
+        },
+        "worst_maxdd_equity": {
+          "abs": 827.48,
+          "rel_pct": 8.26
+        },
+        "ir_own_annual": -0.6002,
+        "ir_vs_buyhold_annual": -0.4758,
+        "buyhold_total_pct_same_window": 5.1,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1659,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.3318,
+        "median_entry_notional_usd": 8054.94,
+        "charge_usd": 113.05,
+        "net_usd_at_measured_cost": -1008.09,
+        "ir_vs_buyhold_at_measured_cost": -0.5123,
+        "whole_served_span_bps_per_position_change": 0.4955,
+        "net_usd_at_whole_span_cost": -1232.7,
+        "ir_vs_buyhold_at_whole_span_cost": -0.5842
+      },
+      "concentration": {
+        "largest_profit_trade": 64.01,
+        "gross_profit": 2751.7,
+        "largest_pct_of_gross_profit": 2.33,
+        "note": null
+      }
+    },
+    "Apex_VolExpansion|USDJPY": {
+      "bot": "Apex_VolExpansion",
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "period_minutes": "H1",
+      "traded_symbols_in_deal_table": [
+        "USDJPY"
+      ],
+      "traded_on_the_chart_symbol": true,
+      "measured_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "measured_year_count": 3,
+      "not_measured_years": {
+        "2022": "NOT MEASURED (the tester returned no report -- absence of data)",
+        "2023": "NOT MEASURED (the tester returned no report -- absence of data)"
+      },
+      "per_year": {
+        "2024": {
+          "trades": 328.0,
+          "net_profit_usd": -801.36,
+          "profit_factor": 0.72,
+          "maxdd_balance_abs": 908.17,
+          "maxdd_balance_rel_pct": 9.04,
+          "maxdd_equity_abs": 932.64,
+          "maxdd_equity_rel_pct": 9.27,
+          "buyhold_pct": 11.44,
+          "bars": 6202.0,
+          "ticks": 1466584.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9412,
+          "report": "out/wave_pairs/reports/Apex_VolExpansion_USDJPY_2024.htm"
+        },
+        "2025": {
+          "trades": 94.0,
+          "net_profit_usd": -33.12,
+          "profit_factor": 0.97,
+          "maxdd_balance_abs": 349.68,
+          "maxdd_balance_rel_pct": 3.45,
+          "maxdd_equity_abs": 355.66,
+          "maxdd_equity_rel_pct": 3.51,
+          "buyhold_pct": -0.3,
+          "bars": 6173.0,
+          "ticks": 1463911.0,
+          "history_quality": "99%",
+          "ticks_per_bar_minute": 3.9525,
+          "report": "out/wave_pairs/reports/Apex_VolExpansion_USDJPY_2025.htm"
+        },
+        "2026": {
+          "trades": 244.0,
+          "net_profit_usd": -131.72,
+          "profit_factor": 0.92,
+          "maxdd_balance_abs": 306.08,
+          "maxdd_balance_rel_pct": 3.05,
+          "maxdd_equity_abs": 310.45,
+          "maxdd_equity_rel_pct": 3.09,
+          "buyhold_pct": 0.96,
+          "bars": 4960.0,
+          "ticks": 1181745.0,
+          "history_quality": "100%",
+          "ticks_per_bar_minute": 3.9709,
+          "report": "out/wave_pairs/reports/Apex_VolExpansion_USDJPY_2026.htm"
+        }
+      },
+      "per_year_labels": {
+        "2026": "PARTIAL: 4960 bars vs 6173 median for this cell, History Quality 100%; YEAR-TO-DATE: measured to the last served bar, not a full year"
+      },
+      "totals": {
+        "performance": "MEASURED",
+        "net_profit_usd": -966.2,
+        "hybrid_net_usd_not_a_measurement_of_this_pair": null,
+        "trades": 666,
+        "positive_years": 0,
+        "positive_year_ratio": "0/3",
+        "worst_maxdd_balance": {
+          "abs": 908.17,
+          "rel_pct": 9.04
+        },
+        "worst_maxdd_equity": {
+          "abs": 932.64,
+          "rel_pct": 9.27
+        },
+        "ir_own_annual": -0.7705,
+        "ir_vs_buyhold_annual": -0.6828,
+        "buyhold_total_pct_same_window": 12.17,
+        "trade_adequacy": null
+      },
+      "cost": {
+        "bps_per_position_change_charged": 0.1075,
+        "charged_over_years": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "bps_per_round_trip": 0.215,
+        "median_entry_notional_usd": 8000.0,
+        "charge_usd": 114.55,
+        "net_usd_at_measured_cost": -1080.75,
+        "ir_vs_buyhold_at_measured_cost": -0.7073,
+        "whole_served_span_bps_per_position_change": 0.6341,
+        "net_usd_at_whole_span_cost": -1641.9,
+        "ir_vs_buyhold_at_whole_span_cost": -0.816
+      },
+      "concentration": {
+        "largest_profit_trade": 76.62,
+        "gross_profit": 4780.110000000001,
+        "largest_pct_of_gross_profit": 1.6,
+        "note": null
+      }
+    }
+  },
+  "per_year_rows": 27,
+  "raw_progress_file": "out/wave_pairs/T1_progress.jsonl"
+}

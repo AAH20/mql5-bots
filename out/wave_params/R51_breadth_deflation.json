@@ -1,0 +1,576 @@
+{
+  "declared_basis": {
+    "acceptance_bar_phi_z": 0.97,
+    "n_eff": {
+      "participation_ratio": 14.898058034211884,
+      "spectral_entropy": 26.083754177095766
+    },
+    "n_eff_source": "R29_effective_trials.json :: n_eff (measured on the 54-trial matrix)",
+    "period": "one year",
+    "raw_kurtosis": 2.2913232171712,
+    "sample_length_T": 28,
+    "sharpe_inputs_source": "R6_candidate_gate.json (the same inputs R29 deflated)",
+    "skew": 0.2483202897338874,
+    "statistic": "mql5bots.loop.deflator.deflated_sharpe_probability -> signalterm's own implementation, called through tools/effective_trials.py::_phi (REUSED, not reimplemented)",
+    "trial_sharpe_variance": 0.2580486855898455,
+    "units": "per_period",
+    "why_this_basis": "per-YEAR Sharpe with T = 28 per-YEAR observations is one basis. The gate, R29's verdict and every number here share it; a constructed portfolio Sharpe is only comparable to this bar if it is measured on yearly observations over a 28-year window."
+  },
+  "declared_grid": {
+    "changed_after_seeing_the_answer": false,
+    "declared_before_running": true,
+    "every_point_reported": true,
+    "note": "the grid is a module constant asserted at run time; no point is dropped, re-ordered or added once its Phi is known",
+    "text": "0.884, 1.0, 1.1, 1.2, 1.298, 1.4, 1.6, 2.0",
+    "values": [
+      0.884,
+      1.0,
+      1.1,
+      1.2,
+      1.298,
+      1.4,
+      1.6,
+      2.0
+    ]
+  },
+  "effect_on_family_trial_count": {
+    "family_trials_added": 0,
+    "n_eff_used": {
+      "participation_ratio": 14.898058034211884,
+      "spectral_entropy": 26.083754177095766
+    },
+    "why": "quoting a hypothetical Sharpe is not a search. Booking no new candidate leaves the family, its n_eff and therefore the bar exactly where R29 measured them. If the sibling portfolios (R49/R50) are booked as candidates they each add a trial and, being correlated sleeves of the same family, push n_eff UP -- which raises the required Sharpe, so their certification has to survive both their own Sharpe and a higher bar."
+  },
+  "elapsed_seconds": 0.5,
+  "gap_vs_best_measured": {
+    "by_estimator": {
+      "participation_ratio": {
+        "absolute_gap": 0.286173540749038,
+        "decorrelation_alone_suffices": false,
+        "measured_sharpe": 1.0117471621783316,
+        "n_trials": 14.898058034211884,
+        "relative_gap_pct": 28.285084598892784,
+        "required_sharpe": 1.2979207029273696,
+        "share_of_gap_coverable_by_perfect_decorrelation_pct": 44.99756420622051,
+        "sharpe_from_perfect_decorrelation_of_R21_sleeves": 0.128771122739763,
+        "vol_reduction_needed_at_constant_return_pct": 22.048615150647766
+      },
+      "spectral_entropy": {
+        "absolute_gap": 0.42624548193154466,
+        "decorrelation_alone_suffices": false,
+        "measured_sharpe": 1.0117471621783316,
+        "n_trials": 26.083754177095766,
+        "relative_gap_pct": 42.129644427548605,
+        "required_sharpe": 1.4379926441098763,
+        "share_of_gap_coverable_by_perfect_decorrelation_pct": 30.210554292853182,
+        "sharpe_from_perfect_decorrelation_of_R21_sleeves": 0.128771122739763,
+        "vol_reduction_needed_at_constant_return_pct": 29.641701136475042
+      }
+    },
+    "reference_sharpe": 1.0117471621783316
+  },
+  "gate_reproduction_of_R29": {
+    "checks": [
+      {
+        "abs_delta": 0.0,
+        "n_trials": 14.898058034211884,
+        "recomputed": 0.47080872075027724,
+        "recorded_in_R29": 0.47080872075027724,
+        "what": "Phi(z) at n_eff (participation_ratio)",
+        "within_tolerance": true
+      },
+      {
+        "abs_delta": 0.0,
+        "n_trials": 26.083754177095766,
+        "recomputed": 0.2368945975739454,
+        "recorded_in_R29": 0.2368945975739454,
+        "what": "Phi(z) at n_eff (spectral_entropy)",
+        "within_tolerance": true
+      },
+      {
+        "abs_delta": 0.0,
+        "n_trials": 14.898058034211884,
+        "recomputed": 1.2979207029273696,
+        "recorded_in_R29": 1.2979207029273696,
+        "what": "required Sharpe at n_eff (participation_ratio)",
+        "within_tolerance": true
+      },
+      {
+        "abs_delta": 0.0,
+        "n_trials": 26.083754177095766,
+        "recomputed": 1.437992644109876,
+        "recorded_in_R29": 1.437992644109876,
+        "what": "required Sharpe at n_eff (spectral_entropy)",
+        "within_tolerance": true
+      }
+    ],
+    "note": "Phi(z) is R29's own function; a PASS here proves this unit reads the same basis R29 recorded, so the grid below is comparable to R29's verdict.",
+    "sharpe_input": 0.8835492522436691,
+    "status": "PASS",
+    "tolerance": 1e-06
+  },
+  "grid": [
+    {
+      "at_n_eff": {
+        "participation_ratio": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.4982721714698497,
+          "n_trials": 14.898058034211884,
+          "phi_z": 0.4717278285301503
+        },
+        "spectral_entropy": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.7323778581819776,
+          "n_trials": 26.083754177095766,
+          "phi_z": 0.23762214181802233
+        }
+      },
+      "basis": "per-year Sharpe, T = 28",
+      "hypothetical_sharpe": 0.884
+    },
+    {
+      "at_n_eff": {
+        "participation_ratio": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.27434512620550744,
+          "n_trials": 14.898058034211884,
+          "phi_z": 0.6956548737944925
+        },
+        "spectral_entropy": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.5171584711634738,
+          "n_trials": 26.083754177095766,
+          "phi_z": 0.4528415288365262
+        }
+      },
+      "basis": "per-year Sharpe, T = 28",
+      "hypothetical_sharpe": 1.0
+    },
+    {
+      "at_n_eff": {
+        "participation_ratio": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.13022064206653094,
+          "n_trials": 14.898058034211884,
+          "phi_z": 0.839779357933469
+        },
+        "spectral_entropy": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.3236964987433202,
+          "n_trials": 26.083754177095766,
+          "phi_z": 0.6463035012566798
+        }
+      },
+      "basis": "per-year Sharpe, T = 28",
+      "hypothetical_sharpe": 1.1
+    },
+    {
+      "at_n_eff": {
+        "participation_ratio": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.04306903277463503,
+          "n_trials": 14.898058034211884,
+          "phi_z": 0.9269309672253649
+        },
+        "spectral_entropy": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.16812180951791877,
+          "n_trials": 26.083754177095766,
+          "phi_z": 0.8018781904820812
+        }
+      },
+      "basis": "per-year Sharpe, T = 28",
+      "hypothetical_sharpe": 1.2
+    },
+    {
+      "at_n_eff": {
+        "participation_ratio": {
+          "clears_0_97": true,
+          "margin_to_0_97": 2.2909363853185205e-05,
+          "n_trials": 14.898058034211884,
+          "phi_z": 0.9700229093638532
+        },
+        "spectral_entropy": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.06854808037850368,
+          "n_trials": 26.083754177095766,
+          "phi_z": 0.9014519196214963
+        }
+      },
+      "basis": "per-year Sharpe, T = 28",
+      "hypothetical_sharpe": 1.298
+    },
+    {
+      "at_n_eff": {
+        "participation_ratio": {
+          "clears_0_97": true,
+          "margin_to_0_97": 0.01932086426367874,
+          "n_trials": 14.898058034211884,
+          "phi_z": 0.9893208642636787
+        },
+        "spectral_entropy": {
+          "clears_0_97": false,
+          "margin_to_0_97": -0.012252462675028553,
+          "n_trials": 26.083754177095766,
+          "phi_z": 0.9577475373249714
+        }
+      },
+      "basis": "per-year Sharpe, T = 28",
+      "hypothetical_sharpe": 1.4
+    },
+    {
+      "at_n_eff": {
+        "participation_ratio": {
+          "clears_0_97": true,
+          "margin_to_0_97": 0.028862784201967973,
+          "n_trials": 14.898058034211884,
+          "phi_z": 0.998862784201968
+        },
+        "spectral_entropy": {
+          "clears_0_97": true,
+          "margin_to_0_97": 0.023880811901811128,
+          "n_trials": 26.083754177095766,
+          "phi_z": 0.9938808119018111
+        }
+      },
+      "basis": "per-year Sharpe, T = 28",
+      "hypothetical_sharpe": 1.6
+    },
+    {
+      "at_n_eff": {
+        "participation_ratio": {
+          "clears_0_97": true,
+          "margin_to_0_97": 0.02999043640391097,
+          "n_trials": 14.898058034211884,
+          "phi_z": 0.9999904364039109
+        },
+        "spectral_entropy": {
+          "clears_0_97": true,
+          "margin_to_0_97": 0.029923772567484908,
+          "n_trials": 26.083754177095766,
+          "phi_z": 0.9999237725674849
+        }
+      },
+      "basis": "per-year Sharpe, T = 28",
+      "hypothetical_sharpe": 2.0
+    }
+  ],
+  "measured_constructions": {
+    "best_full_window": {
+      "basis": {
+        "T": 28.0,
+        "note": "yearly marks over the full window 1999..2026",
+        "period": "one year",
+        "units": "per-period"
+      },
+      "comparable_to_gate_basis": true,
+      "construction": "R21 cost-filtered book, 3 instruments, NET of venue spread",
+      "qualifies_as_best_full_window": true,
+      "sharpe": 1.0117471621783316,
+      "source": "R21_net_book.json :: net.book_full.sharpe",
+      "status": "MEASURED"
+    },
+    "monthly_curve_not_deflatable_here": {
+      "missing_input": "R22 records the monthly curve's annualised Sharpe and n_months but not the per-month trial-Sharpe variance, monthly skew or monthly raw kurtosis, and R6's trial variance was measured on YEARLY trial Sharpes; a monthly Phi(z) would need its own V and moments",
+      "sharpe_that_exists": 0.8399380142629154,
+      "status": "NOT MEASURED",
+      "value": null
+    },
+    "quadrature_ceiling_of_measured_sleeves": {
+      "R18_seven_sleeves": {
+        "book_measured": 1.8042168224324693,
+        "ceiling": 2.1037659624962983,
+        "median_pairwise_correlation": -0.03280204105233881,
+        "share_of_ceiling_captured": 0.8576128973451076,
+        "sleeve_sharpes": {
+          "EURUSD": 1.1478471121883709,
+          "GBPJPY": 0.6625767794474055,
+          "GBPUSD": 0.6602530188600775,
+          "US500": 0.862392042091031,
+          "USDCHF": 0.9920383193148593,
+          "USDJPY": 0.6224940408870063,
+          "XAUUSD": 0.343478241277709
+        }
+      },
+      "R21_three_sleeves": {
+        "book_measured": 1.0117471621783316,
+        "ceiling": 1.1405182849180946,
+        "share_of_ceiling_captured": 0.8870942058162525,
+        "sleeve_sharpes": {
+          "EURUSD": 0.7998275378731953,
+          "GBPUSD": 0.4409293778674769,
+          "USDCHF": 0.6831099118191847
+        }
+      },
+      "what": "the maximum Sharpe reachable by combining INDEPENDENT sleeves with optimal weights is sqrt(sum of squared sleeve Sharpes); it is an upper bound that assumes pairwise correlation of exactly 0, so it can only overstate what decorrelation can deliver"
+    },
+    "rows": [
+      {
+        "basis": {
+          "T": 28.0,
+          "note": "yearly marks over the full window 1999..2026",
+          "period": "one year",
+          "units": "per-period"
+        },
+        "comparable_to_gate_basis": true,
+        "construction": "R21 cost-filtered book, 3 instruments, NET of venue spread",
+        "qualifies_as_best_full_window": true,
+        "sharpe": 1.0117471621783316,
+        "source": "R21_net_book.json :: net.book_full.sharpe",
+        "status": "MEASURED"
+      },
+      {
+        "basis": {
+          "T": 10.0,
+          "note": "yearly marks over 2016..2025; R18's own caveat is that every cell was selected in-sample, so this measures diversification, not validity",
+          "period": "one year",
+          "units": "per-period"
+        },
+        "comparable_to_gate_basis": false,
+        "construction": "R18 equal-weight book, 7 instruments, 10-year common window, in-sample cells",
+        "qualifies_as_best_full_window": false,
+        "sharpe": 1.8042168224324693,
+        "source": "R18_multi_instrument_book.json :: book_equal_weight.sharpe",
+        "status": "MEASURED",
+        "why_not_the_gate_reading": "its T is 10, not 28: a different sample length is a different deflation basis and cannot be booked against the T = 28 bar"
+      },
+      {
+        "basis": {
+          "observations": 333.0,
+          "period": "one month",
+          "periods_per_year": 12.0,
+          "units": "annualised"
+        },
+        "comparable_to_gate_basis": false,
+        "construction": "R22 book on the TRADE path, monthly curve",
+        "qualifies_as_best_full_window": false,
+        "sharpe": 0.8399380142629154,
+        "source": "R22_book_drawdown.json :: monthly.annualised_sharpe",
+        "status": "MEASURED",
+        "why_not_the_gate_reading": "annualised monthly Sharpe, deflated against a per-year T = 28 series would be the units defect this programme already fixed"
+      },
+      {
+        "basis": null,
+        "comparable_to_gate_basis": null,
+        "construction": "R49 session portfolio",
+        "measured_here": false,
+        "qualifies_as_best_full_window": false,
+        "sharpe": null,
+        "source": "out/wave_params/R49_session_portfolio.json",
+        "status": "NOT MEASURED",
+        "why_not_the_gate_reading": "the file is not on disk, so no Sharpe has been measured for this construction; the row is left null rather than filled with an assumed number"
+      },
+      {
+        "basis": null,
+        "comparable_to_gate_basis": null,
+        "construction": "R50 horizon portfolio",
+        "measured_here": false,
+        "qualifies_as_best_full_window": false,
+        "sharpe": null,
+        "source": "out/wave_params/R50_horizon_portfolio.json",
+        "status": "NOT MEASURED",
+        "why_not_the_gate_reading": "the file is not on disk, so no Sharpe has been measured for this construction; the row is left null rather than filled with an assumed number"
+      }
+    ]
+  },
+  "minimum_required_sharpe": {
+    "at_raw_cell_count": {
+      "label": "context only -- the raw count R29 showed is indefensible",
+      "minimum_per_year_sharpe_for_phi_0_97": 2.414433791925412,
+      "n_trials": 4785.0
+    },
+    "binding_requirement": 1.4379926441098763,
+    "binding_requirement_note": "a construction is certified only if it clears the bar at BOTH honest counts, so the binding requirement is the LARGER of the two -- the spectral-entropy count is the stricter reading and cannot be discarded in favour of the friendlier one",
+    "by_estimator": {
+      "participation_ratio": {
+        "bracket_proved": true,
+        "crossing_scan": {
+          "brackets": [
+            [
+              1.2978006755499998,
+              1.2980006755
+            ]
+          ],
+          "crossings": 1,
+          "monotone_non_decreasing": true,
+          "points": 20001,
+          "range": [
+            1e-06,
+            4.0
+          ],
+          "status": "MEASURED",
+          "unique_crossing": true
+        },
+        "minimum_per_year_sharpe_for_phi_0_97": 1.2979207029273696,
+        "n_trials": 14.898058034211884,
+        "phi_at_reported_minimum": 0.97,
+        "phi_just_below_reported_minimum": 0.9699997109951232,
+        "solved_root_from_R29_bisection": 1.2979207029273696,
+        "ulp_steps_above_solved_root": 0
+      },
+      "spectral_entropy": {
+        "bracket_proved": true,
+        "crossing_scan": {
+          "brackets": [
+            [
+              1.43780064055,
+              1.4380006404999999
+            ]
+          ],
+          "crossings": 1,
+          "monotone_non_decreasing": true,
+          "points": 20001,
+          "range": [
+            1e-06,
+            4.0
+          ],
+          "status": "MEASURED",
+          "unique_crossing": true
+        },
+        "minimum_per_year_sharpe_for_phi_0_97": 1.4379926441098763,
+        "n_trials": 26.083754177095766,
+        "phi_at_reported_minimum": 0.97,
+        "phi_just_below_reported_minimum": 0.9699997243601105,
+        "solved_root_from_R29_bisection": 1.437992644109876,
+        "ulp_steps_above_solved_root": 1
+      }
+    },
+    "method": "R29's bisection (_required_sharpe, 200 halvings) then verified: Phi(root) >= 0.97 and Phi(root - 1e-6) < 0.97, plus a dense scan proving the crossing is unique so the root cannot be spurious"
+  },
+  "not_measured": [
+    {
+      "missing_input": "out/wave_params/R49_session_portfolio.json -- not on disk",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "R49 session portfolio Sharpe"
+    },
+    {
+      "missing_input": "out/wave_params/R50_horizon_portfolio.json -- not on disk",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "R50 horizon portfolio Sharpe"
+    },
+    {
+      "missing_input": "R22 records the monthly curve's annualised Sharpe and n_months but not the per-month trial-Sharpe variance, monthly skew or monthly raw kurtosis, and R6's trial variance was measured on YEARLY trial Sharpes; a monthly Phi(z) would need its own V and moments",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "Phi(z) for the R22 monthly book curve"
+    },
+    {
+      "missing_input": "R18 measured seven instruments on the 2016..2025 common window only; no unit in this repo has measured that construction over the full 28 years, so no number is booked for it",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "the 28-year, 7-instrument book's Sharpe"
+    }
+  ],
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "question": "GIVEN a higher portfolio Sharpe, does the deflated Sharpe at the honest effective trial count cross 0.97 -- and if not, what Sharpe would be needed, and is that within reach of variance reduction?",
+  "sample_length_sensitivity": {
+    "declared_basis_T": 28,
+    "label": "SENSITIVITY ONLY -- the gate basis stays T = 28",
+    "rows": [
+      {
+        "T": 10,
+        "by_estimator": {
+          "participation_ratio": {
+            "phi_of_best_full_window_sharpe": 0.6288648359896511,
+            "required_sharpe": 1.6598620253029241
+          },
+          "spectral_entropy": {
+            "phi_of_best_full_window_sharpe": 0.4863051158895464,
+            "required_sharpe": 1.8212310802565312
+          }
+        }
+      },
+      {
+        "T": 14,
+        "by_estimator": {
+          "participation_ratio": {
+            "phi_of_best_full_window_sharpe": 0.6536621349189808,
+            "required_sharpe": 1.505765422617261
+          },
+          "spectral_entropy": {
+            "phi_of_best_full_window_sharpe": 0.48354223465345514,
+            "required_sharpe": 1.6571768869591348
+          }
+        }
+      },
+      {
+        "T": 20,
+        "by_estimator": {
+          "participation_ratio": {
+            "phi_of_best_full_window_sharpe": 0.6836056951517346,
+            "required_sharpe": 1.3851711927987713
+          },
+          "spectral_entropy": {
+            "phi_of_best_full_window_sharpe": 0.4801061371460839,
+            "required_sharpe": 1.529699688583737
+          }
+        }
+      },
+      {
+        "T": 28,
+        "by_estimator": {
+          "participation_ratio": {
+            "phi_of_best_full_window_sharpe": 0.7155193874758596,
+            "required_sharpe": 1.2979207029273696
+          },
+          "spectral_entropy": {
+            "phi_of_best_full_window_sharpe": 0.4762890812099321,
+            "required_sharpe": 1.437992644109876
+          }
+        }
+      }
+    ]
+  },
+  "trial_variance_lever": {
+    "by_estimator": {
+      "participation_ratio": {
+        "phi_check_at_required_variance": 0.9699999999999999,
+        "reduction_factor_needed": 1.9947645482106497,
+        "required_trial_variance": 0.12936297961647714,
+        "status": "MEASURED"
+      },
+      "spectral_entropy": {
+        "phi_check_at_required_variance": 0.9699999999999999,
+        "reduction_factor_needed": 2.5927150056478614,
+        "required_trial_variance": 0.09952836506431409,
+        "status": "MEASURED"
+      }
+    },
+    "measured_V": 0.2580486855898455,
+    "status": "MEASURED",
+    "what": "the trial-Sharpe variance V at which the measured book sits exactly on Phi = 0.97, holding Sharpe, T and the moments fixed; V lowers the expected-maximum benchmark SR0 = sqrt(V)*E[max]"
+  },
+  "trials_in_this_test": 0,
+  "trials_in_this_test_note": "nothing was simulated, selected or fitted: the grid is arithmetic on the existing statistic with R6's measured inputs, so it selects no candidate and adds no trial",
+  "unit": "R51",
+  "verdict": "THE GATE REQUIRES A SHARPE THIS PROGRAMME HAS NEVER MEASURED ON ITS OWN WINDOW. At the honest effective trial count, clearing Phi(z) >= 0.97 with T = 28 yearly observations needs a per-YEAR portfolio Sharpe of 1.2979 at n_eff = 14.90 (participation ratio) and 1.4380 at n_eff = 26.08 (spectral entropy); the candidate's 0.8835 gives Phi = 0.4708 and 0.2369. The best Sharpe measured on the full 28-year window, net of venue spread, is 1.0117 (R21 net book), so the gap is +0.2862 (+28.3%) and +0.4262 (+42.1%) -- a 22.0% to 29.6% volatility reduction at constant return, or the same lift in return at constant volatility. Variance reduction alone does not close it on the measured evidence: perfectly decorrelating the book's three measured sleeves caps it at 1.1405 by the quadrature bound (sqrt of the summed squared sleeve Sharpes, which assumes zero pairwise correlation and therefore overstates what is attainable), and that ceiling is itself 0.1574 below the smaller requirement -- it covers at most 45.0% of the gap to 1.2979 and 30.2% of the gap to 1.4380. The one construction in this repo that reached the required range is R18's seven-instrument equal-weight book at 1.8042, and it reached it on a 10-year window where the same deflation demands 1.6599 / 1.8212: there it clears the participation-ratio count (Phi 0.9841) and misses the spectral-entropy count (Phi 0.9678 < 0.97), and its 28-year version has not been measured. CONCLUSION: a construction must reach 1.4380 per-year Sharpe -- the larger of the two -- to be certified at both honest counts, 1.2979 confirming. That is +0.4262 above the best 28-year measured Sharpe and is NOT reachable by variance reduction within the measured book (ceiling 1.1405); reaching it needs either materially higher sleeve Sharpes or additional decorrelated sleeves that persist over the full window, and each added sleeve is a new trial that raises n_eff and therefore raises this bar again.",
+  "verdict_detail": {
+    "best_measured_full_window_sharpe": 1.0117471621783316,
+    "best_measured_full_window_source": "R21_net_book.json :: net.book_full.sharpe",
+    "binding_requirement": 1.4379926441098763,
+    "candidate_phi_at_n_eff_a": 0.47080872075027724,
+    "candidate_phi_at_n_eff_b": 0.2368945975739454,
+    "candidate_sharpe": 0.8835492522436691,
+    "decorrelation_alone_suffices": false,
+    "decorrelation_ceiling_of_measured_book": 1.1405182849180946,
+    "gap_at_n_eff_a": 0.286173540749038,
+    "gap_at_n_eff_b": 0.42624548193154466,
+    "grid_clears_bar_at_n_eff_a": [
+      1.298,
+      1.4,
+      1.6,
+      2.0
+    ],
+    "grid_clears_bar_at_n_eff_b": [
+      1.6,
+      2.0
+    ],
+    "minimum_sharpe_at_n_eff_a": 1.2979207029273696,
+    "minimum_sharpe_at_n_eff_b": 1.4379926441098763,
+    "n_eff_participation_ratio": 14.898058034211884,
+    "n_eff_spectral_entropy": 26.083754177095766
+  },
+  "wave": "WAVE_PARAMS"
+}

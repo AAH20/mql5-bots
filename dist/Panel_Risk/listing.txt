@@ -1,0 +1,208 @@
+MQL5 MARKET SUBMISSION - ONE BLOCK PER FORM FIELD
+Product id (bundle name): Panel_Risk
+Paste each block into the matching field of the marketplace product form. No markdown.
+No editing required. ASCII only. Every block below is exactly what goes in the field.
+
+========================================================================
+[PRODUCT NAME]
+========================================================================
+MT5 Read Only Risk Panel with Live Loss
+
+Character count: 39 of the published maximum of 50.
+
+Published name rules (MetaTrader 5 Help, How to Become a Seller): the name should
+start with a capital letter and be clear for non-professionals; only Latin
+characters and numbers are allowed; the length should not exceed 50 characters;
+do not insert the version number; do not overuse abbreviations.
+
+NOTE - DO NOT PASTE THIS NOTE. The product id Panel_Risk uses an
+underscore. The published name rule admits Latin characters and numbers, so the
+underscore is written as a space here. The product id stays the bundle name.
+
+========================================================================
+[SHORT DESCRIPTION]
+========================================================================
+A read-only MT5 panel that draws six rows over the account's own state: risk amount, position size, exposure, margin estimate, money at the stop, and the live unrealised result, named LOSS when it is a loss. A row it cannot compute says NOT MEASURED.
+
+NOTE - DO NOT PASTE THIS NOTE.
+Character count of the text above: 250.
+The published field limits I could find: MetaTrader 5 Help, How to Become a Seller, documents
+the Name field (max 50 characters) and the screenshot spec (640 x 480 pixels, up to 12 images,
+English text). It does NOT publish a short-description character limit, and I could not find one
+anywhere on mql5.com. Third-party submission drafts circulating on live product pages cite 100,
+150, 160, 250, 255 and 300, so the limit is UNVERIFIED. If the form caps the field below 250
+characters, paste this fallback instead (character count 147):
+
+Read-only MT5 panel drawing six account rows, including the live unrealised result named LOSS when it is one. It places no order and sizes nothing.
+
+NOTE - DO NOT PASTE THIS NOTE. The compiled file also carries its own short
+description, set by the #property description directive inside it, which the
+terminal shows at program start:
+
+Read-only risk panel: risk amount, position size, exposure, margin estimate, money at the stop and the live unrealised loss.
+
+========================================================================
+[FULL DESCRIPTION]
+========================================================================
+Panel_Risk is a read-only on-chart panel for MetaTrader 5. Attach it to any chart and it draws immediately, with no configuration and nothing to set up. It reads the account's own state and draws six rows over the chart.
+
+The six rows
+
+Risk amount - equity multiplied by the risk percent the user has entered. It is the currency budget that input implies.
+
+Position size - the risk-first lot size, computed as equity multiplied by the risk percent, divided by the stop distance multiplied by the tick value. It is arithmetic on the user's own input, not a pending order.
+
+Exposure - the summed notional of the open positions.
+
+Margin estimate - the sum of OrderCalcMargin over the open positions, read from the terminal's own margin model.
+
+Money at stop - the currency result if every open position's own stop is hit. It is a loss by construction.
+
+Unrealised P/L - the live result, named LOSS when it is one.
+
+Look first at the Unrealised P/L row. It names the losing state, for example: Unrealised P/L: LOSS -123.45. The loss is not hidden behind a bare negative that a reader has to interpret, and it is coloured as a loss.
+
+The NOT MEASURED contract
+
+A row the panel cannot compute renders the literal text NOT MEASURED. It is never a fabricated 0.00 that a reader would take for a measurement. A genuinely measured zero still renders 0.00, so the two stay distinguishable on screen.
+
+Money at stop is all-or-nothing, on purpose
+
+The row is the currency result if every open position's own stop is hit. It is computed per leg and summed. A leg with no stop, or a leg whose tick data cannot be read, voids the whole row. It is not skipped, because reporting the remaining legs would present a partial sum as the total. With nothing open, the row says NOT MEASURED, never 0.00.
+
+Read-only
+
+The panel contains no order path. It does not call OrderSend, PositionOpen, TRADE_ACTION_DEAL or CTrade. It cannot open, close or modify anything. It sizes no position on the account and holds no risk budget. A surface that cannot act cannot be talked into acting.
+
+What this panel is not
+
+It is not a signal, not an Expert Advisor that trades and not a strategy. It makes no performance claim of any kind. It does not know, and does not say, where price is going. It does not itself write an audit record.
+
+Evidence boundary
+
+The panel was compiled with a bundled Wine and MetaEditor toolchain: 0 errors, 0 warnings, and a compiled file was produced. The compiled file is not byte-reproducible: four compiles of the same unchanged source produced four different artifacts, so a byte count or a hash identifies one build, not the source. The panel was not attached to a chart and not run, and no Strategy Tester pass was made, so the runtime arithmetic of the two money rows is not exercised. No live account was traded and no demo account was traded. No order was ever sent, because the panel has no order path. The MT5 build is 6259, read from the terminal's own log.
+
+No performance claim is made for this panel. It reports a read-out of the account's own state, not a return.
+
+========================================================================
+[CATEGORY]
+========================================================================
+Exact category path to submit under:
+
+Market > MetaTrader 5 > Utilities > Risk management
+
+Product category radio: Auxiliary utility
+Type: Expert Advisor
+Closest alternative filter: Panels
+
+The utility filter names are the published MetaTrader 5 Market utility types:
+Order management, Risk management, Chart management, Informers, Data export,
+Graphical objects, Analyzers, Panels, Games. The Type field offers only Expert
+Advisor, Indicator or Script; these panels are not indicators and not scripts.
+Confirm the filter and the Type at submit time.
+
+========================================================================
+[TAGS / KEYWORDS]
+========================================================================
+risk management, position size, risk read-out, money at stop, unrealised loss, MT5 panel
+
+NOTE - DO NOT PASTE THIS NOTE. The submission form documented in MetaTrader 5
+Help lists Name, Product category, Account type, Type, Utility type, Price,
+activations, Logo, Description, Screenshots and Version. It documents no tags or
+keywords field. This list is therefore for the description text and for search,
+not for a dedicated field.
+
+========================================================================
+[SCREENSHOTS]
+========================================================================
+STATUS: CANDIDATE ONLY - NOT COMPLIANT WITH SLOT 1. DO NOT UPLOAD.
+screenshots/screenshot_1.png (1280x720 PNG, 231830 bytes, sha256
+3942b509b406cf774e0bf1cdd5e52891586952fa04a5e37cf8eab05d21deba7d) is a candidate
+derived from assets/screenshot_1.png (1277x536, file date 2026-10-17 21:30) by
+padding to 1280x720 on the black chart background. It shows: Risk amount
+1000.00, Position size 10.00, Exposure NOT MEASURED, Margin estimate NOT
+MEASURED, Money at stop NOT MEASURED, Unrealised P/L NOT MEASURED.
+It does NOT show the "Unrealised P/L: LOSS <value>" row SLOT 1 requires -
+the account had no open position at capture time. It is a real MT5 chart
+capture of this panel, not a fake or a substitute, but re-capture with a live
+losing position before upload.
+
+Published screenshot requirements - two live MetaQuotes pages disagree; verified
+this unit (2026-10-16):
+  - MetaTrader 5 Help, "How to Become a Seller": "The required screenshot size is
+    640 * 480 pixels."
+  - MQL5 article 385 and article 999 (both MetaQuotes): minimum 720 pixels on at
+    least one side, maximum 1920x1080, maximum file size 2 MB, formats
+    GIF/PNG/JPG/JPEG, up to 12 images, all text in English and well readable.
+This upload is 1280x720 - 720 px on both sides, well inside the 1920x1080
+maximum. If the live form still enforces exactly 640x480, re-scale this file at
+submit time - flagged as a conflict to confirm.
+
+SLOT 1 (required): a live MetaTrader 5 chart with Panel_Risk attached and drawing its six rows - risk
+amount, position size, exposure, margin estimate, money at stop, and the live unrealised
+result. The capture must include the "Unrealised P/L: LOSS <value>" row (the product names
+the losing state) and at least one row reading "NOT MEASURED". No order ticket, no
+position-opening control and no profit figure may appear: the panel is read-only and the
+capture must show only the read-out.
+
+WHY NOT COMPLIANT: every deal-derived row (exposure, margin estimate, money at
+stop, unrealised P/L) reads NOT MEASURED because no position was open on the
+account at capture time. The demo renders (position_render_buy/sell.png,
+levels_and_money_card.png) are in this bundle's screenshots/ and must NOT be
+uploaded - they show a withheld bot's recorded trade with positive currency
+figures, a rule IV.3 exposure.
+
+WHY THE CAPTURE WAS DELAYED ON THIS HOST: MetaTrader 5 runs under Wine here. An
+earlier note said launching the terminal crashed the Wine server; that was a
+missing-Rosetta symptom, corrected in docs/CERTIFICATION_FINDINGS.md 6.1. The
+remaining blocker on this host was a logged-in MT5 account: without accounts.dat
+the panel EA exits with a symbol synchronization timeout (code 0). The source
+image above predates that attempt.
+
+LOGO SET: assets/logo_200x200.png, assets/logo_140x140.png, assets/logo_60x60.png in this
+bundle (see docs/ASSET_SPEC.md).
+========================================================================
+[PRICE]
+========================================================================
+49 USD, for unlimited use.
+
+Published price facts (MetaTrader 5 Help, How to Become a Seller): the minimum
+price for all Market products is 30 USD, and the Market service commission of
+20 percent is charged on purchases.
+
+========================================================================
+[WHAT IT DOES NOT CLAIM]
+========================================================================
+READ-ONLY. The product places no order. It has no order path: no OrderSend, no
+PositionOpen, no TRADE_ACTION_DEAL, no CTrade. It sizes nothing on the account
+and holds no risk budget. That is the product, not a limitation.
+
+NO PERFORMANCE CLAIM. It makes no performance claim of any kind: no return, no
+profit factor, no win rate as a claim, no drawdown improvement, no edge. It is
+not a signal and not a strategy. It does not predict price. The metric names the
+panel displays are labels, not claims.
+
+NO MODERATION CLAIM. Only the marketplace operator can pass moderation. Nothing
+here is a moderation pass.
+
+NO COMMERCIAL CLAIM. No revenue, customer, retention, cost-of-acquisition or
+unit-economics figure is claimed. There are none to claim.
+
+NO LATENCY CLAIM. No latency figure is claimed, because none was measured.
+
+NO COMPARISON CLAIM. No comparison with another seller's product is claimed; we
+have not run their code.
+
+========================================================================
+[UPLOAD ORDER - NOT A FORM FIELD]
+========================================================================
+1 of 4. Upload Panel_Journal first (see its bundle). Panel_Risk goes second, at 49 USD.
+
+Why second, not first: it is the flagship and it sits in the highest-volume category measured, so it
+carries the most demand of the four. It still follows the acquisition listing, because the lowest
+priced listing carries the least purchase friction and is the faster path to a first sale, and its
+first reviews seed the account's review base. Upload it once that first listing has at least one
+review, so this listing does not open with a zero-review profile across the whole account.
+
+It does not enter at the category's modal price, because the modal is what the most-reviewed
+listings clear at and a zero-review listing cannot open there.

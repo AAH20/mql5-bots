@@ -1,0 +1,836 @@
+{
+ "unit": "C3",
+ "wave": "WAVE_CONTROL",
+ "generated_at": "2026-10-20T00:40:00+00:00",
+ "deliverable": "the verdict: what the artefact-free candidate reached, whether the controls falsified it, the bar arithmetic in both regimes, which bar binds now, and the honest disposition",
+ "document": "docs/WAVE_CONTROL_VERDICT.md",
+ "siblings": {
+  "C1.json": {
+   "status": "landed",
+   "sha256": "e329293179ccaf1a2b4702b95d2af317597de723cbf12fe501bb2e5f2997d32f",
+   "generated_at": "2026-10-20T00:17:26.237002+00:00",
+   "note": "rewritten by its own unit at 03:17 local after this unit's first read; every figure here was taken from the version whose digest is above"
+  },
+  "C2.json": {
+   "status": "landed",
+   "sha256": "e86def17e5e868b60ef7abf1810c99d55a4423a2e7de62e7f548c7bd0069fc60",
+   "generated_at": "2026-10-20T00:32:36.019280+00:00",
+   "note": "rewritten by its own generator TWICE while this unit worked: 2026-10-20T00:19:16.829971+00:00 adds the units finding, 2026-10-20T00:26:52.896806+00:00 adds the splice-repaired panel. Every figure here is from the third version; both earlier versions were read and their figures agree with it where the fields overlap."
+  }
+ },
+ "verdict": {
+  "candidate_passed": false,
+  "candidate_failed_condition": "deflated_sharpe_ge_0.97",
+  "controls_falsified_the_primary": false,
+  "controls_were_run_on_the_candidate": true,
+  "controls_measured_on": "BOTH panels: the corpus as it stands (panel A) and C1's splice-repaired corpus (panel B, the candidate's own panel), one function, C1's readings not reused",
+  "disposition": "retired",
+  "region_eliminated": "splice_repaired_cross_sectional_lookback_sessions_252",
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "the_one_gate_pass_in_the_wave": {
+   "reading": "the rule on the corpus as it is",
+   "gate_passed": true,
+   "does_not_survive": "the units the deflated Sharpe's own docstring requires",
+   "phi_z_gate_convention": 0.9995192509072118,
+   "phi_z_matched_units": 0.6777939676688332
+  },
+  "controls_falsified_the_candidate": false
+ },
+ "what_the_candidate_reached": {
+  "candidate_id": "xs_spliced_lk252_ns10_rb21",
+  "window": "1988-10-13..2026-10-12",
+  "n_observations": 9569,
+  "rebalances": 670,
+  "n_trials": 26.0,
+  "net_total_return": 0.37490203622891993,
+  "gross_total_return": 1.0438928058759998,
+  "cost_drag": 0.3964459499999998,
+  "cost_drag_as_fraction_of_gross": 0.37977649406953784,
+  "turnover_total": 178.7,
+  "annualized_sharpe": 0.12963059890332906,
+  "max_drawdown": 0.7975751471029149,
+  "max_drawdown_definition": "worst peak-to-trough fall of the compounded equity, as a positive fraction (src/mql5bots/shape/spliced_book.py :: _max_drawdown)",
+  "skew": -0.21583050972972398,
+  "raw_kurtosis": 7.357648027361522,
+  "weight_sum_max_abs": 1.3877787807814457e-17,
+  "deflated_sharpe_phi_z": 0.7008927151713181,
+  "pbo_declared_alignment": 0.3006993006993007,
+  "pbo_first_rows_truncation": 0.923951048951049,
+  "pbo_for_the_candidate_alone": null,
+  "pbo_alone_reason": "NOT MEASURED for a single candidate: PBO asks how often the in-sample BEST of N rules is bad out-of-sample, and one rule has no selection to overfit. A 0.0 here would read as a clearance and would be a fabrication.",
+  "net_is_not_gross_minus_drag": {
+   "gross_minus_drag": 0.6474468558759999,
+   "measured_net": 0.37490203622891993,
+   "label": "INFERRED: the charge accrues on running equity at each rebalance, so it is not additive on the compounded total"
+  },
+  "label": "FETCHED, out/wave_control/C1.json :: evaluation"
+ },
+ "benchmarks": {
+  "declared_at": "2026-10-19T23:00:00+00:00",
+  "declared_before_the_run": true,
+  "primary": "cash (exposure-matched; the weights sum to zero)",
+  "primary_information_ratio": 0.12963059890332906,
+  "secondary": "equal_weight_buyhold_of_the_same_universe",
+  "secondary_information_ratio": -0.9261864575113763,
+  "buyhold_total_return": 5658.343206728626,
+  "gate_reapplied_with_buyhold_in_the_slot": false,
+  "benchmark_bias": "the 48 names are the ones that survived to today, so buy-and-hold is hindsight-selected and the rule's gap to it is understated (INFERRED, the standing rule)"
+ },
+ "cost_sweep": {
+  "levels_bps": [
+   "0.0",
+   "5.0",
+   "22.185"
+  ],
+  "primary_level": "22.185",
+  "gross_total_return_identical_at_every_level": 1.0438928058759998,
+  "rows": {
+   "0.0": {
+    "annualized_sharpe": 0.21273620762236492,
+    "net_total_return": 1.0438928058759998,
+    "held_out_dev_annualized": 0.049092395667084565,
+    "held_out_test_annualized": -0.010215255043332538,
+    "information_ratio_buyhold": -0.8851239090257796
+   },
+   "22.185": {
+    "annualized_sharpe": 0.12963059890332906,
+    "net_total_return": 0.37490203622891993,
+    "held_out_dev_annualized": 0.03977514276919969,
+    "held_out_test_annualized": -0.02198361040228547,
+    "information_ratio_buyhold": -0.9261864575113763
+   },
+   "5.0": {
+    "annualized_sharpe": 0.19401645988881736,
+    "net_total_return": 0.8692490196564098,
+    "held_out_dev_annualized": 0.046986014814552,
+    "held_out_test_annualized": -0.012878700688131128,
+    "information_ratio_buyhold": -0.894391191196646
+   }
+  },
+  "crossing": "bracketed between 5.0 and 22.185 bps, not located (three levels)",
+  "the_sweep_does_not_rescue_the_rule": "the held-out TEST half is negative at every level",
+  "label": "FETCHED, out/wave_control/C1.json :: cost_sweep.blocks"
+ },
+ "held_out": {
+  "rule": "the FIXED rule's measured sessions are sorted by date; the first floor(n/2) are DEV and the remaining ceil(n/2) are TEST. The halves are disjoint, contiguous and never averaged: each is reported on its own with its own annualized return, Sharpe, information ratio against BOTH benchmarks and drawdown. No parameter of the rule was fitted on either half, so this is a held-out evaluation of a pre-registered construction, not a re-fitting walk-forward.",
+  "rule_id": "chronological_halves_of_the_fixed_rules_own_measured_sessions_v1",
+  "split_point": "2007-10-04",
+  "declared_at": "2026-10-19T23:00:00+00:00",
+  "never_averaged": true,
+  "dev": {
+   "annualized_return": 0.03977514276919969,
+   "annualized_sharpe": 0.3667140009741883,
+   "buyhold_total_return": 118.91153152869039,
+   "first_date": "1988-10-13",
+   "information_ratio_buyhold": -0.9250657927565299,
+   "information_ratio_cash": 0.36671400097418827,
+   "last_date": "2007-10-03",
+   "max_drawdown": 0.47199444532737894,
+   "n_sessions": 4784,
+   "net_total_return": 1.0969124865818922
+  },
+  "test": {
+   "annualized_return": -0.02198361040228547,
+   "annualized_sharpe": -0.1208886152888752,
+   "buyhold_total_return": 46.19598803034721,
+   "first_date": "2007-10-04",
+   "information_ratio_buyhold": -0.9290797065128464,
+   "information_ratio_cash": -0.12088861528887519,
+   "last_date": "2026-10-12",
+   "max_drawdown": 0.6551920872478684,
+   "n_sessions": 4785,
+   "net_total_return": -0.3443207358309428
+  },
+  "reading": "the full-window positive is a first-half result: DEV annualized 0.03977514276919969, TEST -0.02198361040228547",
+  "label": "FETCHED, out/wave_control/C1.json :: held_out"
+ },
+ "gate": {
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.spliced_book",
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": true,
+   "positive_net_at_measured_cost": true
+  },
+  "gate_passed": false,
+  "secondary_benchmark_gate": false,
+  "conjunctive": "a gate is conjunctive, so three of four conditions true is a fail",
+  "label": "FETCHED, out/wave_control/C1.json :: gate.checks"
+ },
+ "controls": {
+  "status": "NOT_FALSIFIED",
+  "statement": "NOT FALSIFIED. Neither control clears the full gate, so the primary result survives the controls -- it is NOT confirmed by them. Surviving a control means the two cheapest ways to manufacture a pass have been tried on this data and neither reproduced the pass; it does not establish an edge. THE PRIMARY'S OWN PASS IS UNIT-DEPENDENT: the gate feeds the deflated Sharpe an ANNUALISED Sharpe with a SESSION count as T, and under the units the statistic's own documentation requires (per-period Sharpe, T the observation count) its Phi(z) is 0.6778 against the 0.97 bar -- so the deflation condition, and with it the gate pass, does not survive matched units. That is an artefact of the engine, not an edge, and it is independent of what the controls found.",
+  "the_answer": "ON THE CORPUS AS IT STANDS: the primary reading's gate is PASSED; the controls' verdict is NOT_FALSIFIED, with neither clearing the full gate; ON C1's SPLICE-REPAIRED CORPUS (the panel the wave's candidate is measured on): the primary reading's gate is not passed and the controls' verdict is NOT_FALSIFIED, with neither clearing the full gate; The controls answer one question -- can the two cheapest ways to manufacture a pass reproduce it on this data -- and they answer it for the readings above only. They do not establish an edge, and no candidate is promoted",
+  "panel_A_corpus_as_it_stands": {
+   "primary": {
+    "annualized_sharpe": 0.19312265646915852,
+    "net_total_return": 0.9869750082061213,
+    "information_ratio": 0.1931226564691585,
+    "information_ratio_vs_buyhold": -0.9212490942015856,
+    "deflated_sharpe_phi_z": 0.9995192509072118,
+    "deflated_sharpe_bar": 0.15501132292528974,
+    "pbo": 0.3006993006993007,
+    "gate_passed": true,
+    "gate_checks": {
+     "deflated_sharpe_ge_0.97": true,
+     "pbo_below_0.5": true,
+     "positive_information_ratio": true,
+     "positive_net_at_measured_cost": true
+    }
+   },
+   "reversed_series": {
+    "annualized_sharpe": -0.16893046364780556,
+    "net_total_return": -0.602439125538313,
+    "information_ratio": -0.1689304636478056,
+    "information_ratio_vs_buyhold": 0.29841550932941013,
+    "deflated_sharpe_phi_z": 0.0,
+    "deflated_sharpe_bar": 0.37781269023138564,
+    "pbo": 0.40064102564102566,
+    "gate_passed": false,
+    "gate_checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": true,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    }
+   },
+   "zero_drift_random_walk": {
+    "annualized_sharpe": -0.2757947858890378,
+    "net_total_return": -0.7628607841771892,
+    "information_ratio": -0.2757947858890377,
+    "information_ratio_vs_buyhold": -0.15127033431189535,
+    "deflated_sharpe_phi_z": 0.0,
+    "deflated_sharpe_bar": 0.17701477620527656,
+    "pbo": 0.9181235431235432,
+    "gate_passed": false,
+    "gate_checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    }
+   },
+   "seeds": {
+    "zero_drift_random_walk": 20261020,
+    "reversed_series": null
+   }
+  },
+  "panel_B_splice_repaired_corpus": {
+   "what_this_panel_is": "unit C1's SPLICE-REPAIRED corpus -- the panel the wave's pre-registered candidate is measured on. The books here are built by THIS module's identical procedure; C1's own readings are not reused",
+   "primary": {
+    "annualized_sharpe": 0.12963059890332906,
+    "net_total_return": 0.37490203622891993,
+    "information_ratio": 0.12963059890332906,
+    "information_ratio_vs_buyhold": -0.9261864575113763,
+    "deflated_sharpe_phi_z": 0.7337950534801172,
+    "deflated_sharpe_bar": 0.1429027642872433,
+    "pbo": 0.3006993006993007,
+    "gate_passed": false,
+    "gate_checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": true,
+     "positive_information_ratio": true,
+     "positive_net_at_measured_cost": true
+    }
+   },
+   "reversed_series": {
+    "annualized_sharpe": -0.1703594200324576,
+    "net_total_return": -0.6048866745687528,
+    "information_ratio": -0.1703594200324576,
+    "information_ratio_vs_buyhold": 0.29247235909580377,
+    "deflated_sharpe_phi_z": 0.0,
+    "deflated_sharpe_bar": 0.3809408132550475,
+    "pbo": 0.34061771561771564,
+    "gate_passed": false,
+    "gate_checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": true,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    }
+   },
+   "zero_drift_random_walk": {
+    "annualized_sharpe": -0.3391996907921386,
+    "net_total_return": -0.771439993589488,
+    "information_ratio": -0.3391996907921385,
+    "information_ratio_vs_buyhold": -0.2112117331543543,
+    "deflated_sharpe_phi_z": 0.0,
+    "deflated_sharpe_bar": 0.2402688954437654,
+    "pbo": 0.5725524475524476,
+    "gate_passed": false,
+    "gate_checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    }
+   },
+   "survival_verdict": {
+    "control_readings": [
+     {
+      "annualized_sharpe": -0.1703594200324576,
+      "control": "reversed_series",
+      "deflated_sharpe_bar": 0.3809408132550475,
+      "gate_passed": false,
+      "gross_total_return": -0.4088683618534922,
+      "information_ratio": -0.1703594200324576,
+      "information_ratio_vs_buyhold": 0.29247235909580377,
+      "net_total_return": -0.6048866745687528,
+      "pbo": 0.34061771561771564,
+      "seed": null
+     },
+     {
+      "annualized_sharpe": -0.3391996907921386,
+      "control": "zero_drift_random_walk",
+      "deflated_sharpe_bar": 0.2402688954437654,
+      "gate_passed": false,
+      "gross_total_return": -0.6531988560524218,
+      "information_ratio": -0.3391996907921385,
+      "information_ratio_vs_buyhold": -0.2112117331543543,
+      "net_total_return": -0.771439993589488,
+      "pbo": 0.5725524475524476,
+      "seed": 20261020
+     }
+    ],
+    "controls_earning_where_there_is_no_edge": [],
+    "controls_not_measured": [],
+    "controls_that_passed": [],
+    "derived_from": "the readings only -- this function takes no status argument",
+    "primary_clears_the_bar_matched_units": false,
+    "primary_deflated_sharpe_phi_z_as_the_gate_reads_it": 0.7337950534801172,
+    "primary_deflated_sharpe_phi_z_matched_units": 0.5160939860193711,
+    "primary_gate_passed": false,
+    "rule": "a control that also passes INVALIDATES the primary result; it does not corroborate it",
+    "status": "NOT_FALSIFIED"
+   },
+   "n_trials_sensitivity": {
+    "alternative_source": "spliced_book.n_trials() (derived: the wave's own candidate)",
+    "bar_at_declared": 0.1429027642872433,
+    "bar_including_the_wave_candidate": 0.14393141383168861,
+    "clears_the_bar_including_the_wave_candidate": false,
+    "declared": 25.0,
+    "declared_source": "registry.n_trials() -- the INHERITED family",
+    "including_the_wave_candidate": 26.0,
+    "note": "a larger declared family RAISES the bar. Both readings are reported so a bar is never quoted at the count that happened to suit it",
+    "phi_z_at_declared": 0.7337950534801172,
+    "phi_z_including_the_wave_candidate": 0.7008927151713181
+   },
+   "cross_check_against_c1": {
+    "c1_annualized_sharpe": 0.12963059890332906,
+    "c1_deflated_sharpe_phi_z": 0.7008927151713181,
+    "c1_net_total_return": 0.37490203622891993,
+    "measured_here_annualized_sharpe": 0.12963059890332906,
+    "measured_here_deflated_sharpe_phi_z": 0.7337950534801172,
+    "measured_here_net_total_return": 0.37490203622891993,
+    "net_agrees": true,
+    "phi_differs_because": "the deflated Sharpe depends on n_trials, and the two units count the family differently: this unit declares the INHERITED registry, C1 counts the wave's own candidate as well. Both counts are in n_trials_sensitivity. The net and the Sharpe -- the book itself -- agree",
+    "read_only": true,
+    "record": "out/wave_control/C1.json",
+    "sharpe_agrees": true
+   }
+  },
+  "constructions": {
+   "reversed_series": {
+    "method": "closes reversed on the original timestamps",
+    "seed": null
+   },
+   "zero_drift_random_walk": {
+    "method": "zero_mean_simple_returns_exact_sd",
+    "seed": 20261020
+   }
+  },
+  "structure_proofs": {
+   "reversed_series": {
+    "max_abs_sum_of_log_returns_primary_plus_control": 6.750155989720952e-14,
+    "note": "the log-return sum of the reversed series is the exact negation of the original's, so the drift is carried with its sign flipped and no value is invented",
+    "symbols": 48,
+    "union_dates_preserved": true,
+    "union_sessions_control": 14316,
+    "union_sessions_primary": 14316
+   },
+   "zero_drift_random_walk": {
+    "note": "each symbol's realised volatility is reproduced to the last bit; the cross-sectional dependence, the fat tails and the volatility clustering of the corpus are NOT reproduced, so this is a null for the ENGINE",
+    "realised_volatility_max_abs_difference": 5.898059818321144e-17,
+    "symbols": 48,
+    "union_dates_preserved": true,
+    "union_sessions_control": 14316,
+    "union_sessions_primary": 14316
+   }
+  },
+  "were_they_run_on_the_candidate": "YES, on panel B, in C2's third version. Both controls lose money there and neither passes the gate, so the candidate is NOT FALSIFIED. It is retired on its own gate, not on a control.",
+  "corroboration_of_C1_by_C2": {
+   "c1_sharpe": 0.12963059890332906,
+   "c2_sharpe": 0.12963059890332906,
+   "c1_net": 0.37490203622891993,
+   "c2_net": 0.37490203622891993,
+   "phi_differs_because": "the deflated Sharpe depends on n_trials, and the two units count the family differently: this unit declares the INHERITED registry, C1 counts the wave's own candidate as well. Both counts are in n_trials_sensitivity. The net and the Sharpe -- the book itself -- agree",
+   "reproduced_here": "both pairs reproduce from trial_sharpe_variance 0.0037977227980718047 and the candidate's own moments: Phi 0.7337950534801172 / bar 0.1429027642872433 at n=25, Phi 0.7008927151713181 / bar 0.14393141383168861 at n=26 (MEASURED here)",
+   "label": "FETCHED for the readings, MEASURED for the reproduction"
+  },
+  "the_positive_secondary_ir_on_a_losing_control": {
+   "panel_A": {
+    "net": -0.602439125538313,
+    "ir_buyhold": 0.29841550932941013,
+    "buyhold": -0.9106516507657401
+   },
+   "panel_B": {
+    "net": -0.6048866745687528,
+    "ir_buyhold": 0.29247235909580377,
+    "buyhold": -0.9083028412222922
+   },
+   "why": "buy-and-hold of the reversed panel loses money, so the ratio is positive on a losing rule; the gate's conditions are conjunctive and the net fails"
+  },
+  "label": "FETCHED, out/wave_control/C2.json"
+ },
+ "the_units_finding": {
+  "what": "the deflated Sharpe both as the gate is fed it by this programme and under the units signalterm's own documentation specifies",
+  "documented_convention": "signalterm/backtest/metrics/deflated.py: '`sharpe` the observed Sharpe of the selected strategy, per period' and '`sample_length` T, the number of return observations behind `sharpe`' -- so the Sharpe must be per PERIOD when T counts sessions",
+  "programme_convention": "an ANNUALISED Sharpe with T = the SESSION count (9569). sqrt(T - 1) then multiplies an annualised figure as though each session were an independent annual observation",
+  "source_of_the_documented_convention": "signalterm/backtest/metrics/deflated.py module docstring: 'sharpe ... per period' and 'sample_length T, the number of return observations behind sharpe' (FETCHED)",
+  "primary_phi_z_gate_convention": 0.9995192509072118,
+  "primary_phi_z_matched_units": 0.6777939676688332,
+  "primary_sharpe_per_session": 0.01216558384641792,
+  "primary_bar_per_session": 0.024859217733810342,
+  "primary_bar_annualised": 0.15501132292528974,
+  "controls_phi_z_matched_units": {
+   "reversed_series": 0.0006110423402795776,
+   "zero_drift_random_walk": 0.0037863942931781426
+  },
+  "effect_on_the_verdict": "the controls fail the deflation condition under BOTH conventions, so this finding does not change the control verdict. It changes the PRIMARY's: under matched units the primary does not clear the 0.97 bar, so its gate pass is an artefact of the input's units rather than evidence of an edge. The gate itself is unchanged and is fed identically for all three readings -- this block reports a sensitivity, it does not rewrite the gate.",
+  "reproduced_here": {
+   "primary_per_session_sharpe": 0.01216558384641792,
+   "primary_phi_z_matched_units": 0.6777939676688332,
+   "primary_phi_z_gate_convention": 0.9995192509072118,
+   "primary_bar_per_session": 0.024859217733810342,
+   "primary_bar_annualised_equivalent": 0.39462784746761304,
+   "candidate_phi_z_matched_units": 0.5135852604197528,
+   "candidate_bar_per_session": 0.027112648257233328,
+   "candidate_bar_annualised_equivalent": 0.430399948038049,
+   "label": "MEASURED here with mql5bots.loop.deflator on the records' own inputs; every value agrees with C2.json :: units_finding to the digits both carry"
+  },
+  "other_consistent_pairing": {
+   "annualised_sharpe_with_T_in_years": 0.5046599046337026,
+   "sample_length_years": 37.97222222222222,
+   "note": "the statistic is not scale invariant in its correction term, so the three pairings disagree; the candidate fails under all three"
+  },
+  "label": "FETCHED (C2's figures and the docstring) and MEASURED (this unit's reproduction)",
+  "panel_B_candidate_phi_z_matched_units": 0.5160939860193711
+ },
+ "bar_arithmetic": {
+  "n_bars": 15,
+  "bars": {
+   "normal_n3_recorded_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 3,
+    "trial_sharpe_variance": 0.010562869681059992,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.10693041101607378,
+    "bar_documented_units_per_session": 0.024752072449796367,
+    "bar_documented_units_annualised_equivalent": 0.3929269688136868,
+    "label": "MEASURED here; C1.json :: bar.ladder_at_the_recorded_defective_variance.bars[3]"
+   },
+   "normal_n7_recorded_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 7,
+    "trial_sharpe_variance": 0.010562869681059992,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.1618802858542413,
+    "bar_documented_units_per_session": 0.028210017436726874,
+    "bar_documented_units_annualised_equivalent": 0.44782014371025053,
+    "label": "MEASURED here; C1.json :: bar.ladder_at_the_recorded_defective_variance.bars[7]"
+   },
+   "normal_n13_recorded_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 13,
+    "trial_sharpe_variance": 0.010562869681059992,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.19447029033970598,
+    "bar_documented_units_per_session": 0.030260081955896377,
+    "bar_documented_units_annualised_equivalent": 0.4803639090464088,
+    "label": "MEASURED here; C1.json :: bar.ladder_at_the_recorded_defective_variance.bars[13]"
+   },
+   "normal_n25_recorded_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 25,
+    "trial_sharpe_variance": 0.010562869681059992,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.22472781522051505,
+    "bar_documented_units_per_session": 0.03216289859023386,
+    "bar_documented_units_annualised_equivalent": 0.5105701866764922,
+    "label": "MEASURED here; C1.json :: bar.ladder_at_the_recorded_defective_variance.bars[25]"
+   },
+   "normal_n26_recorded_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 26,
+    "trial_sharpe_variance": 0.010562869681059992,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.22643625581011634,
+    "bar_documented_units_per_session": 0.0322703230069267,
+    "bar_documented_units_annualised_equivalent": 0.5122754964243248,
+    "label": "MEASURED here, deflation_bar, target 0.97"
+   },
+   "artefact_in_n25_corpus_variance": {
+    "regime_moments": {
+     "skew": 12.15664658312109,
+     "raw_kurtosis": 607.4504118791879
+    },
+    "n_trials": 25,
+    "trial_sharpe_variance": 0.0037977227980718047,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.15501132292528974,
+    "bar_documented_units_per_session": 0.024859217733810342,
+    "bar_documented_units_annualised_equivalent": 0.39462784746761304,
+    "label": "MEASURED here; equals C2.json :: primary.deflated_sharpe_bar"
+   },
+   "artefact_in_n25_recorded_variance": {
+    "regime_moments": {
+     "skew": 12.15664658312109,
+     "raw_kurtosis": 607.4504118791879
+    },
+    "n_trials": 25,
+    "trial_sharpe_variance": 0.010562869681059992,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.25992580598826354,
+    "bar_documented_units_per_session": 0.02982745723803089,
+    "bar_documented_units_annualised_equivalent": 0.47349620455945945,
+    "label": "MEASURED here; at S2's recorded moments (12.13308180402353, 605.6798654955682) it is 0.2598219681525721, the figure the brief quotes"
+   },
+   "artefact_in_n26_corpus_variance": {
+    "regime_moments": {
+     "skew": 12.15664658312109,
+     "raw_kurtosis": 607.4504118791879
+    },
+    "n_trials": 26,
+    "trial_sharpe_variance": 0.0037977227980718047,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.15629230347227885,
+    "bar_documented_units_per_session": 0.02492055526894974,
+    "bar_documented_units_annualised_equivalent": 0.3956015506516882,
+    "label": "MEASURED here, deflation_bar, target 0.97"
+   },
+   "artefact_out_n26_corpus_variance": {
+    "regime_moments": {
+     "skew": -0.21583050972972398,
+     "raw_kurtosis": 7.357648027361522
+    },
+    "n_trials": 26,
+    "trial_sharpe_variance": 0.0037977227980718047,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.14393141383168861,
+    "bar_documented_units_per_session": 0.027112648257233328,
+    "bar_documented_units_annualised_equivalent": 0.430399948038049,
+    "label": "MEASURED here; equals C1.json :: bar.at_own_n_trials_own_moments"
+   },
+   "artefact_out_n25_recorded_variance": {
+    "regime_moments": {
+     "skew": -0.21583050972972398,
+     "raw_kurtosis": 7.357648027361522
+    },
+    "n_trials": 25,
+    "trial_sharpe_variance": 0.010562869681059992,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.22569525006755686,
+    "bar_documented_units_per_session": 0.032240530927803115,
+    "bar_documented_units_annualised_equivalent": 0.5118025618299215,
+    "label": "MEASURED here, deflation_bar, target 0.97"
+   },
+   "normal_n3_corpus_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 3,
+    "trial_sharpe_variance": 0.0037977227980718047,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.07180725827933554,
+    "bar_documented_units_per_session": 0.02254091625412734,
+    "bar_documented_units_annualised_equivalent": 0.35782595239172726,
+    "label": "MEASURED here; equals C1.json :: bar.ladder_at_the_corpus_own_variance.bars[3]"
+   },
+   "normal_n7_corpus_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 7,
+    "trial_sharpe_variance": 0.0037977227980718047,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.10474140716816796,
+    "bar_documented_units_per_session": 0.024614285392513556,
+    "bar_documented_units_annualised_equivalent": 0.39073966708896446,
+    "label": "MEASURED here; equals C1.json :: bar.ladder_at_the_corpus_own_variance.bars[7]"
+   },
+   "normal_n13_corpus_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 13,
+    "trial_sharpe_variance": 0.0037977227980718047,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.1242710004950506,
+    "bar_documented_units_per_session": 0.025843482352206473,
+    "bar_documented_units_annualised_equivalent": 0.41025256389494935,
+    "label": "MEASURED here; equals C1.json :: bar.ladder_at_the_corpus_own_variance.bars[13]"
+   },
+   "normal_n25_corpus_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 25,
+    "trial_sharpe_variance": 0.0037977227980718047,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.142400765460034,
+    "bar_documented_units_per_session": 0.026984382365486358,
+    "bar_documented_units_annualised_equivalent": 0.4283637901305225,
+    "label": "MEASURED here; equals C1.json :: bar.ladder_at_the_corpus_own_variance.bars[25]"
+   },
+   "normal_n26_corpus_variance": {
+    "regime_moments": {
+     "skew": 0.0,
+     "raw_kurtosis": 3.0
+    },
+    "n_trials": 26,
+    "trial_sharpe_variance": 0.0037977227980718047,
+    "sample_length": 9569.0,
+    "bar_gate_convention": 0.14342437311945477,
+    "bar_documented_units_per_session": 0.02704879216847486,
+    "bar_documented_units_annualised_equivalent": 0.429386264054736,
+    "label": "MEASURED here, deflation_bar, target 0.97"
+   }
+  },
+  "moments_terms_gate_convention": {
+   "artefact_in_n25_corpus_variance": 0.012610557465255745,
+   "artefact_in_n25_recorded_variance": 0.03519799076774849,
+   "artefact_out_n26_corpus_variance": 0.0005070407122338416,
+   "artefact_out_n25_recorded_variance": 0.0009674348470418148
+  },
+  "moments_terms_documented_units_annualised_equivalent": {
+   "artefact_in_n25_corpus_variance": -0.03373594266290947,
+   "artefact_out_n26_corpus_variance": 0.001013683983312974
+  },
+  "breadth": {
+   "recorded_variance": {
+    "ladder": [
+     0.10693041101607378,
+     0.1618802858542413,
+     0.19447029033970598,
+     0.22472781522051505
+    ],
+    "span_trials": 22,
+    "average_per_trial": 0.00535442746383824,
+    "marginal_n25_to_n26": 0.00170844058960129,
+    "total_n3_to_n25": 0.11779740420444126,
+    "total_n3_to_n26": 0.11950584479404255
+   },
+   "corpus_variance": {
+    "ladder": [
+     0.07180725827933554,
+     0.10474140716816796,
+     0.1242710004950506,
+     0.142400765460034,
+     0.14342437311945477
+    ],
+    "span_trials": 23,
+    "average_per_trial": 0.0031137876017443143,
+    "marginal_n25_to_n26": 0.0010236076594207777,
+    "total_n3_to_n26": 0.07161711484011923
+   }
+  },
+  "other_consistent_pairing_artefact_out_n26": {
+   "annualised_sharpe_with_T_in_years": 0.5046599046337026,
+   "sample_length_years": 37.97222222222222,
+   "label": "MEASURED here"
+  },
+  "ratios": {
+   "primary_gate_convention": 1.2458616107820535,
+   "primary_at_n26_gate_convention": 1.2356504586511017,
+   "candidate_gate_convention": 0.9006414614596733,
+   "candidate_documented_units": 0.3011863721039976,
+   "candidate_briefs_bar": 0.5768337968138414,
+   "candidate_zero_cost": 1.4780387544246294,
+   "candidate_five_bps": 1.347978559535985,
+   "sharpe_drop_over_bar_drop": 5.136528147402641,
+   "bar_drop_pct_artefact_in_to_out": 0.012360889640590234
+  },
+  "method": "mql5bots.loop.deflator.deflation_bar and deflated_sharpe_probability, target 0.97, the same module the gate calls",
+  "regimes": {
+   "with_the_artefact": {
+    "raw_kurtosis": 607.4504118791879,
+    "skew": 12.15664658312109,
+    "recorded_in_S2": {
+     "raw_kurtosis": 605.6798654955682,
+     "skew": 12.13308180402353,
+     "bar_at_n25_recorded_variance": 0.2598219681525721
+    }
+   },
+   "artefact_free": {
+    "raw_kurtosis": 7.357648027361522,
+    "skew": -0.21583050972972398,
+    "bar_at_n25_recorded_variance": 0.22569525006755686,
+    "bar_at_n26_corpus_variance": 0.14393141383168861
+   }
+  },
+  "both_prior_claims_true_in_their_own_regime": {
+   "with_the_artefact_the_moments_set_the_bar": "true at the margin: +0.012610557465255745 at the corpus's own variance (12.3x one marginal trial) and +0.03519799076774849 at the recorded variance (20.6x). Not true in aggregate: the 3-to-25 ladder contributes 0.11779740420444126.",
+   "without_it_the_search_size_sets_it": "true: +0.0005070407122338416 (0.5 of one marginal trial) against a ladder of 0.07161711484011923",
+   "the_briefs_per_trial_figure": "0.00535442746383824 is the AVERAGE across the 3-to-25 ladder at the recorded variance, not the marginal (+0.00170844058960129 there, +0.0010236076594207777 at the corpus's own)",
+   "the_plus_0_30_moments_figure": "belongs to V1's construction at n=26 (0.5316324914560677 against 0.2315781317411597 normal), not to this book, where the term is +0.03519799076774849 (FETCHED via W3 section 3)"
+  },
+  "correction_1_the_ladder_sits_on_the_defective_nuisance": {
+   "reproduces_exactly_at": 0.010562869681059992,
+   "does_not_reproduce_at": 0.0037977227980718047,
+   "corrected_ladder": [
+    0.07180725827933554,
+    0.10474140716816796,
+    0.1242710004950506,
+    0.142400765460034
+   ],
+   "briefs_bars": [
+    0.10693041101607378,
+    0.1618802858542413,
+    0.19447029033970598,
+    0.22472781522051505
+   ],
+   "source": "out/wave_control/C1.json :: bar.the_correction, reproduced here",
+   "label": "FETCHED and MEASURED here"
+  },
+  "correction_2_the_units": {
+   "gate_convention_bar_at_n26": 0.14393141383168861,
+   "documented_units_bar_at_n26_annualised_equivalent": 0.430399948038049,
+   "candidate_sharpe_over_each": [
+    0.9006414614596733,
+    0.3011863721039976
+   ],
+   "the_moments_term_changes_sign": {
+    "artefact_in_n25_corpus_variance_gate_convention": 0.012610557465255745,
+    "artefact_in_n25_corpus_variance_documented_units": -0.03373594266290947,
+    "artefact_out_n26_corpus_variance_gate_convention": 0.0005070407122338416,
+    "artefact_out_n26_corpus_variance_documented_units": 0.001013683983312974,
+    "reading": "under the documented units a kurtosis of 607 LOWERS the bar rather than raising it, because the correction term is a function of the Sharpe and the annualized pairing inflates it; the 'moments set the bar' attribution is a property of the pairing, not of the book"
+   },
+   "label": "MEASURED here"
+  }
+ },
+ "which_bar_binds": {
+  "the_level": "the search size: the artefact-free moments term is +0.0005070407122338416 against a ladder of 0.07161711484011923",
+  "the_candidates_shortfall": "the charge: Sharpe 0.21273620762236492 at zero cost against 0.12963059890332906 at the measured 22.185 bps, with the gate-convention bar at 0.14393141383168861 between them",
+  "the_convention": "the units decide whether either number is the bar the statistic defines; under the documented units the candidate is further from clearing, and it fails under all three pairings",
+  "label": "INFERRED from the tables above"
+ },
+ "the_honest_paragraph": {
+  "nothing_is_closer_to_alpha": true,
+  "the_arithmetic": "kurtosis 607.4504118791879 to 7.357648027361522; moments term 0.012610557465255745 to 0.0005070407122338416; bar at 26 trials 0.15629230347227885 to 0.14393141383168861; Sharpe 0.19312265646915852 to 0.12963059890332906, a drop of 0.06349205756582946 against the bar's drop of 0.012360889640590234, a ratio of 5.136528147402641; the reading went from 1.2356504586511017 to 0.9006414614596733 times its bar",
+  "what_the_repair_did": "it removed a reason the reading could not be trusted; it did not supply an edge, and the ratio to the bar got worse by a factor of five",
+  "the_largest_finding_is_not_about_this_candidate": "the programme feeds the deflated Sharpe an annualized Sharpe with a session count as T, and the one reading that passed the gate passes only because of that mismatch. It is an engine defect, larger in effect than the corpus artefact, and it invalidates the pass rather than the fail.",
+  "what_would_change_the_answer": "a construction with a higher raw Sharpe, or an execution cost below roughly 5 bps; the held-out half is negative at every cost in the sweep, so a cheaper charge alone would not change the out-of-sample sign",
+  "words_refused": [
+   "ensure",
+   "guarantee",
+   "absolute alpha"
+  ],
+  "label": "INFERRED from the FETCHED and MEASURED figures above",
+  "the_controls": "they were run on both panels and did not falsify the candidate; that is evidence about the engine and not about the rule's edge"
+ },
+ "not_measured": [
+  "a trial-Sharpe variance for the repaired family produced by a second method (C1 and C2's panel B both carry 0.0037977227980718047, derived from the same 12-variant family; this unit re-used it and confirmed it by reproducing both Phi readings)",
+  "a walk-forward efficiency for the candidate; C1 does not report one",
+  "a PBO for the candidate alone, undefined for one rule",
+  "any other record's turnover read",
+  "any fleet bot re-run",
+  "any MQL5 compile",
+  "any live or paper trading"
+ ],
+ "not_done": [
+  "the cost sweep has three levels, so the crossing is bracketed between 5 and 22.185 bps and not located",
+  "the documented-units bar converts the trial variance by 252, the conversion that reproduced C2's matched-units Phi exactly; it is a conversion, not a re-measurement",
+  "the two consistent pairings of the deflated Sharpe disagree, and this document reports that rather than resolving it",
+  "the gate call site has not been repaired; it is S2's code and not this unit's path"
+ ],
+ "contamination": "every window in this programme has been read by earlier waves; the protocol is a discipline (constants frozen before the evaluation), not a claim of uncontaminated out-of-sample data",
+ "canonical_gate": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "final_run_with_this_document_in_the_tree": "3129 passed, 11 skipped, 1 xfailed, 0 failed",
+  "seconds": 368.83,
+  "run_before_it": "3118 passed, 11 skipped, 1 xfailed, 0 failed in 346.62s",
+  "briefs_3050_is_stale": "the two sibling units landed tests in this wave",
+  "label": "FETCHED, the command above, run in the background"
+ },
+ "records_immutability": {
+  "checked": "shasum -a 256 before and after both suite runs",
+  "S2.json": "a5135f2261593942eca90f8183fc2d2919a3e7683ef1d82e2fc5a6c4b38eb8c4 both sides",
+  "S2_SUPERSEDED.json": "d5e2717eb4e1384be91f52b1f8b6d81b9e878ed06212644c2a52b1fa4ecc106a both sides",
+  "C1_C2": "rewritten by their own generators at 03:17, 03:19 and 03:26, outside both suite runs; the suite wrote neither",
+  "label": "FETCHED"
+ },
+ "disk_free_kb": 2349060,
+ "labels": {
+  "FETCHED": [
+   "every candidate figure from C1.json",
+   "every control and units figure from C2.json",
+   "the documented convention from signalterm's docstring",
+   "the recorded bars in S2_SUPERSEDED.json and W3.json",
+   "the canonical gate's result",
+   "the file digests"
+  ],
+  "MEASURED": [
+   "every bar in bar_arithmetic.bars",
+   "the moments terms",
+   "the breadth averages and marginals",
+   "the per-session bars and matched-units Phi for the primary and the candidate",
+   "the Sharpe-drop over bar-drop ratio"
+  ],
+  "INFERRED": [
+   "every ratio, factor and per-trial figure",
+   "the reading of the control gap",
+   "that the charge rather than the search sets the candidate's shortfall",
+   "that the moments term dominates the margin and not the level"
+  ],
+  "UNVERIFIED": []
+ },
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It reports what one pre-registered candidate reached against the bar it faced, what the two controls did and did not cover, the bar arithmetic in both regimes under three pairings of the statistic, and the disposition the gate's own output gives. Nothing is promoted and the 14 bots stay WITHHELD.",
+ "iron_rules_upheld": {
+  "a_control_that_passes_invalidates_the_primary_and_none_passed": true,
+  "a_control_cannot_corroborate_and_is_not_reported_as_corroboration": true,
+  "no_fabricated_refutation_refuted_only_on_same_layer_evidence": true,
+  "every_number_cites_its_record_or_command": true,
+  "none_is_not_measured_never_zero": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true,
+  "records_under_out_were_read_not_written": true,
+  "the_14_bots_stay_withheld": true,
+  "the_gate_is_unchanged_no_raw_return_promotion": true,
+  "the_words_ensure_and_guarantee_are_refused": true
+ },
+ "reproduce": {
+  "document": "docs/WAVE_CONTROL_VERDICT.md",
+  "bars": "mql5bots.loop.deflator.deflation_bar / deflated_sharpe_probability at the inputs in bar_arithmetic.bars",
+  "c1": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.spliced_book (rewrites C1.json)",
+  "c2": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls (rewrites C2.json)",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_spliced_book.py tests/test_controls.py -ra",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest"
+ }
+}

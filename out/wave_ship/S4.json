@@ -1,0 +1,271 @@
+{
+  "unit": "S4",
+  "wave": "WAVE_SHIP",
+  "deliverable": "docs/DIRECT_CHANNEL_OFFER.md",
+  "channel": "direct / broker channel (the SYSTEMS). The PANELS are the marketplace half and are not in this unit's scope.",
+  "interpreter": "/usr/bin/python3",
+  "buyer": {
+    "type": "a broker, a prop firm, a fund, or a regulated entity that must PROVE its risk controls operated",
+    "not": "a retail trader (a retail trader wants a signal; the programme has none to sell — all 14 bots are withheld)",
+    "job": "prove, in a form a third party checks without trusting the vendor, that the risk gate refused when it should have, and that the refusal record cannot be edited after the fact",
+    "source": "docs/DIRECT_CHANNEL_OFFER.md §1.1"
+  },
+  "artifacts_sold": [
+    {"id": "A", "name": "the governance chassis", "source": "src/mql5bots/system/chassis.py"},
+    {"id": "A2", "name": "the read-only operator console", "source": "src/mql5bots/system/console.py"},
+    {"id": "B", "name": "the verification instrument", "source": "tools/verification_report.py"},
+    {"id": "E", "name": "the enforcement record (the asset)", "source": "tools/enforcement_record.py"}
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "the enforcement record verifies: every named check passes, tamper-evident, refusals are the chain's own",
+      "value": "VERDICT: VERIFIED",
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "tools/enforcement_record.py (this unit's run)",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C02",
+      "claim": "chain entries in the sealed enforcement record",
+      "value": 702,
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "counts.chain_entries",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C03",
+      "claim": "gate events in the sealed enforcement record",
+      "value": 700,
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "counts.gate_events",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C04",
+      "claim": "approvals (orders that reached the in-process broker)",
+      "value": 2,
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "counts.approvals",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C05",
+      "claim": "refusals",
+      "value": 698,
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "counts.refusals",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C06",
+      "claim": "refusals that are the enforcement firing",
+      "value": 404,
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "counts.governance_refusals",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C07",
+      "claim": "refusals that are a declined proposal (a hold / no setup), not an enforcement event",
+      "value": 294,
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "counts.declined_refusals",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C08",
+      "claim": "per-rule refusal counts that fired",
+      "value": {"hard_gate_drawdown": 399, "stop_always": 1, "sizing_zero": 1, "correlation_cap": 1, "position_count_cap": 1, "total_open_risk_cap": 1},
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "enforcement_rules_fired",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C09",
+      "claim": "chain head",
+      "value": "f0774ab9926e8f5b18c83258b573d7d961fe30c37113531547d4837391da9094",
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "chain.head",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C10",
+      "claim": "seal commitment (top-level SHA-256 over every field except the seal block)",
+      "value": "0068c2ef8fa9a40895f2041d601b0f6d0d6ed1267f25b99d847c91b96f3acfca",
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "seal.commitment",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C11",
+      "claim": "a stranger verifies the record by recomputation",
+      "value": "VERDICT: VERIFIED",
+      "command": "/usr/bin/python3 tools/enforcement_record.py verify out/wave_market/enforcement_record.json",
+      "source": "tools/enforcement_record.py",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C12",
+      "claim": "the verifier rebuilds the chain with the repo's own AuditChain and cross-checks every rule count against the gate's own stats() counters",
+      "value": "gate_stats_match PASS; audit_chain_rebuild PASS",
+      "command": "/usr/bin/python3 tools/enforcement_record.py verify out/wave_market/enforcement_record.json",
+      "source": "tools/enforcement_record.py verify_record()",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C13",
+      "claim": "the verifier has teeth: the record is mutated thirteen ways and verification must FAIL on each",
+      "value": "13 mutations; 27 tests",
+      "command": "/usr/bin/python3 -m pytest tests/test_enforcement_record.py -ra",
+      "source": "tests/test_enforcement_record.py",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C14",
+      "claim": "the seal catches the one tamper the chain alone cannot (dropping the last entry): the chain still passes, the record still fails",
+      "value": "documented in tests/test_enforcement_record.py",
+      "command": "/usr/bin/python3 -m pytest tests/test_enforcement_record.py -ra",
+      "source": "tests/test_enforcement_record.py; docs/ENFORCEMENT_RECORD.md",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C15",
+      "claim": "exactly one broker call in the chassis module (a second would be a bypass)",
+      "value": 1,
+      "command": "/usr/bin/python3 -c 'src=open(\"src/mql5bots/system/chassis.py\").read(); print(src.count(\".send(\"))'",
+      "source": "src/mql5bots/system/chassis.py",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C16",
+      "claim": "the operator console is read-only: neither the console nor any panel it integrates has an order path",
+      "value": "read_only_violations() == {} and console_is_read_only() is True",
+      "command": "/usr/bin/python3 -c 'import sys; sys.path.insert(0,\"src\"); from mql5bots.system.console import read_only_violations, console_is_read_only; print(read_only_violations(), console_is_read_only())'",
+      "source": "src/mql5bots/system/console.py",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C17",
+      "claim": "one governed run of the default portfolio over a deterministic fixture produces one verifying audit chain and no orphan orders",
+      "value": {"strategies": 6, "orders": 25, "approvals": 25, "blocks": 1775, "chain_ok": true, "chain_len": 1825},
+      "command": "/usr/bin/python3 -c 'import sys; sys.path.insert(0,\"src\"); sys.path.insert(0,\".\"); from mql5bots.system.chassis import build_default_portfolio; from harness.market import make_bars; c=build_default_portfolio(); r=c.run(make_bars(n=300, seed=20261011, regime=\"mixed\")); print(r.summary()); print(c.chain.verify())'",
+      "source": "src/mql5bots/system/chassis.py",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C18",
+      "claim": "the chassis refuses every bypass vector with a recorded error (raw dict, Order, None, forged receipt, replayed receipt, foreign receipt, tampered receipt, rogue strategy)",
+      "value": "each attempt refused; GateBypassError; 0 orders recorded",
+      "command": "/usr/bin/python3 -m pytest tests/test_system_a_chassis.py -ra",
+      "source": "tests/test_system_a_chassis.py; docs/SYSTEM_A_CHASSIS.md",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C19",
+      "claim": "the four suites that ship with the artifacts are green",
+      "value": "125 passed",
+      "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_system_a_chassis.py tests/test_system_a_console.py tests/test_system_b_verification.py tests/test_enforcement_record.py -q",
+      "source": "this unit's run",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C20",
+      "claim": "the verification instrument's five required sections, in fixed order",
+      "value": ["realised/carried split", "attribution", "cost model", "out-of-sample result", "decisive gate"],
+      "command": "/usr/bin/python3 tools/verification_report.py --example",
+      "source": "tools/verification_report.py; docs/SYSTEM_B_VERIFICATION.md",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C21",
+      "claim": "the decisive gate refuses a bot that loses to buy-and-hold; the process exits 3 (not certified)",
+      "value": "strict_verdict() = loses-to-alternative; exit=3",
+      "command": "/usr/bin/python3 tools/verification_report.py --example > bot.json && /usr/bin/python3 tools/verification_report.py bot.json ; echo exit=$?",
+      "source": "tools/verification_report.py",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C22",
+      "claim": "the fleet decomposition the instrument reproduces (realised/carried split)",
+      "value": "49 reports | carried 16405.81 | realised -19684.62 | reported -3278.81 | flagged 28",
+      "command": "/usr/bin/python3 tools/verification_report.py --fleet",
+      "source": "tools/verification_report.py",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C23",
+      "claim": "None means NOT MEASURED, never 0 (unmeasured AUC, unpriceable cost, empty window, unrecorded alternative)",
+      "value": "enforced; a missing cost_bps is a REFUSED definition, not a default",
+      "command": "/usr/bin/python3 -m pytest tests/test_system_b_verification.py -ra",
+      "source": "docs/SYSTEM_B_VERIFICATION.md §8; tools/verification_report.py",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C24",
+      "claim": "the differentiated asset: a recomputable refusal record (the SHA-256 chain formula is stated verbatim; the seal commits to chain length and head)",
+      "value": "entry_hash = sha256(canonical_json({i,p,h})); genesis = sha256(\"\")",
+      "command": "/usr/bin/python3 tools/enforcement_record.py",
+      "source": "tools/enforcement_record.py; docs/ENFORCEMENT_RECORD.md",
+      "measured_this_unit": true
+    },
+    {
+      "id": "C25",
+      "claim": "the marketplace gap the offer describes, as the sellers' own published listing figures (structural context only, not this programme's results)",
+      "value": {"tier_A": "$39-$149, 686/216/170/149 reviews, 12,946-38,712 demo downloads, no enforcement record", "tier_B": "$59-$950, max demo downloads ~35, $700 and $950 entries zero reviews, no tamper-evident record that the guard fired"},
+      "command": "READ ONLY from docs/WAVE_MARKET_BRIEF.md (this unit did not re-fetch listings)",
+      "source": "docs/WAVE_MARKET_BRIEF.md",
+      "measured_this_unit": false,
+      "labelled_as": "the sellers' published listing figures, labelled as theirs"
+    },
+    {
+      "id": "C26",
+      "claim": "all 14 strategy bots are measured losers and are withheld, at any price",
+      "value": "14 withheld (6 MQL5 FX strategy bots + 8 DCC phase signals); Apex_ONNXBridge withheld separately as plumbing",
+      "command": "READ ONLY from docs/WITHHELD_AND_WHY.md, docs/WAVE_SYSTEM_VERDICT.md §3",
+      "source": "docs/WITHHELD_AND_WHY.md; docs/WAVE_SYSTEM_VERDICT.md",
+      "measured_this_unit": false
+    },
+    {
+      "id": "C27",
+      "claim": "no .mq5 was touched by the systems; this is Python only",
+      "value": "true",
+      "command": "READ ONLY from docs/SYSTEM_A_CHASSIS.md, docs/ENFORCEMENT_RECORD.md",
+      "source": "docs/SYSTEM_A_CHASSIS.md; docs/ENFORCEMENT_RECORD.md",
+      "measured_this_unit": false
+    }
+  ],
+  "first_paid_step": {
+    "name": "Bot Verification + Reference Enforcement Record (fixed fee)",
+    "rank": 1,
+    "why_smallest": "one input file and one command: the buyer supplies one bot definition; the programme runs tools/verification_report.py on it and delivers the five-section report plus a sealed reference enforcement record and the one-command verifier",
+    "buyer_supplies": "one bot definition file (their own book, DEV/TEST windows, their own per-basket cost, and the alternative they could have been spent on instead)",
+    "delivered": ["the five-section verification report", "its structured JSON", "a sealed reference enforcement record", "the one-command verifier (recomputation, no trust)"],
+    "honest_scope": "the enforcement record is a record of a GOVERNED SYNTHETIC SESSION (deterministic fixture, in-process broker, no live market). It proves the guard fired with a named reason and that the record is tamper-evident. It does NOT prove anything about the buyer's live account, venue, or production enforcement, and makes no claim about any bot's return. The buyer can configure the session's limits and probe strategies, so it is a governed session under THEIR DECLARED limits — never a record of their production enforcement.",
+    "time_to_invoice_ranking_criterion": "ordered by how many things outside this programme must be true before an invoice can be raised: (i) one input file; (ii) strategy set + limits; (iii) procurement + security review + integration. Fewest first. No duration was measured and none is promised; the ranking is this unit's decision, not a measured calendar figure."
+  },
+  "engagement_ladder": [
+    {"rank": 1, "engagement": "Bot Verification + Reference Enforcement Record (fixed fee)", "external_dependencies_before_invoice": 1, "note": "the first paid step"},
+    {"rank": 2, "engagement": "Governance pilot — run System A over the buyer's strategy set", "external_dependencies_before_invoice": 2},
+    {"rank": 3, "engagement": "Embedded licence / integration", "external_dependencies_before_invoice": 3}
+  ],
+  "not_claimed": [
+    "no customer, reference, testimonial, case study or logo — no customer, subscriber or user exists for anything built here",
+    "no revenue, no AUM, no sales figure — none exists",
+    "no performance claim and no profit hint for any bot — all 14 are measured losers and stay withheld",
+    "no measured latency figure — none was measured on this host; none is presented as an execution benchmark",
+    "no benchmark against a named product — no competitor's code was run",
+    "no regulatory certification — MiFID II RTS 6, DORA, ISO/IEC 42001 and the EU AI Act are referenced as DESIGNED TO SUPPORT, never as certified, achieved or compliant",
+    "zero customers makes CAC, LTV and retention UNCOMPUTABLE — stated rather than filled with a projection",
+    "the forbidden vocabulary (outperforms / faster than / sub-millisecond / zero-latency / institutional-grade / AI-driven / profitable) is never asserted as a measured fact"
+  ],
+  "audits_run": {
+    "claim_audit_on_this_doc": "harness.claim_audit.audit_file('docs/DIRECT_CHANNEL_OFFER.md') -> [] (clean)",
+    "grounding_guard_on_this_doc": "tests.test_grounding_guard.scan('.') -> [] for docs/DIRECT_CHANNEL_OFFER.md (clean)"
+  },
+  "evidence_boundary": {
+    "proves": ["the gate refused, with a named reason, in a specific reproducible governed session", "the refusals are sealed in a SHA-256 hash chain a stranger verifies by recomputation", "the verification instrument tells the truth about a bot, including one that fails"],
+    "does_not_prove": ["anything about any bot's return (no bot is run)", "anything about a live account (nothing is transmitted)", "anything about a market (the bars are a fixture)", "anything about the buyer's production enforcement (the record is a governed synthetic session)"],
+    "rule_mapping_note": "classifying a refusal into a rule is the tool's mapping from the gate's reason string (_RULE_PATTERNS), cross-checked against the gate's own counters — a mapping, not a second measurement"
+  }
+}

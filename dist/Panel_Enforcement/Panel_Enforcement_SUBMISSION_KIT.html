@@ -1,0 +1,100 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>MT5 Read Only Enforcement Record Panel - MQL5 Market Submission Kit</title><style>
+@page { size: A4; margin: 0.55in 0.55in; }
+body { font-family: Helvetica, Arial, sans-serif; font-size: 9.5pt; color: #111; }
+h1 { font-size: 20pt; margin: 2pt 0 3pt 0; color: #111; }
+h2 { font-size: 13pt; margin: 12pt 0 3pt 0; border-bottom: 1pt solid #555; color: #1a1a2e; }
+h3 { font-size: 10.5pt; margin: 8pt 0 2pt 0; }
+.small { font-size: 8pt; color: #555; }
+.mono { font-family: Courier, monospace; font-size: 7.6pt; }
+pre { font-family: Courier, monospace; font-size: 8pt; border: 0.5pt solid #bbb; background: #f6f6f6; padding: 3pt; }
+table.kv { width: 100%; }
+table.kv td { padding: 2pt 3pt; border-bottom: 0.5pt solid #ccc; vertical-align: top; }
+td.k { width: 26%; font-weight: bold; }
+table.chk { width: 100%; }
+table.chk td { padding: 1.5pt 3pt; border-bottom: 0.5pt solid #ddd; vertical-align: top; }
+.pb { page-break-after: always; }
+.pass { color: #006600; font-weight: bold; }
+.block { color: #aa0000; font-weight: bold; }
+.warn { color: #aa0000; font-weight: bold; font-size: 10pt; }
+.lbl { font-weight: bold; font-size: 9.5pt; margin-top: 7pt; }
+.fbox { border: 0.5pt solid #bbb; background: #f6f6f6; padding: 3pt; font-family: Courier, monospace; font-size: 8pt; }
+table.icp { width: 100%; font-size: 7.8pt; }
+table.icp td { padding: 1.6pt 3pt; border-bottom: 0.5pt solid #ddd; vertical-align: top; }
+table.icp td.h { font-weight: bold; border-bottom: 1pt solid #555; }
+</style></head><body><p class="small">MQL5 MARKET SUBMISSION KIT - prepared 2026-12-19</p>
+<h1>MT5 Read Only Enforcement Record Panel</h1>
+<table class="kv">
+<tr><td class="k">Bundle id</td><td>Panel_Enforcement</td></tr>
+<tr><td class="k">Product name (form)</td><td>MT5 Read Only Enforcement Record Panel</td></tr>
+<tr><td class="k">Version</td><td>1.02</td></tr>
+<tr><td class="k">Price</td><td>59 USD, for unlimited use.</td></tr>
+<tr><td class="k">Category path</td><td>Market &gt; MetaTrader 5 &gt; Utilities &gt; Risk management</td></tr>
+<tr><td class="k">Product file</td><td>Panel_Enforcement.ex5 - 35,314 bytes - sha256 27fc328131cb92d8dc1a563ce89bf4e4cf725502782e425ebba276fefb95276a</td></tr>
+<tr><td class="k">Logo set</td><td>assets/logo_200x200.png, logo_140x140.png, logo_60x60.png</td></tr>
+<tr><td class="k">Screenshot</td><td><b>screenshots/screenshot_1.png</b> - 1280x720 PNG - 294,868 bytes - sha256 3eaf0b7a26307825357d4fee63a620d024a003dddc53dfd6fdab7b80a973d8d1<br>status: <span class="pass">PASS</span></td></tr>
+<tr><td class="k">Seller account</td><td>UNVERIFIED at kit time - mql5.com user AAH20 had no Seller badge (identity review pending)</td></tr>
+<tr><td class="k">Kit status</td><td>SUBMISSION-READY except Seller verification</td></tr>
+<tr><td class="k">Internal appendix</td><td>ICP attraction page appended after the kit pages in this PDF - internal strategy, ILLUSTRATIVE, NOT uploaded</td></tr>
+</table>
+<div class="pb"></div>
+<h2>Listing screenshot (screenshots/screenshot_1.png)</h2>
+<p><span class="pass">Screenshot status: PASS</span></p>
+<p><img src="screenshots/screenshot_1.png" width="520" height="292"></p>
+<p class="small">Source: assets/screenshot_1.png 1277x536, file date 2026-10-17 09:40. Padded (never redrawn) on the chart background to 1280x720. ENFORCEMENT RECORD from enforcement_record.json: refusals 698, firing 404, declined 294, gate events 700, approvals 2, chain entries 702, chain head and seal commitment, rules/reasons, record file sha256.</p>
+<div class="pb"></div>
+<h2>Paste-ready form fields</h2>
+<p class="small">Each block is exactly what goes in that field: ASCII only, no markdown. Copied verbatim from listing.txt.</p>
+<p class="lbl">NAME</p><div class="fbox">MT5 Read Only Enforcement Record Panel</div>
+<p class="lbl">SHORT DESCRIPTION (223 chars)</p><div class="fbox">A read-only MT5 panel that reads a sealed enforcement record and draws the enforcement state: the refusals, the rule each named, the gate&#x27;s own reason, and the record&#x27;s identity. A value it cannot compute says NOT MEASURED.</div>
+<p class="lbl">Short-description fallback (118 chars), if the form caps the field</p><div class="fbox">Read-only MT5 panel: it draws the refusals in a sealed enforcement record, each rule named with the gate&#x27;s own reason.</div>
+<p class="lbl">FULL DESCRIPTION</p><div class="fbox">Panel_Enforcement is a read-only on-chart panel for MetaTrader 5. It reads one file and draws the enforcement state on the chart: the refusals, the rule each named, the gate&#x27;s own reason string, and the record&#x27;s identity.<br/><br/>What it draws<br/><br/>refusals - every gate refusal in the record.<br/><br/>enforcement firing - the refusals that are the enforcement firing, that is, a governance rule.<br/><br/>strategy declined - a hold, a strategy that declined rather than the guard firing.<br/><br/>gate events and approvals - every gate verdict, and the orders that reached the broker.<br/><br/>chain entries - the length of the SHA-256 hash chain.<br/><br/>rules that fired - one row per governance rule, with its count.<br/><br/>reasons - one row per refusal reason, the gate&#x27;s own string, with its count.<br/><br/>chain head and seal commitment - the record&#x27;s identity.<br/><br/>record file sha256 - the terminal&#x27;s own SHA-256 of the bytes it read.<br/><br/>Look first at the refusals row and the reasons below it. That is the product: the record that the guard fired, each refusal carrying the gate&#x27;s own reason string, not a paraphrase.<br/><br/>The NOT MEASURED contract<br/><br/>A value the panel cannot compute renders the literal text NOT MEASURED. It is never a fabricated 0 that a reader would take for a measurement. A genuinely measured zero still renders 0, so the two stay distinguishable.<br/><br/>Read-only<br/><br/>The panel contains no order path. It does not call OrderSend, PositionOpen, TRADE_ACTION_DEAL or CTrade. It reads a file and draws text. It sizes no position on the account and holds no risk budget.<br/><br/>It displays the record; it does not verify it<br/><br/>The panel is MQL5 and the sealed chain is Python. MQL5 cannot reproduce the Python canonical-JSON seal or the hash links without reimplementing that exact serialisation, so the panel renders the record&#x27;s declared state. Verification is the verifier&#x27;s job, and the panel draws that line on the chart. The record file sha256 row is not the seal: it is the SHA-256 of the record file bytes, computed by the terminal&#x27;s own hash function. It is a fingerprint that binds the displayed state to the exact bytes the panel read, but it is a different object from the record&#x27;s seal commitment, and the panel labels the row NOT the seal on the chart.<br/><br/>What this panel is not<br/><br/>It is not a signal, not an Expert Advisor that trades and not a strategy. It makes no performance claim of any kind. It does not know, and does not say, where price is going. It does not prove that the record is genuine; the verifier is what proves it.<br/><br/>Evidence boundary<br/><br/>The panel was compiled with a bundled Wine and MetaEditor toolchain: 0 errors, 0 warnings, and a compiled file was produced. The panel was not attached to a chart and not run, and no Strategy Tester pass was made, so the runtime file read and the runtime render are not exercised. No live account was traded and no demo account was traded, because the panel has no order path. The terminal&#x27;s own hash computation is not exercised on the authoring host. The MT5 build is 6259, read from the terminal&#x27;s own log.<br/><br/>No performance claim is made for this panel. It reports an enforcement event, not a return.</div>
+<p class="lbl">CATEGORY / TYPE</p><div class="fbox">Exact category path to submit under:<br/>Market &gt; MetaTrader 5 &gt; Utilities &gt; Risk management<br/>Product category radio: Auxiliary utility<br/>Type: Expert Advisor<br/>Closest alternative filter: Panels<br/>The utility filter names are the published MetaTrader 5 Market utility types:<br/>Order management, Risk management, Chart management, Informers, Data export,<br/>Graphical objects, Analyzers, Panels, Games. The Type field offers only Expert<br/>Advisor, Indicator or Script; these panels are not indicators and not scripts.<br/>Confirm the filter and the Type at submit time.</div>
+<p class="lbl">PRICE</p><div class="fbox">59 USD, for unlimited use.</div>
+<p class="lbl">VERSION</p><div class="fbox">1.02</div>
+<p class="lbl">ACCOUNT TYPE</p><div class="fbox">NOT RECORDED IN THE BUNDLE - choose from the options the live form shows.</div>
+<p class="lbl">ACTIVATIONS</p><div class="fbox">Not fixed in the bundle - leave the form default.</div>
+<p class="lbl">TAGS / KEYWORDS (only if the form exposes such a field; none documented)</p><div class="fbox">risk enforcement, refusal record, audit chain, governance, risk management, MT5 panel</div>
+<div class="pb"></div>
+<h2>Preflight checklist against MODERATION_PREFLIGHT.md (summary)</h2>
+<table class="chk">
+<tr><td>PNG / JPEG format, &lt;= 2 MB</td><td><span class="pass">PASS - 1280x720 PNG, 294,868 bytes</span></td></tr>
+<tr><td>min 720 px on at least one side; max 1920x1080</td><td><span class="pass">PASS - 1280x720</span></td></tr>
+<tr><td>English text, readable</td><td><span class="pass">PASS</span></td></tr>
+<tr><td>no profit figure / currency amount / order ticket / backtest result</td><td><span class="pass">PASS</span></td></tr>
+<tr><td>not faked, not substituted</td><td><span class="pass">PASS - real MT5 chart capture; padded 1277x536 -&gt; 1280x720</span></td></tr>
+<tr><td>content matches SLOT 1</td><td><span class="pass">PASS</span></td></tr>
+<tr><td>#property link absent (IV.10)</td><td><span class="pass">PASS</span></td></tr>
+<tr><td>Version matches version.txt</td><td><span class="pass">PASS - 1.02</span></td></tr>
+<tr><td>No .mq5 source in bundle (IV.1)</td><td><span class="pass">PASS - only .ex5</span></td></tr>
+</table>
+<p class="small">MODERATION_PREFLIGHT.md is a self-check, not a moderation pass. Only the marketplace operator passes moderation. The full per-item checklist lives in dist/MODERATION_PREFLIGHT.md.</p>
+<h2>Upload files and hashes</h2>
+<table class="kv">
+<tr><td class="k">Product file</td><td>Panel_Enforcement.ex5 - 35,314 bytes - sha256 27fc328131cb92d8dc1a563ce89bf4e4cf725502782e425ebba276fefb95276a</td></tr>
+<tr><td class="k">Screenshot</td><td>screenshots/screenshot_1.png - 294,868 bytes - sha256 3eaf0b7a26307825357d4fee63a620d024a003dddc53dfd6fdab7b80a973d8d1 - PASS</td></tr>
+<tr><td class="k">Logo</td><td>assets/logo_200x200.png (also 140x140, 60x60)</td></tr>
+<tr><td class="k">Do NOT upload</td><td>the reference mockups (capture_reference_*.html) or any demo renders (position_render_*.png, levels_and_money_card.png) - a withheld bot with positive currency figures is a rule IV.3 exposure</td></tr>
+</table>
+<h2>Pending before submit</h2>
+<ul>
+<li>Seller account verification on mql5.com (user AAH20 has no Seller badge yet) - the external gate.</li>
+<li>Confirm on the live form: the short-description character limit (UNVERIFIED; main text is 223 chars) and whether the screenshot field enforces 640x480 or the 720-minimum rule.</li>
+</ul>
+<p class="small">Prepared 2026-12-19. Generated from the bundle files on disk (listing.txt, README.txt, version.txt, MODERATION_PREFLIGHT.md). No performance claim is made for any product.</p>
+<div class="pb"></div>
+<h2>Appendix - ICP attraction page (internal, illustrative)</h2>
+<p class="warn">INTERNAL STRATEGY APPENDIX - NOT PART OF THE MQL5 MARKET SUBMISSION AND NOT UPLOADED.</p>
+<p class="small">All figures on this page and the appended pages are ILLUSTRATIVE planning arithmetic from src/mql5bots/gtm (rank_icps, ATTRACTION_WEIGHTS) - not verified buyers, pricing or proceeds. Nothing here goes into a listing field, a screenshot or an upload.</p>
+<p><b>Lead-product fit:</b> Panel_Enforcement is the lead product for: ICP-04 Signal seller / EA vendor who must show refusals (score 73, tier B).</p>
+<pre> #  ICP     score tier  lead product        this    profile
+--  ------  ----- ----  ------------------  ------  ------------------------------
+1   ICP-02     82 A     Panel_Risk                  Prop-firm challenge trader (risk-capped)
+2   ICP-01     78 A     Panel_Journal               Journal-less discretionary trader
+3   ICP-04     73 B     Panel_Enforcement   LEAD    Signal seller / EA vendor who must show refusals
+4   ICP-05     70 B     Panel_Journal               Trading educator / coach / community owner
+5   ICP-03     69 B     Panel_News                  News-window-averse systematic trader
+6   ICP-07     66 B     Panel_Risk                  Small prop desk / funded-account operator
+7   ICP-08     60 B     Panel_Journal               Broker or academy distribution partner
+8   ICP-06     57 B     Panel_Journal               MT5 utility collector / panel power-user</pre>
+<p class="small">Attraction index 0-100 from six weighted factors (pain 20, reach 20, fit 15, urgency 15, price headroom 15, audience 15; tier A &gt;= 75, B &gt;= 55). The full page is dist/ICP_ATTRACTION.html (self-contained, no external links) and dist/ICP_ATTRACTION.pdf (9 pages); those 9 pages follow this appendix page in this merged PDF.</p>
+<p class="small">Page sections: measured state on disk, product ladder, attraction ranking, attraction rank robustness (declared +/-1 factor jitter, seeded draws), 8 ICP cards with triggers/channels/keywords/offers, time to parallel contracts + squads needed for a deadline, desk plan (12 squads across the 8 ICPs), growth-rate model + scenarios + one-at-a-time sensitivity. Rebuild: python3 -m mql5bots.gtm.cli page --out dist/ICP_ATTRACTION.html --pdf dist/ICP_ATTRACTION.pdf</p></body></html>

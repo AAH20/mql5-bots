@@ -1,0 +1,15 @@
+noise winners: [0.5, 0.5]
+noise losers : [0.5, 0.5]
+distinct values in the sample: {0.5}
+
+OLD (pairwise oracle) _auc([0.5,0.5],[0.5,0.5]) = None
+OLD module reference   _auc_pairwise(...)      = None
+NEW fast path          _auc(...)               = None
+
+old == new : True
+the asserted value 0.5:  old gave 0.5? False  new gave 0.5? False
+
+=> the OLD implementation ALSO returns None for a constant feature.
+=> the value never changed; the TEST's expectation (0.5) was the defect.
+
+corrected case: coin auc = 0.5  (old oracle: 0.5 )

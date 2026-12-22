@@ -1,0 +1,394 @@
+{
+  "adaptation_behaviour": {
+    "EURUSD": {
+      "blocks": 9,
+      "changed_blocks": 8,
+      "distinct_cells": 7
+    },
+    "GBPUSD": {
+      "blocks": 9,
+      "changed_blocks": 7,
+      "distinct_cells": 7
+    },
+    "USDCHF": {
+      "blocks": 9,
+      "changed_blocks": 8,
+      "distinct_cells": 6
+    }
+  },
+  "chosen": {
+    "adaptive": {
+      "EURUSD": [
+        {
+          "cell": [
+            8,
+            2,
+            480
+          ],
+          "from": 2002,
+          "to": 2004
+        },
+        {
+          "cell": [
+            8,
+            5,
+            120
+          ],
+          "from": 2005,
+          "to": 2007
+        },
+        {
+          "cell": [
+            6,
+            2,
+            120
+          ],
+          "from": 2008,
+          "to": 2010
+        },
+        {
+          "cell": [
+            8,
+            2,
+            120
+          ],
+          "from": 2011,
+          "to": 2013
+        },
+        {
+          "cell": [
+            6,
+            5,
+            120
+          ],
+          "from": 2014,
+          "to": 2016
+        },
+        {
+          "cell": [
+            8,
+            5,
+            48
+          ],
+          "from": 2017,
+          "to": 2019
+        },
+        {
+          "cell": [
+            8,
+            2,
+            48
+          ],
+          "from": 2020,
+          "to": 2022
+        },
+        {
+          "cell": [
+            6,
+            5,
+            120
+          ],
+          "from": 2023,
+          "to": 2025
+        },
+        {
+          "cell": [
+            6,
+            2,
+            120
+          ],
+          "from": 2026,
+          "to": 2026
+        }
+      ],
+      "GBPUSD": [
+        {
+          "cell": [
+            8,
+            2,
+            120
+          ],
+          "from": 2002,
+          "to": 2004
+        },
+        {
+          "cell": [
+            8,
+            2,
+            120
+          ],
+          "from": 2005,
+          "to": 2007
+        },
+        {
+          "cell": [
+            6,
+            5,
+            120
+          ],
+          "from": 2008,
+          "to": 2010
+        },
+        {
+          "cell": [
+            6,
+            2,
+            120
+          ],
+          "from": 2011,
+          "to": 2013
+        },
+        {
+          "cell": [
+            6,
+            5,
+            48
+          ],
+          "from": 2014,
+          "to": 2016
+        },
+        {
+          "cell": [
+            8,
+            2,
+            48
+          ],
+          "from": 2017,
+          "to": 2019
+        },
+        {
+          "cell": [
+            6,
+            2,
+            48
+          ],
+          "from": 2020,
+          "to": 2022
+        },
+        {
+          "cell": [
+            6,
+            2,
+            120
+          ],
+          "from": 2023,
+          "to": 2025
+        },
+        {
+          "cell": [
+            8,
+            15,
+            480
+          ],
+          "from": 2026,
+          "to": 2026
+        }
+      ],
+      "USDCHF": [
+        {
+          "cell": [
+            8,
+            2,
+            120
+          ],
+          "from": 2002,
+          "to": 2004
+        },
+        {
+          "cell": [
+            8,
+            2,
+            480
+          ],
+          "from": 2005,
+          "to": 2007
+        },
+        {
+          "cell": [
+            6,
+            5,
+            120
+          ],
+          "from": 2008,
+          "to": 2010
+        },
+        {
+          "cell": [
+            6,
+            2,
+            48
+          ],
+          "from": 2011,
+          "to": 2013
+        },
+        {
+          "cell": [
+            6,
+            2,
+            120
+          ],
+          "from": 2014,
+          "to": 2016
+        },
+        {
+          "cell": [
+            8,
+            5,
+            48
+          ],
+          "from": 2017,
+          "to": 2019
+        },
+        {
+          "cell": [
+            8,
+            2,
+            480
+          ],
+          "from": 2020,
+          "to": 2022
+        },
+        {
+          "cell": [
+            6,
+            5,
+            120
+          ],
+          "from": 2023,
+          "to": 2025
+        },
+        {
+          "cell": [
+            8,
+            2,
+            480
+          ],
+          "from": 2026,
+          "to": 2026
+        }
+      ]
+    },
+    "static": {
+      "EURUSD": [
+        8,
+        2,
+        480
+      ],
+      "GBPUSD": [
+        8,
+        2,
+        120
+      ],
+      "USDCHF": [
+        8,
+        2,
+        120
+      ]
+    }
+  },
+  "cost_bps_round_trip": 0.178,
+  "grid": {
+    "atr_mults": [
+      2,
+      5,
+      15
+    ],
+    "cells_per_instrument": 18,
+    "hold_bars": [
+      48,
+      120,
+      480
+    ],
+    "open_hours": [
+      6,
+      8
+    ]
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "note": "both policies see identical fills; the OOS window excludes the years each policy used to choose",
+  "oos_window": [
+    2002,
+    2026
+  ],
+  "policies": {
+    "adaptive": {
+      "book": {
+        "cagr_pct": 3.4392663777929044,
+        "calmar": 0.3234945025346406,
+        "max_drawdown_pct": 10.631606876919397,
+        "sharpe": 0.6846539478525834,
+        "total_return_pct": 132.88193095391696,
+        "vol_pct": 5.207784132672622,
+        "years": 25
+      },
+      "instruments": {
+        "EURUSD": {
+          "cagr_pct": 4.1501885709978925,
+          "max_drawdown_pct": 19.419883308386165,
+          "sharpe": 0.5538122775563121,
+          "total_return_pct": 176.3767560988306,
+          "vol_pct": 8.027671848597432,
+          "years": 25
+        },
+        "GBPUSD": {
+          "cagr_pct": 3.5754588037557156,
+          "max_drawdown_pct": 11.71901177130975,
+          "sharpe": 0.6088831969624994,
+          "total_return_pct": 140.6698258749107,
+          "vol_pct": 6.162777836374591,
+          "years": 25
+        },
+        "USDCHF": {
+          "cagr_pct": 2.048074606832362,
+          "max_drawdown_pct": 20.85515993182996,
+          "sharpe": 0.24712629572543227,
+          "total_return_pct": 66.00469720261542,
+          "vol_pct": 10.1096275065888,
+          "years": 25
+        }
+      }
+    },
+    "static": {
+      "book": {
+        "cagr_pct": 3.7890828821153244,
+        "calmar": 0.6711543474505103,
+        "max_drawdown_pct": 5.645620707827903,
+        "sharpe": 0.6488532543596299,
+        "total_return_pct": 153.39139335443357,
+        "vol_pct": 6.095818052169289,
+        "years": 25
+      },
+      "instruments": {
+        "EURUSD": {
+          "cagr_pct": 2.080930173235962,
+          "max_drawdown_pct": 18.26878551263399,
+          "sharpe": 0.2720802048798586,
+          "total_return_pct": 67.34605099965924,
+          "vol_pct": 8.968090276593344,
+          "years": 25
+        },
+        "GBPUSD": {
+          "cagr_pct": 4.80443021239807,
+          "max_drawdown_pct": 15.501623990856018,
+          "sharpe": 0.5763538188078435,
+          "total_return_pct": 223.21464450828032,
+          "vol_pct": 8.949745554584835,
+          "years": 25
+        },
+        "USDCHF": {
+          "cagr_pct": 3.8639143614503935,
+          "max_drawdown_pct": 17.14527225555952,
+          "sharpe": 0.4522953682447068,
+          "total_return_pct": 157.9984815865006,
+          "vol_pct": 9.435458718899982,
+          "years": 25
+        }
+      }
+    }
+  },
+  "question": "does re-selecting parameters out of sample beat freezing them?",
+  "unit": "R25",
+  "verdict": "on 2002-2026 OOS ADAPTIVE earns Sharpe 0.68 vs STATIC 0.65 (Calmar 0.32 vs 0.67, drawdown 10.63% vs 5.65%) -- re-selection does NOT add value; the frozen vector is correct",
+  "verdict_correction": "the first verdict read 're-selection adds value' on a +0.04 Sharpe move alone. Measured against the whole picture the adaptive policy gives up return (153.4% -> 132.9%), nearly doubles drawdown (5.65% -> 10.63%) and halves Calmar (0.67 -> 0.32), so the claim was false. A value-added test now requires the Sharpe gain to reach 0.10 AND Calmar to hold within 5%.",
+  "wave": "WAVE_PARAMS"
+}

@@ -1,0 +1,113 @@
+EURUSD-scale deterministic series: n=2000 seed=20261014 low=0.98831 high=1.69313
+
+audit_trail                  trades A/B=44/44
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.002606  sum_pnl=-12.863926  cost/side=0.3  total_cost=26.40000000000004
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000034  sum_pnl=0.336073  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=-0.353940  sum_pnl=-3515.400000  cost/side=12.0  total_cost=48.0
+    D FX gross       (cs=100000, spread=0.00)      ret=-0.349140  sum_pnl=-3491.400000  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=+0.336073 -> D=-3491.400000  ratio=-10388.8
+
+carry_differential           trades A/B=0/0
+    A legacy default (cs=1, spread=0.30 implicit)  ret=+0.000000  sum_pnl=0.000000  cost/side=0.3  total_cost=0.0
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000000  sum_pnl=0.000000  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=+0.000000  sum_pnl=0.000000  cost/side=12.0  total_cost=0.0
+    D FX gross       (cs=100000, spread=0.00)      ret=+0.000000  sum_pnl=0.000000  cost/side=0.0  total_cost=0.0
+
+em_basket                    trades A/B=0/0
+    A legacy default (cs=1, spread=0.30 implicit)  ret=+0.000000  sum_pnl=0.000000  cost/side=0.3  total_cost=0.0
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000000  sum_pnl=0.000000  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=+0.000000  sum_pnl=0.000000  cost/side=12.0  total_cost=0.0
+    D FX gross       (cs=100000, spread=0.00)      ret=+0.000000  sum_pnl=0.000000  cost/side=0.0  total_cost=0.0
+
+execution_almgren_chriss     trades A/B=5/5
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.000099  sum_pnl=-0.481441  cost/side=0.3  total_cost=1.01881345578
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000003  sum_pnl=0.027966  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=+0.267969  sum_pnl=2695.979286  cost/side=12.0  total_cost=32.5771992336
+    D FX gross       (cs=100000, spread=0.00)      ret=+0.271227  sum_pnl=2712.267886  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=+0.027966 -> D=+2712.267886  ratio=96985.6
+
+fade_extreme                 trades A/B=93/93
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.005575  sum_pnl=-27.850436  cost/side=0.3  total_cost=55.79999999999983
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000005  sum_pnl=0.049564  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=-0.243960  sum_pnl=-2403.600000  cost/side=12.0  total_cost=72.0
+    D FX gross       (cs=100000, spread=0.00)      ret=-0.236760  sum_pnl=-2367.600000  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=+0.049564 -> D=-2367.600000  ratio=-47768.5
+
+gold_trend                   trades A/B=5/5
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.000292  sum_pnl=-1.417764  cost/side=0.3  total_cost=2.9999999999999996
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000008  sum_pnl=0.082236  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=-0.353940  sum_pnl=-3515.400000  cost/side=12.0  total_cost=48.0
+    D FX gross       (cs=100000, spread=0.00)      ret=-0.349140  sum_pnl=-3491.400000  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=+0.082236 -> D=-3491.400000  ratio=-42455.9
+
+news_guard                   trades A/B=0/0
+    A legacy default (cs=1, spread=0.30 implicit)  ret=+0.000000  sum_pnl=0.000000  cost/side=0.3  total_cost=0.0
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000000  sum_pnl=0.000000  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=+0.000000  sum_pnl=0.000000  cost/side=12.0  total_cost=0.0
+    D FX gross       (cs=100000, spread=0.00)      ret=+0.000000  sum_pnl=0.000000  cost/side=0.0  total_cost=0.0
+
+onnx_bridge                  trades A/B=4/4
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.000245  sum_pnl=-1.251450  cost/side=0.3  total_cost=2.4
+    B legacy gross   (cs=1, spread=0.00)           ret=-0.000005  sum_pnl=-0.051450  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=-0.380550  sum_pnl=-3781.500000  cost/side=12.0  total_cost=48.0
+    D FX gross       (cs=100000, spread=0.00)      ret=-0.375750  sum_pnl=-3757.500000  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=-0.051450 -> D=-3757.500000  ratio=73032.1
+
+pairs_neutral                trades A/B=117/117
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.007060  sum_pnl=-35.502976  cost/side=0.3  total_cost=70.19999999999969
+    B legacy gross   (cs=1, spread=0.00)           ret=-0.000040  sum_pnl=-0.402976  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=-0.196893  sum_pnl=-1920.934266  cost/side=12.0  total_cost=96.0
+    D FX gross       (cs=100000, spread=0.00)      ret=-0.187293  sum_pnl=-1872.934266  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=-0.402976 -> D=-1872.934266  ratio=4647.8
+
+portfolio_governor           trades A/B=44/44
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.002606  sum_pnl=-12.863926  cost/side=0.3  total_cost=26.40000000000004
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000034  sum_pnl=0.336073  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=-0.226453  sum_pnl=-2240.525000  cost/side=12.0  total_cost=48.0
+    D FX gross       (cs=100000, spread=0.00)      ret=-0.221653  sum_pnl=-2216.525000  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=+0.336073 -> D=-2216.525000  ratio=-6595.4
+
+quote_ladder                 trades A/B=0/0
+    A legacy default (cs=1, spread=0.30 implicit)  ret=+0.000000  sum_pnl=0.000000  cost/side=0.3  total_cost=0.0
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000000  sum_pnl=0.000000  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=+0.000000  sum_pnl=0.000000  cost/side=12.0  total_cost=0.0
+    D FX gross       (cs=100000, spread=0.00)      ret=+0.000000  sum_pnl=0.000000  cost/side=0.0  total_cost=0.0
+
+risk_governor                trades A/B=44/44
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.002606  sum_pnl=-12.863926  cost/side=0.3  total_cost=26.40000000000004
+    B legacy gross   (cs=1, spread=0.00)           ret=+0.000034  sum_pnl=0.336073  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=-0.353940  sum_pnl=-3515.400000  cost/side=12.0  total_cost=48.0
+    D FX gross       (cs=100000, spread=0.00)      ret=-0.349140  sum_pnl=-3491.400000  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=+0.336073 -> D=-3491.400000  ratio=-10388.8
+
+session_break                trades A/B=40/40
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.002404  sum_pnl=-12.043711  cost/side=0.3  total_cost=24.000000000000036
+    B legacy gross   (cs=1, spread=0.00)           ret=-0.000004  sum_pnl=-0.043711  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=-0.191920  sum_pnl=-1847.196429  cost/side=12.0  total_cost=144.0
+    D FX gross       (cs=100000, spread=0.00)      ret=-0.177520  sum_pnl=-1775.196429  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=-0.043711 -> D=-1775.196429  ratio=40612.6
+
+vol_expansion                trades A/B=5/5
+    A legacy default (cs=1, spread=0.30 implicit)  ret=-0.000306  sum_pnl=-1.560091  cost/side=0.3  total_cost=2.9999999999999996
+    B legacy gross   (cs=1, spread=0.00)           ret=-0.000006  sum_pnl=-0.060091  cost/side=0.0  total_cost=0.0
+    C FX declared    (cs=100000, spread=0.00012)   ret=-0.110218  sum_pnl=-1078.178571  cost/side=12.0  total_cost=48.0
+    D FX gross       (cs=100000, spread=0.00)      ret=-0.105418  sum_pnl=-1054.178571  cost/side=0.0  total_cost=0.0
+    scale check: gross sum_pnl  B=-0.060091 -> D=-1054.178571  ratio=17543.1
+
+PURE-SCALE CHECK (a surviving FX trade == its legacy counterpart x 100000):
+  audit_trail                  legacy=44   fx=2    exact_scales=2    all_match=True
+  carry_differential           legacy=0    fx=0    exact_scales=0    all_match=True
+  em_basket                    legacy=0    fx=0    exact_scales=0    all_match=True
+  execution_almgren_chriss     legacy=5    fx=4    exact_scales=3    all_match=False
+  fade_extreme                 legacy=93   fx=3    exact_scales=3    all_match=True
+  gold_trend                   legacy=5    fx=2    exact_scales=2    all_match=True
+  news_guard                   legacy=0    fx=0    exact_scales=0    all_match=True
+  onnx_bridge                  legacy=4    fx=2    exact_scales=1    all_match=False
+  pairs_neutral                legacy=117  fx=4    exact_scales=4    all_match=True
+  portfolio_governor           legacy=44   fx=2    exact_scales=1    all_match=False
+  quote_ladder                 legacy=0    fx=0    exact_scales=0    all_match=True
+  risk_governor                legacy=44   fx=2    exact_scales=2    all_match=True
+  session_break                legacy=40   fx=6    exact_scales=6    all_match=True
+  vol_expansion                legacy=5    fx=2    exact_scales=1    all_match=False
+
+wrote out/wave_fix3/M2_run.json

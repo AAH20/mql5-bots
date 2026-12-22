@@ -1,0 +1,756 @@
+{
+  "adversity_model": {
+    "bps_denominator": "traded notional is held at the BASELINE entry price at every level, so a change in bps is a change in P&L and never a change in the denominator",
+    "entry": "buy at open + offset, sell at open - offset (worse than the model's open fill)",
+    "exit": "long sells at exit - offset, short buys at exit + offset",
+    "fractional_bar_range": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "fractional_clip": "clipped at the bar's adverse extreme, so k=1.0 is exactly 'buy the high / sell the low'; beyond k=1.0 is not a fill inside the observed bar",
+    "net_bps_definition": "fractional axis: gross_bps(level) - 0.178 (the venue spread is paid on top of the extra slippage). spread axis: gross_bps(m) with no further deduction, because m*0.089 per leg IS the spread -- both definitions agree at the origin (k=0 and m=1 both give gross_bps(k=0) - 0.178)",
+    "path_invariance": "entry side, entry time, stop level and time stop are functions of the signal bar's close, so the trade set is identical at every level; only the two fill prices move",
+    "spread_multiple": [
+      1.0,
+      2.0,
+      5.0,
+      20.0
+    ],
+    "spread_not_clipped": "the recorded bar high/low are BID-side prints, so a wider QUOTED spread legitimately fills the ask outside that band; this axis is therefore not clipped and is exactly linear in m, which is what makes its beyond-grid break-even exact"
+  },
+  "book": {
+    "fractional_bar_range": {
+      "0.0": {
+        "gross_bps": 13.552548462452808,
+        "gross_usd": 28713.96714285714,
+        "max_drawdown_pct": 1.8841190476191039,
+        "net_bps": 13.37454846245281,
+        "net_usd": 28336.83614306114,
+        "sharpe": 1.0752838873555557,
+        "total_return_pct": 153.081721403055,
+        "trades": 2835,
+        "turnover_usd": 21187134.82,
+        "usd_per_year": 1025.4988265306122,
+        "years": 28
+      },
+      "0.1": {
+        "gross_bps": 5.404348419180369,
+        "gross_usd": 11450.265857142836,
+        "max_drawdown_pct": 8.513863046315551,
+        "net_bps": 5.22634841918037,
+        "net_usd": 11073.134857346839,
+        "sharpe": 0.4186901058703122,
+        "total_return_pct": 44.065200706227394,
+        "trades": 2835,
+        "turnover_usd": 21187134.82,
+        "usd_per_year": 408.93806632652985,
+        "years": 28
+      },
+      "0.25": {
+        "gross_bps": -4.7319381108411225,
+        "gross_usd": -10025.621071428695,
+        "max_drawdown_pct": 33.69536623981251,
+        "net_bps": -4.909938110841122,
+        "net_usd": -10402.752071224695,
+        "sharpe": -0.31609761951935783,
+        "total_return_pct": -29.98671869495545,
+        "trades": 2835,
+        "turnover_usd": 21187134.82,
+        "usd_per_year": -358.05789540816767,
+        "years": 28
+      },
+      "0.5": {
+        "gross_bps": -16.769215450313983,
+        "gross_usd": -35529.16285714293,
+        "max_drawdown_pct": 71.25420719038446,
+        "net_bps": -16.94721545031398,
+        "net_usd": -35906.29385693893,
+        "sharpe": -0.8709073681636951,
+        "total_return_pct": -71.25420719038446,
+        "trades": 2835,
+        "turnover_usd": 21187134.82,
+        "usd_per_year": -1268.8986734693904,
+        "years": 28
+      },
+      "1.0": {
+        "gross_bps": -27.058307075047953,
+        "gross_usd": -57328.80000000008,
+        "max_drawdown_pct": 86.9686327660146,
+        "net_bps": -27.23630707504795,
+        "net_usd": -57705.93099979608,
+        "sharpe": -1.152294357212721,
+        "total_return_pct": -86.9686327660146,
+        "trades": 2835,
+        "turnover_usd": 21187134.82,
+        "usd_per_year": -2047.4571428571458,
+        "years": 28
+      }
+    },
+    "spread_multiple": {
+      "1.0": {
+        "gross_bps": 13.37457126200992,
+        "gross_usd": 28336.884448790177,
+        "max_drawdown_pct": 1.9380923292524388,
+        "net_bps": 13.37457126200992,
+        "net_usd": 28336.884448790177,
+        "sharpe": 1.0600633825858201,
+        "total_return_pct": 150.01437515046342,
+        "trades": 2835,
+        "turnover_usd": 21187134.82,
+        "usd_per_year": 1012.0315874567921,
+        "years": 28
+      },
+      "2.0": {
+        "gross_bps": 13.196594061567026,
+        "gross_usd": 27959.801754723198,
+        "max_drawdown_pct": 1.9920656108857737,
+        "net_bps": 13.196594061567026,
+        "net_usd": 27959.801754723198,
+        "sharpe": 1.0448679132725334,
+        "total_return_pct": 146.98283918267973,
+        "trades": 2835,
+        "turnover_usd": 21187134.82,
+        "usd_per_year": 998.5643483829714,
+        "years": 28
+      },
+      "20.0": {
+        "gross_bps": 9.99300445359471,
+        "gross_usd": 21172.313261517156,
+        "max_drawdown_pct": 2.9635846802857913,
+        "net_bps": 9.99300445359471,
+        "net_usd": 21172.313261517156,
+        "sharpe": 0.7758711949986852,
+        "total_return_pct": 98.10062234186772,
+        "trades": 2835,
+        "turnover_usd": 21187134.82,
+        "usd_per_year": 756.1540450541842,
+        "years": 28
+      },
+      "5.0": {
+        "gross_bps": 12.66266246023827,
+        "gross_usd": 26828.553672522114,
+        "max_drawdown_pct": 2.153985455785734,
+        "net_bps": 12.66266246023827,
+        "net_usd": 26828.553672522114,
+        "sharpe": 0.9994339412532326,
+        "total_return_pct": 138.09909298548905,
+        "trades": 2835,
+        "turnover_usd": 21187134.82,
+        "usd_per_year": 958.162631161504,
+        "years": 28
+      }
+    }
+  },
+  "break_even": {
+    "fractional_bar_range": {
+      "BOOK": {
+        "bracket": [
+          0.1,
+          0.25
+        ],
+        "extra_slippage_bps_per_leg": 6.687274231226405,
+        "method": "interpolated between measured grid points",
+        "value": 0.1773411703147063
+      },
+      "EURUSD": {
+        "bracket": [
+          0.5,
+          1.0
+        ],
+        "extra_slippage_bps_per_leg": 13.744036718836021,
+        "method": "interpolated between measured grid points",
+        "value": 0.9407273413215977
+      },
+      "GBPUSD": {
+        "bracket": [
+          0.25,
+          0.5
+        ],
+        "extra_slippage_bps_per_leg": 7.05060800192029,
+        "method": "interpolated between measured grid points",
+        "value": 0.29181810475435166
+      },
+      "USDCHF": {
+        "bracket": [
+          0.1,
+          0.25
+        ],
+        "extra_slippage_bps_per_leg": 5.6492250049504635,
+        "method": "interpolated between measured grid points",
+        "value": 0.13320661420806837
+      }
+    },
+    "spread_multiple": {
+      "BOOK": {
+        "axis_linearity": {
+          "slopes_bps_per_unit": [
+            -0.17797720044289456,
+            -0.17797720044291884,
+            -0.17797720044290402
+          ],
+          "spread_bps": 2.42861286636753e-14
+        },
+        "bracket": [
+          5.0,
+          20.0
+        ],
+        "method": "extrapolated from the last two measured points -- exact: the axis is measured linear to 2.4e-14 bps per unit",
+        "round_trip_cost_bps_at_breakeven": 13.554284595517567,
+        "value": 76.14766626695263
+      },
+      "EURUSD": {
+        "axis_linearity": {
+          "slopes_bps_per_unit": [
+            -0.1780264838523422,
+            -0.1780264838523955,
+            -0.17802648385236328
+          ],
+          "spread_bps": 5.3290705182007514e-14
+        },
+        "bracket": [
+          5.0,
+          20.0
+        ],
+        "method": "extrapolated from the last two measured points -- exact: the axis is measured linear to 5.3e-14 bps per unit",
+        "round_trip_cost_bps_at_breakeven": 27.661957734274655,
+        "value": 155.4042569341273
+      },
+      "GBPUSD": {
+        "axis_linearity": {
+          "slopes_bps_per_unit": [
+            -0.17795881613275455,
+            -0.17795881613273856,
+            -0.1779588161327614
+          ],
+          "spread_bps": 2.2842838731662596e-14
+        },
+        "bracket": [
+          5.0,
+          20.0
+        ],
+        "method": "extrapolated from the last two measured points -- exact: the axis is measured linear to 2.3e-14 bps per unit",
+        "round_trip_cost_bps_at_breakeven": 14.282520551201413,
+        "value": 80.23887950113154
+      },
+      "USDCHF": {
+        "axis_linearity": {
+          "slopes_bps_per_unit": [
+            -0.17797262625752985,
+            -0.17797262625755236,
+            -0.17797262625753535
+          ],
+          "spread_bps": 2.250977182427505e-14
+        },
+        "bracket": [
+          5.0,
+          20.0
+        ],
+        "method": "extrapolated from the last two measured points -- exact: the axis is measured linear to 2.3e-14 bps per unit",
+        "round_trip_cost_bps_at_breakeven": 11.478215188027374,
+        "value": 64.48435498891783
+      }
+    }
+  },
+  "caveat": "this measures FILL PRICE, not liquidity: partial fills, queue position and size-dependent impact are outside it, the k axis is a bar-geometry abstraction rather than a market-impact model, and the trade set is held fixed by construction so no second-order path change is priced. It also does not re-open the question of whether the cells are in-sample -- they are, on the whole history, exactly as R17 selected them",
+  "declared_before_run": {
+    "basis": "retail account, 0.01-0.10 lots, EURUSD/GBPUSD/USDCHF: 0.5-2.0 bps of extra slippage per leg on market and stop orders; 2.0 is the generous end",
+    "realistic_slippage_bps_per_leg": 2.0
+  },
+  "engine_reconstruction": {
+    "atr": "TR-ATR(14) over the 14 bars strictly before the signal bar",
+    "bps_per_round_trip": "sum(pnl) / sum(lots * 100000 * entry_price) * 1e4",
+    "why": "the engine module in ~/.hermes/cache/scratch/sweep_session was removed by the scratch pruner; _prep and metrics were rebuilt and validated, and tools/entry_controls.run is imported and used unmodified"
+  },
+  "instruments": {
+    "EURUSD": {
+      "cell": {
+        "atr_mult": 15.0,
+        "hold_bars": 480,
+        "open_hour": 6
+      },
+      "fill_bar_range_bps": {
+        "all_fills": {
+          "mean": 33.2885393214538,
+          "median": 20.245805925888785,
+          "n": 1122
+        },
+        "entry": {
+          "mean": 23.0858064729278,
+          "median": 18.752221827229242,
+          "n": 561
+        },
+        "exit": {
+          "mean": 43.49127216997979,
+          "median": 25.37130476923468,
+          "n": 561
+        }
+      },
+      "fractional_bar_range": {
+        "0.0": {
+          "clipped_fill_share": 0.0,
+          "gross_bps": 27.666073437672043,
+          "mean_abs_offset_bps_per_fill": 0.0,
+          "net_bps": 27.488073437672043,
+          "net_usd": 6451.912552991162,
+          "total_usd": 6493.692142857161,
+          "trades": 561,
+          "usd_per_year": 231.9175765306129,
+          "years": 28
+        },
+        "0.1": {
+          "clipped_fill_share": 0.13458110516934046,
+          "gross_bps": 22.302972572151614,
+          "mean_abs_offset_bps_per_fill": 3.0335432978048504,
+          "net_bps": 22.124972572151613,
+          "net_usd": 5193.102695848279,
+          "total_usd": 5234.882285714279,
+          "trades": 561,
+          "usd_per_year": 186.96008163265282,
+          "years": 28
+        },
+        "0.25": {
+          "clipped_fill_share": 0.29411764705882354,
+          "gross_bps": 15.553348501330811,
+          "mean_abs_offset_bps_per_fill": 6.829554601488309,
+          "net_bps": 15.37534850133081,
+          "net_usd": 3608.8525529911185,
+          "total_usd": 3650.6321428571187,
+          "trades": 561,
+          "usd_per_year": 130.37971938775425,
+          "years": 28
+        },
+        "0.5": {
+          "clipped_fill_share": 0.516042780748663,
+          "gross_bps": 7.309562693364175,
+          "mean_abs_offset_bps_per_fill": 11.520142959607556,
+          "net_bps": 7.131562693364175,
+          "net_usd": 1673.8975529911324,
+          "total_usd": 1715.6771428571324,
+          "trades": 561,
+          "usd_per_year": 61.27418367346901,
+          "years": 28
+        },
+        "1.0": {
+          "clipped_fill_share": 0.9759358288770054,
+          "gross_bps": -0.7811115452466428,
+          "mean_abs_offset_bps_per_fill": 16.17973530520515,
+          "net_bps": -0.959111545246643,
+          "net_usd": -225.11958986601263,
+          "total_usd": -183.34000000001262,
+          "trades": 561,
+          "usd_per_year": -6.547857142857594,
+          "years": 28
+        }
+      },
+      "gross_bps_at_zero": 27.666073437672043,
+      "k0_identity": {
+        "abs_diff_usd": 0.0,
+        "gross_usd_engine": 6493.692142857161,
+        "gross_usd_repriced_at_k0": 6493.692142857161
+      },
+      "net_bps_at_zero": 27.488073437672043,
+      "spread_multiple": {
+        "1.0": {
+          "gross_bps": 27.48804695381964,
+          "mean_abs_offset_bps_per_fill": 0.08900000000001498,
+          "net_bps": 27.48804695381964,
+          "net_usd": 6451.906336786154,
+          "outside_bar_share": 0.035650623885918005,
+          "total_usd": 6451.906336786154,
+          "trades": 561,
+          "usd_per_year": 230.4252263137912,
+          "years": 28
+        },
+        "2.0": {
+          "gross_bps": 27.3100204699673,
+          "mean_abs_offset_bps_per_fill": 0.17799999999999241,
+          "net_bps": 27.3100204699673,
+          "net_usd": 6410.12053071516,
+          "outside_bar_share": 0.040106951871657755,
+          "total_usd": 6410.12053071516,
+          "trades": 561,
+          "usd_per_year": 228.93287609697,
+          "years": 28
+        },
+        "20.0": {
+          "gross_bps": 24.105543760624663,
+          "mean_abs_offset_bps_per_fill": 1.780000000000002,
+          "net_bps": 24.105543760624663,
+          "net_usd": 5657.976021437156,
+          "outside_bar_share": 0.1408199643493761,
+          "total_usd": 5657.976021437156,
+          "trades": 561,
+          "usd_per_year": 202.07057219418417,
+          "years": 28
+        },
+        "5.0": {
+          "gross_bps": 26.775941018410112,
+          "mean_abs_offset_bps_per_fill": 0.44500000000001966,
+          "net_bps": 26.775941018410112,
+          "net_usd": 6284.76311250214,
+          "outside_bar_share": 0.058823529411764705,
+          "total_usd": 6284.76311250214,
+          "trades": 561,
+          "usd_per_year": 224.455825446505,
+          "years": 28
+        }
+      },
+      "trades": 561
+    },
+    "GBPUSD": {
+      "cell": {
+        "atr_mult": 15.0,
+        "hold_bars": 480,
+        "open_hour": 8
+      },
+      "fill_bar_range_bps": {
+        "all_fills": {
+          "mean": 35.685330369527684,
+          "median": 21.600066461742568,
+          "n": 1086
+        },
+        "entry": {
+          "mean": 24.911781811906053,
+          "median": 18.031587865971577,
+          "n": 543
+        },
+        "exit": {
+          "mean": 46.458878927149314,
+          "median": 31.120662209488064,
+          "n": 543
+        }
+      },
+      "fractional_bar_range": {
+        "0.0": {
+          "clipped_fill_share": 0.0,
+          "gross_bps": 14.279216003840581,
+          "mean_abs_offset_bps_per_fill": 0.0,
+          "net_bps": 14.101216003840584,
+          "net_usd": 3012.072110336586,
+          "total_usd": 3050.0935714285856,
+          "trades": 543,
+          "usd_per_year": 108.93191326530663,
+          "years": 28
+        },
+        "0.1": {
+          "clipped_fill_share": 0.15653775322283608,
+          "gross_bps": 8.625819118482239,
+          "mean_abs_offset_bps_per_fill": 3.1280281574779756,
+          "net_bps": 8.44781911848224,
+          "net_usd": 1804.4855389080117,
+          "total_usd": 1842.5070000000117,
+          "trades": 543,
+          "usd_per_year": 65.80382142857185,
+          "years": 28
+        },
+        "0.25": {
+          "clipped_fill_share": 0.31031307550644566,
+          "gross_bps": 1.6891877905937704,
+          "mean_abs_offset_bps_per_fill": 6.993730126229251,
+          "net_bps": 1.5111877905937705,
+          "net_usd": 322.7953246222835,
+          "total_usd": 360.81678571428347,
+          "trades": 543,
+          "usd_per_year": 12.886313775510123,
+          "years": 28
+        },
+        "0.5": {
+          "clipped_fill_share": 0.5220994475138122,
+          "gross_bps": -7.345103693147573,
+          "mean_abs_offset_bps_per_fill": 12.030840743895329,
+          "net_bps": -7.523103693147573,
+          "net_usd": -1606.9628896634374,
+          "total_usd": -1568.9414285714374,
+          "trades": 543,
+          "usd_per_year": -56.033622448979905,
+          "years": 28
+        },
+        "1.0": {
+          "clipped_fill_share": 0.9732965009208103,
+          "gross_bps": -16.351869237629494,
+          "mean_abs_offset_bps_per_fill": 17.093126164295303,
+          "net_bps": -16.529869237629494,
+          "net_usd": -3530.841461092007,
+          "total_usd": -3492.8200000000074,
+          "trades": 543,
+          "usd_per_year": -124.7435714285717,
+          "years": 28
+        }
+      },
+      "gross_bps_at_zero": 14.279216003840581,
+      "k0_identity": {
+        "abs_diff_usd": 0.0,
+        "gross_usd_engine": 3050.0935714285856,
+        "gross_usd_repriced_at_k0": 3050.0935714285856
+      },
+      "net_bps_at_zero": 14.10121600384058,
+      "spread_multiple": {
+        "1.0": {
+          "gross_bps": 14.10125718770783,
+          "mean_abs_offset_bps_per_fill": 0.0890000000000021,
+          "net_bps": 14.10125718770783,
+          "net_usd": 3012.0809073635864,
+          "outside_bar_share": 0.03683241252302026,
+          "total_usd": 3012.0809073635864,
+          "trades": 543,
+          "usd_per_year": 107.57431812012808,
+          "years": 28
+        },
+        "2.0": {
+          "gross_bps": 13.923298371575076,
+          "mean_abs_offset_bps_per_fill": 0.17799999999999616,
+          "net_bps": 13.923298371575076,
+          "net_usd": 2974.068243298587,
+          "outside_bar_share": 0.0423572744014733,
+          "total_usd": 2974.068243298587,
+          "trades": 543,
+          "usd_per_year": 106.21672297494953,
+          "years": 28
+        },
+        "20.0": {
+          "gross_bps": 10.720039681185439,
+          "mean_abs_offset_bps_per_fill": 1.7800000000000051,
+          "net_bps": 10.720039681185439,
+          "net_usd": 2289.840290128585,
+          "outside_bar_share": 0.13443830570902393,
+          "total_usd": 2289.840290128585,
+          "trades": 543,
+          "usd_per_year": 81.78001036173518,
+          "years": 28
+        },
+        "5.0": {
+          "gross_bps": 13.38942192317686,
+          "mean_abs_offset_bps_per_fill": 0.44499999999998036,
+          "net_bps": 13.38942192317686,
+          "net_usd": 2860.030251103599,
+          "outside_bar_share": 0.06445672191528545,
+          "total_usd": 2860.030251103599,
+          "trades": 543,
+          "usd_per_year": 102.14393753941424,
+          "years": 28
+        }
+      },
+      "trades": 543
+    },
+    "USDCHF": {
+      "cell": {
+        "atr_mult": 2.0,
+        "hold_bars": 480,
+        "open_hour": 8
+      },
+      "fill_bar_range_bps": {
+        "all_fills": {
+          "mean": 44.214091223726214,
+          "median": 26.078005583981415,
+          "n": 3462
+        },
+        "entry": {
+          "mean": 33.42069042113065,
+          "median": 21.557837408521163,
+          "n": 1731
+        },
+        "exit": {
+          "mean": 55.00749202632177,
+          "median": 33.63120976265818,
+          "n": 1731
+        }
+      },
+      "fractional_bar_range": {
+        "0.0": {
+          "clipped_fill_share": 0.0,
+          "gross_bps": 11.476450009900928,
+          "mean_abs_offset_bps_per_fill": 0.0,
+          "net_bps": 11.298450009900929,
+          "net_usd": 18872.851479733392,
+          "total_usd": 19170.18142857139,
+          "trades": 1731,
+          "usd_per_year": 684.6493367346926,
+          "years": 28
+        },
+        "0.1": {
+          "clipped_fill_share": 0.13778162911611785,
+          "gross_bps": 2.617872948070821,
+          "mean_abs_offset_bps_per_fill": 4.099171733161419,
+          "net_bps": 2.4398729480708212,
+          "net_usd": 4075.5466225905475,
+          "total_usd": 4372.876571428547,
+          "trades": 1731,
+          "usd_per_year": 156.17416326530525,
+          "years": 28
+        },
+        "0.25": {
+          "clipped_fill_share": 0.31860196418255343,
+          "gross_bps": -8.403453704427793,
+          "mean_abs_offset_bps_per_fill": 9.200515732706258,
+          "net_bps": -8.581453704427794,
+          "net_usd": -14334.399948838098,
+          "total_usd": -14037.070000000098,
+          "trades": 1731,
+          "usd_per_year": -501.3239285714321,
+          "years": 28
+        },
+        "0.5": {
+          "clipped_fill_share": 0.5566146735990757,
+          "gross_bps": -21.35778777258075,
+          "mean_abs_offset_bps_per_fill": 15.188316960020215,
+          "net_bps": -21.53578777258075,
+          "net_usd": -35973.228520266624,
+          "total_usd": -35675.898571428625,
+          "trades": 1731,
+          "usd_per_year": -1274.1392346938794,
+          "years": 28
+        },
+        "1.0": {
+          "clipped_fill_share": 0.9818024263431543,
+          "gross_bps": -32.11977117449213,
+          "mean_abs_offset_bps_per_fill": 20.209986784626196,
+          "net_bps": -32.29777117449213,
+          "net_usd": -53949.969948838065,
+          "total_usd": -53652.640000000065,
+          "trades": 1731,
+          "usd_per_year": -1916.1657142857166,
+          "years": 28
+        }
+      },
+      "gross_bps_at_zero": 11.476450009900928,
+      "k0_identity": {
+        "abs_diff_usd": 0.0,
+        "gross_usd_engine": 19170.18142857139,
+        "gross_usd_repriced_at_k0": 19170.18142857139
+      },
+      "net_bps_at_zero": 11.298450009900927,
+      "spread_multiple": {
+        "1.0": {
+          "gross_bps": 11.29847738364342,
+          "mean_abs_offset_bps_per_fill": 0.08899999999999686,
+          "net_bps": 11.29847738364342,
+          "net_usd": 18872.897204640438,
+          "outside_bar_share": 0.016753321779318313,
+          "total_usd": 18872.897204640438,
+          "trades": 1731,
+          "usd_per_year": 674.0320430228728,
+          "years": 28
+        },
+        "2.0": {
+          "gross_bps": 11.12050475738589,
+          "mean_abs_offset_bps_per_fill": 0.17800000000000146,
+          "net_bps": 11.12050475738589,
+          "net_usd": 18575.61298070945,
+          "outside_bar_share": 0.022819179664933565,
+          "total_usd": 18575.61298070945,
+          "trades": 1731,
+          "usd_per_year": 663.4147493110519,
+          "years": 28
+        },
+        "20.0": {
+          "gross_bps": 7.916997484750202,
+          "mean_abs_offset_bps_per_fill": 1.7799999999999885,
+          "net_bps": 7.916997484750202,
+          "net_usd": 13224.496949951417,
+          "outside_bar_share": 0.11525129982668977,
+          "total_usd": 13224.496949951417,
+          "trades": 1731,
+          "usd_per_year": 472.3034624982649,
+          "years": 28
+        },
+        "5.0": {
+          "gross_bps": 10.586586878613232,
+          "mean_abs_offset_bps_per_fill": 0.445000000000005,
+          "net_bps": 10.586586878613232,
+          "net_usd": 17683.760308916375,
+          "outside_bar_share": 0.036395147313691506,
+          "total_usd": 17683.760308916375,
+          "trades": 1731,
+          "usd_per_year": 631.5628681755849,
+          "years": 28
+        }
+      },
+      "trades": 1731
+    }
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "question": "how much of the book's edge survives when it does not get the bar's open?",
+  "reproduction_check": {
+    "EURUSD": {
+      "abs_diff_bps": 0.0,
+      "cell": {
+        "atr_mult": 15.0,
+        "hold_bars": 480,
+        "open_hour": 6
+      },
+      "gross_bps_measured_at_k0": 27.666073437672043,
+      "gross_bps_recorded": 27.666073437672043,
+      "reproduced": true,
+      "t_stat_measured": 3.706615719790087,
+      "t_stat_recorded": 3.7066157197900895,
+      "t_stat_reproduced": true,
+      "trades_measured": 561,
+      "trades_recorded": 561
+    },
+    "GBPUSD": {
+      "abs_diff_bps": 0.0,
+      "cell": {
+        "atr_mult": 15.0,
+        "hold_bars": 480,
+        "open_hour": 8
+      },
+      "gross_bps_measured_at_k0": 14.279216003840581,
+      "gross_bps_recorded": 14.279216003840581,
+      "reproduced": true,
+      "t_stat_measured": 1.8326588473142582,
+      "t_stat_recorded": 1.8326588473142578,
+      "t_stat_reproduced": true,
+      "trades_measured": 543,
+      "trades_recorded": 543
+    },
+    "USDCHF": {
+      "abs_diff_bps": 0.0,
+      "cell": {
+        "atr_mult": 2.0,
+        "hold_bars": 480,
+        "open_hour": 8
+      },
+      "gross_bps_measured_at_k0": 11.476450009900928,
+      "gross_bps_recorded": 11.476450009900928,
+      "reproduced": true,
+      "t_stat_measured": 3.718734943448354,
+      "t_stat_recorded": 3.7187349434483497,
+      "t_stat_reproduced": true,
+      "trades_measured": 1731,
+      "trades_recorded": 1731
+    },
+    "passed": true,
+    "r15_eurusd_crosscheck": {
+      "gross_usd_measured": 6493.692142857161,
+      "gross_usd_recorded": 6493.692142857161,
+      "t_stat_measured": 3.706615719790087,
+      "t_stat_recorded": 3.7066157197900895,
+      "turnover_measured": 2347167.97,
+      "turnover_recorded": 2347167.97
+    }
+  },
+  "robustness": {
+    "bar_range_test_verdict": "FRAGILE",
+    "book_breakeven_extra_slippage_bps_per_leg": 6.687274231226405,
+    "book_breakeven_fractional_bar_range": 0.1773411703147063,
+    "book_breakeven_round_trip_cost_bps": 13.554284595517567,
+    "book_breakeven_spread_multiple": 76.14766626695263,
+    "declared_realistic_slippage_bps_per_leg": 2.0,
+    "instruments_net_dead_at_k0.1": [],
+    "instruments_net_positive_at_k1": [],
+    "mean_fill_bar_range_bps": 40.418552683689306,
+    "median_fill_bar_range_bps": 23.748319104922885,
+    "survives_full_bar_range": false,
+    "survives_realistic_slippage": true
+  },
+  "unit": "R27",
+  "venue": {
+    "cost_bps_round_trip": 0.178,
+    "spread_bps_per_leg": 0.089
+  },
+  "verdict": "The book's net edge crosses zero at 0.177x of bar range, which is 6.69 bps of extra slippage per leg. Its fill bars span 23.7 bps at the median and 40.4 bps at the mean (entry bars 29.7, exit bars 51.1 -- stops only trigger on bars that travel, so the exit leg is structurally the wider half of the cost), so a full bar-range miss costs roughly two bars per round trip against a gross edge of 13.55 bps: the edge is well under one bar's range, and that is the whole result. It does NOT survive a full bar-range miss (net at k=1.0: -27.24 bps), so BY THE BAR-RANGE TEST the book is FRAGILE. Measured in the units a desk pays, the break-even is 6.69 bps per leg against the 2.0 bps band declared before the run: the edge survives realistic slippage. Both statements are true and they answer different questions -- the strategy cannot absorb a bar-range-scale miss, but it does not need to. On the spread axis the book dies only at 76.1 x the venue's one-leg quote (13.55 bps round trip), so quoted spread is not the binding constraint; where the fill lands inside its bar is. Per instrument: EURUSD 0.941x (13.74 bps/leg); GBPUSD 0.292x (7.05 bps/leg); USDCHF 0.133x (5.65 bps/leg).",
+  "wave": "WAVE_PARAMS"
+}

@@ -1,0 +1,192 @@
+{
+  "break_even_note": "the pre-registered candidate's gross edge is 27.6661 bps per round trip, so it breaks even at a quoted round-trip spread of 27.6661 bps -- roughly 310 points on EURUSD",
+  "break_even_spread_bps_for_the_candidate": 27.666073437672043,
+  "candidate_at_venue_cost": {
+    "break_even_round_trip_bps": 27.666073437672043,
+    "gross_bps_per_round_trip": 27.666073437672043,
+    "note": "the book is profitable at every quoted spread observed on this venue, and remains so up to a round trip 20x the widest tick seen",
+    "rows": [
+      {
+        "cost_label": "venue_median",
+        "net_usd": 6493.692142857162,
+        "positive": true,
+        "round_trip_cost_bps": 0.0
+      },
+      {
+        "cost_label": "venue_max",
+        "net_usd": 6472.798061503236,
+        "positive": true,
+        "round_trip_cost_bps": 0.08901826209705227
+      },
+      {
+        "cost_label": "20x_venue_max",
+        "net_usd": 6075.810515778629,
+        "positive": true,
+        "round_trip_cost_bps": 1.7803652419410454
+      },
+      {
+        "cost_label": "equity_overlay",
+        "net_usd": -3920.6921400328383,
+        "positive": false,
+        "round_trip_cost_bps": 44.37
+      }
+    ],
+    "turnover_usd": 2347167.97
+  },
+  "caveats": [
+    "SNAPSHOT: minutes of one evening, not a distribution across news, rollover, session opens or the Sunday open",
+    "QUOTED spread, not executed cost: slippage and commission are additional",
+    "a zero spread is the demo server quoting both sides equal, which it does for most of these ticks",
+    "the tick cache holds only recent ticks; there is no historical tick archive here"
+  ],
+  "not_measured_rule": "None where a symbol has no tick cache; never 0",
+  "per_symbol": {
+    "AUDUSD": {
+      "mid": 0.69949,
+      "point_histogram": {
+        "0.0": 402,
+        "1.0": 959,
+        "2.0": 687
+      },
+      "spread_bps_max": 0.2891008962130674,
+      "spread_bps_median": 0.14297049803866654,
+      "spread_points_max": 2.000000000002,
+      "spread_points_median": 1.0000000000065512,
+      "ticks": 2048,
+      "window_minutes": 7168.483333333334,
+      "window_utc": [
+        "2026-10-15T21:29:32+00:00",
+        "2026-10-20T20:58:01+00:00"
+      ]
+    },
+    "EURUSD": {
+      "mid": 1.12356,
+      "point_histogram": {
+        "0.0": 307,
+        "1.0": 241
+      },
+      "spread_bps_max": 0.08901826209705227,
+      "spread_bps_median": 0.0,
+      "spread_points_max": 1.0000000000065512,
+      "spread_points_median": 0.0,
+      "ticks": 548,
+      "window_minutes": 6.9,
+      "window_utc": [
+        "2026-10-20T20:51:07+00:00",
+        "2026-10-20T20:58:01+00:00"
+      ]
+    },
+    "GBPJPY": {
+      "mid": 211.60000000000002,
+      "point_histogram": {
+        "4.0": 24,
+        "5.0": 55,
+        "6.0": 146,
+        "7.0": 624,
+        "8.0": 775,
+        "9.0": 336,
+        "10.0": 53,
+        "11.0": 19
+      },
+      "spread_bps_max": 0.6161210440871009,
+      "spread_bps_median": 0.3780611135794721,
+      "spread_points_max": 13.00000000000523,
+      "spread_points_median": 7.999999999981355,
+      "ticks": 2048,
+      "window_minutes": 627.3,
+      "window_utc": [
+        "2026-10-20T10:30:43+00:00",
+        "2026-10-20T20:58:01+00:00"
+      ]
+    },
+    "GBPUSD": {
+      "mid": 1.335045,
+      "point_histogram": {
+        "0.0": 1196,
+        "1.0": 840,
+        "2.0": 12
+      },
+      "spread_bps_max": 0.14982058984464372,
+      "spread_bps_median": 0.0,
+      "spread_points_max": 2.0000000000131024,
+      "spread_points_median": 0.0,
+      "ticks": 2048,
+      "window_minutes": 644.05,
+      "window_utc": [
+        "2026-10-20T10:13:58+00:00",
+        "2026-10-20T20:58:01+00:00"
+      ]
+    },
+    "NZDUSD": {
+      "mid": 0.56841,
+      "point_histogram": {
+        "0.0": 747,
+        "1.0": 1291,
+        "2.0": 10
+      },
+      "spread_bps_max": 0.35620781163766546,
+      "spread_bps_median": 0.1758628269941436,
+      "spread_points_max": 2.000000000002,
+      "spread_points_median": 0.9999999999954489,
+      "ticks": 2048,
+      "window_minutes": 7208.45,
+      "window_utc": [
+        "2026-10-15T20:49:34+00:00",
+        "2026-10-20T20:58:01+00:00"
+      ]
+    },
+    "US500": {
+      "mid": 7704.45,
+      "point_histogram": {
+        "30.0": 253,
+        "50.0": 1252
+      },
+      "spread_bps_max": 0.6499203847528677,
+      "spread_bps_median": 0.6489755920279838,
+      "spread_points_max": 50.0,
+      "spread_points_median": 50.0,
+      "ticks": 1505,
+      "window_minutes": 676.5,
+      "window_utc": [
+        "2026-10-20T09:41:30+00:00",
+        "2026-10-20T20:58:00+00:00"
+      ]
+    },
+    "XAUUSD": {
+      "mid": 4124.8475,
+      "point_histogram": {
+        "22.0": 116,
+        "24.0": 86,
+        "25.0": 111,
+        "26.0": 131,
+        "27.0": 223,
+        "28.0": 93,
+        "29.0": 110,
+        "30.0": 126
+      },
+      "spread_bps_max": 1.3319400433248174,
+      "spread_bps_median": 0.7033773025035857,
+      "spread_points_max": 55.00000000001819,
+      "spread_points_median": 28.999999999996362,
+      "ticks": 2048,
+      "window_minutes": 632.1,
+      "window_utc": [
+        "2026-10-20T10:25:56+00:00",
+        "2026-10-20T20:58:02+00:00"
+      ]
+    }
+  },
+  "purpose": "the VENUE's own quoted bid/ask spread, measured from the terminal tick cache",
+  "replaces": {
+    "overlay_bps_per_change": 22.185,
+    "overlay_provenance": "dccsignals.costs_impl.SpreadImpactModel at $1M notional on a US-equity corpus; largest term is a 10 bps one-day delay convention, floor is a 2 bps equity min-spread",
+    "overlay_round_trip_bps": 44.37
+  },
+  "source": {
+    "dir": "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/ticks",
+    "label": "FETCHED -- parsed from the terminal's own tick file",
+    "record_layout": "60-byte records from offset 432: int64 time | double bid | double ask | ..."
+  },
+  "unit": "R8",
+  "wave": "WAVE_PARAMS"
+}

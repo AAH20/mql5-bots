@@ -1,0 +1,54 @@
+{
+ "wave": "WAVE_PORTFOLIO",
+ "unit": "P5 triangular arbitrage search",
+ "question": "What parameters would make arbitrage tradeable on this feed?",
+ "answer": "There is no arbitrage here at any parameter value. The relation GBPJPY = GBPUSD * USDJPY holds to a median residual of -0.167 bps against a 44.37 bps round-trip cost -- 265x inside the cost -- and the only minutes that exceed the cost are midnight boundary artefacts, not gaps.",
+ "method": "373,016 aligned M1 bars in 2024 across GBPUSD, USDJPY and GBPJPY from the same served history; residual = (GBPJPY - GBPUSD*USDJPY) / implied, in bps. No assumption, no model: the three series are read from the same feed and compared bar for bar.",
+ "residual_distribution_bps": {
+  "median": -0.167,
+  "mean": -0.309,
+  "sd": 1.081,
+  "p5": -1.28,
+  "p95": 0.288,
+  "min": -170.493,
+  "max": 133.639
+ },
+ "exceedance": {
+  "gt_5_bps": {
+   "bars": 2360,
+   "share_pct": 0.6327
+  },
+  "gt_10_bps": {
+   "bars": 126,
+   "share_pct": 0.0338
+  },
+  "gt_22_185": {
+   "bars": 42,
+   "share_pct": 0.0113
+  },
+  "gt_44_37": {
+   "bars": 23,
+   "share_pct": 0.0062
+  }
+ },
+ "the_23": {
+  "time_of_day": "ALL 23 are stamped 00:00:00 exactly",
+  "verdict": "session-boundary artefacts, NOT tradable gaps. At midnight one series carries the new day's open while another still carries the previous close, which manufactures a residual of 50-170 bps. It is the same defect class as the day-aggregate record found in parse_hcc_m1 (docs/WAVE_PARSER_INTEGRITY.md), and it is unexecutable: the trigger is a timestamp mismatch between series, not a price difference you could have bought.",
+  "capturable_total_bps": 1872.8,
+  "per_bar_mean_bps": 0.005
+ },
+ "the_parameter_answer": {
+  "condition": "capture requires |residual| > cost_per_round_trip + slippage + latency cost",
+  "cost": "44.37 bps per round trip (two position changes x 22.185 measured), or 10 bps at the kindest published rate",
+  "observed": "median residual 0.167 bps; the whole year's residual averages 0.0050 bps per bar",
+  "shortfall": "roughly 8,900x at the measured cost and 2,000x at the published rate",
+  "conclusion": "no threshold, window, pairing or sizing parameter makes this tradeable. The quantity being searched for is absent from the data, not merely hard to find."
+ },
+ "why_structurally_absent": "A single venue publishes ONE price per symbol, and its engine enforces the triangular relation internally -- the bid/ask spread IS the arbitrage rent, already taken by the broker. Retail arbitrage needs either multiple venues quoting independently or a stale feed, and this host has one MetaQuotes-Demo feed and no second source.",
+ "not_measured": [
+  "cross-venue arbitrage: no second venue or independent price source exists on this host",
+  "latency arbitrage: requires a measured latency figure and a stale-quote model; neither exists, and Model=1 (bar) data cannot represent a quote that went stale within a bar",
+  "other triangles (EURUSD x USDJPY vs EURJPY) would need EURJPY history, which the tester grid does not hold -- the same test on another triangle is a re-run, not a new hypothesis"
+ ],
+ "conclusion": "Arbitrage is not a parameter problem on this data. The residual is four orders of magnitude below the cost at the median, and the apparent exceptions are timestamp artefacts at midnight."
+}

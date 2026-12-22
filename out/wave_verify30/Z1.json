@@ -1,0 +1,244 @@
+{
+  "unit": "Z1",
+  "wave": "WAVE_VERIFY30",
+  "title": "the verification instrument against the 30-year evidence corpus",
+  "python": "/usr/bin/python3 (3.9.6)",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "owns": [
+    "tests/test_verification_30y.py",
+    "tools/verification_report.py",
+    "out/wave_verify30/Z1.json"
+  ],
+  "verdict": "FIXED — the instrument now consumes the 30-year corpus, and all three mandated traps are caught by tests that were written first and run RED as assertion failures.",
+
+  "gap_measured": {
+    "claim": "tools/verification_report.py contained NO reference to wave_30y before this unit; nothing pointed the instrument at the 30-year evidence.",
+    "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && grep -n wave_30y tools/verification_report.py; echo exit=$?",
+    "result": "no output, exit=1 (no match)"
+  },
+  "gap_measured_2": {
+    "claim": "src/mql5bots/system/ contained no occurrence of 'horizon' (the product's chassis could not express a long horizon).",
+    "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && grep -rn horizon src/mql5bots/system/; echo exit=$?",
+    "result": "no output, exit=1 (no match)"
+  },
+  "corpus_measured": {
+    "claim": "the 30-year evidence exists on this host: the per-bot record plus 166 archived per-year MT5 reports.",
+    "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && ls out/wave_30y/reports/*.htm | wc -l && ls -la out/wave_30y/Y1.json",
+    "result": "166 reports; Y1.json present (83449 bytes, 2585 lines)"
+  },
+
+  "tdd": {
+    "iron_law": "test first; run RED as an ASSERTION failure (a ModuleNotFoundError is not a RED), then implement",
+    "red": {
+      "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_verification_30y.py -ra -p no:randomly",
+      "summary": "19 failed, 4 passed in 0.99s",
+      "failure_types": "17x AssertionError; 0 ImportError; 0 ModuleNotFoundError; 0 KeyError; 0 ResourceWarning",
+      "scaffold_note": "the new API surface (constants + function signatures + CLI flags) was added as empty stubs BEFORE the run, exactly so the RED could not be an import error — per the brief",
+      "exact_assertions": [
+        ">       assert \"Apex_QuoteLadder\" in book[\"bots\"], \"the record must carry the empty-book bot\"\nE       AssertionError: the record must carry the empty-book bot\nE       assert 'Apex_QuoteLadder' in {}",
+        ">       assert \"Apex_GoldTrend\" in book[\"bots\"]\nE       AssertionError: assert 'Apex_GoldTrend' in {}",
+        ">       assert run[\"label\"] == \"PRICE-ONLY\"\nE       AssertionError: assert None == 'PRICE-ONLY'",
+        ">       assert \"1-minute OHLC\" in text\nE       AssertionError: assert '1-minute OHLC' in ''"
+      ]
+    },
+    "green": {
+      "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_verification_30y.py -ra -p no:randomly",
+      "result": "23 passed in 3.83s, exit=0"
+    },
+    "no_weakening": "the test file was NOT relaxed to reach green; the implementation was extended instead. Every assertion that failed at RED is the same assertion that passes at GREEN."
+  },
+
+  "traps": {
+    "trap_1_none_is_not_zero": {
+      "claim": "Apex_QuoteLadder opened 0 trades in all 28 measured years. Its book is an EMPTY BOOK: net is None (NOT MEASURED), never 0.0.",
+      "tests": [
+        "test_a_zero_trade_book_is_not_measured_never_zero",
+        "test_a_zero_written_into_the_record_is_still_refused",
+        "test_a_zero_trade_report_in_the_corpus_is_not_a_0_00_result"
+      ],
+      "evidence": {
+        "quote_ladder_net": null,
+        "quote_ladder_net_measured": false,
+        "quote_ladder_trades": 0,
+        "quote_ladder_measured_year_count": 28,
+        "quote_ladder_not_measured_reason": "NOT MEASURED (the EA opened 0 trades in every measured year)",
+        "all_28_per_year_nets": "None (never 0.0)",
+        "corpus_side": "28 QuoteLadder reports declare 0 trades; reports_net is None, and None reconciles only against None"
+      },
+      "defect_catcher": "the record was MUTATED so its own summary carried net_profit_sum_over_measured_years = 0.0 with performance = 'MEASURED'; the instrument still reports net = None and net_measured = False, because 0 trades is an empty book however the producer spells it.",
+      "command": "/usr/bin/python3 -m pytest tests/test_verification_30y.py -k zero -ra -p no:randomly"
+    },
+
+    "trap_2_missing_years": {
+      "claim": "Apex_GoldTrend's 1999-2003 are MISSING (XAUUSD history begins 2004). The summary's denominator is the 23 MEASURED years, never the 28-year calendar span.",
+      "tests": [
+        "test_missing_years_are_missing_not_losses",
+        "test_the_summary_divides_by_measured_years_not_the_calendar_span",
+        "test_a_missing_year_is_never_counted_as_a_losing_year",
+        "test_the_gold_missing_years_are_zero_trade_reports_not_measured_years"
+      ],
+      "evidence": {
+        "missing_years": [1999, 2000, 2001, 2002, 2003],
+        "measured_years": "2004..2026 (23)",
+        "positive_year_ratio": "11/23",
+        "negative_years": 12,
+        "positive_plus_negative": 23,
+        "asserted_wrong_denominator": "11/28 must NOT appear in the rendered report; 11/28 is asserted absent",
+        "missing_years_absent_from_per_year": "the 5 MISSING years have no per-year row at all — not a 0.0 row"
+      },
+      "corpus_side": "out/wave_30y/reports/ carries 5 gold reports for 1999-2003 with 0 declared trades (bars=0). They are recorded as zero_trade_report_years, NOT counted into the 23 measured years."
+    },
+
+    "trap_3_price_only_label": {
+      "claim": "the DCC long-horizon run carries labelling.variant = 'PRICE-ONLY'. Anything reporting it must carry that label; presenting it as filing-driven is a fabrication.",
+      "tests": [
+        "test_the_dcc_run_carries_its_price_only_label",
+        "test_the_dcc_run_is_never_presented_as_filing_driven",
+        "test_an_unlabelled_dcc_run_is_refused",
+        "test_the_real_dcc_record_carries_the_label"
+      ],
+      "evidence": {
+        "real_record": "/Users/ahmedhassan/knowledge/dcc-phase-signals/out/wave_30y/Y2.json",
+        "label": "PRICE-ONLY",
+        "price_only": true,
+        "cluster_count": 8,
+        "common_window_years": 30.69,
+        "filing_driven_variant": "NOT MEASURED -- does not exist in the codebase; not zero",
+        "refusal": "a record with no labelling.variant raises ValueError ('...a price-only run presented as filing-driven is a fabrication'); the instrument REFUSES to report an unlabelled run",
+        "rendered_line": "THIS RUN IS PRICE-ONLY. Presenting it as filing-driven would be a fabrication."
+      },
+      "all_8_ir_at_measured_cost_22_185bps": {
+        "C1_demand_site": -0.6905,
+        "C2_design_engineering": -0.7848,
+        "C3_supply_procurement": -0.5442,
+        "C4_build_commission": -0.8078,
+        "C5_onboard_operate": -0.648,
+        "C6_capacity_maintain": -0.9479,
+        "C7_incident_optimize": -0.8541,
+        "C8_refresh_decommission": -0.669
+      },
+      "note": "all 8 information ratios are negative at the measured cost; the label is not decoration — it bounds what the run can be said to measure."
+    }
+  },
+
+  "long_horizon_summary_measured": {
+    "command": "/usr/bin/python3 tools/verification_report.py --long-horizon out/wave_30y/Y1.json",
+    "feed": "MT5 Strategy Tester Model=1 (1-minute OHLC, bar-modelled) -- NOT a tick feed",
+    "bots": [
+      {"bot_id": "Apex_ExecutionAC", "symbol": "EURUSD", "measured_years": 28, "positive_years": 12, "ratio": "12/28", "net_usd": 1459.98, "trades": 3386},
+      {"bot_id": "Apex_FadeExtreme", "symbol": "EURUSD", "measured_years": 28, "positive_years": 5, "ratio": "5/28", "net_usd": -14235.04, "trades": 11721},
+      {"bot_id": "Apex_GoldTrend", "symbol": "XAUUSD", "measured_years": 23, "positive_years": 11, "ratio": "11/23", "net_usd": 2011.35, "trades": 2767, "missing_years": [1999, 2000, 2001, 2002, 2003]},
+      {"bot_id": "Apex_QuoteLadder", "symbol": "EURUSD", "measured_years": 28, "positive_years": 0, "ratio": "0/28", "net_usd": null, "trades": 0},
+      {"bot_id": "Apex_SessionBreak", "symbol": "EURUSD", "measured_years": 28, "positive_years": 7, "ratio": "7/28", "net_usd": -6204.83, "trades": 5922},
+      {"bot_id": "Apex_VolExpansion", "symbol": "GBPJPY", "measured_years": 28, "positive_years": 14, "ratio": "14/28", "net_usd": 1418.37, "trades": 433}
+    ]
+  },
+
+  "reports_corpus_reconciliation": {
+    "claim": "the archived .htm corpus under out/wave_30y/reports/ is now read by the instrument and cross-checked against the record, bot by bot.",
+    "command": "/usr/bin/python3 tools/verification_report.py --long-horizon out/wave_30y/Y1.json --reconcile",
+    "rows": [
+      {"bot_id": "Apex_ExecutionAC", "reports_in_corpus": 27, "reports_present": 27, "zero_trade_report_years": 0, "years_without_report": [2024], "record_net": 1459.98, "reports_net": 1974.57, "reconciled": false},
+      {"bot_id": "Apex_FadeExtreme", "reports_in_corpus": 28, "reports_present": 28, "zero_trade_report_years": 0, "years_without_report": [], "record_net": -14235.04, "reports_net": -14235.04, "reconciled": true},
+      {"bot_id": "Apex_GoldTrend", "reports_in_corpus": 28, "reports_present": 23, "zero_trade_report_years": 5, "years_without_report": [], "record_net": 2011.35, "reports_net": 2011.35, "reconciled": true},
+      {"bot_id": "Apex_QuoteLadder", "reports_in_corpus": 28, "reports_present": 0, "zero_trade_report_years": 28, "years_without_report": [], "record_net": null, "reports_net": null, "reconciled": true},
+      {"bot_id": "Apex_SessionBreak", "reports_in_corpus": 27, "reports_present": 27, "zero_trade_report_years": 0, "years_without_report": [2024], "record_net": -6204.83, "reports_net": -5955.37, "reconciled": false},
+      {"bot_id": "Apex_VolExpansion", "reports_in_corpus": 28, "reports_present": 28, "zero_trade_report_years": 0, "years_without_report": [], "record_net": 1418.37, "reports_net": 1418.37, "reconciled": true}
+    ],
+    "all_reconciled": false,
+    "honest_findings": [
+      "the corpus is 166 reports, not 168: Apex_SessionBreak and Apex_ExecutionAC each have NO 2024 report in out/wave_30y/reports/. The record still measures 2024 for both; the instrument reports that year as years_without_report = [2024] and refuses to present the corpus sum as the record's net. The gaps (-249.46 and +514.59) are exactly the record's 2024 per-year figures.",
+      "Apex_GoldTrend's 5 zero-trade gold reports (1999-2003) are recorded as zero_trade_report_years and are NOT counted into the 23 measured years.",
+      "Apex_QuoteLadder: the corpus's 0-trade reports give reports_net = None, and None reconciles only against None — a fabricated 0.00 is never accepted."
+    ]
+  },
+
+  "existing_reports_glob_mechanism": {
+    "claim": "the mechanism that already existed (reports_glob) now consumes the 30-year corpus bot-by-bot; Trade carries the bot id it came from.",
+    "command": "/usr/bin/python3 -m pytest tests/test_verification_30y.py -k existing_reports -ra -p no:randomly",
+    "evidence": {
+      "source": "mt5_reports",
+      "Apex_FadeExtreme_trades": 11721,
+      "Apex_FadeExtreme_reported_net": -14235.04,
+      "Apex_FadeExtreme_realised_net": -14268.22,
+      "Apex_FadeExtreme_carried_net": 33.18
+    }
+  },
+
+  "suite": {
+    "brief_expected": "2248 passed / 0 failed, must stay green",
+    "measured_with_this_unit": {
+      "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest -ra -p no:randomly   (run as a BACKGROUND process, log read afterwards)",
+      "result": "13 failed, 2243 passed, 6 skipped, 1 xfailed, 32 errors in 96.52s"
+    },
+    "measured_without_this_unit": {
+      "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest --ignore=tests/test_verification_30y.py -p no:randomly",
+      "result": "13 failed, 2220 passed, 6 skipped, 1 xfailed, 32 errors in 93.29s"
+    },
+    "isolated": {
+      "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_f1_fade_extreme.py tests/test_fix2_fade_extreme.py tests/test_fix3_fade_extreme.py -p no:randomly",
+      "result": "13 failed, 28 passed, 32 errors — the SAME 13 failures and 32 errors, with tests/test_verification_30y.py not even collected"
+    },
+    "delta": "this unit contributes +23 passed and ZERO new failures (2243 - 2220 = 23, exactly the new test count).",
+    "root_cause_of_the_pre_existing_red": "NOT this unit. The 13 failures + 32 errors are all fixture-dependent: they require archived Strategy Tester reports at ~/.hermes/cache/scratch/g1_reports/Apex_FadeExtreme_*.htm (src/mql5bots/respec/g1_fade_extreme.py:82, FIXED_GLOB). That directory does NOT exist on this host — it is in the scratch dir, which prunes entries idle for 24h. The failure is FileNotFoundError on an absolute path OUTSIDE the repo.",
+    "proof_it_is_not_mine": [
+      "grep -c verification_report tests/test_f1_fade_extreme.py tests/test_fix2_fade_extreme.py tests/test_fix3_fade_extreme.py -> 0, 0, 0 (those tests never import the module this unit touched)",
+      "ls ~/.hermes/cache/scratch/g1_reports -> No such file or directory",
+      "the identical 13/32 appears with and without this unit's test file",
+      "this repo has no .git directory, so no baseline checkout is possible; independence was demonstrated by the with/without and isolated runs above"
+    ],
+    "honest_statement": "The suite is NOT green at 0 failed on this host today, and it was NOT made red by this unit. The pre-existing red is an environment condition (pruned scratch fixtures) shared with the other units in this wave."
+  },
+
+  "regression_check": {
+    "claim": "the pre-existing instrument test file still passes after the Trade.bot field and the new section were added.",
+    "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_system_b_verification.py -ra -p no:randomly",
+    "result": "24 passed in 0.54s"
+  },
+
+  "what_the_instrument_now_verifies": [
+    "the 30-year per-bot book (out/wave_30y/Y1.json): measured years, MISSING years, net, trade counts, positive-year ratio",
+    "the 166 archived per-year .htm reports (out/wave_30y/reports/): read bot-by-bot, reconciled against the record, with a year that has no report reported as MISSING rather than summed as zero",
+    "the DCC long-horizon run (out/wave_30y/Y2.json) WITH its PRICE-ONLY label and its 8 clusters' information ratios at the measured cost",
+    "an empty book (0 trades) as NOT MEASURED, never as 0.00",
+    "the feed every 30-year number was measured on (1-minute OHLC, bar-modelled — NOT a tick feed)"
+  ],
+
+  "what_it_still_cannot": [
+    "it does not run the MT5 Strategy Tester, fetch market data, or place a trade — it reads archived evidence only",
+    "it cannot fill the two missing 2024 reports (SessionBreak, ExecutionAC); it can only report them MISSING",
+    "it cannot produce the DCC filing-driven variant: that variant does not exist in the codebase, and the instrument keeps it NOT MEASURED",
+    "it does not certify any bot: the 14 stay withheld, and no bot in the long-horizon book is presented as listable"
+  ],
+
+  "no_performance_claim": "This unit wires evidence into the verification instrument. It makes NO claim that any bot is profitable or listable; the 14 stay withheld.",
+
+  "artifacts": {
+    "created": ["tests/test_verification_30y.py", "out/wave_verify30/Z1.json"],
+    "modified": ["tools/verification_report.py"],
+    "tools_verification_report_additions": [
+      "Trade.bot (report-sourced trades carry their bot id)",
+      "WAVE_30Y_RECORD, WAVE_30Y_REPORTS_GLOB, LONG_HORIZON_FEED, NOT_MEASURED_STATUSES, MISSING",
+      "load_long_horizon(record_path)",
+      "long_horizon_summary(book)",
+      "reconcile_long_horizon(book, glob_pattern=None)",
+      "dcc_long_horizon(record_path)",
+      "render_long_horizon(book, summary=None)",
+      "render_dcc_run(run)",
+      "CLI: --long-horizon Y1.json [--reconcile] [--json], --dcc Y2.json [--json]"
+    ]
+  },
+
+  "commands": [
+    "grep -n wave_30y tools/verification_report.py",
+    "grep -rn horizon src/mql5bots/system/",
+    "ls out/wave_30y/reports/*.htm | wc -l",
+    "/usr/bin/python3 -m pytest tests/test_verification_30y.py -ra -p no:randomly",
+    "/usr/bin/python3 tools/verification_report.py --long-horizon out/wave_30y/Y1.json",
+    "/usr/bin/python3 tools/verification_report.py --long-horizon out/wave_30y/Y1.json --reconcile",
+    "/usr/bin/python3 tools/verification_report.py --dcc ~/knowledge/dcc-phase-signals/out/wave_30y/Y2.json",
+    "/usr/bin/python3 -m pytest tests/test_system_b_verification.py -ra -p no:randomly",
+    "/usr/bin/python3 -m pytest --ignore=tests/test_verification_30y.py -p no:randomly   (background, log read)",
+    "/usr/bin/python3 -m pytest tests/test_f1_fade_extreme.py tests/test_fix2_fade_extreme.py tests/test_fix3_fade_extreme.py -p no:randomly"
+  ]
+}

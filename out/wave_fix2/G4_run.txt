@@ -1,0 +1,90 @@
+====================================================================================================
+G4 — Apex_SessionBreak: the close that never closed (WAVE_FIX2)
+====================================================================================================
+DEVIATION: spec = M15 (UNAVAILABLE here). Every number below is EURUSD H1.
+
+----------------------------------------------------------------------------------------------------
+1. THE DEFECT, REPRODUCED FROM THE ARCHIVED REPORTS (no Wine, nothing on trust)
+----------------------------------------------------------------------------------------------------
+  reports read ......................... 6  (multi_year_sessionbreak)
+  entries .............................. 21
+    of which carry a STOP .............. 15
+    of which carry NO STOP ............. 6   <- an ENTRY-side position with no stop
+  exits: stop 15 | time stop 0 | end of test 6   (trades 21)
+  P1 every stop-less OPEN is an 'in' deal ... 6/6
+  P2 it is the TIME STOP of a still-open position ... 6/6 match exactly at the InpHoldBars-1 hour mark
+  P3 the account is HEDGING (two opposite positions open at once) ... 6 witnesses
+  P4 time-stop exits == 0 ... True
+     2019 order 3   hedged sell order 2   : due 2019-01-02 20:00:00 == fired 2019-01-02 20:00:00  [MATCH]
+     2020 order 3   hedged sell order 2   : due 2020-01-02 17:00:00 == fired 2020-01-02 17:00:00  [MATCH]
+     2021 order 3   hedged buy order 2   : due 2021-01-04 17:00:00 == fired 2021-01-04 17:00:00  [MATCH]
+     2022 order 19  hedged sell order 18  : due 2022-01-14 17:00:00 == fired 2022-01-14 17:00:00  [MATCH]
+     2023 order 5   hedged sell order 4   : due 2023-01-05 21:00:00 == fired 2023-01-05 21:00:00  [MATCH]
+     2024 order 3   hedged sell order 2   : due 2024-01-02 18:00:00 == fired 2024-01-02 18:00:00  [MATCH]
+  realised net -221.12 | reported net +575.52 (the difference IS the boundary carry)
+  entries in [8,16): 13 — of which 13 LOST
+  entries OUTSIDE that window: 8 — of which 6 are the carried legs
+     2019  20:00  buy   -114.07 USD  CARRIED to the boundary
+     2020  17:00  buy   +876.53 USD  CARRIED to the boundary
+     2021  17:00  sell  +648.69 USD  CARRIED to the boundary
+     2022  17:00  buy   -539.00 USD  CARRIED to the boundary
+     2023  21:00  buy   +378.47 USD  CARRIED to the boundary
+     2024  18:00  buy   -453.98 USD  CARRIED to the boundary
+  => the 'out-of-session winners' are not a session edge: they are the mis-executed
+     CLOSE's own positions. The close path has no session gate, so a position created
+     by it can never have passed the EA's entry filter.
+
+----------------------------------------------------------------------------------------------------
+2. THE LABELLED PYTHON PORT — validated on the BUG side before anything is read off it
+----------------------------------------------------------------------------------------------------
+  port = PYTHON over the real H1 bars resampled from the terminal's own M1 .hcc.
+  It is NOT a tester run (no spread/swap/commission; it acts at each H1 open).
+  STRUCTURAL check vs the archived real-tick reports: 5/6 years reproduce the entry
+  TIMES and the deal COUNTS exactly.
+     2019  archive in/out 2/2 net  -136.54 | port trades 2   net  -122.06 | times MATCH
+     2020  archive in/out 2/2 net  +860.37 | port trades 2   net  +815.90 | times MATCH
+     2021  archive in/out 2/2 net  +633.92 | port trades 2   net  +619.62 | times MATCH
+     2022  archive in/out 10/10 net  -628.32 | port trades 4   net  +400.58 | times differ
+     2023  archive in/out 3/3 net  +333.59 | port trades 3   net  +341.40 | times MATCH
+     2024  archive in/out 2/2 net  -487.50 | port trades 2   net  -499.58 | times MATCH
+  port (buggy) census: {'trades': 15, 'entries': 9, 'mis_executed_closes': 6, 'stop_exits': 9, 'time_stop_exits': 0, 'boundary_carried': 6, 'time_stop_net': 0, 'stop_net': -204.6132142857169, 'carried_net': 1760.4799999999987, 'realised_net': -204.6132142857169, 'reported_net': 1555.8667857142818}
+  ATR proxy check vs the EA's OWN stops: port/implied mean ratio 1.455 over 15 stops
+     worst: signal 2022-01-07 14:00:00 spike 2022-01-07 00:00:00 range 0.00746 vs median 0.00072 (10.4x) -> port ATR 0.001224 vs implied 0.000720
+
+----------------------------------------------------------------------------------------------------
+3. THE FIXED BOT — the compiled fixed .ex5 (tester) and the port's fixed mode
+----------------------------------------------------------------------------------------------------
+  TESTER (compiled fixed .ex5, same window/config as the baseline):
+     2019  trades 229   stop 136   TIME STOP 93    carried 0    net   -134.20
+     2020  trades 227   stop 113   TIME STOP 114   carried 0    net   +126.07
+     2021  trades 246   stop 139   TIME STOP 107   carried 0    net   -208.04
+     2022  trades 221   stop 135   TIME STOP 86    carried 0    net   -391.09
+     2023  trades 237   stop 147   TIME STOP 90    carried 0    net   +259.12
+     2024  trades 241   stop 148   TIME STOP 93    carried 0    net   -372.40
+     census: {'trades': 1401, 'stop_exits': 818, 'time_stop_exits': 583, 'boundary_carried': 0, 'time_stop_net': 8880.410000000009, 'stop_net': -9600.950000000013, 'carried_net': 0, 'realised_net': -720.5400000000001, 'reported_net': -720.5400000000001, 'time_stop_exit_comment': ['Apex_SessionBreak']}
+  BASELINE on the SAME window/config:
+     2019  trades 2     stop 1     TIME STOP 0     carried 1    net   -136.54
+     2020  trades 2     stop 1     TIME STOP 0     carried 1    net   +860.37
+     2021  trades 2     stop 1     TIME STOP 0     carried 1    net   +633.92
+     2022  trades 10    stop 9     TIME STOP 0     carried 1    net   -628.32
+     2023  trades 3     stop 2     TIME STOP 0     carried 1    net   +333.59
+     2024  trades 2     stop 1     TIME STOP 0     carried 1    net   -487.50
+     census: {'trades': 21, 'stop_exits': 15, 'time_stop_exits': 0, 'boundary_carried': 6, 'time_stop_net': 0, 'stop_net': -221.12, 'carried_net': 796.6400000000001, 'realised_net': -221.12, 'reported_net': 575.5200000000004, 'time_stop_exit_comment': []}
+  PORT (fixed): {'trades': 1405, 'entries': 1405, 'mis_executed_closes': 0, 'stop_exits': 614, 'time_stop_exits': 791, 'boundary_carried': 0, 'time_stop_net': 10031.800000000016, 'stop_net': -10053.835714285697, 'carried_net': 0, 'realised_net': -22.035714285682644, 'reported_net': -22.035714285682644}
+  PORT (fixed) yearly: {2019: {'realised': -207.32, 'carried': 0.0, 'n': 230, 'time_stops': 125}, 2020: {'realised': 145.73, 'carried': 0.0, 'n': 228, 'time_stops': 139}, 2021: {'realised': -155.98, 'carried': 0.0, 'n': 247, 'time_stops': 142}, 2022: {'realised': -228.16, 'carried': 0.0, 'n': 221, 'time_stops': 125}, 2023: {'realised': 490.22, 'carried': 0.0, 'n': 237, 'time_stops': 126}, 2024: {'realised': -66.54, 'carried': 0.0, 'n': 242, 'time_stops': 134}}
+
+----------------------------------------------------------------------------------------------------
+4. RECORD (derived, never declared)
+----------------------------------------------------------------------------------------------------
+  FIXED instrument : tester: the compiled fixed .ex5, real ticks, SAME window and config as the baseline
+  baseline source  : fresh baseline grid: the UNMODIFIED .ex5 on the SAME window and config
+  baseline TEST 2023-01-01..2024-12-31: trades=5 realised=-78.40 reported=-153.91 gate=False
+  fixed    TEST 2023-01-01..2024-12-31: trades=478 realised=-113.28 reported=-113.28 gate=False
+  fixed    DEV  2019-01-01..2022-12-31: trades=923 realised=-607.26 gate=False
+  the gate tests IMPROVEMENT, on the REALISED book: TEST -113.28 (fixed) vs -78.40 (unmodified)
+  dev  = Result(total_return=-0.060726, sharpe=None, gate_passed=False)
+  test = Result(total_return=-0.011327999999999998, sharpe=None, gate_passed=False)
+  VERDICT: still-losing
+
+record written: /Users/ahmedhassan/knowledge/mql5-bots/out/wave_fix2/G4.json
+verdict=still-losing

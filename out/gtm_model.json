@@ -1,0 +1,827 @@
+{
+  "generated_at": "2026-12-22T12:04:56Z",
+  "illustrative": true,
+  "disclaimer": "ILLUSTRATIVE planning model \u2014 NOT verified buyers, pricing, demand or signed contracts; ranges are assumptions to be replaced by measured data.",
+  "icp_count": 8,
+  "icp_ids": [
+    "ICP-01",
+    "ICP-02",
+    "ICP-03",
+    "ICP-04",
+    "ICP-05",
+    "ICP-06",
+    "ICP-07",
+    "ICP-08"
+  ],
+  "attraction_weights": {
+    "pain": 20,
+    "reach": 20,
+    "fit": 15,
+    "urgency": 15,
+    "price_headroom": 15,
+    "audience": 15
+  },
+  "attraction_ranking": [
+    {
+      "icp_id": "ICP-02",
+      "name": "Prop-firm challenge trader (risk-capped)",
+      "score": 82,
+      "tier": "A",
+      "breakdown": {
+        "pain": 20.0,
+        "reach": 16.0,
+        "fit": 13.5,
+        "urgency": 12.0,
+        "price_headroom": 13.5,
+        "audience": 7.5
+      },
+      "top_product": "Panel_Risk"
+    },
+    {
+      "icp_id": "ICP-01",
+      "name": "Journal-less discretionary trader",
+      "score": 78,
+      "tier": "A",
+      "breakdown": {
+        "pain": 18.0,
+        "reach": 16.0,
+        "fit": 13.5,
+        "urgency": 9.0,
+        "price_headroom": 13.5,
+        "audience": 7.5
+      },
+      "top_product": "Panel_Journal"
+    },
+    {
+      "icp_id": "ICP-04",
+      "name": "Signal seller / EA vendor who must show refusals",
+      "score": 73,
+      "tier": "B",
+      "breakdown": {
+        "pain": 16.0,
+        "reach": 12.0,
+        "fit": 12.0,
+        "urgency": 9.0,
+        "price_headroom": 12.0,
+        "audience": 12.0
+      },
+      "top_product": "Panel_Enforcement"
+    },
+    {
+      "icp_id": "ICP-05",
+      "name": "Trading educator / coach / community owner",
+      "score": 70,
+      "tier": "B",
+      "breakdown": {
+        "pain": 14.0,
+        "reach": 10.0,
+        "fit": 12.0,
+        "urgency": 7.5,
+        "price_headroom": 12.0,
+        "audience": 15.0
+      },
+      "top_product": "Panel_Journal"
+    },
+    {
+      "icp_id": "ICP-03",
+      "name": "News-window-averse systematic trader",
+      "score": 69,
+      "tier": "B",
+      "breakdown": {
+        "pain": 16.0,
+        "reach": 14.0,
+        "fit": 12.0,
+        "urgency": 9.0,
+        "price_headroom": 10.5,
+        "audience": 7.5
+      },
+      "top_product": "Panel_News"
+    },
+    {
+      "icp_id": "ICP-07",
+      "name": "Small prop desk / funded-account operator",
+      "score": 66,
+      "tier": "B",
+      "breakdown": {
+        "pain": 16.0,
+        "reach": 10.0,
+        "fit": 10.5,
+        "urgency": 9.0,
+        "price_headroom": 10.5,
+        "audience": 10.5
+      },
+      "top_product": "Panel_Risk"
+    },
+    {
+      "icp_id": "ICP-08",
+      "name": "Broker or academy distribution partner",
+      "score": 60,
+      "tier": "B",
+      "breakdown": {
+        "pain": 12.0,
+        "reach": 8.0,
+        "fit": 9.0,
+        "urgency": 6.0,
+        "price_headroom": 12.0,
+        "audience": 13.5
+      },
+      "top_product": "Panel_Journal"
+    },
+    {
+      "icp_id": "ICP-06",
+      "name": "MT5 utility collector / panel power-user",
+      "score": 57,
+      "tier": "B",
+      "breakdown": {
+        "pain": 10.0,
+        "reach": 14.0,
+        "fit": 10.5,
+        "urgency": 6.0,
+        "price_headroom": 12.0,
+        "audience": 4.5
+      },
+      "top_product": "Panel_Journal"
+    }
+  ],
+  "products": [
+    {
+      "id": "Panel_Journal",
+      "name": "MT5 Read Only Trade Journal Panel",
+      "price_usd": 39,
+      "category": "Market > MetaTrader 5 > Utilities > Analyzers",
+      "job": "Trade journal over the account's own closed deals: four pages of eight rows"
+    },
+    {
+      "id": "Panel_Risk",
+      "name": "MT5 Read Only Risk Panel with Live Loss",
+      "price_usd": 49,
+      "category": "Market > MetaTrader 5 > Utilities > Risk management",
+      "job": "Six risk rows: risk amount, position size, exposure, margin estimate, money at stop, live unrealised result named LOSS when it is a loss"
+    },
+    {
+      "id": "Panel_Enforcement",
+      "name": "MT5 Read Only Enforcement Record Panel",
+      "price_usd": 59,
+      "category": "Market > MetaTrader 5 > Utilities > Risk management",
+      "job": "Draws a sealed enforcement record: refusals, the rule each names, the gate's own reason string and the record identity"
+    },
+    {
+      "id": "Panel_News",
+      "name": "MT5 Read Only News Blackout Panel",
+      "price_usd": 79,
+      "category": "Market > MetaTrader 5 > Utilities > Informers",
+      "job": "News-window state from the terminal's economic calendar: blackout, when it lifts and which currencies hold it"
+    }
+  ],
+  "parallel_contracts_example_n": 12,
+  "pipeline_example": [
+    {
+      "parallel_per_squad": 1,
+      "active_slots": 12,
+      "cycles": 13,
+      "days": 189,
+      "months": 6.2,
+      "days_saved_vs_1x": 0
+    },
+    {
+      "parallel_per_squad": 2,
+      "active_slots": 24,
+      "cycles": 7,
+      "days": 105,
+      "months": 3.4,
+      "days_saved_vs_1x": 84
+    },
+    {
+      "parallel_per_squad": 3,
+      "active_slots": 36,
+      "cycles": 5,
+      "days": 77,
+      "months": 2.5,
+      "days_saved_vs_1x": 112
+    }
+  ],
+  "capacity_example": [
+    {
+      "squads": 3,
+      "n": 1,
+      "parallel_per_squad": 2.0,
+      "months": 1.6,
+      "days": 49,
+      "cycles": 3
+    },
+    {
+      "squads": 3,
+      "n": 2,
+      "parallel_per_squad": 2.0,
+      "months": 2.5,
+      "days": 77,
+      "cycles": 5
+    },
+    {
+      "squads": 3,
+      "n": 4,
+      "parallel_per_squad": 2.0,
+      "months": 4.4,
+      "days": 133,
+      "cycles": 9
+    },
+    {
+      "squads": 3,
+      "n": 8,
+      "parallel_per_squad": 2.0,
+      "months": 8.0,
+      "days": 245,
+      "cycles": 17
+    },
+    {
+      "squads": 3,
+      "n": 12,
+      "parallel_per_squad": 2.0,
+      "months": 11.7,
+      "days": 357,
+      "cycles": 25
+    },
+    {
+      "squads": 6,
+      "n": 1,
+      "parallel_per_squad": 2.0,
+      "months": 1.1,
+      "days": 35,
+      "cycles": 2
+    },
+    {
+      "squads": 6,
+      "n": 2,
+      "parallel_per_squad": 2.0,
+      "months": 1.6,
+      "days": 49,
+      "cycles": 3
+    },
+    {
+      "squads": 6,
+      "n": 4,
+      "parallel_per_squad": 2.0,
+      "months": 2.5,
+      "days": 77,
+      "cycles": 5
+    },
+    {
+      "squads": 6,
+      "n": 8,
+      "parallel_per_squad": 2.0,
+      "months": 4.4,
+      "days": 133,
+      "cycles": 9
+    },
+    {
+      "squads": 6,
+      "n": 12,
+      "parallel_per_squad": 2.0,
+      "months": 6.2,
+      "days": 189,
+      "cycles": 13
+    },
+    {
+      "squads": 12,
+      "n": 1,
+      "parallel_per_squad": 2.0,
+      "months": 0.7,
+      "days": 21,
+      "cycles": 1
+    },
+    {
+      "squads": 12,
+      "n": 2,
+      "parallel_per_squad": 2.0,
+      "months": 1.1,
+      "days": 35,
+      "cycles": 2
+    },
+    {
+      "squads": 12,
+      "n": 4,
+      "parallel_per_squad": 2.0,
+      "months": 1.6,
+      "days": 49,
+      "cycles": 3
+    },
+    {
+      "squads": 12,
+      "n": 8,
+      "parallel_per_squad": 2.0,
+      "months": 2.5,
+      "days": 77,
+      "cycles": 5
+    },
+    {
+      "squads": 12,
+      "n": 12,
+      "parallel_per_squad": 2.0,
+      "months": 3.4,
+      "days": 105,
+      "cycles": 7
+    }
+  ],
+  "growth_example": {
+    "illustrative": true,
+    "disclaimer": "Illustrative planning model \u2014 NOT verified buyers, pricing or proceeds.",
+    "assumptions": {
+      "new_buyers_month": 8.0,
+      "new_buyers_growth_monthly": 0.03,
+      "panels_per_buyer": 1.25,
+      "avg_price_usd": 56.5,
+      "commission_rate": 0.2,
+      "months": 36
+    },
+    "buyers_end": 506.21,
+    "units_end": 632.76,
+    "net_proceeds_end_usd": 28600.73,
+    "net_month_last_usd": 1271.87,
+    "monthly_growth_last": 0.03,
+    "cagr_annual": 0.4258,
+    "milestones": {
+      "first_sale_month": 1,
+      "net_1k_usd_month": 28,
+      "net_5k_usd_month": null,
+      "net_10k_usd_month": null
+    }
+  },
+  "attraction_robustness": {
+    "illustrative": true,
+    "assumption": "declared uncertainty band: each 0-10 factor score is shifted by an independent integer in [-1, +1] (clipped to 0..10) per draw; these are planning scores, not measured data",
+    "draws": 2000,
+    "jitter": 1,
+    "seed": 42,
+    "rows": [
+      {
+        "icp_id": "ICP-02",
+        "base_rank": 1,
+        "rank_p10": 1,
+        "rank_median": 1,
+        "rank_p90": 2,
+        "rank_min": 1,
+        "rank_max": 4,
+        "prob_top1": 0.796,
+        "prob_top3": 1.0,
+        "score_p10": 78,
+        "score_median": 82,
+        "score_p90": 86
+      },
+      {
+        "icp_id": "ICP-01",
+        "base_rank": 2,
+        "rank_p10": 1,
+        "rank_median": 2,
+        "rank_p90": 3,
+        "rank_min": 1,
+        "rank_max": 6,
+        "prob_top1": 0.185,
+        "prob_top3": 0.962,
+        "score_p10": 73,
+        "score_median": 78,
+        "score_p90": 82
+      },
+      {
+        "icp_id": "ICP-04",
+        "base_rank": 3,
+        "rank_p10": 2,
+        "rank_median": 3,
+        "rank_p90": 5,
+        "rank_min": 1,
+        "rank_max": 7,
+        "prob_top1": 0.018,
+        "prob_top3": 0.635,
+        "score_p10": 69,
+        "score_median": 73,
+        "score_p90": 78
+      },
+      {
+        "icp_id": "ICP-05",
+        "base_rank": 4,
+        "rank_p10": 3,
+        "rank_median": 4,
+        "rank_p90": 6,
+        "rank_min": 2,
+        "rank_max": 7,
+        "prob_top1": 0.0,
+        "prob_top3": 0.212,
+        "score_p10": 66,
+        "score_median": 70,
+        "score_p90": 74
+      },
+      {
+        "icp_id": "ICP-03",
+        "base_rank": 5,
+        "rank_p10": 3,
+        "rank_median": 5,
+        "rank_p90": 6,
+        "rank_min": 1,
+        "rank_max": 8,
+        "prob_top1": 0.001,
+        "prob_top3": 0.151,
+        "score_p10": 64,
+        "score_median": 69,
+        "score_p90": 74
+      },
+      {
+        "icp_id": "ICP-07",
+        "base_rank": 6,
+        "rank_p10": 4,
+        "rank_median": 6,
+        "rank_p90": 7,
+        "rank_min": 1,
+        "rank_max": 8,
+        "prob_top1": 0.001,
+        "prob_top3": 0.039,
+        "score_p10": 62,
+        "score_median": 66,
+        "score_p90": 71
+      },
+      {
+        "icp_id": "ICP-08",
+        "base_rank": 7,
+        "rank_p10": 6,
+        "rank_median": 7,
+        "rank_p90": 8,
+        "rank_min": 4,
+        "rank_max": 8,
+        "prob_top1": 0.0,
+        "prob_top3": 0.0,
+        "score_p10": 56,
+        "score_median": 60,
+        "score_p90": 65
+      },
+      {
+        "icp_id": "ICP-06",
+        "base_rank": 8,
+        "rank_p10": 7,
+        "rank_median": 8,
+        "rank_p90": 8,
+        "rank_min": 5,
+        "rank_max": 8,
+        "prob_top1": 0.0,
+        "prob_top3": 0.0,
+        "score_p10": 52,
+        "score_median": 57,
+        "score_p90": 62
+      }
+    ],
+    "most_likely_top1": "ICP-02"
+  },
+  "capacity_plan": {
+    "illustrative": true,
+    "parallel_per_squad": 2.0,
+    "squads_available": 12,
+    "rows": [
+      {
+        "months": 3,
+        "target_n": 12,
+        "cycles_available": 6,
+        "squads_required": 13,
+        "feasible": false,
+        "squads_shortfall": 1
+      },
+      {
+        "months": 3,
+        "target_n": 25,
+        "cycles_available": 6,
+        "squads_required": 27,
+        "feasible": false,
+        "squads_shortfall": 15
+      },
+      {
+        "months": 3,
+        "target_n": 50,
+        "cycles_available": 6,
+        "squads_required": 53,
+        "feasible": false,
+        "squads_shortfall": 41
+      },
+      {
+        "months": 6,
+        "target_n": 12,
+        "cycles_available": 12,
+        "squads_required": 7,
+        "feasible": true,
+        "squads_shortfall": 0
+      },
+      {
+        "months": 6,
+        "target_n": 25,
+        "cycles_available": 12,
+        "squads_required": 14,
+        "feasible": false,
+        "squads_shortfall": 2
+      },
+      {
+        "months": 6,
+        "target_n": 50,
+        "cycles_available": 12,
+        "squads_required": 27,
+        "feasible": false,
+        "squads_shortfall": 15
+      },
+      {
+        "months": 9,
+        "target_n": 12,
+        "cycles_available": 19,
+        "squads_required": 4,
+        "feasible": true,
+        "squads_shortfall": 0
+      },
+      {
+        "months": 9,
+        "target_n": 25,
+        "cycles_available": 19,
+        "squads_required": 9,
+        "feasible": true,
+        "squads_shortfall": 0
+      },
+      {
+        "months": 9,
+        "target_n": 50,
+        "cycles_available": 19,
+        "squads_required": 17,
+        "feasible": false,
+        "squads_shortfall": 5
+      },
+      {
+        "months": 12,
+        "target_n": 12,
+        "cycles_available": 25,
+        "squads_required": 3,
+        "feasible": true,
+        "squads_shortfall": 0
+      },
+      {
+        "months": 12,
+        "target_n": 25,
+        "cycles_available": 25,
+        "squads_required": 7,
+        "feasible": true,
+        "squads_shortfall": 0
+      },
+      {
+        "months": 12,
+        "target_n": 50,
+        "cycles_available": 25,
+        "squads_required": 13,
+        "feasible": false,
+        "squads_shortfall": 1
+      }
+    ],
+    "note": "squads_required is None where no full cycle fits or capacity is zero; the model is the deterministic expectation of pipeline.time_to_contracts"
+  },
+  "growth_scenarios": {
+    "illustrative": true,
+    "definitions": "declared before the run: conservative = 0.5x new buyers, 0 growth, 0.8x panels; base = growth.DEFAULTS; upside = 1.5x new buyers, growth 0.06, 1.2x panels; price and commission unchanged",
+    "months": 36,
+    "scenarios": [
+      {
+        "scenario": "conservative",
+        "new_buyers_month": 4.0,
+        "new_buyers_growth_monthly": 0.0,
+        "panels_per_buyer": 1.0,
+        "buyers_end": 144.0,
+        "units_end": 144.0,
+        "net_proceeds_end_usd": 6508.8,
+        "net_month_last_usd": 180.8,
+        "cagr_annual": 0.0,
+        "first_sale_month": 1
+      },
+      {
+        "scenario": "base",
+        "new_buyers_month": 8.0,
+        "new_buyers_growth_monthly": 0.03,
+        "panels_per_buyer": 1.25,
+        "buyers_end": 506.21,
+        "units_end": 632.76,
+        "net_proceeds_end_usd": 28600.73,
+        "net_month_last_usd": 1271.87,
+        "cagr_annual": 0.4258,
+        "first_sale_month": 1
+      },
+      {
+        "scenario": "upside",
+        "new_buyers_month": 12.0,
+        "new_buyers_growth_monthly": 0.06,
+        "panels_per_buyer": 1.5,
+        "buyers_end": 1429.45,
+        "units_end": 2144.18,
+        "net_proceeds_end_usd": 96916.74,
+        "net_month_last_usd": 6253.4,
+        "cagr_annual": 1.0122,
+        "first_sale_month": 1
+      }
+    ]
+  },
+  "growth_sensitivity": {
+    "illustrative": true,
+    "base_net_end_usd": 28600.73,
+    "rows": [
+      {
+        "parameter": "new_buyers_growth_monthly",
+        "low": 0.0,
+        "high": 0.06,
+        "net_end_at_low_usd": 16272.0,
+        "net_end_at_high_usd": 53842.63,
+        "swing_usd": 37570.63,
+        "share_of_max_swing": 1.0
+      },
+      {
+        "parameter": "new_buyers_month",
+        "low": 6.0,
+        "high": 10.0,
+        "net_end_at_low_usd": 21450.55,
+        "net_end_at_high_usd": 35750.91,
+        "swing_usd": 14300.36,
+        "share_of_max_swing": 0.381
+      },
+      {
+        "parameter": "panels_per_buyer",
+        "low": 1.0,
+        "high": 1.5,
+        "net_end_at_low_usd": 22880.58,
+        "net_end_at_high_usd": 34320.87,
+        "swing_usd": 11440.29,
+        "share_of_max_swing": 0.305
+      },
+      {
+        "parameter": "avg_price_usd",
+        "low": 45.2,
+        "high": 67.8,
+        "net_end_at_low_usd": 22880.58,
+        "net_end_at_high_usd": 34320.87,
+        "swing_usd": 11440.29,
+        "share_of_max_swing": 0.305
+      }
+    ],
+    "note": "one-at-a-time over 36 months; other assumptions held at growth.DEFAULTS; bands are declared planning ranges, not confidence intervals"
+  },
+  "growth_required_50000_usd_36m": {
+    "illustrative": true,
+    "target_usd": 50000,
+    "months": 36,
+    "reachable": true,
+    "growth_needed": 0.0566,
+    "net_at_hi": 31061203484220.0,
+    "net_at_needed": 50000.0
+  },
+  "desk_plan": {
+    "illustrative": true,
+    "squads": 12,
+    "parallel_per_squad": 1.0,
+    "win_rate": 0.08,
+    "ramp_days": 7.0,
+    "commission_rate": 0.2,
+    "definitions": {
+      "attraction": "weight = attraction score (0-100)",
+      "value": "weight = attraction score / 100 x net per slot-day (price anchor x (1 - commission) / cycle days)",
+      "apportionment": "largest remainder (Hamilton); ties by larger weight then id",
+      "contracts_month": "squads x parallel_per_squad x win_rate x (30.44 / cycle_days)",
+      "net_month_usd": "contracts/month x price anchor x (1 - commission_rate)",
+      "first_win_days": "ramp_days + the ICP's cycle_days (a first paid contract cannot arrive sooner)"
+    },
+    "rows": [
+      {
+        "icp_id": "ICP-02",
+        "attraction_score": 82,
+        "tier": "A",
+        "price_anchor_usd": 49.0,
+        "net_per_sale_usd": 39.2,
+        "cycle_days": 5.0,
+        "net_per_slot_day_usd": 7.84,
+        "lead_product": "Panel_Risk",
+        "squads_attraction": 2,
+        "squads_value": 1,
+        "share_attraction": 0.1667,
+        "expected_contracts_month_attraction": 0.97,
+        "expected_net_month_attraction_usd": 38.18,
+        "first_win_days": 12
+      },
+      {
+        "icp_id": "ICP-01",
+        "attraction_score": 78,
+        "tier": "A",
+        "price_anchor_usd": 39.0,
+        "net_per_sale_usd": 31.2,
+        "cycle_days": 7.0,
+        "net_per_slot_day_usd": 4.46,
+        "lead_product": "Panel_Journal",
+        "squads_attraction": 2,
+        "squads_value": 1,
+        "share_attraction": 0.1667,
+        "expected_contracts_month_attraction": 0.7,
+        "expected_net_month_attraction_usd": 21.71,
+        "first_win_days": 14
+      },
+      {
+        "icp_id": "ICP-04",
+        "attraction_score": 73,
+        "tier": "B",
+        "price_anchor_usd": 59.0,
+        "net_per_sale_usd": 47.2,
+        "cycle_days": 14.0,
+        "net_per_slot_day_usd": 3.37,
+        "lead_product": "Panel_Enforcement",
+        "squads_attraction": 2,
+        "squads_value": 1,
+        "share_attraction": 0.1667,
+        "expected_contracts_month_attraction": 0.35,
+        "expected_net_month_attraction_usd": 16.42,
+        "first_win_days": 21
+      },
+      {
+        "icp_id": "ICP-05",
+        "attraction_score": 70,
+        "tier": "B",
+        "price_anchor_usd": 88.0,
+        "net_per_sale_usd": 70.4,
+        "cycle_days": 21.0,
+        "net_per_slot_day_usd": 3.35,
+        "lead_product": "Panel_Journal",
+        "squads_attraction": 2,
+        "squads_value": 1,
+        "share_attraction": 0.1667,
+        "expected_contracts_month_attraction": 0.23,
+        "expected_net_month_attraction_usd": 16.33,
+        "first_win_days": 28
+      },
+      {
+        "icp_id": "ICP-03",
+        "attraction_score": 69,
+        "tier": "B",
+        "price_anchor_usd": 79.0,
+        "net_per_sale_usd": 63.2,
+        "cycle_days": 9.0,
+        "net_per_slot_day_usd": 7.02,
+        "lead_product": "Panel_News",
+        "squads_attraction": 1,
+        "squads_value": 1,
+        "share_attraction": 0.0833,
+        "expected_contracts_month_attraction": 0.27,
+        "expected_net_month_attraction_usd": 17.1,
+        "first_win_days": 16
+      },
+      {
+        "icp_id": "ICP-07",
+        "attraction_score": 66,
+        "tier": "B",
+        "price_anchor_usd": 59.0,
+        "net_per_sale_usd": 47.2,
+        "cycle_days": 30.0,
+        "net_per_slot_day_usd": 1.57,
+        "lead_product": "Panel_Risk",
+        "squads_attraction": 1,
+        "squads_value": 0,
+        "share_attraction": 0.0833,
+        "expected_contracts_month_attraction": 0.08,
+        "expected_net_month_attraction_usd": 3.83,
+        "first_win_days": 37
+      },
+      {
+        "icp_id": "ICP-08",
+        "attraction_score": 60,
+        "tier": "B",
+        "price_anchor_usd": 226.0,
+        "net_per_sale_usd": 180.8,
+        "cycle_days": 60.0,
+        "net_per_slot_day_usd": 3.01,
+        "lead_product": "Panel_Journal",
+        "squads_attraction": 1,
+        "squads_value": 0,
+        "share_attraction": 0.0833,
+        "expected_contracts_month_attraction": 0.04,
+        "expected_net_month_attraction_usd": 7.34,
+        "first_win_days": 67
+      },
+      {
+        "icp_id": "ICP-06",
+        "attraction_score": 57,
+        "tier": "B",
+        "price_anchor_usd": 226.0,
+        "net_per_sale_usd": 180.8,
+        "cycle_days": 3.0,
+        "net_per_slot_day_usd": 60.27,
+        "lead_product": "Panel_Journal",
+        "squads_attraction": 1,
+        "squads_value": 7,
+        "share_attraction": 0.0833,
+        "expected_contracts_month_attraction": 0.81,
+        "expected_net_month_attraction_usd": 146.76,
+        "first_win_days": 10
+      }
+    ],
+    "totals_attraction": {
+      "contracts_month": 3.45,
+      "net_month_usd": 267.67
+    },
+    "totals_value": {
+      "contracts_month": 7.08,
+      "net_month_usd": 1090.75
+    },
+    "first_win_days_min": 10,
+    "first_win_icp": "ICP-06",
+    "note": "ILLUSTRATIVE - the weights, rates and cycles are planning assumptions, not a measured forecast; no pipeline or buyers exist."
+  }
+}

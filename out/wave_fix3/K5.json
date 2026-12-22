@@ -1,0 +1,557 @@
+{
+  "attribution": {
+    "chosen_feature": "reward_risk",
+    "fill_model": "corrected (strict stop: min/max(stop, open))",
+    "geometry_pre_fix": {
+      "immediate_exit_share": 0.6972477064220184,
+      "median_reward_risk": 0.030522945771502913,
+      "median_stop_bps": 73.74448029194663,
+      "median_take_bps": 2.2508987728987524,
+      "round_trip_cost_bps": 44.37,
+      "stop_exits": 75,
+      "stop_exits_that_won": 0,
+      "stop_leg_net": -1495.1561350900001,
+      "take_at_stop": false,
+      "take_below_cost": true,
+      "take_exits": 34,
+      "take_exits_that_lost": 29,
+      "take_leg_net": -511.4356923509535,
+      "take_over_cost": 0.05073019546763021,
+      "trades": 109
+    },
+    "separation": {
+      "bar_move_bps": {
+        "auc": 0.55,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "hold_bars": {
+        "auc": 0.8769230769230769,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "ref": {
+        "auc": 0.5307692307692308,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "reward_risk": {
+        "auc": 0.3923076923076923,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "sigma": {
+        "auc": 0.6,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "sigma_bps": {
+        "auc": 0.6,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "spread": {
+        "auc": 0.6,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "spread_bps": {
+        "auc": 0.46923076923076923,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "stop_dist_bps": {
+        "auc": 0.6,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "take_dist_bps": {
+        "auc": 0.46923076923076923,
+        "n_loss": 104,
+        "n_win": 5
+      },
+      "touch_dist_bps": {
+        "auc": 0.551923076923077,
+        "n_loss": 104,
+        "n_win": 5
+      }
+    },
+    "window": "DEV 2019-01-01..2022-12-31 (corrected engine)"
+  },
+  "baseline_pre_fix": {
+    "gate_passed": false,
+    "net": -0.20018687377299416,
+    "sharpe": -4.7182848212847315,
+    "trades": 70
+  },
+  "baseline_unmodified": {
+    "measurable": false,
+    "total_return": null,
+    "trades": 0
+  },
+  "bot_id": "Apex_QuoteLadder",
+  "comparison_TEST": {
+    "fixed": {
+      "cost_paid": 1878.7067308799994,
+      "gate_passed": false,
+      "gross_pnl": -139.52666966750166,
+      "net": -0.201823340054752,
+      "trades": 100
+    },
+    "honest_read": "the GROSS improves ~5.3x on TEST and the NET does not (slightly worse): the fix took on more turnover. Per the brief, raw up / net down is NOT an improvement.",
+    "pre_fix": {
+      "cost_paid": 1258.26114312,
+      "gate_passed": false,
+      "gross_pnl": -743.6075946099359,
+      "net": -0.20018687377299416,
+      "trades": 70
+    }
+  },
+  "controls": [
+    {
+      "control": "reversed series",
+      "cost_paid": 1435.0503909599997,
+      "gross_pnl": -566.8403117992284,
+      "net": -0.20018907027592137,
+      "trades": 57
+    },
+    {
+      "control": "zero-drift GBM",
+      "cost_paid": 1538.6938967818312,
+      "gross_pnl": -469.78525621270273,
+      "net": -0.20084791529945256,
+      "trades": 93
+    }
+  ],
+  "cost_bps_per_side": 22.185,
+  "cross_module_finding": {
+    "what": "the adverse-selection term (2/gamma)*ln(1+gamma/k) is DIMENSIONLESS (a constant 1.290770) and is added to dollar price units \u2014 harmless on SP500 (~4.47 bps) but a 117% spread on EURUSD",
+    "where": "src/mql5bots/quote_ladder.py (NOT this unit's file; reported, not changed)"
+  },
+  "dev_result": {
+    "gate_passed": false,
+    "sharpe": -3.5531232557645014,
+    "total_return": -0.2003616888761871
+  },
+  "dev_window": [
+    "2019-01-01",
+    "2022-12-31"
+  ],
+  "disclosure": "no window in this programme is virgin; DEV and TEST were both read before by earlier waves, and F6 chose its re-spec rule ON the DEV window. The protocol is a discipline, not a claim of uncontaminated data. The fill test on a one-value-per-day FRED series is a close-cross PROXY.",
+  "extractor_check": {
+    "e2e_total_return": -0.20002420389126985,
+    "e2e_trades": 386,
+    "pnls_match": true,
+    "return_match": true,
+    "sim_total_return": -0.20002420389126985,
+    "sim_trades": 386,
+    "trades_match": true
+  },
+  "mql5_compile": "see docs/FIX3_Apex_QuoteLadder.md",
+  "owner_files": [
+    "mql5/Apex_QuoteLadder.mq5",
+    "src/mql5bots/respec/k5_quote_ladder.py",
+    "docs/FIX3_Apex_QuoteLadder.md",
+    "tests/test_fix3_quote_ladder.py",
+    "out/wave_fix3/K5.json"
+  ],
+  "params": {
+    "take_distance": "stop_distance"
+  },
+  "pre_registered": true,
+  "round_trip_cost_bps": 44.37,
+  "rule": "place the take-profit at the STOP DISTANCE from the entry reference (reward:risk ~ 1:1) instead of at the opposite ladder quote, whose half-spread (~2.2 bps) is 4% of the measured round-trip cost of 44.37 bps and therefore cannot pay for the trade that reaches it",
+  "step_1_remeasure": {
+    "phantom_removed": {
+      "TEST_phantom_stop_wins": 0,
+      "TEST_stop_exits": 38
+    },
+    "pre_fix_corrected": {
+      "DEV": {
+        "concentration": 0.49460909410067017,
+        "cost_paid": 1384.7149775700004,
+        "cost_per_trade": 12.703807133669729,
+        "drawdown_halt": {
+          "bars": 1008,
+          "halt_index": 186,
+          "halted": true,
+          "min_equity": 7993.4081725590495
+        },
+        "exit_stats": {
+          "avg_loss": -19.701378942595817,
+          "avg_win": 8.470316517802306,
+          "by_reason": {
+            "stop": {
+              "n": 75,
+              "net": -1495.16,
+              "wins": 0
+            },
+            "take": {
+              "n": 34,
+              "net": -511.44,
+              "wins": 5
+            }
+          },
+          "hit_rate": 0.045871559633027525,
+          "trades": 109
+        },
+        "gate": {
+          "concentration": 0.49460909410067017,
+          "concentration_ok": true,
+          "gate_passed": false,
+          "net_ok": false,
+          "total_return": -0.200659182744095,
+          "yearly": {
+            "2019": -2006.59
+          },
+          "years_ok": false,
+          "years_positive": 0,
+          "years_required": 1,
+          "years_total": 1
+        },
+        "geometry": {
+          "immediate_exit_share": 0.6972477064220184,
+          "median_reward_risk": 0.030522945771502913,
+          "median_stop_bps": 73.74448029194663,
+          "median_take_bps": 2.2508987728987524,
+          "round_trip_cost_bps": 44.37,
+          "stop_exits": 75,
+          "stop_exits_that_won": 0,
+          "stop_leg_net": -1495.1561350900001,
+          "take_at_stop": false,
+          "take_below_cost": true,
+          "take_exits": 34,
+          "take_exits_that_lost": 29,
+          "take_leg_net": -511.4356923509535,
+          "take_over_cost": 0.05073019546763021,
+          "trades": 109
+        },
+        "gross_per_trade": -5.705292200650947,
+        "gross_pnl": -621.8768498709533,
+        "max_drawdown": 0.20065918274409505,
+        "net": -0.200659182744095,
+        "phantom": {
+          "phantom_net": 0,
+          "phantom_share_of_net": -0.0,
+          "stop_exits": 75,
+          "stop_exits_that_won": 0,
+          "total_net": -2006.5918274409537
+        },
+        "sharpe": -3.974022789463247,
+        "trades": 109,
+        "yearly": {
+          "2019": -2006.59
+        }
+      },
+      "TEST": {
+        "concentration": 0.24155026610896188,
+        "cost_paid": 1258.26114312,
+        "cost_per_trade": 17.975159187428574,
+        "drawdown_halt": {
+          "bars": 502,
+          "halt_index": 103,
+          "halted": true,
+          "min_equity": 7998.131262270058
+        },
+        "exit_stats": {
+          "avg_loss": -31.85693343150652,
+          "avg_win": 13.766387063597605,
+          "by_reason": {
+            "stop": {
+              "n": 38,
+              "net": -978.14,
+              "wins": 0
+            },
+            "take": {
+              "n": 32,
+              "net": -1023.73,
+              "wins": 5
+            }
+          },
+          "hit_rate": 0.07142857142857142,
+          "trades": 70
+        },
+        "gate": {
+          "concentration": 0.24155026610896188,
+          "concentration_ok": true,
+          "gate_passed": false,
+          "net_ok": false,
+          "total_return": -0.20018687377299416,
+          "yearly": {
+            "2023": -2001.87
+          },
+          "years_ok": false,
+          "years_positive": 0,
+          "years_required": 1,
+          "years_total": 1
+        },
+        "geometry": {
+          "immediate_exit_share": 0.7857142857142857,
+          "median_reward_risk": 0.016000163880957718,
+          "median_stop_bps": 99.3943042979144,
+          "median_take_bps": 1.5903251576004105,
+          "round_trip_cost_bps": 44.37,
+          "stop_exits": 38,
+          "stop_exits_that_won": 0,
+          "stop_leg_net": -978.1363082200007,
+          "take_at_stop": false,
+          "take_below_cost": true,
+          "take_exits": 32,
+          "take_exits_that_lost": 27,
+          "take_leg_net": -1023.7324295099347,
+          "take_over_cost": 0.035842351985585094,
+          "trades": 70
+        },
+        "gross_per_trade": -10.622965637284798,
+        "gross_pnl": -743.6075946099359,
+        "max_drawdown": 0.2001868737729942,
+        "net": -0.20018687377299416,
+        "phantom": {
+          "phantom_net": 0,
+          "phantom_share_of_net": -0.0,
+          "stop_exits": 38,
+          "stop_exits_that_won": 0,
+          "total_net": -2001.8687377299357
+        },
+        "sharpe": -4.7182848212847315,
+        "trades": 70,
+        "yearly": {
+          "2023": -2001.87
+        }
+      }
+    },
+    "why": "the harness stop-fill phantom (unit G6) is fixed, so every earlier Apex_QuoteLadder number is NOT COMPARABLE and is re-measured first"
+  },
+  "step_2_defect": {
+    "defect": "the exit geometry: the take-profit is quoted at the opposite ladder level (~2.2 bps, the dimensionless adverse-selection constant 1.290770 price units) while the risk is the full daily sigma (~76 bps) and the measured round-trip cost is 44.37 bps \u2014 reward:risk 1:33, so a take exit cannot be a profit",
+    "evidence": {
+      "DEV_geometry": {
+        "immediate_exit_share": 0.6972477064220184,
+        "median_reward_risk": 0.030522945771502913,
+        "median_stop_bps": 73.74448029194663,
+        "median_take_bps": 2.2508987728987524,
+        "round_trip_cost_bps": 44.37,
+        "stop_exits": 75,
+        "stop_exits_that_won": 0,
+        "stop_leg_net": -1495.1561350900001,
+        "take_at_stop": false,
+        "take_below_cost": true,
+        "take_exits": 34,
+        "take_exits_that_lost": 29,
+        "take_leg_net": -511.4356923509535,
+        "take_over_cost": 0.05073019546763021,
+        "trades": 109
+      },
+      "TEST_drawdown_halt": {
+        "bars": 502,
+        "halt_index": 103,
+        "halted": true,
+        "min_equity": 7998.131262270058
+      },
+      "TEST_exit_stats": {
+        "avg_loss": -31.85693343150652,
+        "avg_win": 13.766387063597605,
+        "by_reason": {
+          "stop": {
+            "n": 38,
+            "net": -978.14,
+            "wins": 0
+          },
+          "take": {
+            "n": 32,
+            "net": -1023.73,
+            "wins": 5
+          }
+        },
+        "hit_rate": 0.07142857142857142,
+        "trades": 70
+      },
+      "TEST_gate_passed": false,
+      "TEST_geometry": {
+        "immediate_exit_share": 0.7857142857142857,
+        "median_reward_risk": 0.016000163880957718,
+        "median_stop_bps": 99.3943042979144,
+        "median_take_bps": 1.5903251576004105,
+        "round_trip_cost_bps": 44.37,
+        "stop_exits": 38,
+        "stop_exits_that_won": 0,
+        "stop_leg_net": -978.1363082200007,
+        "take_at_stop": false,
+        "take_below_cost": true,
+        "take_exits": 32,
+        "take_exits_that_lost": 27,
+        "take_leg_net": -1023.7324295099347,
+        "take_over_cost": 0.035842351985585094,
+        "trades": 70
+      }
+    }
+  },
+  "step_3_fix": {
+    "fix": "place the take-profit at the STOP distance from the entry reference (reward:risk ~ 1:1) instead of at the opposite ladder quote \u2014 the accounting identity that a target must be able to pay the trade's own cost, expressed as geometry; no new numeric parameter, nothing tuned",
+    "fixed_corrected": {
+      "DEV": {
+        "concentration": 0.2119335781439448,
+        "cost_paid": 1424.7942654599997,
+        "cost_per_trade": 12.952675140545452,
+        "drawdown_halt": {
+          "bars": 1008,
+          "halt_index": 248,
+          "halted": true,
+          "min_equity": 7996.383111238129
+        },
+        "exit_stats": {
+          "avg_loss": -21.6019013187612,
+          "avg_win": 19.797238270333448,
+          "by_reason": {
+            "stop": {
+              "n": 88,
+              "net": -1988.78,
+              "wins": 0
+            },
+            "take": {
+              "n": 22,
+              "net": -14.83,
+              "wins": 9
+            }
+          },
+          "hit_rate": 0.08181818181818182,
+          "trades": 110
+        },
+        "gate": {
+          "concentration": 0.2119335781439448,
+          "concentration_ok": true,
+          "gate_passed": false,
+          "net_ok": false,
+          "total_return": -0.2003616888761871,
+          "yearly": {
+            "2019": -2003.62
+          },
+          "years_ok": false,
+          "years_positive": 0,
+          "years_required": 1,
+          "years_total": 1
+        },
+        "geometry": {
+          "immediate_exit_share": 0.6,
+          "median_reward_risk": 1.0,
+          "median_stop_bps": 65.12059756825593,
+          "median_take_bps": 65.12059756825593,
+          "round_trip_cost_bps": 44.37,
+          "stop_exits": 88,
+          "stop_exits_that_won": 0,
+          "stop_leg_net": -1988.7822505800004,
+          "take_at_stop": true,
+          "take_below_cost": false,
+          "take_exits": 22,
+          "take_exits_that_lost": 13,
+          "take_leg_net": -14.8346381818797,
+          "take_over_cost": 1.4676717955432936,
+          "trades": 110
+        },
+        "gross_per_trade": -5.262023848198909,
+        "gross_pnl": -578.82262330188,
+        "max_drawdown": 0.20036168887618713,
+        "net": -0.2003616888761871,
+        "phantom": {
+          "phantom_net": 0,
+          "phantom_share_of_net": -0.0,
+          "stop_exits": 88,
+          "stop_exits_that_won": 0,
+          "total_net": -2003.6168887618799
+        },
+        "sharpe": -3.5531232557645014,
+        "trades": 110,
+        "yearly": {
+          "2019": -2003.62
+        }
+      },
+      "TEST": {
+        "concentration": 0.12959462779947692,
+        "cost_paid": 1878.7067308799994,
+        "cost_per_trade": 18.787067308799994,
+        "drawdown_halt": {
+          "bars": 502,
+          "halt_index": 216,
+          "halted": true,
+          "min_equity": 7981.76659945248
+        },
+        "exit_stats": {
+          "avg_loss": -30.10672114216978,
+          "avg_win": 25.02876295057895,
+          "by_reason": {
+            "stop": {
+              "n": 66,
+              "net": -2081.67,
+              "wins": 0
+            },
+            "take": {
+              "n": 34,
+              "net": 63.44,
+              "wins": 18
+            }
+          },
+          "hit_rate": 0.18,
+          "trades": 100
+        },
+        "gate": {
+          "concentration": 0.12959462779947692,
+          "concentration_ok": true,
+          "gate_passed": false,
+          "net_ok": false,
+          "total_return": -0.201823340054752,
+          "yearly": {
+            "2023": -2018.23
+          },
+          "years_ok": false,
+          "years_positive": 0,
+          "years_required": 1,
+          "years_total": 1
+        },
+        "geometry": {
+          "immediate_exit_share": 0.6,
+          "median_reward_risk": 1.0,
+          "median_stop_bps": 80.08447155371537,
+          "median_take_bps": 80.08447155371537,
+          "round_trip_cost_bps": 44.37,
+          "stop_exits": 66,
+          "stop_exits_that_won": 0,
+          "stop_leg_net": -2081.6737643600004,
+          "take_at_stop": true,
+          "take_below_cost": false,
+          "take_exits": 34,
+          "take_exits_that_lost": 16,
+          "take_leg_net": 63.440363812499115,
+          "take_over_cost": 1.8049238574197741,
+          "trades": 100
+        },
+        "gross_per_trade": -1.3952666966750167,
+        "gross_pnl": -139.52666966750166,
+        "max_drawdown": 0.20182334005475205,
+        "net": -0.201823340054752,
+        "phantom": {
+          "phantom_net": 0,
+          "phantom_share_of_net": -0.0,
+          "stop_exits": 66,
+          "stop_exits_that_won": 0,
+          "total_net": -2018.2334005475016
+        },
+        "sharpe": -4.052259820882742,
+        "trades": 100,
+        "yearly": {
+          "2023": -2018.23
+        }
+      }
+    }
+  },
+  "test_result": {
+    "gate_passed": false,
+    "sharpe": -4.052259820882742,
+    "total_return": -0.201823340054752
+  },
+  "test_window": [
+    "2023-01-01",
+    "2024-12-31"
+  ],
+  "unit": "K5",
+  "verdict": "still-losing"
+}

@@ -1,0 +1,135 @@
+{
+  "id": "A1",
+  "kind": "system",
+  "wave": "WAVE_SYSTEM",
+  "track": "Track 1 - the algorithmic trading system (System A)",
+  "unit": "A1",
+  "title": "The governance chassis as ONE runnable system: a portfolio of strategies under a shared gate that is provably unavoidable, producing ONE audit chain",
+  "owns": [
+    "src/mql5bots/system/chassis.py",
+    "src/mql5bots/system/__init__.py",
+    "docs/SYSTEM_A_CHASSIS.md",
+    "tests/test_system_a_chassis.py",
+    "out/wave_system/A1.json"
+  ],
+  "what_was_built": {
+    "statement": "The layer that turns the fleet's COMPONENTS (strategies, the hard risk gate, risk-based sizing, the tamper-evident audit chain) into ONE SYSTEM: a single entry point (Chassis.run) that runs a PORTFOLIO of strategies under the SHARED governance, records every gate verdict and every fill to ONE hash-chained audit log, and routes every order through ONE gate.",
+    "components_reused_not_rebuilt": {
+      "hard_gate": "mql5bots.gate.hard_gate - the fleet's shared hard gate, run FIRST on every decision",
+      "sizing": "mql5bots.core.position_size - the fleet's only sizing helper, clamped to max_lot",
+      "limits": "mql5bots.core.RiskLimits",
+      "audit_chain": "mql5bots.evidence.audit_chain.AuditChain - the single hash chain",
+      "portfolio_caps": "mirror the semantics of mql5bots.portfolio_governor (position-count, correlation, total-open-risk, per-strategy drawdown budget, latched kill-switch)"
+    },
+    "wiring": "strategy.on_bar(bar, history, account) -> Decision; Decision -> GovernanceGate.evaluate -> GateOutcome(approved, receipt|block); GateOutcome.receipt -> Broker.send -> Order (the ONLY path to the market); verdict + fill -> AuditChain.append"
+  },
+  "central_requirement": {
+    "statement": "The gate must be PROVABLY UNAVOIDABLE: an order may reach the broker only as a GateReceipt minted by the gate, bound to its exact order fields and one-time, under a per-chassis secret.",
+    "mechanism": {
+      "receipt_is_the_order": "GateReceipt carries (strategy, action, lots, stop, take, price, seq); a receipt for a small order cannot be reused for a large one",
+      "hmac_tag": "HMAC-SHA256 over the canonical payload, keyed by a per-chassis secret shared only by the gate and the broker",
+      "one_time": "seq is spent on first use; a replay is refused",
+      "no_handle": "strategies are handed only (bar, history, account) - never the gate or the broker"
+    },
+    "bypass_vectors_attempted_and_refused": [
+      {"vector": "a raw dict, an Order, or None handed to the broker", "result": "GateBypassError; 0 orders recorded"},
+      {"vector": "a FORGED receipt (right shape, wrong tag)", "result": "GateBypassError - tag does not verify"},
+      {"vector": "a REPLAYED receipt (valid, already spent)", "result": "GateBypassError - receipts are one-time"},
+      {"vector": "a FOREIGN receipt (a different chassis's gate)", "result": "GateBypassError - wrong secret"},
+      {"vector": "a TAMPERED receipt (a field changed after minting)", "result": "GateBypassError - tag no longer matches"},
+      {"vector": "a strategy that obtains the broker handle and calls it directly", "result": "refused on every bar; 0 orders from the attacker"}
+    ],
+    "structural_proofs_over_the_source": {
+      "single_chokepoint": "src.count('.send(') == 1 in chassis.py, and it lives inside Chassis._route - a second call would be a bypass",
+      "on_bar_signature": "the chassis calls on_bar with exactly (bar, history, account)"
+    },
+    "positive_proof": "on a real run the number of orders in the broker's log EQUALS the number of APPROVED gate events in the audit chain - no orphan orders; the mechanism is not 'always refuse', an in-limit proposal is admitted and its receipt verifies"
+  },
+  "suite_has_teeth": {
+    "method": "harness.sabotage - mutate ONE source line, run tests/test_system_a_chassis.py, restore",
+    "mutations": [
+      {"mutation": "disable the receipt tag check (if not hmac.compare_digest(...) -> if False:)", "detected": true, "result": "6 failed, 28 passed", "restored": true},
+      {"mutation": "disable the one-time seq check (if receipt.seq in self._spent -> if False:)", "detected": true, "result": "1 failed, 33 passed", "restored": true}
+    ],
+    "log": "out/wave_system/A1_sabotage.txt"
+  },
+  "shared_governance": {
+    "portfolio_level_caps": ["position-count cap (shared)", "correlation cap", "total-open-risk cap", "per-strategy drawdown budget", "latched kill-switch (explicit reset() to re-arm)"],
+    "order_of_operations": "hard_gate runs FIRST; then the portfolio caps; then stop-always; then risk-based sizing clamped to max_lot"
+  },
+  "audit_chain": {
+    "single_chain": true,
+    "records": "every gate verdict (approved AND blocked) and every fill, hash-linked via mql5bots.evidence.audit_chain.AuditChain",
+    "tamper_test": "replacing a past entry's payload makes chain.verify() return False; an intact chain verifies True",
+    "deterministic": "two identical runs produce byte-identical chain.to_list() and identical broker.orders (the chain records deterministic fields only, never the secret or the HMAC tag)"
+  },
+  "honesty": {
+    "statement": "Every strategy this chassis runs is a MEASURED LOSER. This unit builds the SYSTEM AROUND them; it does NOT claim an edge for any of them. No number in the module or the document is a performance claim.",
+    "module_states_it": true,
+    "doc_states_it": true,
+    "default_portfolio": ["risk_governor", "onnx_bridge", "execution_almgren_chriss", "audit_trail", "news_guard", "quote_ladder"],
+    "no_edge_vocabulary": "chassis.py contains none of 'outperforms', 'institutional-grade', 'faster than', 'sub-millisecond'"
+  },
+  "tests": {
+    "file": "tests/test_system_a_chassis.py",
+    "count": 34,
+    "green_command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_system_a_chassis.py -ra -p no:cacheprovider",
+    "green_result": "34 passed in 0.51s (exit 0)",
+    "log": "out/wave_system/A1_chassis_suite.txt"
+  },
+  "suites": {
+    "interpreter": "/usr/bin/python3 (Python 3.9.6)",
+    "fx_suite": {
+      "command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest -p no:cacheprovider",
+      "baseline_before_this_unit": "1994 passed, 6 skipped, 1 xfailed - 0 FAILED (measured at the start of this unit)",
+      "after_this_unit": "2140 passed, 6 skipped, 1 xfailed, 0 FAILED (exit 0). Sibling units added tests concurrently, so the rise above 1994 is not all A1's; A1's own delta is +34 green tests. An interim failure in A2's file was resolved by A2 during this unit (see cross_module_finding.resolution).",
+      "a1_delta": "+34 tests, all green",
+      "log": "out/wave_system/A1_fx_suite.txt"
+    }
+  },
+  "system_run_on_a_synthetic_fixture": {
+    "warning": "The fixture is the deterministic SYNTHETIC generator (harness.market.make_bars), NOT market data, and every strategy in it is a measured loser. These are governance counters, NOT a performance claim.",
+    "command": "/usr/bin/python3 <A1_system_run probe> (saved verbatim)",
+    "strategies": 6,
+    "bars": 300,
+    "orders": 25,
+    "approvals": 25,
+    "blocks": 1775,
+    "chain_ok": true,
+    "chain_len": 1825,
+    "broker_refusals": 0,
+    "approvals_equal_orders": true,
+    "log": "out/wave_system/A1_system_run.txt"
+  },
+  "evidence_commands": [
+    "/usr/bin/python3 -m pytest tests/test_system_a_chassis.py -ra -p no:cacheprovider   # 34 passed",
+    "/usr/bin/python3 -m pytest -p no:cacheprovider                                       # full FX suite",
+    "/usr/bin/python3 <sabotage probe>                                                    # 2 mutations, both DETECTED",
+    "python3 -c \"import harness.claim_audit as c; print(c.audit_file('src/mql5bots/system/chassis.py'))\"  # CLEAN"
+  ],
+  "mql5": {
+    "touched": false,
+    "note": "This unit is Python only. No .mq5 or .mqh was modified, so there is no 'Result: N errors' line to quote - none was required."
+  },
+  "cross_module_finding": {
+    "owned_by": "unit A2",
+    "files": ["tests/test_system_a_console.py"],
+    "finding_1": {
+      "test": "tests/test_grounding_guard.py::test_real_tree_passes",
+      "cause": "tests/test_system_a_console.py lines 387-388 contain the literal phrase 'institutional-grade' inside a red-path fixture; the tree-wide grounding guard reads it as a banned claim",
+      "fix_owner": "A2 - quarantine the phrase (prohibition/backtick context) or exclude the fixture; do not weaken the guard"
+    },
+    "finding_2": {
+      "test": "tests/test_system_a_console.py::test_every_panel_states_its_read_only_boundary_in_words",
+      "cause": "its own assertion failed when this unit observed it (later seen passing on a subsequent run - A2 is editing concurrently)",
+      "fix_owner": "A2"
+    },
+    "reproducer": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_grounding_guard.py tests/test_system_a_console.py -ra",
+    "a1_files_implicated": 0,
+    "verified": "scan(tests.test_grounding_guard) reports 2 violations, both in tests/test_system_a_console.py; 0 in any A1 file",
+    "resolution": "RESOLVED by unit A2 during this unit: a later run of tests/test_grounding_guard.py passes 8/8 and the full suite is green (2140 passed, 0 failed, exit 0). The finding is recorded as observed, not as a standing defect."
+  },
+  "evidence_boundary": "IMPLEMENTED: the chassis module, its 34-test suite, and the document. NOT compiled: no .mq5/.mqh was touched (the chassis is Python; the MQL5 library and panel are validated elsewhere, structurally, without a compiler). NOT traded: the broker is an in-process record, not a broker connection - no order is transmitted anywhere, live or demo. NOT a performance claim: the run reports orders, approvals, blocks and a chain-verification flag; the final-equity counter is bookkeeping over a synthetic deterministic fixture, not a strategy result.",
+  "disclosure": "No window in this programme is virgin. This unit measures no window at all: it runs a portfolio over a deterministic SYNTHETIC fixture to exercise the governance path. It makes no out-of-sample claim and no strategy claim.",
+  "not_weakened": "No guard or test was weakened to make this unit pass. The gate's refusals are ADDITIVE strictness; the single-chokepoint and grounding checks are new assertions, and the suite's teeth are proven by two DETECTED mutations."
+}

@@ -1,0 +1,65 @@
+{
+ "agent_id": "agent-02",
+ "bot": "bot #1 export/parity path",
+ "goal": "Implement the ONNX export + train/serve parity harness. Do NOT install torch/onnxruntime (disk is 5.2 GB).",
+ "owns": [
+  "harness/onnx_export.py",
+  "tests/test_onnx_export.py"
+ ],
+ "must_not_touch": [
+  "src/mql5bots/core.py",
+  "src/mql5bots/registry.py",
+  "src/mql5bots/risk_governor.py",
+  "harness/market.py",
+  "harness/evaluate.py",
+  "pytest.ini",
+  "conftest.py",
+  "mql5/_TEMPLATE.mq5",
+  "src/mql5bots/onnx_bridge.py",
+  "mql5/ONNX_Bridge.mq5",
+  "tests/test_onnx_bridge.py",
+  "src/mql5bots/execution_almgren_chriss.py",
+  "mql5/Execution_AC.mq5",
+  "tests/test_execution_ac.py",
+  "src/mql5bots/quote_ladder.py",
+  "mql5/Quote_Ladder.mq5",
+  "tests/test_quote_ladder.py",
+  "src/mql5bots/audit_trail.py",
+  "mql5/Audit_Trail.mq5",
+  "tests/test_audit_trail.py",
+  "src/mql5bots/news_guard.py",
+  "mql5/News_Guard.mq5",
+  "tests/test_news_guard.py",
+  "harness/parity.py",
+  "tests/test_parity.py",
+  "harness/evolution_bench.py",
+  "tests/test_evolution_bench.py",
+  "tools/report_benchmarks.py",
+  "tests/test_report_benchmarks.py",
+  "docs/BOTS.md",
+  "mql5/README.md"
+ ],
+ "context_rules": [
+  "TDD IRON LAW: write the failing test FIRST, run it, watch it fail for the RIGHT reason, then write the minimum code to pass. Never production code without a failing test first.",
+  "Run tests as: python -m pytest tests/<file> -ra   (NEVER -q: quiet mode deletes the summary line). Redirect to a file and read it back; never read a pipe's exit code as pytest's.",
+  "Import shared types ONLY from mql5bots.core. Do NOT redefine Tick/Bar/RiskLimits/Position/AccountState/Decision/BotStrategy.",
+  "Register every strategy with @register from mql5bots.registry so tests/test_conformance.py picks it up automatically. Do not edit the registry.",
+  "Python 3.9-compatible annotations: typing.Optional/Tuple/List/Dict, never `X | None` or bare `tuple[...]`.",
+  "NEVER hardcode a performance constant (latency, win-rate, Sharpe, return) and present it as measured. That defect was confirmed at source in apex-firmware and tool-foundry; the fleet bans it.",
+  "Any signal bot must be runnable behind RiskGovernor as its overlay. Emit NO naked entry: every entry Decision carries a stop.",
+  "STATIC ANALYSIS / no clones / no network. No pip installs. Do not run project-kernel imports under execute_code (API rate wall).",
+  "Bounded output. Write files incrementally. Do not repeat boilerplate. Mark anything unverified as 'unverified'."
+ ],
+ "acceptance_criteria": [
+  "Export produces a documented, versioned artifact with its scaler params alongside it.",
+  "Parity test: the same feature vector through the Python scorer and through the exported weights agrees within 1e-6.",
+  "A deliberate skew (scaler mismatch) MUST make the parity test fail \u2014 prove it does.",
+  "If onnxruntime is unavailable, the export path still runs and the test skips WITH A REASON naming the missing module."
+ ],
+ "test_command": "python -m pytest tests/ -ra",
+ "deliverables": [
+  "harness/onnx_export.py",
+  "tests/test_onnx_export.py",
+  "a short report stating what was verified and what remains unverified"
+ ]
+}

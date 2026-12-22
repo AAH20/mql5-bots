@@ -1,0 +1,187 @@
+{
+  "effect_on_family_trial_count": "adds to the family of tried ideas and therefore further deflates any historical claim",
+  "hypothesis_pre_registered": true,
+  "method_limit": "size is applied by post-scaling each trade's P&L by the multiplier implied by its entry-time statistics, because the engine's sizing hook does not receive the entry time; the trade set is therefore identical across variants, which is what makes the comparison clean",
+  "no_look_ahead": "every volatility/regime estimate uses bars strictly before the entry bar; windows are 250 bars",
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "question": "does per-trade sizing that reweights trades raise the Sharpe, or is it a knob?",
+  "reproduction_check": {
+    "EURUSD": {
+      "gross_bps": 27.666073437668327,
+      "ok": true,
+      "r17_gross_bps": 27.666073437672043,
+      "trades": 561
+    },
+    "GBPUSD": {
+      "gross_bps": 14.279216003824192,
+      "ok": true,
+      "r17_gross_bps": 14.279216003840581,
+      "trades": 543
+    },
+    "USDCHF": {
+      "gross_bps": 11.476450009892865,
+      "ok": true,
+      "r17_gross_bps": 11.476450009900928,
+      "trades": 1731
+    }
+  },
+  "required_sharpe_from_R29": 1.298,
+  "trials_in_this_test": 15,
+  "unit": "R32",
+  "units_warning": "the table's statistic is a PER-TRADE Sharpe scaled by sqrt(n); it is not the annualised Sharpe of 0.884 that R29 measures and must never be compared to R29's 1.298 requirement directly",
+  "variants": {
+    "fixed": {
+      "instruments": {
+        "EURUSD": {
+          "calmar": 11.092670677161662,
+          "final_equity": 16493.692142856285,
+          "max_drawdown_pct": 5.85403851952978,
+          "total_return_pct": 64.93692142856287,
+          "trade_sharpe": 3.6261925377602684,
+          "trades": 561
+        },
+        "GBPUSD": {
+          "calmar": 3.990276645499196,
+          "final_equity": 13050.093571425083,
+          "max_drawdown_pct": 7.6438148088439295,
+          "total_return_pct": 30.500935714250833,
+          "trade_sharpe": 1.8001362178593368,
+          "trades": 543
+        },
+        "USDCHF": {
+          "calmar": 29.407109109590543,
+          "final_equity": 29170.181428557884,
+          "max_drawdown_pct": 6.518893563157457,
+          "total_return_pct": 191.70181428557882,
+          "trade_sharpe": 3.6588924016278463,
+          "trades": 1731
+        }
+      },
+      "mean_trade_sharpe": 3.028407052415817,
+      "worst_drawdown_pct": 7.6438148088439295
+    },
+    "invert_atr": {
+      "instruments": {
+        "EURUSD": {
+          "calmar": 10.733051212353658,
+          "final_equity": 17252.384296910288,
+          "max_drawdown_pct": 6.757057386032828,
+          "total_return_pct": 72.52384296910289,
+          "trade_sharpe": 3.394090918693495,
+          "trades": 561
+        },
+        "GBPUSD": {
+          "calmar": 2.94447276326022,
+          "final_equity": 13125.651544322327,
+          "max_drawdown_pct": 10.615318244144667,
+          "total_return_pct": 31.256515443223275,
+          "trade_sharpe": 1.5916614376921865,
+          "trades": 543
+        },
+        "USDCHF": {
+          "calmar": 20.621986783833695,
+          "final_equity": 28324.323379857215,
+          "max_drawdown_pct": 8.885818603192153,
+          "total_return_pct": 183.24323379857213,
+          "trade_sharpe": 3.477902820394719,
+          "trades": 1731
+        }
+      },
+      "mean_trade_sharpe": 2.8212183922601337,
+      "worst_drawdown_pct": 10.615318244144667
+    },
+    "regime_x1.5": {
+      "instruments": {
+        "EURUSD": {
+          "calmar": 13.356389215594172,
+          "final_equity": 17748.973928570515,
+          "max_drawdown_pct": 5.801698201130023,
+          "total_return_pct": 77.48973928570516,
+          "trade_sharpe": 3.8770034785178127,
+          "trades": 561
+        },
+        "GBPUSD": {
+          "calmar": 4.17705667026386,
+          "final_equity": 13547.928214282625,
+          "max_drawdown_pct": 8.493847448946646,
+          "total_return_pct": 35.47928214282625,
+          "trade_sharpe": 1.8504786549609507,
+          "trades": 543
+        },
+        "USDCHF": {
+          "calmar": 31.605251937997533,
+          "final_equity": 33777.10142855583,
+          "max_drawdown_pct": 7.523148834630778,
+          "total_return_pct": 237.77101428555824,
+          "trade_sharpe": 3.682285326141721,
+          "trades": 1731
+        }
+      },
+      "mean_trade_sharpe": 3.136589153206828,
+      "worst_drawdown_pct": 8.493847448946646
+    },
+    "regime_x2.0": {
+      "instruments": {
+        "EURUSD": {
+          "calmar": 14.014420162685283,
+          "final_equity": 19004.255714284733,
+          "max_drawdown_pct": 6.4249934066194285,
+          "total_return_pct": 90.04255714284733,
+          "trade_sharpe": 3.984851436944531,
+          "trades": 561
+        },
+        "GBPUSD": {
+          "calmar": 4.01971144840538,
+          "final_equity": 14045.762857140156,
+          "max_drawdown_pct": 10.064809151276544,
+          "total_return_pct": 40.45762857140156,
+          "trade_sharpe": 1.8482556367851386,
+          "trades": 543
+        },
+        "USDCHF": {
+          "calmar": 28.7999208108834,
+          "final_equity": 38384.02142855362,
+          "max_drawdown_pct": 9.855590095173937,
+          "total_return_pct": 283.8402142855362,
+          "trade_sharpe": 3.6024276447036025,
+          "trades": 1731
+        }
+      },
+      "mean_trade_sharpe": 3.145178239477757,
+      "worst_drawdown_pct": 10.064809151276544
+    },
+    "vol_target": {
+      "instruments": {
+        "EURUSD": {
+          "calmar": 11.092670677161662,
+          "final_equity": 16493.692142856285,
+          "max_drawdown_pct": 5.85403851952978,
+          "total_return_pct": 64.93692142856287,
+          "trade_sharpe": 3.6261925377602684,
+          "trades": 561
+        },
+        "GBPUSD": {
+          "calmar": 3.990276645499196,
+          "final_equity": 13050.093571425083,
+          "max_drawdown_pct": 7.6438148088439295,
+          "total_return_pct": 30.500935714250833,
+          "trade_sharpe": 1.8001362178593368,
+          "trades": 543
+        },
+        "USDCHF": {
+          "calmar": 29.407109109590543,
+          "final_equity": 29170.181428557884,
+          "max_drawdown_pct": 6.518893563157457,
+          "total_return_pct": 191.70181428557882,
+          "trade_sharpe": 3.6588924016278463,
+          "trades": 1731
+        }
+      },
+      "mean_trade_sharpe": 3.028407052415817,
+      "worst_drawdown_pct": 7.6438148088439295
+    }
+  },
+  "verdict": "best variant regime_x2.0: per-trade Sharpe 3.145 against the fixed rule's 3.028, a +3.9% relative change, while the worst drawdown moves 7.64% -> 10.06% -- sizing is a scaling knob, not an edge: the gain is far too small to close a gap that needs roughly 47% more annualised Sharpe",
+  "verdict_correction": "the first verdict set the per-trade Sharpe beside R29's annualised 1.298. Those are different bases; the comparison was invalid and the conclusion now rests on the relative change and the drawdown, not on a cross-basis juxtaposition. Numbers unchanged.",
+  "wave": "WAVE_PARAMS"
+}

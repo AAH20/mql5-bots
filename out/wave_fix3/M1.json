@@ -1,0 +1,140 @@
+{
+  "id": "M1",
+  "kind": "instrument",
+  "wave": "WAVE_FIX3",
+  "track": "B - the instrument",
+  "unit": "M1",
+  "title": "beating the alternative is now a DECISIVE, OPT-IN condition of the gate",
+  "owns": [
+    "harness/fix_contract.py",
+    "docs/FIX3_GATE_BEATS_ALTERNATIVE.md",
+    "tests/test_fix3_gate.py",
+    "out/wave_fix3/M1.json"
+  ],
+  "defect": {
+    "statement": "The gate tests PROFITABILITY (positive net after cost, enough positive years, concentration < 100%). It never tests whether the rule beats simply holding the basket, so a rule that loses to buy-and-hold PASSES it.",
+    "measured_case": "C3 - the literal 3-condition gate PASSES on TEST and the rule still loses to buy-and-hold by 1150 pp.",
+    "source_of_the_measurement": "dcc-phase-signals/docs/FIX_C3_supply_procurement.md (this unit cites it; it did not re-measure it)"
+  },
+  "motivating_case_c3": {
+    "window": "TEST, same basket, same date axis",
+    "test_total_return_5bps": 0.9847,
+    "test_total_return_22_2bps_measured_cost": 0.6214,
+    "literal_3_condition_gate": "PASSES",
+    "buy_and_hold_same_axis": 12.1248,
+    "gap_strategy_minus_alternative_pp_as_published": -1150.35,
+    "gap_recomputed_from_the_published_rounded_inputs_pp": -1150.34,
+    "note": "The 0.01 pp difference is the published figure vs this unit recomputing 62.14 - 1212.48 from the same doc's rounded inputs. The test pins the recomputed value; the doc carries both."
+  },
+  "what_changed": {
+    "file": "harness/fix_contract.py",
+    "kind": "ADDITIVE ONLY - new surface; no existing method, field or token was re-specified",
+    "added": [
+      {
+        "name": "ReSpec.record_alternative_test",
+        "signature": "(total_return=None, sharpe=None, gate_passed=None) -> None",
+        "purpose": "records the ALTERNATIVE (buy-and-hold) on the SAME test window and date axis",
+        "guard": "raises NotPreRegistered before pre-registration, mirroring record_test()"
+      },
+      {
+        "name": "ReSpec._alternative",
+        "signature": "Optional[Result] = None (new dataclass field)",
+        "purpose": "storage; None = NOT MEASURED, never 0.0"
+      },
+      {
+        "name": "ReSpec.alternative_result",
+        "signature": "() -> Result",
+        "purpose": "the alternative's measurement; empty Result = NOT MEASURED"
+      },
+      {
+        "name": "ReSpec.beats_alternative",
+        "signature": "() -> Optional[bool]",
+        "purpose": "None when either side is NOT MEASURED; a TIE is not beating it"
+      },
+      {
+        "name": "ReSpec.alternative_gap_pp",
+        "signature": "() -> Optional[float]",
+        "purpose": "(test - alternative) * 100 in pp; None when either side is NOT MEASURED"
+      },
+      {
+        "name": "ReSpec.verdict",
+        "signature": "(require_beating_alternative: bool = False) -> str",
+        "purpose": "the OPT-IN flag; default False == the pre-M1 behaviour, unchanged"
+      },
+      {
+        "name": "ReSpec.strict_verdict",
+        "signature": "() -> str",
+        "purpose": "verdict(require_beating_alternative=True), spelled out for the fan-in"
+      }
+    ]
+  },
+  "decisive_ladder": {
+    "applies_only_when": "require_beating_alternative is True AND test_result().gate_passed is True",
+    "alternative_not_measured": "alternative-not-measured - a pass against an unmeasured alternative cannot be certified, so it is refused rather than silently granted",
+    "did_not_beat_it": "loses-to-alternative - decisive, whatever the baseline says; a TIE (== ) counts as not beating it",
+    "did_beat_it": "the pre-existing ladder applies unchanged, so fixed still additionally requires the recorded baseline (beat alternative + no baseline -> passes-gate-unverified)",
+    "gate_never_passed": "still-losing / improved-not-passing are returned unchanged, with the flag on or off - the new condition does not re-label a record the gate already refused"
+  },
+  "behaviour_preserved": {
+    "claim": "the DEFAULT verdict() is identical to the pre-M1 logic over every reachable state",
+    "method": "the pre-M1 ladder was copied verbatim into a checker and compared against the new default path across the full cross-product pre_registered x gate_passed x total_return x baseline_return x alternative_return",
+    "command": "/usr/bin/python3 ~/.hermes/cache/scratch/m1_prove_default_unchanged.py",
+    "states_compared": 720,
+    "divergences": 0,
+    "gate_passing_states_checked_under_the_decisive_path": 120,
+    "passes_that_leaked_past_the_decisive_condition": 0,
+    "second_proof": "tests/test_fix3_gate.py asserts all five pinned tokens through the default path, and asserts that C3's own record keeps its old default token verbatim (passes-gate-unverified) while the opt-in path refuses it (loses-to-alternative)"
+  },
+  "pinned_tokens_unchanged": [
+    "fixed",
+    "improved-not-passing",
+    "still-losing",
+    "passes-gate-unverified",
+    "not-measured"
+  ],
+  "refusal_branches_unchanged": [
+    "test_result() still raises NotPreRegistered before pre-registration",
+    "an overlapping test window still raises WindowOverlap at construction",
+    "verdict() on an un-frozen record still returns not-measured (a value, not an exception), with the flag on and off",
+    "attribution with no measured separation is still refused by record_test()/pre_register()",
+    "the new record_alternative_test() ADDS a guard (refuses before pre-registration); none was relaxed"
+  ],
+  "tests": {
+    "file": "tests/test_fix3_gate.py",
+    "count": 12,
+    "tdd": {
+      "red_first": true,
+      "red_command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_fix3_gate.py",
+      "red_result": "11 failed, 1 passed in 0.21s",
+      "red_reason_is_behavioural_not_import": "AttributeError: 'ReSpec' object has no attribute 'record_alternative_test' - the module imports fine; the CAPABILITY is absent. The 1 pass is the regression pin, which passes before the fix as well because the default path is unchanged by design.",
+      "red_log": "out/wave_fix3/M1_tdd_red.txt",
+      "green_command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_fix3_gate.py tests/test_fix_contract.py",
+      "green_result": "21 passed in 0.22s"
+    }
+  },
+  "suites": {
+    "interpreter": "/usr/bin/python3 (Python 3.9.6)",
+    "fx_suite": {
+      "command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest",
+      "baseline_before_this_unit": "1823 passed, 6 skipped, 1 xfailed",
+      "after_this_unit": "1846 passed, 6 skipped, 1 xfailed - 0 FAILED",
+      "log": "out/wave_fix3/M1_fx_suite_green.txt",
+      "note": "the rise from 1823 is the 12 new M1 tests plus tests added concurrently by sibling units in the same repo; every pre-existing test is still green"
+    },
+    "dcc_suite": {
+      "command": "cd ~/knowledge/dcc-phase-signals && /usr/bin/python3 -m pytest",
+      "note": "this repo imports harness.fix_contract FROM ~/knowledge/mql5-bots, so it is the cross-repo regression check",
+      "baseline_before_this_unit": "735 passed in 890.78s",
+      "after_this_unit": "735 passed in 685.84s - 0 FAILED, exit 0",
+      "log": "out/wave_fix3/M1_dcc_suite_green.txt"
+    }
+  },
+  "cross_repo_import_check": {
+    "command": "cd ~/knowledge/dcc-phase-signals && /usr/bin/python3 -c \"import sys,os; sys.path.insert(0, os.path.expanduser('~/knowledge/mql5-bots')); import harness.fix_contract as fc; print(fc.__file__, hasattr(fc.ReSpec,'record_alternative_test'), hasattr(fc.ReSpec,'strict_verdict'))\"",
+    "result": "/Users/ahmedhassan/knowledge/mql5-bots/harness/fix_contract.py True True",
+    "verdict_signature_seen": "(self, require_beating_alternative: bool = False) -> str"
+  },
+  "disclosure": "No window in this programme is virgin. The DEV and TEST windows were read by earlier waves, and for the DCC clusters the lever was chosen ON the test window. The protocol is a discipline, not a claim of uncontaminated out-of-sample data.",
+  "evidence_boundary": "IMPLEMENTED: the contract change and its tests. M1 computes NO performance figure of its own - it holds a record. The C3 figures are CITED from dcc-phase-signals/docs/FIX_C3_supply_procurement.md, the record that measured them, and are pinned in the test file as constants so the decisive condition is tied to a real measured loss rather than an invented one. No market data, no strategy and no backtest was run by this unit.",
+  "not_weakened": "no anti-fabrication guard was relaxed to make this unit pass; the change is additive and the default path is proven identical over 720 states"
+}

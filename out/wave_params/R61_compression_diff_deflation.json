@@ -1,0 +1,595 @@
+{
+ "arm_statistics_T1_defer": {
+  "compressed": {
+   "mean_bps": 2.262501812603381,
+   "n": 14002,
+   "sd_bps": 51.240397119604665,
+   "se_bps": 0.4330294668245135,
+   "t_stat": 5.22482183301458
+  },
+  "control": {
+   "mean_bps": -1.2754474416888895,
+   "n": 10382,
+   "sd_bps": 80.03984360450568,
+   "se_bps": 0.7855353238178941,
+   "t_stat": -1.6236665659920961
+  }
+ },
+ "breakeven_trials": {
+  "clears_at_1": 1.0,
+  "clears_at_2": 0.9875368472199774,
+  "clears_at_3": 0.946380587744316,
+  "definition": "largest n_trials at which Phi still clears 0.97; the search starts at N = 2 because Phi is undefined below it. None means it does not clear at ANY definable count.",
+  "largest_n_trials_clearing_0_97": 2.4937884078264387
+ },
+ "cost_bps_round_trip": 0.178,
+ "declared_sharpe_basis": {
+  "T": 27,
+  "T_definition": "calendar years in which BOTH arms have at least one trade",
+  "acceptance_bar_phi_z": 0.97,
+  "moment_convention": "this difference series' own 27 yearly observations, population moments, raw kurtosis (normal = 3), matching R6's convention",
+  "no_mixing_rule": "the per-trade difference t is reported but never deflated: it is a different basis and is not combined with this one anywhere",
+  "observation": "compressed arm mean net bps per trade in year y MINUS control arm mean net bps per trade in the same year y",
+  "period": "one year",
+  "raw_kurtosis_population": 2.989122285649855,
+  "sharpe": 0.8645246395856747,
+  "sharpe_formula": "mean(per-year differences) / stdev(per-year differences, ddof=1)",
+  "skew_population": -0.5698157553229738,
+  "trial_sharpe_variance_used": 0.2580486855898455,
+  "trial_variance_source": "R6_candidate_gate.json :: trial_sharpe_variance -- the population variance of the per-YEAR Sharpes of the 4,785 swept cells; inherited from R29/R51/R57, NOT re-chosen, so this bar is the one the level was judged against",
+  "units": "per_period",
+  "why_this_basis": "every element -- the statistic, the observation count and the trial variance -- is per YEAR, so no annualisation step exists and none is implied. R57 used the identical basis for the level, which is what makes the two failures comparable."
+ },
+ "difference_statistic": {
+  "T": 27,
+  "max_bps": 15.641084434595003,
+  "mean_bps": 4.8336136460702965,
+  "min_bps": -7.838487405805774,
+  "observation": "compressed arm mean net bps per trade that year MINUS control arm mean net bps per trade the same year",
+  "period": "one year",
+  "raw_kurtosis_population": 2.989122285649855,
+  "sd_ddof1_bps": 5.591065222139668,
+  "se_bps": 1.076001003686364,
+  "sharpe_formula": "mean(per-year differences) / stdev(per-year differences, ddof=1)",
+  "sharpe_per_year": 0.8645246395856747,
+  "skew_population": -0.5698157553229738,
+  "status": "MEASURED",
+  "t_years": 4.492201800472682,
+  "units": "per_period",
+  "years_negative": 4,
+  "years_positive": 23
+ },
+ "effect_on_family_trial_count": 0,
+ "effect_on_family_trial_count_note": "zero: this is a deflation of an already-booked claim, not a new hypothesis. The count stays at 180.",
+ "elapsed_seconds": 2.8,
+ "gates": {
+  "both_passed": true,
+  "gate_1_R57_R51_phi": {
+   "basis": {
+    "T": 28.0,
+    "kurt": 2.2913232171712,
+    "sharpe": 0.8835492522436691,
+    "skew": 0.2483202897338874,
+    "trial_var": 0.2580486855898455
+   },
+   "checks": [
+    {
+     "abs_delta": 0.0,
+     "n_trials": 14.898058034211884,
+     "recomputed": 0.47080872075027724,
+     "recorded_in_R57": 0.47080872075027724,
+     "what": "Phi(z) at R29 n_eff, on R51's candidate basis",
+     "within_1e_9": true
+    },
+    {
+     "abs_delta": 0.0,
+     "n_trials": 26.083754177095766,
+     "recomputed": 0.2368945975739454,
+     "recorded_in_R57": 0.2368945975739454,
+     "what": "Phi(z) at R29 n_eff, on R51's candidate basis",
+     "within_1e_9": true
+    }
+   ],
+   "note": "Phi is R57's own statistic, called through R29's _phi.  A PASS proves this unit reads the same basis the level was judged on, so every Phi below is comparable to the same 0.97 bar.",
+   "status": "PASS",
+   "tolerance": 1e-09
+  },
+  "gate_2_R58_T1_defer": {
+   "checks": [
+    {
+     "abs_delta": 0.0,
+     "field": "compressed_net_bps",
+     "recomputed": 2.262501812603381,
+     "recorded": 2.262501812603381,
+     "within_1e_9": true
+    },
+    {
+     "abs_delta": 0.0,
+     "field": "control_net_bps",
+     "recomputed": -1.2754474416888895,
+     "recorded": -1.2754474416888895,
+     "within_1e_9": true
+    },
+    {
+     "abs_delta": 0.0,
+     "field": "difference_bps",
+     "recomputed": 3.53794925429227,
+     "recorded": 3.53794925429227,
+     "within_1e_9": true
+    },
+    {
+     "abs_delta": 0.0,
+     "field": "difference_t",
+     "recomputed": 3.9442725009393933,
+     "recorded": 3.9442725009393933,
+     "within_1e_9": true
+    },
+    {
+     "abs_delta": 0.0,
+     "field": "compressed_trades",
+     "recomputed": 14002.0,
+     "recorded": 14002,
+     "within_1e_9": true
+    },
+    {
+     "abs_delta": 0.0,
+     "field": "control_trades",
+     "recomputed": 10382.0,
+     "recorded": 10382,
+     "within_1e_9": true
+    }
+   ],
+   "note": "recomputed from R58's recorded per-trade net_bps lists, unmodified; the difference is Welch's unequal-variance test, the same test R58 used",
+   "se_net_diff_bps": 0.8969839820777215,
+   "status": "PASS",
+   "tolerance": 1e-09,
+   "treatment": "T1_defer -- the symmetric treatment R58's verdict rests on",
+   "welch_df": 16517.852469644436
+  },
+  "rule": "the unit writes nothing if either gate fails"
+ },
+ "level_comparison": {
+  "difference": {
+   "T": 27.0,
+   "breakeven_trials": 2.4937884078264387,
+   "phi_at_180": 0.025461246109986884,
+   "required_sharpe_at_180": 2.1784713121590347,
+   "sd_ddof1_bps": 5.591065222139668,
+   "sharpe_per_year": 0.8645246395856747,
+   "shortfall_bps_per_year": 7.34636154477105,
+   "shortfall_sharpe": 1.31394667257336
+  },
+  "level_as_R57_deflated_it": {
+   "T": 28,
+   "phi_at_180": 0.7488905007148379,
+   "phi_reproduced_matches_R57": true,
+   "required_sharpe_at_180": 1.870972943707824,
+   "sd_ddof1_bps": 6.722387460393682,
+   "sharpe_per_year": 1.5387542098535834,
+   "shortfall_bps_per_year": 2.233303050569613,
+   "shortfall_sharpe": 0.3322187338542406,
+   "verdict": "FAILED at 180 trials (R57's recorded conclusion, reproduced here)",
+   "what": "the 9.216 net bps headline LEVEL on R54's baseline (skip) treatment"
+  },
+  "level_under_the_same_T1_defer_treatment": {
+   "breakeven_trials": null,
+   "mean_bps": 2.34242179648881,
+   "phi_at_180": 0.0007817800641801764,
+   "raw_kurtosis_population": 6.161068723208534,
+   "required_sharpe_at_180": 2.43551324233884,
+   "sd_ddof1_bps": 3.610533463507715,
+   "sharpe_per_year": 0.6487744318572508,
+   "shortfall_bps_per_year": 6.451080265791747,
+   "shortfall_sharpe": 1.7867388104815891,
+   "skew_population": 0.10934745084759791,
+   "verdict": "FAILS even harder: it does not clear 0.97 at ANY count above 1",
+   "what": "the compressed arm's per-year mean net bps on T1 DEFER -- the level the difference claim is computed from",
+   "years": 28
+  }
+ },
+ "not_measured": {
+  "phi_between_1_and_2_trials": {
+   "missing_input": "expected_max_sharpe is undefined at 1 < N < 2: the benchmark contains Phi^-1(1 - 1/N), which has no value there. Phi at N = 1 is 1.0 for ANY Sharpe by construction.",
+   "status": "NOT MEASURED",
+   "value": null,
+   "what_would_settle_it": "nothing -- the statistic has no value on that interval, so no count between 1 and 2 can be used as a bar"
+  },
+  "trial_variance_of_the_difference": {
+   "direction_if_it_differed": "a difference of two noisy series has more dispersion than either level, so the measured V is if anything too kind to the difference claim; the family-V sensitivity bounds the size of that effect",
+   "missing_input": "per-year difference Sharpes of the 179 prior trials -- the programme records per-year Sharpes of LEVELS (R6's V), never of compressed-minus-control differences",
+   "status": "NOT MEASURED",
+   "value": null,
+   "what_would_settle_it": "rebuild every prior trial's per-year difference series and take its population variance"
+  }
+ },
+ "phi_by_trial_count": [
+  {
+   "clears_0_97": true,
+   "n_trials": 1.0,
+   "phi_z": 1.0,
+   "required_sharpe_for_0_97": null,
+   "required_sharpe_note": "None is not missing data: at n_trials = 1 the expected-maximum benchmark is undefined and Phi is identically 1.0, so no finite Sharpe fails the bar and there is nothing to invert for. Phi is NOT MEASURED for 1 < N < 2 (see not_measured).",
+   "shortfall_sharpe": null
+  },
+  {
+   "clears_0_97": true,
+   "n_trials": 2.0,
+   "phi_z": 0.9875368472199774,
+   "required_sharpe_for_0_97": 0.7450338667942511,
+   "shortfall_sharpe": -0.11949077279142362
+  },
+  {
+   "clears_0_97": false,
+   "n_trials": 3.0,
+   "phi_z": 0.946380587744316,
+   "required_sharpe_for_0_97": 0.9544398633328186,
+   "shortfall_sharpe": 0.08991522374714389
+  },
+  {
+   "clears_0_97": false,
+   "n_trials": 40.0,
+   "phi_z": 0.17747663318396756,
+   "required_sharpe_for_0_97": 1.8202809310119923,
+   "shortfall_sharpe": 0.9557562914263176
+  },
+  {
+   "clears_0_97": false,
+   "n_trials": 159.0,
+   "phi_z": 0.03047239264468254,
+   "required_sharpe_for_0_97": 2.15108392095733,
+   "shortfall_sharpe": 1.286559281371655
+  },
+  {
+   "clears_0_97": false,
+   "n_trials": 180.0,
+   "phi_z": 0.025461246109986884,
+   "required_sharpe_for_0_97": 2.1784713121590347,
+   "shortfall_sharpe": 1.31394667257336
+  }
+ ],
+ "phi_by_trial_count_sensitivity": {
+  "rows": [
+   {
+    "clears_0_97": true,
+    "n_trials": 1.0,
+    "phi_z": 1.0,
+    "required_sharpe_for_0_97": null,
+    "required_sharpe_note": "None is not missing data: at n_trials = 1 the expected-maximum benchmark is undefined and Phi is identically 1.0, so no finite Sharpe fails the bar and there is nothing to invert for. Phi is NOT MEASURED for 1 < N < 2 (see not_measured).",
+    "shortfall_sharpe": null
+   },
+   {
+    "clears_0_97": false,
+    "n_trials": 2.0,
+    "phi_z": 0.969385153619065,
+    "required_sharpe_for_0_97": 0.8674985798456998,
+    "shortfall_sharpe": 0.0029739402600250653
+   },
+   {
+    "clears_0_97": false,
+    "n_trials": 3.0,
+    "phi_z": 0.8419430000497973,
+    "required_sharpe_for_0_97": 1.1589054458273282,
+    "shortfall_sharpe": 0.2943808062416535
+   },
+   {
+    "clears_0_97": false,
+    "n_trials": 40.0,
+    "phi_z": 0.006447665019370073,
+    "required_sharpe_for_0_97": 2.3659739223702223,
+    "shortfall_sharpe": 1.5014492827845476
+   },
+   {
+    "clears_0_97": false,
+    "n_trials": 159.0,
+    "phi_z": 7.463929937089888e-05,
+    "required_sharpe_for_0_97": 2.826380822520747,
+    "shortfall_sharpe": 1.9618561829350722
+   },
+   {
+    "clears_0_97": false,
+    "n_trials": 180.0,
+    "phi_z": 4.8112700607746964e-05,
+    "required_sharpe_for_0_97": 2.8644698956625216,
+    "shortfall_sharpe": 1.999945256076847
+   }
+  ],
+  "source": "R57 :: deflation.trial_sharpe_variance_candidates.compression_family_14_cell_variance -- the dispersion this rule's own family actually shows, 1.89x larger than R6's V, i.e. the STRICTER reading",
+  "trial_sharpe_variance": 0.488562473982502,
+  "why_reported": "V for a per-year LEVEL Sharpe dispersion is measured; V for a per-year DIFFERENCE Sharpe dispersion is not. Both recorded V's are shown so the verdict cannot hinge on an unmeasured choice."
+ },
+ "question": "does the compression DIFFERENCE -- compressed minus control under R58's symmetric DEFER treatment -- survive deflation at the programme's honest 180-trial count, and how does its failure compare with the level's?",
+ "required_at_family_count": {
+  "n_trials": 180.0,
+  "observed_difference_bps_per_year": 4.8336136460702965,
+  "observed_difference_sharpe": 0.8645246395856747,
+  "phi_at_family_count": 0.025461246109986884,
+  "required_difference_bps_per_year": 12.179975190841347,
+  "required_difference_sharpe_for_phi_0_97": 2.1784713121590347,
+  "sharpes_needed_as_a_multiple_of_observed": 2.5198487265823584,
+  "shortfall_bps_per_year": 7.34636154477105,
+  "shortfall_sharpe": 1.31394667257336
+ },
+ "treatment": "R58 T1_defer -- an ambiguous first bar defers the entry instead of dropping the day, applied to both arms identically",
+ "trials_in_this_test": 0,
+ "trials_in_this_test_note": "nothing was simulated, selected or fitted: every number is arithmetic on R58's recorded trade lists, R57's recorded basis constants and R6's recorded V. No candidate was chosen and no trial was burned.",
+ "unit": "R61",
+ "units_trap_declared_not_used": {
+  "form": "|mean diff bps| / Welch se * sqrt(total trades / T)",
+  "is_a_sharpe": false,
+  "value": 134.9987820469461,
+  "why_not_used": "this is the per-trade difference t scaled by sqrt(n) and it is NOT an annualised Sharpe; it assumes the 24,384 trades are independent draws, which R54's own caveat contradicts. It is computed once so the size of the artefact is visible (135.0) and is used for no reading, no bar and no verdict."
+ },
+ "verdict": "NO. The difference claim does not clear the bar at the honest 180-trial count, and it does not come close. On the declared basis (per-year, T = 27 paired calendar years, observation = compressed mean net bps per trade minus control mean net bps per trade in the same year) the difference's Sharpe is 0.8645: a mean of 4.834 bps a year on a year-to-year sd of 5.591 bps. Phi(z) at 180 trials is 0.025461 against the 0.97 bar, i.e. the claim is 0.9445 short. Clearing 0.97 at 180 trials needs a difference Sharpe of 2.1785 -- 12.180 bps a year against the 4.834 bps observed, a shortfall of 1.3139 Sharpe and 7.346 bps. It clears only at the vacuous N = 1 (Phi 1.0 for any Sharpe at all, including a negative one) and at N = 2 (0.9875); it stops clearing at N = 2.49. The difference's per-trade t of 3.94 over 24,384 trades is real and is not the question: clustered to one observation per year the same trades give t = 4.49, and the deflation reads the clustered series, not the trade count. THE COMPARISON, WHICH IS THE POINT: on the level R57 deflated (Sharpe 1.5388), the failure was 0.3322 Sharpe / 2.233 bps -- so the difference fails 3.96x harder in Sharpe and 3.29x harder in bps than the level did. That is the opposite of what a 'smaller but cleaner' claim would do: subtracting the skip artefact shrank the mean from 9.216 to 3.538 bps but left the year-to-year dispersion intact (5.591 bps), so the per-year Sharpe fell from 1.5388 to 0.8645 rather than rising. Against the level recomputed on the SAME defer treatment (compressed arm alone, Sharpe 0.6488, Phi at 180 = 0.000782) the difference fails slightly LESS in Sharpe (1.3139 vs 1.7867, ratio 0.74) and slightly MORE in bps (7.346 vs 6.451, ratio 1.14), because the difference series is the more volatile of the two (sd 5.591 vs 3.611 bps). Both are failures by an order of magnitude on Phi, and the level fails at every definable count while the difference survives to 2.49. So: the level was the wrong quantity, and the difference is the right one -- it is still not certifiable. The rule's remaining hope was never that the difference would deflate better; it is that the per-year basis is the STRICT reading, and the basis that would pass (a per-trade statistic scaled by sqrt(n)) is the units defect this programme has already ruled out. NOT CERTIFIED at 180 trials.",
+ "verdict_kind": "FAILS -- THE DIFFERENCE DOES NOT SURVIVE DEFLATION AT 180",
+ "verdict_numbers": {
+  "breakeven_trials": 2.4937884078264387,
+  "difference_T_years": 27.0,
+  "difference_mean_bps": 4.8336136460702965,
+  "difference_sd_bps": 5.591065222139668,
+  "difference_sharpe_per_year": 0.8645246395856747,
+  "difference_shortfall_over_R57_level_shortfall_bps": 3.2894602203213443,
+  "difference_shortfall_over_R57_level_shortfall_sharpe": 3.9550649577451216,
+  "difference_shortfall_over_T1_level_shortfall_bps": 1.1387800557569756,
+  "difference_shortfall_over_T1_level_shortfall_sharpe": 0.7353882195121765,
+  "difference_t_per_trade_R58": 3.9442725009393933,
+  "difference_t_years": 4.492201800472682,
+  "level_R57_sharpe": 1.5387542098535834,
+  "level_R57_shortfall_bps": 2.233303050569613,
+  "level_R57_shortfall_sharpe": 0.3322187338542406,
+  "level_T1_breakeven_trials": null,
+  "level_T1_phi_at_180": 0.0007817800641801764,
+  "level_T1_sharpe": 0.6487744318572508,
+  "level_T1_shortfall_bps": 6.451080265791747,
+  "level_T1_shortfall_sharpe": 1.7867388104815891,
+  "phi_at_1": 1.0,
+  "phi_at_159": 0.03047239264468254,
+  "phi_at_180": 0.025461246109986884,
+  "phi_at_2": 0.9875368472199774,
+  "phi_at_3": 0.946380587744316,
+  "phi_at_40": 0.17747663318396756,
+  "required_bps_at_180": 12.179975190841347,
+  "required_sharpe_at_180": 2.1784713121590347,
+  "shortfall_bps_at_180": 7.34636154477105,
+  "shortfall_sharpe_at_180": 1.31394667257336
+ },
+ "wave": "WAVE_PARAMS",
+ "why_this_test": "R57 deflated the LEVEL (9.216 bps) at 180 trials and it failed (Phi 0.7489). R58 then showed the level was partly a skip artefact and that what survives is the DIFFERENCE (+3.538 bps, t 3.94). The level was the wrong quantity, and the difference had never been deflated. This unit deflates it on the treatment R58's verdict rests on.",
+ "year_series": [
+  {
+   "compressed_mean_net_bps": 7.195527790842175,
+   "compressed_trades": 349,
+   "control_mean_net_bps": -5.170724277523207,
+   "control_trades": 393,
+   "difference_bps": 12.366252068365382,
+   "year": 2000
+  },
+  {
+   "compressed_mean_net_bps": -0.04320206480148489,
+   "compressed_trades": 505,
+   "control_mean_net_bps": -9.350381472964495,
+   "control_trades": 285,
+   "difference_bps": 9.30717940816301,
+   "year": 2001
+  },
+  {
+   "compressed_mean_net_bps": 1.260544316088299,
+   "compressed_trades": 461,
+   "control_mean_net_bps": -7.9426444603349395,
+   "control_trades": 290,
+   "difference_bps": 9.20318877642324,
+   "year": 2002
+  },
+  {
+   "compressed_mean_net_bps": 2.5092299866510914,
+   "compressed_trades": 373,
+   "control_mean_net_bps": -13.131854447943912,
+   "control_trades": 369,
+   "difference_bps": 15.641084434595003,
+   "year": 2003
+  },
+  {
+   "compressed_mean_net_bps": 3.351607752550569,
+   "compressed_trades": 436,
+   "control_mean_net_bps": -7.395969367809117,
+   "control_trades": 319,
+   "difference_bps": 10.747577120359686,
+   "year": 2004
+  },
+  {
+   "compressed_mean_net_bps": -2.9424897964369796,
+   "compressed_trades": 448,
+   "control_mean_net_bps": 4.895997609368794,
+   "control_trades": 267,
+   "difference_bps": -7.838487405805774,
+   "year": 2005
+  },
+  {
+   "compressed_mean_net_bps": 2.1028129964066444,
+   "compressed_trades": 508,
+   "control_mean_net_bps": -2.072675935028481,
+   "control_trades": 282,
+   "difference_bps": 4.175488931435126,
+   "year": 2006
+  },
+  {
+   "compressed_mean_net_bps": 3.9068441688125644,
+   "compressed_trades": 492,
+   "control_mean_net_bps": -5.623182432316182,
+   "control_trades": 356,
+   "difference_bps": 9.530026601128746,
+   "year": 2007
+  },
+  {
+   "compressed_mean_net_bps": 13.06835876007305,
+   "compressed_trades": 190,
+   "control_mean_net_bps": 6.294081076487908,
+   "control_trades": 738,
+   "difference_bps": 6.774277683585142,
+   "year": 2008
+  },
+  {
+   "compressed_mean_net_bps": 3.686330434661115,
+   "compressed_trades": 655,
+   "control_mean_net_bps": 5.872764413790874,
+   "control_trades": 251,
+   "difference_bps": -2.1864339791297587,
+   "year": 2009
+  },
+  {
+   "compressed_mean_net_bps": 3.721643684656011,
+   "compressed_trades": 572,
+   "control_mean_net_bps": -4.317206211439483,
+   "control_trades": 347,
+   "difference_bps": 8.038849896095494,
+   "year": 2010
+  },
+  {
+   "compressed_mean_net_bps": 7.285842079523785,
+   "compressed_trades": 456,
+   "control_mean_net_bps": 3.2861613086978014,
+   "control_trades": 350,
+   "difference_bps": 3.999680770825983,
+   "year": 2011
+  },
+  {
+   "compressed_mean_net_bps": 0.3016930171267259,
+   "compressed_trades": 685,
+   "control_mean_net_bps": -6.788022654563738,
+   "control_trades": 170,
+   "difference_bps": 7.089715671690464,
+   "year": 2012
+  },
+  {
+   "compressed_mean_net_bps": 4.127804039327019,
+   "compressed_trades": 432,
+   "control_mean_net_bps": 0.26964862887980484,
+   "control_trades": 456,
+   "difference_bps": 3.8581554104472144,
+   "year": 2013
+  },
+  {
+   "compressed_mean_net_bps": 2.9901092120355397,
+   "compressed_trades": 673,
+   "control_mean_net_bps": -3.158676203632882,
+   "control_trades": 309,
+   "difference_bps": 6.148785415668422,
+   "year": 2014
+  },
+  {
+   "compressed_mean_net_bps": 3.0433531279309833,
+   "compressed_trades": 371,
+   "control_mean_net_bps": 8.776192769659865,
+   "control_trades": 493,
+   "difference_bps": -5.732839641728882,
+   "year": 2015
+  },
+  {
+   "compressed_mean_net_bps": 2.1490403152086075,
+   "compressed_trades": 447,
+   "control_mean_net_bps": -2.38755689567153,
+   "control_trades": 407,
+   "difference_bps": 4.536597210880137,
+   "year": 2016
+  },
+  {
+   "compressed_mean_net_bps": -1.0830180518164962,
+   "compressed_trades": 663,
+   "control_mean_net_bps": -6.066685752108948,
+   "control_trades": 278,
+   "difference_bps": 4.983667700292452,
+   "year": 2017
+  },
+  {
+   "compressed_mean_net_bps": 2.387270076823135,
+   "compressed_trades": 557,
+   "control_mean_net_bps": -4.068209560461588,
+   "control_trades": 448,
+   "difference_bps": 6.455479637284723,
+   "year": 2018
+  },
+  {
+   "compressed_mean_net_bps": 0.4002641056228019,
+   "compressed_trades": 699,
+   "control_mean_net_bps": -0.2564462532908574,
+   "control_trades": 377,
+   "difference_bps": 0.6567103589136594,
+   "year": 2019
+  },
+  {
+   "compressed_mean_net_bps": 4.816899268191721,
+   "compressed_trades": 400,
+   "control_mean_net_bps": -1.807195972456216,
+   "control_trades": 612,
+   "difference_bps": 6.624095240647937,
+   "year": 2020
+  },
+  {
+   "compressed_mean_net_bps": 0.9655624423908004,
+   "compressed_trades": 768,
+   "control_mean_net_bps": 0.5544825105278407,
+   "control_trades": 329,
+   "difference_bps": 0.41107993186295966,
+   "year": 2021
+  },
+  {
+   "compressed_mean_net_bps": 1.8511832927409246,
+   "compressed_trades": 275,
+   "control_mean_net_bps": 7.312608134058731,
+   "control_trades": 794,
+   "difference_bps": -5.461424841317807,
+   "year": 2022
+  },
+  {
+   "compressed_mean_net_bps": 1.066794738072686,
+   "compressed_trades": 860,
+   "control_mean_net_bps": 0.7662512800891695,
+   "control_trades": 256,
+   "difference_bps": 0.30054345798351656,
+   "year": 2023
+  },
+  {
+   "compressed_mean_net_bps": 2.3078092037072837,
+   "compressed_trades": 610,
+   "control_mean_net_bps": -7.439248534091193,
+   "control_trades": 452,
+   "difference_bps": 9.747057737798476,
+   "year": 2024
+  },
+  {
+   "compressed_mean_net_bps": 2.944006620062681,
+   "compressed_trades": 579,
+   "control_mean_net_bps": -4.0226644250254155,
+   "control_trades": 455,
+   "difference_bps": 6.966671045088097,
+   "year": 2025
+  },
+  {
+   "compressed_mean_net_bps": 0.29660680997949823,
+   "compressed_trades": 519,
+   "control_mean_net_bps": -3.867982992365859,
+   "control_trades": 299,
+   "difference_bps": 4.164589802345357,
+   "year": 2026
+  }
+ ],
+ "year_series_notes": {
+  "T": 27,
+  "compressed_only_years_no_pair": [
+   1999
+  ],
+  "control_only_years_no_pair": [],
+  "r58_recorded_year_clustered": {
+   "clears_1_96": true,
+   "compressed_mean_of_yearly_means_bps": 2.5204217964888085,
+   "compressed_years": 28,
+   "compressed_years_positive": 25,
+   "control_mean_of_yearly_means_bps": -1.9271533376839736,
+   "control_years": 27,
+   "control_years_positive": 9,
+   "diff_bps": 4.447575134172782,
+   "t_years": 3.534746667774466,
+   "why": "adjacent breakout days sit in the same volatility regime, so a per-trade t overstates the sample. One observation per calendar year is the same trades, not a different rule"
+  },
+  "why_paired": "R58 differenced two UNEQUAL year sets (28 compressed years against 27 control years). Pairing WITHIN year removes the between-year level difference and makes T the count of years in which the comparison exists at all, which is what a per-year Sharpe needs."
+ }
+}

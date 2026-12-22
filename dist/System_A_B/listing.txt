@@ -1,0 +1,202 @@
+MQL5 MARKET SUBMISSION - ONE BLOCK PER FORM FIELD
+Product id (bundle name): System_A_B
+Paste each block into the matching field of the marketplace product form. No markdown.
+No editing required. ASCII only. Every block below is exactly what goes in the field.
+
+========================================================================
+[PRODUCT NAME]
+========================================================================
+Verifiable Risk Governance for MT5
+
+Character count: 34 of the published maximum of 50.
+
+Published name rules (MetaTrader 5 Help, How to Become a Seller): the name should
+start with a capital letter and be clear for non-professionals; only Latin
+characters and numbers are allowed; the length should not exceed 50 characters;
+do not insert the version number; do not overuse abbreviations.
+
+NOTE - DO NOT PASTE THIS NOTE. The product id System_A_B uses an
+underscore. The published name rule admits Latin characters and numbers, so the
+underscore is written as a space here. The product id stays the bundle name.
+
+========================================================================
+[SHORT DESCRIPTION]
+========================================================================
+A developer tool for MT5: one gate that decides what reaches the broker, every verdict and refusal in one hash-chained log, a read-only console, and a verification report for any bot including when the answer is no.
+
+NOTE - DO NOT PASTE THIS NOTE.
+Character count of the text above: 215.
+The published field limits I could find: MetaTrader 5 Help, How to Become a Seller, documents
+the Name field (max 50 characters) and the screenshot spec (640 x 480 pixels, up to 12 images,
+English text). It does NOT publish a short-description character limit, and I could not find one
+anywhere on mql5.com. Third-party submission drafts circulating on live product pages cite 100,
+150, 160, 250, 255 and 300, so the limit is UNVERIFIED. If the form caps the field below 215
+characters, paste this fallback instead (character count 158):
+
+A developer tool for MT5: one gate deciding what reaches the broker, every verdict and refusal in one hash-chained log, and a verification report for any bot.
+
+NOTE - DO NOT PASTE THIS NOTE. The compiled file also carries its own short
+description, set by the #property description directive inside it, which the
+terminal shows at program start:
+
+No compiled file exists for this product, so it carries no #property description. The MQL5 include header declares the gate and the detector as an importable library.
+
+========================================================================
+[FULL DESCRIPTION]
+========================================================================
+This is a developer tool for MT5. It is not a signal, not an Expert Advisor and not a strategy. It does not tell anyone what to trade, and it does not promise a return.
+
+It has three parts.
+
+1. The governance chassis
+
+Strategies propose; a single gate decides; the broker accepts nothing else. An order reaches the broker only as a receipt minted by the gate, and the receipt carries a keyed tag over its own fields, so a receipt for a small order cannot be reused for a large one. Every verdict, approved and blocked, and every fill lands in one SHA-256 hash-chained log, so the refusals are as inspectable as the trades. Six bypass vectors are attempted by the test suite and refused. The chassis never opens a trade of its own and has no opinion on direction: it decides whether what was proposed is allowed. The positive case is proven too: the number of orders equals the number of approved gate events in the chain, so there are no orphan orders. Portfolio-level caps that no single strategy can see include a shared position-count cap, a correlation cap, a total-open-risk cap, a per-strategy drawdown budget, and a latched kill-switch.
+
+2. The operator console
+
+Four read-only on-chart panels integrated as one console: a shell, a trade journal over the account's own closed deals, an economic-calendar blackout panel, and a six-row risk read-out. The console states exactly what the operator cannot do: place an order, size a position on the account, hold or widen a risk budget, close or modify a position, trade a news event, or change any value the account holds. No panel has an order path.
+
+3. The verification report
+
+One command, any bot, an honest report, including when the answer is no. Point it at a bot definition and it prints, in a fixed order: where the profit came from, separating realised trades from positions the tester force-closed at the window boundary; whether any measurable feature separates winners from losers; what cost was charged for that basket; what the bot did out of sample after cost; and whether it beat simply holding the basket. A definition that does not declare its cost is refused rather than defaulted. It does not run an Expert Advisor, start a Strategy Tester grid, fetch market data, or place a trade. It reads the bot's own book. A report that loses says so and exits non-zero.
+
+The measured finding the detector carries
+
+Run over an archived fleet of reports, the concentration and boundary detector found carried profit of 16,405.81 on a realised loss of 19,684.62, a ratio of 5.00 times the reported net. That is a defect the detector caught in archived reports, quoted here as the reason the detector exists. It is not a claim about any bot's returns, and no bot's returns are for sale here.
+
+NOT MEASURED
+
+Where a value cannot be computed, the literal text NOT MEASURED is printed, never a fabricated 0.00 that reads as broke even.
+
+Read-only
+
+The verification report reads a bot definition and prints. It places no trade, runs no Expert Advisor and starts no Strategy Tester grid. The console is read-only and has no order path. The chassis places no order of its own and transmits nothing; an order reaches the broker only through its own gate, in process, and the broker is an in-process record, not a broker connection.
+
+Delivery shape
+
+The chassis, the console and the verification report are Python modules. The MQL5 side is an include header and a panel source file. This is not an Expert Advisor and it is not a signal.
+
+Evidence boundary
+
+The chassis and the verification instrument are Python and do not need a compiler. No live or demo account was traded. The panels compile with 0 errors and 0 warnings, but no panel was attached to a chart, and no Strategy Tester pass was made. The MQL5 include header is validated by reading its source text only: no compiler and no run have touched it on the authoring host, so the MQL5 gate is a translation of a measured Python gate, not a re-measurement. No latency figure is claimed; none was measured. The MT5 build is 6259, read from the terminal's own log.
+
+No performance claim is made for this product or for any strategy it governs.
+
+========================================================================
+[CATEGORY]
+========================================================================
+Exact category path to submit under:
+
+Market > MetaTrader 5 > Libraries
+
+Product category radio: Library for expanding program functionality during development
+Type: Library
+Closest alternative filter: Utilities > Risk management (if submitted as a utility instead)
+
+The utility filter names are the published MetaTrader 5 Market utility types:
+Order management, Risk management, Chart management, Informers, Data export,
+Graphical objects, Analyzers, Panels, Games. The Type field offers only Expert
+Advisor, Indicator or Script; these panels are not indicators and not scripts.
+Confirm the filter and the Type at submit time.
+
+========================================================================
+[TAGS / KEYWORDS]
+========================================================================
+risk governance, audit chain, verification report, boundary detection, overfitting, MT5 library
+
+NOTE - DO NOT PASTE THIS NOTE. The submission form documented in MetaTrader 5
+Help lists Name, Product category, Account type, Type, Utility type, Price,
+activations, Logo, Description, Screenshots and Version. It documents no tags or
+keywords field. This list is therefore for the description text and for search,
+not for a dedicated field.
+
+========================================================================
+[SCREENSHOTS]
+========================================================================
+STATUS: BLOCKED - no compliant screenshot of this product exists.
+
+The only image assets on disk are the three demo renders in screenshots/. They show a
+withheld bot's recorded backtest trade, carrying positive currency figures at the target
+levels. That is the WRONG SUBJECT for a read-only panel listing, and a screenshot of a
+strategy's backtest trade with plus figures on this listing is a rule IV.3 exposure
+("present trading strategy backtest results as real trading results", and "hint at profits
+through the Product name, logo, screenshots or description"). They are NOT used here and
+must not be uploaded.
+
+Published screenshot requirements - two live MetaQuotes pages disagree; verified this unit
+(2026-10-16):
+  - MetaTrader 5 Help, "How to Become a Seller": "The required screenshot size is 640 * 480
+    pixels."
+  - MQL5 article 385 and article 999 (both MetaQuotes): minimum 720 pixels on at least one
+    side, maximum 1920x1080, maximum file size 2 MB, formats GIF/PNG/JPG/JPEG, up to 12
+    images, all text in English and well readable.
+The 720-minimum spec is the current one: article 999 and a 2023 moderator thread
+(mql5.com/en/forum/446528) state the 640x480 rule was the older form ("no more and no less")
+and has been replaced. If the live form still enforces exactly 640x480, re-capture at that
+size - flagged as a conflict to confirm at submit time.
+
+Recommended capture: one PNG of the live MetaTrader 5 chart at 1280x720 (within the
+1920x1080 maximum and at least 720 pixels on both sides), English text, under 2 MB.
+
+SLOT 1 (required): NOT APPLICABLE YET - this bundle has no compiled EX5 or EX4 file (its MQL5 shapes are an
+uncompiled panel and an include header; the rest is Python). Rules I.1 and IV.1 admit only
+compiled MQL5/MQL4 programs, so this product cannot be uploaded to the MQL5 Market service
+as assembled. If it is ever given a compiled form, capture the read-only operator console the
+same way as the panels above.
+
+WHY BLOCKED ON THIS HOST: MetaTrader 5 runs under Wine here and launching the terminal
+crashes the Wine server, so the panel cannot be attached to a chart and captured. The capture
+is a human step on a real desktop; it is not faked and not substituted with an unrelated
+image.
+
+LOGO SET: assets/logo_200x200.png, assets/logo_140x140.png, assets/logo_60x60.png in this
+bundle (see docs/ASSET_SPEC.md).
+========================================================================
+[PRICE]
+========================================================================
+39 USD, for unlimited use.
+
+Published price facts (MetaTrader 5 Help, How to Become a Seller): the minimum
+price for all Market products is 30 USD, and the Market service commission of
+20 percent is charged on purchases.
+
+========================================================================
+[WHAT IT DOES NOT CLAIM]
+========================================================================
+READ-ONLY. The product places no order. It has no order path: no OrderSend, no
+PositionOpen, no TRADE_ACTION_DEAL, no CTrade. It sizes nothing on the account
+and holds no risk budget. That is the product, not a limitation.
+
+NO PERFORMANCE CLAIM. It makes no performance claim of any kind: no return, no
+profit factor, no win rate as a claim, no drawdown improvement, no edge. It is
+not a signal and not a strategy. It does not predict price. The metric names the
+panel displays are labels, not claims.
+
+NO MODERATION CLAIM. Only the marketplace operator can pass moderation. Nothing
+here is a moderation pass.
+
+NO COMMERCIAL CLAIM. No revenue, customer, retention, cost-of-acquisition or
+unit-economics figure is claimed. There are none to claim.
+
+NO LATENCY CLAIM. No latency figure is claimed, because none was measured.
+
+NO COMPARISON CLAIM. No comparison with another seller's product is claimed; we
+have not run their code.
+
+========================================================================
+[UPLOAD ORDER - NOT A FORM FIELD]
+========================================================================
+NOT IN THE MQL5 UPLOAD SEQUENCE. Do not submit this bundle to the MQL5 Market service.
+
+Why: the payload is Python (the chassis, the console and the verification report) plus an MQL5
+include header, and no compiled EX5 or EX4 exists for any of it. Rules of Using the Market Service,
+section I.1, limits the Market to programs written in MQL5 or MQL4, and section IV.1 says the
+Product offered through the Market service can be provided only as a compiled file with the EX5 or
+EX4 extension. It cannot be submitted as assembled.
+
+It is priced at 39 USD and needs either a different distribution channel for the Python tool or a
+compiled MQL5 wrapper. That compile is a human step and is not faked here.
+
+The MQL5 upload sequence for the other four products: Panel_Journal, then Panel_Risk, then
+Panel_Enforcement, then Panel_News. The lowest-priced listing goes first, because it carries the
+least purchase friction and is the fastest path to a first sale.

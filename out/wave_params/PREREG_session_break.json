@@ -1,0 +1,50 @@
+{
+  "acceptance_bar": {
+    "deflated_sharpe_ge_0_97": "Phi(z) >= 0.97 at n_trials = 1, the trial count this frozen hypothesis has cost so far",
+    "minimum_sample": "at least 60 forward round trips before the gate is read at all",
+    "positive_information_ratio": "information ratio against buy-and-hold on the identical window",
+    "positive_net_at_venue_cost": "net > 0 with the venue's OWN measured round-trip cost, not the 44.37 bps equity-model overlay"
+  },
+  "artifacts": {
+    "ea": "mql5/Apex_SessionBreak.mq5",
+    "ea_compiles": "0 errors, 0 warnings",
+    "evidence": "out/wave_params/R6_candidate_gate.json",
+    "preset": "mql5/Apex_SessionBreak_WAVE_PARAMS.set"
+  },
+  "code_consistency": {
+    "frozen_inputs_missing_from_ea": [],
+    "frozen_inputs_missing_from_preset": []
+  },
+  "declared_trials_at_registration": 1,
+  "forward_from": "2026-10-21",
+  "frozen_params": {
+    "InpAtrMult": 15.0,
+    "InpHoldBars": 480,
+    "InpMirroredTarget": false,
+    "InpOpenHour": 6,
+    "InpRangeBars": 3,
+    "InpSessionHours": 16
+  },
+  "hypothesis": "Apex_SessionBreak, with the six frozen inputs below, produces a positive gross edge per round trip on EURUSD H1 that survives an uncontaminated forward test.",
+  "known_weaknesses_stated_at_registration": [
+    "the parameters were selected on 1999-2026, so NO historical window is uncontaminated",
+    "the cost condition FAILS at the programme's own 44.37 bps model: -3,920.69 USD",
+    "the venue's own FX round-trip cost is NOT MEASURED on this host; until it is, the cost condition cannot be read on forward data either",
+    "n_trials = 1 is admissible only while nothing has been tested since registration"
+  ],
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "param_hash_sha256": "becb483fc80564f580c8a24081822eb419097ab1cff899d1b719a4e8d8322885",
+  "registered_at": "2026-10-21",
+  "selection_cost_disclosed": {
+    "cells_searched": 4785,
+    "pbo_of_the_selection": 0.05714285714285714,
+    "why_it_matters": "Phi(z) is 0.000 at 4,785 trials and 1.000 at 1. The search is the thing that cannot be certified away, so the forward test is the only remaining evaluation that costs one trial."
+  },
+  "selection_window": [
+    "1999-01-01",
+    "2026-10-20"
+  ],
+  "shipped_defaults_unchanged": "UNCHANGED. InpOpenHour 8 / InpSessionHours 8 / InpAtrMult 1.5 / InpHoldBars 6 / InpMirroredTarget true. The preset is loaded explicitly; the EA's own defaults remain the measured loser, not this.",
+  "unit": "PREREG",
+  "wave": "WAVE_PARAMS"
+}

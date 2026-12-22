@@ -1,0 +1,618 @@
+{
+ "unit": "T3",
+ "wave": "WAVE_PAIRS",
+ "generated": "2026-10-20T20:59:00+03:00",
+ "purpose": "the verdict for WAVE_PAIRS: what GBPUSD, USDJPY and USDCHF changed per bot, what the SNB day says about the risk layer rather than the strategy, and whether the instrument set is exhausted",
+ "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+ "feed": "MT5 Strategy Tester Model=1 (1-minute OHLC, bar-modelled) on every run quoted. The USDCHF 2015 series in section snb is the served .hcc M1 history, read directly, not a tester fill.",
+ "leverage": "1:1",
+ "deposit_usd": 10000.0,
+ "currency": "USD",
+ "siblings_at_write": {
+  "T1": "ABSENT as a record. out/wave_pairs/T1.json does not exist at 20:59. out/wave_pairs/run_pass_pairs.sh exists (20:45). out/wave_pairs/T1_progress.jsonl holds 5 single-year (2026) probe cells and out/wave_pairs/reports/ holds 4 .htm reports.",
+  "T2": "ABSENT as a record. out/wave_pairs/T2.json does not exist at 20:59 and out/wave_pairs/snb/ is empty. out/wave_pairs/run_pass_usdchf.sh exists (20:45).",
+  "consequence": "every GBPUSD, USDJPY and USDCHF full-window cell is NOT MEASURED in this record. 18 cells (3 pairs x 6 bots). The reason is an absent record, not an absent instrument. Five single-year probe cells exist and are listed in probe_cells.",
+  "label": "FETCHED (directory listings at 20:44, 20:45, 20:58 and 20:59)"
+ },
+ "answer_to_the_wave": {
+  "statement": "GBPUSD, USDJPY and USDCHF changed nothing, because nothing was measured on them. The one instrument this programme added to its measured set is US500, and on the like-for-like cost footing it changed the sign of nothing: it made one rule measurable and it raised the benchmark every rule had to clear.",
+  "gate_passes": 0,
+  "bots_withheld": 14,
+  "label": "FETCHED for the US500 readings, NOT MEASURED for the three pairs, INFERRED for the class extension"
+ },
+ "per_bot": [
+  {
+   "bot": "Apex_FadeExtreme",
+   "fx": {
+    "instrument": "EURUSD",
+    "window": "1999-2026",
+    "years": 28,
+    "ir_vs_buyhold_at_22_185_bps": -6.17655250061285,
+    "ir_vs_buyhold_at_0_bps": -0.40309940336528893,
+    "trades": 11721
+   },
+   "us500": {
+    "window": "2018-2026",
+    "years": 9,
+    "ir_at_recorded_charge": -1.3056,
+    "ir_at_charge_removed": -1.0762,
+    "trades": 5313,
+    "positive_years": "4/9"
+   },
+   "gap_on_tester_fills_only": -0.6731,
+   "change_in_kind": false,
+   "pairs": [
+    "GBPUSD",
+    "USDJPY",
+    "USDCHF"
+   ],
+   "pairs_status": "NOT MEASURED"
+  },
+  {
+   "bot": "Apex_GoldTrend",
+   "fx": {
+    "instrument": "XAUUSD",
+    "window": "2004-2026",
+    "years": 23,
+    "ir_vs_buyhold_at_22_185_bps": -2.9617205215032967,
+    "ir_vs_buyhold_at_0_bps": -0.9129671223363429,
+    "trades": 2767
+   },
+   "us500": {
+    "window": "2018-2026",
+    "years": 9,
+    "ir_at_recorded_charge": null,
+    "ir_at_charge_removed": null,
+    "trades": 971,
+    "positive_years": "4/9",
+    "why": "EA binds InpSymbol=XAUUSD at mql5/Apex_GoldTrend.mq5:99; a US500 chart did not place it on US500"
+   },
+   "gap_on_tester_fills_only": null,
+   "change_in_kind": "unplaceable on the new instrument",
+   "pairs": [
+    "GBPUSD",
+    "USDJPY",
+    "USDCHF"
+   ],
+   "pairs_status": "NOT MEASURED"
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "fx": {
+    "instrument": "GBPJPY",
+    "window": "1999-2026",
+    "years": 28,
+    "ir_vs_buyhold_at_22_185_bps": -0.29014812325652195,
+    "ir_vs_buyhold_at_0_bps": -0.043513550669069104,
+    "trades": 433
+   },
+   "us500": {
+    "window": "2018-2026",
+    "years": 9,
+    "ir_at_recorded_charge": -0.9681,
+    "ir_at_charge_removed": -0.8984,
+    "trades": 2108,
+    "positive_years": "1/9"
+   },
+   "gap_on_tester_fills_only": -0.8549,
+   "change_in_kind": false,
+   "pairs": [
+    "GBPUSD",
+    "USDJPY",
+    "USDCHF"
+   ],
+   "pairs_status": "NOT MEASURED"
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "fx": {
+    "instrument": "EURUSD",
+    "window": "1999-2026",
+    "years": 28,
+    "ir_vs_buyhold_at_22_185_bps": -7.646737493173848,
+    "ir_vs_buyhold_at_0_bps": -0.23957171504902172,
+    "trades": 5922
+   },
+   "us500": {
+    "window": "2018-2026",
+    "years": 9,
+    "ir_at_recorded_charge": -0.9506,
+    "ir_at_charge_removed": -0.8885,
+    "trades": 1942,
+    "positive_years": "1/9"
+   },
+   "gap_on_tester_fills_only": -0.6489,
+   "change_in_kind": false,
+   "pairs": [
+    "GBPUSD",
+    "USDJPY",
+    "USDCHF"
+   ],
+   "pairs_status": "NOT MEASURED"
+  },
+  {
+   "bot": "Apex_ExecutionAC",
+   "fx": {
+    "instrument": "EURUSD",
+    "window": "1999-2026",
+    "years": 28,
+    "ir_vs_buyhold_at_22_185_bps": -1.4058944047794322,
+    "ir_vs_buyhold_at_0_bps": 0.1876186683033784,
+    "trades": 3386
+   },
+   "us500": {
+    "window": "2018-2026",
+    "years": 9,
+    "ir_at_recorded_charge": -0.8221,
+    "ir_at_charge_removed": -0.8219,
+    "trades": 9,
+    "positive_years": "0/9",
+    "note": "9 trades in 9 years: arithmetic on noise, excluded from every conclusion"
+   },
+   "gap_on_tester_fills_only": -1.0095,
+   "change_in_kind": "not measurable as a strategy on US500",
+   "pairs": [
+    "GBPUSD",
+    "USDJPY",
+    "USDCHF"
+   ],
+   "pairs_status": "NOT MEASURED"
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "fx": {
+    "instrument": "EURUSD",
+    "window": "1999-2026",
+    "years": 28,
+    "ir_vs_buyhold_at_22_185_bps": null,
+    "ir_vs_buyhold_at_0_bps": null,
+    "trades": 0,
+    "why": "0 trades in 28 years; its ladder sits 5,867 bps of price away on a 1.10 instrument. None is NOT MEASURED"
+   },
+   "us500": {
+    "window": "2018-2026",
+    "years": 9,
+    "ir_at_recorded_charge": -1.0981,
+    "ir_at_charge_removed": 0.1463,
+    "trades": 34411,
+    "positive_years": "1/9"
+   },
+   "gap_on_tester_fills_only": null,
+   "change_in_kind": "the only case where a new instrument made an unmeasurable rule measurable (0 trades -> 34,411)",
+   "pairs": [
+    "GBPUSD",
+    "USDJPY",
+    "USDCHF"
+   ],
+   "pairs_status": "NOT MEASURED"
+  }
+ ],
+ "per_bot_sources": {
+  "fx": "out/wave_alpha/A2.json :: per_bot[].ir_vs_buyhold, windows from out/wave_30y/Y1.json",
+  "us500": "out/wave_us500/U1.json :: summary_table, and out/wave_us500/U3.json :: per_bot[].us500",
+  "label": "FETCHED for recorded columns, INFERRED for ir_at_charge_removed (U3 arithmetic on U1's 0.5746 bps charge)"
+ },
+ "what_the_instrument_changed": {
+  "measurability": "Apex_QuoteLadder: 0 trades in 28 years on EURUSD, 34,411 trades in 9 years on US500. FETCHED.",
+  "benchmark": "US500 buy-and-hold +187.91% over 2018-2026 against EURUSD buy-and-hold -4.61% over 1999-2026. A rule that sits flat part of the time has an easier comparator on EURUSD, so an identical rule scores worse on US500 for a reason unrelated to the rule. FETCHED.",
+  "sign": "four of the four bots with readings on both sides are worse on US500 on the like-for-like footing. No placeable bot produced a positive information ratio there. FETCHED.",
+  "in_kind": "nothing changed in kind on US500. One thing changed in measurability.",
+  "extension_to_the_three_pairs": "INFERRED from class: GBPUSD and USDJPY are the same class as EURUSD and GBPJPY, both of which produced negative information ratios. An inference from class is not a measurement of the pair.",
+  "label": "FETCHED for US500, INFERRED for the extension"
+ },
+ "cost_bases": {
+  "fx_bps_per_position_change": 22.185,
+  "fx_what_it_is": "out/wave_alpha/A2.json describes it as an ADDITIONAL stress overlay applied on top of tester fills which already contain the spread",
+  "us500_bps_per_position_change": 0.5746,
+  "us500_what_it_is": "the spread field, no impact term",
+  "comparability": "not comparable. U3 records the FX pairing as a possible double charge. The like-for-like column (tester fills only, neither overlay) is the one used for every cross-instrument statement.",
+  "label": "FETCHED"
+ },
+ "fx_at_zero_cost": {
+  "positive": [
+   "Apex_ExecutionAC +0.1876"
+  ],
+  "negative": [
+   "Apex_FadeExtreme -0.4031",
+   "Apex_GoldTrend -0.9130",
+   "Apex_VolExpansion -0.0435",
+   "Apex_SessionBreak -0.2396"
+  ],
+  "none": [
+   "Apex_QuoteLadder (0 trades)"
+  ],
+  "reading": "removing cost entirely does not produce a positive reading for five of six bots, so the sign of the fleet's FX result is not a cost artefact",
+  "label": "FETCHED (out/wave_us500/U3.json :: per_bot[].fx.ir_at_0_bps)"
+ },
+ "snb": {
+  "status": "NOT MEASURED as a run. No bot was executed on USDCHF. No fill, no gate firing and no account survival is measured in this record. out/wave_pairs/T2.json is the only path to those three answers.",
+  "data_is_present": {
+   "file": ".../bases/MetaQuotes-Demo/history/USDCHF/2015.hcc",
+   "bytes": 44234388,
+   "served_at": "2026-10-20T20:46 (the file appeared during this unit's work, downloaded by sibling T2's probe)",
+   "unique_m1_bars_2015": 367506,
+   "trading_days_2015": 258,
+   "eurusd_2015_days": 259,
+   "reading": "the binding constraint on an SNB test is not the host's history. 367,506 M1 bars for the year, a full pre-event baseline and 258 trading days. The missing item is a run.",
+   "label": "MEASURED"
+  },
+  "the_day": {
+   "date": "2015-01-15",
+   "server_clock_note": "timestamps are the .hcc's own server clock; the 11:30 bar is the minute the floor broke",
+   "bars": 1187,
+   "open": 1.01853,
+   "high": 1.02197,
+   "low": 0.81889,
+   "low_at": "12:01 server",
+   "close": 0.89031,
+   "open_to_low_pips": -1996.4,
+   "open_to_low_pct": -19.6,
+   "open_to_close_pips": -1282.2,
+   "open_to_close_pct": -12.59,
+   "high_to_low_pips": -2030.8,
+   "high_to_low_pct": -19.87,
+   "largest_single_m1_range_pips": 694.9,
+   "largest_single_m1_range_at": "11:56 server",
+   "bar_11_30": {
+    "open": 1.02175,
+    "high": 1.02189,
+    "low": 0.99408,
+    "close": 0.99408,
+    "range_pips": 278.1
+   },
+   "last_pre_event_bar": {
+    "at": "11:29 server",
+    "close": 1.02174,
+    "range_pips": 1.2
+   },
+   "largest_close_to_close_one_bar_move_pips": -678.6,
+   "at": "11:33 to 11:38",
+   "label": "MEASURED"
+  },
+  "holes_in_the_data": {
+   "missing_minutes_inside_the_event": 18,
+   "runs": [
+    "11:34-11:37 (4)",
+    "11:39-11:42 (4)",
+    "11:44-11:53 (10)"
+   ],
+   "session_truncation": "the served day ends at 20:06 server instead of 23:59",
+   "next_trading_day": "2015-01-16 is ABSENT from the USDCHF file entirely. EURUSD holds 1,440 bars for that Friday; USDCHF holds none.",
+   "label": "MEASURED. 2015-01-16 is MISSING, never a flat day and never a loss."
+  },
+  "brief_correction_on_magnitude": {
+   "brief": "USDCHF gapped roughly 30% in minutes",
+   "measured": "19.60% open to low, 12.59% open to close, 19.87% high to low",
+   "eur": "the 30% figure is the magnitude of the CHF shock at the pegged cross the brief itself names, EURCHF. EURCHF is not one of the seven symbols on this host, so it is NOT MEASURED here and this unit puts no number on it.",
+   "reading": "the pair the host carries moved about two thirds as far as the figure the brief quotes. Attaching 30% to USDCHF is not supported by the data on this host.",
+   "label": "MEASURED for USDCHF, UNVERIFIED for the brief's 30%, NOT MEASURED for EURCHF"
+  },
+  "risk_layer": {
+   "what_the_layer_is": "every protection in the fleet is one of two kinds: a price-distance instruction, or an observation taken after the loss",
+   "constants_fetched": {
+    "max_risk_per_trade": 0.01,
+    "max_drawdown": 0.2,
+    "max_daily_loss": 0.05,
+    "max_lot": 1.0,
+    "source": "src/mql5bots/core.py :: RiskLimits"
+   },
+   "sizing_rule": "lots = equity * risk_per_trade / (stop_distance * lot_value_per_point), src/mql5bots/core.py:231-232. The position is INVERSE in the stop distance.",
+   "gates_fetched": [
+    "risk_governor closes an open position when the drawdown gate trips: it acts on a breach already realised in equity",
+    "risk_governor blocks new entries on drawdown, daily loss, position count and a missing stop: blocking entries does not bound an open position",
+    "portfolio_governor's kill-switch latches on portfolio drawdown and is evaluated against observed equity",
+    "no size cap anywhere is computed from a worst-case gap, and no instrument-level limit anticipates one"
+   ],
+   "arithmetic_on_the_measured_path": {
+    "deposit_usd": 10000.0,
+    "stop_pips": 30,
+    "lot_value_usd_per_price_unit": 100000.0,
+    "lots_at_1pct_risk": 0.33,
+    "loss_across_the_measured_move_usd": 6588.12,
+    "loss_pct_of_equity": 65.9,
+    "loss_at_max_lot_usd": 19964.0,
+    "loss_at_max_lot_pct": 199.6,
+    "drawdown_limit_in_cash_usd": -2000.0,
+    "day_move_as_multiple_of_stop": 66.5,
+    "largest_m1_range_as_multiple_of_stop": 23.2,
+    "bar_11_30_as_multiple_of_stop": 9.3,
+    "stop_skip_11_30_bar_pips": 246.6,
+    "stop_skip_11_30_bar_multiple": 8.2,
+    "stop_skip_11_31_bar_pips": 822.3,
+    "stop_skip_11_31_bar_multiple": 27.4,
+    "convention_note": "lot value taken at 100,000 USD per 1.0 of price per lot, ignoring the CHF conversion, which would raise the dollar loss slightly. The figure is conservative in the direction that flatters the risk layer.",
+    "label": "INFERRED, operands named"
+   },
+   "three_consequences": [
+    "risk per trade is 1% only if the stop is honoured at its price. The stop is an instruction to the broker, not a bound on the loss, and nothing in the fleet treats it as one",
+    "the sizing rule is largest exactly where the risk is largest: lots scale as 1/stop_distance, so the same 1% budget on a 5-pip stop proposes 2.0 lots which max_lot truncates at 1.0, which is 199.6% of equity at risk on the measured move. The cap that binds is max_lot, and max_lot is a notional convention rather than a risk limit",
+    "every gate in the layer is downstream of the loss: the drawdown halt, the daily-loss halt and the kill-switch all read equity after the fill, so a gap that clears the drawdown limit in one fill is recorded as a breach and not prevented as one"
+   ],
+   "why_it_is_about_the_machinery": "the bot's entry rule, exit rule and parameters are identical in the case where the stop fills at its price and the case where it does not. The difference in P&L between those cases is produced by the gap, the stop distance and max_lot, none of which the signal chooses.",
+   "gate_fired": "NOT MEASURED",
+   "account_survived": "NOT MEASURED",
+   "label": "FETCHED for the code and the constants, INFERRED for the arithmetic and the three consequences, NOT MEASURED for the run"
+  },
+  "model_1_limits": {
+   "mode": "Model=1, 1-minute OHLC, bar-modelled, on every tester run in this programme. FETCHED.",
+   "what_it_has": "four numbers per minute. It has no sequence, so a modelled fill inside a bar is a choice among the bar's prices.",
+   "how_wide_the_choice_is_on_this_day": "the same stop, one bar apart, is 246.6 pips of skip or 822.3",
+   "cannot_conclude": [
+    "the real slippage magnitude: the data does not contain the path, so any number read off a modelled fill describes the engine's fill convention and not the market",
+    "that an account survived, or that it failed: a modelled fill landing inside the drawdown limit proves nothing about a real fill, and one landing outside proves nothing either",
+    "a comparison against an ordinary day's slippage: on an ordinary day the choice inside the bar is one or two pips wide and on this day it is hundreds, so the model's error is largest where the test is trying to look"
+   ],
+   "can_conclude": [
+    "the price path contained a bar whose range was 23.2x a 30-pip stop",
+    "18 minutes of the event window are missing from the served history",
+    "the following trading day is absent from the served history"
+   ],
+   "rule": "a fill produced under Model=1 is a modelled fill and is not the measured gap",
+   "label": "FETCHED for the mode, MEASURED for the bar statistics, INFERRED for the fill bound"
+  }
+ },
+ "instrument_set": {
+  "symbols_on_host": [
+   "EURUSD",
+   "GBPJPY",
+   "GBPUSD",
+   "USDCHF",
+   "USDJPY",
+   "XAUUSD",
+   "US500"
+  ],
+  "source": "history directory listing, .../bases/MetaQuotes-Demo/history/",
+  "rows": [
+   {
+    "symbol": "EURUSD",
+    "class": "pair",
+    "files": "1997-2026",
+    "measured": true,
+    "window": "1999-2026",
+    "years": 28,
+    "record": "out/wave_30y/Y1.json"
+   },
+   {
+    "symbol": "GBPJPY",
+    "class": "pair",
+    "files": "1995-2026",
+    "measured": true,
+    "window": "1999-2026",
+    "years": 28,
+    "record": "out/wave_30y/Y1.json"
+   },
+   {
+    "symbol": "XAUUSD",
+    "class": "metal",
+    "files": "2004-2026",
+    "measured": true,
+    "window": "2004-2026",
+    "years": 23,
+    "record": "out/wave_30y/Y1.json"
+   },
+   {
+    "symbol": "US500",
+    "class": "index",
+    "files": "2012-2026, M1-dense from 2018",
+    "measured": true,
+    "window": "2018-2026",
+    "years": 9,
+    "record": "out/wave_us500/U1.json"
+   },
+   {
+    "symbol": "GBPUSD",
+    "class": "pair",
+    "files": "1995-2026",
+    "measured": false,
+    "window": null,
+    "years": null,
+    "reason": "out/wave_pairs/T1.json absent at 20:58",
+    "record": null
+   },
+   {
+    "symbol": "USDJPY",
+    "class": "pair",
+    "files": "1997-2026",
+    "measured": false,
+    "window": null,
+    "years": null,
+    "reason": "out/wave_pairs/T1.json absent at 20:58",
+    "record": null
+   },
+   {
+    "symbol": "USDCHF",
+    "class": "pair",
+    "files": "2015-2026",
+    "measured": false,
+    "window": null,
+    "years": null,
+    "reason": "out/wave_pairs/T2.json absent at 20:58",
+    "record": null
+   }
+  ],
+  "counts": {
+   "measured": 4,
+   "not_measured": 3,
+   "total": 7
+  },
+  "class_axis": "every class the host holds has been measured: currency pairs (EURUSD, GBPJPY), a metal (XAUUSD), an equity index (US500). No class is unmeasured.",
+  "symbol_axis": "three rows are open and all three are currency pairs, which is the class already measured twice. So the open rows cannot open a new class.",
+  "file_vs_usable": "a file on disk is not usable M1 history. US500 holds files back to 2012 and its usable window starts 2018, because 2015 and 2016 hold 258 and 5,693 bars at 0.0667 and 0.0657 ticks per bar-minute (FETCHED, out/wave_us500/U3.json :: not_measured). This unit probed M1 density for USDCHF 2015 only; for GBPUSD and USDJPY the claim is that the files exist, not that the years are dense.",
+  "claim": "The class axis is exhausted. The symbol axis has three unwritten rows, all inside the one class already measured twice, and the one of the three that could differ in kind does so through its 2015 price path rather than through its pair identity.",
+  "claim_label": "INFERRED. If T1 or T2 lands with a positive information ratio on GBPUSD or USDJPY, this claim is wrong and the record is right.",
+  "what_remains": [
+   {
+    "item": "a survivor-inclusive cross-section large enough to test a rank IC",
+    "measured_here": "rank IC +0.02128 over 562 non-overlapping windows, mean 31.1 names per window, standard error 0.01295, t = 1.643, 95% interval [-0.00411, +0.04667]; panel has 0 exits in 48 symbols and a median 27.5 rankable names",
+    "why_it_stays_open": "no amount of work on 48 survivors narrows the interval. The names that would widen the cross-section are the ones that delisted and are not in the file",
+    "label": "FETCHED (out/wave_premia/M1.json :: rank_ic, :: survivorship)"
+   },
+   {
+    "item": "intraday granularity",
+    "measured_here": "Model=1 on every run; the host serves M1 bars, and on the SNB day 18 minutes across the move are missing from the M1 series itself",
+    "why_it_stays_open": "the tick path is not in the feed",
+    "label": "MEASURED for the mode and the holes"
+   },
+   {
+    "item": "options",
+    "measured_here": "the seven symbols are five spot currency pairs, a metal and an index CFD. No option contract is among them and no implied volatility surface is served for any of them",
+    "why_it_stays_open": "the contracts are not on the host",
+    "label": "FETCHED"
+   }
+  ]
+ },
+ "honest_paragraph": {
+  "statement": "Across every instrument this host carries and every premium the literature documents, what is left that can be tested here is nothing.",
+  "instrument_axis": "four symbols measured across three classes; the three unmeasured symbols are the same class as two of the measured ones and their data is on disk awaiting a run. The one instrument added to the measured set did not change the sign of anything.",
+  "premium_axis": "momentum failed as a construction, with a rank IC interval containing zero and a breadth sweep that could not resolve its own size axis. Low-risk inverted, and inverted before cost. Seasonality beat its permutation null at p = 0.0050 and lost to its turnover and to holding the same names, with a second half netting 0.096% a month. Value has no fundamentals to sort on. Illiquidity and high idiosyncratic risk have no turnover field, no spread field and no borrow, and a retail MT5 account cannot hold the book such a sort selects.",
+  "premium_source": "docs/WAVE_PREMIA_VERDICT.md sections 1 to 4, FETCHED",
+  "what_it_closes": "not 'the strategies have no edge'. Narrower and checkable: a different instrument will not rescue these rules, and a documented premium is not reachable from this account.",
+  "what_it_does_not_close": [
+   "whether these rules work on a venue with a priced intrabar path and market impact; the tester does not have one under Model=1",
+   "whether the documented premia still exist in a cross-section that includes the names that died; this corpus is not that panel and cannot be made into it"
+  ],
+  "next_lever": "not a strategy to try. Data to buy.",
+  "limit": "three symbols are unmeasured. The class argument is what carries the verdict past them and a class argument is an inference.",
+  "label": "INFERRED from the fetched records"
+ },
+ "brief_corrections": [
+  {
+   "brief_claim": "USDCHF gapped roughly 30% in minutes",
+   "what_the_records_show": "measured 19.60% open to low and 12.59% open to close. The 30% figure is the CHF shock at the pegged cross the brief names, EURCHF, which is not one of the seven symbols and is not measured here.",
+   "label": "MEASURED for USDCHF, UNVERIFIED for the brief's figure"
+  },
+  {
+   "brief_claim": "twenty-one bot-instrument cells nobody has looked at",
+   "what_the_records_show": "the FX harness holds six bots (out/wave_30y/Y1.json :: bots, six entries), so three pairs is eighteen cells. Twenty-one would need seven bots.",
+   "label": "FETCHED"
+  },
+  {
+   "brief_claim": "a stop that fills thousands of pips away",
+   "what_the_records_show": "the day moved 1,996.4 pips and the largest single M1 bar is 694.9 pips. A single fill of thousands of pips requires a tick path that is not in the feed. The 1,996-pip figure is the day's move, and presenting it as one fill is the same error as presenting a modelled fill as the gap.",
+   "label": "MEASURED for the bars, INFERRED for the fill bound"
+  }
+ ],
+ "not_measured": [
+  "every full-window cell of GBPUSD and USDJPY (out/wave_pairs/T1.json absent at 20:59). Five single-year probe cells exist and are tabulated in probe_cells; none carries an information ratio, a cost or a window.",
+  "every cell of USDCHF, and the SNB run (out/wave_pairs/T2.json absent at 20:59, out/wave_pairs/snb/ empty). The 2015 data is on disk and was measured here at 367,506 M1 bars.",
+  "whether any risk gate fired on 2015-01-15",
+  "whether any account survived 2015-01-15",
+  "the real slippage on the SNB day: Model=1 has no path inside a minute, and 18 minutes of the event window are missing from the served history regardless of the model",
+  "USDCHF 2015-01-16, absent from the served file. MISSING, not a flat day and not a loss",
+  "EURCHF on any date: not one of the seven symbols",
+  "deflated Sharpe and PBO on US500 for all bots (FETCHED, out/wave_us500/U3.json :: not_measured)",
+  "Apex_QuoteLadder's FX information ratio: 0 trades in 28 years, None and not 0",
+  "Apex_GoldTrend on US500: the EA binds InpSymbol=XAUUSD at mql5/Apex_GoldTrend.mq5:99",
+  "a market-impact term on any instrument: US500's charge is the spread field with no impact term, and the FX figure is one declared constant for the basket",
+  "M1 density for GBPUSD and USDJPY: this unit probed USDCHF 2015 only"
+ ],
+ "reader_defect": {
+  "what": "src/mql5bots/respec/session_break.py :: _is_m1_record rejects every timestamp before 1_451_606_400 (2016-01-01) by its own time band, which is stated in the code and in its docstring",
+  "measured": "run against USDCHF/2015.hcc (44 MB, 367,506 genuine M1 bars) it returns 0 rows",
+  "consequence": "a unit measuring the SNB window through this reader would record NOT MEASURED and be reporting its own band as an absence of data",
+  "workaround": "the scratch reader ~/.hermes/cache/scratch/t3/hcc1990.py is the same parser with the band removed, and produced every number in the snb section",
+  "owner": "not this unit's file. Reported, not edited.",
+  "label": "MEASURED"
+ },
+ "limitations": [
+  "the three pairs are unmeasured. Section 3.2 and section 4 rest on an inference from class, not on readings for GBPUSD, USDJPY or USDCHF.",
+  "the SNB section is a data measurement plus code arithmetic. It is not a run, and it does not answer whether a gate fired or an account survived.",
+  "the risk-layer arithmetic uses a 30-pip stop and a 100,000 USD lot value as declared operands. No bot's own stop distance was read, so the multiples are an illustration of the mechanism and not a measurement of any bot's loss.",
+  "the .hcc day-block aggregate record (a 00:00 record carrying the whole day's high and low) was removed before every statistic here. Its presence inflates any naive one-minute range read by the day's full range.",
+  "the 2015-01-16 absence is reported for USDCHF only. This unit did not survey the rest of the served history for missing days.",
+  "every 2015 USDCHF price is the server's M1 bar, not a tick. Section model_1_limits states what that costs."
+ ],
+ "unverified": [
+  "the brief's 30% figure for the CHF shock. EURCHF is not on this host, so this unit could not measure it at the primary and puts no number on it.",
+  "whether the .hcc's 11:30 server timestamp maps to the 09:30 UTC announcement. The mapping is consistent with a UTC+2 server clock and with the bar's shape, and it was not confirmed against the server's own timezone setting.",
+  "whether GBPUSD and USDJPY have M1-dense history for the window T1 would use. The files exist; their density was not probed here."
+ ],
+ "no_performance_claim": "This record compares recorded measurements, measures one price path and states a verdict about which axis is exhausted. It promotes no bot, asserts no edge, and makes no promise about any result. The 14 bots stay withheld.",
+ "owns": [
+  "docs/WAVE_PAIRS_VERDICT.md",
+  "out/wave_pairs/T3.json"
+ ],
+ "disk_kb": {
+  "at_start": 3376428,
+  "at_20_50": 3373700,
+  "note": "two sibling units were downloading history while this unit worked. Nothing here approached the pressure the brief warns about.",
+  "label": "FETCHED (df -k /System/Volumes/Data)"
+ },
+ "reproduce": [
+  "cd /Users/ahmedhassan/knowledge/mql5-bots",
+  "env -u PYTHONPATH /usr/bin/python3 ~/.hermes/cache/scratch/t3/hcc1990.py \".../history/USDCHF/2015.hcc\" 0.4 2.5 2015-01-15",
+  "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -c \"from mql5bots.core import RiskLimits, position_size; print(RiskLimits()); print(position_size(10000.0, 0.01, 0.0030, 100000.0))\""
+ ],
+ "gate": {
+  "canonical": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "brief_baseline": "3372 passed, 11 skipped, 1 xfailed, 0 failed",
+  "this_unit": "added no test; owns docs/WAVE_PAIRS_VERDICT.md and out/wave_pairs/T3.json only"
+ },
+ "suite": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "run_started": "2026-10-20T20:45",
+  "run_finished": "2026-10-20T20:56",
+  "summary_line": "3372 passed, 11 skipped, 1 xfailed in 613.29s (0:10:13)",
+  "exit": 0,
+  "conditions": "run on the tree as delivered while two sibling units were downloading history. No FAILED and no ERROR line in the output.",
+  "vs_brief": "identical to the brief's baseline: 3372 passed, 11 skipped, 1 xfailed, 0 failed",
+  "this_unit": "added no test; owns docs/WAVE_PAIRS_VERDICT.md and out/wave_pairs/T3.json only",
+  "label": "FETCHED"
+ },
+ "label_counts_note": "Every numeric claim carries a label in its section. FETCHED = read from a named record. MEASURED = this unit's own computation from the served .hcc or the code. INFERRED = arithmetic or a causal reading, operands named. UNVERIFIED = could not be confirmed, reason given. None = NOT MEASURED, never 0.",
+ "probe_cells": {
+  "source": "out/wave_pairs/T1_progress.jsonl and out/wave_pairs/reports/, read at 20:59",
+  "what_they_are": "single calendar year 2026 cells written by a running sibling unit. No information ratio, no cost charged, no buy-and-hold comparator, no window. A progress file, not a delivered record.",
+  "rows": [
+   {
+    "bot": "Apex_FadeExtreme",
+    "pair": "GBPUSD",
+    "year": 2026,
+    "trades": 358,
+    "net_usd": -112.03,
+    "bars": 4959,
+    "ticks_per_bar_minute": 3.9761
+   },
+   {
+    "bot": "Apex_FadeExtreme",
+    "pair": "USDJPY",
+    "year": 2026,
+    "trades": 274,
+    "net_usd": -160.5,
+    "bars": 4960,
+    "ticks_per_bar_minute": 3.9709
+   },
+   {
+    "bot": "Apex_VolExpansion",
+    "pair": "GBPUSD",
+    "year": 2026,
+    "trades": 120,
+    "net_usd": -267.75,
+    "bars": 4959,
+    "ticks_per_bar_minute": 3.9761
+   },
+   {
+    "bot": "Apex_QuoteLadder",
+    "pair": "GBPUSD",
+    "year": 2026,
+    "trades": 0,
+    "net_usd": 0.0,
+    "bars": 4959,
+    "ticks_per_bar_minute": 3.9761
+   },
+   {
+    "bot": "Apex_QuoteLadder",
+    "pair": "USDJPY",
+    "year": 2026,
+    "trades": null,
+    "net_usd": null,
+    "bars": null,
+    "status": "MISSING (NO REPORT)"
+   }
+  ],
+  "reading": "both bots that fired lost money on both pairs in that one year, and Apex_QuoteLadder did not fire on GBPUSD, which is the same behaviour it shows on EURUSD and the reason its FX reading is None. QuoteLadder on USDJPY returned NO REPORT, which is MISSING and not a loss.",
+  "what_they_cannot_say": "one calendar year is not a window: no IR, no positive-year ratio, no comparison to buy-and-hold, and no per-instrument cost. A later revision of T1's record supersedes every number here. Nothing in instrument_set or honest_paragraph rests on them.",
+  "tick_density_note": "3.9761 ticks per bar-minute is the bar-modelled signature (four prices per minute), which confirms Model=1 on these cells",
+  "label": "FETCHED for the cells, INFERRED for the class reading, UNVERIFIED for finality"
+ }
+}

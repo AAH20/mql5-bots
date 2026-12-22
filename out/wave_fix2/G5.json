@@ -1,0 +1,265 @@
+{
+  "bot_id": "Apex_ExecutionAC",
+  "data": {
+    "csv": "src/mql5bots/respec/data/eurusd_h1_bars.csv",
+    "n_bars": 37320,
+    "note": "a PORT over the real history the tester ran on \u2014 NOT a Strategy Tester run",
+    "source": "MT5 terminal M1 history (.hcc) EURUSD 2019-2024 -> H1",
+    "validation": {
+      "buy_in_fills_checked": 62,
+      "share": 0.8225806451612904,
+      "within_minute_range": 51,
+      "year": 2024
+    }
+  },
+  "decision_rationale": "OnTick unconditionally sent ORDER_TYPE_BUY with a fixed 200-pt stop and NO take-profit, so across five archived years all 444 strategy-closed trades were stop-losses and there was no realised winner in any year. Giving it a directional signal would mean inventing a rule with no measured motivation (on the realised book every candidate feature's AUC is None \u2014 a single-class book). Path (a) makes the tool honest and measurable instead.",
+  "declared_objective": {
+    "explicitly_not": "P&L \u2014 this is not a strategy",
+    "primary": "schedule adherence: slices sum EXACTLY to the parent, every slice within the participation cap",
+    "secondary": "participation rate vs the cap, per slice",
+    "tertiary": "implementation shortfall vs the arrival price, bps"
+  },
+  "defect": {
+    "carried": 11,
+    "carried_net_usd": 2858.49,
+    "carried_winners": 11,
+    "closed": 455,
+    "every_realized_exit_is_a_stop": true,
+    "no_2023_report": true,
+    "realised_net_usd": -3541.300000000002,
+    "realized": 444,
+    "realized_stops": 444,
+    "realized_winners": 0,
+    "reports": [
+      "Apex_ExecutionAC_EURUSD_2019.htm",
+      "Apex_ExecutionAC_EURUSD_2020.htm",
+      "Apex_ExecutionAC_EURUSD_2021.htm",
+      "Apex_ExecutionAC_EURUSD_2022.htm",
+      "Apex_ExecutionAC_EURUSD_2024.htm"
+    ]
+  },
+  "disclosure": "No window in this programme is virgin: DEV (2019-2022) and TEST (2024) have both been read by earlier waves, and the archived tester grid itself spans 2019-2024. The protocol is a DISCIPLINE, not a claim of uncontaminated data.",
+  "is_strategy": false,
+  "kind": "fx-logic",
+  "mql5_compile": "Result: 0 errors, 0 warnings, 1122 ms elapsed, cpu='X64 Regular'",
+  "objective_measurement": {
+    "all": {
+      "cap_violations_count": 2,
+      "n_parents": 37318,
+      "participation": {
+        "binds": true,
+        "cap": 359.5143925183558,
+        "cap_frac": 0.1,
+        "max": 1.0,
+        "mean": 0.0002365790498752993
+      },
+      "refused_count": 2,
+      "refused_share": 5.359344016292406e-05,
+      "schedule_adherence": {
+        "fill_pct_max": 100.00000000000003,
+        "fill_pct_min": 99.99999999999997,
+        "sums_exactly_share": 1.0,
+        "within_cap_share": 0.9999464065598371
+      },
+      "shortfall_bps": {
+        "max": 129.74028923744888,
+        "mean": -0.02254842924397637,
+        "median": 0.03221595799041469,
+        "min": -93.09350811443053,
+        "p05": -10.47228848483327,
+        "p95": 10.259069702822606,
+        "sd": 7.014574447463159,
+        "share_favourable_le0": 0.4955517444664773
+      },
+      "shortfall_vs_twap_bps": {
+        "mean": 3.450818968957619e-05,
+        "median": -7.116003107218431e-05
+      },
+      "window": null
+    },
+    "ask_panel": {
+      "all": {
+        "cap_violations_count": 2,
+        "n_parents": 37318,
+        "participation": {
+          "binds": true,
+          "cap": 359.5143925183558,
+          "cap_frac": 0.1,
+          "max": 1.0,
+          "mean": 0.0002365790498752993
+        },
+        "refused_count": 2,
+        "refused_share": 5.359344016292406e-05,
+        "schedule_adherence": {
+          "fill_pct_max": 100.00000000000003,
+          "fill_pct_min": 99.99999999999997,
+          "sums_exactly_share": 1.0,
+          "within_cap_share": 0.9999464065598371
+        },
+        "shortfall_bps": {
+          "max": 129.74028923744888,
+          "mean": -0.022536021300852714,
+          "median": 0.02790585624446504,
+          "min": -93.09350811443053,
+          "p05": -10.463062734415766,
+          "p95": 10.276103004036612,
+          "sd": 7.012845311760581,
+          "share_favourable_le0": 0.4976150919127499
+        },
+        "shortfall_vs_twap_bps": {
+          "mean": 3.185229311746923e-05,
+          "median": -8.651836728113885e-06
+        },
+        "window": null
+      },
+      "test_2024": {
+        "cap_violations_count": 0,
+        "n_parents": 12432,
+        "participation": {
+          "binds": false,
+          "cap": 360.09706402831404,
+          "cap_frac": 0.1,
+          "max": 0.01856997542591889,
+          "mean": 0.00023699937479305602
+        },
+        "refused_count": 0,
+        "refused_share": 0.0,
+        "schedule_adherence": {
+          "fill_pct_max": 100.00000000000003,
+          "fill_pct_min": 99.99999999999997,
+          "sums_exactly_share": 1.0,
+          "within_cap_share": 1.0
+        },
+        "shortfall_bps": {
+          "max": 60.916528731764686,
+          "mean": -0.02246802135571598,
+          "median": 0.041587428542487107,
+          "min": -71.93324943354463,
+          "p05": -9.943444892751629,
+          "p95": 9.602582594932782,
+          "sd": 6.530692451103624,
+          "share_favourable_le0": 0.4942084942084942
+        },
+        "shortfall_vs_twap_bps": {
+          "mean": 6.963847704208623e-05,
+          "median": -8.359266369679305e-05
+        },
+        "window": [
+          "2023-01-01",
+          "2024-12-31"
+        ]
+      }
+    },
+    "convention": "PRIMARY = bid-consistent bar opens (include_spread=False); panel = ask",
+    "dev_2019_2022": {
+      "cap_violations_count": 2,
+      "n_parents": 24886,
+      "participation": {
+        "binds": true,
+        "cap": 359.22331431326853,
+        "cap_frac": 0.1,
+        "max": 1.0,
+        "mean": 0.0002363690619559293
+      },
+      "refused_count": 2,
+      "refused_share": 8.036647110825364e-05,
+      "schedule_adherence": {
+        "fill_pct_max": 100.00000000000003,
+        "fill_pct_min": 99.99999999999997,
+        "sums_exactly_share": 1.0,
+        "within_cap_share": 0.9999196335288918
+      },
+      "shortfall_bps": {
+        "max": 129.74028923744888,
+        "mean": -0.02258360316906549,
+        "median": 0.029655383496417567,
+        "min": -93.09350811443053,
+        "p05": -10.701797673717156,
+        "p95": 10.619537675882631,
+        "sd": 7.2430506135328265,
+        "share_favourable_le0": 0.4971871735112111
+      },
+      "shortfall_vs_twap_bps": {
+        "mean": 1.608577472623803e-05,
+        "median": -3.297474052339124e-05
+      },
+      "window": [
+        "2019-01-01",
+        "2022-12-31"
+      ]
+    },
+    "test_2024": {
+      "cap_violations_count": 0,
+      "n_parents": 12432,
+      "participation": {
+        "binds": false,
+        "cap": 360.09706402831404,
+        "cap_frac": 0.1,
+        "max": 0.01856997542591889,
+        "mean": 0.00023699937479305602
+      },
+      "refused_count": 0,
+      "refused_share": 0.0,
+      "schedule_adherence": {
+        "fill_pct_max": 100.00000000000003,
+        "fill_pct_min": 99.99999999999997,
+        "sums_exactly_share": 1.0,
+        "within_cap_share": 1.0
+      },
+      "shortfall_bps": {
+        "max": 60.88571721496792,
+        "mean": -0.022478019149078692,
+        "median": 0.060956978808737156,
+        "min": -71.90420070015017,
+        "p05": -9.974657728927347,
+        "p95": 9.596359392303233,
+        "sd": 6.533256082635359,
+        "share_favourable_le0": 0.4922779922779923
+      },
+      "shortfall_vs_twap_bps": {
+        "mean": 7.138562041493282e-05,
+        "median": -0.00012501971762882887
+      },
+      "window": [
+        "2023-01-01",
+        "2024-12-31"
+      ]
+    }
+  },
+  "owner_files": [
+    "mql5/Apex_ExecutionAC.mq5",
+    "src/mql5bots/respec/g5_execution_ac.py",
+    "src/mql5bots/respec/data/eurusd_h1_bars.csv",
+    "docs/FIX2_Apex_ExecutionAC.md",
+    "tests/test_fix2_execution_ac.py",
+    "out/wave_fix2/G5.json"
+  ],
+  "path": "(a) honest execution benchmark \u2014 NOT a strategy",
+  "reports_pnl": false,
+  "respec": {
+    "bot_id": "Apex_ExecutionAC",
+    "dev_window": [
+      "2019-01-01",
+      "2022-12-31"
+    ],
+    "instrument_note": "The frozen ReSpec gate is a P&L instrument (it derives fixed/still-losing from a total_return). This unit is not a strategy, so a P&L verdict on it is the WRONG instrument and none is entered: record_test carries total_return=None (NOT MEASURED) and verdict() returns 'not-measured' by construction. The declared objective \u2014 implementation shortfall / schedule adherence / participation \u2014 is the measurement, recorded above.",
+    "params": {
+      "horizon_bars": 3,
+      "objective": "implementation_shortfall_bps (not P&L)",
+      "participation_cap": 0.1,
+      "risk_aversion": 1.0,
+      "stop_distance_pts": 200.0,
+      "target_lots": 1.0
+    },
+    "pre_registered": true,
+    "rule": "Make Apex_ExecutionAC the honest EXECUTION BENCHMARK it is (Path (a)): work ONE parent order in Almgren-Chriss slices to completion behind the risk gate and then STOP (the unconditional per-bar BUY that produced 444 stop-losses is removed structurally); DECLARE a non-P&L objective \u2014 schedule adherence (slices sum EXACTLY to the parent, every slice within the participation cap), participation rate vs the cap, and IMPLEMENTATION SHORTFALL vs the arrival price in bps. The 200-pt stop is declared a RISK CONTROL, never a profit exit. No directional signal is invented (no measured feature separates the all-stop realised book).",
+    "test_result_pnl": null,
+    "test_window": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "verdict": "not-measured"
+  },
+  "test_note": "TEST = 2024 ALONE: there is no 2023 archived report for Apex_ExecutionAC on disk, so the '2023-2024' protocol window is measured over the 2024 bars only.",
+  "unit": "G5"
+}

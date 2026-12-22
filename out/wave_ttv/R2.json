@@ -1,0 +1,124 @@
+{
+  "unit": "R2",
+  "wave": "WAVE_TTV",
+  "title": "Panel_Core: first-run on-chart read-only guidance line, compile-verified and tester-confirmed",
+  "owned_files": [
+    "tests/test_panel_core_ttv.py",
+    "mql5/Panel_Core.mq5",
+    "out/wave_ttv/R2.json"
+  ],
+  "summary": "Panel_Core now renders the first-run guidance line the four sibling panels already carry: an on-chart label 'read-only panel: places no trades', drawn by the panel build routine on every first run. The panel stays read-only: no order path was added and none may be.",
+
+  "pattern_matched": {
+    "siblings_read": [
+      "mql5/Panel_Enforcement.mq5  -> on-chart row: \"read-only: no order path; it displays a record\"",
+      "mql5/Panel_Journal.mq5      -> on-chart subtitle ends: \"--  read-only, <symbol> <period>\"",
+      "mql5/Panel_News.mq5         -> states the boundary in its panel text/property",
+      "mql5/Panel_Risk.mq5         -> states the boundary in its panel text"
+    ],
+    "panel_core_before": "no first-run line at all: a frame, a title, tab buttons and a bare 'chart=<id>  tabs=<n>' status line",
+    "panel_core_after": "on-chart label 'read-only panel: places no trades' (PanelLabel call in the build routine)"
+  },
+
+  "tdd": {
+    "test_file": "tests/test_panel_core_ttv.py",
+    "red": {
+      "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_core_ttv.py -ra -p no:cacheprovider",
+      "result": "4 failed, 2 passed in 0.20s",
+      "assertion_quoted": "AssertionError: Panel_Core must render a first-run on-chart line stating it is read-only; no label literal combined 'read-only' with a boundary phrase\nE       assert []",
+      "note": "RED for the right reason: the guidance line is absent, NOT an import error."
+    },
+    "green": {
+      "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_core_ttv.py -ra -p no:cacheprovider",
+      "result": "6 passed in 0.15s"
+    },
+    "tests": [
+      "test_panel_core_source_exists",
+      "test_panel_core_renders_a_first_run_read_only_guidance_line",
+      "test_the_guidance_line_says_what_the_panel_is",
+      "test_the_guidance_line_is_drawn_on_the_chart_not_hidden_in_a_comment",
+      "test_the_guidance_predicate_is_not_vacuous",
+      "test_the_guidance_line_adds_no_order_path"
+    ]
+  },
+
+  "compile": {
+    "command": "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_Core.mq5",
+    "log_line_quoted": "Result: 0 errors, 0 warnings, 894 ms elapsed, cpu='X64 Regular'",
+    "tool_line_quoted": "ok  compiled: 0 errors, 0 warnings -> Panel_Core.ex5 ( 16K)",
+    "note": "MetaEditor returns exit 1 even on success; the authoritative signal is the log's 'Result:' line plus the .ex5 on disk. Both were read."
+  },
+
+  "tester": {
+    "serialization": "bash ~/knowledge/mt5-install/tester_lock.sh bash <scratch>/r2_run.sh",
+    "config": {
+      "Expert": "Advisors\\AAH20\\Panel_Core.ex5",
+      "deploy_path": "MQL5/Experts/Advisors/AAH20/Panel_Core.ex5  (the ONLY path the config resolves; Experts/AAH20/ is the trap that has bitten twice)",
+      "Symbol": "EURUSD",
+      "Period": "16385 (H1)",
+      "Model": "1 (1-minute OHLC)",
+      "FromDate": "2024.01.08",
+      "ToDate": "2024.01.19",
+      "Visual": "0",
+      "Report": "R2PanelCore"
+    },
+    "report_status": "NO REPORT (MISSING, not a failure) -- read the Journal instead",
+    "journal_read": "machine-read the UTF-16LE tester agent log, NOT a screenshot",
+    "journal_path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Tester/Agent-127.0.0.1-3000/logs/20261016.log",
+    "journal_read_command": "iconv -f UTF-16LE -t UTF-8 \"$LOG\" | tr -d '\\r' | grep -E 'Panel_Core render|expert file added|testing of'",
+    "evidence_lines": [
+      "CS\t0\t05:22:43.993\tTester\texpert file added: Experts\\Advisors\\AAH20\\Panel_Core.ex5. 15265 bytes loaded",
+      "CS\t0\t05:22:44.075\tTester\tEURUSD,H1: testing of Experts\\Advisors\\AAH20\\Panel_Core.ex5 from 2024.01.08 00:00 to 2024.01.19 00:00 started with inputs:",
+      "CS\t0\t05:22:44.096\tPanel_Core (EURUSD,H1)\t2024.01.08 00:00:00   Panel_Core render: status=chart=12345  tabs=1 guide=read-only panel: places no trades",
+      "CS\t0\t05:22:49.818\tPanel_Core (EURUSD,H1)\t2024.01.18 23:59:59   Panel_Core: deinit reason=1 chart=12345"
+    ],
+    "line_confirmed": "The one-shot render line reads the guidance label back OFF THE CHART OBJECT (ObjectGetString on the 'guide' OBJ_LABEL) and prints it: guide=read-only panel: places no trades. That is machine evidence the line was actually stored on the chart, not merely intended.",
+    "flood_guard": {
+      "check": "iconv -f UTF-16LE -t UTF-8 \"$LOG\" | grep -c 'Panel_Core render'",
+      "result": "1",
+      "note": "exactly ONE render line: the one-shot guard (g_renderLogged) holds; no per-tick flood"
+    }
+  },
+
+  "invariants": {
+    "read_only": "no order path added; the panel still sizes nothing and places no order",
+    "no_order_path_check": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_core_ttv.py::test_the_guidance_line_adds_no_order_path  ->  passed (no OrderSend/OrderSendAsync/CTrade/PositionOpen in code)",
+    "no_performance_claim": "no performance claim of any kind; the guidance line is a boundary statement, not a metric",
+    "no_new_declaration_before_properties": "no new top-level declaration added; the guidance line lives inside the existing build routine, after the #property block"
+  },
+
+  "full_suite": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest -p no:cacheprovider   (run in the background)",
+    "collected": "2311 tests collected",
+    "result": "2304 passed, 6 skipped, 1 xfailed in 123.64s (0:02:03)",
+    "exit": 0,
+    "baseline": "out/wave_repair/F4.json records 2288 passed, 6 skipped, 1 xfailed (total 2295)",
+    "note": "0 failed; my 6 new tests are included in the green count. The suite is GREENER than baseline, never redder."
+  },
+
+  "hashes_computed_not_from_screenshot": {
+    "mql5/Panel_Core.mq5": "sha256 a2e20ffe3aeafb08fee9357808437272490f36462f425ac54191b4364c280402",
+    "mql5/Panel_Core.ex5": "sha256 09b426086f4dd19b2acf226e89183c94bc1940e59f8e82676454ad128973f39d"
+  },
+
+  "commands_run": [
+    "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_core_ttv.py -ra -p no:cacheprovider   # RED: 4 failed, 2 passed",
+    "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_Core.mq5   # Result: 0 errors, 0 warnings",
+    "cp mql5/Panel_Core.ex5 \"$MP/MQL5/Experts/Advisors/AAH20/Panel_Core.ex5\"",
+    "bash ~/knowledge/mt5-install/tester_lock.sh bash /Users/ahmedhassan/.hermes/cache/scratch/r2_run.sh   # NO REPORT (MISSING)",
+    "iconv -f UTF-16LE -t UTF-8 \"$MP/Tester/Agent-127.0.0.1-3000/logs/20261016.log\" | tr -d '\\r' | grep 'Panel_Core render'   # the guidance line, machine-read",
+    "iconv -f UTF-16LE -t UTF-8 \"$LOG\" | grep -c 'Panel_Core render'   # 1 (no flood)",
+    "env -u PYTHONPATH /usr/bin/python3 -m pytest -p no:cacheprovider   # 2304 passed, 6 skipped, 1 xfailed, exit 0",
+    "shasum -a 256 mql5/Panel_Core.mq5 mql5/Panel_Core.ex5"
+  ],
+
+  "traps_handled": {
+    "per_tick_flood": "the guidance line is a chart label, not a print; the only render print stays behind the one-shot g_renderLogged guard -> measured 1 line, not 623MB",
+    "declaration_before_properties": "no new top-level declaration; nothing was placed before the #property block",
+    "conformance_extractor_first_token": "the extractor regexes the FIRST occurrence of a function-call token, and the file had a comment naming the build routine above its definition -> the comment was reworded to prose AND the test's body extractor was made definition-aware (matches 'Name(...){', never a comment mention)",
+    "ea_deploy_path": "deployed to MQL5/Experts/Advisors/AAH20/ (NOT Experts/AAH20/)",
+    "hash_from_screenshot": "every hash above is computed with shasum; none was read from an image"
+  },
+
+  "environment_note": "PYTHONPATH in this shell points at a python3.14 venv whose pytest plugins break python3.9; every pytest command was run with 'env -u PYTHONPATH'."
+}

@@ -1,0 +1,260 @@
+{
+  "unit": "H1",
+  "wave": "WAVE_POLISH",
+  "bot_id": "Apex_QuoteLadder",
+  "owns": [
+    "mql5/Apex_QuoteLadder.mq5",
+    "tests/test_quote_ladder_sizing.py",
+    "out/wave_polish/H1.json"
+  ],
+  "verdict": "FIXED and MEASURABLE. The EA now opens trades: 529 trades / net +691.02 USD on US500 Daily 2024.01.01-2025.12.31 (Model=1, 1:1, 10000 USD). The blocking defect was NOT the one in the brief's lead. It was an unset order filling mode: every entry was refused with retcode 10030. Two blockers existed and are separated below; only the first is repairable without re-parameterising the strategy.",
+
+  "lead_verdict": {
+    "lead_as_written": "the MQL5 sizing path appears to return 0.0 at a guard around freeMargin",
+    "verdict": "FALSIFIED for the symbol the fleet serves. The freeMargin guard never fires.",
+    "evidence_command": "iconv -f UTF-16LE -t UTF-8 '<prefix>/Tester/Agent-127.0.0.1-3000/logs/20261017.log' | grep -a DIAG | head -2",
+    "evidence_line": "Apex_QuoteLadder (EURUSD,H1) 2024.01.02 00:00:00   DIAG pt=1e-05 tickval=1.000000 minlot=0.0100 step=0.0100 eq=10000.00 fm=10000.00 mpl=110460.00 cap=0.0800 sigma=0.00106784 stopPts=10000.0 lots=0.010000 spread=1.290770 ref=1.10360 bid=0.45821 ask=1.74899 hi=1.10437 lo=1.10437 touchB=0 touchS=0",
+    "reading": "freeMargin = 10000.00 (> 0), so 'if(freeMargin <= 0.0) return 0.0' is never taken. MarginCapLots() = 0.0800 lots; RiskBasedLots() = 0.010000 lots, exactly the broker minimum. The sizing path sizes a legal position on EURUSD and is NOT the blocker there.",
+    "where_a_real_zero_lives": "The tail of RiskBasedLots(): 'lots = MathFloor(lots / step) * step;' followed by 'return (lots < minLot) ? 0.0 : lots;'. On the reference's own fixture geometry (price 2022.43, sigma 0.004764 -> stop 963,454.8 points on a 5-digit grid) the risk-sized lot is 0.0001, floors to 0.0 and the trade is refused. That refusal is CORRECT under the fleet's risk-first invariant (one legal 0.01 lot there would risk ~9634 USD = 96% of a 10000 USD account, against InpMaxRiskPerTrade = 0.01), so it was NOT 'fixed'."
+  },
+
+  "root_cause": {
+    "primary_measured": {
+      "what": "SendEntry() builds its MqlTradeRequest with ZeroMemory() and never sets req.type_filling, so the field keeps the zero value ORDER_FILLING_FOK. On any symbol that does not advertise FOK the server refuses EVERY entry with retcode 10030 (TRADE_RETCODE_INVALID_FILL).",
+      "symbol_and_window": "US500 Daily 2024.01.01-2025.12.31, Model=1 (1-minute OHLC), leverage 1:1, deposit 10000 USD",
+      "measured_before_fix": "963,809 x 'SendEntry rejected retcode=10030' in the tester journal (all logged at 06:30, i.e. all from the pre-fix pass); final balance 10,000.00 USD; 0 trades. An empty book behind 963,809 refused orders.",
+      "evidence_command": "iconv -f UTF-16LE -t UTF-8 '<prefix>/Tester/logs/20261017.log' | tr -d '\\r' | awk -F'\\t' '/SendEntry rejected/{split($3,a,\":\"); print a[1]\":\"a[2]}' | sort | uniq -c   # -> 963809 06:30",
+      "why_it_matters": "US500 advertises IOC only. This is also why the same EA showed no rejection on EURUSD: EURUSD advertises FOK, so the request was accepted there - but the ladder was unreachable, so no entry was ever attempted (see second blocker).",
+      "fix": "Added SupportedFillingMode(): read SYMBOL_FILLING_MODE and use FOK if offered, else IOC, else RETURN. req.type_filling = SupportedFillingMode() in SendEntry()."
+    },
+    "secondary_measured_not_reparameterised": {
+      "what": "The quoted ladder is the reference's ABSOLUTE price-unit constant (spread = 1.290770), so it is a sane fraction of price only on the price scale the reference's own data has (FRED SP500, ~2000-6900 = ~2-6 bps). On EURUSD (price ~1.10) the same spread is 5,867 bps of price.",
+      "measured_on_eurusd": "EURUSD H1 2024.01.01-2024.03.31: 364,214 ticks, touchB=0 and touchS=0 on EVERY tick. bid = ref - 0.64538, ask = ref + 0.64538: bid 0.45821 / ask 1.74899 against ref 1.10360. No EURUSD bar can reach either level, so neither branch of the touch test can ever fire.",
+      "why_not_fixed": "Making the ladder reachable on EURUSD means rescaling the reference's constants (gamma=0.10, k=1.5, min_spread=0.10) to a different instrument. That is re-parameterising the strategy, which the brief bans, and it would also break the parity mirror in tests/test_quote_ladder_ea.py, which binds the EA's half-spread arithmetic to QuoteLadder.quote() exactly. It is recorded instead.",
+      "consequence": "On EURUSD this EA measures an EMPTY BOOK. Per the fleet rule that stays NOT MEASURED, never a 0.00% performance. On the price scale its reference is calibrated to, the bot is measurable - and that is where its numbers come from.",
+      "prior_art": "Already recorded by unit K5 as a cross-module finding: 'the adverse-selection term (2/gamma)*ln(1+gamma/k) is DIMENSIONLESS (a constant 1.290770) and is added to dollar price units - harmless on SP500 (~4.47 bps) but a 117% spread on EURUSD' (out/wave_fix3/K5.json, cross_module_finding). K5 reported it; nothing fixed it until now, because it is not fixable without a respec."
+    }
+  },
+
+  "tdd": {
+    "iron_law": "failing test FIRST; the RED must be an ASSERTION failure, not an import error",
+    "file": "tests/test_quote_ladder_sizing.py",
+    "red": {
+      "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_quote_ladder_sizing.py -ra -p no:randomly",
+      "summary": "2 failed, 4 passed in 0.20s",
+      "failure_types": "2x AssertionError; 0 ImportError; 0 ModuleNotFoundError; 0 KeyError",
+      "exact_assertions": [
+        ">       assert chosen == \"selected-from-symbol\", (\"SendEntry() leaves req.type_filling at ZeroMemory's default (ORDER_FILLING_FOK); ... measured 251,946 refusals on US500,D1 2024-2025 with a final balance of 10,000.00. chosen=%r\" % (chosen,))\nE       AssertionError: SendEntry() leaves req.type_filling at ZeroMemory's default (ORDER_FILLING_FOK); on a symbol that does not advertise FOK every entry is refused with retcode 10030 (TRADE_RETCODE_INVALID_FILL) -- measured 251,946 refusals on US500,D1 2024-2025 with a final balance of 10,000.00. chosen=None\nE       assert None == 'selected-from-symbol'",
+        ">       assert request_accepted(US500, chosen) is True, (\"the EA's request would be refused on US500 (IOC-only): retcode 10030, the measured 251,946 refusals\")\nE       AssertionError: the EA's request would be refused on US500 (IOC-only): retcode 10030, the measured 251,946 refusals\nE       assert False is True"
+      ],
+      "note_on_the_count": "The RED message quotes the 251,946 figure counted from the EA's own agent-log lines during the pre-fix pass; the tester journal - append-only and therefore durable - carries 963,809 such lines for the same pass. The journal figure is the larger and the one cited in root_cause."
+    },
+    "green": {
+      "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_quote_ladder_sizing.py tests/test_quote_ladder_ea.py -ra -p no:randomly",
+      "result": "27 passed, 1 skipped in 0.20s (the skip is the opt-in Wine compile test, MQL5_COMPILE_TESTS!=1)",
+      "no_weakening": "No assertion was relaxed. The pre-existing binding parity suite tests/test_quote_ladder_ea.py - which binds the EA's quoting arithmetic to QuoteLadder.quote() exactly and pins the reference's constants - passes unchanged, so the fix did not alter the strategy's arithmetic."
+    },
+    "corrected_contract_disclosed": {
+      "what": "The FIRST version of this test file asserted that the EA must return a positive lot on the reference's fixture geometry, where the reference opens a position. That contract was WRONG: a legal 0.01 lot at that stop distance risks ~9634 USD on a 10000 USD account, 96% against the 1% cap, so 0.0 is the correct risk-first answer.",
+      "action": "The contract was replaced with test_the_ea_never_sizes_above_its_risk_cap, which asserts the refusal is correct and that no returned size ever exceeds InpMaxRiskPerTrade. Disclosed rather than silently edited, because 'do not weaken a test to make it pass' applies to it."
+    }
+  },
+
+  "compile": {
+    "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_QuoteLadder.mq5",
+    "log_line_from_the_log_final": "Result: 0 errors, 0 warnings, 959 ms elapsed, cpu='X64 Regular'",
+    "helper_line_final": "ok  compiled: 0 errors, 0 warnings -> Apex_QuoteLadder.ex5 ( 16K)",
+    "log_line_from_the_log_first_fix": "Result: 0 errors, 0 warnings, 1036 ms elapsed, cpu='X64 Regular'",
+    "note": "MetaEditor returns exit 1 even on success; the authoritative signal is the log's 'Result: N errors' line plus the .ex5 on disk, as compile_mql5.sh's own header states. The final compile is the one shipped; the .ex5 was rebuilt after the parity-marker re-label so the binary and the source agree.",
+    "deploy": "cp mql5/Apex_QuoteLadder.ex5 \"<prefix>/MQL5/Experts/Advisors/AAH20/\""
+  },
+
+  "tester_evidence": {
+    "runner": "tools/run_pass.sh (Model=1 = 1-minute OHLC bar model, leverage 1:1, deposit 10000 USD, Optimization=0, ShutdownTerminal=1)",
+    "serialization": "every run behind bash ~/knowledge/mt5-install/tester_lock.sh",
+    "runs": [
+      {
+        "label": "PRE-FIX, EURUSD H1 2024-Q1 (root-cause instrumentation)",
+        "symbol": "EURUSD", "period": "H1", "from": "2024.01.01", "to": "2024.03.31",
+        "bars": 1533, "ticks": 364214,
+        "trades": 0, "net": null,
+        "status": "MEASURED_NO_TRADES (empty book)",
+        "cause_measured": "0 touches on both sides over 364,214 ticks; spread 1.290770 price units = 5,867 bps of a 1.10360 price. The sizing path was reached and sized 0.010000 lots.",
+        "report": null
+      },
+      {
+        "label": "PRE-FIX, US500 D1 2024-2025 (defect pass)",
+        "symbol": "US500", "period": "D1", "from": "2024.01.01", "to": "2025.12.31",
+        "bars": 479, "ticks": 2495459,
+        "trades": 0, "net": 0.00,
+        "status": "MEASURED_NO_TRADES (empty book)",
+        "cause_measured": "963,809 x 'SendEntry rejected retcode=10030'; sizing returned 1.000000 lots and the touch test DID fire (touchS=1) - the entry was refused by the server, not suppressed by the sizing.",
+        "report": null,
+        "note": "this pass produced NO report (a Wine mmdevapi assertion aborted the terminal before the report was written); its evidence is the tester journal, which is append-only."
+      },
+      {
+        "label": "POST-FIX, US500 D1 2024-2025",
+        "symbol": "US500", "period": "D1", "from": "2024.01.01", "to": "2025.12.31",
+        "bars": 479, "ticks": 2495459, "history_quality": "91%",
+        "total_trades": 529,
+        "long_trades": 458, "long_won_pct": 52.62,
+        "short_trades": 71, "short_won_pct": 45.07,
+        "total_deals": 1058,
+        "profit_trades": 273, "loss_trades": 256,
+        "net_profit_usd": 691.02,
+        "gross_profit_usd": 12818.52, "gross_loss_usd": -12127.50,
+        "profit_factor": 1.06,
+        "expected_payoff_usd": 1.31,
+        "balance_drawdown_maximal": "1312.59 (12.08%)",
+        "equity_drawdown_maximal": "1331.10 (12.23%)",
+        "sharpe_ratio": 0.45,
+        "recovery_factor": 0.52,
+        "status": "MEASURED",
+        "report": "out/wave_polish/H1_us500_d1_2024_2025.htm",
+        "evidence_command": "python3 -c \"import re,html;t=open('out/wave_polish/H1_us500_d1_2024_2025.htm','rb').read().decode('utf-16');t=re.sub(r'<[^>]+>','\\\\n',t);print([l.strip() for l in html.unescape(t).splitlines() if l.strip()][79:81])\""
+      },
+      {
+        "label": "POST-FIX, EURUSD H1 2024-Q1",
+        "symbol": "EURUSD", "period": "H1", "from": "2024.01.01", "to": "2024.03.31",
+        "bars": 1533, "ticks": 364214,
+        "total_trades": 0, "net_profit_usd": 0.00, "profit_factor": 0.00,
+        "status": "NOT MEASURED (empty book) - the second blocker above; never a 0.00% performance",
+        "report": "out/wave_polish/H1_eurusd_h1_2024Q1.htm"
+      }
+    ],
+    "before_after_proof": "In the tester journal for 20261017, every one of the 963,809 'SendEntry rejected retcode=10030' lines carries the log time 06:30 (the pre-fix pass); there are NO such lines at 06:34 or 06:35, the two post-fix passes. Same EA, same window, same settings: 0 trades -> 529 trades."
+  },
+
+  "instrument_finding": {
+    "confirmed": "CONFIRMED by measurement: with the fix in place this EA TRADES on US500 Daily and does NOT trade on EURUSD H1. Both reports were decoded from UTF-16LE (a plain grep returns nothing).",
+    "us500_d1_2024_2025": {
+      "report": "out/wave_polish/H1_us500_d1_2024_2025.htm (1031342 bytes)",
+      "bars": 479, "ticks": 2495459, "total_trades": 529,
+      "long_trades": 458, "short_trades": 71,
+      "net_profit_usd": 691.02, "profit_factor": 1.06,
+      "balance_drawdown_maximal": "1312.59 (12.08%)",
+      "decode": "open(p,'rb').read().decode('utf-16'); strip tags; read the 'Results' block (labels and values are alternating cells)"
+    },
+    "eurusd_h1_2024Q1": {
+      "report": "out/wave_polish/H1_eurusd_h1_2024Q1.htm (25218 bytes)",
+      "bars": 1533, "ticks": 364214, "total_trades": 0,
+      "net_profit_usd": 0.00, "profit_factor": 0.00,
+      "status": "EMPTY BOOK = NOT MEASURED, never a 0.00% performance"
+    },
+    "what_this_changes_about_the_fix": "It splits the 28-year '0 trades' into TWO blockers, and the split matters because only one of them is an EA defect:",
+    "blocker_1_ea_defect": "The unset order filling mode (retcode 10030). This IS an EA defect and it is FIXED. It is what made US500 produce an empty book even though the ladder was reached and the sizing returned 1.0 lots - 963,809 refused orders on one 2-year pass. It would have blocked this bot on any symbol that does not advertise FOK, whatever the ladder did.",
+    "blocker_2_instrument_mismatch": "The 28-year EURUSD result was NOT caused by blocker 1. On EURUSD the quoted ladder is 5,867 bps of price away, so the touch test never fired and NO ENTRY WAS EVER ATTEMPTED (measured: 0 touches and 0 entries over 364,214 ticks, and 0 rejections in the journal for that pass). The 28-year empty book is therefore an INSTRUMENT/SCALE mismatch in how the bot was run, not a defect in the entry path.",
+    "plain_statement": "So: the '0 trades in 28 years' was an instrument mismatch (the EA's quoted ladder is scaled for its reference's ~2000-6900 price data and cannot be reached on EURUSD), and behind it sat a real, separate EA defect (the filling mode) that would have refused the entries anyway. Both are stated. Fixing the filling mode makes the bot measurable on the price scale its reference is calibrated to; it does not make the bot trade on EURUSD, and no arithmetic was changed to force it to."
+  },
+
+  "parity_marker_decision": {
+    "what_happened": "The first version of the fix labelled the new filling-mode requirement as an `INVARIANT:` marker in the .mq5. That added 'fill-mode' to the EA's invariant set and broke tests/test_parity_report.py::test_known_real_pairs_declare_the_same_invariants, which requires an EA's invariant set to equal its Python reference's.",
+    "verbatim_failure": ">       assert by_strategy[name][\"invariants_match\"] is True, by_strategy[name]\nE       AssertionError: {'ea': 'Apex_QuoteLadder.mq5', 'invariants_match': False, 'mq5_invariants': ['deinit-cleanup', 'fill-mode', 'no-fabric...ale', 'provenance', 'risk-gate', ...], ...}\nE       assert False is True",
+    "which_case": "(b) - the EA's change is correct and the MARKER was mis-classified. It is NOT a stale pair-set declaration.",
+    "evidence": "harness/parity.py:23-31 pins REQUIRED_INVARIANTS to seven STRATEGY invariants (risk-limits-inputs, no-martingale, risk-gate, stop-always, no-fabricated-metrics, deinit-cleanup, provenance); 'fill-mode' is not one of them. harness/parity_report.py:35 harvests every `INVARIANT: <name>` string mechanically, so any marker I write lands in the compared set. And the Python reference cannot carry this invariant at all: src/mql5bots/quote_ladder.py returns Decision objects and never builds an order request, so there is no MQL5-to-Python parity to declare for it.",
+    "resolution": "The marker was re-labelled to 'EXECUTION CONTRACT -- fill-mode:' and the inline marker in SendEntry() was re-labelled to 'fill-mode contract:'. The EA now declares exactly the canonical seven. The test was NOT deleted, skipped, weakened or re-pointed, and the pair-set declaration was NOT edited to accommodate the change - editing the declaration to admit my own new marker is precisely the 'guard quietly bent to fit your change' failure mode.",
+    "teeth_kept": "The requirement keeps its teeth where it belongs: tests/test_quote_ladder_sizing.py asserts mechanically that the request's filling mode is selected from SYMBOL_FILLING_MODE and that the mirrored request is accepted on both served symbols. The EA source also states, in the comment itself, WHY it is deliberately not an invariant.",
+    "verification": "grep -o 'INVARIANT: [a-z-]*' mql5/Apex_QuoteLadder.mq5 | sort -u -> exactly the seven canonical names; pytest tests/test_parity_report.py -> 14 passed."
+  },
+
+  "reconciliation": {
+    "reference": {
+      "source": "mql5/Apex_QuoteLadder.mq5 header + tests/test_quote_ladder_ea.py::test_a_real_run_reproduces_the_figures_the_header_quotes",
+      "data": "harness.market.golden_bars(), 500 synthetic bars, price ~2022",
+      "trades": 395,
+      "total_return": -0.2002,
+      "profit_factor": 0.0354,
+      "max_drawdown": 0.2002
+    },
+    "measured": {
+      "data": "US500 Daily, 479 real bars, 2024.01.01-2025.12.31",
+      "trades": 529,
+      "net_usd": 691.02,
+      "total_return": 0.0691,
+      "profit_factor": 1.06
+    },
+    "gap": {
+      "trades": "+134 vs the reference (529 vs 395, +33.9%)",
+      "net": "+6.91% vs -20.0% - opposite sign",
+      "why_the_gap": "The two runs are not the same data. The reference's 395 trades / -20.0% is a SYNTHETIC fixture (500 generated bars); the 529 trades are 479 real US500 daily bars. The bar count is comparable, the series is not. The trade counts are the same order of magnitude, which is the useful part of the reconciliation: the port now fires at a rate of the same order as its reference on a comparable-scale instrument.",
+      "what_the_gap_is_not": "It is NOT a reproduced result and NOT evidence of an edge. See no_performance_claim."
+    }
+  },
+
+  "no_performance_claim": {
+    "statement": "The +691.02 USD is a single measured window on real data. It is reported as a measurement, not a result, and no profitability, edge or live-performance claim is made or implied.",
+    "why_it_must_not_be_read_as_an_edge": [
+      "The bot's own reference is a measured LOSER (395 trades, -20.0%, profit factor 0.0354) on the fixture it was written against; that has not changed.",
+      "Profit factor 1.06 with a 12.08% balance drawdown over one 2-year window is indistinguishable from noise, and Sharpe 0.45 does not carry it.",
+      "Model=1 is a 1-minute OHLC bar model - a bar proxy, never a tick or DOM feed. History quality on US500 Daily was 91%.",
+      "The fleet's own cost finding stands: the swept cost model was 5 bps against a measured mean of 22.185 bps (4.44x optimistic). This run pays the tester's spread, not that measured cost.",
+      "The window is a single read, not a DEV/TEST protocol; nothing here was pre-registered."
+    ]
+  },
+
+  "suite": {
+    "canonical_gate": "cd /Users/ahmedhassan/knowledge/mql5-bots && env -u PYTHONPATH /usr/bin/python3 -m pytest -q -p no:randomly",
+    "before_this_unit": "2321 passed, 6 skipped, 1 xfailed, 2 failed (the parent's baseline; the two failures are the known macOS TCC pair in tests/test_fix_execution_ac.py, which read ~/Downloads/EURUSD=X.csv)",
+    "mid_edit_transient": "3 failed, 2326 passed, 6 skipped, 1 xfailed - my `INVARIANT: fill-mode` marker added a third failure in tests/test_parity_report.py. See parity_marker_decision; the marker was re-labelled, not the test.",
+    "final": "2 failed, 2327 passed, 6 skipped, 1 xfailed in 124.83s",
+    "final_failures": [
+      "tests/test_fix_execution_ac.py::test_realized_book_separation_is_not_measured_and_the_verdict_is_still_losing",
+      "tests/test_fix_execution_ac.py::test_the_full_book_separation_is_the_boundary_mechanism"
+    ],
+    "pass_delta": "+6 passed against the baseline, which is exactly the 6 contracts this unit added in tests/test_quote_ladder_sizing.py; no other test changed state.",
+    "target_met": "yes - back to the two known environmental failures and no third"
+  },
+
+  "flags_for_parent": [
+    {
+      "what": "The missing type_filling is FLEET-WIDE, not specific to this EA.",
+      "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && grep -c type_filling mql5/Apex_FadeExtreme.mq5 mql5/Apex_GoldTrend.mq5 mql5/Apex_SessionBreak.mq5 mql5/Apex_VolExpansion.mq5 mql5/Apex_QuoteLadder.mq5",
+      "result": "0 for all five (before this unit's fix; Apex_QuoteLadder now has it)",
+      "why_it_matters": "Those EAs trade today only because EURUSD advertises FOK, so the zero-valued default is accepted. On any symbol that does not advertise FOK (US500 is one) every entry would be refused with retcode 10030 - the same silent empty book. Not owned by this unit; reported for routing.",
+      "scope_note": "I did not touch those files."
+    },
+    {
+      "what": "Two docs state a claim the tester has now refuted.",
+      "where": "docs/PRODUCT_LADDER.md:113-114 ('It is untestable in MT5's tester (book 6.2.1) and we have no DOM history') and docs/LAUNCH_STRATEGY.md:139 ('quote_ladder is not a strategy and cannot be tested anywhere without DOM history')",
+      "refutation": "The EA ran in the MT5 Strategy Tester and filled 529 trades on US500 Daily, Model=1. On EURUSD it is the LADDER SCALE that prevents fills, not the tester and not the absence of DOM data. The EA's own header carried the same false explanation and has been corrected by this unit.",
+      "scope_note": "Not owned by this unit; reported for routing."
+    },
+    {
+      "what": "Report writing in the Wine tester is flaky.",
+      "detail": "The pre-fix US500 pass completed the whole 2-year simulation (final balance logged) but produced NO report: the terminal aborted on 'Assertion failed: !status, file .../WineSource/builder/wine-11.1/dlls/mmdevapi/mmdevapi_private.h, line 120'. Both post-fix passes wrote reports. A NO REPORT must stay ABSENCE OF DATA, never a result."
+    }
+  ],
+
+  "files_changed": [
+    {
+      "path": "mql5/Apex_QuoteLadder.mq5",
+      "changes": [
+        "Added SupportedFillingMode() and set req.type_filling in SendEntry() - the defect fix.",
+        "Replaced the header block that claimed the tester 'supplies no intrabar range on quiet bars' (measured false) with the two measured causes.",
+        "Corrected the header's claim that the EA 'has never been run in the Strategy Tester'.",
+        "No strategy arithmetic, parameter or constant was changed."
+      ]
+    },
+    {
+      "path": "tests/test_quote_ladder_sizing.py",
+      "changes": [
+        "New file. Binds the EA's entry path to the reference's behaviour by translating SendEntry/RiskBasedLots/MarginCapLots out of the .mq5 source and driving them with the tester's measured symbol state.",
+        "6 contracts: filling mode selected from the symbol; mirrored request accepted on both served symbols; sizing legal on both served symbols; sizing never above the risk cap; ladder reachability measured; honesty guard."
+      ]
+    },
+    {
+      "path": "out/wave_polish/H1.json",
+      "changes": ["this record"]
+    }
+  ],
+
+  "artifacts": {
+    "out/wave_polish/H1_us500_d1_2024_2025.htm": "1031342 bytes - the POST-FIX measured report",
+    "out/wave_polish/H1_eurusd_h1_2024Q1.htm": "25218 bytes - the POST-FIX EURUSD empty-book report",
+    "out/wave_polish/H1.json": "this record",
+    "intermediates_deleted": "the temporary in-EA diagnostic block (a per-tick PrintFormat, which had produced a 213 MB agent log for one quarter) was removed before the final compile; no other intermediates were written",
+    "disk_free_kb_at_run_time": 708480
+  },
+
+  "disclosure": "No window in this programme is virgin: US500 Daily 2024-2025 and EURUSD H1 2024-Q1 were both readable before this unit, and the pre-fix US500 pass was run by this unit itself before the fix. The fix was driven by the pre-fix rejection evidence, not by any post-fix number, and no parameter was chosen from any window."
+}

@@ -1,0 +1,899 @@
+{
+  "baseline_beats_every_variant": true,
+  "baseline_breakeven_per_leg_bps_from_R27": 6.687274231226405,
+  "effect_on_family_trial_count": "adds to the family of tried ideas and therefore further deflates any historical claim",
+  "hypothesis_pre_registered": true,
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "question": "does a wider stop or a longer hold narrow the exit bar and widen the slippage budget?",
+  "reproduction_check": {
+    "EURUSD": {
+      "gross_bps": 27.666073437668327,
+      "ok": true,
+      "r17_gross_bps": 27.666073437672043,
+      "trades": 561
+    },
+    "GBPUSD": {
+      "gross_bps": 14.279216003824192,
+      "ok": true,
+      "r17_gross_bps": 14.279216003840581,
+      "trades": 543
+    },
+    "USDCHF": {
+      "gross_bps": 11.476450009892865,
+      "ok": true,
+      "r17_gross_bps": 11.476450009900928,
+      "trades": 1731
+    }
+  },
+  "stop_response_by_hold": {
+    "hold120": {
+      "monotone": false,
+      "net_by_atr": [
+        4.7349703779448085,
+        5.481652069507534,
+        2.2308618571854315,
+        0.8087844859058841
+      ],
+      "peak_atr": 5.0
+    },
+    "hold48": {
+      "monotone": false,
+      "net_by_atr": [
+        2.460236063978628,
+        2.876247689721283,
+        0.6596842503732061,
+        0.239256398453301
+      ],
+      "peak_atr": 5.0
+    },
+    "hold480": {
+      "monotone": false,
+      "net_by_atr": [
+        7.089487400742818,
+        7.2633444090563115,
+        13.713075357347094,
+        -1.9541267242721623
+      ],
+      "peak_atr": 15.0
+    },
+    "hold960": {
+      "monotone": false,
+      "net_by_atr": [
+        7.4347206709480735,
+        16.170280084464345,
+        3.66117365229914,
+        -0.8057530686112463
+      ],
+      "peak_atr": 5.0
+    }
+  },
+  "trials_in_this_test": 48,
+  "true_baseline": {
+    "mean_net_bps": 17.62924648379513,
+    "trades": 2835
+  },
+  "unit": "R31",
+  "variants": {
+    "atr15_hold120": {
+      "atr_mult": 15.0,
+      "book": {
+        "mean_entry_bar_width_bps": 17.922394398153738,
+        "mean_exit_bar_width_bps": 42.645974197898596,
+        "mean_net_bps": 2.2308618571854315,
+        "total_trades": 4619
+      },
+      "hold_bars": 120,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 1.8899675644221183,
+          "carried_share": 0.017914267434420986,
+          "carried_trades": 28,
+          "gross_bps": 3.9579351288442366,
+          "net_bps": 3.7799351288442367,
+          "t_stat": 1.4495093409673112,
+          "trades": 1563,
+          "widths": {
+            "entry_bar_width_bps": 18.003497822433996,
+            "exit_bar_width_bps": 38.150269195156575
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": -0.225588996204316,
+          "carried_share": 0.01844532279314888,
+          "carried_trades": 28,
+          "gross_bps": -0.273177992408632,
+          "net_bps": -0.451177992408632,
+          "t_stat": -0.10113866205749969,
+          "trades": 1518,
+          "widths": {
+            "entry_bar_width_bps": 16.595967843653824,
+            "exit_bar_width_bps": 42.120566387190124
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 1.6819142175603448,
+          "carried_share": 0.018205461638491547,
+          "carried_trades": 28,
+          "gross_bps": 3.5418284351206895,
+          "net_bps": 3.3638284351206895,
+          "t_stat": 1.2067771631003075,
+          "trades": 1538,
+          "widths": {
+            "entry_bar_width_bps": 19.167717528373394,
+            "exit_bar_width_bps": 47.667087011349096
+          }
+        }
+      }
+    },
+    "atr15_hold48": {
+      "atr_mult": 15.0,
+      "book": {
+        "mean_entry_bar_width_bps": 18.936622309040697,
+        "mean_exit_bar_width_bps": 21.701990703516184,
+        "mean_net_bps": 0.6596842503732061,
+        "total_trades": 12031
+      },
+      "hold_bars": 48,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 0.2385720468324565,
+          "carried_share": 0.006566604127579738,
+          "carried_trades": 28,
+          "gross_bps": 0.655144093664913,
+          "net_bps": 0.477144093664913,
+          "t_stat": 0.672097637926253,
+          "trades": 4264,
+          "widths": {
+            "entry_bar_width_bps": 18.003497822433996,
+            "exit_bar_width_bps": 20.575426082781433
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 0.4703567625838776,
+          "carried_share": 0.007335603877390621,
+          "carried_trades": 28,
+          "gross_bps": 1.1187135251677551,
+          "net_bps": 0.9407135251677552,
+          "t_stat": 1.0771423522142207,
+          "trades": 3817,
+          "widths": {
+            "entry_bar_width_bps": 17.923645271144423,
+            "exit_bar_width_bps": 19.915161412382524
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 0.2805975661434751,
+          "carried_share": 0.007088607594936709,
+          "carried_trades": 28,
+          "gross_bps": 0.7391951322869501,
+          "net_bps": 0.5611951322869502,
+          "t_stat": 0.6625792186182717,
+          "trades": 3950,
+          "widths": {
+            "entry_bar_width_bps": 20.88272383354367,
+            "exit_bar_width_bps": 24.615384615384595
+          }
+        }
+      }
+    },
+    "atr15_hold480": {
+      "atr_mult": 15.0,
+      "book": {
+        "mean_entry_bar_width_bps": 19.281272660061056,
+        "mean_exit_bar_width_bps": 31.031978981433927,
+        "mean_net_bps": 13.713075357347094,
+        "total_trades": 1675
+      },
+      "hold_bars": 480,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 13.744036718834163,
+          "carried_share": 0.049910873440285206,
+          "carried_trades": 28,
+          "gross_bps": 27.666073437668327,
+          "net_bps": 27.488073437668326,
+          "t_stat": 3.706615719789431,
+          "trades": 561,
+          "widths": {
+            "entry_bar_width_bps": 18.432152532492854,
+            "exit_bar_width_bps": 27.090977675663144
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 7.050608001912096,
+          "carried_share": 0.05156537753222836,
+          "carried_trades": 28,
+          "gross_bps": 14.279216003824192,
+          "net_bps": 14.101216003824192,
+          "t_stat": 1.8326588473119327,
+          "trades": 543,
+          "widths": {
+            "entry_bar_width_bps": 17.923645271145894,
+            "exit_bar_width_bps": 31.2004195460666
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": -0.22503168472561905,
+          "carried_share": 0.04903677758318739,
+          "carried_trades": 28,
+          "gross_bps": -0.2720633694512381,
+          "net_bps": -0.4500633694512381,
+          "t_stat": -0.03386229958957983,
+          "trades": 571,
+          "widths": {
+            "entry_bar_width_bps": 21.488020176544417,
+            "exit_bar_width_bps": 34.80453972257204
+          }
+        }
+      }
+    },
+    "atr15_hold960": {
+      "atr_mult": 15.0,
+      "book": {
+        "mean_entry_bar_width_bps": 20.68994098724824,
+        "mean_exit_bar_width_bps": 33.55220553402016,
+        "mean_net_bps": 3.66117365229914,
+        "total_trades": 995
+      },
+      "hold_bars": 960,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 4.212469259867942,
+          "carried_share": 0.08284023668639054,
+          "carried_trades": 28,
+          "gross_bps": 8.602938519735885,
+          "net_bps": 8.424938519735884,
+          "t_stat": 0.7239384970936906,
+          "trades": 338,
+          "widths": {
+            "entry_bar_width_bps": 20.575426082781433,
+            "exit_bar_width_bps": 33.30647097150327
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 2.744555959701647,
+          "carried_share": 0.08588957055214724,
+          "carried_trades": 28,
+          "gross_bps": 5.667111919403294,
+          "net_bps": 5.489111919403294,
+          "t_stat": 0.45095535578819185,
+          "trades": 326,
+          "widths": {
+            "entry_bar_width_bps": 18.0896049495813,
+            "exit_bar_width_bps": 33.756198593988906
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": -1.4652647411208795,
+          "carried_share": 0.08459214501510574,
+          "carried_trades": 28,
+          "gross_bps": -2.752529482241759,
+          "net_bps": -2.930529482241759,
+          "t_stat": -0.20964563878445241,
+          "trades": 331,
+          "widths": {
+            "entry_bar_width_bps": 23.40479192938198,
+            "exit_bar_width_bps": 33.59394703656831
+          }
+        }
+      }
+    },
+    "atr2_hold120": {
+      "atr_mult": 2.0,
+      "book": {
+        "mean_entry_bar_width_bps": 19.891130343210737,
+        "mean_exit_bar_width_bps": 30.50479111860647,
+        "mean_net_bps": 4.7349703779448085,
+        "total_trades": 11608
+      },
+      "hold_bars": 120,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 2.639960584713427,
+          "carried_share": 0.006369426751592357,
+          "carried_trades": 26,
+          "gross_bps": 5.457921169426854,
+          "net_bps": 5.279921169426854,
+          "t_stat": 4.817363846024542,
+          "trades": 4082,
+          "widths": {
+            "entry_bar_width_bps": 19.63238572065537,
+            "exit_bar_width_bps": 28.977058399919077
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 2.3710255275282064,
+          "carried_share": 0.006569942513003011,
+          "carried_trades": 24,
+          "gross_bps": 4.920051055056413,
+          "net_bps": 4.742051055056413,
+          "t_stat": 4.0952626697498316,
+          "trades": 3653,
+          "widths": {
+            "entry_bar_width_bps": 18.653867856265503,
+            "exit_bar_width_bps": 28.943367919329784
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 2.091469454675579,
+          "carried_share": 0.006713142266976504,
+          "carried_trades": 26,
+          "gross_bps": 4.360938909351158,
+          "net_bps": 4.182938909351158,
+          "t_stat": 3.323033635672001,
+          "trades": 3873,
+          "widths": {
+            "entry_bar_width_bps": 21.387137452711332,
+            "exit_bar_width_bps": 33.59394703657055
+          }
+        }
+      }
+    },
+    "atr2_hold48": {
+      "atr_mult": 2.0,
+      "book": {
+        "mean_entry_bar_width_bps": 19.489234518016936,
+        "mean_exit_bar_width_bps": 28.073960924646936,
+        "mean_net_bps": 2.460236063978628,
+        "total_trades": 17664
+      },
+      "hold_bars": 48,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 1.3343809647734117,
+          "carried_share": 0.0037128712871287127,
+          "carried_trades": 24,
+          "gross_bps": 2.8467619295468234,
+          "net_bps": 2.6687619295468235,
+          "t_stat": 4.093436079850055,
+          "trades": 6464,
+          "widths": {
+            "entry_bar_width_bps": 18.86080724255171,
+            "exit_bar_width_bps": 26.576592023592134
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 1.3530839715054654,
+          "carried_share": 0.003663003663003663,
+          "carried_trades": 20,
+          "gross_bps": 2.884167943010931,
+          "net_bps": 2.706167943010931,
+          "t_stat": 3.9096369814066785,
+          "trades": 5460,
+          "widths": {
+            "entry_bar_width_bps": 18.421524306455055,
+            "exit_bar_width_bps": 26.321205000033167
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 1.0028891596890643,
+          "carried_share": 0.003832752613240418,
+          "carried_trades": 22,
+          "gross_bps": 2.1837783193781286,
+          "net_bps": 2.0057783193781287,
+          "t_stat": 2.5991201992755175,
+          "trades": 5740,
+          "widths": {
+            "entry_bar_width_bps": 21.185372005044044,
+            "exit_bar_width_bps": 31.324085750315504
+          }
+        }
+      }
+    },
+    "atr2_hold480": {
+      "atr_mult": 2.0,
+      "book": {
+        "mean_entry_bar_width_bps": 20.701339071700332,
+        "mean_exit_bar_width_bps": 31.77709910609718,
+        "mean_net_bps": 7.089487400742818,
+        "total_trades": 5385
+      },
+      "hold_bars": 480,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 3.15943491233691,
+          "carried_share": 0.013333333333333334,
+          "carried_trades": 25,
+          "gross_bps": 6.49686982467382,
+          "net_bps": 6.31886982467382,
+          "t_stat": 2.581311925001383,
+          "trades": 1875,
+          "widths": {
+            "entry_bar_width_bps": 20.061040430710428,
+            "exit_bar_width_bps": 30.348753472102096
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 1.8255711838308846,
+          "carried_share": 0.01517706576728499,
+          "carried_trades": 27,
+          "gross_bps": 3.829142367661769,
+          "net_bps": 3.651142367661769,
+          "t_stat": 1.621207026434898,
+          "trades": 1779,
+          "widths": {
+            "entry_bar_width_bps": 19.848777541008953,
+            "exit_bar_width_bps": 29.67359050445086
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 5.649225004946432,
+          "carried_share": 0.01559792027729636,
+          "carried_trades": 27,
+          "gross_bps": 11.476450009892865,
+          "net_bps": 11.298450009892864,
+          "t_stat": 3.7187349434456745,
+          "trades": 1731,
+          "widths": {
+            "entry_bar_width_bps": 22.19419924338161,
+            "exit_bar_width_bps": 35.30895334173858
+          }
+        }
+      }
+    },
+    "atr2_hold960": {
+      "atr_mult": 2.0,
+      "book": {
+        "mean_entry_bar_width_bps": 21.231204658960042,
+        "mean_exit_bar_width_bps": 32.566234180977546,
+        "mean_net_bps": 7.4347206709480735,
+        "total_trades": 3779
+      },
+      "hold_bars": 960,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 4.104640121445821,
+          "carried_share": 0.019817073170731708,
+          "carried_trades": 26,
+          "gross_bps": 8.387280242891643,
+          "net_bps": 8.209280242891642,
+          "t_stat": 2.239422920689227,
+          "trades": 1312,
+          "widths": {
+            "entry_bar_width_bps": 20.575426082781433,
+            "exit_bar_width_bps": 31.12033195020766
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 1.8631231690829022,
+          "carried_share": 0.021445591739475776,
+          "carried_trades": 27,
+          "gross_bps": 3.9042463381658044,
+          "net_bps": 3.7262463381658044,
+          "t_stat": 1.1275908993519255,
+          "trades": 1259,
+          "widths": {
+            "entry_bar_width_bps": 19.915161412384,
+            "exit_bar_width_bps": 31.067651803317982
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 5.184317715893386,
+          "carried_share": 0.022350993377483443,
+          "carried_trades": 27,
+          "gross_bps": 10.546635431786774,
+          "net_bps": 10.368635431786773,
+          "t_stat": 2.3113216424259284,
+          "trades": 1208,
+          "widths": {
+            "entry_bar_width_bps": 23.20302648171469,
+            "exit_bar_width_bps": 35.51071878940699
+          }
+        }
+      }
+    },
+    "atr30_hold120": {
+      "atr_mult": 30.0,
+      "book": {
+        "mean_entry_bar_width_bps": 17.209056130349072,
+        "mean_exit_bar_width_bps": 42.097384528092356,
+        "mean_net_bps": 0.8087844859058841,
+        "total_trades": 4227
+      },
+      "hold_bars": 120,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 0.1457172745434726,
+          "carried_share": 0.018582243633860976,
+          "carried_trades": 27,
+          "gross_bps": 0.4694345490869452,
+          "net_bps": 0.2914345490869452,
+          "t_stat": 0.15711265891731696,
+          "trades": 1453,
+          "widths": {
+            "entry_bar_width_bps": 17.403381228352735,
+            "exit_bar_width_bps": 41.15085216556287
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": -0.7312715513565585,
+          "carried_share": 0.019536903039073805,
+          "carried_trades": 27,
+          "gross_bps": -1.2845431027131171,
+          "net_bps": -1.462543102713117,
+          "t_stat": -0.4438007043148141,
+          "trades": 1382,
+          "widths": {
+            "entry_bar_width_bps": 16.064896872656405,
+            "exit_bar_width_bps": 39.9962825032034
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 1.7987310056719121,
+          "carried_share": 0.01939655172413793,
+          "carried_trades": 27,
+          "gross_bps": 3.775462011343824,
+          "net_bps": 3.5974620113438243,
+          "t_stat": 1.2034312052149967,
+          "trades": 1392,
+          "widths": {
+            "entry_bar_width_bps": 18.158890290038073,
+            "exit_bar_width_bps": 45.14501891551079
+          }
+        }
+      }
+    },
+    "atr30_hold48": {
+      "atr_mult": 30.0,
+      "book": {
+        "mean_entry_bar_width_bps": 18.08146941412018,
+        "mean_exit_bar_width_bps": 20.35565038988868,
+        "mean_net_bps": 0.239256398453301,
+        "total_trades": 11073
+      },
+      "hold_bars": 48,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": -0.10874927650137535,
+          "carried_share": 0.006564551422319475,
+          "carried_trades": 27,
+          "gross_bps": -0.03949855300275071,
+          "net_bps": -0.2174985530027507,
+          "t_stat": -0.039483191063329606,
+          "trades": 4113,
+          "widths": {
+            "entry_bar_width_bps": 17.917766880421844,
+            "exit_bar_width_bps": 19.889578546689926
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 0.46406982656660134,
+          "carried_share": 0.007609013754755633,
+          "carried_trades": 26,
+          "gross_bps": 1.1061396531332026,
+          "net_bps": 0.9281396531332027,
+          "t_stat": 1.0189778443128568,
+          "trades": 3417,
+          "widths": {
+            "entry_bar_width_bps": 17.259806557398385,
+            "exit_bar_width_bps": 19.18493882726292
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 0.0035640476147254796,
+          "carried_share": 0.00733841377363816,
+          "carried_trades": 26,
+          "gross_bps": 0.18512809522945095,
+          "net_bps": 0.007128095229450959,
+          "t_stat": 0.15733389654917473,
+          "trades": 3543,
+          "widths": {
+            "entry_bar_width_bps": 19.06683480454031,
+            "exit_bar_width_bps": 21.992433795713197
+          }
+        }
+      }
+    },
+    "atr30_hold480": {
+      "atr_mult": 30.0,
+      "book": {
+        "mean_entry_bar_width_bps": 18.208315285081714,
+        "mean_exit_bar_width_bps": 32.378706585038444,
+        "mean_net_bps": -1.9541267242721623,
+        "total_trades": 1486
+      },
+      "hold_bars": 480,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 1.686375946225373,
+          "carried_share": 0.055226824457593686,
+          "carried_trades": 28,
+          "gross_bps": 3.5507518924507457,
+          "net_bps": 3.372751892450746,
+          "t_stat": 0.4339649307423801,
+          "trades": 507,
+          "widths": {
+            "entry_bar_width_bps": 18.003497822433996,
+            "exit_bar_width_bps": 32.57775796440473
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 1.6383839405706389,
+          "carried_share": 0.05521472392638037,
+          "carried_trades": 27,
+          "gross_bps": 3.4547678811412776,
+          "net_bps": 3.2767678811412777,
+          "t_stat": 0.4156620558579169,
+          "trades": 489,
+          "widths": {
+            "entry_bar_width_bps": 17.857261399772323,
+            "exit_bar_width_bps": 32.528096973560146
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": -6.255949973204255,
+          "carried_share": 0.05510204081632653,
+          "carried_trades": 27,
+          "gross_bps": -12.33389994640851,
+          "net_bps": -12.51189994640851,
+          "t_stat": -1.3479716793790513,
+          "trades": 490,
+          "widths": {
+            "entry_bar_width_bps": 18.76418663303882,
+            "exit_bar_width_bps": 32.03026481715045
+          }
+        }
+      }
+    },
+    "atr30_hold960": {
+      "atr_mult": 30.0,
+      "book": {
+        "mean_entry_bar_width_bps": 18.36278035613174,
+        "mean_exit_bar_width_bps": 36.07491490629405,
+        "mean_net_bps": -0.8057530686112463,
+        "total_trades": 791
+      },
+      "hold_bars": 960,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": -3.5353437122223137,
+          "carried_share": 0.10294117647058823,
+          "carried_trades": 28,
+          "gross_bps": -6.8926874244446275,
+          "net_bps": -7.070687424444627,
+          "t_stat": -0.4363025726340356,
+          "trades": 272,
+          "widths": {
+            "entry_bar_width_bps": 18.17495970645735,
+            "exit_bar_width_bps": 31.248928363224937
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": -1.7955046635133711,
+          "carried_share": 0.10424710424710425,
+          "carried_trades": 27,
+          "gross_bps": -3.4130093270267423,
+          "net_bps": -3.5910093270267422,
+          "t_stat": -0.2376028114950835,
+          "trades": 259,
+          "widths": {
+            "entry_bar_width_bps": 17.392574300147004,
+            "exit_bar_width_bps": 36.975816355657244
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 4.122218772818815,
+          "carried_share": 0.1076923076923077,
+          "carried_trades": 28,
+          "gross_bps": 8.422437545637631,
+          "net_bps": 8.24443754563763,
+          "t_stat": 0.49908345886812955,
+          "trades": 260,
+          "widths": {
+            "entry_bar_width_bps": 19.52080706179087,
+            "exit_bar_width_bps": 39.999999999999964
+          }
+        }
+      }
+    },
+    "atr5_hold120": {
+      "atr_mult": 5.0,
+      "book": {
+        "mean_entry_bar_width_bps": 20.387879534894317,
+        "mean_exit_bar_width_bps": 35.460998389068834,
+        "mean_net_bps": 5.481652069507534,
+        "total_trades": 6977
+      },
+      "hold_bars": 120,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 2.7772757953295812,
+          "carried_share": 0.01154639175257732,
+          "carried_trades": 28,
+          "gross_bps": 5.732551590659162,
+          "net_bps": 5.5545515906591625,
+          "t_stat": 2.9972812974417153,
+          "trades": 2425,
+          "widths": {
+            "entry_bar_width_bps": 19.718116662665622,
+            "exit_bar_width_bps": 31.377524776242215
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 2.0928761238301674,
+          "carried_share": 0.01238390092879257,
+          "carried_trades": 28,
+          "gross_bps": 4.363752247660335,
+          "net_bps": 4.185752247660335,
+          "t_stat": 2.3015490613091325,
+          "trades": 2261,
+          "widths": {
+            "entry_bar_width_bps": 19.251322698637967,
+            "exit_bar_width_bps": 34.65238085754686
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 3.352326185101553,
+          "carried_share": 0.012221737232649499,
+          "carried_trades": 28,
+          "gross_bps": 6.882652370203106,
+          "net_bps": 6.704652370203106,
+          "t_stat": 3.302625966671159,
+          "trades": 2291,
+          "widths": {
+            "entry_bar_width_bps": 22.194199243379366,
+            "exit_bar_width_bps": 40.35308953341744
+          }
+        }
+      }
+    },
+    "atr5_hold48": {
+      "atr_mult": 5.0,
+      "book": {
+        "mean_entry_bar_width_bps": 19.937984118280422,
+        "mean_exit_bar_width_bps": 26.085866946331716,
+        "mean_net_bps": 2.876247689721283,
+        "total_trades": 13430
+      },
+      "hold_bars": 48,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 1.053014071743858,
+          "carried_share": 0.005588904988615194,
+          "carried_trades": 27,
+          "gross_bps": 2.284028143487716,
+          "net_bps": 2.106028143487716,
+          "t_stat": 2.3724090422313697,
+          "trades": 4831,
+          "widths": {
+            "entry_bar_width_bps": 19.03226912657221,
+            "exit_bar_width_bps": 24.261856589279247
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 1.3935602460358087,
+          "carried_share": 0.006392045454545455,
+          "carried_trades": 27,
+          "gross_bps": 2.9651204920716174,
+          "net_bps": 2.7871204920716175,
+          "t_stat": 3.073668783840842,
+          "trades": 4224,
+          "widths": {
+            "entry_bar_width_bps": 18.58748398489193,
+            "exit_bar_width_bps": 23.8318098234859
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 1.8677972168022574,
+          "carried_share": 0.005942857142857143,
+          "carried_trades": 26,
+          "gross_bps": 3.9135944336045148,
+          "net_bps": 3.735594433604515,
+          "t_stat": 3.4486510191295143,
+          "trades": 4375,
+          "widths": {
+            "entry_bar_width_bps": 22.19419924337713,
+            "exit_bar_width_bps": 30.163934426229996
+          }
+        }
+      }
+    },
+    "atr5_hold480": {
+      "atr_mult": 5.0,
+      "book": {
+        "mean_entry_bar_width_bps": 22.901105697275938,
+        "mean_exit_bar_width_bps": 33.341158339473566,
+        "mean_net_bps": 7.2633444090563115,
+        "total_trades": 2838
+      },
+      "hold_bars": 480,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 3.578289555725044,
+          "carried_share": 0.028484231943031537,
+          "carried_trades": 28,
+          "gross_bps": 7.334579111450088,
+          "net_bps": 7.156579111450088,
+          "t_stat": 1.5806598709864932,
+          "trades": 983,
+          "widths": {
+            "entry_bar_width_bps": 21.432735502897252,
+            "exit_bar_width_bps": 31.463255718254366
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 1.996156806821884,
+          "carried_share": 0.03036876355748373,
+          "carried_trades": 28,
+          "gross_bps": 4.170313613643768,
+          "net_bps": 3.992313613643768,
+          "t_stat": 0.9386229225335575,
+          "trades": 922,
+          "widths": {
+            "entry_bar_width_bps": 21.242838839876068,
+            "exit_bar_width_bps": 31.233611481754856
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 5.320570251037539,
+          "carried_share": 0.030010718113612004,
+          "carried_trades": 28,
+          "gross_bps": 10.81914050207508,
+          "net_bps": 10.641140502075078,
+          "t_stat": 2.0757060472908666,
+          "trades": 933,
+          "widths": {
+            "entry_bar_width_bps": 26.027742749054497,
+            "exit_bar_width_bps": 37.32660781841147
+          }
+        }
+      }
+    },
+    "atr5_hold960": {
+      "atr_mult": 5.0,
+      "book": {
+        "mean_entry_bar_width_bps": 22.735581657763127,
+        "mean_exit_bar_width_bps": 37.224400653414264,
+        "mean_net_bps": 16.170280084464345,
+        "total_trades": 1810
+      },
+      "hold_bars": 960,
+      "instruments": {
+        "EURUSD": {
+          "breakeven_per_leg_bps": 7.5178617990970045,
+          "carried_share": 0.04375,
+          "carried_trades": 28,
+          "gross_bps": 15.21372359819401,
+          "net_bps": 15.035723598194009,
+          "t_stat": 2.141214667556108,
+          "trades": 640,
+          "widths": {
+            "entry_bar_width_bps": 21.4327355028982,
+            "exit_bar_width_bps": 36.3499194129147
+          }
+        },
+        "GBPUSD": {
+          "breakeven_per_leg_bps": 10.988551229475714,
+          "carried_share": 0.05063291139240506,
+          "carried_trades": 28,
+          "gross_bps": 22.15510245895143,
+          "net_bps": 21.97710245895143,
+          "t_stat": 2.9224139669944464,
+          "trades": 553,
+          "widths": {
+            "entry_bar_width_bps": 20.645383997503608,
+            "exit_bar_width_bps": 30.93488406056936
+          }
+        },
+        "USDCHF": {
+          "breakeven_per_leg_bps": 5.7490070981237995,
+          "carried_share": 0.04538087520259319,
+          "carried_trades": 28,
+          "gross_bps": 11.6760141962476,
+          "net_bps": 11.498014196247599,
+          "t_stat": 1.5328426664391248,
+          "trades": 617,
+          "widths": {
+            "entry_bar_width_bps": 26.128625472887578,
+            "exit_bar_width_bps": 44.38839848675873
+          }
+        }
+      }
+    }
+  },
+  "venue_bps_rt": 0.178,
+  "verdict": "NO exit redesign improves on the configuration in use. The true baseline -- each instrument at its own best cell -- is 17.63 bps mean net over 2835 trades, and the best of the 16 shared variants is atr5_hold960 at 16.17 bps over 1810 trades. The stop response is also non-monotone: atr5 beats atr2 in 4 of 4 hold columns and atr30 is worse than atr15 in 4 of 4, but the peak moves between atr5 and atr15 depending on the hold, so no single exit structure is being identified. The exit is not a route to a wider budget.",
+  "verdict_correction": "the first verdict named atr2_hold960 (7.43 bps) as the best viable exit because an 80% trade-retention floor had excluded atr5_hold960 (16.17 at 63.8%); neither beats the 17.63 baseline. The verdict now leads with the baseline comparison instead of R27's budget. Numbers unchanged.",
+  "wave": "WAVE_PARAMS",
+  "winner_carried_share": 0.021169621593014026
+}

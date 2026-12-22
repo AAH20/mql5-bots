@@ -1,0 +1,417 @@
+{
+  "attribution": {
+    "chosen_feature": "same_hour_stop_out_reentry",
+    "first_entry_per_hour": {
+      "n": 1073,
+      "offset_atr": 0.5499287115330729,
+      "stop_dist_atr": 0.6042336283769305
+    },
+    "n": 3801,
+    "separating": [
+      "stop_dist_atr",
+      "offset_atr"
+    ],
+    "separation": {
+      "atr_pct": 0.5244105555360343,
+      "hour": 0.476098070909027,
+      "lots": 0.46541208405073964,
+      "offset_atr": 0.803696106679785,
+      "range_atr": 0.442716276046242,
+      "side": 0.4878542376752521,
+      "stop_dist_atr": 0.8228677659088514,
+      "trend200_pct": 0.5879849081134263,
+      "trend_align": 0.521081643768228,
+      "weekday": 0.4956613022242524,
+      "zscore": 0.533762166625672
+    },
+    "window": "DEV 2019-2022"
+  },
+  "baseline_test_result": {
+    "gate_passed": false,
+    "total_return": 0.019116000000000022
+  },
+  "baseline_unmodified": {
+    "churn": {
+      "distinct_entry_hours": 1635,
+      "entries_after_a_stop_out_in_the_same_hour": 2599,
+      "extra_entries_in_multi_entry_hours": 4187,
+      "hours_with_more_than_one_entry": 1379,
+      "realised_trades": 5822
+    },
+    "dev": {
+      "concentration": 0.013529909005022128,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "years_ok": false
+      },
+      "per_year_net": {
+        "2019": -297.59,
+        "2020": -673.71,
+        "2021": -171.47,
+        "2022": -332.49
+      },
+      "positive_years": 0,
+      "realised_net": -1475.2599999999961,
+      "total_return": -0.1475259999999996,
+      "trades": 3847,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "years_required": 3
+    },
+    "exit_reasons": {
+      "sl": 4590,
+      "tp": 1232
+    },
+    "join": {
+      "declared_trades": 5827,
+      "exit_deals": 5827,
+      "matched": 5822,
+      "unmatched": 5
+    },
+    "per_year": {
+      "2019": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 1096,
+        "realised": 1096,
+        "realised_net": -297.58999999999963,
+        "wins": 201
+      },
+      "2020": {
+        "carried": 2,
+        "carried_net": -4.4799999999999995,
+        "declared": 705,
+        "realised": 703,
+        "realised_net": -673.7099999999991,
+        "wins": 147
+      },
+      "2021": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 1164,
+        "realised": 1164,
+        "realised_net": -171.46999999999974,
+        "wins": 235
+      },
+      "2022": {
+        "carried": 1,
+        "carried_net": 8.64,
+        "declared": 885,
+        "realised": 884,
+        "realised_net": -332.4899999999994,
+        "wins": 173
+      },
+      "2023": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 944,
+        "realised": 944,
+        "realised_net": -93.83000000000006,
+        "wins": 192
+      },
+      "2024": {
+        "carried": 2,
+        "carried_net": 43.660000000000004,
+        "declared": 1033,
+        "realised": 1031,
+        "realised_net": 284.99000000000007,
+        "wins": 213
+      }
+    },
+    "reports": 6,
+    "test": {
+      "concentration": 0.014925527051228725,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": true,
+        "years_ok": false
+      },
+      "per_year_net": {
+        "2023": -93.83,
+        "2024": 284.99
+      },
+      "positive_years": 1,
+      "realised_net": 191.16000000000022,
+      "total_return": 0.019116000000000022,
+      "trades": 1975,
+      "years": [
+        2023,
+        2024
+      ],
+      "years_required": 2
+    },
+    "totals": {
+      "carried": 5,
+      "carried_net": 47.82000000000001,
+      "positive_years": 1,
+      "realised": 5822,
+      "realised_net": -1284.099999999998,
+      "wins": 1161,
+      "years": 6
+    }
+  },
+  "bot_id": "Apex_FadeExtreme",
+  "cost_sensitivity": {
+    "DEV": {
+      "bps_per_position_change": 22.185,
+      "cost_usd": 90668.27702799007,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "years_ok": false
+      },
+      "implied_pips_per_side_at_median_price": 24.626500518215437,
+      "median_entry_price": 1.1100518601855054,
+      "net_note": "the equity-basket scalar of the DCC wave, NOT calibrated for spot EURUSD",
+      "net_usd": -92143.53702799007,
+      "round_trip": true
+    },
+    "TEST": {
+      "bps_per_position_change": 22.185,
+      "cost_usd": 51140.7156677399,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "years_ok": false
+      },
+      "implied_pips_per_side_at_median_price": 24.626500518215437,
+      "median_entry_price": 1.1100518601855054,
+      "net_note": "the equity-basket scalar of the DCC wave, NOT calibrated for spot EURUSD",
+      "net_usd": -50949.5556677399,
+      "round_trip": true
+    },
+    "fixed_DEV": {
+      "bps_per_position_change": 22.185,
+      "cost_usd": 48799.78397379011,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "years_ok": false
+      },
+      "implied_pips_per_side_at_median_price": 24.605571275875086,
+      "median_entry_price": 1.1091084640917326,
+      "net_note": "the equity-basket scalar of the DCC wave, NOT calibrated for spot EURUSD",
+      "net_usd": -49824.71397379011,
+      "round_trip": true
+    },
+    "fixed_TEST": {
+      "bps_per_position_change": 22.185,
+      "cost_usd": 27818.015268779956,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "years_ok": false
+      },
+      "implied_pips_per_side_at_median_price": 24.605571275875086,
+      "median_entry_price": 1.1091084640917326,
+      "net_note": "the equity-basket scalar of the DCC wave, NOT calibrated for spot EURUSD",
+      "net_usd": -27214.295268779955,
+      "round_trip": true
+    },
+    "reading": "apply the DCC equity-basket scalar and EVERY reading fails the gate; it is reported as a bound, not as this bot's cost, because it charges tens of pips per side on spot EURUSD"
+  },
+  "defect": "the EA re-entered after every stop-out INSIDE THE SAME SIGNAL HOUR, at a price already sitting on the stop; because the signal is read from the last CLOSED H1 bar it never changed within the hour, and WAVE_FIX showed this churn was the ONLY thing separating this bot's winners from its losers",
+  "dev_result": {
+    "gate_passed": false,
+    "sharpe": null,
+    "total_return": -0.10249300000000032
+  },
+  "disclosure": "No window in this programme is virgin. Both DEV (2019-2022) and TEST (2023-2024) have been read by earlier waves \u2014 this bot's archived reports feed WAVE_FIX unit F1 \u2014 and TEST is only TWO years. The protocol is a DISCIPLINE (freeze the rule before reading the test window), not a claim of uncontaminated out-of-sample data. The baseline compared against is the UNMODIFIED bot on the SAME window, the SAME EA inputs, the SAME history (MetaQuotes-Demo build 6259, EURUSD H1, 100% history quality, deposit 10 000 USD, leverage 1:1), recorded through ReSpec.record_baseline_test.",
+  "fix": "OnTradeTransaction arms g_blockSignalBar = the current H1 signal bar on a DEAL_REASON_SL close; OnTick refuses a new entry while closedBar == g_blockSignalBar. Take-profit / non-stop exits arm nothing and the block lifts when the next bar closes. Nothing is tuned.",
+  "fix_verification": {
+    "baseline_entries_after_a_stop_out_in_the_same_hour": 2599,
+    "baseline_extra_entries_in_multi_entry_hours": 4187,
+    "check": "count realised entries that fall in a signal hour where an EARLIER trade exited at its stop \u2014 the exact pattern the rule forbids",
+    "fixed_entries_after_a_stop_out_in_the_same_hour": 0,
+    "fixed_extra_entries_in_multi_entry_hours": 1584,
+    "residual_extra_entries_note": "entries in a multi-entry hour that are NOT preceded by a stop-out in that hour (the initial up-to-InpMaxPositions burst and take-profit re-entries) \u2014 outside the pre-registered rule",
+    "the_forbidden_pattern_is_eliminated": true
+  },
+  "fixed": {
+    "churn": {
+      "distinct_entry_hours": 1730,
+      "entries_after_a_stop_out_in_the_same_hour": 0,
+      "extra_entries_in_multi_entry_hours": 1584,
+      "hours_with_more_than_one_entry": 1286,
+      "realised_trades": 3314
+    },
+    "dev": {
+      "concentration": 0.01398786176435208,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "years_ok": false
+      },
+      "per_year_net": {
+        "2019": -110.75,
+        "2020": -745.75,
+        "2021": 45.31,
+        "2022": -213.74
+      },
+      "positive_years": 1,
+      "realised_net": -1024.9300000000032,
+      "total_return": -0.10249300000000032,
+      "trades": 2087,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "years_required": 3
+    },
+    "exit_reasons": {
+      "sl": 2051,
+      "tp": 1263
+    },
+    "join": {
+      "declared_trades": 3319,
+      "exit_deals": 3319,
+      "matched": 3314,
+      "unmatched": 5
+    },
+    "per_year": {
+      "2019": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 526,
+        "realised": 526,
+        "realised_net": -110.74999999999994,
+        "wins": 182
+      },
+      "2020": {
+        "carried": 2,
+        "carried_net": -4.4799999999999995,
+        "declared": 439,
+        "realised": 437,
+        "realised_net": -745.7499999999997,
+        "wins": 142
+      },
+      "2021": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 619,
+        "realised": 619,
+        "realised_net": 45.31000000000005,
+        "wins": 237
+      },
+      "2022": {
+        "carried": 2,
+        "carried_net": 9.72,
+        "declared": 507,
+        "realised": 505,
+        "realised_net": -213.7400000000001,
+        "wins": 168
+      },
+      "2023": {
+        "carried": 0,
+        "carried_net": 0.0,
+        "declared": 631,
+        "realised": 631,
+        "realised_net": 213.79000000000008,
+        "wins": 232
+      },
+      "2024": {
+        "carried": 1,
+        "carried_net": 33.19,
+        "declared": 597,
+        "realised": 596,
+        "realised_net": 389.9299999999993,
+        "wins": 225
+      }
+    },
+    "reports": 6,
+    "test": {
+      "concentration": 0.014537492131942312,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": true,
+        "net_ok": true,
+        "years_ok": true
+      },
+      "per_year_net": {
+        "2023": 213.79,
+        "2024": 389.93
+      },
+      "positive_years": 2,
+      "realised_net": 603.7200000000003,
+      "total_return": 0.06037200000000002,
+      "trades": 1227,
+      "years": [
+        2023,
+        2024
+      ],
+      "years_required": 2
+    },
+    "totals": {
+      "carried": 5,
+      "carried_net": 38.43,
+      "positive_years": 3,
+      "realised": 3314,
+      "realised_net": -421.2100000000002,
+      "wins": 1186,
+      "years": 6
+    }
+  },
+  "measurement_basis": {
+    "cost_bps": 0.0,
+    "cost_rationale": "the Strategy Tester modelled the broker's spread in every fill and the reports carry commission + swap, so the realised net IS the net of cost",
+    "realised_book": "deals the strategy closed (profit + commission + swap); TESTER boundary 'end of test' deals are CARRIED and never counted as profit"
+  },
+  "mql5_compile": "Result: 0 errors, 0 warnings (compile_mql5.sh, 2026-10-14)",
+  "owner_files": [
+    "mql5/Apex_FadeExtreme.mq5",
+    "src/mql5bots/respec/g1_fade_extreme.py",
+    "docs/FIX2_Apex_FadeExtreme.md",
+    "tests/test_fix2_fade_extreme.py"
+  ],
+  "pre_registered": true,
+  "rule": "Apex_FadeExtreme with ONE structural change and NOTHING tuned: after a STOP-OUT (DEAL_REASON_SL) the EA refuses any new entry while the H1 signal bar it happened on is still the last closed bar. A take-profit or any non-stop exit arms nothing, and the block lifts by itself when the next H1 bar closes, so at most one signal hour is ever skipped. Every parameter keeps the reference value (lookback=20, sigma=2.5, atr_mult=1.5, exit_at_mean=true, max_positions=3); no threshold is searched.",
+  "source_fix_verification": {
+    "applied_fix_matches_brief": true,
+    "arms_only_on_stop_loss": true,
+    "declares_block_var": true,
+    "mq5": "/Users/ahmedhassan/knowledge/mql5-bots/mql5/Apex_FadeExtreme.mq5",
+    "refuses_entry_on_blocked_signal_bar": true
+  },
+  "substantive_verdict": {
+    "definition": "materially improved over the unmodified bot, but the full-window realised book is still net-negative and DEV still fails its gate",
+    "dev_gate_passed": false,
+    "dev_realised_net_usd": -1024.9300000000032,
+    "full_window_positive_years": "3/6",
+    "full_window_realised_net_usd": -421.2100000000002,
+    "launchable": false,
+    "test_gate_passed": true,
+    "test_realised_net_usd": 603.7200000000003,
+    "verdict": "improved-not-passing"
+  },
+  "test_result": {
+    "gate_passed": true,
+    "sharpe": null,
+    "total_return": 0.06037200000000002
+  },
+  "unit": "G1",
+  "verdict": "fixed",
+  "windows": {
+    "dev": [
+      "2019-01-01",
+      "2022-12-31"
+    ],
+    "test": [
+      "2023-01-01",
+      "2024-12-31"
+    ]
+  }
+}

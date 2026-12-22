@@ -1,0 +1,1689 @@
+{
+ "controls": {
+  "reversed_series": {
+   "annualized_sharpe": -0.16893046364780556,
+   "clears_the_bar": false,
+   "construction": {
+    "method": "closes reversed on the original timestamps",
+    "name": "reversed_series",
+    "no_seed_because": "the transformation is deterministic by construction -- each symbol's closes are reversed on their own timestamps, so there is nothing to draw and nothing to seed. Inventing a seed here would imply a randomness the control does not have",
+    "seed": null,
+    "what_it_catches": "a rule that only wins forwards is a disguised directional bet on the sample's drift"
+   },
+   "cost_bps": 22.185,
+   "deflated_sharpe_bar": 0.37781269023138564,
+   "deflated_sharpe_phi_z": 0.0,
+   "family_size": 12,
+   "gate": {
+    "buyhold_total_return": -0.9106516507657401,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": true,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": 0.0,
+    "gate_passed": false,
+    "information_ratio": -0.1689304636478056,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -0.602439125538313,
+    "not_measured": [],
+    "pbo": 0.40064102564102566,
+    "record": "out/wave_control/C2.json",
+    "window": "1988-10-13..2026-10-12"
+   },
+   "gate_passed": false,
+   "gate_secondary_benchmark": {
+    "buyhold_total_return": -0.9106516507657401,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": true,
+     "positive_information_ratio": true,
+     "positive_net_at_measured_cost": false
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": 0.0,
+    "gate_passed": false,
+    "information_ratio": 0.29841550932941013,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -0.602439125538313,
+    "not_measured": [],
+    "pbo": 0.40064102564102566,
+    "record": "out/wave_control/C2.json",
+    "window": "1988-10-13..2026-10-12"
+   },
+   "gross_total_return": -0.4057354437143891,
+   "information_ratio": -0.1689304636478056,
+   "information_ratio_vs_buyhold": 0.29841550932941013,
+   "label": "reversed_series",
+   "matched_units_deflation": {
+    "annualised_sharpe_input_to_the_gate": -0.16893046364780556,
+    "bar_per_session": 0.04176487251837442,
+    "clears_the_bar": false,
+    "deflated_sharpe_phi_z": 0.0006110423402795776,
+    "note": "sharpe and trial variance rescaled to the period; T stays the observation count, which is what the statistic's own documentation requires",
+    "sharpe_per_session": -0.010641618944641208
+   },
+   "measurement": {
+    "annualized_sharpe": -0.16893046364780556,
+    "axis_first": "1970-01-02",
+    "axis_last": "2026-10-12",
+    "buyhold_total_return": -0.9106516507657401,
+    "cash_total_return": 0.0,
+    "cost_bps_per_change": 22.185,
+    "cost_drag": 0.4017703499999997,
+    "first_book_date": "1988-10-13",
+    "gross_total_return": -0.4057354437143891,
+    "information_ratio": -0.1689304636478056,
+    "information_ratio_vs_buyhold": 0.29841550932941013,
+    "lookback_sessions": 252,
+    "n_axis": 14316,
+    "n_observations": 9569,
+    "n_ranked_max": 48,
+    "n_ranked_min": 2,
+    "n_side": 10,
+    "n_unmeasured_sessions": 0,
+    "net_total_return": -0.602439125538313,
+    "primary_benchmark": "cash",
+    "raw_kurtosis": 8.903166388448538,
+    "rebalance_sessions": 21,
+    "rebalances": 670,
+    "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+    "skew": -0.37245172268195037,
+    "turnover_total": 181.1,
+    "unmeasured_sessions": [],
+    "window": "1988-10-13..2026-10-12"
+   },
+   "n_trials": 25.0,
+   "n_trials_source": "registry.n_trials() (derived, identical for every reading)",
+   "net_total_return": -0.602439125538313,
+   "pbo": 0.40064102564102566,
+   "per_session": {
+    "buyhold": {
+     "annualized_mean": -0.06040270059131988,
+     "indistinguishable_from_zero": false,
+     "mean": -0.00023969325631476143,
+     "mean_minus_1_96_se": -0.0003406207136877171,
+     "mean_plus_1_96_se": -0.00013876579894180578,
+     "n": 9569,
+     "sd": 0.005037169189878965,
+     "standard_error": 5.149360070048758e-05,
+     "t_stat": -4.654816385999821
+    },
+    "gross": {
+     "annualized_mean": -0.0077874471915898745,
+     "indistinguishable_from_zero": true,
+     "mean": -3.090256822059474e-05,
+     "mean_minus_1_96_se": -0.00016809014805982023,
+     "mean_plus_1_96_se": 0.00010628501161863077,
+     "n": 9569,
+     "sd": 0.006846868715285564,
+     "standard_error": 6.999366318327832e-05,
+     "t_stat": -0.4415052279758012
+    },
+    "net": {
+     "annualized_mean": -0.01836808552370408,
+     "indistinguishable_from_zero": true,
+     "mean": -7.288922826866698e-05,
+     "mean_minus_1_96_se": -0.00021012851191569654,
+     "mean_plus_1_96_se": 6.43500553783626e-05,
+     "n": 9569,
+     "sd": 0.006849449190752291,
+     "standard_error": 7.002004267705591e-05,
+     "t_stat": -1.0409766330026993
+    },
+    "note": "the compounded total is a nonlinear transform of these: a zero-mean series with real variance compounds DOWNWARD (the variance drain), so 'earns nothing' is read off the per-session mean and its t, never off the compounded total alone"
+   },
+   "seed": null,
+   "structure": {
+    "max_abs_sum_of_log_returns_primary_plus_control": 6.750155989720952e-14,
+    "note": "the log-return sum of the reversed series is the exact negation of the original's, so the drift is carried with its sign flipped and no value is invented",
+    "symbols": 48,
+    "union_dates_preserved": true,
+    "union_sessions_control": 14316,
+    "union_sessions_primary": 14316
+   },
+   "trial_matrix": {
+    "axis": "the intersection of every variant's measured sessions",
+    "axis_first": "1997-03-05",
+    "axis_last": "2026-10-12",
+    "common_sessions": 7448,
+    "note": "every trial is read on the IDENTICAL sessions -- the intersection of the variants' own measured windows -- so no trial is compared on a different calendar period and none is padded. A variant whose book starts later SHORTENS the common span rather than being dropped, and the span each variant gave up is recorded.",
+    "trials_in_the_matrix": 12,
+    "variant_spans": {
+     "primary": {
+      "first": "1988-10-13",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns10_rb21": {
+      "first": "1988-04-15",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns10_rb63": {
+      "first": "1988-06-15",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns12_rb21": {
+      "first": "1996-08-05",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns12_rb63": {
+      "first": "1996-09-04",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns8_rb21": {
+      "first": "1982-07-23",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns8_rb63": {
+      "first": "1982-09-22",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns10_rb63": {
+      "first": "1988-12-13",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns12_rb21": {
+      "first": "1997-02-03",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns12_rb63": {
+      "first": "1997-03-05",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns8_rb21": {
+      "first": "1983-01-20",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns8_rb63": {
+      "first": "1983-03-22",
+      "last": "2026-10-12"
+     }
+    }
+   },
+   "trial_sharpe_variance": 0.0315745123416194
+  },
+  "zero_drift_random_walk": {
+   "annualized_sharpe": -0.2757947858890378,
+   "clears_the_bar": false,
+   "construction": {
+    "dropped_symbols": [],
+    "max_abs_generated_mean_return": 2.442377711853409e-18,
+    "method": "zero_mean_simple_returns_exact_sd",
+    "name": "zero_drift_random_walk",
+    "realised_volatility": {
+     "AAON": 0.03113242778201603,
+     "ACM": 0.02246115838775534,
+     "AEP": 0.013175187984792962,
+     "AMD": 0.03737889602418171,
+     "AMZN": 0.03458148721979885,
+     "ANET": 0.028761532598357127,
+     "AVGO": 0.024072476396075907,
+     "CARR": 0.02350249355216161,
+     "CAT": 0.019011755259724067,
+     "CEG": 0.030930090967680696,
+     "CIEN": 0.04209173913627457,
+     "COHR": 0.037921411547384716,
+     "CSCO": 0.024568731501124156,
+     "D": 0.013471817294328432,
+     "DELL": 0.0285448982633364,
+     "DLR": 0.020461105295644027,
+     "DUK": 0.01340259646112336,
+     "EME": 0.023466544437838476,
+     "EMR": 0.016738042217178728,
+     "EQIX": 0.037219068548464136,
+     "ETN": 0.017922581302046485,
+     "FIX": 0.029697268351532347,
+     "FN": 0.03172295881490899,
+     "GOOGL": 0.019344154952148376,
+     "HPE": 0.024353866857142262,
+     "HUBB": 0.07728418539452504,
+     "INTC": 0.02631962942651236,
+     "IRM": 0.020014352960138603,
+     "J": 0.023262207315742148,
+     "LII": 0.022066912987148343,
+     "MSFT": 0.02093670901845872,
+     "MTZ": 0.0363209179803435,
+     "MU": 0.038307843687202005,
+     "NEE": 0.013736127935071455,
+     "NRG": 0.024576465379632373,
+     "NVDA": 0.03723886003971927,
+     "NVT": 0.024589914274235174,
+     "ORCL": 0.02944614740600183,
+     "PWR": 0.031247294539311618,
+     "ROK": 0.020591713813995393,
+     "SMCI": 0.03995150553329173,
+     "SO": 0.012594963580580263,
+     "STX": 0.029355489269243844,
+     "TSM": 0.027412817018273927,
+     "TT": 0.02000423081285888,
+     "VRT": 0.034845377110472794,
+     "VST": 0.026651475565708318,
+     "WDC": 0.03805266275535043
+    },
+    "reproduce": "zero_drift_walk(prices, seed=20261020) -- the same seed reproduces the identical panel",
+    "seed": 20261020,
+    "sessions_preserved": "each symbol's generated series exists on exactly the sessions its real series has, and on no others",
+    "specification": "simple returns: mean shifted to exactly 0, then rescaled so the sample standard deviation (ddof=1) equals the real series' own; standard-normal deviates from numpy.random.default_rng([seed, symbol_index]); the walk is anchored at the symbol's first real close",
+    "symbols": 48,
+    "what_it_is": "a driftless walk on each symbol's own sessions whose simple returns have exactly zero mean and exactly the symbol's own realised volatility"
+   },
+   "cost_bps": 22.185,
+   "deflated_sharpe_bar": 0.17701477620527656,
+   "deflated_sharpe_phi_z": 0.0,
+   "family_size": 12,
+   "gate": {
+    "buyhold_total_return": -0.3639003223773012,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": 0.0,
+    "gate_passed": false,
+    "information_ratio": -0.2757947858890377,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -0.7628607841771892,
+    "not_measured": [],
+    "pbo": 0.9181235431235432,
+    "record": "out/wave_control/C2.json",
+    "window": "1988-10-13..2026-10-12"
+   },
+   "gate_passed": false,
+   "gate_secondary_benchmark": {
+    "buyhold_total_return": -0.3639003223773012,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": 0.0,
+    "gate_passed": false,
+    "information_ratio": -0.15127033431189535,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -0.7628607841771892,
+    "not_measured": [],
+    "pbo": 0.9181235431235432,
+    "record": "out/wave_control/C2.json",
+    "window": "1988-10-13..2026-10-12"
+   },
+   "gross_total_return": -0.6433777889607484,
+   "information_ratio": -0.2757947858890377,
+   "information_ratio_vs_buyhold": -0.15127033431189535,
+   "label": "zero_drift_random_walk",
+   "matched_units_deflation": {
+    "annualised_sharpe_input_to_the_gate": -0.2757947858890378,
+    "bar_per_session": 0.02916234625262787,
+    "clears_the_bar": false,
+    "deflated_sharpe_phi_z": 0.0037863942931781426,
+    "note": "sharpe and trial variance rescaled to the period; T stays the observation count, which is what the statistic's own documentation requires",
+    "sharpe_per_session": -0.017373438484540468
+   },
+   "measurement": {
+    "annualized_sharpe": -0.2757947858890378,
+    "axis_first": "1970-01-02",
+    "axis_last": "2026-10-12",
+    "buyhold_total_return": -0.3639003223773012,
+    "cash_total_return": 0.0,
+    "cost_bps_per_change": 22.185,
+    "cost_drag": 0.40776029999999924,
+    "first_book_date": "1988-10-13",
+    "gross_total_return": -0.6433777889607484,
+    "information_ratio": -0.2757947858890377,
+    "information_ratio_vs_buyhold": -0.15127033431189535,
+    "lookback_sessions": 252,
+    "n_axis": 14316,
+    "n_observations": 9569,
+    "n_ranked_max": 48,
+    "n_ranked_min": 2,
+    "n_side": 10,
+    "n_unmeasured_sessions": 0,
+    "net_total_return": -0.7628607841771892,
+    "primary_benchmark": "cash",
+    "raw_kurtosis": 3.012580691567895,
+    "rebalance_sessions": 21,
+    "rebalances": 670,
+    "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+    "skew": -0.0014862967732802701,
+    "turnover_total": 183.80000000000004,
+    "unmeasured_sessions": [],
+    "window": "1988-10-13..2026-10-12"
+   },
+   "n_trials": 25.0,
+   "n_trials_source": "registry.n_trials() (derived, identical for every reading)",
+   "net_total_return": -0.7628607841771892,
+   "pbo": 0.9181235431235432,
+   "per_session": {
+    "buyhold": {
+     "annualized_mean": -0.00841247907165166,
+     "indistinguishable_from_zero": true,
+     "mean": -3.338285345893516e-05,
+     "mean_minus_1_96_se": -0.00013900113519727021,
+     "mean_plus_1_96_se": 7.22354282793999e-05,
+     "n": 9569,
+     "sd": 0.005271282647043637,
+     "standard_error": 5.388687843792605e-05,
+     "t_stat": -0.6194987430453945
+    },
+    "gross": {
+     "annualized_mean": -0.020671731558099957,
+     "indistinguishable_from_zero": true,
+     "mean": -8.203068078611094e-05,
+     "mean_minus_1_96_se": -0.0002257200004491694,
+     "mean_plus_1_96_se": 6.165863887694752e-05,
+     "n": 9569,
+     "sd": 0.00717136280612745,
+     "standard_error": 7.331087737911146e-05,
+     "t_stat": -1.1189428324790998
+    },
+    "net": {
+     "annualized_mean": -0.03141011546446421,
+     "indistinguishable_from_zero": true,
+     "mean": -0.00012464331533517544,
+     "mean_minus_1_96_se": -0.00026839270363633724,
+     "mean_plus_1_96_se": 1.9106072965986324e-05,
+     "n": 9569,
+     "sd": 0.007174360760311651,
+     "standard_error": 7.334152464344989e-05,
+     "t_stat": -1.6994917400630736
+    },
+    "note": "the compounded total is a nonlinear transform of these: a zero-mean series with real variance compounds DOWNWARD (the variance drain), so 'earns nothing' is read off the per-session mean and its t, never off the compounded total alone"
+   },
+   "seed": 20261020,
+   "structure": {
+    "note": "each symbol's realised volatility is reproduced to the last bit; the cross-sectional dependence, the fat tails and the volatility clustering of the corpus are NOT reproduced, so this is a null for the ENGINE",
+    "realised_volatility_max_abs_difference": 5.898059818321144e-17,
+    "symbols": 48,
+    "union_dates_preserved": true,
+    "union_sessions_control": 14316,
+    "union_sessions_primary": 14316
+   },
+   "trial_matrix": {
+    "axis": "the intersection of every variant's measured sessions",
+    "axis_first": "1997-03-05",
+    "axis_last": "2026-10-12",
+    "common_sessions": 7448,
+    "note": "every trial is read on the IDENTICAL sessions -- the intersection of the variants' own measured windows -- so no trial is compared on a different calendar period and none is padded. A variant whose book starts later SHORTENS the common span rather than being dropped, and the span each variant gave up is recorded.",
+    "trials_in_the_matrix": 12,
+    "variant_spans": {
+     "primary": {
+      "first": "1988-10-13",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns10_rb21": {
+      "first": "1988-04-15",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns10_rb63": {
+      "first": "1988-06-15",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns12_rb21": {
+      "first": "1996-08-05",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns12_rb63": {
+      "first": "1996-09-04",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns8_rb21": {
+      "first": "1982-07-23",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns8_rb63": {
+      "first": "1982-09-22",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns10_rb63": {
+      "first": "1988-12-13",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns12_rb21": {
+      "first": "1997-02-03",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns12_rb63": {
+      "first": "1997-03-05",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns8_rb21": {
+      "first": "1983-01-20",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns8_rb63": {
+      "first": "1983-03-22",
+      "last": "2026-10-12"
+     }
+    }
+   },
+   "trial_sharpe_variance": 0.006229818940395753
+  }
+ },
+ "declared_at": "2026-10-20T00:00:00+00:00",
+ "declared_before_the_run": true,
+ "deliverable": "the two controls the programme has never run -- a zero-drift random walk at the same realised volatility and the same series reversed -- each run through the IDENTICAL gate, reported beside the primary reading, with a derived verdict on whether the primary result survives",
+ "disk_free_kb": 1988696,
+ "evaluated_at": "2026-10-20T12:00:00+00:00",
+ "evidence_boundary": "MEASURED HERE: the primary reading and both control readings, each through the identical book logic, cost, parameter set and gate; the realised volatility each control carries; the sessions and symbols each control preserves; and the derived verdict. NOT MEASURED HERE: no fleet bot was re-run, no MQL5 was compiled, no live or paper trading was performed, no candidate is promoted, and the 14 bots stay withheld. The Gaussian walk does not reproduce the corpus's cross-sectional dependence, its fat tails or its volatility clustering, so it is a null for the engine rather than a synthetic market.",
+ "family": "controls",
+ "generated_at": "2026-10-20T00:32:36.019280+00:00",
+ "identical_conditions": {
+  "book_logic": "mql5bots.shape.cross_sectional",
+  "cost_bps": 22.185,
+  "family": "the declared twelve-variant cross-sectional family, unchanged",
+  "gate": "tools.eval_runner.gate_checks, applied by mql5bots.loop.derivations.gate_for",
+  "gate_conditions": [
+   "positive_net_at_measured_cost",
+   "positive_information_ratio",
+   "deflated_sharpe_ge_0.97",
+   "pbo_below_0.5"
+  ],
+  "n_trials": 25.0,
+  "n_trials_source": "registry.n_trials() (derived, never typed)",
+  "note": "there is no branch in this module that treats a control differently from the primary -- all three readings come out of ONE function",
+  "params": {
+   "lookback_sessions": 252,
+   "n_side": 10,
+   "rebalance_sessions": 21
+  }
+ },
+ "iron_rules_upheld": {
+  "a_passing_control_invalidates_the_primary_and_is_reported_that_way": true,
+  "both_controls_are_deterministic_and_the_seeds_are_recorded": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true,
+  "none_is_not_measured_never_zero": true,
+  "records_under_out_are_read_not_written_by_the_suite": true,
+  "same_gate_same_cost_same_book_logic": true,
+  "the_14_bots_stay_withheld": true
+ },
+ "labels": {
+  "fetched": [
+   "the corpus shape and its symbols (the DCC long-history panel on disk)",
+   "the measured cost 22.185 bps (out/wave_alpha/A2.json :: cost_model.measured_mean_bps_per_change, read through unit S2's constant)",
+   "the gate's four conditions (tools/eval_runner.py :: GATE_CONDITIONS)",
+   "n_trials, derived from registry.n_trials()"
+  ],
+  "inferred": [
+   "that a zero-drift walk at the same realised volatility is the correct null for a market-neutral book -- an argument from what the book's P&L is a sum of, stated in the module docstring rather than measured",
+   "that the reversed series captures a disguised directional bet on the sample's drift -- the skill's construction, applied as given"
+  ],
+  "unverified": [
+   "that these two controls catch every manufactured pass -- they catch two of them",
+   "the behaviour of either control on any data other than the corpus measured here",
+   "any claim about a real market, which this record does not make"
+  ]
+ },
+ "n_trials_sensitivity": {
+  "alternative_source": "spliced_book.n_trials() (derived: the wave's own candidate)",
+  "bar_at_declared": 0.15501132292528974,
+  "bar_including_the_wave_candidate": 0.15629230347227885,
+  "clears_the_bar_including_the_wave_candidate": true,
+  "declared": 25.0,
+  "declared_source": "registry.n_trials() -- the INHERITED family",
+  "including_the_wave_candidate": 26.0,
+  "note": "a larger declared family RAISES the bar. Both readings are reported so a bar is never quoted at the count that happened to suit it",
+  "phi_z_at_declared": 0.9995192509072118,
+  "phi_z_including_the_wave_candidate": 0.9994297889717507
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It records what a market-neutral book does on two constructions of the same data that carry no edge to harvest, and what the unchanged gate says about each. Nothing is promoted and no bot is named as passing.",
+ "per_session_reading": {
+  "controls": {
+   "reversed_series": {
+    "buyhold": {
+     "annualized_mean": -0.06040270059131988,
+     "indistinguishable_from_zero": false,
+     "mean": -0.00023969325631476143,
+     "mean_minus_1_96_se": -0.0003406207136877171,
+     "mean_plus_1_96_se": -0.00013876579894180578,
+     "n": 9569,
+     "sd": 0.005037169189878965,
+     "standard_error": 5.149360070048758e-05,
+     "t_stat": -4.654816385999821
+    },
+    "gross": {
+     "annualized_mean": -0.0077874471915898745,
+     "indistinguishable_from_zero": true,
+     "mean": -3.090256822059474e-05,
+     "mean_minus_1_96_se": -0.00016809014805982023,
+     "mean_plus_1_96_se": 0.00010628501161863077,
+     "n": 9569,
+     "sd": 0.006846868715285564,
+     "standard_error": 6.999366318327832e-05,
+     "t_stat": -0.4415052279758012
+    },
+    "net": {
+     "annualized_mean": -0.01836808552370408,
+     "indistinguishable_from_zero": true,
+     "mean": -7.288922826866698e-05,
+     "mean_minus_1_96_se": -0.00021012851191569654,
+     "mean_plus_1_96_se": 6.43500553783626e-05,
+     "n": 9569,
+     "sd": 0.006849449190752291,
+     "standard_error": 7.002004267705591e-05,
+     "t_stat": -1.0409766330026993
+    },
+    "note": "the compounded total is a nonlinear transform of these: a zero-mean series with real variance compounds DOWNWARD (the variance drain), so 'earns nothing' is read off the per-session mean and its t, never off the compounded total alone"
+   },
+   "zero_drift_random_walk": {
+    "buyhold": {
+     "annualized_mean": -0.00841247907165166,
+     "indistinguishable_from_zero": true,
+     "mean": -3.338285345893516e-05,
+     "mean_minus_1_96_se": -0.00013900113519727021,
+     "mean_plus_1_96_se": 7.22354282793999e-05,
+     "n": 9569,
+     "sd": 0.005271282647043637,
+     "standard_error": 5.388687843792605e-05,
+     "t_stat": -0.6194987430453945
+    },
+    "gross": {
+     "annualized_mean": -0.020671731558099957,
+     "indistinguishable_from_zero": true,
+     "mean": -8.203068078611094e-05,
+     "mean_minus_1_96_se": -0.0002257200004491694,
+     "mean_plus_1_96_se": 6.165863887694752e-05,
+     "n": 9569,
+     "sd": 0.00717136280612745,
+     "standard_error": 7.331087737911146e-05,
+     "t_stat": -1.1189428324790998
+    },
+    "net": {
+     "annualized_mean": -0.03141011546446421,
+     "indistinguishable_from_zero": true,
+     "mean": -0.00012464331533517544,
+     "mean_minus_1_96_se": -0.00026839270363633724,
+     "mean_plus_1_96_se": 1.9106072965986324e-05,
+     "n": 9569,
+     "sd": 0.007174360760311651,
+     "standard_error": 7.334152464344989e-05,
+     "t_stat": -1.6994917400630736
+    },
+    "note": "the compounded total is a nonlinear transform of these: a zero-mean series with real variance compounds DOWNWARD (the variance drain), so 'earns nothing' is read off the per-session mean and its t, never off the compounded total alone"
+   }
+  },
+  "primary": {
+   "buyhold": {
+    "annualized_mean": 0.26249743824623983,
+    "indistinguishable_from_zero": false,
+    "mean": 0.0010416565009771421,
+    "mean_minus_1_96_se": 0.0007519716184114836,
+    "mean_plus_1_96_se": 0.0013313413835428006,
+    "n": 9569,
+    "sd": 0.014457827465536087,
+    "standard_error": 0.00014779840947227473,
+    "t_stat": 7.047819423067234
+   },
+   "gross": {
+    "annualized_mean": 0.03847859315248123,
+    "indistinguishable_from_zero": true,
+    "mean": 0.0001526928299701636,
+    "mean_minus_1_96_se": -3.0502580008989256e-05,
+    "mean_plus_1_96_se": 0.00033588823994931645,
+    "n": 9569,
+    "sd": 0.009143064720874484,
+    "standard_error": 9.346704590773104e-05,
+    "t_stat": 1.633654177119272
+   },
+   "net": {
+    "annualized_mean": 0.028032330679913595,
+    "indistinguishable_from_zero": true,
+    "mean": 0.00011123940745997458,
+    "mean_minus_1_96_se": -7.197030985947664e-05,
+    "mean_plus_1_96_se": 0.0002944491247794258,
+    "n": 9569,
+    "sd": 0.009143778783188308,
+    "standard_error": 9.347434557114858e-05,
+    "t_stat": 1.1900528083965458
+   },
+   "note": "the compounded total is a nonlinear transform of these: a zero-mean series with real variance compounds DOWNWARD (the variance drain), so 'earns nothing' is read off the per-session mean and its t, never off the compounded total alone"
+  },
+  "why_it_is_reported": "the control's question is whether the book EARNS anything on data with no edge to harvest. The compounded total cannot answer it: a zero-mean series with real variance compounds downward, so a driftless book reads as a large loss without having earned anything either way. The per-session mean and its t are the reading that answers the question, and both are reported beside the compounded total."
+ },
+ "primary": {
+  "annualized_sharpe": 0.19312265646915852,
+  "clears_the_bar": true,
+  "cost_bps": 22.185,
+  "deflated_sharpe_bar": 0.15501132292528974,
+  "deflated_sharpe_phi_z": 0.9995192509072118,
+  "family_size": 12,
+  "gate": {
+   "buyhold_total_return": 7936.195022926422,
+   "checks": {
+    "deflated_sharpe_ge_0.97": true,
+    "pbo_below_0.5": true,
+    "positive_information_ratio": true,
+    "positive_net_at_measured_cost": true
+   },
+   "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+   "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+   "deflated_sharpe_phi_z": 0.9995192509072118,
+   "gate_passed": true,
+   "information_ratio": 0.1931226564691585,
+   "measured_cost_bps": 22.185,
+   "net_total_return": 0.9869750082061213,
+   "not_measured": [],
+   "pbo": 0.3006993006993007,
+   "record": "out/wave_control/C2.json",
+   "window": "1988-10-13..2026-10-12"
+  },
+  "gate_passed": true,
+  "gate_secondary_benchmark": {
+   "buyhold_total_return": 7936.195022926422,
+   "checks": {
+    "deflated_sharpe_ge_0.97": true,
+    "pbo_below_0.5": true,
+    "positive_information_ratio": false,
+    "positive_net_at_measured_cost": true
+   },
+   "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+   "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+   "deflated_sharpe_phi_z": 0.9995192509072118,
+   "gate_passed": false,
+   "information_ratio": -0.9212490942015856,
+   "measured_cost_bps": 22.185,
+   "net_total_return": 0.9869750082061213,
+   "not_measured": [],
+   "pbo": 0.3006993006993007,
+   "record": "out/wave_control/C2.json",
+   "window": "1988-10-13..2026-10-12"
+  },
+  "gross_total_return": 1.9544404257284218,
+  "information_ratio": 0.1931226564691585,
+  "information_ratio_vs_buyhold": -0.9212490942015856,
+  "label": "primary",
+  "matched_units_deflation": {
+   "annualised_sharpe_input_to_the_gate": 0.19312265646915852,
+   "bar_per_session": 0.024859217733810342,
+   "clears_the_bar": false,
+   "deflated_sharpe_phi_z": 0.6777939676688332,
+   "note": "sharpe and trial variance rescaled to the period; T stays the observation count, which is what the statistic's own documentation requires",
+   "sharpe_per_session": 0.01216558384641792
+  },
+  "measurement": {
+   "annualized_sharpe": 0.19312265646915852,
+   "axis_first": "1970-01-02",
+   "axis_last": "2026-10-12",
+   "buyhold_total_return": 7936.195022926422,
+   "cash_total_return": 0.0,
+   "cost_bps_per_change": 22.185,
+   "cost_drag": 0.3966677999999998,
+   "first_book_date": "1988-10-13",
+   "gross_total_return": 1.9544404257284218,
+   "information_ratio": 0.1931226564691585,
+   "information_ratio_vs_buyhold": -0.9212490942015856,
+   "lookback_sessions": 252,
+   "n_axis": 14316,
+   "n_observations": 9569,
+   "n_ranked_max": 48,
+   "n_ranked_min": 2,
+   "n_side": 10,
+   "n_unmeasured_sessions": 0,
+   "net_total_return": 0.9869750082061213,
+   "primary_benchmark": "cash",
+   "raw_kurtosis": 607.4504118791879,
+   "rebalance_sessions": 21,
+   "rebalances": 670,
+   "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+   "skew": 12.15664658312109,
+   "turnover_total": 178.8,
+   "unmeasured_sessions": [],
+   "window": "1988-10-13..2026-10-12"
+  },
+  "n_trials": 25.0,
+  "n_trials_source": "registry.n_trials() (derived, identical for every reading)",
+  "net_total_return": 0.9869750082061213,
+  "pbo": 0.3006993006993007,
+  "per_session": {
+   "buyhold": {
+    "annualized_mean": 0.26249743824623983,
+    "indistinguishable_from_zero": false,
+    "mean": 0.0010416565009771421,
+    "mean_minus_1_96_se": 0.0007519716184114836,
+    "mean_plus_1_96_se": 0.0013313413835428006,
+    "n": 9569,
+    "sd": 0.014457827465536087,
+    "standard_error": 0.00014779840947227473,
+    "t_stat": 7.047819423067234
+   },
+   "gross": {
+    "annualized_mean": 0.03847859315248123,
+    "indistinguishable_from_zero": true,
+    "mean": 0.0001526928299701636,
+    "mean_minus_1_96_se": -3.0502580008989256e-05,
+    "mean_plus_1_96_se": 0.00033588823994931645,
+    "n": 9569,
+    "sd": 0.009143064720874484,
+    "standard_error": 9.346704590773104e-05,
+    "t_stat": 1.633654177119272
+   },
+   "net": {
+    "annualized_mean": 0.028032330679913595,
+    "indistinguishable_from_zero": true,
+    "mean": 0.00011123940745997458,
+    "mean_minus_1_96_se": -7.197030985947664e-05,
+    "mean_plus_1_96_se": 0.0002944491247794258,
+    "n": 9569,
+    "sd": 0.009143778783188308,
+    "standard_error": 9.347434557114858e-05,
+    "t_stat": 1.1900528083965458
+   },
+   "note": "the compounded total is a nonlinear transform of these: a zero-mean series with real variance compounds DOWNWARD (the variance drain), so 'earns nothing' is read off the per-session mean and its t, never off the compounded total alone"
+  },
+  "trial_matrix": {
+   "axis": "the intersection of every variant's measured sessions",
+   "axis_first": "1997-03-05",
+   "axis_last": "2026-10-12",
+   "common_sessions": 7448,
+   "note": "every trial is read on the IDENTICAL sessions -- the intersection of the variants' own measured windows -- so no trial is compared on a different calendar period and none is padded. A variant whose book starts later SHORTENS the common span rather than being dropped, and the span each variant gave up is recorded.",
+   "trials_in_the_matrix": 12,
+   "variant_spans": {
+    "primary": {
+     "first": "1988-10-13",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns10_rb21": {
+     "first": "1988-04-15",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns10_rb63": {
+     "first": "1988-06-15",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns12_rb21": {
+     "first": "1996-08-05",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns12_rb63": {
+     "first": "1996-09-04",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns8_rb21": {
+     "first": "1982-07-23",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns8_rb63": {
+     "first": "1982-09-22",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns10_rb63": {
+     "first": "1988-12-13",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns12_rb21": {
+     "first": "1997-02-03",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns12_rb63": {
+     "first": "1997-03-05",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns8_rb21": {
+     "first": "1983-01-20",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns8_rb63": {
+     "first": "1983-03-22",
+     "last": "2026-10-12"
+    }
+   }
+  },
+  "trial_sharpe_variance": 0.0037977227980718047
+ },
+ "promoted": [],
+ "reproduce": {
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_controls.py -ra",
+  "zero_drift_seed": 20261020
+ },
+ "rule_applied": "a gate pass is a HYPOTHESIS until a control falsifies it; a control that also passes INVALIDATES the primary result -- it does not corroborate it",
+ "seeds": {
+  "note": "the zero-drift seed is a recorded constant, written beside the reading it produced; the reversed series is deterministic by construction and carries no seed, which is stated rather than invented",
+  "reversed_series": null,
+  "zero_drift_random_walk": 20261020
+ },
+ "sources": {
+  "corpus": {
+   "dir": "~/knowledge/dcc-phase-signals/data/long_history",
+   "sessions": 14316,
+   "symbols": 48
+  },
+  "cost": {
+   "field": "cost_model.measured_mean_bps_per_change",
+   "record": "out/wave_alpha/A2.json",
+   "value": 22.185
+  },
+  "gate": {
+   "applied_by": "mql5bots.loop.derivations.gate_for",
+   "conditions": [
+    "positive_net_at_measured_cost",
+    "positive_information_ratio",
+    "deflated_sharpe_ge_0.97",
+    "pbo_below_0.5"
+   ],
+   "module": "tools/eval_runner.py"
+  },
+  "statistics": {
+   "deflated_sharpe": "signalterm.backtest.metrics.deflated",
+   "information_ratio": "signalterm.backtest.metrics.benchmark",
+   "note": "wired through mql5bots.shape.cross_sectional, not rebuilt",
+   "pbo": "signalterm.backtest.metrics.pbo"
+  }
+ },
+ "splice_repaired_corpus": {
+  "controls": {
+   "reversed_series": {
+    "annualized_sharpe": -0.1703594200324576,
+    "clears_the_bar": false,
+    "construction": {
+     "method": "closes reversed on the original timestamps",
+     "name": "reversed_series",
+     "no_seed_because": "the transformation is deterministic by construction -- each symbol's closes are reversed on their own timestamps, so there is nothing to draw and nothing to seed. Inventing a seed here would imply a randomness the control does not have",
+     "seed": null,
+     "what_it_catches": "a rule that only wins forwards is a disguised directional bet on the sample's drift"
+    },
+    "cost_bps": 22.185,
+    "deflated_sharpe_bar": 0.3809408132550475,
+    "deflated_sharpe_phi_z": 0.0,
+    "family_size": 12,
+    "gate": {
+     "buyhold_total_return": -0.9083028412222922,
+     "checks": {
+      "deflated_sharpe_ge_0.97": false,
+      "pbo_below_0.5": true,
+      "positive_information_ratio": false,
+      "positive_net_at_measured_cost": false
+     },
+     "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+     "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+     "deflated_sharpe_phi_z": 0.0,
+     "gate_passed": false,
+     "information_ratio": -0.1703594200324576,
+     "measured_cost_bps": 22.185,
+     "net_total_return": -0.6048866745687528,
+     "not_measured": [],
+     "pbo": 0.34061771561771564,
+     "record": "out/wave_control/C2.json",
+     "window": "1988-10-13..2026-10-12"
+    },
+    "gate_passed": false,
+    "gate_secondary_benchmark": {
+     "buyhold_total_return": -0.9083028412222922,
+     "checks": {
+      "deflated_sharpe_ge_0.97": false,
+      "pbo_below_0.5": true,
+      "positive_information_ratio": true,
+      "positive_net_at_measured_cost": false
+     },
+     "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+     "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+     "deflated_sharpe_phi_z": 0.0,
+     "gate_passed": false,
+     "information_ratio": 0.29247235909580377,
+     "measured_cost_bps": 22.185,
+     "net_total_return": -0.6048866745687528,
+     "not_measured": [],
+     "pbo": 0.34061771561771564,
+     "record": "out/wave_control/C2.json",
+     "window": "1988-10-13..2026-10-12"
+    },
+    "gross_total_return": -0.4088683618534922,
+    "information_ratio": -0.1703594200324576,
+    "information_ratio_vs_buyhold": 0.29247235909580377,
+    "label": "reversed_series",
+    "matched_units_deflation": {
+     "annualised_sharpe_input_to_the_gate": -0.1703594200324576,
+     "bar_per_session": 0.041960199009260415,
+     "clears_the_bar": false,
+     "deflated_sharpe_phi_z": 0.0005539703983635677,
+     "note": "sharpe and trial variance rescaled to the period; T stays the observation count, which is what the statistic's own documentation requires",
+     "sharpe_per_session": -0.01073163473578757
+    },
+    "measurement": {
+     "annualized_sharpe": -0.1703594200324576,
+     "axis_first": "1970-01-02",
+     "axis_last": "2026-10-12",
+     "buyhold_total_return": -0.9083028412222922,
+     "cash_total_return": 0.0,
+     "cost_bps_per_change": 22.185,
+     "cost_drag": 0.40265774999999976,
+     "first_book_date": "1988-10-13",
+     "gross_total_return": -0.4088683618534922,
+     "information_ratio": -0.1703594200324576,
+     "information_ratio_vs_buyhold": 0.29247235909580377,
+     "lookback_sessions": 252,
+     "n_axis": 14316,
+     "n_observations": 9569,
+     "n_ranked_max": 48,
+     "n_ranked_min": 2,
+     "n_side": 10,
+     "n_unmeasured_sessions": 0,
+     "net_total_return": -0.6048866745687528,
+     "primary_benchmark": "cash",
+     "raw_kurtosis": 8.89594345367904,
+     "rebalance_sessions": 21,
+     "rebalances": 670,
+     "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+     "skew": -0.37312804659099397,
+     "turnover_total": 181.5,
+     "unmeasured_sessions": [],
+     "window": "1988-10-13..2026-10-12"
+    },
+    "n_trials": 25.0,
+    "n_trials_source": "registry.n_trials() (derived, identical for every reading)",
+    "net_total_return": -0.6048866745687528,
+    "pbo": 0.34061771561771564,
+    "per_session": {
+     "buyhold": {
+      "annualized_mean": -0.05972658750595401,
+      "indistinguishable_from_zero": false,
+      "mean": -0.0002370102678807699,
+      "mean_minus_1_96_se": -0.00033782764090903327,
+      "mean_plus_1_96_se": -0.00013619289485250653,
+      "n": 9569,
+      "sd": 0.005031675011349103,
+      "standard_error": 5.1437435218501716e-05,
+      "t_stat": -4.607738836004771
+     },
+     "gross": {
+      "annualized_mean": -0.007923852781851787,
+      "indistinguishable_from_zero": true,
+      "mean": -3.14438602454436e-05,
+      "mean_minus_1_96_se": -0.00016866352415250162,
+      "mean_plus_1_96_se": 0.00010577580366161443,
+      "n": 9569,
+      "sd": 0.006848469992898005,
+      "standard_error": 7.001003260564185e-05,
+      "t_stat": -0.44913363235470993
+     },
+     "net": {
+      "annualized_mean": -0.018527860828669716,
+      "indistinguishable_from_zero": true,
+      "mean": -7.352325725662585e-05,
+      "mean_minus_1_96_se": -0.0002107951590865536,
+      "mean_plus_1_96_se": 6.374864457330192e-05,
+      "n": 9569,
+      "sd": 0.006851077125411513,
+      "standard_error": 7.003668460710601e-05,
+      "t_stat": -1.0497820916149718
+     },
+     "note": "the compounded total is a nonlinear transform of these: a zero-mean series with real variance compounds DOWNWARD (the variance drain), so 'earns nothing' is read off the per-session mean and its t, never off the compounded total alone"
+    },
+    "seed": null,
+    "structure": {
+     "max_abs_sum_of_log_returns_primary_plus_control": 6.750155989720952e-14,
+     "note": "the log-return sum of the reversed series is the exact negation of the original's, so the drift is carried with its sign flipped and no value is invented",
+     "symbols": 48,
+     "union_dates_preserved": true,
+     "union_sessions_control": 14316,
+     "union_sessions_primary": 14316
+    },
+    "trial_matrix": {
+     "axis": "the intersection of every variant's measured sessions",
+     "axis_first": "1997-03-05",
+     "axis_last": "2026-10-12",
+     "common_sessions": 7448,
+     "note": "every trial is read on the IDENTICAL sessions -- the intersection of the variants' own measured windows -- so no trial is compared on a different calendar period and none is padded. A variant whose book starts later SHORTENS the common span rather than being dropped, and the span each variant gave up is recorded.",
+     "trials_in_the_matrix": 12,
+     "variant_spans": {
+      "primary": {
+       "first": "1988-10-13",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns10_rb21": {
+       "first": "1988-04-15",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns10_rb63": {
+       "first": "1988-06-15",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns12_rb21": {
+       "first": "1996-08-05",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns12_rb63": {
+       "first": "1996-09-04",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns8_rb21": {
+       "first": "1982-07-23",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns8_rb63": {
+       "first": "1982-09-22",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns10_rb63": {
+       "first": "1988-12-13",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns12_rb21": {
+       "first": "1997-02-03",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns12_rb63": {
+       "first": "1997-03-05",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns8_rb21": {
+       "first": "1983-01-20",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns8_rb63": {
+       "first": "1983-03-22",
+       "last": "2026-10-12"
+      }
+     }
+    },
+    "trial_sharpe_variance": 0.032125146556805144
+   },
+   "zero_drift_random_walk": {
+    "annualized_sharpe": -0.3391996907921386,
+    "clears_the_bar": false,
+    "construction": {
+     "dropped_symbols": [],
+     "max_abs_generated_mean_return": 2.442377711853409e-18,
+     "method": "zero_mean_simple_returns_exact_sd",
+     "name": "zero_drift_random_walk",
+     "realised_volatility": {
+      "AAON": 0.03113242778201603,
+      "ACM": 0.02246115838775534,
+      "AEP": 0.013175187984792962,
+      "AMD": 0.03737889602418171,
+      "AMZN": 0.03458148721979885,
+      "ANET": 0.028761532598357127,
+      "AVGO": 0.024072476396075907,
+      "CARR": 0.02350249355216161,
+      "CAT": 0.019011755259724067,
+      "CEG": 0.030930090967680696,
+      "CIEN": 0.04209173913627457,
+      "COHR": 0.037921411547384716,
+      "CSCO": 0.024568731501124156,
+      "D": 0.013471817294328432,
+      "DELL": 0.0285448982633364,
+      "DLR": 0.020461105295644027,
+      "DUK": 0.01340259646112336,
+      "EME": 0.023466544437838476,
+      "EMR": 0.016738042217178728,
+      "EQIX": 0.037219068548464136,
+      "ETN": 0.017922581302046485,
+      "FIX": 0.029697268351532347,
+      "FN": 0.03172295881490899,
+      "GOOGL": 0.019344154952148376,
+      "HPE": 0.024353866857142262,
+      "HUBB": 0.013923528907012895,
+      "INTC": 0.02631962942651236,
+      "IRM": 0.020014352960138603,
+      "J": 0.023262207315742148,
+      "LII": 0.022066912987148343,
+      "MSFT": 0.02093670901845872,
+      "MTZ": 0.0363209179803435,
+      "MU": 0.038307843687202005,
+      "NEE": 0.013736127935071455,
+      "NRG": 0.024576465379632373,
+      "NVDA": 0.03723886003971927,
+      "NVT": 0.024589914274235174,
+      "ORCL": 0.02944614740600183,
+      "PWR": 0.031247294539311618,
+      "ROK": 0.020591713813995393,
+      "SMCI": 0.03995150553329173,
+      "SO": 0.012594963580580263,
+      "STX": 0.029355489269243844,
+      "TSM": 0.027412817018273927,
+      "TT": 0.02000423081285888,
+      "VRT": 0.034845377110472794,
+      "VST": 0.026651475565708318,
+      "WDC": 0.03805266275535043
+     },
+     "reproduce": "zero_drift_walk(prices, seed=20261020) -- the same seed reproduces the identical panel",
+     "seed": 20261020,
+     "sessions_preserved": "each symbol's generated series exists on exactly the sessions its real series has, and on no others",
+     "specification": "simple returns: mean shifted to exactly 0, then rescaled so the sample standard deviation (ddof=1) equals the real series' own; standard-normal deviates from numpy.random.default_rng([seed, symbol_index]); the walk is anchored at the symbol's first real close",
+     "symbols": 48,
+     "what_it_is": "a driftless walk on each symbol's own sessions whose simple returns have exactly zero mean and exactly the symbol's own realised volatility"
+    },
+    "cost_bps": 22.185,
+    "deflated_sharpe_bar": 0.2402688954437654,
+    "deflated_sharpe_phi_z": 0.0,
+    "family_size": 12,
+    "gate": {
+     "buyhold_total_return": -0.294830494677943,
+     "checks": {
+      "deflated_sharpe_ge_0.97": false,
+      "pbo_below_0.5": false,
+      "positive_information_ratio": false,
+      "positive_net_at_measured_cost": false
+     },
+     "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+     "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+     "deflated_sharpe_phi_z": 0.0,
+     "gate_passed": false,
+     "information_ratio": -0.3391996907921385,
+     "measured_cost_bps": 22.185,
+     "net_total_return": -0.771439993589488,
+     "not_measured": [],
+     "pbo": 0.5725524475524476,
+     "record": "out/wave_control/C2.json",
+     "window": "1988-10-13..2026-10-12"
+    },
+    "gate_passed": false,
+    "gate_secondary_benchmark": {
+     "buyhold_total_return": -0.294830494677943,
+     "checks": {
+      "deflated_sharpe_ge_0.97": false,
+      "pbo_below_0.5": false,
+      "positive_information_ratio": false,
+      "positive_net_at_measured_cost": false
+     },
+     "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+     "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+     "deflated_sharpe_phi_z": 0.0,
+     "gate_passed": false,
+     "information_ratio": -0.2112117331543543,
+     "measured_cost_bps": 22.185,
+     "net_total_return": -0.771439993589488,
+     "not_measured": [],
+     "pbo": 0.5725524475524476,
+     "record": "out/wave_control/C2.json",
+     "window": "1988-10-13..2026-10-12"
+    },
+    "gross_total_return": -0.6531988560524218,
+    "information_ratio": -0.3391996907921385,
+    "information_ratio_vs_buyhold": -0.2112117331543543,
+    "label": "zero_drift_random_walk",
+    "matched_units_deflation": {
+     "annualised_sharpe_input_to_the_gate": -0.3391996907921386,
+     "bar_per_session": 0.033139336396323535,
+     "clears_the_bar": false,
+     "deflated_sharpe_phi_z": 0.00028037265263098574,
+     "note": "sharpe and trial variance rescaled to the period; T stays the observation count, which is what the statistic's own documentation requires",
+     "sharpe_per_session": -0.02136757206252391
+    },
+    "measurement": {
+     "annualized_sharpe": -0.3391996907921386,
+     "axis_first": "1970-01-02",
+     "axis_last": "2026-10-12",
+     "buyhold_total_return": -0.294830494677943,
+     "cash_total_return": 0.0,
+     "cost_bps_per_change": 22.185,
+     "cost_drag": 0.4166342999999994,
+     "first_book_date": "1988-10-13",
+     "gross_total_return": -0.6531988560524218,
+     "information_ratio": -0.3391996907921385,
+     "information_ratio_vs_buyhold": -0.2112117331543543,
+     "lookback_sessions": 252,
+     "n_axis": 14316,
+     "n_observations": 9569,
+     "n_ranked_max": 48,
+     "n_ranked_min": 2,
+     "n_side": 10,
+     "n_unmeasured_sessions": 0,
+     "net_total_return": -0.771439993589488,
+     "primary_benchmark": "cash",
+     "raw_kurtosis": 3.022882124377149,
+     "rebalance_sessions": 21,
+     "rebalances": 670,
+     "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+     "skew": 0.0032481655972804203,
+     "turnover_total": 187.8,
+     "unmeasured_sessions": [],
+     "window": "1988-10-13..2026-10-12"
+    },
+    "n_trials": 25.0,
+    "n_trials_source": "registry.n_trials() (derived, identical for every reading)",
+    "net_total_return": -0.771439993589488,
+    "pbo": 0.5725524475524476,
+    "per_session": {
+     "buyhold": {
+      "annualized_mean": -0.006448292178590358,
+      "indistinguishable_from_zero": true,
+      "mean": -2.5588461026152214e-05,
+      "mean_minus_1_96_se": -0.00011921080309958924,
+      "mean_plus_1_96_se": 6.80338810472848e-05,
+      "n": 9569,
+      "sd": 0.004672579585889706,
+      "standard_error": 4.7766501057876034e-05,
+      "t_stat": -0.535698878072482
+     },
+     "gross": {
+      "annualized_mean": -0.022906236384281606,
+      "indistinguishable_from_zero": true,
+      "mean": -9.089776342968891e-05,
+      "mean_minus_1_96_se": -0.00021687615771491937,
+      "mean_plus_1_96_se": 3.508063085554156e-05,
+      "n": 9569,
+      "sd": 0.006287431614759243,
+      "standard_error": 6.427469096185228e-05,
+      "t_stat": -1.4142077086553042
+     },
+     "net": {
+      "annualized_mean": -0.03387831743768331,
+      "indistinguishable_from_zero": false,
+      "mean": -0.00013443776760985442,
+      "mean_minus_1_96_se": -0.0002605011365180398,
+      "mean_plus_1_96_se": -8.37439870166905e-06,
+      "n": 9569,
+      "sd": 0.006291672596983618,
+      "standard_error": 6.431804536131907e-05,
+      "t_stat": -2.090202941563666
+     },
+     "note": "the compounded total is a nonlinear transform of these: a zero-mean series with real variance compounds DOWNWARD (the variance drain), so 'earns nothing' is read off the per-session mean and its t, never off the compounded total alone"
+    },
+    "seed": 20261020,
+    "structure": {
+     "note": "each symbol's realised volatility is reproduced to the last bit; the cross-sectional dependence, the fat tails and the volatility clustering of the corpus are NOT reproduced, so this is a null for the ENGINE",
+     "realised_volatility_max_abs_difference": 5.898059818321144e-17,
+     "symbols": 48,
+     "union_dates_preserved": true,
+     "union_sessions_control": 14316,
+     "union_sessions_primary": 14316
+    },
+    "trial_matrix": {
+     "axis": "the intersection of every variant's measured sessions",
+     "axis_first": "1997-03-05",
+     "axis_last": "2026-10-12",
+     "common_sessions": 7448,
+     "note": "every trial is read on the IDENTICAL sessions -- the intersection of the variants' own measured windows -- so no trial is compared on a different calendar period and none is padded. A variant whose book starts later SHORTENS the common span rather than being dropped, and the span each variant gave up is recorded.",
+     "trials_in_the_matrix": 12,
+     "variant_spans": {
+      "primary": {
+       "first": "1988-10-13",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns10_rb21": {
+       "first": "1988-04-15",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns10_rb63": {
+       "first": "1988-06-15",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns12_rb21": {
+       "first": "1996-08-05",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns12_rb63": {
+       "first": "1996-09-04",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns8_rb21": {
+       "first": "1982-07-23",
+       "last": "2026-10-12"
+      },
+      "xs_lk126_ns8_rb63": {
+       "first": "1982-09-22",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns10_rb63": {
+       "first": "1988-12-13",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns12_rb21": {
+       "first": "1997-02-03",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns12_rb63": {
+       "first": "1997-03-05",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns8_rb21": {
+       "first": "1983-01-20",
+       "last": "2026-10-12"
+      },
+      "xs_lk252_ns8_rb63": {
+       "first": "1983-03-22",
+       "last": "2026-10-12"
+      }
+     }
+    },
+    "trial_sharpe_variance": 0.0122196278506297
+   }
+  },
+  "cross_check_against_c1": {
+   "c1_annualized_sharpe": 0.12963059890332906,
+   "c1_deflated_sharpe_phi_z": 0.7008927151713181,
+   "c1_net_total_return": 0.37490203622891993,
+   "measured_here_annualized_sharpe": 0.12963059890332906,
+   "measured_here_deflated_sharpe_phi_z": 0.7337950534801172,
+   "measured_here_net_total_return": 0.37490203622891993,
+   "net_agrees": true,
+   "phi_differs_because": "the deflated Sharpe depends on n_trials, and the two units count the family differently: this unit declares the INHERITED registry, C1 counts the wave's own candidate as well. Both counts are in n_trials_sensitivity. The net and the Sharpe -- the book itself -- agree",
+   "read_only": true,
+   "record": "out/wave_control/C1.json",
+   "sharpe_agrees": true
+  },
+  "measured": true,
+  "n_trials_sensitivity": {
+   "alternative_source": "spliced_book.n_trials() (derived: the wave's own candidate)",
+   "bar_at_declared": 0.1429027642872433,
+   "bar_including_the_wave_candidate": 0.14393141383168861,
+   "clears_the_bar_including_the_wave_candidate": false,
+   "declared": 25.0,
+   "declared_source": "registry.n_trials() -- the INHERITED family",
+   "including_the_wave_candidate": 26.0,
+   "note": "a larger declared family RAISES the bar. Both readings are reported so a bar is never quoted at the count that happened to suit it",
+   "phi_z_at_declared": 0.7337950534801172,
+   "phi_z_including_the_wave_candidate": 0.7008927151713181
+  },
+  "primary": {
+   "annualized_sharpe": 0.12963059890332906,
+   "clears_the_bar": false,
+   "cost_bps": 22.185,
+   "deflated_sharpe_bar": 0.1429027642872433,
+   "deflated_sharpe_phi_z": 0.7337950534801172,
+   "family_size": 12,
+   "gate": {
+    "buyhold_total_return": 5658.343206728626,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": true,
+     "positive_information_ratio": true,
+     "positive_net_at_measured_cost": true
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": 0.7337950534801172,
+    "gate_passed": false,
+    "information_ratio": 0.12963059890332906,
+    "measured_cost_bps": 22.185,
+    "net_total_return": 0.37490203622891993,
+    "not_measured": [],
+    "pbo": 0.3006993006993007,
+    "record": "out/wave_control/C2.json",
+    "window": "1988-10-13..2026-10-12"
+   },
+   "gate_passed": false,
+   "gate_secondary_benchmark": {
+    "buyhold_total_return": 5658.343206728626,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": true,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": true
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.controls",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": 0.7337950534801172,
+    "gate_passed": false,
+    "information_ratio": -0.9261864575113763,
+    "measured_cost_bps": 22.185,
+    "net_total_return": 0.37490203622891993,
+    "not_measured": [],
+    "pbo": 0.3006993006993007,
+    "record": "out/wave_control/C2.json",
+    "window": "1988-10-13..2026-10-12"
+   },
+   "gross_total_return": 1.0438928058759998,
+   "information_ratio": 0.12963059890332906,
+   "information_ratio_vs_buyhold": -0.9261864575113763,
+   "label": "primary",
+   "matched_units_deflation": {
+    "annualised_sharpe_input_to_the_gate": 0.12963059890332906,
+    "bar_per_session": 0.027048068386098023,
+    "clears_the_bar": false,
+    "deflated_sharpe_phi_z": 0.5160939860193711,
+    "note": "sharpe and trial variance rescaled to the period; T stays the observation count, which is what the statistic's own documentation requires",
+    "sharpe_per_session": 0.00816596016672788
+   },
+   "measurement": {
+    "annualized_sharpe": 0.12963059890332906,
+    "axis_first": "1970-01-02",
+    "axis_last": "2026-10-12",
+    "buyhold_total_return": 5658.343206728626,
+    "cash_total_return": 0.0,
+    "cost_bps_per_change": 22.185,
+    "cost_drag": 0.3964459499999998,
+    "first_book_date": "1988-10-13",
+    "gross_total_return": 1.0438928058759998,
+    "information_ratio": 0.12963059890332906,
+    "information_ratio_vs_buyhold": -0.9261864575113763,
+    "lookback_sessions": 252,
+    "n_axis": 14316,
+    "n_observations": 9569,
+    "n_ranked_max": 48,
+    "n_ranked_min": 2,
+    "n_side": 10,
+    "n_unmeasured_sessions": 0,
+    "net_total_return": 0.37490203622891993,
+    "primary_benchmark": "cash",
+    "raw_kurtosis": 7.357648027361522,
+    "rebalance_sessions": 21,
+    "rebalances": 670,
+    "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+    "skew": -0.21583050972972398,
+    "turnover_total": 178.7,
+    "unmeasured_sessions": [],
+    "window": "1988-10-13..2026-10-12"
+   },
+   "n_trials": 25.0,
+   "n_trials_source": "registry.n_trials() (derived, identical for every reading)",
+   "net_total_return": 0.37490203622891993,
+   "pbo": 0.3006993006993007,
+   "per_session": {
+    "buyhold": {
+     "annualized_mean": 0.2518924197514153,
+     "indistinguishable_from_zero": false,
+     "mean": 0.000999573094251648,
+     "mean_minus_1_96_se": 0.0007218490978190087,
+     "mean_plus_1_96_se": 0.0012772970906842875,
+     "n": 9569,
+     "sd": 0.013860873884408433,
+     "standard_error": 0.00014169591654726496,
+     "t_stat": 7.054353566485625
+    },
+    "gross": {
+     "annualized_mean": 0.02672873538444981,
+     "indistinguishable_from_zero": true,
+     "mean": 0.00010606641025575321,
+     "mean_minus_1_96_se": -5.251764606853409e-05,
+     "mean_plus_1_96_se": 0.0002646504665800405,
+     "n": 9569,
+     "sd": 0.007914741372814763,
+     "standard_error": 8.091023281851393e-05,
+     "t_stat": 1.3109146588870404
+    },
+    "net": {
+     "annualized_mean": 0.01628831534055809,
+     "indistinguishable_from_zero": true,
+     "mean": 6.463617198634163e-05,
+     "mean_minus_1_96_se": -9.39594391589995e-05,
+     "mean_plus_1_96_se": 0.00022323178313168277,
+     "n": 9569,
+     "sd": 0.007915318060171423,
+     "standard_error": 8.091612813537813e-05,
+     "t_stat": 0.7988045581988421
+    },
+    "note": "the compounded total is a nonlinear transform of these: a zero-mean series with real variance compounds DOWNWARD (the variance drain), so 'earns nothing' is read off the per-session mean and its t, never off the compounded total alone"
+   },
+   "trial_matrix": {
+    "axis": "the intersection of every variant's measured sessions",
+    "axis_first": "1997-03-05",
+    "axis_last": "2026-10-12",
+    "common_sessions": 7448,
+    "note": "every trial is read on the IDENTICAL sessions -- the intersection of the variants' own measured windows -- so no trial is compared on a different calendar period and none is padded. A variant whose book starts later SHORTENS the common span rather than being dropped, and the span each variant gave up is recorded.",
+    "trials_in_the_matrix": 12,
+    "variant_spans": {
+     "primary": {
+      "first": "1988-10-13",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns10_rb21": {
+      "first": "1988-04-15",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns10_rb63": {
+      "first": "1988-06-15",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns12_rb21": {
+      "first": "1996-08-05",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns12_rb63": {
+      "first": "1996-09-04",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns8_rb21": {
+      "first": "1982-07-23",
+      "last": "2026-10-12"
+     },
+     "xs_lk126_ns8_rb63": {
+      "first": "1982-09-22",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns10_rb63": {
+      "first": "1988-12-13",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns12_rb21": {
+      "first": "1997-02-03",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns12_rb63": {
+      "first": "1997-03-05",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns8_rb21": {
+      "first": "1983-01-20",
+      "last": "2026-10-12"
+     },
+     "xs_lk252_ns8_rb63": {
+      "first": "1983-03-22",
+      "last": "2026-10-12"
+     }
+    }
+   },
+   "trial_sharpe_variance": 0.0037977227980718047
+  },
+  "reason": null,
+  "survival_verdict": {
+   "control_readings": [
+    {
+     "annualized_sharpe": -0.1703594200324576,
+     "control": "reversed_series",
+     "deflated_sharpe_bar": 0.3809408132550475,
+     "gate_passed": false,
+     "gross_total_return": -0.4088683618534922,
+     "information_ratio": -0.1703594200324576,
+     "information_ratio_vs_buyhold": 0.29247235909580377,
+     "net_total_return": -0.6048866745687528,
+     "pbo": 0.34061771561771564,
+     "seed": null
+    },
+    {
+     "annualized_sharpe": -0.3391996907921386,
+     "control": "zero_drift_random_walk",
+     "deflated_sharpe_bar": 0.2402688954437654,
+     "gate_passed": false,
+     "gross_total_return": -0.6531988560524218,
+     "information_ratio": -0.3391996907921385,
+     "information_ratio_vs_buyhold": -0.2112117331543543,
+     "net_total_return": -0.771439993589488,
+     "pbo": 0.5725524475524476,
+     "seed": 20261020
+    }
+   ],
+   "controls_earning_where_there_is_no_edge": [],
+   "controls_not_measured": [],
+   "controls_that_passed": [],
+   "derived_from": "the readings only -- this function takes no status argument",
+   "primary_clears_the_bar_matched_units": false,
+   "primary_deflated_sharpe_phi_z_as_the_gate_reads_it": 0.7337950534801172,
+   "primary_deflated_sharpe_phi_z_matched_units": 0.5160939860193711,
+   "primary_gate_passed": false,
+   "rule": "a control that also passes INVALIDATES the primary result; it does not corroborate it",
+   "statement": "NOT FALSIFIED. Neither control clears the full gate, so the primary result survives the controls -- it is NOT confirmed by them. Surviving a control means the two cheapest ways to manufacture a pass have been tried on this data and neither reproduced the pass; it does not establish an edge.",
+   "status": "NOT_FALSIFIED"
+  },
+  "what_this_panel_is": "unit C1's SPLICE-REPAIRED corpus -- the panel the wave's pre-registered candidate is measured on. The books here are built by THIS module's identical procedure; C1's own readings are not reused"
+ },
+ "survival_verdict": {
+  "control_readings": [
+   {
+    "annualized_sharpe": -0.16893046364780556,
+    "control": "reversed_series",
+    "deflated_sharpe_bar": 0.37781269023138564,
+    "gate_passed": false,
+    "gross_total_return": -0.4057354437143891,
+    "information_ratio": -0.1689304636478056,
+    "information_ratio_vs_buyhold": 0.29841550932941013,
+    "net_total_return": -0.602439125538313,
+    "pbo": 0.40064102564102566,
+    "seed": null
+   },
+   {
+    "annualized_sharpe": -0.2757947858890378,
+    "control": "zero_drift_random_walk",
+    "deflated_sharpe_bar": 0.17701477620527656,
+    "gate_passed": false,
+    "gross_total_return": -0.6433777889607484,
+    "information_ratio": -0.2757947858890377,
+    "information_ratio_vs_buyhold": -0.15127033431189535,
+    "net_total_return": -0.7628607841771892,
+    "pbo": 0.9181235431235432,
+    "seed": 20261020
+   }
+  ],
+  "controls_earning_where_there_is_no_edge": [],
+  "controls_not_measured": [],
+  "controls_that_passed": [],
+  "derived_from": "the readings only -- this function takes no status argument",
+  "primary_clears_the_bar_matched_units": false,
+  "primary_deflated_sharpe_phi_z_as_the_gate_reads_it": 0.9995192509072118,
+  "primary_deflated_sharpe_phi_z_matched_units": 0.6777939676688332,
+  "primary_gate_passed": true,
+  "rule": "a control that also passes INVALIDATES the primary result; it does not corroborate it",
+  "statement": "NOT FALSIFIED. Neither control clears the full gate, so the primary result survives the controls -- it is NOT confirmed by them. Surviving a control means the two cheapest ways to manufacture a pass have been tried on this data and neither reproduced the pass; it does not establish an edge. THE PRIMARY'S OWN PASS IS UNIT-DEPENDENT: the gate feeds the deflated Sharpe an ANNUALISED Sharpe with a SESSION count as T, and under the units the statistic's own documentation requires (per-period Sharpe, T the observation count) its Phi(z) is 0.6778 against the 0.97 bar -- so the deflation condition, and with it the gate pass, does not survive matched units. That is an artefact of the engine, not an edge, and it is independent of what the controls found.",
+  "status": "NOT_FALSIFIED"
+ },
+ "tdd": {
+  "after_green": "two assertions were repaired against the module's ACTUAL key set rather than the harness's: unit S2's measurement does not carry `book_formed` (only its empty-book path does), so the tests assert `rebalances > 0` and a measured net. The assertion was moved, not relaxed",
+  "green": "50 passed",
+  "iron_law": "tests/test_controls.py was written FIRST against a STUB module, so the first run failed with ASSERTIONS about the missing behaviour and never with an ImportError",
+  "red": "against the stub: 35 failed, 7 passed, 0 collection errors (assertion failures and a KeyError from an empty return, no import errors)"
+ },
+ "the_answer": "ON THE CORPUS AS IT STANDS: the primary reading's gate is PASSED; the controls' verdict is NOT_FALSIFIED, with neither clearing the full gate; ON C1's SPLICE-REPAIRED CORPUS (the panel the wave's candidate is measured on): the primary reading's gate is not passed and the controls' verdict is NOT_FALSIFIED, with neither clearing the full gate; The controls answer one question -- can the two cheapest ways to manufacture a pass reproduce it on this data -- and they answer it for the readings above only. They do not establish an edge, and no candidate is promoted",
+ "unit": "C2",
+ "units_finding": {
+  "controls_phi_z_as_the_gate_reads_it": {
+   "reversed_series": 0.0,
+   "zero_drift_random_walk": 0.0
+  },
+  "controls_phi_z_matched_units": {
+   "reversed_series": 0.0006110423402795776,
+   "zero_drift_random_walk": 0.0037863942931781426
+  },
+  "effect_on_the_verdict": "the controls fail the deflation condition under BOTH conventions, so this finding does not change the control verdict. It changes the PRIMARY's: under matched units the primary does not clear the 0.97 bar, so its gate pass is an artefact of the input's units rather than evidence of an edge. The gate itself is unchanged and is fed identically for all three readings -- this block reports a sensitivity, it does not rewrite the gate.",
+  "labels": {
+   "both_phi_z_readings": "MEASURED (computed here, both reported)",
+   "that_the_programme_call_sites_deviate": "INFERRED (from the two numbers above and the docstring; the call site is unit S2's and is not this unit's to change)",
+   "the_documented_units": "FETCHED (the statistic's own docstring)"
+  },
+  "primary_bar_annualised": 0.15501132292528974,
+  "primary_bar_per_session": 0.024859217733810342,
+  "primary_clears_the_bar_matched_units": false,
+  "primary_phi_z_as_the_gate_reads_it": 0.9995192509072118,
+  "primary_phi_z_matched_units": 0.6777939676688332,
+  "primary_sharpe_per_session": 0.01216558384641792,
+  "the_documented_convention": "signalterm/backtest/metrics/deflated.py: '`sharpe` the observed Sharpe of the selected strategy, per period' and '`sample_length` T, the number of return observations behind `sharpe`' -- so the Sharpe must be per PERIOD when T counts sessions",
+  "the_programme_convention": "an ANNUALISED Sharpe with T = the SESSION count (9569). sqrt(T - 1) then multiplies an annualised figure as though each session were an independent annual observation",
+  "what_was_measured": "the deflated Sharpe both as the gate is fed it by this programme and under the units signalterm's own documentation specifies"
+ },
+ "wave": "WAVE_CONTROL",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

@@ -1,0 +1,443 @@
+{
+  "boundary_guard": "a book whose winning trades are >= 50% year-boundary marks has NO realised edge, so its required win rate and payoff are refused (both None, reason BOUNDARY_MARKED). Wired into this reporting path; measured on VolExpansion 0.7143 and ExecutionAC 0.6438.",
+  "ceiling_observed": {
+    "bot": "Apex_GoldTrend",
+    "gap_multiple_vs_required": 46.017423771001866,
+    "gross_edge_bps_per_round_trip": 0.9642,
+    "label": "FETCHED -- the highest gross edge measured by a book whose winning P&L is booked INTRADAY. Boundary-marked books are excluded: their gross is a year-end valuation. This is the observed ceiling on the configurations actually tested, NOT proof that no parameter anywhere reaches the requirement."
+  },
+  "cost_model_bps_per_leg": 22.185,
+  "feed": "MT5 Strategy Tester Model=1 (1-minute OHLC, bar-modelled); reports in out/wave_30y/reports",
+  "legs_per_round_trip": 2,
+  "not_measured_rule": "None = NOT MEASURED, never 0. A book with 0 trades has no win rate, no payoff and no cost per trade; every derived field stays None.",
+  "per_bot": {
+    "Apex_ExecutionAC": {
+      "measured": {
+        "buyhold_total_return": -0.0461,
+        "cost_usd_per_trade": 10.584908446544596,
+        "gross_edge_bps_per_round_trip": 1.8074,
+        "net_usd_at_22_185": -34380.52,
+        "report_book": {
+          "avg_loss": 6.182779957742228,
+          "avg_win": 300.59630136986294,
+          "boundary_share_of_winners": 0.6438356164383562,
+          "gross_loss": -20483.55,
+          "gross_profit": 21943.529999999995,
+          "losses": 3313,
+          "payoff": 48.61830817599273,
+          "report_net": 1459.98,
+          "reports_accepted": 28,
+          "reports_matched": 28,
+          "reports_refused": [],
+          "trades": 3386,
+          "win_rate": 0.02155936207914944,
+          "winning_deals_sampled": 73,
+          "wins": 73
+        },
+        "trades": 3386.0,
+        "turnover_notional_usd": 8077641.6
+      },
+      "period": "H1",
+      "required": {
+        "boundary_marked": true,
+        "boundary_refusal_reason": "BOUNDARY_MARKED",
+        "break_even_cost_bps_per_leg": 0.9037,
+        "edge_gap_multiple_vs_own": 24.549076020803366,
+        "edge_shortfall_bps": 42.562599999999996,
+        "gross_edge_bps_per_round_trip": 44.37,
+        "payoff_ratio": null,
+        "trade_budget": 137.93033802541817,
+        "turnover_reduction_pct": 95.93,
+        "win_rate": null
+      },
+      "status": "MEASURED",
+      "symbol": "EURUSD",
+      "verdict": {
+        "edge_clears_required": false,
+        "note": "positive gross edge, but short of the round-trip cost",
+        "positive_gross_edge": true
+      },
+      "years_served": 28
+    },
+    "Apex_FadeExtreme": {
+      "measured": {
+        "buyhold_total_return": -0.0461,
+        "cost_usd_per_trade": 34.90410459858374,
+        "gross_edge_bps_per_round_trip": -1.5439,
+        "net_usd_at_22_185": -423346.05,
+        "report_book": {
+          "avg_loss": 10.542,
+          "avg_win": 16.783104223944015,
+          "boundary_share_of_winners": 0.0010065425264217413,
+          "gross_loss": -81384.24,
+          "gross_profit": 67149.20000000001,
+          "losses": 7720,
+          "payoff": 1.5920227873215724,
+          "report_net": -14235.039999999997,
+          "reports_accepted": 28,
+          "reports_matched": 28,
+          "reports_refused": [],
+          "trades": 11721,
+          "win_rate": 0.3413531268663083,
+          "winning_deals_sampled": 3974,
+          "wins": 4001
+        },
+        "trades": 11721.0,
+        "turnover_notional_usd": 92204418.6
+      },
+      "period": "H1",
+      "required": {
+        "boundary_marked": false,
+        "boundary_refusal_reason": null,
+        "break_even_cost_bps_per_leg": -0.77195,
+        "edge_gap_multiple_vs_own": null,
+        "edge_shortfall_bps": 45.9139,
+        "gross_edge_bps_per_round_trip": 44.37,
+        "payoff_ratio": 11.629023355051013,
+        "trade_budget": null,
+        "turnover_reduction_pct": null,
+        "win_rate": null
+      },
+      "status": "MEASURED",
+      "symbol": "EURUSD",
+      "verdict": {
+        "edge_clears_required": false,
+        "note": "gross edge is negative: no multiple of a losing edge reaches the requirement",
+        "positive_gross_edge": false
+      },
+      "years_served": 28
+    },
+    "Apex_GoldTrend": {
+      "measured": {
+        "buyhold_total_return": 2.9106,
+        "cost_usd_per_trade": 33.45087459342248,
+        "gross_edge_bps_per_round_trip": 0.9642,
+        "net_usd_at_22_185": -90547.22,
+        "report_book": {
+          "avg_loss": 73.45195411392406,
+          "avg_win": 63.110192947438456,
+          "boundary_share_of_winners": 0.001996007984031936,
+          "gross_loss": -92843.27,
+          "gross_profit": 94854.62,
+          "losses": 1264,
+          "payoff": 0.8592037299586949,
+          "report_net": 2011.3499999999995,
+          "reports_accepted": 23,
+          "reports_matched": 28,
+          "reports_refused": [
+            {
+              "file": "Apex_GoldTrend_XAUUSD_1999.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_GoldTrend_XAUUSD_2000.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_GoldTrend_XAUUSD_2001.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_GoldTrend_XAUUSD_2002.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_GoldTrend_XAUUSD_2003.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            }
+          ],
+          "trades": 2767,
+          "win_rate": 0.5431875677629201,
+          "winning_deals_sampled": 1503,
+          "wins": 1503
+        },
+        "trades": 2767.0,
+        "turnover_notional_usd": 20860620.52
+      },
+      "period": "H4",
+      "required": {
+        "boundary_marked": false,
+        "boundary_refusal_reason": null,
+        "break_even_cost_bps_per_leg": 0.4821,
+        "edge_gap_multiple_vs_own": 46.017423771001866,
+        "edge_shortfall_bps": 43.4058,
+        "gross_edge_bps_per_round_trip": 44.37,
+        "payoff_ratio": 1.6793905501830613,
+        "trade_budget": 60.128472706525166,
+        "turnover_reduction_pct": 97.83,
+        "win_rate": 0.7828144988033257
+      },
+      "status": "MEASURED",
+      "symbol": "XAUUSD",
+      "verdict": {
+        "edge_clears_required": false,
+        "note": "positive gross edge, but short of the round-trip cost",
+        "positive_gross_edge": true
+      },
+      "years_served": 23
+    },
+    "Apex_QuoteLadder": {
+      "measured": {
+        "buyhold_total_return": null,
+        "cost_usd_per_trade": null,
+        "gross_edge_bps_per_round_trip": null,
+        "net_usd_at_22_185": null,
+        "report_book": {
+          "avg_loss": null,
+          "avg_win": null,
+          "boundary_share_of_winners": null,
+          "gross_loss": 0.0,
+          "gross_profit": 0.0,
+          "losses": 0,
+          "payoff": null,
+          "report_net": 0.0,
+          "reports_accepted": 0,
+          "reports_matched": 28,
+          "reports_refused": [
+            {
+              "file": "Apex_QuoteLadder_EURUSD_1999.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2000.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2001.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2002.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2003.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2004.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2005.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2006.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2007.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2008.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2009.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2010.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2011.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2012.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2013.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2014.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2015.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2016.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2017.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2018.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2019.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2020.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2021.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2022.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2023.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2024.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2025.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            },
+            {
+              "file": "Apex_QuoteLadder_EURUSD_2026.htm",
+              "status": "NO_DEAL_EVIDENCE"
+            }
+          ],
+          "trades": 0,
+          "win_rate": null,
+          "winning_deals_sampled": 0,
+          "wins": 0
+        },
+        "trades": 0,
+        "turnover_notional_usd": null
+      },
+      "period": "H1",
+      "required": {
+        "boundary_marked": false,
+        "boundary_refusal_reason": null,
+        "break_even_cost_bps_per_leg": null,
+        "edge_gap_multiple_vs_own": null,
+        "edge_shortfall_bps": null,
+        "gross_edge_bps_per_round_trip": 44.37,
+        "payoff_ratio": null,
+        "trade_budget": null,
+        "turnover_reduction_pct": null,
+        "win_rate": null
+      },
+      "status": "NOT MEASURED -- the EA opened 0 trades in every measured year; its net is None, an EMPTY BOOK is not a P&L of zero, and no costed figure exists",
+      "symbol": "EURUSD",
+      "verdict": {
+        "edge_clears_required": false,
+        "note": "EMPTY BOOK -- 0 trades, nothing measured",
+        "positive_gross_edge": false
+      },
+      "years_served": 28
+    },
+    "Apex_SessionBreak": {
+      "measured": {
+        "buyhold_total_return": -0.0461,
+        "cost_usd_per_trade": 35.539571090847694,
+        "gross_edge_bps_per_round_trip": -1.3081,
+        "net_usd_at_22_185": -216670.17,
+        "report_book": {
+          "avg_loss": 15.684705499511882,
+          "avg_win": 14.740003510003511,
+          "boundary_share_of_winners": 0.0,
+          "gross_loss": -48199.10000000001,
+          "gross_profit": 41994.270000000004,
+          "losses": 3073,
+          "payoff": 0.9397692236212041,
+          "report_net": -6204.830000000001,
+          "reports_accepted": 28,
+          "reports_matched": 28,
+          "reports_refused": [],
+          "trades": 5922,
+          "win_rate": 0.48108747044917255,
+          "winning_deals_sampled": 2842,
+          "wins": 2849
+        },
+        "trades": 5922.0,
+        "turnover_notional_usd": 47434154.04
+      },
+      "period": "H1",
+      "required": {
+        "boundary_marked": false,
+        "boundary_refusal_reason": null,
+        "break_even_cost_bps_per_leg": -0.65405,
+        "edge_gap_multiple_vs_own": null,
+        "edge_shortfall_bps": 45.6781,
+        "gross_edge_bps_per_round_trip": 44.37,
+        "payoff_ratio": 5.7885249572671125,
+        "trade_budget": null,
+        "turnover_reduction_pct": null,
+        "win_rate": null
+      },
+      "status": "MEASURED",
+      "symbol": "EURUSD",
+      "verdict": {
+        "edge_clears_required": false,
+        "note": "gross edge is negative: no multiple of a losing edge reaches the requirement",
+        "positive_gross_edge": false
+      },
+      "years_served": 28
+    },
+    "Apex_VolExpansion": {
+      "measured": {
+        "buyhold_total_return": 0.1298,
+        "cost_usd_per_trade": 33.961685912240185,
+        "gross_edge_bps_per_round_trip": 4.2796,
+        "net_usd_at_22_185": -13287.04,
+        "report_book": {
+          "avg_loss": 35.70745145631068,
+          "avg_win": 768.087619047619,
+          "boundary_share_of_winners": 0.7142857142857143,
+          "gross_loss": -14711.47,
+          "gross_profit": 16129.84,
+          "losses": 412,
+          "payoff": 21.510569579220775,
+          "report_net": 1418.369999999999,
+          "reports_accepted": 28,
+          "reports_matched": 28,
+          "reports_refused": [],
+          "trades": 433,
+          "win_rate": 0.04849884526558892,
+          "winning_deals_sampled": 21,
+          "wins": 21
+        },
+        "trades": 433.0,
+        "turnover_notional_usd": 3314268.6
+      },
+      "period": "H1",
+      "required": {
+        "boundary_marked": true,
+        "boundary_refusal_reason": "BOUNDARY_MARKED",
+        "break_even_cost_bps_per_leg": 2.1398,
+        "edge_gap_multiple_vs_own": 10.367791382372182,
+        "edge_shortfall_bps": 40.090399999999995,
+        "gross_edge_bps_per_round_trip": 44.37,
+        "payoff_ratio": null,
+        "trade_budget": 41.763827734146815,
+        "turnover_reduction_pct": 90.35,
+        "win_rate": null
+      },
+      "status": "MEASURED",
+      "symbol": "GBPJPY",
+      "verdict": {
+        "edge_clears_required": false,
+        "note": "positive gross edge, but short of the round-trip cost",
+        "positive_gross_edge": true
+      },
+      "years_served": 28
+    }
+  },
+  "purpose": "the inverse question: the EXACT parameter values each book would have needed to clear the alpha gate, computed only from measured quantities",
+  "required_gross_edge_bps_per_round_trip": 44.37,
+  "supersedes_for_the_requirement_columns": "R1_required.json -- R1 computed required win rates from winning trades that were booked at the tester's year boundary. R1 is left unmodified as the pre-guard record.",
+  "unit": "R5",
+  "wave": "WAVE_PARAMS",
+  "why_two_legs": "A2.cost_model.round_trip: TWO position changes -> 2 x c bps of traded notional"
+}

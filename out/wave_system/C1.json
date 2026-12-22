@@ -1,0 +1,231 @@
+{
+  "unit": "C1",
+  "wave": "WAVE_SYSTEM",
+  "kind": "product",
+  "task": "System C - state what the system IS, who buys it, and what is withheld, and ground the bridge argument in cited facts.",
+  "owns": [
+    "docs/SYSTEM_C_BRIDGE.md",
+    "out/wave_system/C1.json"
+  ],
+  "deliverable": "docs/SYSTEM_C_BRIDGE.md",
+  "method": "READ-ONLY. This unit ran no bot, re-measured no window, fetched no listing, and built no repository. Every claim in the doc is a field of a named source document on disk or a published listing figure of another seller, labelled as such. Arithmetic was checked with /usr/bin/python3.",
+  "sources_read": [
+    "docs/WAVE_SYSTEM_BRIEF.md",
+    "docs/THE_BRIDGE.md",
+    "docs/RETAIL_CEILING_AND_BRIDGE.md",
+    "docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md",
+    "docs/WITHHELD_AND_WHY.md",
+    "docs/LAUNCH_PLAN.md",
+    "docs/MQL5_CONCENTRATION_FIX.md",
+    "docs/SYSTEM_A_PACKAGING_SPEC.md",
+    "docs/SYSTEM_A_PANEL.md",
+    "docs/THIRTY_K_TIER_IS_AN_ANCHOR.md",
+    "docs/THE_STUNT.md",
+    "docs/LISTING_COPY.md",
+    "docs/WAVE_LIST_CONSOLIDATED.md",
+    "docs/WAVE_SYSTEM_MANIFEST.tsv"
+  ],
+  "claims": [
+    {
+      "id": "C1-01",
+      "claim": "The 14 strategies are measured losers and stay withheld; what ships is the management components (panels, governance chassis, verification instrument).",
+      "source": "docs/WITHHELD_AND_WHY.md; docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md (S3); docs/WAVE_SYSTEM_BRIEF.md",
+      "kind": "measured"
+    },
+    {
+      "id": "C1-02",
+      "claim": "Fleet reported net -3,278.81 USD decomposes into +16,405.81 carried (tester boundary-closed) on a -19,684.62 realised loss; carried/reported = 5.0x.",
+      "source": "docs/MQL5_CONCENTRATION_FIX.md (lines 48-55)",
+      "kind": "measured",
+      "arithmetic_check": "/usr/bin/python3: -19684.62+16405.81 = -3278.81; 16405.81/3278.81 = 5.0036"
+    },
+    {
+      "id": "C1-03",
+      "claim": "A second decomposition exists: carried +16,408.21 on realised -19,825.41, reported -3,417.20, ratio 4.80x (L2 reporter run).",
+      "source": "docs/WAVE_LIST_CONSOLIDATED.md (line 54-55); restated in docs/WITHHELD_AND_WHY.md and docs/LAUNCH_PLAN.md",
+      "kind": "measured",
+      "note": "Cross-document discrepancy with C1-02; both stated in doc S8.1."
+    },
+    {
+      "id": "C1-04",
+      "claim": "Apex_FadeExtreme is the fleet's best and is a fair bet minus the spread: 37.62% realised hit rate vs 36.97% break-even (0.919 pips implied spread).",
+      "source": "docs/WAVE_SYSTEM_BRIEF.md (lines 6-8)",
+      "kind": "measured"
+    },
+    {
+      "id": "C1-05",
+      "claim": "Apex_FadeExtreme six-year realised +366.79; beats buy-and-hold on TEST by +9.24 pp; DEV fails (1/4 years, -232.73).",
+      "source": "docs/WAVE_SYSTEM_BRIEF.md (line 38)",
+      "kind": "measured",
+      "note": "docs/WITHHELD_AND_WHY.md records a differing earlier figure (1 of 6 years positive, Sigma -1,236.28); flagged in doc S8.2, brief figure cited as current."
+    },
+    {
+      "id": "C1-06",
+      "claim": "The 8 DCC phase signals carry a negative information ratio on all 8 (-0.574 to -0.978) on a frozen disjoint window 2010-01-01..2020-10-13 (114,680 bars); PBO 0.657/0.699; MinBTL 33.1 y vs 6-10 available.",
+      "source": "docs/WITHHELD_AND_WHY.md (lines 41-46)",
+      "kind": "measured"
+    },
+    {
+      "id": "C1-07",
+      "claim": "Publication gate REFUSES a report missing IR/PBO/MinBTL/cost sweep; treats None as a refusal not a pass (refused a zero-active-risk strategy with information_ratio=None).",
+      "source": "docs/SYSTEM_A_PACKAGING_SPEC.md; docs/WAVE_LIST_CONSOLIDATED.md",
+      "kind": "measured"
+    },
+    {
+      "id": "C1-08",
+      "claim": "Concentration + boundary-artifact detector found the carried profit the reports hid; flags 28 of 50 report cells; rejects all 7 fleet bots.",
+      "source": "docs/MQL5_CONCENTRATION_FIX.md; docs/WAVE_LIST_CONSOLIDATED.md",
+      "kind": "measured"
+    },
+    {
+      "id": "C1-09",
+      "claim": "Audit chain: SHA-256 chain verified chain_ok=true seal_ok=true over 1.46M ticks.",
+      "source": "docs/SYSTEM_A_PACKAGING_SPEC.md",
+      "kind": "measured"
+    },
+    {
+      "id": "C1-10",
+      "claim": "Cost model: mean 22.2 bps at $1M notional (max 77.1), 4.44x the flat 5 bps assumption; returns None when it cannot price.",
+      "source": "docs/SYSTEM_A_PACKAGING_SPEC.md",
+      "kind": "measured",
+      "arithmetic_check": "/usr/bin/python3: 22.2/5 = 4.44"
+    },
+    {
+      "id": "C1-11",
+      "claim": "Validation adapter reports PBO/deflated Sharpe/MinBTL/IR via signalterm, not reimplemented.",
+      "source": "docs/SYSTEM_A_PACKAGING_SPEC.md",
+      "kind": "measured"
+    },
+    {
+      "id": "C1-12",
+      "claim": "Four panels (Panel_Risk, Panel_Journal, Panel_News, Panel_Core) compile clean: 0 errors, 0 warnings. Panel_Risk<-Risk_Governor, Panel_Journal<-Audit_Trail, Panel_News<-News_Guard.",
+      "source": "docs/WITHHELD_AND_WHY.md; docs/LAUNCH_PLAN.md",
+      "kind": "measured"
+    },
+    {
+      "id": "C1-13",
+      "claim": "The panels are read-only: they open nothing, size nothing, send no order.",
+      "source": "docs/LAUNCH_PLAN.md; docs/SYSTEM_A_PANEL.md",
+      "kind": "measured"
+    },
+    {
+      "id": "C1-14",
+      "claim": "System B is the verification report packaged as a product: one command, any bot, incl. the realised/carried split, attribution, cost model, out-of-sample result and the strict_verdict() beat-the-alternative gate.",
+      "source": "docs/WAVE_SYSTEM_BRIEF.md (lines 31-32, 53-54)",
+      "kind": "spec"
+    },
+    {
+      "id": "C1-15",
+      "claim": "ICPs: A prop-firm constrained trader (enforcement), B risk-averse discretionary trader (risk legibility), C MQL5 EA author/small vendor (verification as plumbing), D quant/institutional desk (the bridge); anyone wanting a profitable bot is NOT an ICP.",
+      "source": "docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md (S3)",
+      "kind": "positioning"
+    },
+    {
+      "id": "C1-16",
+      "claim": "No customer, subscriber or user exists for anything built here; no commercial claim is made.",
+      "source": "docs/RETAIL_CEILING_AND_BRIDGE.md (Part 3 note; Part 5 'We have zero of both'); docs/WAVE_SYSTEM_BRIEF.md iron rules",
+      "kind": "boundary"
+    },
+    {
+      "id": "C1-17",
+      "claim": "Quantum Titan MT5's own listing image states verbatim: '6 MONTHS LIVE TRADING . +70% GROWTH . 79 TRADES . +89% WIN RATE . AVG HOLD: 3 MINUTES'.",
+      "source": "docs/RETAIL_CEILING_AND_BRIDGE.md (Part 1)",
+      "kind": "listing-figure"
+    },
+    {
+      "id": "C1-18",
+      "claim": "Layer table (holding period 3 min = 180,000 ms; retail VPS->broker wire RTT ~20-100 ms; colo->matching engine wire RTT ~10-100 us; NIC->application software path ~1-10 us); layers named, not compared across rows.",
+      "source": "docs/RETAIL_CEILING_AND_BRIDGE.md (Part 2)",
+      "kind": "cited",
+      "note": "No latency figure was measured on this host for this document; none presented as a project benchmark."
+    },
+    {
+      "id": "C1-19",
+      "claim": "0 of 4 top listings disclose a risk metric (Ultimate Breakout System $1,699/53 rev; Quantum Titan MT5 $1,299.99/43 rev; Quantum Queen X MT5 $1,199.99/74 rev; Quantum Emperor MT5 $799.99/508 rev).",
+      "source": "docs/RETAIL_CEILING_AND_BRIDGE.md (Part 1); docs/THE_BRIDGE.md (S1)",
+      "kind": "listing-figure"
+    },
+    {
+      "id": "C1-20",
+      "claim": "The $30,000 tier is an anchor: three $30K listings offer rent at $139-$249/mo or $139-$1,799/yr; Prototype AI's only review reads 'i losed my money error 4806'.",
+      "source": "docs/THIRTY_K_TIER_IS_AN_ANCHOR.md (fetched 2026-10-13)",
+      "kind": "listing-figure",
+      "note": "Supersedes docs/RETAIL_CEILING_AND_BRIDGE.md S4's 'not directly fetched' caveat; flagged in doc S8.4."
+    },
+    {
+      "id": "C1-21",
+      "claim": "4 of 4 institutional READMEs (Apex_ULL, Apex_Tick, Apex_QuantFabric, swarm-substrate) declare an explicit evidence boundary; 14 verbatim boundary quotes transcribed.",
+      "source": "docs/THE_BRIDGE.md (S2, S3)",
+      "kind": "cited"
+    },
+    {
+      "id": "C1-22",
+      "claim": "None of the four institutional repos makes a profitability claim; their stubs/simulations transfer no capability to this fleet.",
+      "source": "docs/THE_BRIDGE.md (S4)",
+      "kind": "cited"
+    },
+    {
+      "id": "C1-23",
+      "claim": "The bridge claim is narrow: a retail MT5 account cannot do ultra-low-latency execution or automated market making because the venue distance is fixed and rented.",
+      "source": "docs/RETAIL_CEILING_AND_BRIDGE.md (Part 3)",
+      "kind": "positioning"
+    },
+    {
+      "id": "C1-24",
+      "claim": "The audit chain converts from a feature into the proof of tier: the same artifact timestamps decisions microseconds apart when colocated and tens of ms on a VPS.",
+      "source": "docs/RETAIL_CEILING_AND_BRIDGE.md (Part 3, item 3)",
+      "kind": "positioning"
+    },
+    {
+      "id": "C1-25",
+      "claim": "Category volume by review count: risk management 686 (Forex Trade Manager $99); news/calendar 272 (News Trade EA $347); journal/dashboard lowest (~$50-100).",
+      "source": "docs/LAUNCH_PLAN.md (S1); docs/WITHHELD_AND_WHY.md",
+      "kind": "listing-figure"
+    },
+    {
+      "id": "C1-26",
+      "claim": "Enforcement tier ($700-$950: The Patch $950, Floor Watch $700) carries zero reviews; volume band is $39-149.",
+      "source": "docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md (S4); docs/LISTING_COPY.md",
+      "kind": "listing-figure"
+    }
+  ],
+  "withheld": {
+    "rule": "marketplace-product-positioning: a measured loser is listed as nothing, at any price; a product is withheld when its evidence is absent even if the code is finished.",
+    "strategies_withheld": 14,
+    "breakdown": "6 MQL5 FX strategy bots + 8 DCC phase signals",
+    "named": [
+      "Apex_FadeExtreme",
+      "Apex_GoldTrend",
+      "Apex_VolExpansion",
+      "Apex_SessionBreak",
+      "Apex_ExecutionAC",
+      "Apex_QuoteLadder",
+      "Apex_ONNXBridge"
+    ],
+    "reason": "all 14 are measured losers (docs/WITHHELD_AND_WHY.md); the fleet's reported profit is carried boundary-closed deals on a realised loss (docs/MQL5_CONCENTRATION_FIX.md); the 8 DCC signals carry a negative information ratio on all 8 (docs/WITHHELD_AND_WHY.md)."
+  },
+  "bridge_grounding": {
+    "primary_evidence": "Quantum Titan MT5's own listing states 'AVG HOLD: 3 MINUTES' = 180,000 ms (the seller's published figure, read off the listing image).",
+    "layer_table_source": "docs/RETAIL_CEILING_AND_BRIDGE.md (Part 2)",
+    "disclosure_contrast": "0 of 4 top listings disclose a risk metric; 4 of 4 institutional READMEs declare an evidence boundary.",
+    "latency_figure_measured_here": false,
+    "note": "The bridge rests on cited layer ranges and a listing's own published holding period; no latency figure was measured on this host for this document."
+  },
+  "commercial_claims_made": 0,
+  "performance_claims_made": 0,
+  "discrepancies_found": [
+    "carried/reported ratio: 5.0x (MQL5_CONCENTRATION_FIX, SYSTEM_PACKAGING, SYSTEM_A_PACKAGING_SPEC) vs 4.80x (WITHHELD_AND_WHY, LAUNCH_PLAN, WAVE_LAUNCH_BRIEF); two slightly different decompositions.",
+    "Apex_FadeExtreme six-year realised: +366.79 (WAVE_SYSTEM_BRIEF) vs -1,236.28 (WITHHELD_AND_WHY).",
+    "latency measured on this host: THE_STUNT records a public-resolver RTT (48-79 ms) vs LAUNCH_PLAN/SYSTEM_PACKAGING prohibition 'no latency figure was measured on this host'.",
+    "$30K listings: RETAIL_CEILING_AND_BRIDGE says 'not directly fetched'; THIRTY_K_TIER_IS_AN_ANCHOR directly fetched three with ids/prices/rents/reviews.",
+    "test count: 343 (SYSTEM_A_PACKAGING_SPEC) vs 1431 (LAUNCH_PLAN may-use list)."
+  ],
+  "disclosure": "No window in this programme is virgin; both DEV and TEST were read by earlier waves. This document re-measured nothing - it is a positioning document whose every figure is a field of a named source file or a published listing figure of another seller.",
+  "evidence_boundary": "IMPLEMENTED: a written positioning of the three systems, four ICPs, the withheld list and the retail-ceiling bridge. STUB: none (no code). NOT EXERCISED: no bot run, no window re-measured, no listing fetched, no institutional repo built. READ: the source documents listed in sources_read.",
+  "no_fabrication": "Every figure traces to a named source document on disk or to another seller's published listing figure, labelled as such. Where sources conflict, both figures are stated (doc S8). No `None` was rendered as 0. No `outperforms`/`faster than`/`sub-millisecond`/`institutional-grade`/`profitable`/`AI-driven` appears as a measured fact about this system or these bots.",
+  "checks": "Validated with /usr/bin/python3 (json.load).",
+  "owner_files": [
+    "docs/SYSTEM_C_BRIDGE.md",
+    "out/wave_system/C1.json"
+  ]
+}

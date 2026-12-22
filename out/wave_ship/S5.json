@@ -1,0 +1,244 @@
+{
+  "unit": "S5",
+  "wave": "WAVE_SHIP",
+  "title": "Fix the \u00a7IV.10 link property and the duplicate copyright in all five panels, recompile, rebuild the bundles",
+  "generated_local": "2026-10-16T06:53:16+03:00",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "owned_paths": [
+    "mql5/Panel_*.mq5",
+    "tests/test_panel_properties.py",
+    "dist/**",
+    "out/wave_ship/S5.json"
+  ],
+  "defects_found_and_fixed": [
+    {
+      "id": "D1",
+      "rule": "IV.10",
+      "what": "All five mql5/Panel_*.mq5 carried #property link \"https://a2zsoc.com\" - an external (non-mql5.com) site.",
+      "fix": "Removed the #property link line from all five panels."
+    },
+    {
+      "id": "D2",
+      "rule": "property-block integrity",
+      "what": "Panel_Core.mq5, Panel_Journal.mq5 and Panel_News.mq5 each carried TWO #property copyright lines (\"Ahmed Hassan\" and \"Apex Growth Systems LLC\").",
+      "fix": "Removed the duplicate \"Ahmed Hassan\" line; the family-canonical \"Apex Growth Systems LLC\" (the value the single-copyright siblings Panel_Risk and Panel_Enforcement carry, and the seller entity named throughout docs/) is retained."
+    }
+  ],
+  "rule_relied_on": {
+    "id": "R15 / section IV.10",
+    "section": "IV.10 (Products - The Product must not)",
+    "url": "https://www.mql5.com/en/market/rules",
+    "fetched_live": "2026-10-16 via HTTP extractor",
+    "quote_verbatim": "The Product must not: - Include links to third-party resources. All necessary information should be provided on the mql5.com website: in the Product description, in comments or in the \"Blogs\" section. - Include links to Telegram-groups or other messengers for Product support. ... - Use intrusive features and ads. In particular: ... - Custom panels with links to third-party resources, broker affiliate links, etc.; - Comments on charts and text labels with sponsored links.",
+    "reading": "The rule prohibits links to third-party resources and its own clarifying sentence states that ALL necessary information should be provided on the mql5.com website. It contains no carve-out for a seller's own commercial site: the only sanctioned location for information is mql5.com. It then names the exact pattern at issue - \"Custom panels with links to third-party resources\". These five files ARE custom panels, and https://a2zsoc.com is not the mql5.com website, so the link is a third-party resource relative to the rule's own requirement. It is therefore a removal risk, not a permitted product link.",
+    "decision": "REMOVAL RISK -> the external link was removed (not replaced: no product page exists yet, so pointing it at a specific mql5.com URL would fabricate one; \u00a7IV.10 does not require a link property at all).",
+    "note": "Article F4 (How to publish a product on the Market) shows the sanctioned link target as the product's own mql5.com page, e.g. #property link \"https://www.mql5.com/en/market/product/41\" - i.e. an mql5.com URL, never an external domain."
+  },
+  "tdd": {
+    "test_file": "tests/test_panel_properties.py",
+    "red_command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_properties.py -q",
+    "red_result": "11 failed, 5 passed in 0.16s",
+    "red_assertion_quoted": "AssertionError: Panel_Risk.mq5: #property link 'https://a2zsoc.com' is a third-party resource; \u00a7IV.10 forbids links to third-party resources in a custom panel (only the mql5.com website is sanctioned)",
+    "red_was_assertion_not_import": "confirmed - failures are AssertionError in the test body, not collection/import errors",
+    "red_failures": [
+      "test_at_most_one_copyright_property[Panel_Core.mq5]",
+      "test_at_most_one_copyright_property[Panel_Journal.mq5]",
+      "test_at_most_one_copyright_property[Panel_News.mq5]",
+      "test_copyright_value_is_canonical[Panel_Core.mq5]",
+      "test_copyright_value_is_canonical[Panel_Journal.mq5]",
+      "test_copyright_value_is_canonical[Panel_News.mq5]",
+      "test_link_property_conforms_to_iv10[Panel_Core.mq5]",
+      "test_link_property_conforms_to_iv10[Panel_Enforcement.mq5]",
+      "test_link_property_conforms_to_iv10[Panel_Journal.mq5]",
+      "test_link_property_conforms_to_iv10[Panel_News.mq5]",
+      "test_link_property_conforms_to_iv10[Panel_Risk.mq5]"
+    ],
+    "green_command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_properties.py -q",
+    "green_result": "16 passed in 0.18s"
+  },
+  "changes": [
+    "mql5/Panel_Core.mq5        : removed #property copyright \"Ahmed Hassan\" and #property link \"https://a2zsoc.com\"",
+    "mql5/Panel_Risk.mq5        : removed #property link \"https://a2zsoc.com\"",
+    "mql5/Panel_Journal.mq5     : removed #property copyright \"Ahmed Hassan\" and #property link \"https://a2zsoc.com\"",
+    "mql5/Panel_News.mq5        : removed #property copyright \"Ahmed Hassan\" and #property link \"https://a2zsoc.com\"",
+    "mql5/Panel_Enforcement.mq5 : removed #property link \"https://a2zsoc.com\"",
+    "tests/test_panel_properties.py : new failing-first test (16 cases)",
+    "dist/_generator/build_ship_bundles.py : replaced the now-false 'known gap' note (it claimed an IV.10/copyright exposure that S5 just closed) with a factual CLOSED statement",
+    "dist/** : regenerated by the S1 generator"
+  ],
+  "declaration_trap_avoided": "Only lines inside the #property block were deleted; no declaration was moved before the block, so the tester-wedge trap is not engaged.",
+  "order_path_unchanged": "No order path added; panels remain read-only (0 order-path lines). No bot strategy logic touched.",
+  "commands": [
+    "grep -rn '#property copyright' mql5/   # found the duplicates",
+    "grep -nE '#property (link|copyright)' mql5/Panel_*.mq5   # found the a2zsoc links",
+    "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_properties.py -q   # RED 11 failed",
+    "<patched 5 panel sources>",
+    "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_properties.py -q   # GREEN 16 passed",
+    "~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_Core.mq5 mql5/Panel_Enforcement.mq5 mql5/Panel_Journal.mq5 mql5/Panel_News.mq5 mql5/Panel_Risk.mq5",
+    "grep -la a2zsoc mql5/Panel_*.ex5   # NONE",
+    "env -u PYTHONPATH /usr/bin/python3 <utf16 scan of .ex5>   # a2zsoc=0, Ahmed Hassan=0, Apex Growth Systems LLC=1 per .ex5",
+    "env -u PYTHONPATH /usr/bin/python3 dist/_generator/build_ship_bundles.py",
+    "shasum -a 256 (source vs dist copies)   # all identical",
+    "env -u PYTHONPATH /usr/bin/python3 -m pytest -q   # full suite, backgrounded"
+  ],
+  "compile": {
+    "tool": "~/knowledge/mt5-install/compile_mql5.sh (bundled Wine + MetaEditor)",
+    "note": "MetaEditor returns exit 1 even on success; the authoritative signal is the log's 'Result: N errors' line. Read from the log.",
+    "result_lines": {
+      "Panel_Core.mq5": "Result: 0 errors, 0 warnings, 993 ms elapsed, cpu='X64 Regular'",
+      "Panel_Enforcement.mq5": "Result: 0 errors, 0 warnings, 1200 ms elapsed, cpu='X64 Regular'",
+      "Panel_Journal.mq5": "Result: 0 errors, 0 warnings, 1103 ms elapsed, cpu='X64 Regular'",
+      "Panel_News.mq5": "Result: 0 errors, 0 warnings, 1064 ms elapsed, cpu='X64 Regular'",
+      "Panel_Risk.mq5": "Result: 0 errors, 0 warnings, 1001 ms elapsed, cpu='X64 Regular'"
+    },
+    "all_zero_errors": true
+  },
+  "artefact_proof_link_gone": {
+    "method": "ASCII grep and a UTF-16LE byte scan of every compiled .ex5",
+    "a2zsoc_ascii_hits": {
+      "Panel_Core": 0,
+      "Panel_Risk": 0,
+      "Panel_Journal": 0,
+      "Panel_News": 0,
+      "Panel_Enforcement": 0
+    },
+    "a2zsoc_utf16le_hits": {
+      "Panel_Core": 0,
+      "Panel_Risk": 0,
+      "Panel_Journal": 0,
+      "Panel_News": 0,
+      "Panel_Enforcement": 0
+    },
+    "ahmed_hassan_utf16le_hits": {
+      "Panel_Core": 0,
+      "Panel_Risk": 0,
+      "Panel_Journal": 0,
+      "Panel_News": 0,
+      "Panel_Enforcement": 0
+    },
+    "apex_growth_utf16le_hits": {
+      "Panel_Core": 1,
+      "Panel_Risk": 1,
+      "Panel_Journal": 1,
+      "Panel_News": 1,
+      "Panel_Enforcement": 1
+    },
+    "no_url_in_any_ex5": true
+  },
+  "source_hashes": {
+    "mql5/Panel_Core.mq5": {
+      "sha256": "6ac9301b6e93f1b260c2192c4ec4ef7e775cbd3924944dc3834fad10210793a1",
+      "bytes": 15693
+    },
+    "mql5/Panel_Risk.mq5": {
+      "sha256": "1f56a929ead0ade50563613cb16023c50634ae67e8cbcb246f39694595eb2a34",
+      "bytes": 18154
+    },
+    "mql5/Panel_Journal.mq5": {
+      "sha256": "1c1456635154bbbcadfcc1287a5f844915b8253ed3ed0834c47ad2ef8f9b0ccb",
+      "bytes": 38382
+    },
+    "mql5/Panel_News.mq5": {
+      "sha256": "c566176e3e498bc43b506ef1a53e9e699f8b32c46b8aefbb7152d6fad5881312",
+      "bytes": 27447
+    },
+    "mql5/Panel_Enforcement.mq5": {
+      "sha256": "63bb8612f206324b03a6b1fcb0ca0beb7ba74a97812a7ac76d680fd5e00dc0fa",
+      "bytes": 23521
+    }
+  },
+  "compiled_ex5": {
+    "mql5/Panel_Core.ex5": {
+      "sha256": "5a75581643330f125e5dcda00ef6229f81baa32d140b09b2a0861a1bdeb0b919",
+      "bytes": 16158
+    },
+    "mql5/Panel_Risk.ex5": {
+      "sha256": "f89acab37e35ae469995580a275b0b2a96bf0a17304a14fd6bd0f3cfeb36a971",
+      "bytes": 18140
+    },
+    "mql5/Panel_Journal.ex5": {
+      "sha256": "469bcf17876594f7d96d9247d42e4104abb25fe8bdbd79647fc2dff74409c87c",
+      "bytes": 27774
+    },
+    "mql5/Panel_News.ex5": {
+      "sha256": "047f312dad2ac0774cc79cf8ce7998fc9cf4ff7b9c2bbcd8d038fc93f0f59482",
+      "bytes": 25016
+    },
+    "mql5/Panel_Enforcement.ex5": {
+      "sha256": "9e5cba417b55d3efe2b6521461fece0f40e530d19c54e0cffa398684e3feed61",
+      "bytes": 32982
+    }
+  },
+  "shipped_copies": {
+    "dist/System_A_B/Panel_Core.ex5": {
+      "sha256": "5a75581643330f125e5dcda00ef6229f81baa32d140b09b2a0861a1bdeb0b919",
+      "bytes": 16158,
+      "identical_to_source": true
+    },
+    "dist/Panel_Risk/Panel_Risk.ex5": {
+      "sha256": "f89acab37e35ae469995580a275b0b2a96bf0a17304a14fd6bd0f3cfeb36a971",
+      "bytes": 18140,
+      "identical_to_source": true
+    },
+    "dist/System_A_B/Panel_Risk.ex5": {
+      "sha256": "f89acab37e35ae469995580a275b0b2a96bf0a17304a14fd6bd0f3cfeb36a971",
+      "bytes": 18140,
+      "identical_to_source": true
+    },
+    "dist/Panel_Journal/Panel_Journal.ex5": {
+      "sha256": "469bcf17876594f7d96d9247d42e4104abb25fe8bdbd79647fc2dff74409c87c",
+      "bytes": 27774,
+      "identical_to_source": true
+    },
+    "dist/System_A_B/Panel_Journal.ex5": {
+      "sha256": "469bcf17876594f7d96d9247d42e4104abb25fe8bdbd79647fc2dff74409c87c",
+      "bytes": 27774,
+      "identical_to_source": true
+    },
+    "dist/Panel_News/Panel_News.ex5": {
+      "sha256": "047f312dad2ac0774cc79cf8ce7998fc9cf4ff7b9c2bbcd8d038fc93f0f59482",
+      "bytes": 25016,
+      "identical_to_source": true
+    },
+    "dist/System_A_B/Panel_News.ex5": {
+      "sha256": "047f312dad2ac0774cc79cf8ce7998fc9cf4ff7b9c2bbcd8d038fc93f0f59482",
+      "bytes": 25016,
+      "identical_to_source": true
+    },
+    "dist/Panel_Enforcement/Panel_Enforcement.ex5": {
+      "sha256": "9e5cba417b55d3efe2b6521461fece0f40e530d19c54e0cffa398684e3feed61",
+      "bytes": 32982,
+      "identical_to_source": true
+    }
+  },
+  "all_shipped_identical": true,
+  "bundle_rebuild": {
+    "generator": "dist/_generator/build_ship_bundles.py",
+    "command": "env -u PYTHONPATH /usr/bin/python3 dist/_generator/build_ship_bundles.py",
+    "output": "built 5 bundles (Panel_Risk 9 files, Panel_Journal 6, Panel_Enforcement 6, Panel_News 6, System_A_B 17); record: out/wave_ship/S1.json",
+    "verification": "shasum -a 256 source vs every dist/*/Panel_*.ex5 -> all identical (see shipped_copies)"
+  },
+  "test_gate": {
+    "canonical": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "run": "backgrounded (session proc_9db8bc40ce1f)",
+    "result": "2 failed, 2321 passed, 6 skipped, 1 xfailed in 120.32s",
+    "new_tests": 16,
+    "new_tests_all_pass": true,
+    "the_2_failures_are_unrelated": {
+      "tests": [
+        "tests/test_fix_execution_ac.py::test_realized_book_separation_is_not_measured_and_the_verdict_is_still_losing",
+        "tests/test_fix_execution_ac.py::test_the_full_book_separation_is_the_boundary_mechanism"
+      ],
+      "cause": "PermissionError: [Errno 1] Operation not permitted: '/Users/ahmedhassan/Downloads/EURUSD=X.csv' - a host sandbox/TCC block reading a file under ~/Downloads in src/mql5bots/respec/execution_ac.py:265",
+      "evidence_not_mine": "grep for Panel|dist/|property|copyright|a2zsoc|_generator in tests/test_fix_execution_ac.py -> no references; the failures reproduce in isolation (2 failed in 0.23s) and are environmental"
+    },
+    "brief_baseline": "2307 passed, 6 skipped, 1 xfailed",
+    "delta": "+16 tests (the new panel-property suite), all passing"
+  },
+  "hard_rules": {
+    "no_performance_claim": true,
+    "panels_read_only_order_path_lines": 0,
+    "bot_strategy_logic_touched": false,
+    "moderation_pass_claimed": false
+  }
+}

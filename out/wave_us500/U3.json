@@ -1,0 +1,569 @@
+{
+ "unit": "U3",
+ "wave": "WAVE_US500",
+ "task": "decide whether the instrument or the rule is the constraint, and state what the answer closes",
+ "verdict": {
+  "constraint": "THE RULE, NOT THE INSTRUMENT",
+  "basis": "five of six bots ran on US500; every recorded US500 information ratio is negative; on the like-for-like cost footing (tester fills only) US500 is worse than the bot's own FX instrument for all four bots that have both readings. No bot clears the gate on US500 and none reaches the first condition the gate tests.",
+  "what_the_instrument_did_change": [
+   "measurability: Apex_QuoteLadder fires 0 times in 28 years on EURUSD and 34,411 times in 9 years on US500 (its ladder is 5,867 bps of price away on a 1.10 instrument)",
+   "firing rate for every placeable rule, from 0.008x to undefined (never -> 3,823/yr)",
+   "the benchmark being measured against: +187.91% buy-and-hold over the US500 window against -4.61% for EURUSD over its window"
+  ],
+  "gate_passes": 0,
+  "bots_withheld": 14,
+  "label": "INFERRED from the fetched tables in per_bot"
+ },
+ "what_it_closes": {
+  "closed": "the instrument-class axis for the classes the host holds history for: currency pairs, a metal, an equity index. Every class has now been measured and no class produces a positive information ratio.",
+  "not_closed": [
+   "the server's full instrument catalogue (UNVERIFIED, the symbol table is not readable as text)",
+   "a cost model that measures rather than declares (Model=1 everywhere, no impact term on US500)",
+   "the deflated Sharpe and PBO conditions on US500 (NOT MEASURED)",
+   "a held-out split on US500 (contiguous full-window read)",
+   "GBPUSD, USDCHF, USDJPY as symbols (same class as EURUSD/GBPJPY, which is measured)"
+  ],
+  "next_lever": "data the host does not have: a feed that prices the intrabar path and market impact, and index history deeper than 2018"
+ },
+ "per_bot": [
+  {
+   "bot": "Apex_FadeExtreme",
+   "fx": {
+    "instrument": "EURUSD",
+    "period": "H1",
+    "window": "1999-01-01..2026-12-31",
+    "ir_at_22_185_bps": -6.17655250061285,
+    "ir_at_5_bps": -2.7737233974365365,
+    "ir_at_0_bps": -0.40309940336528893,
+    "buyhold_total_return": -0.0461,
+    "trades": 11721,
+    "measured_years": 28,
+    "trades_per_year": 418.6,
+    "source": "out/wave_alpha/A2.json :: per_bot[].ir_vs_buyhold; out/wave_30y/Y1.json :: bots[].totals",
+    "label": "FETCHED (None = NOT MEASURED)"
+   },
+   "us500": {
+    "window": "2018..2026",
+    "ir_at_recorded_charge": -1.3056,
+    "ir_at_charge_removed": -1.0762,
+    "net_usd": -2615.86,
+    "net_usd_at_measured_cost": -5241.74,
+    "charge_usd": 2625.88,
+    "trades": 5313,
+    "measured_years": 9,
+    "positive_year_ratio": "4/9",
+    "trades_per_year": 590.3,
+    "worst_maxdd_balance": {
+     "abs": 2051.86,
+     "rel_pct": 19.84
+    },
+    "source": "out/wave_us500/U1.json :: bots[]",
+    "label": "FETCHED for the recorded columns, INFERRED for ir_at_charge_removed"
+   },
+   "comparison": {
+    "sign_flip": false,
+    "gap_on_recorded_charges": 4.871,
+    "gap_on_tester_fills_only": -0.6731,
+    "reading": "worse on US500 on a like-for-like footing (-1.0762 against -0.4031); the apparent improvement at recorded charges (-6.1766 to -1.3056) is the cost overlay."
+   }
+  },
+  {
+   "bot": "Apex_GoldTrend",
+   "fx": {
+    "instrument": "XAUUSD",
+    "period": "H4",
+    "window": "2004-01-01..2026-12-31",
+    "ir_at_22_185_bps": -2.9617205215032967,
+    "ir_at_5_bps": -1.468108714585643,
+    "ir_at_0_bps": -0.9129671223363429,
+    "buyhold_total_return": 2.9106,
+    "trades": 2767,
+    "measured_years": 23,
+    "trades_per_year": 120.3,
+    "source": "out/wave_alpha/A2.json :: per_bot[].ir_vs_buyhold; out/wave_30y/Y1.json :: bots[].totals",
+    "label": "FETCHED (None = NOT MEASURED)"
+   },
+   "us500": {
+    "window": "2018..2026",
+    "ir_at_recorded_charge": null,
+    "ir_at_charge_removed": null,
+    "net_usd": null,
+    "net_usd_at_measured_cost": null,
+    "charge_usd": null,
+    "trades": 971,
+    "measured_years": 9,
+    "positive_year_ratio": "4/9",
+    "trades_per_year": 107.9,
+    "worst_maxdd_balance": {
+     "abs": 1226.63,
+     "rel_pct": 12.0
+    },
+    "source": "out/wave_us500/U1.json :: bots[]",
+    "label": "FETCHED for the recorded columns, INFERRED for ir_at_charge_removed"
+   },
+   "comparison": {
+    "sign_flip": null,
+    "gap_on_recorded_charges": null,
+    "gap_on_tester_fills_only": null,
+    "reading": "NOT MEASURED on US500: the EA binds InpSymbol=\"XAUUSD\" (mql5/Apex_GoldTrend.mq5:99). The run's +1,171.49 is a gold book scored against a US500 benchmark."
+   }
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "fx": {
+    "instrument": "GBPJPY",
+    "period": "H1",
+    "window": "1999-01-01..2026-12-31",
+    "ir_at_22_185_bps": -0.29014812325652195,
+    "ir_at_5_bps": -0.10368057752332964,
+    "ir_at_0_bps": -0.043513550669069104,
+    "buyhold_total_return": 0.1298,
+    "trades": 433,
+    "measured_years": 28,
+    "trades_per_year": 15.5,
+    "source": "out/wave_alpha/A2.json :: per_bot[].ir_vs_buyhold; out/wave_30y/Y1.json :: bots[].totals",
+    "label": "FETCHED (None = NOT MEASURED)"
+   },
+   "us500": {
+    "window": "2018..2026",
+    "ir_at_recorded_charge": -0.9681,
+    "ir_at_charge_removed": -0.8984,
+    "net_usd": -2665.89,
+    "net_usd_at_measured_cost": -3746.29,
+    "charge_usd": 1080.4,
+    "trades": 2108,
+    "measured_years": 9,
+    "positive_year_ratio": "1/9",
+    "trades_per_year": 234.2,
+    "worst_maxdd_balance": {
+     "abs": 1127.13,
+     "rel_pct": 11.08
+    },
+    "source": "out/wave_us500/U1.json :: bots[]",
+    "label": "FETCHED for the recorded columns, INFERRED for ir_at_charge_removed"
+   },
+   "comparison": {
+    "sign_flip": false,
+    "gap_on_recorded_charges": -0.678,
+    "gap_on_tester_fills_only": -0.8549,
+    "reading": "worse on US500 on both footings (-0.8984 against -0.0435; -0.9681 against -0.2901)."
+   }
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "fx": {
+    "instrument": "EURUSD",
+    "period": "H1",
+    "window": "1999-01-01..2026-12-31",
+    "ir_at_22_185_bps": -7.646737493173848,
+    "ir_at_5_bps": -1.9597130259900006,
+    "ir_at_0_bps": -0.23957171504902172,
+    "buyhold_total_return": -0.0461,
+    "trades": 5922,
+    "measured_years": 28,
+    "trades_per_year": 211.5,
+    "source": "out/wave_alpha/A2.json :: per_bot[].ir_vs_buyhold; out/wave_30y/Y1.json :: bots[].totals",
+    "label": "FETCHED (None = NOT MEASURED)"
+   },
+   "us500": {
+    "window": "2018..2026",
+    "ir_at_recorded_charge": -0.9506,
+    "ir_at_charge_removed": -0.8885,
+    "net_usd": -1973.47,
+    "net_usd_at_measured_cost": -2907.88,
+    "charge_usd": 934.41,
+    "trades": 1942,
+    "measured_years": 9,
+    "positive_year_ratio": "1/9",
+    "trades_per_year": 215.8,
+    "worst_maxdd_balance": {
+     "abs": 573.84,
+     "rel_pct": 5.74
+    },
+    "source": "out/wave_us500/U1.json :: bots[]",
+    "label": "FETCHED for the recorded columns, INFERRED for ir_at_charge_removed"
+   },
+   "comparison": {
+    "sign_flip": false,
+    "gap_on_recorded_charges": 6.6961,
+    "gap_on_tester_fills_only": -0.6489,
+    "reading": "worse on US500 on a like-for-like footing (-0.8885 against -0.2396); the apparent improvement at recorded charges (-7.6467 to -0.9506) is the cost overlay."
+   }
+  },
+  {
+   "bot": "Apex_ExecutionAC",
+   "fx": {
+    "instrument": "EURUSD",
+    "period": "H1",
+    "window": "1999-01-01..2026-12-31",
+    "ir_at_22_185_bps": -1.4058944047794322,
+    "ir_at_5_bps": -1.1863622627853836,
+    "ir_at_0_bps": 0.1876186683033784,
+    "buyhold_total_return": -0.0461,
+    "trades": 3386,
+    "measured_years": 28,
+    "trades_per_year": 120.9,
+    "source": "out/wave_alpha/A2.json :: per_bot[].ir_vs_buyhold; out/wave_30y/Y1.json :: bots[].totals",
+    "label": "FETCHED (None = NOT MEASURED)"
+   },
+   "us500": {
+    "window": "2018..2026",
+    "ir_at_recorded_charge": -0.8221,
+    "ir_at_charge_removed": -0.8219,
+    "net_usd": -28.85,
+    "net_usd_at_measured_cost": -32.85,
+    "charge_usd": 4.0,
+    "trades": 9,
+    "measured_years": 9,
+    "positive_year_ratio": "0/9",
+    "trades_per_year": 1.0,
+    "worst_maxdd_balance": {
+     "abs": 12.54,
+     "rel_pct": 0.13
+    },
+    "source": "out/wave_us500/U1.json :: bots[]",
+    "label": "FETCHED for the recorded columns, INFERRED for ir_at_charge_removed"
+   },
+   "comparison": {
+    "sign_flip": false,
+    "gap_on_recorded_charges": 0.5838,
+    "gap_on_tester_fills_only": -1.0095,
+    "reading": "NOT MEASURED as a strategy on US500: 9 trades in 9 years. Its -0.8221 is arithmetic on noise and is excluded from every conclusion."
+   }
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "fx": {
+    "instrument": "EURUSD",
+    "period": "H1",
+    "window": "1999-01-01..2026-12-31",
+    "ir_at_22_185_bps": null,
+    "ir_at_5_bps": null,
+    "ir_at_0_bps": null,
+    "buyhold_total_return": null,
+    "trades": 0,
+    "measured_years": 28,
+    "trades_per_year": null,
+    "source": "out/wave_alpha/A2.json :: per_bot[].ir_vs_buyhold; out/wave_30y/Y1.json :: bots[].totals",
+    "label": "FETCHED (None = NOT MEASURED)"
+   },
+   "us500": {
+    "window": "2018..2026",
+    "ir_at_recorded_charge": -1.0981,
+    "ir_at_charge_removed": 0.1463,
+    "net_usd": -3687.63,
+    "net_usd_at_measured_cost": -21834.1,
+    "charge_usd": 18146.47,
+    "trades": 34411,
+    "measured_years": 9,
+    "positive_year_ratio": "1/9",
+    "trades_per_year": 3823.4,
+    "worst_maxdd_balance": {
+     "abs": 1045.24,
+     "rel_pct": 9.9
+    },
+    "source": "out/wave_us500/U1.json :: bots[]",
+    "label": "FETCHED for the recorded columns, INFERRED for ir_at_charge_removed"
+   },
+   "comparison": {
+    "sign_flip": null,
+    "gap_on_recorded_charges": null,
+    "gap_on_tester_fills_only": null,
+    "reading": "the one bot the instrument made measurable: 0 trades in 28 years on EURUSD, 34,411 on US500, net -3,687.63. Gross of U1's charge its ratio is about +0.1463, which is a 1.15 bps round trip away from negative on 3,823 trades a year."
+   }
+  }
+ ],
+ "cost_decomposition": {
+  "why": "the FX readings carry a 22.185 bps per-change impact overlay and the US500 readings a 0.5746 bps spread charge, so a cross-instrument move is a cost move as well",
+  "fx_ir_movement_from_22_185_to_0_bps": {
+   "Apex_ExecutionAC": 1.5935,
+   "Apex_FadeExtreme": 5.7735,
+   "Apex_GoldTrend": 2.0488,
+   "Apex_SessionBreak": 7.4072,
+   "Apex_VolExpansion": 0.2466
+  },
+  "reading": "the overlay alone moves FadeExtreme by 5.7735 and SessionBreak by 7.4071, which exceeds every apparent cross-instrument improvement. The improvement is the charge, not the venue.",
+  "label": "INFERRED from the three declared cost levels in A2"
+ },
+ "instrument_window": {
+  "first_served_year": 2018,
+  "years_served": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "median_year_bars": 5880.0,
+  "excluded": {
+   "2017": {
+    "status": "MISSING",
+    "bars": null,
+    "why": "the tester returned no report for this window"
+   },
+   "2018": {
+    "status": "MEASURED",
+    "bars": 5909.0,
+    "ticks": 1239878.0,
+    "history_quality": "98%",
+    "ticks_per_bar_minute": 3.4971
+   },
+   "2019": {
+    "status": "MEASURED",
+    "bars": 5884.0,
+    "ticks": 1223097.0,
+    "history_quality": "98%",
+    "ticks_per_bar_minute": 3.4645
+   },
+   "2020": {
+    "status": "MEASURED",
+    "bars": 5880.0,
+    "ticks": 1354008.0,
+    "history_quality": "98%",
+    "ticks_per_bar_minute": 3.8379
+   },
+   "2021": {
+    "status": "MEASURED",
+    "bars": 5897.0,
+    "ticks": 1343708.0,
+    "history_quality": "98%",
+    "ticks_per_bar_minute": 3.7977
+   },
+   "2022": {
+    "status": "MEASURED",
+    "bars": 5878.0,
+    "ticks": 1390719.0,
+    "history_quality": "98%",
+    "ticks_per_bar_minute": 3.9433
+   },
+   "2023": {
+    "status": "MEASURED",
+    "bars": 5829.0,
+    "ticks": 1285703.0,
+    "history_quality": "98%",
+    "ticks_per_bar_minute": 3.6762
+   },
+   "2024": {
+    "status": "MEASURED",
+    "bars": 5945.0,
+    "ticks": 1326037.0,
+    "history_quality": "98%",
+    "ticks_per_bar_minute": 3.7175
+   },
+   "2025": {
+    "status": "MEASURED",
+    "bars": 4939.0,
+    "ticks": 1163662.0,
+    "history_quality": "84%",
+    "ticks_per_bar_minute": 3.9268
+   },
+   "2026": {
+    "status": "MEASURED",
+    "bars": 4688.0,
+    "ticks": 1118427.0,
+    "history_quality": "99%",
+    "ticks_per_bar_minute": 3.9762
+   }
+  },
+  "buyhold_over_window_pct": 187.91,
+  "this_unit_crosscheck_pct": 187.88,
+  "crosscheck_command": "env -u PYTHONPATH /usr/bin/python3 ~/.hermes/cache/scratch/u3/bh3.py",
+  "label": "FETCHED for U1, this unit's own read from the .hcc agrees to 0.03 pp"
+ },
+ "cost_conventions": {
+  "us500_bps_per_position_change": 0.5746,
+  "us500_bps_per_round_trip": 1.1492,
+  "fx_bps_per_position_change": 22.185,
+  "like_for_like_caveat": "US500's figure is the spread field with no impact term; the FX figure includes impact at 1M notional. They are not the same measurement.",
+  "possible_double_charge": "U1 charges the spread on top of tester fills which, by the programme's own convention in out/wave_alpha/A2.json :: cost_model.applied_to, already contain it. UNVERIFIED; the ir_at_charge_removed column exists for that reason."
+ },
+ "activity": [
+  {
+   "bot": "Apex_ExecutionAC",
+   "fx_trades": 3386,
+   "fx_years": 28,
+   "us500_trades": 9,
+   "us500_years": 9,
+   "ratio": 0.008
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "fx_trades": 433,
+   "fx_years": 28,
+   "us500_trades": 2108,
+   "us500_years": 9,
+   "ratio": 15.1
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "fx_trades": 5922,
+   "fx_years": 28,
+   "us500_trades": 1942,
+   "us500_years": 9,
+   "ratio": 1.02
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "fx_trades": 11721,
+   "fx_years": 28,
+   "us500_trades": 5313,
+   "us500_years": 9,
+   "ratio": 1.41
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "fx_trades": 0,
+   "fx_years": 28,
+   "us500_trades": 34411,
+   "us500_years": 9,
+   "ratio": null
+  },
+  {
+   "bot": "Apex_GoldTrend",
+   "fx_trades": 2767,
+   "fx_years": 23,
+   "us500_trades": null,
+   "us500_years": null,
+   "ratio": null
+  }
+ ],
+ "inputs": {
+  "u1": "out/wave_us500/U1.json (written 10:42)",
+  "u2": "out/wave_us500/U2.json (written 09:50, comparison_status BLOCKED ON U1)",
+  "fx_ir": "out/wave_alpha/A2.json",
+  "fx_horizon": "out/wave_30y/Y1.json",
+  "gate": "out/wave_loop/results/*.json",
+  "prior_us500_runs": [
+   "out/wave_polish/H1.json (QuoteLadder, 529 trades, 2024-2025)",
+   "out/wave_polish/H4.json (FadeExtreme, 694 trades, 2024)"
+  ],
+  "u2_note": "U2's record was still BLOCKED when this unit read it, so section 1.2 of the document is this unit's comparison of U1 and A2, not U2's."
+ },
+ "not_measured": [
+  "Apex_GoldTrend on US500 (EA binds InpSymbol=XAUUSD at mql5/Apex_GoldTrend.mq5:99)",
+  "Apex_QuoteLadder's FX information ratio (0 trades in 28 years; None is NOT MEASURED)",
+  "US500 2017 (no report from the tester; the host does hold 183,208 M1 bars for the year)",
+  "US500 2015-2016 (258 and 5,693 bars at 0.0667 and 0.0657 ticks per bar-minute: bars without M1 data)",
+  "Apex_ExecutionAC as a strategy on US500 (9 trades in 9 years)",
+  "deflated Sharpe and PBO on US500 for all bots",
+  "a market-impact term for US500 at any notional"
+ ],
+ "limitations": [
+  "the US500 panel is five bots, and the overlap of both sides measured as a strategy is three (FadeExtreme, SessionBreak, VolExpansion)",
+  "nine years against twenty-eight, in a market where the passive alternative tripled",
+  "bar-modelled everywhere (Model=1, 3.46-3.98 ticks per bar-minute), so every loss is a lower bound",
+  "one instrument, one window, one cost convention per bot",
+  "ir_at_charge_removed is an approximation that redistributes U1's total charge evenly and moves the standard deviation",
+  "GBPUSD/USDCHF/USDJPY untested; the class claim is INFERRED, not measured on those symbols"
+ ],
+ "unverified": [
+  "that the spread field in the US500 M1 history is the spread the fills paid",
+  "that U1's charge does not double-count the spread already in the tester's fills",
+  "the server's full symbol catalogue (the terminal's symbols-*.dat is not readable as text)"
+ ],
+ "no_performance_claim": "This record compares recorded measurements and states a verdict about which variable binds. It promotes no bot, asserts no edge, and promises no result. The 14 bots stay WITHHELD.",
+ "owns": [
+  "docs/WAVE_US500_VERDICT.md",
+  "out/wave_us500/U3.json"
+ ],
+ "files_written": [
+  {
+   "path": "docs/WAVE_US500_VERDICT.md",
+   "bytes": 33578
+  },
+  {
+   "path": "out/wave_us500/U3.json",
+   "bytes": 22387
+  }
+ ],
+ "disk_kb": {
+  "at_start": 1058504,
+  "low_point_observed": 268352,
+  "at_final_write": 4901796,
+  "note": "the low point was hit while a sibling's tester passes were writing 7 MB reports; a sibling reclaimed the tester log directory and the free space recovered above the starting figure"
+ },
+ "suite": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "final_run": {
+   "summary_line": "3372 passed, 11 skipped, 1 xfailed in 554.58s (0:09:14)",
+   "exit": 0,
+   "note": "on the tree as delivered, started after this unit's last write, no unit writing during it",
+   "label": "FETCHED"
+  },
+  "earlier_runs": [
+   {
+    "summary_line": "1 failed, 3370 passed, 11 skipped, 1 xfailed in 676.04s (0:11:16)",
+    "exit": 1,
+    "failure": "tests/test_deflator_call_sites.py::test_every_deflated_sharpe_call_site_declares_its_basis naming src/mql5bots/premia/seasonality.py:932",
+    "cause": "src/mql5bots/premia/seasonality.py mtime 10:48, inside the 10:36-10:52 run; the settled file passes units=df.SHARPE_UNITS_PER_PERIOD at that line; module re-run: 15 passed in 3.74s",
+    "label": "FETCHED for the line and the mtime, INFERRED for the attribution"
+   },
+   {
+    "summary_line": "1 failed, 3371 passed, 11 skipped, 1 xfailed in 546.15s (0:09:06)",
+    "exit": 1,
+    "failure": "tests/test_cross_sectional.py::test_the_suite_run_has_not_changed_the_bytes_of_any_delivered_record",
+    "cause": "the one changed record was out/wave_us500/U3.json, written by this unit while that run was in flight",
+    "label": "FETCHED"
+   }
+  ],
+  "baseline": {
+   "brief": "3257 passed, 11 skipped, 1 xfailed, 0 failed",
+   "stale_by": "115 tests added by sibling units during this wave",
+   "label": "INFERRED from the summary lines"
+  },
+  "this_unit": "added no test; owns docs/WAVE_US500_VERDICT.md and out/wave_us500/U3.json only"
+ },
+ "reproduce": [
+  "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 tools/run_us500.py",
+  "env -u PYTHONPATH /usr/bin/python3 ~/.hermes/cache/scratch/u3/bh3.py   # buy-and-hold from the .hcc: +187.88%",
+  "the charge-removed column: annual active = net/1e4 + (charge/n)/1e4 - buyhold_pct/100; IR = mean/sd (see section 8 of the document)"
+ ],
+ "brief_corrections": [
+  {
+   "brief_claim": "US500 appeared exactly once, in H4's fill-mode A/B test, and no bot has ever been measured on it",
+   "what_the_records_show": "two prior runs: H4 ran Apex_FadeExtreme on US500 D1 2024 (694 trades, +683.47) and H1 ran Apex_QuoteLadder on US500 D1 2024-2025 (529 trades, +691.02). Neither carried an information ratio and both were defect-verification windows, so neither is a candidate result, but the premise that the instrument was untested is not what the records hold.",
+   "label": "FETCHED (out/wave_polish/H1.json, out/wave_polish/H4.json)"
+  },
+  {
+   "brief_claim": "the tester carries EURUSD, GBPJPY, XAUUSD and US500",
+   "what_the_records_show": "the host holds history for seven symbols: EURUSD, GBPJPY, GBPUSD, USDCHF, USDJPY, XAUUSD, US500. Three currency pairs have not been traded by the fleet, which is why the verdict says the CLASS axis is closed rather than every symbol.",
+   "label": "FETCHED (terminal history directory listing)"
+  },
+  {
+   "brief_claim": "canonical gate at 3257 passed, 11 skipped, 1 xfailed, 0 failed",
+   "what_the_records_show": "3370 passed on the tree as delivered (113 tests added by sibling units), with one failure that was a concurrent edit to src/mql5bots/premia/seasonality.py at 10:48 and passes on the settled tree.",
+   "label": "FETCHED for both summary lines, INFERRED for the attribution"
+  }
+ ],
+ "cross_unit_findings": [
+  {
+   "where": "out/wave_us500/U1.json :: bots.Apex_GoldTrend.totals",
+   "what": "net_profit_usd is null with performance 'NOT MEASURED ON US500 (the EA names its own instrument)', while per_year sums to +1171.49. A reader who sums the per-year block will report a positive US500 result that the record explicitly refuses. The refusal is correct; the +1171.49 is a gold book.",
+   "action_for_parent": "do not quote +1171.49 as a US500 figure"
+  },
+  {
+   "where": "out/wave_us500/U1_progress.jsonl",
+   "what": "NO_BARS years are written with trades 0.0, net_profit 0.0 and status NOT_MEASURED_NO_BARS. The aggregator excludes them correctly, but the raw progress file carries zeros.",
+   "action_for_parent": "sum U1.json, never the progress file"
+  },
+  {
+   "where": "out/wave_us500/U1.json :: bots[].cost",
+   "what": "the charge is measured from the same M1 history the tester ran on, and the programme's convention (out/wave_alpha/A2.json :: cost_model.applied_to) says the tester's fills already contain that spread. If both hold, net_usd_at_measured_cost double-charges. It changes one sign: QuoteLadder's ratio is -1.0981 at the charge and +0.1463 with it removed.",
+   "action_for_parent": "U1's owner should state whether the intent was an ADDITIONAL stress, as A2 does, or the instrument's true cost. The verdict carries both columns."
+  },
+  {
+   "where": "out/wave_us500/U2.json",
+   "what": "written at 09:50 with comparison_status BLOCKED ON U1 and every US500 cell null; U1 landed at 10:42. The record is internally consistent and correctly refuses to compute a gap, but it is now stale in the sense that both inputs exist.",
+   "action_for_parent": "U2's owner should regenerate; section 1.2 of the verdict is this unit's comparison, not U2's"
+  },
+  {
+   "where": "canonical suite",
+   "what": "one FAILED, tests/test_deflator_call_sites.py::test_every_deflated_sharpe_call_site_declares_its_basis naming src/mql5bots/premia/seasonality.py:932. That file's mtime is 10:48, inside the 10:36-10:52 run; the module passes 15/15 on the settled tree.",
+   "action_for_parent": "re-run the full suite once the tree is quiet before quoting the gate as green"
+  }
+ ]
+}

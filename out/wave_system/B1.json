@@ -1,0 +1,187 @@
+{
+  "bot_definition_contract": {
+    "example_command": "/usr/bin/python3 tools/verification_report.py --example",
+    "optional": [
+      "symbol",
+      "start_equity",
+      "contract_size",
+      "cost_basis",
+      "cost_round_trip",
+      "rule",
+      "params",
+      "baseline_test",
+      "alternative_test_total_return",
+      "per-trade features"
+    ],
+    "required": [
+      "bot_id",
+      "dev",
+      "test",
+      "cost_bps",
+      "trades or reports_glob"
+    ],
+    "sources": [
+      "trades (inline book, fully featured)",
+      "reports_glob (archived MT5 Strategy Tester .htm; reuses the hardened parser+split; cost NOT MEASURED for those trades, never 0)"
+    ]
+  },
+  "cross_module_finding": {
+    "detail": "during this unit's run the grounding guard flagged tests/test_system_a_console.py (unit A2's file, NOT owned by this unit) for asserting the forbidden phrase as a bare literal fixture the guard does not exempt. This unit did not touch that file and did not weaken any guard; A2's file was green again by the final suite (the whole tree now scans clean).",
+    "found_by": "harness/claim_audit + tests/test_grounding_guard.py test_real_tree_passes, over the whole tree",
+    "guard_scan_findings_at_record_time": [],
+    "kind": "guard breadth (observed in-flight, since resolved by its owner)"
+  },
+  "deliverable": {
+    "command": "/usr/bin/python3 tools/verification_report.py BOT.json",
+    "exit_codes": {
+      "0": "the decisive gate certifies the bot (fixed)",
+      "2": "bad input",
+      "3": "not certified (any other verdict, including loses-to-alternative)"
+    },
+    "statement": "The measurement instrument three waves hardened, packaged so a stranger can point it at a bot and get an honest report in one command: /usr/bin/python3 tools/verification_report.py BOT.json. The bot is DATA (a JSON definition), never a hard-coded id, so the tool runs on a bot it has never seen."
+  },
+  "disclosure": "No window in this programme is virgin. DEV and TEST were both read by earlier waves, and for some clusters the lever was chosen ON the test window. The protocol is a discipline, not a claim of uncontaminated out-of-sample data. This unit packages the instrument; it makes no claim that any bot is profitable.",
+  "evidence": {
+    "claim_audit": {
+      "command": "harness.claim_audit.audit_file over the three owned text files",
+      "note": "empty lists = no banned or commercial claim in any owned file",
+      "result": {
+        "docs/SYSTEM_B_VERIFICATION.md": [],
+        "tests/test_system_b_verification.py": [],
+        "tools/verification_report.py": []
+      }
+    },
+    "example_report": {
+      "alternative_gap_pp": -27.302,
+      "alternative_total_return": 0.3,
+      "command": "/usr/bin/python3 tools/verification_report.py --example > bot.json && /usr/bin/python3 tools/verification_report.py bot.json",
+      "exit_code": 3,
+      "note": "verdict() (the old gate) certifies the example as 'fixed'; strict_verdict() refuses it as 'loses-to-alternative' - the C3 trap, reproduced on a synthetic bot",
+      "out_of_sample": {
+        "concentration_ok": true,
+        "gate_passed": true,
+        "net_ok": true,
+        "years_ok": true
+      },
+      "strict_verdict": "loses-to-alternative",
+      "test_total_return": 0.02698,
+      "verdict": "fixed"
+    },
+    "fleet_split_live": {
+      "command": "/usr/bin/python3 tools/verification_report.py --fleet",
+      "exit_code": 0,
+      "output": "fleet: 49 reports | carried 16405.81 | realised -19684.62 | reported -3278.81 | flagged 28"
+    },
+    "fx_suite": {
+      "after_this_unit": "2115 passed, 6 skipped, 1 xfailed, 0 failed",
+      "baseline_before_this_unit": "1994 passed, 6 skipped, 1 xfailed, 0 failed",
+      "command": "/usr/bin/python3 -m pytest -p no:cacheprovider   (repo root, full suite)",
+      "note": "the pre-existing 1994 stay green; the increase is this unit's 24 tests plus tests added concurrently by sibling units in the same repo"
+    },
+    "mt5_reports_source_on_the_measured_book": {
+      "carried_net_usd": 47.82000000000001,
+      "command": "/usr/bin/python3 tools/verification_report.py /tmp/b1_fleetdef.json --json (reports_glob = docs/multi_year_fade/Apex_FadeExtreme_*.htm)",
+      "cost_note": "cost NOT MEASURED (1975 trades) - the .htm Deals table carries no entry bar, so the notional is unknown and the cost is refused, never charged as 0",
+      "exit_code": 3,
+      "matches_manifest": "docs/FIX_Apex_FadeExtreme.md measures -1236.28 reported / -1284.10 realised",
+      "realised_net_usd": -1284.099999999998,
+      "reported_net_usd": -1236.2799999999982
+    },
+    "tests": {
+      "command": "/usr/bin/python3 -m pytest tests/test_system_b_verification.py -ra",
+      "exit_code": 0,
+      "summary_line": "============================== 24 passed in 0.55s =============================="
+    }
+  },
+  "evidence_boundary": "IMPLEMENTED: the product CLI, the five-section report, the bot-definition contract and its tests. NOT RUN HERE: no EA, no Strategy Tester grid, no market data, no trade. The book is read from the bot definition. The fleet's measured numbers are CITED and reproduced live by --fleet.",
+  "frozen_contracts_reused": {
+    "harness/evaluate.py": "concentration() - the gate term; run_e2e measures a never-seen strategy",
+    "harness/feature_separation.py": "separation() - the AUC",
+    "harness/fix_contract.py": "ReSpec, strict_verdict, record_alternative_test, record_baseline_test",
+    "not_rebuilt": "no frozen contract was re-specified; a test asserts the tool's window economics and gate agree EXACTLY with mql5bots.respec.fade_extreme.window_economics / gate_result",
+    "tools/mql5_concentration_fix.py": "BOUNDARY_COMMENT, parse_report",
+    "tools/report_realised.py": "the hardened realised/carried split over MT5 .htm reports"
+  },
+  "honesty_rules_enforced": [
+    "None = NOT MEASURED, never 0 (unmeasured AUC, unpriceable cost, empty window, unrecorded alternative)",
+    "no commercial claim: no customers, no subscribers, no revenue, no AUM; the forbidden claim vocabulary is never asserted as a measured fact (checked by the repo's own auditor in a test)",
+    "a bot that loses says so and exits non-zero"
+  ],
+  "id": "B1",
+  "kind": "product",
+  "owns": [
+    "tools/verification_report.py",
+    "docs/SYSTEM_B_VERIFICATION.md",
+    "tests/test_system_b_verification.py",
+    "out/wave_system/B1.json"
+  ],
+  "runs_on_a_bot_it_has_never_seen": {
+    "asserted": [
+      "realised/carried split exact (14 closed, 12 realised, 2 carried, realised net 1800.00)",
+      "a constant feature has auc None (NOT MEASURED); a separating one is flagged",
+      "the cost is this basket's (30 bps) and programme_wide_constant_used is False; a missing cost raises",
+      "strict_verdict() = loses-to-alternative; a tie is refused too",
+      "the book arithmetic matches fade_extreme.window_economics / gate_result exactly (no drift)"
+    ],
+    "how": "the bot is data; the test builds a synthetic held-out definition (HeldOut_Alpha_2026) and a book produced by the frozen harness.evaluate.run_e2e from a never-seen strategy"
+  },
+  "the_five_required_sections": {
+    "1_realised_carried_split": {
+      "fleet_measured_case": {
+        "carried_net_usd": 16405.81,
+        "note": "the reported profit was CARRY on a REALISED loss - not edge",
+        "realised_net_usd": -19684.62,
+        "reported_net_usd": -3278.81,
+        "source": "tools/report_realised.py over docs/multi_year*/*.htm (49 archived reports)"
+      },
+      "rule": "a deal the strategy closed is REALISED; a deal the boundary closed is CARRIED; reported = realised + carried (asserted exactly)",
+      "why": "MT5's Strategy Tester force-closes every position still open at the window boundary and writes 'end of test' on that closing deal; that profit is CARRIED, never a trade the strategy chose to exit."
+    },
+    "2_attribution": {
+      "contract": "harness.feature_separation.separation() (AUC; None = NOT MEASURED)",
+      "rule": "auc is P(random winner > random loser); None = NOT MEASURED, never 0.0 or 0.5; separating = |auc - 0.5| >= 0.10",
+      "why": "does any measurable feature separate the winning trades from the losing ones?"
+    },
+    "3_cost_model_per_basket": {
+      "measured_reference_range_bps": [
+        22.6,
+        26.5,
+        28.1,
+        30.3,
+        47.0,
+        124.0
+      ],
+      "reference_source": "docs/WAVE_FIX2_BRIEF.md \u00a73",
+      "rule": "cost_bps is REQUIRED in the definition; a missing cost is REFUSED, never defaulted; charged in bps of traded notional per position change (round trip = 2 changes)",
+      "why": "the cost is the basket's own measured mean, not one programme-wide constant"
+    },
+    "4_out_of_sample_result": {
+      "fields": [
+        "trades",
+        "gross",
+        "cost",
+        "net",
+        "total_return",
+        "positive_years",
+        "years_required",
+        "concentration",
+        "hit_rate",
+        "gate"
+      ],
+      "why": "the TEST window's book on the REALISED trades, after this basket's cost"
+    },
+    "5_decisive_gate": {
+      "contract": "harness.fix_contract.ReSpec.strict_verdict()",
+      "rule": "a tie is NOT beating the alternative; a gate pass against an unmeasured alternative is refused, not granted",
+      "tokens": [
+        "loses-to-alternative",
+        "alternative-not-measured"
+      ],
+      "why": "a rule that loses to buy-and-hold is loses-to-alternative whatever its own P&L says - the old gate certified C3 at +62.14% while buy-and-hold returned +1212.48% on the same window and axis (gap -1150.35 pp)"
+    }
+  },
+  "title": "System B - the verification report as a product (one command, any bot, an honest report)",
+  "track": "Track 2 - the packaged products",
+  "unit": "B1",
+  "wave": "WAVE_SYSTEM"
+}

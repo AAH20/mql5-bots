@@ -1,0 +1,119 @@
+{
+  "unit": "F2",
+  "wave": "WAVE_REPAIR",
+  "purpose": "produce or honestly disclaim the two 2024 reports that out/wave_30y/Y1.json cites as MEASURED without a report file behind them",
+  "feed": "MT5 Strategy Tester Model=1 (1-minute OHLC, bar-modelled) -- NOT a tick feed",
+  "leverage": "1:1",
+  "deposit_usd": 10000,
+  "currency": "USD",
+  "optimization": 0,
+  "symbol": "EURUSD",
+  "period_minutes": 60,
+  "period_label": "H1",
+  "serialization": "every tester run behind bash ~/knowledge/mt5-install/tester_lock.sh",
+  "defect_confirmed": true,
+  "record_claim": {
+    "Apex_SessionBreak": {
+      "status": "MEASURED",
+      "trades": 241.0,
+      "net_profit": -249.46,
+      "profit_factor": 0.8,
+      "maxdd_balance_abs": 361.46,
+      "maxdd_equity_abs": 372.26,
+      "bars": 6202.0,
+      "history_quality": "99%",
+      "report_path_in_record": "out/wave_30y/reports/Apex_SessionBreak_EURUSD_2024.htm",
+      "report_file_existed_before_this_unit": false
+    },
+    "Apex_ExecutionAC": {
+      "status": "MEASURED",
+      "trades": 62.0,
+      "net_profit": -514.59,
+      "profit_factor": 0.11,
+      "maxdd_balance_abs": 575.49,
+      "maxdd_equity_abs": 727.57,
+      "bars": 6202.0,
+      "history_quality": "99%",
+      "report_path_in_record": "out/wave_30y/reports/Apex_ExecutionAC_EURUSD_2024.htm",
+      "report_file_existed_before_this_unit": false
+    }
+  },
+  "rerun_command": {
+    "Apex_SessionBreak": "cd /Users/ahmedhassan/knowledge/mql5-bots && bash ~/knowledge/mt5-install/tester_lock.sh bash ~/.hermes/cache/scratch/run_pass30y.sh Apex_SessionBreak EURUSD 60 2024.01.01 2024.12.31 /Users/ahmedhassan/knowledge/mql5-bots/out/wave_30y/reports/Apex_SessionBreak_EURUSD_2024.htm",
+    "Apex_ExecutionAC": "cd /Users/ahmedhassan/knowledge/mql5-bots && bash ~/knowledge/mt5-install/tester_lock.sh bash ~/.hermes/cache/scratch/run_pass30y.sh Apex_ExecutionAC EURUSD 60 2024.01.01 2024.12.31 /Users/ahmedhassan/knowledge/mql5-bots/out/wave_30y/reports/Apex_ExecutionAC_EURUSD_2024.htm"
+  },
+  "measured": {
+    "Apex_SessionBreak": {
+      "report_file": "out/wave_30y/reports/Apex_SessionBreak_EURUSD_2024.htm",
+      "report_file_exists": true,
+      "report_sha256": "8df9779680ce521ec6e8a0576b1b6b0cc899337c7fc3aca1141bd36b26e06215",
+      "report_bytes": 512540,
+      "trades": 241.0,
+      "net_profit": -249.46,
+      "profit_factor": 0.8,
+      "maxdd_balance": {
+        "abs": 361.46,
+        "rel_pct": 3.57
+      },
+      "maxdd_equity": {
+        "abs": 372.26,
+        "rel_pct": 3.68
+      },
+      "bars": 6202.0,
+      "ticks": 1458338.0,
+      "history_quality": "99%",
+      "window": "2024.01.01 - 2024.12.31",
+      "period": "H1"
+    },
+    "Apex_ExecutionAC": {
+      "report_file": "out/wave_30y/reports/Apex_ExecutionAC_EURUSD_2024.htm",
+      "report_file_exists": true,
+      "report_sha256": "39229d55588eca6c86322ed252c9b6adff7d347df02b99c34b83d77f1d8fc3a7",
+      "report_bytes": 145054,
+      "trades": 62.0,
+      "net_profit": -514.59,
+      "profit_factor": 0.11,
+      "maxdd_balance": {
+        "abs": 575.49,
+        "rel_pct": 5.75
+      },
+      "maxdd_equity": {
+        "abs": 727.57,
+        "rel_pct": 7.17
+      },
+      "bars": 6202.0,
+      "ticks": 1458338.0,
+      "history_quality": "99%",
+      "window": "2024.01.01 - 2024.12.31",
+      "period": "H1"
+    }
+  },
+  "reconciliation": {
+    "Apex_SessionBreak": {
+      "record_net_profit": -249.46,
+      "rerun_net_profit": -249.46,
+      "record_trades": 241.0,
+      "rerun_trades": 241.0,
+      "exact_match": true,
+      "verdict": "REPRODUCED exactly - record number is CORRECT and now backed by a report file on disk"
+    },
+    "Apex_ExecutionAC": {
+      "record_net_profit": -514.59,
+      "rerun_net_profit": -514.59,
+      "record_trades": 62.0,
+      "rerun_trades": 62.0,
+      "exact_match": true,
+      "verdict": "REPRODUCED exactly - record number is CORRECT and now backed by a report file on disk"
+    }
+  },
+  "provenance_findings": {
+    "progress_log": "out/wave_30y/Y1_progress.jsonl",
+    "progress_shows": "each bot has a REPORT record whose runner_tail points at docs/multi_year_extended/<Bot>_EURUSD_2024.htm, but docs/multi_year_extended/ does not exist (0 .htm files). The record `report` field was rewritten to out/wave_30y/reports/... yet the .htm was never copied there -> the cited numbers had no report file behind them. This is the defect.",
+    "preexisting_reports_found": {
+      "Apex_ExecutionAC_EURUSD_2024.htm": "docs/multi_year/Apex_ExecutionAC_EURUSD_2024.htm (EXISTS; parses to net -514.59, trades 62, PF 0.11, maxdd 575.49/727.57, bars 6202, HQ 99% -> MATCHES the record)",
+      "Apex_SessionBreak_2024.htm": "docs/multi_year_sessionbreak/Apex_SessionBreak_2024.htm (EXISTS but DOES NOT match the record: net -487.50, trades 2, PF 0.00 -> a different/older EA build; NOT the source of the record number)"
+    }
+  },
+  "y1_json_edit": "NONE - not required. See note.",
+  "y1_json_edit_note": "No edit made. The report path the record already carries (out/wave_30y/reports/Apex_{SessionBreak,ExecutionAC}_EURUSD_2024.htm) now resolves to a real file, and both cited numbers reconcile EXACTLY against the fresh re-run, so there is no path to add and no wrong number to correct. Record left byte-identical."
+}

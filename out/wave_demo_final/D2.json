@@ -1,0 +1,175 @@
+{
+  "unit": "D2",
+  "wave": "WAVE_DEMO_FINAL",
+  "deliverable": "docs/ALPHA_SEARCH_DOSSIER.md",
+  "kind": "research record -- the three publishable findings with their gate evidence, pre-registration and search statistics",
+  "status": "COMPLETE",
+  "correction_stated_first": "The instruction was to demonstrate how the losing bots were turned into alpha winners. They were not, and the dossier says so in its first paragraph. The yield-curve candidate failed the wave's own gate on held-out data and none of the 6 FX bots survives the measured cost. No bot was promoted; the fleet's 14 bots remain WITHHELD.",
+  "audience": "a quant reader -- evidence first, failures reported as failures",
+  "primary_sources": [
+    "out/wave_alpha/A1.json",
+    "out/wave_alpha/A2.json",
+    "out/wave_alpha/data/alfred_vintage_evidence.json",
+    "src/mql5bots/alpha/yield_curve_regime.py",
+    "tests/test_yield_curve_regime.py",
+    "out/wave_alpha/measure_a1.py",
+    "tools/true_cost_retest.py",
+    "harness/fix_contract.py",
+    "docs/TRUE_COST_RETEST.md",
+    "docs/WAVE_DEMO_FINAL_BRIEF.md"
+  ],
+  "provenance_convention": {
+    "FETCHED": "read directly from a named record, unmodified",
+    "INFERRED": "arithmetic performed on FETCHED values, operands named",
+    "UNVERIFIED": "could not be confirmed from a record; reason stated",
+    "every_claim_tagged": true
+  },
+  "none_convention": "None = NOT MEASURED, never 0. A missing year is MISSING. An empty book is not a P&L of zero. Honoured throughout.",
+  "forbidden_phrase_absent": {
+    "phrase": "the tick-by-tick feed phrasing banned by the guard test",
+    "correct_term_used": "Model=1 (1-minute OHLC, bar-modelled)",
+    "guard": "tests/test_feed_model_fact.py::test_no_document_claims_a_real_tick_feed",
+    "verified": "guard re-run after the dossier was written: PASS"
+  },
+  "pre_registration": {
+    "contract": "harness/fix_contract.py -- frozen; a rule must be frozen before the test window is read, overlapping windows are refused at construction, verdict() is derived from the measurements",
+    "declared_before_the_run": {
+      "primary": {"threshold_sessions": 20, "scale": 0.0, "direction": "dial"},
+      "trial_family": ["primary", "dial_k10_s00", "dial_k10_s50", "dial_k20_s50", "dial_k30_s00", "dial_k30_s50", "buyhold", "flipped_k20_s0"],
+      "trial_family_size": 8,
+      "thresholds": [10, 20, 30],
+      "scales": [0.0, 0.5],
+      "dev_window": ["1976-06-01", "2004-12-31"],
+      "test_window": ["2005-01-01", "2026-10-16"],
+      "measured_cost_bps": 22.185
+    },
+    "pinned_by": "tests/test_yield_curve_regime.py (constants asserted)",
+    "record_note": "the rule, the family, the windows and the cost are pinned constants asserted by tests/test_yield_curve_regime.py; nothing was re-specified after the result was seen",
+    "n_trials": 8.0,
+    "n_trials_meaning": "the DECLARED family size, not a convenience -- declaring the breadth up front is what makes the deflated-Sharpe correction honest",
+    "fix_contract_verdict": "improved-not-passing"
+  },
+  "F1_alpha_decay": {
+    "claim": "the yield-curve regime beats buy-and-hold on DEV and loses to it on held-out TEST; the decay is measured on the only signal whose input is a documented macro relationship rather than a price pattern",
+    "gate_definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "gate_window": "HELD-OUT TEST 2005-01-01 .. 2026-10-16 (n=5438)",
+    "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": false,
+      "deflated_sharpe_ge_0.97": true,
+      "pbo_below_0.5": true
+    },
+    "gate_passed": false,
+    "conditions_passed": 3,
+    "condition_failed": "positive information ratio against buy-and-hold on the identical window",
+    "windows": {
+      "dev": {"sessions": 7134, "net_total_return": 44.07510803297322, "buyhold_total_return": 23.774399271153694, "information_ratio": 0.16724722902500389, "annualized_sharpe": 0.8434786007054486, "switches": 15, "max_drawdown": -0.6103352394942552, "buyhold_max_drawdown": -0.7793238548355785},
+      "test": {"sessions": 5438, "net_total_return": 6.882602356608736, "buyhold_total_return": 11.57960228735328, "information_ratio": -0.35400809628144414, "annualized_sharpe": 0.569204873758982, "switches": 6, "cost_drag": 0.013311, "max_drawdown": -0.5562830521279276, "buyhold_max_drawdown": -0.5562830521279284},
+      "full": {"sessions": 12572, "net_total_return": 354.30915280510914, "buyhold_total_return": 310.65208973921244, "information_ratio": -0.012479226284815435, "annualized_sharpe": 0.7136253262698234, "switches": 21, "note": "DESCRIPTIVE ONLY -- not the gate, not a re-registration"}
+    },
+    "gap_vs_buyhold_pp": {
+      "dev": 203.01,
+      "test": -469.6999930744544,
+      "full": 43.66,
+      "source": "test value FETCHED (A1.alternative_gap_pp); dev and full INFERRED from the nets"
+    },
+    "test_net_vs_buyhold_pct": {"strategy": 688.2602356608736, "buyhold": 1157.960228735328},
+    "drawdown": {
+      "dev": {"dial": -0.6103352394942552, "buyhold": -0.7793238548355785, "difference_pp": 16.90},
+      "full": {"dial": -0.6103352394942552, "buyhold": -0.7793238548355785, "difference_pp": 16.90},
+      "test": {"dial": -0.5562830521279276, "buyhold": -0.5562830521279284, "difference_pp": 0.0},
+      "reading": "a drawdown improvement that gives up more return is not an improvement: the gate's bar is the information ratio, and on the held-out window the dial gave up 469.70 pp of return and reduced the worst drawdown by nothing (identical to eight decimals). On DEV/full the drawdown was genuinely shallower but the same rule did not hold that property out of sample."
+    },
+    "whole_family_decays": {
+      "dev_all_dial_IRs_positive": true,
+      "test_all_dial_IRs_negative": true,
+      "dev_dial_IR_range": [0.0872337461161026, 0.16724722902500389],
+      "test_dial_IR_range": [-0.43897041146094046, -0.3062136301943851],
+      "best_test_dial_net": {"name": "dial_k30_s50", "net_total_return": 9.466970054855736, "gap_to_buyhold_pp": -211.26},
+      "refuted_flipped_reading": {"dev": {"net_total_return": -0.4846814249384649, "information_ratio": -0.8561563974496531}, "test": {"net_total_return": 0.5539736310552146, "information_ratio": -0.5752826235305303}}
+    },
+    "cpcv": {"module": "signalterm combinatorial_purged_cv", "configuration": "10 groups, 2 test groups, purge=5, embargo=5", "n_paths": 45, "mean_sharpe": 0.6360519170686249, "min": -0.20256397988513256, "max": 1.3236863633226008, "fraction_positive": 0.9333333333333333},
+    "purged_kfold": {"module": "signalterm purged_kfold", "configuration": "10 splits, horizon=20, embargo=5", "n_folds": 10, "mean_sharpe": 0.6685974113861686, "min": -0.31175965478381, "max": 1.391439351380733, "fraction_positive": 0.9},
+    "cpcv_and_kfold_meaning": "93 percent of purged CPCV paths and 90 percent of purged K-fold folds have a positive Sharpe -- the strategy's OWN return series is not a few-lucky-paths artifact and the purge/embargo has removed overlap leakage. Both measure the strategy's own Sharpe, NOT the active return against holding. So the record holds a defensible standalone Sharpe AND a negative information ratio (-0.354) at once.",
+    "deflated_sharpe": {"phi_z": 1.0, "inputs": {"n_trials": 8.0, "trial_sharpe_variance": 0.009900264662162655, "sample_length": 5438.0, "skew": -0.2729400310846381, "raw_kurtosis": 12.25936299080604}, "meaning": "the probability that the observed Sharpe is not an artifact of the declared search breadth (Bailey & Lopez de Prado). Phi(z)=1.0 (at the probability ceiling) means the candidate's OWN annualized Sharpe (0.5692) clears the multiplicity-adjusted benchmark. A statement about the strategy's own Sharpe."},
+    "pbo": {"value": 0.0, "meaning": "probability of backtest overfitting (CSCV, Bailey et al. 2014) over the trial matrix on the TEST window. 0.0 means the in-sample best member of the family did not flip to an out-of-sample loser across the splits -- the selection among these eight trials is not overfit."},
+    "statistical_conditions_pass_gate_still_fails": "deflated Sharpe 1.0 and PBO 0.0 both pass; the single failing condition is the positive information ratio, which is what decides whether the strategy is worth running instead of holding.",
+    "robustness_secondary_instrument": {"construction": "daily total-return proxy for a 10Y par bond: carry - 8.0 x dyield, from FRED DGS10; duration 8.0 is a documented convention, not a fitted parameter", "dev_information_ratio": -0.1548451657180563, "test_information_ratio": -0.06283561275860985, "reading": "the dial loses to buy-and-hold on this instrument in BOTH windows -- the failure is not an artifact of the equity instrument"},
+    "cost_and_turnover": {"switches_held_out": 6, "years": 21.58, "switches_per_year": 0.278, "cost_drag_total_held_out": 0.013311, "cost_drag_per_year": 0.000617, "reading": "the measured 22.185 bps cost is negligible for this signal at 0.0617 percent per year; the cost hypothesis is confirmed and is NOT what fails this candidate -- it does not work at ANY cost, because its problem is the information ratio, not the execution"},
+    "holding_period": {"risk_off_episodes_full_window": 11, "mean_sessions": 153.9, "median_sessions": 104, "max_sessions": 517, "time_in_risk_off_pct": 13.47},
+    "mql5_ea_built": false,
+    "mql5_ea_reason": "mql5/Apex_YieldCurve.mq5 was NOT written: the gate did not pass and a failed candidate is a legitimate outcome while building the EA anyway is not"
+  },
+  "F2_true_cost": {
+    "claim": "at the measured 22.185 bps, NONE of the 6 FX bots survives",
+    "measured_mean_bps_per_position_change": 22.185,
+    "published_flat_bps": 5.0,
+    "optimism_ratio": 4.437,
+    "round_trip_bps": 44.37,
+    "cost_model": "dccsignals.costs_impl.SpreadImpactModel @ $1M notional (WAVE_ENHANCE E6); overlay applied to the full-horizon net from out/wave_30y/Y1.json; the tester's own spread is ALREADY in those fills, so the overlay is an ADDITIONAL stress",
+    "per_bot": {
+      "Apex_FadeExtreme": {"symbol": "EURUSD", "timeframe": "H1", "years": 28, "trades": 11721, "gross_edge_bps_per_roundtrip": -1.5439, "net_usd_at_22_185": -423346.05, "required_turnover_reduction_pct_at_22_185": null, "viable": false, "note": "loses BEFORE the overlay -- no viable turnover exists"},
+      "Apex_GoldTrend": {"symbol": "XAUUSD", "timeframe": "H4", "years": 23, "trades": 2767, "gross_edge_bps_per_roundtrip": 0.9642, "net_usd_at_22_185": -90547.22, "required_roundtrips_at_22_185": 60.13, "required_turnover_reduction_pct_at_22_185": 97.83, "viable": false},
+      "Apex_VolExpansion": {"symbol": "GBPJPY", "timeframe": "H1", "years": 28, "trades": 433, "gross_edge_bps_per_roundtrip": 4.2796, "net_usd_at_22_185": -13287.04, "required_roundtrips_at_22_185": 41.76, "required_turnover_reduction_pct_at_22_185": 90.35, "viable": false},
+      "Apex_SessionBreak": {"symbol": "EURUSD", "timeframe": "H1", "years": 28, "trades": 5922, "gross_edge_bps_per_roundtrip": -1.3081, "net_usd_at_22_185": -216670.17, "required_turnover_reduction_pct_at_22_185": null, "viable": false, "note": "loses BEFORE the overlay -- no viable turnover exists"},
+      "Apex_ExecutionAC": {"symbol": "EURUSD", "timeframe": "H1", "years": 28, "trades": 3386, "gross_edge_bps_per_roundtrip": 1.8074, "net_usd_at_22_185": -34380.52, "required_roundtrips_at_22_185": 137.93, "required_turnover_reduction_pct_at_22_185": 95.93, "viable": false},
+      "Apex_QuoteLadder": {"symbol": "EURUSD", "timeframe": "H1", "years": 28, "trades": 0, "status": "NOT MEASURED", "viable": false, "note": "the EA opened 0 trades in every measured year; its net is None -- an EMPTY BOOK is not a P&L of zero, and no costed figure exists. Cause is a measurement defect (EURUSD quoted spread 5,867 bps of price), not a strategy verdict."}
+    },
+    "buyhold_same_window": {"EURUSD": -0.0461, "GBPJPY": 0.1298, "XAUUSD": 2.9106},
+    "cost_lowers_net_and_worsens_IR_at_every_level": true,
+    "both_cost_bases": {"reading_B": "overlay applied to the raw tester net", "reading_A": "Y1 taken as the recorded 5 bps result so only the marginal 17.185 bps is charged", "verdict_identical": true},
+    "survivors_at_measured_cost": [],
+    "survivors_under_reading_A": [],
+    "verdict": "NONE of the 6 FX bots survives at the measured 22.185 bps cost -- every costed net is negative and every bot's IR against buy-and-hold is negative at the measured cost, under BOTH cost bases. This unit MEASURES only: no bot's logic was modified and no re-spec is run or proposed."
+  },
+  "F3_look_ahead_controlled_macro": {
+    "claim": "the FRED look-ahead is controlled BY MEASUREMENT with the residual limit STATED; the result is therefore admissible and fails on its merits rather than on contamination",
+    "method": "ALFRED vintages (alfred.stlouisfed.org/graph/alfredgraph.csv?id=<series>&vintage_date=<date>) compared observation-by-observation against the final FRED series",
+    "signal_input_T10Y2Y": {
+      "vintage_2020_01_01": {"common_observations": 10892, "differences": 0},
+      "vintage_2025_01_01": {"common_observations": 12143, "differences": 0},
+      "conclusion": "the signal's input is NOT revised over the archived vintage span"
+    },
+    "neighbouring_series_correction_ceiling": {
+      "DGS10": {"differences": 1, "max_abs_diff": 0.02, "example": "1991-01-29"},
+      "DGS2": {"differences": 2, "max_abs_diff": 0.02, "examples": ["1990-11-21", "1995-11-29"]},
+      "T10Y3M": {"differences": 0},
+      "conclusion": "where a correction does occur it is 2 bps, which bounds what a revision could do to this signal"
+    },
+    "revision_robustness": {
+      "method": "shift the inversion threshold by +-1 and +-2 bps and count the regime days that change",
+      "rows": [
+        {"shift_bps": -2.0, "regime_days_differing": 79, "pct_of_sessions": 0.6283},
+        {"shift_bps": -1.0, "regime_days_differing": 49, "pct_of_sessions": 0.3897},
+        {"shift_bps": 1.0, "regime_days_differing": 20, "pct_of_sessions": 0.1591},
+        {"shift_bps": 2.0, "regime_days_differing": 69, "pct_of_sessions": 0.5488}
+      ],
+      "conclusion": "a 2 bps revision moves at most ~0.63 percent of regime days, so the residual revision risk cannot manufacture this result"
+    },
+    "residual_limit_STATED": "ALFRED archives no T10Y2Y vintage before ~2019, so the vintage equality is VERIFIED for 2020-2026 and INFERRED (from the 2 bps correction ceiling) for 1976-2019. It is NOT verified across the whole window and the record does not claim it is. The 1990/2000/2010 vintages all carry vintage_n=0 -- no archived vintage exists to compare.",
+    "other_channels": {
+      "publication_lag": "handled by the 1-session execution lag, pinned by test",
+      "revised_recession_label": "the NBER recession flag is DELIBERATELY NOT READ by the module (asserted by a test) -- using a label announced months after the fact as a trading input is the exact look-ahead the brief forbids; it appears nowhere in the decision path",
+      "instrument": "NASDAQCOM is an observed index close, not a revised macro aggregate"
+    },
+    "why_admissible": "the signal's input carries zero differences against two ALFRED vintages across 10,892 and 12,143 common observations; a correction, where one exists in neighbouring series, is bounded at 2 bps, which moves at most ~0.63 percent of regime days; the decision path reads no revised label; and the one residual limit is stated rather than hidden",
+    "why_it_fails_on_its_merits": "the held-out information ratio against buy-and-hold on the identical window is -0.354, with a gap of -469.70 pp. That is a performance outcome, and it is negative. The look-ahead work removes the possibility that the LOSS is an artifact of revised data; it does not and cannot supply an edge the strategy does not have."
+  },
+  "withheld": {
+    "statement": "No bot was promoted. The fleet's 14 bots remain WITHHELD and the withheld verdict was not touched by either source unit.",
+    "evidence": ["out/wave_alpha/A1.json:withheld_verdict = NOT TOUCHED", "out/wave_alpha/A2.json:verdict.survivors_at_measured_cost = []"]
+  },
+  "not_claimed": [
+    "no bot was turned into an alpha winner",
+    "no horizon is virgin (2019-2024 were read by earlier waves; 1999-2018 and 2025-2026 are the newly measured span)",
+    "no re-spec is run or proposed (any re-spec would have to be pre-registered through harness/fix_contract.py before it is run)",
+    "no customer, testimonial, revenue, AUM, or execution-latency figure",
+    "UNVERIFIED: whether the recorded fleet nets in out/wave_30y/Y1.json already include the 5 bps convention or are raw tester nets -- both readings are reported and the verdict is identical under both, so nothing rests on resolving it"
+  ],
+  "gate_suite": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "result": "2460 passed, 11 skipped, 1 xfailed, 0 failed",
+    "targeted_after_write": "tests/test_feed_model_fact.py + tests/test_yield_curve_regime.py: 34 passed"
+  },
+  "owned_paths": ["docs/ALPHA_SEARCH_DOSSIER.md", "out/wave_demo_final/D2.json"]
+}

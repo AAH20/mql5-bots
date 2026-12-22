@@ -1,0 +1,1960 @@
+{
+  "baseline_gate": {
+    "engine": "compound=False, cost 0.0 -- the engine that reproduces R17",
+    "note": "the gate is the per-instrument R17 cell (561 / 27.6660734377 on EURUSD, 543 / 14.2792160038 on GBPUSD, 1731 / 11.4764500100 on USDCHF)",
+    "per_instrument": {
+      "EURUSD": {
+        "measured_bps": 27.666073437668327,
+        "measured_trades": 561,
+        "reproduced": true,
+        "required_bps": 27.666073437672043,
+        "required_trades": 561
+      },
+      "GBPUSD": {
+        "measured_bps": 14.279216003824192,
+        "measured_trades": 543,
+        "reproduced": true,
+        "required_bps": 14.279216003840581,
+        "required_trades": 543
+      },
+      "USDCHF": {
+        "measured_bps": 11.476450009892865,
+        "measured_trades": 1731,
+        "reproduced": true,
+        "required_bps": 11.476450009900928,
+        "required_trades": 1731
+      }
+    },
+    "reproduced_all": true
+  },
+  "calendar": {
+    "aligned_by": "intersection of the instruments' monthly data windows",
+    "from": "1999-01",
+    "months": 334,
+    "to": "2026-10"
+  },
+  "cost_bps_round_trip": 0.178,
+  "cross_check_against_R29": {
+    "difference": 0.07776089505535477,
+    "gate_numbers_used": {
+      "n_eff_a": 14.898058034211884,
+      "n_eff_b": 26.083754177095766,
+      "required_per_year_sharpe_at_n_eff_a": 1.2979207029273696,
+      "required_per_year_sharpe_at_n_eff_b": 1.437992644109876
+    },
+    "r29_measured_per_year_sharpe": 0.8835492522436691,
+    "this_tests_single_configuration_per_year_sharpe": 0.9613101472990239,
+    "why_not_identical": "R29 bucketed yearly P&L over 10,000 (its declared convention); this test compounds monthly realised marks into calendar years on a per-sleeve equity base and starts from the same 334 aligned months. The two readings agree in magnitude and the verdict does not depend on which is used: both sit far below the 1.298 bar."
+  },
+  "declaration": {
+    "atr_mult_and_hold_bars": "each instrument's own R17 best cell, unchanged across hours",
+    "declared_before_any_hour_was_run": true,
+    "frozen_hour_included": 6,
+    "open_hours": [
+      0,
+      4,
+      6,
+      8,
+      12,
+      16,
+      20
+    ],
+    "range_bars": 3,
+    "session_hours": 16,
+    "session_window_caveat": "run() filters on open_hour <= hour < open_hour + session_hours with hour in 0..23, so a late open hour sees a SHORTER effective session than 16 hours: open_hour 16 sees 8 hours of the day and 20 sees 4. The declared session length is 16 for all; the truncation is a property of the engine's filter and is reported rather than corrected, because correcting it would change the frozen rule.",
+    "weighting": "equal weight in every sleeve; no hour dropped, ranked or re-weighted after seeing its result",
+    "why_these": "the closed set {0,4,8,12,16,20} at a fixed 4-hour stride plus the frozen hour 6; declared in full and traded in full at equal weight"
+  },
+  "elapsed_seconds": 213.5,
+  "engines": {
+    "primary": {
+      "args": {
+        "compound": false,
+        "cost_bps_round_trip": 0.0
+      },
+      "label": "compound=False, cost 0.0 -- the engine that reproduces R17"
+    },
+    "sensitivity_net_compound": {
+      "args": {
+        "compound": true,
+        "cost_bps_round_trip": 0.178
+      },
+      "label": "compound=True, cost 0.178 bps -- R21/R22 construction"
+    }
+  },
+  "gate_source": {
+    "measured_per_year_sharpe": 0.8835492522436691,
+    "n_eff_a": 14.898058034211884,
+    "n_eff_b": 26.083754177095766,
+    "required_per_year_sharpe": {
+      "at_4785": 2.414433791925412,
+      "at_n_eff_a": 1.2979207029273696,
+      "at_n_eff_b": 1.437992644109876,
+      "measured_per_year_sharpe": 0.8835492522436691
+    },
+    "unit": "R29"
+  },
+  "hypothesis_pre_registered": true,
+  "limitations": [
+    "realised path only: floating P&L inside an open position is not marked, so the drawdown figures are marks at trade exits, not intra-trade extremes",
+    "each sleeve is sized on its own 10,000 of equity; the book is a buy-and-hold of sleeves with no rebalancing between them (R22's construction), which lets an early winner drift up in weight",
+    "the late open hours trade a shorter effective session than the declared 16 hours because run()'s filter does not wrap past midnight",
+    "the sensitivity engine (compound, net of cost) does not reproduce R17's trade count to the last trade; it is reported as a sensitivity and is not the gate",
+    "the single frozen configuration trades the hours R17 SELECTED for each instrument; the portfolio trades every declared hour. The comparison is therefore selected-hours against all-hours, and that asymmetry is the subject of the test, not a defect in it"
+  ],
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "question": "does an equal-weight portfolio of the same rule started from several declared session open hours cut variance enough to lift Sharpe toward the 1.30 the deflation gate requires?",
+  "results": {
+    "primary": {
+      "cells": {
+        "EURUSD|0": {
+          "gross_bps_per_rt": 2.576369899694887,
+          "t_stat": 0.3374794233405215,
+          "trades": 431,
+          "win_rate": 0.5127610208816705
+        },
+        "EURUSD|12": {
+          "gross_bps_per_rt": 14.18947821955698,
+          "t_stat": 1.9312011748546491,
+          "trades": 552,
+          "win_rate": 0.5018115942028986
+        },
+        "EURUSD|16": {
+          "gross_bps_per_rt": 5.068081129355535,
+          "t_stat": 0.6415696615917813,
+          "trades": 515,
+          "win_rate": 0.49320388349514566
+        },
+        "EURUSD|20": {
+          "gross_bps_per_rt": -9.25058557357446,
+          "t_stat": -1.0018325926532714,
+          "trades": 335,
+          "win_rate": 0.47761194029850745
+        },
+        "EURUSD|4": {
+          "gross_bps_per_rt": -1.4547597680915645,
+          "t_stat": -0.20933341862116578,
+          "trades": 576,
+          "win_rate": 0.4809027777777778
+        },
+        "EURUSD|6": {
+          "gross_bps_per_rt": 27.666073437668327,
+          "t_stat": 3.706615719789431,
+          "trades": 561,
+          "win_rate": 0.5525846702317291
+        },
+        "EURUSD|8": {
+          "gross_bps_per_rt": 20.969938311579586,
+          "t_stat": 2.863989873964982,
+          "trades": 558,
+          "win_rate": 0.543010752688172
+        },
+        "GBPUSD|0": {
+          "gross_bps_per_rt": 1.8007240212327067,
+          "t_stat": 0.2169070025775955,
+          "trades": 416,
+          "win_rate": 0.4855769230769231
+        },
+        "GBPUSD|12": {
+          "gross_bps_per_rt": 14.365032640152151,
+          "t_stat": 1.8854351170741586,
+          "trades": 541,
+          "win_rate": 0.512014787430684
+        },
+        "GBPUSD|16": {
+          "gross_bps_per_rt": 4.2147634981356035,
+          "t_stat": 0.530270896460217,
+          "trades": 497,
+          "win_rate": 0.5010060362173038
+        },
+        "GBPUSD|20": {
+          "gross_bps_per_rt": -9.261253069101269,
+          "t_stat": -0.9349642223481581,
+          "trades": 338,
+          "win_rate": 0.46449704142011833
+        },
+        "GBPUSD|4": {
+          "gross_bps_per_rt": 5.3901086353162135,
+          "t_stat": 0.7404207758860586,
+          "trades": 566,
+          "win_rate": 0.48586572438162545
+        },
+        "GBPUSD|6": {
+          "gross_bps_per_rt": 3.5052529184162626,
+          "t_stat": 0.4668468601306169,
+          "trades": 563,
+          "win_rate": 0.49023090586145646
+        },
+        "GBPUSD|8": {
+          "gross_bps_per_rt": 14.279216003824192,
+          "t_stat": 1.8326588473119327,
+          "trades": 543,
+          "win_rate": 0.49171270718232046
+        },
+        "USDCHF|0": {
+          "gross_bps_per_rt": 5.085528136847282,
+          "t_stat": 1.471354330890644,
+          "trades": 1284,
+          "win_rate": 0.14953271028037382
+        },
+        "USDCHF|12": {
+          "gross_bps_per_rt": 2.657537779711512,
+          "t_stat": 0.93098742991951,
+          "trades": 1801,
+          "win_rate": 0.14325374791782344
+        },
+        "USDCHF|16": {
+          "gross_bps_per_rt": 7.784295117061872,
+          "t_stat": 2.132368919080667,
+          "trades": 1313,
+          "win_rate": 0.16755521706016754
+        },
+        "USDCHF|20": {
+          "gross_bps_per_rt": -4.305035758883657,
+          "t_stat": -0.8971242187257888,
+          "trades": 593,
+          "win_rate": 0.13322091062394603
+        },
+        "USDCHF|4": {
+          "gross_bps_per_rt": 5.3137621941704944,
+          "t_stat": 1.7854876081776887,
+          "trades": 1934,
+          "win_rate": 0.15046535677352638
+        },
+        "USDCHF|6": {
+          "gross_bps_per_rt": 5.070958444867782,
+          "t_stat": 1.6784148230354559,
+          "trades": 1910,
+          "win_rate": 0.14607329842931938
+        },
+        "USDCHF|8": {
+          "gross_bps_per_rt": 11.476450009892865,
+          "t_stat": 3.7187349434456745,
+          "trades": 1731,
+          "win_rate": 0.1727325245522819
+        }
+      },
+      "concurrency": {
+        "basis": "share of H1 hours in which BOTH hour-sleeves of the same instrument hold a position, over the hours either holds one",
+        "max_both_open_share_of_union_pct": 97.97478941394348,
+        "median_both_open_share_of_union_pct": 67.93317165184587,
+        "min_both_open_share_of_union_pct": 25.36394642708593,
+        "pairs_measured": 63
+      },
+      "correlation": {
+        "basis": "Pearson on the monthly realised return series over the aligned calendar",
+        "max_pairwise_corr_between_open_hours": 0.8103852321589343,
+        "median_pairwise_corr_all_sleeves": 0.09712581569134184,
+        "median_pairwise_corr_between_open_hours_common_months": 0.21923231788480646,
+        "median_pairwise_corr_between_open_hours_same_instrument": 0.20093632240714554,
+        "min_pairwise_corr_between_open_hours": -0.042137554003791815,
+        "n_all_sleeve_pairs": 210,
+        "n_same_instrument_pairs": 63,
+        "pairs": [
+          {
+            "common_months": 240,
+            "corr_common_months": 0.1805533580276168,
+            "corr_monthly": 0.15747754133615735,
+            "pair": "EURUSD 06 vs 00"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.28331887372873055,
+            "corr_monthly": 0.28331887372873055,
+            "pair": "EURUSD 06 vs 04"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.42063214299065915,
+            "corr_monthly": 0.42063214299065915,
+            "pair": "EURUSD 06 vs 08"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.1943614203797862,
+            "corr_monthly": 0.1943614203797862,
+            "pair": "EURUSD 06 vs 12"
+          },
+          {
+            "common_months": 333,
+            "corr_common_months": 0.12063932980605822,
+            "corr_monthly": 0.12049783049229751,
+            "pair": "EURUSD 06 vs 16"
+          },
+          {
+            "common_months": 272,
+            "corr_common_months": -0.01185672004093596,
+            "corr_monthly": -0.012070777796531337,
+            "pair": "EURUSD 06 vs 20"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.2736048931249746,
+            "corr_monthly": 0.2501567994836103,
+            "pair": "EURUSD 00 vs 04"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.2382033831058095,
+            "corr_monthly": 0.2128357178074375,
+            "pair": "EURUSD 00 vs 08"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.1825968794852978,
+            "corr_monthly": 0.1532387576467142,
+            "pair": "EURUSD 00 vs 12"
+          },
+          {
+            "common_months": 239,
+            "corr_common_months": 0.00040585683737767573,
+            "corr_monthly": 0.0003884166485056499,
+            "pair": "EURUSD 00 vs 16"
+          },
+          {
+            "common_months": 194,
+            "corr_common_months": -0.05261416013091112,
+            "corr_monthly": -0.04121829905577704,
+            "pair": "EURUSD 00 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.29461318998106634,
+            "corr_monthly": 0.29461318998106634,
+            "pair": "EURUSD 04 vs 08"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.06869408786140366,
+            "corr_monthly": 0.06869408786140366,
+            "pair": "EURUSD 04 vs 12"
+          },
+          {
+            "common_months": 333,
+            "corr_common_months": 0.027487461519334917,
+            "corr_monthly": 0.027568615324816796,
+            "pair": "EURUSD 04 vs 16"
+          },
+          {
+            "common_months": 272,
+            "corr_common_months": 0.009657519747854608,
+            "corr_monthly": 0.007873640890030446,
+            "pair": "EURUSD 04 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.20267113531919503,
+            "corr_monthly": 0.20267113531919503,
+            "pair": "EURUSD 08 vs 12"
+          },
+          {
+            "common_months": 333,
+            "corr_common_months": 0.07626158624977604,
+            "corr_monthly": 0.07626051899051337,
+            "pair": "EURUSD 08 vs 16"
+          },
+          {
+            "common_months": 272,
+            "corr_common_months": -0.045791709441751385,
+            "corr_monthly": -0.042137554003791815,
+            "pair": "EURUSD 08 vs 20"
+          },
+          {
+            "common_months": 333,
+            "corr_common_months": 0.1736716751750233,
+            "corr_monthly": 0.1735153840153557,
+            "pair": "EURUSD 12 vs 16"
+          },
+          {
+            "common_months": 272,
+            "corr_common_months": 0.08226269531326455,
+            "corr_monthly": 0.07508602811994367,
+            "pair": "EURUSD 12 vs 20"
+          },
+          {
+            "common_months": 271,
+            "corr_common_months": 0.12756090378886278,
+            "corr_monthly": 0.12033187663450495,
+            "pair": "EURUSD 16 vs 20"
+          },
+          {
+            "common_months": 235,
+            "corr_common_months": 0.20452637063474602,
+            "corr_monthly": 0.17928963825950664,
+            "pair": "GBPUSD 08 vs 00"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.39591438047650773,
+            "corr_monthly": 0.3956193374293362,
+            "pair": "GBPUSD 08 vs 04"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.505844654922341,
+            "corr_monthly": 0.5054736940034492,
+            "pair": "GBPUSD 08 vs 06"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.39883461680247123,
+            "corr_monthly": 0.39891091610293106,
+            "pair": "GBPUSD 08 vs 12"
+          },
+          {
+            "common_months": 328,
+            "corr_common_months": 0.13389958143091935,
+            "corr_monthly": 0.1317375863299611,
+            "pair": "GBPUSD 08 vs 16"
+          },
+          {
+            "common_months": 267,
+            "corr_common_months": 0.14780942234233668,
+            "corr_monthly": 0.13312362141642256,
+            "pair": "GBPUSD 08 vs 20"
+          },
+          {
+            "common_months": 236,
+            "corr_common_months": 0.32703831234249137,
+            "corr_monthly": 0.290770450160422,
+            "pair": "GBPUSD 00 vs 04"
+          },
+          {
+            "common_months": 236,
+            "corr_common_months": 0.3678829972090215,
+            "corr_monthly": 0.3303561348420467,
+            "pair": "GBPUSD 00 vs 06"
+          },
+          {
+            "common_months": 235,
+            "corr_common_months": 0.2923976916184391,
+            "corr_monthly": 0.24084132654260054,
+            "pair": "GBPUSD 00 vs 12"
+          },
+          {
+            "common_months": 234,
+            "corr_common_months": 0.08241831038251739,
+            "corr_monthly": 0.06989425500088631,
+            "pair": "GBPUSD 00 vs 16"
+          },
+          {
+            "common_months": 191,
+            "corr_common_months": 0.09825359156152028,
+            "corr_monthly": 0.07498976169331271,
+            "pair": "GBPUSD 00 vs 20"
+          },
+          {
+            "common_months": 331,
+            "corr_common_months": 0.5273675800351895,
+            "corr_monthly": 0.5273729766422988,
+            "pair": "GBPUSD 04 vs 06"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.19846397468446914,
+            "corr_monthly": 0.19851410995189042,
+            "pair": "GBPUSD 04 vs 12"
+          },
+          {
+            "common_months": 329,
+            "corr_common_months": 0.10568468361244071,
+            "corr_monthly": 0.10565414636513296,
+            "pair": "GBPUSD 04 vs 16"
+          },
+          {
+            "common_months": 268,
+            "corr_common_months": 0.07887610589348004,
+            "corr_monthly": 0.07297842959993782,
+            "pair": "GBPUSD 04 vs 20"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.2594337759088541,
+            "corr_monthly": 0.25941298332430424,
+            "pair": "GBPUSD 06 vs 12"
+          },
+          {
+            "common_months": 329,
+            "corr_common_months": 0.1197247663490145,
+            "corr_monthly": 0.11962135745744475,
+            "pair": "GBPUSD 06 vs 16"
+          },
+          {
+            "common_months": 268,
+            "corr_common_months": 0.14772632636431307,
+            "corr_monthly": 0.1353492936505744,
+            "pair": "GBPUSD 06 vs 20"
+          },
+          {
+            "common_months": 328,
+            "corr_common_months": 0.17903515381328175,
+            "corr_monthly": 0.17630964225738616,
+            "pair": "GBPUSD 12 vs 16"
+          },
+          {
+            "common_months": 267,
+            "corr_common_months": 0.23065713062883858,
+            "corr_monthly": 0.21401375586535692,
+            "pair": "GBPUSD 12 vs 20"
+          },
+          {
+            "common_months": 267,
+            "corr_common_months": 0.25849267994981867,
+            "corr_monthly": 0.2378630620831211,
+            "pair": "GBPUSD 16 vs 20"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.574952527097876,
+            "corr_monthly": 0.3027018918850702,
+            "pair": "USDCHF 08 vs 00"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.7350880451612294,
+            "corr_monthly": 0.7350880451612294,
+            "pair": "USDCHF 08 vs 04"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.6911500639654896,
+            "corr_monthly": 0.6911500639654896,
+            "pair": "USDCHF 08 vs 06"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.6516335371864188,
+            "corr_monthly": 0.6516335371864188,
+            "pair": "USDCHF 08 vs 12"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.4827283115682194,
+            "corr_monthly": 0.4827283115682194,
+            "pair": "USDCHF 08 vs 16"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.1606931271495865,
+            "corr_monthly": 0.15350586933897808,
+            "pair": "USDCHF 08 vs 20"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.6330540253154479,
+            "corr_monthly": 0.3993243763325522,
+            "pair": "USDCHF 00 vs 04"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.5714538615514376,
+            "corr_monthly": 0.34625534398875013,
+            "pair": "USDCHF 00 vs 06"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.4875926503345795,
+            "corr_monthly": 0.3112496127749861,
+            "pair": "USDCHF 00 vs 12"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.22109927502826773,
+            "corr_monthly": 0.10342086939589056,
+            "pair": "USDCHF 00 vs 16"
+          },
+          {
+            "common_months": 209,
+            "corr_common_months": 0.11877308893649619,
+            "corr_monthly": 0.08125016315275523,
+            "pair": "USDCHF 00 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.8103852321589343,
+            "corr_monthly": 0.8103852321589343,
+            "pair": "USDCHF 04 vs 06"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.5708012411532658,
+            "corr_monthly": 0.5708012411532658,
+            "pair": "USDCHF 04 vs 12"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.48720903781173475,
+            "corr_monthly": 0.48720903781173475,
+            "pair": "USDCHF 04 vs 16"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.1669927444599592,
+            "corr_monthly": 0.14869572495609962,
+            "pair": "USDCHF 04 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.527561876454736,
+            "corr_monthly": 0.527561876454736,
+            "pair": "USDCHF 06 vs 12"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.5199649983678,
+            "corr_monthly": 0.5199649983678,
+            "pair": "USDCHF 06 vs 16"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.18550659466451028,
+            "corr_monthly": 0.16468581186694153,
+            "pair": "USDCHF 06 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.5015889084644093,
+            "corr_monthly": 0.5015889084644093,
+            "pair": "USDCHF 12 vs 16"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.21923231788480646,
+            "corr_monthly": 0.20093632240714554,
+            "pair": "USDCHF 12 vs 20"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.2210975313931287,
+            "corr_monthly": 0.21113965092421075,
+            "pair": "USDCHF 16 vs 20"
+          }
+        ]
+      },
+      "diversification_accounting": {
+        "mean_sleeve_sharpe_per_year": 0.23540449173516015,
+        "median_sleeve_sharpe_per_year": 0.20136571516954768,
+        "portfolio_over_mean_sleeve_sharpe": 2.5155311522415555,
+        "portfolio_sharpe_per_year": 0.5921673323373852,
+        "reading": "the portfolio Sharpe against the MEAN sleeve Sharpe is the variance reduction working (a blend beats its average member when correlation is below 1); the portfolio Sharpe against the SELECTED book is what the frozen configuration loses by trading every declared hour instead of the hours R17 chose. Both are reported because they point in opposite directions here and only the pair explains the result.",
+        "selected_book_sharpe_per_year": 0.9613101472990239
+      },
+      "session_portfolio": {
+        "cagr_pct": 1.034084394593493,
+        "calmar_cagr_over_trade_path_dd": 0.2547751864782382,
+        "max_drawdown_pct_monthly_path": 3.5887197285192185,
+        "months": 334,
+        "share_months_positive": 0.5299401197604791,
+        "sharpe_monthly_basis_annualised": 0.5508576555762968,
+        "sharpe_per_year_gate_basis": 0.5921673323373852,
+        "sleeves": 21,
+        "total_return_pct": 33.154801317244534,
+        "trade_path_detail": {
+          "construction": "per-sleeve P&L scaled by its weight and merged by exit time; buy and hold of the sleeves, no rebalancing between them",
+          "final_equity": 13758.996938768769,
+          "longest_underwater_days": 279.875,
+          "marks": 10841,
+          "max_drawdown_pct": 4.058811255867023
+        },
+        "trade_path_max_drawdown_pct": 4.058811255867023,
+        "vol_annual_pct": 1.9008936922437638,
+        "worst_month_pct": -1.6961587785718264,
+        "years": 28
+      },
+      "sharpe_delta_monthly_basis": -0.42420839800276167,
+      "sharpe_delta_per_year_gate_basis": -0.3691428149616387,
+      "single_frozen_configuration": {
+        "cagr_pct": 2.2747185036858575,
+        "calmar_cagr_over_trade_path_dd": 0.6699416755124578,
+        "max_drawdown_pct_monthly_path": 2.62563033932085,
+        "months": 334,
+        "share_months_positive": 0.5808383233532934,
+        "sharpe_monthly_basis_annualised": 0.9750660535790585,
+        "sharpe_per_year_gate_basis": 0.9613101472990239,
+        "sleeves": 3,
+        "total_return_pct": 87.01831970870893,
+        "trade_path_detail": {
+          "construction": "per-sleeve P&L scaled by its weight and merged by exit time; buy and hold of the sleeves, no rebalancing between them",
+          "final_equity": 19571.32238094642,
+          "longest_underwater_days": 232.41666666666666,
+          "marks": 2631,
+          "max_drawdown_pct": 3.395397818691992
+        },
+        "trade_path_max_drawdown_pct": 3.395397818691992,
+        "vol_annual_pct": 2.336645556287967,
+        "worst_month_pct": -1.4692004592141146,
+        "years": 28
+      },
+      "sleeve_stats": [
+        {
+          "cagr_pct": 1.8140769233490062,
+          "gross_bps_per_rt": 27.666073437668327,
+          "is_selected_book_hour": true,
+          "max_drawdown_pct_monthly_path": 5.536361706730064,
+          "open_hour": 6,
+          "sharpe_monthly_basis_annualised": 0.6863517980860893,
+          "sharpe_per_year_gate_basis": 0.8905873200057899,
+          "sleeve": "EURUSD|6",
+          "symbol": "EURUSD",
+          "t_stat": 3.706615719789431,
+          "total_return_pct": 64.9369214285628,
+          "trades": 561,
+          "vol_annual_pct": 2.6730053538204177
+        },
+        {
+          "cagr_pct": 0.20050391789729893,
+          "gross_bps_per_rt": 2.576369899694887,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 13.727644076793055,
+          "open_hour": 0,
+          "sharpe_monthly_basis_annualised": 0.0814745137392489,
+          "sharpe_per_year_gate_basis": 0.08769878194911593,
+          "sleeve": "EURUSD|0",
+          "symbol": "EURUSD",
+          "t_stat": 0.3374794233405215,
+          "total_return_pct": 5.7334428570823714,
+          "trades": 431,
+          "vol_annual_pct": 3.01304228540491
+        },
+        {
+          "cagr_pct": -0.12832659999578722,
+          "gross_bps_per_rt": -1.4547597680915645,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 19.968470971419784,
+          "open_hour": 4,
+          "sharpe_monthly_basis_annualised": -0.02440244740585578,
+          "sharpe_per_year_gate_basis": -0.03005216858086471,
+          "sleeve": "EURUSD|4",
+          "symbol": "EURUSD",
+          "t_stat": -0.20933341862116578,
+          "total_return_pct": -3.5109357143089603,
+          "trades": 576,
+          "vol_annual_pct": 3.1872008370772114
+        },
+        {
+          "cagr_pct": 1.4263665348719368,
+          "gross_bps_per_rt": 20.969938311579586,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 6.544274426873242,
+          "open_hour": 8,
+          "sharpe_monthly_basis_annualised": 0.566744982992519,
+          "sharpe_per_year_gate_basis": 0.5212884462891713,
+          "sleeve": "EURUSD|8",
+          "symbol": "EURUSD",
+          "t_stat": 2.863989873964982,
+          "total_return_pct": 48.31980714276685,
+          "trades": 558,
+          "vol_annual_pct": 2.5578269146711574
+        },
+        {
+          "cagr_pct": 0.975554518434496,
+          "gross_bps_per_rt": 14.18947821955698,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 9.978204175226491,
+          "open_hour": 12,
+          "sharpe_monthly_basis_annualised": 0.3900624405497161,
+          "sharpe_per_year_gate_basis": 0.43577183793929974,
+          "sleeve": "EURUSD|12",
+          "symbol": "EURUSD",
+          "t_stat": 1.9312011748546491,
+          "total_return_pct": 31.024407142777612,
+          "trades": 552,
+          "vol_annual_pct": 2.5745239282526704
+        },
+        {
+          "cagr_pct": 0.3119438462479307,
+          "gross_bps_per_rt": 5.068081129355535,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 12.057472869080376,
+          "open_hour": 16,
+          "sharpe_monthly_basis_annualised": 0.1350373365321572,
+          "sharpe_per_year_gate_basis": 0.12969738869562852,
+          "sleeve": "EURUSD|16",
+          "symbol": "EURUSD",
+          "t_stat": 0.6415696615917813,
+          "total_return_pct": 9.055771428558646,
+          "trades": 515,
+          "vol_annual_pct": 2.545927944025465
+        },
+        {
+          "cagr_pct": -0.4135239625575382,
+          "gross_bps_per_rt": -9.25058557357446,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 16.81718281449904,
+          "open_hour": 20,
+          "sharpe_monthly_basis_annualised": -0.18342192050154146,
+          "sharpe_per_year_gate_basis": -0.1706950396489107,
+          "sleeve": "EURUSD|20",
+          "symbol": "EURUSD",
+          "t_stat": -1.0018325926532714,
+          "total_return_pct": -10.89334285715392,
+          "trades": 335,
+          "vol_annual_pct": 2.134951738554969
+        },
+        {
+          "cagr_pct": 0.9610324134334158,
+          "gross_bps_per_rt": 14.279216003824192,
+          "is_selected_book_hour": true,
+          "max_drawdown_pct_monthly_path": 6.954730468271542,
+          "open_hour": 8,
+          "sharpe_monthly_basis_annualised": 0.3400219370342413,
+          "sharpe_per_year_gate_basis": 0.4141040155812279,
+          "sleeve": "GBPUSD|8",
+          "symbol": "GBPUSD",
+          "t_stat": 1.8326588473119327,
+          "total_return_pct": 30.500935714251032,
+          "trades": 543,
+          "vol_annual_pct": 2.94039657677142
+        },
+        {
+          "cagr_pct": 0.12640568117818773,
+          "gross_bps_per_rt": 1.8007240212327067,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 13.834561796935429,
+          "open_hour": 0,
+          "sharpe_monthly_basis_annualised": 0.05857589985853206,
+          "sharpe_per_year_gate_basis": 0.07329229587499725,
+          "sleeve": "GBPUSD|0",
+          "symbol": "GBPUSD",
+          "t_stat": 0.2169070025775955,
+          "total_return_pct": 3.5786142856442105,
+          "trades": 416,
+          "vol_annual_pct": 2.8428000387954793
+        },
+        {
+          "cagr_pct": 0.4314059556490113,
+          "gross_bps_per_rt": 5.3901086353162135,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 9.299488540485124,
+          "open_hour": 4,
+          "sharpe_monthly_basis_annualised": 0.1572551952123768,
+          "sharpe_per_year_gate_basis": 0.17603179798516097,
+          "sleeve": "GBPUSD|4",
+          "symbol": "GBPUSD",
+          "t_stat": 0.7404207758860586,
+          "total_return_pct": 12.728985714220475,
+          "trades": 566,
+          "vol_annual_pct": 3.0278402661101387
+        },
+        {
+          "cagr_pct": 0.2882491414889943,
+          "gross_bps_per_rt": 3.5052529184162626,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 10.629005360010169,
+          "open_hour": 6,
+          "sharpe_monthly_basis_annualised": 0.10539036732118018,
+          "sharpe_per_year_gate_basis": 0.1268498274339453,
+          "sleeve": "GBPUSD|6",
+          "symbol": "GBPUSD",
+          "t_stat": 0.4668468601306169,
+          "total_return_pct": 8.341049999966742,
+          "trades": 563,
+          "vol_annual_pct": 3.220158453580239
+        },
+        {
+          "cagr_pct": 0.9512029982272407,
+          "gross_bps_per_rt": 14.365032640152151,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 6.289151922407554,
+          "open_hour": 12,
+          "sharpe_monthly_basis_annualised": 0.36926220806612325,
+          "sharpe_per_year_gate_basis": 0.33136232578813485,
+          "sleeve": "GBPUSD|12",
+          "symbol": "GBPUSD",
+          "t_stat": 1.8854351170741586,
+          "total_return_pct": 30.147764285642676,
+          "trades": 541,
+          "vol_annual_pct": 2.659968990967144
+        },
+        {
+          "cagr_pct": 0.23764260825271943,
+          "gross_bps_per_rt": 4.2147634981356035,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 9.96524563379243,
+          "open_hour": 16,
+          "sharpe_monthly_basis_annualised": 0.11746545566144032,
+          "sharpe_per_year_gate_basis": 0.12273712136340753,
+          "sleeve": "GBPUSD|16",
+          "symbol": "GBPUSD",
+          "t_stat": 0.530270896460217,
+          "total_return_pct": 6.829657142828127,
+          "trades": 497,
+          "vol_annual_pct": 2.2320247451259587
+        },
+        {
+          "cagr_pct": -0.38525957371929875,
+          "gross_bps_per_rt": -9.261253069101269,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 14.042015234893467,
+          "open_hour": 20,
+          "sharpe_monthly_basis_annualised": -0.17201937134009687,
+          "sharpe_per_year_gate_basis": -0.24423606617752575,
+          "sleeve": "GBPUSD|20",
+          "symbol": "GBPUSD",
+          "t_stat": -0.9349642223481581,
+          "total_return_pct": -10.186749999990552,
+          "trades": 338,
+          "vol_annual_pct": 2.1142775300331014
+        },
+        {
+          "cagr_pct": 3.9212590817366832,
+          "gross_bps_per_rt": 11.476450009892865,
+          "is_selected_book_hour": true,
+          "max_drawdown_pct_monthly_path": 6.518893563157402,
+          "open_hour": 8,
+          "sharpe_monthly_basis_annualised": 0.725527716053172,
+          "sharpe_per_year_gate_basis": 0.5845784008967538,
+          "sleeve": "USDCHF|8",
+          "symbol": "USDCHF",
+          "t_stat": 3.7187349434456745,
+          "total_return_pct": 191.7018142855789,
+          "trades": 1731,
+          "vol_annual_pct": 5.514234431650569
+        },
+        {
+          "cagr_pct": 1.636542684367659,
+          "gross_bps_per_rt": 5.085528136847282,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 20.11044191876029,
+          "open_hour": 0,
+          "sharpe_monthly_basis_annualised": 0.3200553439784826,
+          "sharpe_per_year_gate_basis": 0.2910785609488271,
+          "sleeve": "USDCHF|0",
+          "symbol": "USDCHF",
+          "t_stat": 1.471354330890644,
+          "total_return_pct": 57.116485714142364,
+          "trades": 1284,
+          "vol_annual_pct": 5.56147375890778
+        },
+        {
+          "cagr_pct": 2.505531244535053,
+          "gross_bps_per_rt": 5.3137621941704944,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 26.031230386047287,
+          "open_hour": 4,
+          "sharpe_monthly_basis_annualised": 0.3881644000189028,
+          "sharpe_per_year_gate_basis": 0.3178089853135702,
+          "sleeve": "USDCHF|4",
+          "symbol": "USDCHF",
+          "t_stat": 1.7854876081776887,
+          "total_return_pct": 99.12839999986996,
+          "trades": 1934,
+          "vol_annual_pct": 7.009219555454547
+        },
+        {
+          "cagr_pct": 2.393722670255949,
+          "gross_bps_per_rt": 5.070958444867782,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 22.26959337703348,
+          "open_hour": 6,
+          "sharpe_monthly_basis_annualised": 0.36691777569078576,
+          "sharpe_per_year_gate_basis": 0.32561125198992913,
+          "sleeve": "USDCHF|6",
+          "symbol": "USDCHF",
+          "t_stat": 1.6784148230354559,
+          "total_return_pct": 93.17062857128164,
+          "trades": 1910,
+          "vol_annual_pct": 7.1431902694588265
+        },
+        {
+          "cagr_pct": 1.3892271675360002,
+          "gross_bps_per_rt": 2.657537779711512,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 33.605193751260266,
+          "open_hour": 12,
+          "sharpe_monthly_basis_annualised": 0.20844899308548234,
+          "sharpe_per_year_gate_basis": 0.20136571516954768,
+          "sleeve": "USDCHF|12",
+          "symbol": "USDCHF",
+          "t_stat": 0.93098742991951,
+          "total_return_pct": 46.81557142845916,
+          "trades": 1801,
+          "vol_annual_pct": 8.21162524608916
+        },
+        {
+          "cagr_pct": 2.5149822598565574,
+          "gross_bps_per_rt": 7.784295117061872,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 15.39244963500238,
+          "open_hour": 16,
+          "sharpe_monthly_basis_annualised": 0.44483485522582833,
+          "sharpe_per_year_gate_basis": 0.45981344031192883,
+          "sleeve": "USDCHF|16",
+          "symbol": "USDCHF",
+          "t_stat": 2.132368919080667,
+          "total_return_pct": 99.64004285702133,
+          "trades": 1313,
+          "vol_annual_pct": 5.978937116144429
+        },
+        {
+          "cagr_pct": -1.0183180389364388,
+          "gross_bps_per_rt": -4.305035758883657,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 48.15843300643819,
+          "open_hour": 20,
+          "sharpe_monthly_basis_annualised": -0.10843460935598671,
+          "sharpe_per_year_gate_basis": -0.10119991269077158,
+          "sleeve": "USDCHF|20",
+          "symbol": "USDCHF",
+          "t_stat": -0.8971242187257888,
+          "total_return_pct": -24.789914285764226,
+          "trades": 593,
+          "vol_annual_pct": 7.148375483877054
+        }
+      ],
+      "variance_reduction_check": {
+        "mean_sleeve_vol_annual_pct": 4.0138572126082215,
+        "note": "a portfolio vol below the mean sleeve vol is the variance reduction; the portfolio vol is computed from the blended monthly series, not assumed",
+        "portfolio_vol_annual_pct": 1.9008936922437638,
+        "vol_ratio_portfolio_over_mean_sleeve": 0.4735827887132425
+      }
+    },
+    "sensitivity_net_compound": {
+      "cells": {
+        "EURUSD|0": {
+          "gross_bps_per_rt": 3.131407150631804,
+          "t_stat": 0.4108952480302193,
+          "trades": 429,
+          "win_rate": 0.5128205128205128
+        },
+        "EURUSD|12": {
+          "gross_bps_per_rt": 14.081604284624923,
+          "t_stat": 1.9481962913685544,
+          "trades": 553,
+          "win_rate": 0.5027124773960217
+        },
+        "EURUSD|16": {
+          "gross_bps_per_rt": 4.906922015443106,
+          "t_stat": 0.6215517854388372,
+          "trades": 515,
+          "win_rate": 0.49320388349514566
+        },
+        "EURUSD|20": {
+          "gross_bps_per_rt": -9.246327737275625,
+          "t_stat": -0.9921205457711768,
+          "trades": 335,
+          "win_rate": 0.47761194029850745
+        },
+        "EURUSD|4": {
+          "gross_bps_per_rt": -2.1576625901346644,
+          "t_stat": -0.303395491467325,
+          "trades": 577,
+          "win_rate": 0.47660311958405543
+        },
+        "EURUSD|6": {
+          "gross_bps_per_rt": 27.136410098837732,
+          "t_stat": 3.6098937443799963,
+          "trades": 562,
+          "win_rate": 0.5480427046263345
+        },
+        "EURUSD|8": {
+          "gross_bps_per_rt": 19.877127970468358,
+          "t_stat": 2.7164041811735404,
+          "trades": 558,
+          "win_rate": 0.543010752688172
+        },
+        "GBPUSD|0": {
+          "gross_bps_per_rt": 1.057566667515246,
+          "t_stat": 0.12589871098782204,
+          "trades": 415,
+          "win_rate": 0.4867469879518072
+        },
+        "GBPUSD|12": {
+          "gross_bps_per_rt": 12.32062178610526,
+          "t_stat": 1.6352670140745402,
+          "trades": 540,
+          "win_rate": 0.5148148148148148
+        },
+        "GBPUSD|16": {
+          "gross_bps_per_rt": 3.0595509357763335,
+          "t_stat": 0.38172749949475443,
+          "trades": 497,
+          "win_rate": 0.5010060362173038
+        },
+        "GBPUSD|20": {
+          "gross_bps_per_rt": -10.719496246639736,
+          "t_stat": -1.0860142509834132,
+          "trades": 338,
+          "win_rate": 0.46449704142011833
+        },
+        "GBPUSD|4": {
+          "gross_bps_per_rt": 4.494647732601176,
+          "t_stat": 0.6129831030710989,
+          "trades": 567,
+          "win_rate": 0.49029982363315694
+        },
+        "GBPUSD|6": {
+          "gross_bps_per_rt": 2.687841059184248,
+          "t_stat": 0.3593060279660348,
+          "trades": 563,
+          "win_rate": 0.49023090586145646
+        },
+        "GBPUSD|8": {
+          "gross_bps_per_rt": 14.76540698339029,
+          "t_stat": 1.8781456404294175,
+          "trades": 543,
+          "win_rate": 0.49355432780847147
+        },
+        "USDCHF|0": {
+          "gross_bps_per_rt": 3.6648099740902023,
+          "t_stat": 1.094348790400347,
+          "trades": 1284,
+          "win_rate": 0.14953271028037382
+        },
+        "USDCHF|12": {
+          "gross_bps_per_rt": 1.7631508069583093,
+          "t_stat": 0.649605766416813,
+          "trades": 1801,
+          "win_rate": 0.14325374791782344
+        },
+        "USDCHF|16": {
+          "gross_bps_per_rt": 5.498322852184298,
+          "t_stat": 1.6581833760860052,
+          "trades": 1313,
+          "win_rate": 0.16755521706016754
+        },
+        "USDCHF|20": {
+          "gross_bps_per_rt": -6.1295750077480715,
+          "t_stat": -1.2131323523640702,
+          "trades": 593,
+          "win_rate": 0.13322091062394603
+        },
+        "USDCHF|4": {
+          "gross_bps_per_rt": 3.5413870640990663,
+          "t_stat": 1.2284651981695853,
+          "trades": 1934,
+          "win_rate": 0.15046535677352638
+        },
+        "USDCHF|6": {
+          "gross_bps_per_rt": 3.1602504315702533,
+          "t_stat": 1.0891957185275243,
+          "trades": 1910,
+          "win_rate": 0.14607329842931938
+        },
+        "USDCHF|8": {
+          "gross_bps_per_rt": 8.753577323587052,
+          "t_stat": 3.3689521433978276,
+          "trades": 1731,
+          "win_rate": 0.1727325245522819
+        }
+      },
+      "concurrency": {
+        "basis": "share of H1 hours in which BOTH hour-sleeves of the same instrument hold a position, over the hours either holds one",
+        "max_both_open_share_of_union_pct": 97.97478941394348,
+        "median_both_open_share_of_union_pct": 67.93317165184587,
+        "min_both_open_share_of_union_pct": 25.36394642708593,
+        "pairs_measured": 63
+      },
+      "correlation": {
+        "basis": "Pearson on the monthly realised return series over the aligned calendar",
+        "max_pairwise_corr_between_open_hours": 0.8088788337473127,
+        "median_pairwise_corr_all_sleeves": 0.09343849595832002,
+        "median_pairwise_corr_between_open_hours_common_months": 0.21027459215924482,
+        "median_pairwise_corr_between_open_hours_same_instrument": 0.19788767460655068,
+        "min_pairwise_corr_between_open_hours": -0.032219385202655305,
+        "n_all_sleeve_pairs": 210,
+        "n_same_instrument_pairs": 63,
+        "pairs": [
+          {
+            "common_months": 240,
+            "corr_common_months": 0.17039619010997528,
+            "corr_monthly": 0.1551377533923678,
+            "pair": "EURUSD 06 vs 00"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.31382124218407015,
+            "corr_monthly": 0.31382124218407015,
+            "pair": "EURUSD 06 vs 04"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.4353321604096151,
+            "corr_monthly": 0.4353321604096151,
+            "pair": "EURUSD 06 vs 08"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.2050775269299031,
+            "corr_monthly": 0.2050775269299031,
+            "pair": "EURUSD 06 vs 12"
+          },
+          {
+            "common_months": 333,
+            "corr_common_months": 0.11580200180458829,
+            "corr_monthly": 0.11574284988608115,
+            "pair": "EURUSD 06 vs 16"
+          },
+          {
+            "common_months": 272,
+            "corr_common_months": -0.015067419017458714,
+            "corr_monthly": -0.014944083743878832,
+            "pair": "EURUSD 06 vs 20"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.2587374243488155,
+            "corr_monthly": 0.23484139888039657,
+            "pair": "EURUSD 00 vs 04"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.21497715733960002,
+            "corr_monthly": 0.1988935547969915,
+            "pair": "EURUSD 00 vs 08"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.1483260073811685,
+            "corr_monthly": 0.13140356325266767,
+            "pair": "EURUSD 00 vs 12"
+          },
+          {
+            "common_months": 239,
+            "corr_common_months": -0.003195765935078653,
+            "corr_monthly": -0.0026740672223407665,
+            "pair": "EURUSD 00 vs 16"
+          },
+          {
+            "common_months": 194,
+            "corr_common_months": -0.04163893649402234,
+            "corr_monthly": -0.032219385202655305,
+            "pair": "EURUSD 00 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.3156290373253349,
+            "corr_monthly": 0.3156290373253349,
+            "pair": "EURUSD 04 vs 08"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.06773480429876036,
+            "corr_monthly": 0.06773480429876036,
+            "pair": "EURUSD 04 vs 12"
+          },
+          {
+            "common_months": 333,
+            "corr_common_months": 0.03444119690497317,
+            "corr_monthly": 0.0345001953948689,
+            "pair": "EURUSD 04 vs 16"
+          },
+          {
+            "common_months": 272,
+            "corr_common_months": 0.02369347377573356,
+            "corr_monthly": 0.020665510508679437,
+            "pair": "EURUSD 04 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.20735176105071954,
+            "corr_monthly": 0.20735176105071954,
+            "pair": "EURUSD 08 vs 12"
+          },
+          {
+            "common_months": 333,
+            "corr_common_months": 0.07898411920576255,
+            "corr_monthly": 0.07897439738081678,
+            "pair": "EURUSD 08 vs 16"
+          },
+          {
+            "common_months": 272,
+            "corr_common_months": -0.031097771084763717,
+            "corr_monthly": -0.028848951953179394,
+            "pair": "EURUSD 08 vs 20"
+          },
+          {
+            "common_months": 333,
+            "corr_common_months": 0.16684096844151286,
+            "corr_monthly": 0.16671985508556758,
+            "pair": "EURUSD 12 vs 16"
+          },
+          {
+            "common_months": 272,
+            "corr_common_months": 0.0606639322052849,
+            "corr_monthly": 0.05464129054154665,
+            "pair": "EURUSD 12 vs 20"
+          },
+          {
+            "common_months": 271,
+            "corr_common_months": 0.11726290659577561,
+            "corr_monthly": 0.11092644166766462,
+            "pair": "EURUSD 16 vs 20"
+          },
+          {
+            "common_months": 235,
+            "corr_common_months": 0.1961649442271323,
+            "corr_monthly": 0.17588250084104443,
+            "pair": "GBPUSD 08 vs 00"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.38245975390222736,
+            "corr_monthly": 0.3821398960536179,
+            "pair": "GBPUSD 08 vs 04"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.48510341575928795,
+            "corr_monthly": 0.4847724112756922,
+            "pair": "GBPUSD 08 vs 06"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.3750434461309678,
+            "corr_monthly": 0.37511711901860945,
+            "pair": "GBPUSD 08 vs 12"
+          },
+          {
+            "common_months": 329,
+            "corr_common_months": 0.10882022724240525,
+            "corr_monthly": 0.1072480288909469,
+            "pair": "GBPUSD 08 vs 16"
+          },
+          {
+            "common_months": 267,
+            "corr_common_months": 0.13758187134964311,
+            "corr_monthly": 0.12448584853975324,
+            "pair": "GBPUSD 08 vs 20"
+          },
+          {
+            "common_months": 236,
+            "corr_common_months": 0.31833247782045965,
+            "corr_monthly": 0.288056021582238,
+            "pair": "GBPUSD 00 vs 04"
+          },
+          {
+            "common_months": 236,
+            "corr_common_months": 0.3683106232117773,
+            "corr_monthly": 0.3342148294354641,
+            "pair": "GBPUSD 00 vs 06"
+          },
+          {
+            "common_months": 235,
+            "corr_common_months": 0.26941907987667896,
+            "corr_monthly": 0.23318829593355336,
+            "pair": "GBPUSD 00 vs 12"
+          },
+          {
+            "common_months": 235,
+            "corr_common_months": 0.081033472542371,
+            "corr_monthly": 0.07144222842188487,
+            "pair": "GBPUSD 00 vs 16"
+          },
+          {
+            "common_months": 191,
+            "corr_common_months": 0.11661599606205887,
+            "corr_monthly": 0.09135098377714472,
+            "pair": "GBPUSD 00 vs 20"
+          },
+          {
+            "common_months": 331,
+            "corr_common_months": 0.5118695815011592,
+            "corr_monthly": 0.5118733132168284,
+            "pair": "GBPUSD 04 vs 06"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.19496732614954904,
+            "corr_monthly": 0.19496691394666496,
+            "pair": "GBPUSD 04 vs 12"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.06506052499857241,
+            "corr_monthly": 0.06505444818360402,
+            "pair": "GBPUSD 04 vs 16"
+          },
+          {
+            "common_months": 268,
+            "corr_common_months": 0.058636317512581665,
+            "corr_monthly": 0.054254351753979566,
+            "pair": "GBPUSD 04 vs 20"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.225599438995535,
+            "corr_monthly": 0.22559391902199508,
+            "pair": "GBPUSD 06 vs 12"
+          },
+          {
+            "common_months": 330,
+            "corr_common_months": 0.09455095992548469,
+            "corr_monthly": 0.09453525968495181,
+            "pair": "GBPUSD 06 vs 16"
+          },
+          {
+            "common_months": 268,
+            "corr_common_months": 0.1360961652502975,
+            "corr_monthly": 0.12393849409626399,
+            "pair": "GBPUSD 06 vs 20"
+          },
+          {
+            "common_months": 329,
+            "corr_common_months": 0.14546337738371476,
+            "corr_monthly": 0.1436291735274109,
+            "pair": "GBPUSD 12 vs 16"
+          },
+          {
+            "common_months": 267,
+            "corr_common_months": 0.21202291537823872,
+            "corr_monthly": 0.19788767460655068,
+            "pair": "GBPUSD 12 vs 20"
+          },
+          {
+            "common_months": 267,
+            "corr_common_months": 0.24148646998892306,
+            "corr_monthly": 0.22095404570372656,
+            "pair": "GBPUSD 16 vs 20"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.5615127061619587,
+            "corr_monthly": 0.3872782828132254,
+            "pair": "USDCHF 08 vs 00"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.712354826088413,
+            "corr_monthly": 0.712354826088413,
+            "pair": "USDCHF 08 vs 04"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.6685030170361189,
+            "corr_monthly": 0.6685030170361189,
+            "pair": "USDCHF 08 vs 06"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.6695953259601042,
+            "corr_monthly": 0.6695953259601042,
+            "pair": "USDCHF 08 vs 12"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.43651218723665985,
+            "corr_monthly": 0.43651218723665985,
+            "pair": "USDCHF 08 vs 16"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.19350147472725213,
+            "corr_monthly": 0.1815463717976953,
+            "pair": "USDCHF 08 vs 20"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.6734443579906628,
+            "corr_monthly": 0.508824192116094,
+            "pair": "USDCHF 00 vs 04"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.6196260585964095,
+            "corr_monthly": 0.4517679477950239,
+            "pair": "USDCHF 00 vs 06"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.45010166640495397,
+            "corr_monthly": 0.3027414534126708,
+            "pair": "USDCHF 00 vs 12"
+          },
+          {
+            "common_months": 240,
+            "corr_common_months": 0.22553839011902427,
+            "corr_monthly": 0.144519685550133,
+            "pair": "USDCHF 00 vs 16"
+          },
+          {
+            "common_months": 209,
+            "corr_common_months": 0.1262196157484794,
+            "corr_monthly": 0.07911931742090449,
+            "pair": "USDCHF 00 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.8088788337473127,
+            "corr_monthly": 0.8088788337473127,
+            "pair": "USDCHF 04 vs 06"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.5613287909148521,
+            "corr_monthly": 0.5613287909148521,
+            "pair": "USDCHF 04 vs 12"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.46048502002838665,
+            "corr_monthly": 0.46048502002838665,
+            "pair": "USDCHF 04 vs 16"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.18868321394804607,
+            "corr_monthly": 0.15995194807960347,
+            "pair": "USDCHF 04 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.5052270630223717,
+            "corr_monthly": 0.5052270630223717,
+            "pair": "USDCHF 06 vs 12"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.4565088545498928,
+            "corr_monthly": 0.4565088545498928,
+            "pair": "USDCHF 06 vs 16"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.21027459215924482,
+            "corr_monthly": 0.17547610007196368,
+            "pair": "USDCHF 06 vs 20"
+          },
+          {
+            "common_months": 334,
+            "corr_common_months": 0.5033537265100451,
+            "corr_monthly": 0.5033537265100451,
+            "pair": "USDCHF 12 vs 16"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.20687461417126746,
+            "corr_monthly": 0.18907043800138226,
+            "pair": "USDCHF 12 vs 20"
+          },
+          {
+            "common_months": 291,
+            "corr_common_months": 0.25516442942803536,
+            "corr_monthly": 0.2418877389793547,
+            "pair": "USDCHF 16 vs 20"
+          }
+        ]
+      },
+      "diversification_accounting": {
+        "mean_sleeve_sharpe_per_year": 0.21651973342250785,
+        "median_sleeve_sharpe_per_year": 0.1609501697312255,
+        "portfolio_over_mean_sleeve_sharpe": 2.6995450383777206,
+        "portfolio_sharpe_per_year": 0.5845047720715978,
+        "reading": "the portfolio Sharpe against the MEAN sleeve Sharpe is the variance reduction working (a blend beats its average member when correlation is below 1); the portfolio Sharpe against the SELECTED book is what the frozen configuration loses by trading every declared hour instead of the hours R17 chose. Both are reported because they point in opposite directions here and only the pair explains the result.",
+        "selected_book_sharpe_per_year": 1.043801684415879
+      },
+      "session_portfolio": {
+        "cagr_pct": 1.2569878338527296,
+        "calmar_cagr_over_trade_path_dd": 0.22424748001832273,
+        "max_drawdown_pct_monthly_path": 4.158794778927389,
+        "months": 334,
+        "share_months_positive": 0.5479041916167665,
+        "sharpe_monthly_basis_annualised": 0.5349169575941538,
+        "sharpe_per_year_gate_basis": 0.5845047720715978,
+        "sleeves": 21,
+        "total_return_pct": 41.578055654746926,
+        "trade_path_detail": {
+          "construction": "per-sleeve P&L scaled by its weight and merged by exit time; buy and hold of the sleeves, no rebalancing between them",
+          "final_equity": 15391.160065511305,
+          "longest_underwater_days": 20.916666666666668,
+          "marks": 10847,
+          "max_drawdown_pct": 5.605359907500517
+        },
+        "trade_path_max_drawdown_pct": 5.605359907500517,
+        "vol_annual_pct": 2.3893675959519007,
+        "worst_month_pct": -3.21663205167438,
+        "years": 28
+      },
+      "sharpe_delta_monthly_basis": -0.4215842028625303,
+      "sharpe_delta_per_year_gate_basis": -0.45929691234428127,
+      "single_frozen_configuration": {
+        "cagr_pct": 3.3258410211375766,
+        "calmar_cagr_over_trade_path_dd": 0.5363057083542484,
+        "max_drawdown_pct_monthly_path": 3.7314625259292744,
+        "months": 334,
+        "share_months_positive": 0.5718562874251497,
+        "sharpe_monthly_basis_annualised": 0.9565011604566841,
+        "sharpe_per_year_gate_basis": 1.043801684415879,
+        "sleeves": 3,
+        "total_return_pct": 148.58928849829903,
+        "trade_path_detail": {
+          "construction": "per-sleeve P&L scaled by its weight and merged by exit time; buy and hold of the sleeves, no rebalancing between them",
+          "final_equity": 29128.484032099623,
+          "longest_underwater_days": 55.166666666666664,
+          "marks": 2634,
+          "max_drawdown_pct": 6.201390306553933
+        },
+        "trade_path_max_drawdown_pct": 6.201390306553933,
+        "vol_annual_pct": 3.4880905089728813,
+        "worst_month_pct": -2.310529050646885,
+        "years": 28
+      },
+      "sleeve_stats": [
+        {
+          "cagr_pct": 2.310158575236465,
+          "gross_bps_per_rt": 27.136410098837732,
+          "is_selected_book_hour": true,
+          "max_drawdown_pct_monthly_path": 7.8062623810078,
+          "open_hour": 6,
+          "sharpe_monthly_basis_annualised": 0.6825253828281173,
+          "sharpe_per_year_gate_basis": 0.7998275378732213,
+          "sleeve": "EURUSD|6",
+          "symbol": "EURUSD",
+          "t_stat": 3.6098937443799963,
+          "total_return_pct": 88.83047782031264,
+          "trades": 562,
+          "vol_annual_pct": 3.435011888407455
+        },
+        {
+          "cagr_pct": 0.26607508533191826,
+          "gross_bps_per_rt": 3.131407150631804,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 14.804026009876148,
+          "open_hour": 0,
+          "sharpe_monthly_basis_annualised": 0.09810823613484979,
+          "sharpe_per_year_gate_basis": 0.10675946865913528,
+          "sleeve": "EURUSD|0",
+          "symbol": "EURUSD",
+          "t_stat": 0.4108952480302193,
+          "total_return_pct": 7.67628893323562,
+          "trades": 429,
+          "vol_annual_pct": 3.241314272214149
+        },
+        {
+          "cagr_pct": -0.19531924547073753,
+          "gross_bps_per_rt": -2.1576625901346644,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 21.293078658696707,
+          "open_hour": 4,
+          "sharpe_monthly_basis_annualised": -0.04253843489721697,
+          "sharpe_per_year_gate_basis": -0.05079846860598275,
+          "sleeve": "EURUSD|4",
+          "symbol": "EURUSD",
+          "t_stat": -0.303395491467325,
+          "total_return_pct": -5.296290682783877,
+          "trades": 577,
+          "vol_annual_pct": 3.312105111180403
+        },
+        {
+          "cagr_pct": 1.768667599784779,
+          "gross_bps_per_rt": 19.877127970468358,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 9.147917427742847,
+          "open_hour": 8,
+          "sharpe_monthly_basis_annualised": 0.5502765765574851,
+          "sharpe_per_year_gate_basis": 0.5170786294436821,
+          "sleeve": "EURUSD|8",
+          "symbol": "EURUSD",
+          "t_stat": 2.7164041811735404,
+          "total_return_pct": 62.90164334556496,
+          "trades": 558,
+          "vol_annual_pct": 3.2857656245204683
+        },
+        {
+          "cagr_pct": 1.1383684792438897,
+          "gross_bps_per_rt": 14.081604284624923,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 10.053896752305679,
+          "open_hour": 12,
+          "sharpe_monthly_basis_annualised": 0.40812638250983874,
+          "sharpe_per_year_gate_basis": 0.4686272555751354,
+          "sleeve": "EURUSD|12",
+          "symbol": "EURUSD",
+          "t_stat": 1.9481962913685544,
+          "total_return_pct": 37.03360849100821,
+          "trades": 553,
+          "vol_annual_pct": 2.875665688629734
+        },
+        {
+          "cagr_pct": 0.33646619254230625,
+          "gross_bps_per_rt": 4.906922015443106,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 13.53962951427905,
+          "open_hour": 16,
+          "sharpe_monthly_basis_annualised": 0.1337651260606691,
+          "sharpe_per_year_gate_basis": 0.12583907587770948,
+          "sleeve": "EURUSD|16",
+          "symbol": "EURUSD",
+          "t_stat": 0.6215517854388372,
+          "total_return_pct": 9.800243367928797,
+          "trades": 515,
+          "vol_annual_pct": 2.804511206873758
+        },
+        {
+          "cagr_pct": -0.39828571938758106,
+          "gross_bps_per_rt": -9.246327737275625,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 16.59805244474385,
+          "open_hour": 20,
+          "sharpe_monthly_basis_annualised": -0.18002736660095667,
+          "sharpe_per_year_gate_basis": -0.1630310878179555,
+          "sleeve": "EURUSD|20",
+          "symbol": "EURUSD",
+          "t_stat": -0.9921205457711768,
+          "total_return_pct": -10.513064373858716,
+          "trades": 335,
+          "vol_annual_pct": 2.0949344204837015
+        },
+        {
+          "cagr_pct": 1.082062827515351,
+          "gross_bps_per_rt": 14.76540698339029,
+          "is_selected_book_hour": true,
+          "max_drawdown_pct_monthly_path": 7.141734079849238,
+          "open_hour": 8,
+          "sharpe_monthly_basis_annualised": 0.3488890517249048,
+          "sharpe_per_year_gate_basis": 0.4409293778670618,
+          "sleeve": "GBPUSD|8",
+          "symbol": "GBPUSD",
+          "t_stat": 1.8781456404294175,
+          "total_return_pct": 34.926009810999645,
+          "trades": 543,
+          "vol_annual_pct": 3.2351465711390643
+        },
+        {
+          "cagr_pct": 0.08009446539818388,
+          "gross_bps_per_rt": 1.057566667515246,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 16.751324432378624,
+          "open_hour": 0,
+          "sharpe_monthly_basis_annualised": 0.0413691879202245,
+          "sharpe_per_year_gate_basis": 0.047148096913449754,
+          "sleeve": "GBPUSD|0",
+          "symbol": "GBPUSD",
+          "t_stat": 0.12589871098782204,
+          "total_return_pct": 2.253418034528254,
+          "trades": 415,
+          "vol_annual_pct": 3.0640524838925067
+        },
+        {
+          "cagr_pct": 0.3941895012005592,
+          "gross_bps_per_rt": 4.494647732601176,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 11.059040457185375,
+          "open_hour": 4,
+          "sharpe_monthly_basis_annualised": 0.13387860039108018,
+          "sharpe_per_year_gate_basis": 0.14627660221901367,
+          "sleeve": "GBPUSD|4",
+          "symbol": "GBPUSD",
+          "t_stat": 0.6129831030710989,
+          "total_return_pct": 11.572051700586794,
+          "trades": 567,
+          "vol_annual_pct": 3.357626696732135
+        },
+        {
+          "cagr_pct": 0.22571324873448262,
+          "gross_bps_per_rt": 2.687841059184248,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 10.274691578551632,
+          "open_hour": 6,
+          "sharpe_monthly_basis_annualised": 0.08480860347717413,
+          "sharpe_per_year_gate_basis": 0.10123971536046826,
+          "sleeve": "GBPUSD|6",
+          "symbol": "GBPUSD",
+          "t_stat": 0.3593060279660348,
+          "total_return_pct": 6.47635193008973,
+          "trades": 563,
+          "vol_annual_pct": 3.294176996793375
+        },
+        {
+          "cagr_pct": 0.9742992180641341,
+          "gross_bps_per_rt": 12.32062178610526,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 8.064559690226991,
+          "open_hour": 12,
+          "sharpe_monthly_basis_annualised": 0.3337042018171978,
+          "sharpe_per_year_gate_basis": 0.3042074925085749,
+          "sleeve": "GBPUSD|12",
+          "symbol": "GBPUSD",
+          "t_stat": 1.6352670140745402,
+          "total_return_pct": 30.97907811556775,
+          "trades": 540,
+          "vol_annual_pct": 3.044623543892535
+        },
+        {
+          "cagr_pct": 0.1881453769332575,
+          "gross_bps_per_rt": 3.0595509357763335,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 12.475492190475324,
+          "open_hour": 16,
+          "sharpe_monthly_basis_annualised": 0.09002800531027431,
+          "sharpe_per_year_gate_basis": 0.09376416039079148,
+          "sleeve": "GBPUSD|16",
+          "symbol": "GBPUSD",
+          "t_stat": 0.38172749949475443,
+          "total_return_pct": 5.371069387286775,
+          "trades": 497,
+          "vol_annual_pct": 2.408884663159293
+        },
+        {
+          "cagr_pct": -0.43496587504574524,
+          "gross_bps_per_rt": -10.719496246639736,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 14.898964467763864,
+          "open_hour": 20,
+          "sharpe_monthly_basis_annualised": -0.20131674379153297,
+          "sharpe_per_year_gate_basis": -0.2750110572853581,
+          "sleeve": "GBPUSD|20",
+          "symbol": "GBPUSD",
+          "t_stat": -1.0860142509834132,
+          "total_return_pct": -11.425799780922253,
+          "trades": 338,
+          "vol_annual_pct": 2.059976633379428
+        },
+        {
+          "cagr_pct": 6.316981552496381,
+          "gross_bps_per_rt": 8.753577323587052,
+          "is_selected_book_hour": true,
+          "max_drawdown_pct_monthly_path": 11.552710065734285,
+          "open_hour": 8,
+          "sharpe_monthly_basis_annualised": 0.7266301856770078,
+          "sharpe_per_year_gate_basis": 0.6831099118186691,
+          "sleeve": "USDCHF|8",
+          "symbol": "USDCHF",
+          "t_stat": 3.3689521433978276,
+          "total_return_pct": 450.0980333316768,
+          "trades": 1731,
+          "vol_annual_pct": 8.994806387229495
+        },
+        {
+          "cagr_pct": 1.5999564257300536,
+          "gross_bps_per_rt": 3.6648099740902023,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 28.245767598466532,
+          "open_hour": 0,
+          "sharpe_monthly_basis_annualised": 0.25940404899776404,
+          "sharpe_per_year_gate_basis": 0.23459103700898457,
+          "sleeve": "USDCHF|0",
+          "symbol": "USDCHF",
+          "t_stat": 1.094348790400347,
+          "total_return_pct": 55.54988234954155,
+          "trades": 1284,
+          "vol_annual_pct": 7.124785075692001
+        },
+        {
+          "cagr_pct": 2.7809972795623583,
+          "gross_bps_per_rt": 3.5413870640990663,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 34.93758412818323,
+          "open_hour": 4,
+          "sharpe_monthly_basis_annualised": 0.32010533343121034,
+          "sharpe_per_year_gate_basis": 0.28271631999391605,
+          "sleeve": "USDCHF|4",
+          "symbol": "USDCHF",
+          "t_stat": 1.2284651981695853,
+          "total_return_pct": 114.57231829837453,
+          "trades": 1934,
+          "vol_annual_pct": 10.235474399142468
+        },
+        {
+          "cagr_pct": 2.5312506370883447,
+          "gross_bps_per_rt": 3.1602504315702533,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 30.51368638855013,
+          "open_hour": 6,
+          "sharpe_monthly_basis_annualised": 0.2967925839831898,
+          "sharpe_per_year_gate_basis": 0.2767234547946517,
+          "sleeve": "USDCHF|6",
+          "symbol": "USDCHF",
+          "t_stat": 1.0891957185275243,
+          "total_return_pct": 100.5237222260348,
+          "trades": 1910,
+          "vol_annual_pct": 10.220059311620894
+        },
+        {
+          "cagr_pct": 1.0428339154597621,
+          "gross_bps_per_rt": 1.7631508069583093,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 34.51586655644678,
+          "open_hour": 12,
+          "sharpe_monthly_basis_annualised": 0.16229604405141432,
+          "sharpe_per_year_gate_basis": 0.1609501697312255,
+          "sleeve": "USDCHF|12",
+          "symbol": "USDCHF",
+          "t_stat": 0.649605766416813,
+          "total_return_pct": 33.47612526474695,
+          "trades": 1801,
+          "vol_annual_pct": 8.677019064154166
+        },
+        {
+          "cagr_pct": 3.0748393516961015,
+          "gross_bps_per_rt": 5.498322852184298,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 28.06343008865437,
+          "open_hour": 16,
+          "sharpe_monthly_basis_annualised": 0.4140003062470318,
+          "sharpe_per_year_gate_basis": 0.4247410082179574,
+          "sleeve": "USDCHF|16",
+          "symbol": "USDCHF",
+          "t_stat": 1.6581833760860052,
+          "total_return_pct": 132.3178360203373,
+          "trades": 1313,
+          "vol_annual_pct": 8.095084318480323
+        },
+        {
+          "cagr_pct": -1.0272880844368615,
+          "gross_bps_per_rt": -6.1295750077480715,
+          "is_selected_book_hour": false,
+          "max_drawdown_pct_monthly_path": 38.95895475236453,
+          "open_hour": 20,
+          "sharpe_monthly_basis_annualised": -0.18871812292650642,
+          "sharpe_per_year_gate_basis": -0.1787742986716862,
+          "sleeve": "USDCHF|20",
+          "symbol": "USDCHF",
+          "t_stat": -1.2131323523640702,
+          "total_return_pct": -24.97938983286867,
+          "trades": 593,
+          "vol_annual_pct": 4.858150708564549
+        }
+      ],
+      "variance_reduction_check": {
+        "mean_sleeve_vol_annual_pct": 4.748532146008662,
+        "note": "a portfolio vol below the mean sleeve vol is the variance reduction; the portfolio vol is computed from the blended monthly series, not assumed",
+        "portfolio_vol_annual_pct": 2.3893675959519007,
+        "vol_ratio_portfolio_over_mean_sleeve": 0.5031802507560706
+      }
+    }
+  },
+  "return_convention": "monthly realised return = P&L of trades exiting that month / equity at month start; a month with no exit is a measured 0.0 (R29's convention)",
+  "sharpe_bases": {
+    "sharpe_monthly_basis_annualised": "mean/sd of MONTHLY returns x sqrt(12)",
+    "sharpe_per_year_gate_basis": "mean/sd of CALENDAR-YEAR returns compounded from the same monthly series -- the basis R29's 1.298/1.438 bar and its 0.884 reading are expressed on",
+    "which_the_verdict_reads": "the per-year basis, because that is the gate's basis; the monthly basis is reported alongside it"
+  },
+  "trial_accounting": {
+    "cells_coinciding_with_R17_best_cells": 3,
+    "effect_on_family_trial_count": "the open-hour axis at {6,8} was ALREADY searched in R17, so these hours are not a virgin axis; the 15 cells at the 5 hours outside R17's grid are new declared trials. Counted honestly the family grows (4,785 -> 4,803 raw) and the deflation bar can only get harder. The one thing this test cannot claim is a LOWER n_trials: a portfolio of already-searched hours is not a new hypothesis, it is more cells from the same search.",
+    "engines_run": 2,
+    "hours_declared": 7,
+    "instruments": 3,
+    "new_cells_beyond_R17s_declared_grid": 15,
+    "selection_caveat": "equal-weighting ALL declared hours avoids picking a winner among them, but the open-hour axis was already searched in R17 (which chose open_hour per instrument from {6,8}), so the shipped hours are in-sample with respect to that axis and this test does not undo that search. The hours outside {6,8} are being measured here for the first time.",
+    "trials_in_this_test": 21
+  },
+  "unit": "R49",
+  "verdict": "trading the same rule from all 21 declared session open hours at equal weight LOWERS the per-year Sharpe from 0.96 to 0.59 (-0.37), with annual vol 2.34% -> 1.90%, trade-path drawdown 3.40% -> 4.06% and Calmar 0.67 -> 0.25 -- and it does NOT reach the 1.298-1.438 the gate requires, so this route to a higher Sharpe fails at this construction; the median correlation between the open-hour sleeves is only 0.20 (range -0.04 to 0.81), so the sleeves ARE partly independent and the variance reduction is real, not illusory; the variance reduction is measurable in the narrow sense -- the blend earns 0.59 against a mean sleeve of 0.24 (2.52x) -- but the average declared hour carries far less edge than the hours R17 selected, which is what puts the blend below the frozen book rather than above it",
+  "verdict_detail": {
+    "delta": -0.3691428149616387,
+    "gate_measured_reading": 0.8835492522436691,
+    "gate_requires_per_year_sharpe": 1.2979207029273696,
+    "gate_upper": 1.437992644109876,
+    "material_threshold_declared": 0.1,
+    "mean_sleeve_sharpe_per_year": 0.23540449173516015,
+    "median_inter_sleeve_correlation": 0.20093632240714554,
+    "portfolio_cagr_pct": 1.034084394593493,
+    "portfolio_calmar": 0.2547751864782382,
+    "portfolio_over_mean_sleeve_sharpe": 2.5155311522415555,
+    "portfolio_per_year_sharpe": 0.5921673323373852,
+    "portfolio_reaches_gate": false,
+    "portfolio_trade_path_max_drawdown_pct": 4.058811255867023,
+    "portfolio_vol_annual_pct": 1.9008936922437638,
+    "sharpe_rise_material": false,
+    "sharpe_rose": false,
+    "single_cagr_pct": 2.2747185036858575,
+    "single_calmar": 0.6699416755124578,
+    "single_per_year_sharpe": 0.9613101472990239,
+    "single_trade_path_max_drawdown_pct": 3.395397818691992,
+    "single_vol_annual_pct": 2.336645556287967
+  },
+  "verdict_net_of_cost": "net of 0.178 bps per round trip with equity feedback the same reading holds: single 1.04 -> portfolio 0.58 per-year Sharpe, drawdown 6.20% -> 5.61%",
+  "wave": "WAVE_PARAMS"
+}

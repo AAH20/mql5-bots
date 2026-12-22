@@ -1,0 +1,136 @@
+{
+  "id": "A2",
+  "kind": "system",
+  "wave": "WAVE_SYSTEM",
+  "track": "Track 1 - the algorithmic trading system (System A)",
+  "unit": "A2",
+  "title": "The operator console: the four panels (Panel_Core, Panel_Journal, Panel_News, Panel_Risk) integrated as the system's READ-ONLY interface to a human",
+  "status": "complete",
+  "owns": [
+    "src/mql5bots/system/console.py",
+    "docs/SYSTEM_A_CONSOLE.md",
+    "tests/test_system_a_console.py",
+    "out/wave_system/A2.json"
+  ],
+  "what_was_built": {
+    "statement": "The console layer that integrates the fleet's four on-chart panels into ONE operator interface. It names the four panels, states exactly what each one puts in front of the operator, states exactly what the operator CANNOT do, and asserts the read-only boundary over the source of all four panels AND of the console itself.",
+    "module": "src/mql5bots/system/console.py",
+    "module_contents": {
+      "PANELS": "the four-panel registry: name, source path, role (shell|tab), category, what the operator sees, and what the panel cannot do",
+      "WHAT_THE_OPERATOR_CANNOT_DO": "the read-only boundary, stated as a deliverable",
+      "order_path_hits": "comment/string-aware predicate: an order-path token USED as code is a hit; a token merely NAMED (in a comment, or in the console's own ORDER_PATH list) is not",
+      "read_only_violations / console_is_read_only": "the invariant over the four panels and the console",
+      "loss_cell": "the shared NOT MEASURED / LOSS renderer, matching the panels' own contract",
+      "render_risk_panel / render_journal_panel / render_news_status": "the panel read-outs, rendered through the panels' own Python mirrors (panel.risk_view, panel.journal_view) and the shared fixed-width renderer (panel.render)",
+      "render_tabs / render_console / read_only_report": "the console view"
+    },
+    "components_reused_not_rebuilt": {
+      "fixed_width_renderer": "mql5bots.panel.render.render_panel / render_table / NOT_MEASURED",
+      "risk_reference_model": "mql5bots.panel.risk_view.risk_rows / format_rows (the four account rows; the two money rows are the MQL5 panel's own and are supplied by the caller)",
+      "journal_reference_model": "mql5bots.panel.journal_view.journal_stats_extended / JOURNAL_PAGES / render_journal_pages_md"
+    }
+  },
+  "what_the_operator_sees": {
+    "Panel_Core": {
+      "role": "the shell",
+      "shows": ["bordered panel", "title", "tab buttons", "status"]
+    },
+    "Panel_Journal": {
+      "role": "tab",
+      "shows": ["Performance", "Distribution", "Streaks and drawdown", "Timing"],
+      "note": "four pages of eight rows each, over the account's own closed deals (HistorySelect -> HistoryDealGetDouble)"
+    },
+    "Panel_News": {
+      "role": "tab",
+      "shows": ["status (BLOCKED | CLEAR | NOT MEASURED)", "detail", "window", "blackout lifts in N min", "blackout events: N", "blocked currencies", "book", "calendar changes since poll: N"]
+    },
+    "Panel_Risk": {
+      "role": "tab",
+      "shows": ["Risk amount", "Position size", "Exposure", "Margin estimate", "Money at stop", "Unrealised P/L"],
+      "note": "Unrealised P/L and Money at stop are rendered through the shared loss renderer: a negative is named LOSS, an uncomputable value is the literal NOT MEASURED"
+    },
+    "the_two_rows_that_are_the_point": "Unrealised P/L (the live result, named LOSS when it is one) and Money at stop (the currency result if every open position's own stop is hit; all-or-nothing, so a stop-less leg voids the WHOLE row rather than reporting a partial sum as the total)"
+  },
+  "what_the_operator_cannot_do": [
+    "place an order from any panel - no panel has an order path",
+    "size a position on the account - the Risk panel's Position size row is an arithmetic read-out of the user's own input, not a pending order",
+    "hold or widen a risk budget - the panels hold none; the risk caps live in the trading EAs, never in a panel",
+    "close, modify or delete a position - the panels have no order path at all",
+    "trade a news event - the News panel BLOCKS around it; the veto is shown as a value, never sent as a position",
+    "change any value the account holds - the panels render the account's state; they do not control it"
+  ],
+  "read_only_invariant": {
+    "statement": "The console places no order, sizes nothing on the account, and holds no risk budget. It has no order path, and no order path may be added to it or to any panel it integrates.",
+    "marker": "INVARIANT: read-only-console (declared in src/mql5bots/system/console.py)",
+    "method": "order_path_hits() blanks comment and string-literal bodies (offsets preserved) before scanning, so a token that is only NAMED is not a hit. The four panel sources and the console source are each scanned.",
+    "measured_result": {
+      "panel_order_path_violations": {},
+      "console_order_path_violations": [],
+      "console_is_read_only": true,
+      "note": "Panel_News names OrderSend once, in an INVARIANT comment ('every entry passes a gate before OrderSend. This panel sends no orders'). A bare-token scan would false-positive on that comment; the comment-aware predicate correctly reports the panel read-only, and a real call injected into a panel copy IS flagged (test_the_read_only_check_is_not_vacuous)."
+    }
+  },
+  "panel_news_tradeoff": {
+    "stated_not_papered_over": true,
+    "comparator": "News Trade EA ($347, 272 reviews) - the category's proven listing",
+    "comparator_behaviour": "TRADES the news event: it takes a position into the release",
+    "our_behaviour": "BLOCKS around it: Panel_News holds the operator out of the window and shows when the block lifts",
+    "honest_read": "Blocking is the SAFER product (it removes the operator from the window where spread widens and fills slip, and makes no claim about the release's direction) and the HARDER sell (a trader who wants the release is not the buyer; a trader stopped out by one is). The console sells the veto, not a return."
+  },
+  "compile_evidence": {
+    "claim": "all four panels compile 0 errors, 0 warnings",
+    "toolchain": "bash ~/knowledge/mt5-install/compile_mql5.sh <file> (bundled Wine + MetaEditor)",
+    "results": {
+      "Panel_Core": "Result: 0 errors, 0 warnings, 886 ms elapsed, cpu='X64 Regular'",
+      "Panel_Journal": "Result: 0 errors, 0 warnings, 1069 ms elapsed, cpu='X64 Regular'",
+      "Panel_News": "Result: 0 errors, 0 warnings, 1084 ms elapsed, cpu='X64 Regular'",
+      "Panel_Risk": "Result: 0 errors, 0 warnings, 926 ms elapsed, cpu='X64 Regular'"
+    },
+    "note": "Each run also produced its .ex5 (Panel_Core 16K, Panel_Journal 28K, Panel_News 28K, Panel_Risk 20K). The toolchain returns exit 1 even on a clean compile, so the log's Result: line together with the .ex5 on disk is the signal, not the exit code."
+  },
+  "evidence_boundary": {
+    "implemented": "src/mql5bots/system/console.py; docs/SYSTEM_A_CONSOLE.md; tests/test_system_a_console.py",
+    "not_exercised": [
+      "no panel was attached to a chart and no Strategy Tester pass was made",
+      "no live account was traded and no demo account was traded; no order was ever sent",
+      "no screenshot or session capture was produced",
+      "the Panel_News calendar path cannot run in the Strategy Tester (calendar API FORBIDDEN, FUNCTION_NOT_ALLOWED 4014), so that panel runs on a live chart only",
+      "Panel_Risk's two money rows are implemented in the MQL5 source only; the Python mirror does not compute them, so the console renders them from caller-supplied values and never invents them"
+    ],
+    "mt5_build": "6259 (read from the terminal's own log)"
+  },
+  "commands": [
+    {
+      "cmd": "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_{Core,Journal,News,Risk}.mq5",
+      "result": "four compiles, each Result: 0 errors, 0 warnings; four .ex5 produced"
+    },
+    {
+      "cmd": "/usr/bin/python3 -m pytest tests/test_system_a_console.py -ra",
+      "result": "40 passed"
+    },
+    {
+      "cmd": "/usr/bin/python3 -m pytest",
+      "result": "2140 passed, 6 skipped, 1 xfailed, 0 failed",
+      "log": "out/wave_system/A2_fx_suite.txt"
+    },
+    {
+      "cmd": "/usr/bin/python3 -c \"from mql5bots.system import console as C; print(C.read_only_violations()); print(C.console_is_read_only())\"",
+      "result": "{} ; True"
+    }
+  ],
+  "cross_module_finding": {
+    "kind": "interface boundary between the console (A2) and the chassis (A1)",
+    "detail": "A1's src/mql5bots/system/chassis.py exposes a read-only run summary (RunResult: orders/approvals/blocks/refusals/final_equity/chain_ok/chain_len/gate_stats). The console (A2) deliberately does NOT render it. The chassis is an in-process SIMULATION over a bar series; the four panels read the LIVE terminal's account, deal history and economic calendar. Rendering the chassis's RunResult alongside the panels would put a simulated run's numbers on the same surface as the live account's state - exactly the kind of conflation the NOT MEASURED discipline exists to prevent. A future unit could add a distinct, clearly-labelled 'system (simulated)' block, but it would need an explicit, stable operator-view interface from the chassis; this unit did not invent one and did NOT touch chassis.py.",
+    "action_taken": "none on A1's files; the console was built self-contained (its own package sibling under src/mql5bots/system/, importing only mql5bots.panel)."
+  },
+  "guard_note": {
+    "issue": "an earlier in-flight revision of tests/test_system_a_console.py asserted the forbidden phrase 'institutional-grade' as a bare fixture the grounding guard does not exempt, so tests/test_grounding_guard.py::test_real_tree_passes failed over the whole tree (this was independently observed by unit A1 and unit B1 while in flight).",
+    "resolution": "fixed in this unit by using a non-guarded phrase ('ai-driven') for the predicate's teeth test; the whole tree now scans clean and test_real_tree_passes is green.",
+    "no_guard_weakened": true
+  },
+  "no_commercial_claim": {
+    "performance_claims": "none. No number in the console, its doc, or its tests is a performance claim for any panel or any bot.",
+    "commercial_figures": "none for us (no customers, subscribers, revenue or AUM). The only external figures are the comparator's published listing figure (News Trade EA $347 / 272 reviews) and the doc's may-not-use list.",
+    "banned_vocabulary": "the doc and module carry none of 'outperforms' / 'faster than' / 'sub-millisecond' / 'zero-latency' / 'institutional-grade' as a measured fact; claim_audit is clean on both."
+  }
+}

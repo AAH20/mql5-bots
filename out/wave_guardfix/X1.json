@@ -1,0 +1,358 @@
+{
+ "unit": "X1",
+ "wave": "WAVE_GUARDFIX",
+ "recorded_at_utc": "2026-10-20T06:27:37Z",
+ "owns": [
+  "tests/test_tools_standalone.py",
+  "tests/test_tool_loader_registration.py",
+  "out/wave_guardfix/X1.json"
+ ],
+ "defect": {
+  "class": "false positive in a load-bearing guard (same class as a missed defect)",
+  "guard": "tests/test_tools_standalone.py::test_every_discovered_tool_runs_standalone_without_pythonpath",
+  "mechanism": "the guard's _IMPORT_PROBE built the module with spec_from_file_location + module_from_spec + exec_module and never registered it in sys.modules; under 'from __future__ import annotations' every annotation is a string, so Python 3.9's dataclasses._is_type runs ns = sys.modules.get(cls.__module__).__dict__, gets None and raises AttributeError: 'NoneType' object has no attribute '__dict__' at import -- under the probe ONLY, while 'python tools/<tool>.py' succeeds",
+  "trigger_conditions_measured": [
+   "module-level @dataclass",
+   "from __future__ import annotations",
+   "tool without argparse (argparse tools are answered with --help and never reach the probe)"
+  ],
+  "label": "MEASURED"
+ },
+ "reproduction": {
+  "red_test": "tests/test_tool_loader_registration.py::test_a_module_level_dataclass_tool_imports_through_the_guard",
+  "red_result_before_fix": "FAILED - AssertionError (assertion on the guard's verdict, not an import error at collection)",
+  "red_failure_text": "exit 1: .../dataclasses.py line 660, in _is_type: ns = sys.modules.get(cls.__module__).__dict__ -> AttributeError: 'NoneType' object has no attribute '__dict__'",
+  "mirror_control": "tests/test_tool_loader_registration.py::test_the_same_dataclass_tool_runs_as_a_plain_script passes: the same fixture file exits 0 as a plain script",
+  "second_red_test": "tests/test_tool_loader_registration.py::test_the_probe_registers_the_module_in_sys_modules_before_executing_it (printed REGISTERED_AT_IMPORT=False before the fix)",
+  "red_run": "2 failed, 3 passed (pre-fix, 5-test file)",
+  "label": "MEASURED"
+ },
+ "loader_fix": {
+  "file": "tests/test_tools_standalone.py",
+  "change": "_IMPORT_PROBE now derives a name from the tool's own stem ('standalone_probe_' + stem), sets sys.modules[name] = module BEFORE exec_module, and pops it in a finally so nothing leaks between tools",
+  "not_done_deliberately": [
+   "no skip",
+   "no allowlist",
+   "no relaxation of the exit-code or DEFECT_MARKER assertions",
+   "no change to discovery",
+   "no change to which argv a tool receives"
+  ],
+  "why_not_weakening": "registering the module is what 'python <file>' itself provides, so the probe is MORE faithful to the invocation it claims to model; the standalone assertions are byte-identical",
+  "green_run": "9 passed (tests/test_tool_loader_registration.py + tests/test_tools_standalone.py, post-fix)",
+  "label": "MEASURED"
+ },
+ "synthetic_offender_proof": {
+  "via_pytest": {
+   "test": "tests/test_tool_loader_registration.py::test_a_non_standalone_tool_carrying_a_dataclass_is_still_refused",
+   "fixture": "tmp_path tool that imports mql5bots with no sys.path bootstrap AND declares a module-level @dataclass under PEP 563",
+   "assertions": [
+    "standalone_failure() is not None",
+    "returncode != 0",
+    "DEFECT_MARKER in output",
+    "'mql5bots' in output",
+    "'NoneType' NOT in output (the refusal names the real defect)"
+   ],
+   "result": "PASS",
+   "label": "MEASURED"
+  },
+  "out_of_pytest": [
+   {
+    "fixture": "A_no_bootstrap.py",
+    "verdict": "REFUSED",
+    "returncode": 1,
+    "reason": "ModuleNotFoundError: No module named 'mql5bots'",
+    "label": "MEASURED"
+   },
+   {
+    "fixture": "B_no_bootstrap_with_dataclass.py",
+    "verdict": "REFUSED",
+    "returncode": 1,
+    "reason": "ModuleNotFoundError: No module named 'mql5bots' (not NoneType): the dataclass path no longer masks the real defect",
+    "label": "MEASURED"
+   },
+   {
+    "fixture": "C_standalone_with_dataclass.py",
+    "verdict": "ACCEPTED",
+    "returncode": 0,
+    "reason": "mirror case: the guard is not 'always fail'",
+    "label": "MEASURED"
+   }
+  ],
+  "pre_existing_teeth_retained": [
+   "test_a_fixture_without_a_bootstrap_is_detected_as_failing",
+   "test_a_fixture_with_a_bootstrap_passes",
+   "test_discovery_is_non_vacuous"
+  ]
+ },
+ "real_tool_restoration_measurement": {
+  "what": "tools/portfolio_correlation.py copied to a scratch dir with ONLY its REPO_ROOT literal rewritten to the real repo root and 'from __future__ import annotations' re-enabled, then exec'd through both loaders",
+  "old_loader": "rc=1 AttributeError: 'NoneType' object has no attribute '__dict__'",
+  "fixed_loader": "rc=0, module attributes present",
+  "inference": "the reshaping that two shipped tools carry comments about (portfolio_correlation.py: 'NO from __future__ import annotations HERE, DELIBERATELY'; render_product_demo.py: 'A PLAIN class, deliberately not a @dataclass') was a workaround for this loader bug, not a property of those tools",
+  "label": "MEASURED (copy) / INFERRED (workaround intent, from the tools' own comments)",
+  "no_edit_made": "those two tools were NOT modified by this unit"
+ },
+ "scan": {
+  "tools_discovered": 31,
+  "passed": 31,
+  "failed": 0,
+  "via_import_probe": 11,
+  "via_help": 20,
+  "tools": [
+   {
+    "tool": "tools/backtest_fleet_real.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.06,
+    "detail": null
+   },
+   {
+    "tool": "tools/build_panel_demo.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.05,
+    "detail": null
+   },
+   {
+    "tool": "tools/check_mql5.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.02,
+    "detail": null
+   },
+   {
+    "tool": "tools/corpus_integrity.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   },
+   {
+    "tool": "tools/dcc_deflation.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.06,
+    "detail": null
+   },
+   {
+    "tool": "tools/demo_render.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.34,
+    "detail": null
+   },
+   {
+    "tool": "tools/dom_probe.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   },
+   {
+    "tool": "tools/enforcement_record.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.06,
+    "detail": null
+   },
+   {
+    "tool": "tools/enhanced_fleet_report.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.14,
+    "detail": null
+   },
+   {
+    "tool": "tools/eval_runner.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.05,
+    "detail": null
+   },
+   {
+    "tool": "tools/evolution_report.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   },
+   {
+    "tool": "tools/evolution_surface.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.06,
+    "detail": null
+   },
+   {
+    "tool": "tools/extend_fx_horizon.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   },
+   {
+    "tool": "tools/l4_harness_cli.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.05,
+    "detail": null
+   },
+   {
+    "tool": "tools/loop_schedule.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.08,
+    "detail": null
+   },
+   {
+    "tool": "tools/make_demos.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.05,
+    "detail": null
+   },
+   {
+    "tool": "tools/market_positioning.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   },
+   {
+    "tool": "tools/mql5_concentration_fix.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.05,
+    "detail": null
+   },
+   {
+    "tool": "tools/package_includes.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   },
+   {
+    "tool": "tools/portfolio_combine.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.08,
+    "detail": null
+   },
+   {
+    "tool": "tools/portfolio_correlation.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   },
+   {
+    "tool": "tools/pricing_model.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   },
+   {
+    "tool": "tools/rebased_ranking.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.06,
+    "detail": null
+   },
+   {
+    "tool": "tools/render_bot_demo.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.04,
+    "detail": null
+   },
+   {
+    "tool": "tools/render_product_demo.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.08,
+    "detail": null
+   },
+   {
+    "tool": "tools/report_benchmarks.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.06,
+    "detail": null
+   },
+   {
+    "tool": "tools/report_grid.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.05,
+    "detail": null
+   },
+   {
+    "tool": "tools/report_realised.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.06,
+    "detail": null
+   },
+   {
+    "tool": "tools/true_cost_retest.py",
+    "mode": "module exec (import probe)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   },
+   {
+    "tool": "tools/verification_report.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.06,
+    "detail": null
+   },
+   {
+    "tool": "tools/wave_system_verdict.py",
+    "mode": "--help (argparse)",
+    "verdict": "PASS",
+    "seconds": 0.03,
+    "detail": null
+   }
+  ],
+  "label": "MEASURED"
+ },
+ "suite": {
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "passed": 3257,
+  "skipped": 11,
+  "xfailed": 1,
+  "failed": 0,
+  "collected": 3269,
+  "duration_s": 446.14,
+  "exit_code": 0,
+  "python": "3.9.6 (/usr/bin/python3)",
+  "note": "the wave brief quoted 3243 passed + 1 failed (3244) as the pre-fix baseline; this run collected 3269, so other concurrent units added tests during the window (INFERRED: 5 of the delta are this unit's new tests; the remaining 20 are not attributable to X1)",
+  "label": "MEASURED"
+ },
+ "brief_correction": {
+  "claim_in_brief": "test_every_discovered_tool_runs_standalone_without_pythonpath FAILS on tools/portfolio_combine.py",
+  "measurement": "before any edit by X1, 'pytest tests/test_tools_standalone.py' returned 4 passed; tools/portfolio_combine.py carries no 'from __future__ import annotations' at mtime 2026-10-20T09:05:46, so its @dataclasses.dataclass resolves without a sys.modules lookup",
+  "status": "the reported symptom was NOT reproducible at the time X1 ran (FETCHED); the DEFECT CLASS is real and was reproduced from a fixture plus a real tool with PEP 563 restored (MEASURED)",
+  "portfolio_combine_py_edited_by_x1": false,
+  "label": "FETCHED"
+ },
+ "files_modified": [
+  "tests/test_tools_standalone.py (loader only)",
+  "tests/test_tool_loader_registration.py (new)"
+ ],
+ "files_read_not_written": [
+  "tools/portfolio_combine.py",
+  "tools/portfolio_correlation.py",
+  "tools/render_product_demo.py"
+ ],
+ "no_performance_claim": true,
+ "bots_withheld": 14,
+ "not_measured": [
+  "any behaviour of a tool beyond its top-level imports resolving with PYTHONPATH unset",
+  "tools answered with --help are not executed past argparse (unchanged by this unit)"
+ ],
+ "disk_free_kb_at_record": 821240
+}

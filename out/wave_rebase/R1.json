@@ -1,0 +1,223 @@
+{
+ "unit": "R1",
+ "wave": "WAVE_REBASE",
+ "generated_at": "2026-10-20T05:58:00+03:00",
+ "task": "Close the three open items without weakening the scanner, and prove the scanner still refuses.",
+ "environment": {
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "gate_command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "disk_free_kb_at_record": 2248888,
+  "disk_note": "FETCHED: `df -k /System/Volumes/Data` free fell from ~3325736 KB (start of this unit) to 2248888 KB at record time, i.e. ~1.0 GB consumed during the full-suite run. The repo tree is 165 MB and this unit's writes are a few tens of KB; the drop is outside R1's writes and is recorded rather than attributed. No out/ record was written by this unit.",
+  "records_touched_under_out": "NONE. `out/wave_alpha/measure_a1.py` prints its brief and does not write; `cross_sectional.run_s2()` builds a record in memory and `write_record` is a separate entry point. A1.json mtime Oct 17 23:57:03 2026 and S2.json mtime Oct 18 17:19:14 2026 are both older than this run (2026-10-20 05:56). FETCHED."
+ },
+ "items": [
+  {
+   "id": "1",
+   "recorded_as": "deflator.py:568 undeclared_bar (recorded by WAVE_UNITS U4, owned by R1)",
+   "site": "src/mql5bots/loop/deflator.py, def apply_kill_rule -> deflation_bar(...)",
+   "what_was_wrong": "The one basis-taking call INSIDE the deflator declared no basis. Its nuisance parameters are supplied by the caller, so whether they are per-period or annualised is the CALLER's contract and there was no parameter through which a caller could state it -- the value was therefore undeclared rather than derivable.",
+   "change": "apply_kill_rule gained keyword-only `units: str = SHARPE_UNITS_PER_PERIOD` and `periods_per_year: Optional[float] = None`, both forwarded to `deflation_bar`. The default RESTATES the statistic's documented basis (it does not invent a third one); an annualised declaration with no period factor now raises from `_check_basis` instead of guessing.",
+   "red": "TDD, assertion failure first. `test_apply_kill_rule_states_the_basis_it_inverts_the_bar_in` failed with `AssertionError: apply_kill_rule takes no ``units``...` against the unfixed signature; the scanner assertion failed separately and named the site.",
+   "readings": [
+    {
+     "reading": "deflated_sharpe_bar recorded on a Retirement, per-period declaration",
+     "path": "apply_kill_rule(nuisance=...) -> deflation_bar",
+     "old": 0.024859217733810342,
+     "old_label": "pre-fix call, units omitted (identical arguments); this is the S2 programme's per-session nuisance set, re-measured here rather than quoted",
+     "new": 0.024859217733810342,
+     "new_label": "post-fix call with units=SHARPE_UNITS_PER_PERIOD",
+     "delta": 0.0,
+     "mechanism": "the declaration restates the function's existing default, so a per-period caller's number cannot move; the test pins the two calls equal to rel=1e-12",
+     "label": "FETCHED (measured this run, both sides, same inputs)"
+    },
+    {
+     "reading": "deflated_sharpe_bar recorded on a Retirement, annualised declaration",
+     "path": "apply_kill_rule(nuisance=..., units=ANNUALISED, periods_per_year=252)",
+     "old": "NOT MEASURED (the call was inexpressible: no parameter existed, so no annualised reading could be produced or recorded)",
+     "new": 0.5526913341759414,
+     "new_label": "inversion on the per-session scale, then expressed x sqrt(252) = 15.8745x the per-session bar 0.0348162814764294",
+     "delta": "NOT MEASURED -> 0.5526913341759414",
+     "label": "FETCHED (measured this run); the old side is NOT MEASURED, never 0"
+    }
+   ],
+   "shipped_reading_affected": "NONE -- and this is a fact, not a convenience. `grep -rn 'nuisance=' src/ tools/ out/ harness/ tests/` returns only the four lines this unit added to tests/test_deflator_call_sites.py. No shipped caller ever supplied `nuisance`, so no record in out/ was ever produced through this bar path. The defect was a LATENT hole, not a manufactured number: fixing it removes the hole and changes no recorded reading. FETCHED.",
+   "scanner_entry_removed": {"path": "src/mql5bots/loop/deflator.py", "line": 568, "kind": "undeclared_bar"}
+  },
+  {
+   "id": "2",
+   "recorded_as": "cross_sectional.py:966 undeclared_bar (recorded by WAVE_UNITS U4, owned by R1)",
+   "site": "src/mql5bots/shape/cross_sectional.py, run_s2 -> bar_per_session = deflation_bar_for(...)",
+   "what_was_wrong": "The GATE path's per-session bar declared no basis. Per U4's note the inputs were ALREADY in the statistic's documented per-session basis, so no value was wrong -- the declaration was the missing thing, and an omission is invisible at runtime because it is the default.",
+   "change": "added `units=df.SHARPE_UNITS_PER_PERIOD` to the `deflation_bar_for` call. Nothing else on that line changed.",
+   "red": "TDD, assertion failure first: with the asserted-set entry removed, `test_every_deflated_sharpe_call_site_declares_its_basis` failed with `src/mql5bots/shape/cross_sectional.py:966 [undeclared_bar] deflation_bar_for(...) declares no units`.",
+   "readings": [
+    {
+     "reading": "bar_per_session on the S2 gate path",
+     "path": "cross_sectional.run_s2 -> deflation_bar_for(trial_sharpe_variance=variance_per_session, ...)",
+     "old": 0.024859217733810342,
+     "old_label": "pre-fix call (units omitted), captured by spying on deflation_bar_for during a full run_s2() and then re-issuing the IDENTICAL arguments without the declaration",
+     "new": 0.024859217733810342,
+     "new_label": "post-fix call with units=SHARPE_UNITS_PER_PERIOD",
+     "delta": 0.0,
+     "mechanism": "an explicit restatement of the default is value-neutral by construction of the callee's signature; measured rather than asserted",
+     "label": "FETCHED (run_s2 executed this run; both sides measured on the same captured arguments)"
+    },
+    {
+     "reading": "S2 deflated_sharpe_phi_z (the record's own gate evidence)",
+     "path": "out/wave_shape/S2.json -> gate_evidence.deflated_sharpe_phi_z",
+     "old": 0.6777939676688332,
+     "new": 0.6777939676688332,
+     "delta": 0.0,
+     "mechanism": "the phi_z is computed from the return series, not from the bar; the bar declaration on this path cannot reach it. Re-read live from an in-memory run_s2() this session, not quoted from the file alone",
+     "label": "FETCHED"
+    }
+   ],
+   "shipped_reading_affected": "NONE. The declared basis is the one the call was already using, so the S2 gate's own readings and verdict are unchanged. FETCHED.",
+   "scanner_entry_removed": {"path": "src/mql5bots/shape/cross_sectional.py", "line": 966, "kind": "undeclared_bar"}
+  },
+  {
+   "id": "3",
+   "recorded_as": "out/wave_alpha/measure_a1.py:206 feeds an annualised Sharpe with a session count; raises by design (recorded by U4 in out/wave_units/U4.json follow_ups_for_other_owners)",
+   "site": "out/wave_alpha/measure_a1.py, run() -> the A1 gate's deflated Sharpe",
+   "what_was_wrong": "The gate handed the statistic the ANNUALISED Sharpe (0.569204873758982) together with the SESSION count (5438). The statistic's contract is a PER-PERIOD Sharpe with T = the return observation count; `z` carries sqrt(T-1), so the annualised figure multiplies roughly sqrt(252) into it while the moment term `1 - skew*SR + ((kurt-1)/4)*SR^2` disagrees as well, because it is a function of the Sharpe itself.",
+   "change": "routed the input instead of restating the arithmetic: `df.deflated_sharpe_from_series(primary['_net_series'], n_trials=n_trials, trial_sharpe_variance=ts_var/252, skew=skew, kurtosis=kurt)`. The book's own net return series is in hand, so the per-period Sharpe and T are derived from ONE array and the two halves cannot disagree. The trial variance stays outside that array (it is a variance of ANNUALISED trial Sharpes) and is de-annualised by 252, keeping the Sharpe and the variance in one basis. The record's key now states the basis (`deflated_sharpe_basis`).",
+   "red": "TDD, assertion failure first: the new guard `test_the_a1_measurement_caller_declares_its_basis_too` failed with `out/wave_alpha/measure_a1.py:206 [undeclared_basis] deflated_sharpe_probability(...) declares no units`. The pre-fix runtime state was also measured: running the script raised `TypeError: deflated_sharpe_probability() missing 1 required keyword-only argument: 'units'` at line 206 -- the refusal was working, which is why the path produced no number at all before the fix.",
+   "readings": [
+    {
+     "reading": "A1 deflated Sharpe Phi(z), held-out TEST 2005-01-01..2026-10-16, n=5438 sessions",
+     "path": "out/wave_alpha/measure_a1.py:206",
+     "old": 1.0,
+     "old_label": "RECORDED in out/wave_alpha/A1.json gate_evidence.deflated_sharpe_phi_z. INFERRED-BY-REPRODUCTION that it is the defective pairing: the same inputs fed straight to signalterm's own function as the old line did (annualised SR 0.569204873758982, n_trials 8, trial variance 0.0099, T 5438, skew -0.27294, raw kurtosis 12.25936) return exactly 1.0. The value is at the SATURATION ceiling, and it read as a probability.",
+     "new": 0.9747988180747342,
+     "new_label": "re-measured this run by executing the fixed script; equals all three honest routes below to 0.0 relative difference",
+     "delta": -0.0252011819252658,
+     "direction": "DOWN. The defective pairing INFLATED this reading; it is one of the readings the error flattered, not one it depressed.",
+     "mechanism": "annualised Sharpe is 15.8745x the per-session Sharpe while sqrt(T-1) is unchanged, so z was multiplied by roughly sqrt(252) and Phi(z) saturated at 1.0",
+     "label": "FETCHED (new); FETCHED + INFERRED (old: recorded value, mechanism reproduced)"
+    },
+    {
+     "reading": "the same Phi(z) under each honest route (cross-check that the fix routes, and does not rebuild)",
+     "path": "three independent pairings on the real inputs",
+     "new": {
+      "deflated_sharpe_from_series(net_series, trial_sharpe_variance=ts_var/252)": 0.9747988180747342,
+      "deflated_sharpe_probability(annualised SR, units=ANNUALISED, periods_per_year=252)": 0.9747988180747342,
+      "signalterm raw(per-period SR 0.03585653669076622, var_pp, T=5438)": 0.9747988180747342
+     },
+     "agreement": "0.0 relative difference across all three",
+     "old": "NOT COMPARABLE -- the defective pairing is a fourth number, neither the per-period reading nor its annualisation",
+     "label": "FETCHED"
+    },
+    {
+     "reading": "gate condition deflated_sharpe_ge_0.97",
+     "path": "the A1 gate's checks dict",
+     "old": true,
+     "old_label": "RECORDED in A1.json; cleared by a SATURATED 1.0",
+     "new": true,
+     "new_label": "0.9747988180747342 >= 0.97: still clears, by a margin of 0.0047988180747342 instead of at the ceiling",
+     "delta": "unchanged boolean, collapsed margin",
+     "label": "FETCHED"
+    },
+    {
+     "reading": "A1 gate verdict and gate_passed",
+     "path": "A1.json gate_evidence",
+     "old": {"gate_passed": false, "failed_check": "positive_information_ratio", "verdict": "improved-not-passing", "alternative_gap_pp": -469.6999930744544},
+     "new": {"gate_passed": false, "failed_check": "positive_information_ratio", "verdict": "improved-not-passing", "alternative_gap_pp": -469.6999930744544},
+     "delta": "UNCHANGED",
+     "mechanism": "the gate is CONJUNCTIVE and it was already failing on the information ratio (-0.35400809628144414). The deflated-Sharpe condition was never the binding one on this candidate, so correcting its units could not flip the verdict in either direction.",
+     "label": "FETCHED"
+    },
+    {
+     "reading": "A1 PBO",
+     "path": "A1.json gate_evidence.pbo",
+     "old": 0.0,
+     "new": 0.0,
+     "delta": 0.0,
+     "mechanism": "PBO is computed over the trial matrix and does not touch the deflated-Sharpe path; unchanged by this fix",
+     "label": "FETCHED"
+    }
+   ],
+   "what_this_does_and_does_not_say": "It REMOVES a saturated, defective clearance of one condition of a gate that was already failing. It does not create a pass, does not move the verdict, and does not promote the candidate. The honest description of the new reading is 'the deflated-Sharpe condition clears by 0.0048', which is a narrow clearance of ONE of four conditions on a gate that still fails -- not evidence of an edge.",
+   "scanner_entry_removed": "NONE. This site lives outside src/, so the tree scan never reached it and the asserted set never carried it. That is why item 3 could stay open while the scan reported zero offenders at that path: the guard's key did not cover the caller the contract was written for."
+  }
+ ],
+ "asserted_set_edit": {
+  "file": "tests/test_deflator_call_sites.py",
+  "what_changed": "OUT_OF_SCOPE went from 2 entries to 0: exactly the two entries R1 fixed were deleted, and nothing else in the file's rules, tokens, floors or self-tests was touched.",
+  "entries_removed": [
+   {"path": "src/mql5bots/loop/deflator.py", "line": 568, "kind": "undeclared_bar"},
+   {"path": "src/mql5bots/shape/cross_sectional.py", "line": 966, "kind": "undeclared_bar"}
+  ],
+  "entries_kept": 0,
+  "structure_kept": true,
+  "why_the_dict_survives": "The empty dict is kept, not deleted, so the stale-entry assertion (`stale = set(OUT_OF_SCOPE) - suppressed`) and the exact-set property survive for the next unit that has to record an exemption. Deleting the structure would have traded a live guard for a tidy file.",
+  "note_on_ordering": "The two entries were deleted in the SAME change as the two declaration fixes, which is the binding the brief requires: an entry removed without the fix fails the scan, and a fix landed without the entry removed fails on the stale-entry assertion.",
+  "label": "FETCHED"
+ },
+ "scanner_result": {
+  "tool": "tests/test_deflator_call_sites.py (WAVE_UNITS U4's scanner), unmodified rules",
+  "offenders_on_src_tree": 0,
+  "basis_taking_call_sites_seen": 27,
+  "out_of_scope_entries": 0,
+  "floor_assertion": "unchanged at seen >= 8; 27 sites seen, so the scan is demonstrably looking at the tree",
+  "self_test_still_refuses": {
+   "one_synthetic_undeclared_bar_call": "1 offender, ('synthetic_offender.py', 2, 'undeclared_bar')",
+   "two_synthetic_undeclared_calls": "2 offenders",
+   "verdict": "the scanner's teeth are intact: it refuses exactly the calls it should refuse, and the count scales with the number of offenders fed to it"
+  },
+  "self_test_weakened": false,
+  "loosened_for_convenience": false,
+  "what_was_NOT_done": "No token was added to EXEMPT_CALLS, no path was added to DIRECT_IMPORT_ALLOWED, the pattern set was not widened, the floor was not lowered, and no self-test assertion was relaxed. Every change is on the OFFENDER side of the guard.",
+  "label": "FETCHED"
+ },
+ "value_neutrality_proof": "Two of the three fixes are declarations, and a declaration that is not value-neutral would be a defect of its own. Both were measured, not assumed: the per-session bar is bit-identical before and after at site 1 (0.024859217733810342) and at site 2 (0.024859217733810342), and the S2 phi_z is unchanged at 0.6777939676688332. The third fix does change a reading, and that reading is reported above with both sides.",
+ "suite": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "before": {"passed": 3163, "skipped": 11, "xfailed": 1, "failed": 0},
+  "after": {"passed": 3167, "skipped": 11, "xfailed": 1, "failed": 0},
+  "delta_explained": "+4 passed, all four authored by this unit: test_apply_kill_rule_states_the_basis_it_inverts_the_bar_in, test_apply_kill_rule_forwards_each_basis_and_the_bases_agree, test_apply_kill_rule_refuses_an_annualised_basis_with_no_period_factor, test_the_a1_measurement_caller_declares_its_basis_too. No test was deleted, skipped or xfailed to reach green.",
+  "runtime": "420.09s",
+  "label": "FETCHED",
+  "log": "/Users/ahmedhassan/.hermes/cache/scratch/r1_full_suite.txt"
+ },
+ "test_file_changes": {
+  "tests/test_deflator_call_sites.py": [
+   "OUT_OF_SCOPE reduced from 2 entries to 0 (the two this unit fixed), structure retained",
+   "3 behavioural tests added for the kill rule's basis contract (signature, forwarding in both bases, refusal of an unnormalisable basis)",
+   "1 guard added that points the SAME detector at out/wave_alpha/measure_a1.py -- the live caller outside src/. No rule was re-implemented and no scan scope was widened: one named file, same scan_source, same offender rules",
+   "the docstring of OUT_OF_SCOPE states why it is now empty, so the next reader cannot mistake an empty set for a scan that stopped working"
+  ],
+  "label": "FETCHED"
+ },
+ "not_done": [
+  "No candidate was promoted and no gate verdict was changed. The programme still has zero gate passes; the A1 gate still FAILS on positive_information_ratio.",
+  "The DCC signals' deflation is unit R3's item, not touched here.",
+  "The re-baseline of every recorded candidate is unit R2's item, not touched here. Only the readings on the paths R1 changed were re-measured: A1's deflated Sharpe, the S2 bar and phi_z, and the kill rule's bar.",
+  "The A1 reading is re-measured, but `out/wave_alpha/A1.json` was NOT rewritten -- records under out/ are immutable against this unit. The corrected Phi(z) therefore lives in this record and in the re-run brief, not in A1.json; a reader who opens A1.json reads the superseded 1.0 and must be told so by R2's re-baseline, which owns the record rewrite. The writer already reads `res['deflated_sharpe_phi_z']` (`out/wave_alpha/build_a1_record.py:121`), so a re-run of that builder would carry the corrected value and needs no code change -- it needs only an owner willing to supersede the record.",
+  "The full suite was re-run once, after all edits. It was not re-run per edit."
+ ],
+ "claims": {
+  "fetched": [
+   "scanner result: 0 offenders, 27 call sites, OUT_OF_SCOPE 0, self-test refusing 1 and 2 synthetic offenders",
+   "A1 Phi(z) new 0.9747988180747342 and the three honest routes agreeing at 0.0 relative difference",
+   "A1 Phi(z) old 1.0 as recorded in out/wave_alpha/A1.json",
+   "S2 bar and phi_z unchanged",
+   "kill-rule bar identical under a per-period declaration",
+   "suite 3167 passed / 11 skipped / 1 xfailed / 0 failed",
+   "no out/ record mtime moved during this unit"
+  ],
+  "inferred": [
+   "that the recorded A1 1.0 was produced by the defective annualised-pairing passthrough. The mechanism is reproduced exactly (the raw call on the same inputs returns 1.0), but the record does not carry its own basis label, so the attribution is an inference from a reproduced number rather than a field in the artifact.",
+   "that the disk drop during the suite run is outside R1's writes: R1's writes total tens of KB against a ~1.0 GB change, and the repo tree is 165 MB. The cause was not identified."
+  ],
+  "unverified": [
+   "whether any EARLIER record in out/ was produced through a path whose basis is still undeclared. R1 closed the three named sites and the scan's own scope; it did not audit every producer in out/.",
+   "the provenance of every number in docs/WAVE_REBASE_BRIEF.md. R1 checked the three items and the owned-path list against the tree and found them accurate; the brief's other figures were not re-checked here."
+  ]
+ },
+ "withheld": {
+  "bots_withheld": 14,
+  "reason": "No candidate passed on held-out data with all four gate conditions, none survived controls, and the corrected deflation now reads a narrow clearance of ONE condition on a gate that fails on another. The 14 bots stay withheld.",
+  "label": "FETCHED"
+ },
+ "no_promotion_statement": "Closing these three defects removes false or unstatable readings. It does not create a true one: the A1 gate verdict is unchanged and still failing, the S2 readings are unchanged, and the kill rule's bar was never recorded in a shipped artifact. Nothing here is offered as evidence of an edge."
+}

@@ -1,0 +1,587 @@
+{
+  "accrual_curve": {
+    "full_hold_baseline_bps": {
+      "EURUSD": 27.666073437668327,
+      "GBPUSD": 14.279216003824192,
+      "USDCHF": 11.476450009892865,
+      "pooled": 13.552548462444358
+    },
+    "hours": {
+      "1": {
+        "EURUSD_gross_bps": 2.7606886608971344,
+        "GBPUSD_gross_bps": 1.6709112892253914,
+        "USDCHF_gross_bps": 4.201044805693458,
+        "pooled_gross_bps": 3.786396150109302
+      },
+      "12": {
+        "EURUSD_gross_bps": 4.354061752859784,
+        "GBPUSD_gross_bps": 3.583418163654042,
+        "USDCHF_gross_bps": 4.475553349978116,
+        "pooled_gross_bps": 4.372151210147423
+      },
+      "120": {
+        "EURUSD_gross_bps": 21.046062100586173,
+        "GBPUSD_gross_bps": 10.817150732815666,
+        "USDCHF_gross_bps": 12.345680884344722,
+        "pooled_gross_bps": 13.155429776303471
+      },
+      "16": {
+        "EURUSD_gross_bps": 5.28803836979557,
+        "GBPUSD_gross_bps": 3.396112030417005,
+        "USDCHF_gross_bps": 6.292221674546836,
+        "pooled_gross_bps": 5.888996570120234
+      },
+      "2": {
+        "EURUSD_gross_bps": 3.447047720236194,
+        "GBPUSD_gross_bps": 2.983950256328692,
+        "USDCHF_gross_bps": 5.535278321043538,
+        "pooled_gross_bps": 5.046719600353608
+      },
+      "24": {
+        "EURUSD_gross_bps": 6.093833156729927,
+        "GBPUSD_gross_bps": 6.023360356258368,
+        "USDCHF_gross_bps": 8.518960313898306,
+        "pooled_gross_bps": 7.998697660347865
+      },
+      "240": {
+        "EURUSD_gross_bps": 24.441506599367205,
+        "GBPUSD_gross_bps": 17.46705851484485,
+        "USDCHF_gross_bps": 12.13537280177989,
+        "pooled_gross_bps": 14.036207536079518
+      },
+      "4": {
+        "EURUSD_gross_bps": 3.195127104601693,
+        "GBPUSD_gross_bps": 3.3361846347458055,
+        "USDCHF_gross_bps": 5.785409368114327,
+        "pooled_gross_bps": 5.251525827326165
+      },
+      "48": {
+        "EURUSD_gross_bps": 11.919966803960062,
+        "GBPUSD_gross_bps": 7.763277936262274,
+        "USDCHF_gross_bps": 9.768375464670344,
+        "pooled_gross_bps": 9.804585338852277
+      },
+      "480": {
+        "EURUSD_gross_bps": 27.666073437668327,
+        "GBPUSD_gross_bps": 14.29747411332504,
+        "USDCHF_gross_bps": 11.476450009892865,
+        "pooled_gross_bps": 13.554389202135276
+      },
+      "8": {
+        "EURUSD_gross_bps": 2.374941114370462,
+        "GBPUSD_gross_bps": 3.9340674974004903,
+        "USDCHF_gross_bps": 4.772602355837654,
+        "pooled_gross_bps": 4.42244385952764
+      }
+    },
+    "note": "each entry is the book re-priced as if every trade were closed at min(its own exit, entry + N hours); the baseline exit is kept when it came first, so no stop is skipped. The hours cap is applied on its own -- the session close is NOT layered on here, or every horizon beyond one session would return the same number"
+  },
+  "carry_attribution": {
+    "EURUSD": {
+      "baseline_gross_bps": 27.666073437668327,
+      "intraday_retained_bps": 3.6712475800956232,
+      "overnight_bps": 24.58464870751968,
+      "overnight_pnl_usd": 5770.42999999921,
+      "overnight_share_of_gross": 0.8886208143309133
+    },
+    "GBPUSD": {
+      "baseline_gross_bps": 14.279216003824192,
+      "intraday_retained_bps": 5.666006350432617,
+      "overnight_bps": 8.613209653391564,
+      "overnight_pnl_usd": 1839.8135714250902,
+      "overnight_share_of_gross": 0.6031990587637875
+    },
+    "POOLED": {
+      "baseline_gross_bps": 13.552548462444358,
+      "intraday_retained_bps": 8.068602957165448,
+      "overnight_bps": 5.561393452112697,
+      "overnight_pnl_usd": 11782.999285697704,
+      "overnight_share_of_gross": 0.4103577616803176
+    },
+    "USDCHF": {
+      "baseline_gross_bps": 11.476450009892865,
+      "intraday_retained_bps": 8.97838171894733,
+      "overnight_bps": 2.498068290945535,
+      "overnight_pnl_usd": 4172.755714273405,
+      "overnight_share_of_gross": 0.21766907787618683
+    }
+  },
+  "caveats": {
+    "look_ahead_inherited": "the opening range for a day is built from the whole 3-bar window regardless of the signal bar (a pre-existing property of the rule, documented in R38); it is unchanged across all three variants",
+    "paired_t_is_not_a_block_test": "the paired t on the overnight strip treats the 2,823 trade-level differences as independent; positions are sequential within an instrument so within-instrument dependence is mild, but no year-block bootstrap was run, so the statistic is reported as a magnitude, not a p-value",
+    "selection": "the three cells were selected on this history by R17, so the baseline level is selection-inflated; the strict variant inherits the same cells, which does not bias the carry decomposition in either direction",
+    "session_window": "EURUSD trades 06:00-22:00 and GBPUSD/USDCHF 08:00-24:00 UTC, so for two of three instruments the session close coincides with the UTC day rollover; no variant carries a position across a rollover",
+    "truncated_keeps_the_long_hold_entry_set": "the truncated variant holds the baseline's entry set fixed, so it is only implementable with an added 20-day cooldown per instrument -- the 480-hour hold is what keeps the entries at ~1 per 20 days. That cooldown is part of the frozen cell, so the variant is a legitimate one-change experiment (exit only), but its 7.891 net bps belongs to the cooldown's entry selection, not to the intraday break: take every break instead and the same rule earns 0.182 net bps",
+    "zero_entries_dropped": "12 EURUSD trades enter at the 22:00 bar, which is the session close itself; no strict-intraday rule can open there, so the truncated variant drops them and the strict engine never takes them. Counts are reported, not silently netted"
+  },
+  "declared_before_run": {
+    "cost_bps_round_trip": 0.178,
+    "effect_on_family_trial_count": 3,
+    "effect_on_family_trial_count_note": "adds three executable variants of an existing cell set to the family; no parameter was selected on this data, so no new selection is priced -- but a future reader who picks the best of the three must count them",
+    "estimator": "notional-weighted mean per-round-trip bps (sum pnl / sum notional * 1e4)",
+    "falsification_criterion": "the edge is intraday signal only if the strict-intraday variant keeps at least half of the baseline's net bps; less than a third is a collapse",
+    "hypothesis": "if the edge is real intraday signal, forbidding any overnight carry leaves most of it intact; if it is carry/exposure, forcing every position flat before the daily rollover destroys it",
+    "hypothesis_pre_registered": true,
+    "net_definition": "net bps = gross bps - 0.178 (the venue cost is a constant per round trip)",
+    "session_close_definition": "last bar strictly before (open_hour + session_hours) on the entry's calendar day, priced at that bar's close; per cell this is 22:00 UTC for EURUSD (open 06) and 00:00 UTC for GBPUSD/USDCHF (open 08, 16h session)",
+    "thresholds": {
+      "slippage_budget_per_leg_bps": 6.687274231226405,
+      "slippage_budget_round_trip_bps": 13.37454846245281,
+      "zero_bps": 0.0
+    },
+    "trials_in_this_test": 3,
+    "trials_note": "three variants x three already-selected R17 cells; the cells are reused, not chosen here, and the three variants were declared before the run",
+    "variant_note": "baseline = shipped rule; truncated = same entries, exits cut at the session close (post-processing, carry allowed in the trade list); strict_intraday = the engine re-run with the session-flat rule so the freed slot can be reused",
+    "variants": [
+      "baseline",
+      "truncated",
+      "strict_intraday"
+    ]
+  },
+  "gate_baseline_reproduction": {
+    "passed": true,
+    "per_instrument": {
+      "EURUSD": {
+        "measured_bps": 27.666073437668327,
+        "measured_trades": 561,
+        "ok": true,
+        "recorded_bps": 27.666073437672043,
+        "recorded_trades": 561,
+        "t_stat": 3.706615719789431
+      },
+      "GBPUSD": {
+        "measured_bps": 14.279216003824192,
+        "measured_trades": 543,
+        "ok": true,
+        "recorded_bps": 14.279216003840581,
+        "recorded_trades": 543,
+        "t_stat": 1.8326588473119327
+      },
+      "USDCHF": {
+        "measured_bps": 11.476450009892865,
+        "measured_trades": 1731,
+        "ok": true,
+        "recorded_bps": 11.476450009900928,
+        "recorded_trades": 1731,
+        "t_stat": 3.7187349434456745
+      }
+    },
+    "pooled_gross_bps": 13.552548462444358,
+    "pooled_trades": 2835,
+    "r36_identity": {
+      "gross_bps": 13.552548462444358,
+      "net_bps": 13.374548462444357,
+      "trades": 2835
+    }
+  },
+  "gate_strict_engine_faithfulness": {
+    "passed": true,
+    "per_instrument": [
+      {
+        "measured_bps": 27.666073437668327,
+        "measured_trades": 561,
+        "ok": true,
+        "symbol": "EURUSD"
+      },
+      {
+        "measured_bps": 14.279216003824192,
+        "measured_trades": 543,
+        "ok": true,
+        "symbol": "GBPUSD"
+      },
+      {
+        "measured_bps": 11.476450009892865,
+        "measured_trades": 1731,
+        "ok": true,
+        "symbol": "USDCHF"
+      }
+    ],
+    "rule": "the strict engine run with session_flat=False must reproduce R17 exactly"
+  },
+  "gate_truncated_exits_on_real_bars": {
+    "bad": 0,
+    "capped_exits_checked": 2331,
+    "exits_before_entry": 0,
+    "passed": true,
+    "rule": "every exit this tool re-priced must be the close of a bar that exists at the stamped time; uncapped exits keep the engine's own stop/open pricing and are not re-checked"
+  },
+  "gate_truncation_identity": {
+    "passed": true,
+    "per_instrument": [
+      {
+        "bps_abs_diff": 0.0,
+        "dropped": 0,
+        "identical_trade_list": true,
+        "ok": true,
+        "symbol": "EURUSD"
+      },
+      {
+        "bps_abs_diff": 0.0,
+        "dropped": 0,
+        "identical_trade_list": true,
+        "ok": true,
+        "symbol": "GBPUSD"
+      },
+      {
+        "bps_abs_diff": 0.0,
+        "dropped": 0,
+        "identical_trade_list": true,
+        "ok": true,
+        "symbol": "USDCHF"
+      }
+    ],
+    "rule": "with an infinite session close the truncation must return the baseline list unchanged"
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "overnight_portion": {
+    "bps_on_baseline_notional": 5.561393452112697,
+    "definition": "baseline P&L minus the P&L the same trades would have made had every exit been cut at the session close of its entry day",
+    "paired_t_note": "per-trade difference (baseline - truncated) across the trades that survive truncation; positions are sequential within an instrument, so within-instrument dependence is mild but cross-instrument trades are pooled without a block adjustment",
+    "paired_t_statistic": 2.201434749349061,
+    "pnl_usd": 11782.999285697704,
+    "share_of_baseline_gross": 0.4103577616803176
+  },
+  "provenance": {
+    "bars": "tools/portable_replication.py h1_bars(symbol) over the MT5 .hcc M1 history",
+    "cost": "R27 venue spread 0.178 bps per round trip",
+    "engine": "tools/entry_controls.py run() for the baseline; the same file's rule with the session-flat exit added in tools/no_carry.py for strict_intraday",
+    "plumbing": "tools/portfast.py (pf) -- unmodified",
+    "sizing": "tools/portable_replication.py make_sizing(symbol)"
+  },
+  "question": "does the session-break edge survive when ALL overnight carry is removed (strict intraday)?",
+  "survival": {
+    "baseline_net_bps": 13.374548462444357,
+    "bps_per_exposure_hour": {
+      "baseline": 0.054892918472472095,
+      "strict_intraday": 0.0419158498955779,
+      "truncated": 1.0967146298848311
+    },
+    "criterion_outcome": "SPLIT: the truncation view keeps 59.0% of the net (above the 50% signal bar declared before the run), the strict view keeps 1.4% (below the 33% collapse bar). Neither survivor clears the 13.375 bps round-trip budget, so the split is resolved against the edge: a survivor that cannot pay the cost of trading is not an edge, and the 7.891 bps that survives truncation exists only on the trade subset the 480-hour hold creates.",
+    "overnight_share_of_gross": 0.4103577616803176,
+    "per_leg_budget_bps": 6.687274231226405,
+    "round_trip_budget_bps": 13.37454846245281,
+    "share_of_gross_surviving_strict_intraday": 0.02653570928683395,
+    "share_of_gross_surviving_truncated": 0.5953568791526153,
+    "share_of_net_surviving_strict_intraday": 0.013580008820870317,
+    "share_of_net_surviving_truncated": 0.5899715402970207,
+    "strict_clears_per_leg_budget": false,
+    "strict_clears_round_trip_budget": false,
+    "strict_intraday_net_bps": 0.18162648609515192,
+    "thresholds": {
+      "slippage_budget_per_leg_bps": 6.687274231226405,
+      "slippage_budget_round_trip_bps": 13.37454846245281,
+      "zero_bps": 0.0
+    },
+    "truncated_clears_per_leg_budget": true,
+    "truncated_clears_round_trip_budget": false,
+    "truncated_net_bps": 7.890602957165448
+  },
+  "truncation_dropped": {
+    "EURUSD": {
+      "capped": 549,
+      "dropped_no_session_left": 12,
+      "missing_cap_bar": 0,
+      "overnight_pnl_usd": 5770.42999999921
+    },
+    "GBPUSD": {
+      "capped": 541,
+      "dropped_no_session_left": 0,
+      "missing_cap_bar": 0,
+      "overnight_pnl_usd": 1839.8135714250902
+    },
+    "USDCHF": {
+      "capped": 1241,
+      "dropped_no_session_left": 0,
+      "missing_cap_bar": 0,
+      "overnight_pnl_usd": 4172.755714273405
+    }
+  },
+  "unit": "R40",
+  "variants": {
+    "baseline": {
+      "per_instrument": {
+        "EURUSD": {
+          "bps_per_exposure_hour": 0.06508517823653559,
+          "exit_reasons": {
+            "end of test": 28,
+            "stop": 112,
+            "time_stop": 421
+          },
+          "gross_bps": 27.666073437668327,
+          "gross_usd": 6493.692142856289,
+          "mean_hold_hours": 425.0748663101604,
+          "median_hold_hours": 480.0,
+          "net_bps": 27.488073437668326,
+          "share_crossing_session_close": 1.0,
+          "status": "MEASURED",
+          "symbol": "EURUSD",
+          "t_stat_bps_unweighted": 3.1654913362163972,
+          "t_stat_pnl": 3.706615719789431,
+          "trades": 561,
+          "trades_crossing_session_close": 561,
+          "trades_year_end_marked": 28,
+          "turnover_usd": 2347167.97,
+          "win_rate": 0.5525846702317291
+        },
+        "GBPUSD": {
+          "bps_per_exposure_hour": 0.03284121701558081,
+          "exit_reasons": {
+            "end of test": 28,
+            "stop": 107,
+            "time_stop": 408
+          },
+          "gross_bps": 14.279216003824192,
+          "gross_usd": 3050.0935714250845,
+          "mean_hold_hours": 434.7955801104972,
+          "median_hold_hours": 480.0,
+          "net_bps": 14.101216003824192,
+          "share_crossing_session_close": 0.996316758747698,
+          "status": "MEASURED",
+          "symbol": "GBPUSD",
+          "t_stat_bps_unweighted": 0.916060491320897,
+          "t_stat_pnl": 1.8326588473119327,
+          "trades": 543,
+          "trades_crossing_session_close": 541,
+          "trades_year_end_marked": 28,
+          "turnover_usd": 2136037.139999999,
+          "win_rate": 0.49171270718232046
+        },
+        "USDCHF": {
+          "bps_per_exposure_hour": 0.08814563777154663,
+          "exit_reasons": {
+            "end of test": 27,
+            "stop": 1428,
+            "time_stop": 276
+          },
+          "gross_bps": 11.476450009892865,
+          "gross_usd": 19170.18142855792,
+          "mean_hold_hours": 130.19872905834777,
+          "median_hold_hours": 28.0,
+          "net_bps": 11.298450009892864,
+          "share_crossing_session_close": 0.7169266320046216,
+          "status": "MEASURED",
+          "symbol": "USDCHF",
+          "t_stat_bps_unweighted": 3.7007460917560757,
+          "t_stat_pnl": 3.7187349434456745,
+          "trades": 1731,
+          "trades_crossing_session_close": 1241,
+          "trades_year_end_marked": 27,
+          "turnover_usd": 16703929.709999999,
+          "win_rate": 0.1727325245522819
+        }
+      },
+      "pooled": {
+        "bps_per_exposure_hour": 0.054892918472472095,
+        "exit_reasons": {
+          "end of test": 83,
+          "stop": 1647,
+          "time_stop": 1105
+        },
+        "gross_bps": 13.552548462444358,
+        "gross_usd": 28713.967142839258,
+        "mean_hold_hours": 246.8906525573192,
+        "median_hold_hours": 212.0,
+        "net_bps": 13.374548462444357,
+        "share_crossing_session_close": 0.8264550264550264,
+        "status": "MEASURED",
+        "t_stat_bps_unweighted": 4.517260961962037,
+        "t_stat_pnl": 5.04354072299065,
+        "trades": 2835,
+        "trades_crossing_session_close": 2343,
+        "trades_year_end_marked": 83,
+        "turnover_usd": 21187134.82000002,
+        "win_rate": 0.308994708994709
+      }
+    },
+    "strict_intraday": {
+      "per_instrument": {
+        "EURUSD": {
+          "bps_per_exposure_hour": -0.038831063054361147,
+          "exit_reasons": {
+            "end of test": 8,
+            "session_close": 7102,
+            "stop": 35
+          },
+          "gross_bps": -0.3661206752670605,
+          "gross_usd": -1258.5114285721563,
+          "mean_hold_hours": 9.428551434569629,
+          "median_hold_hours": 10.0,
+          "net_bps": -0.5441206752670604,
+          "share_crossing_session_close": 0.0,
+          "status": "MEASURED",
+          "symbol": "EURUSD",
+          "t_stat_bps_unweighted": -0.3006042378778708,
+          "t_stat_pnl": -0.7436873391481832,
+          "trades": 7145,
+          "trades_crossing_session_close": 0,
+          "trades_year_end_marked": 8,
+          "turnover_usd": 34374224.500000075,
+          "win_rate": 0.5004898530440868
+        },
+        "GBPUSD": {
+          "bps_per_exposure_hour": 0.031348743359195304,
+          "exit_reasons": {
+            "end of test": 27,
+            "session_close": 6528,
+            "stop": 5
+          },
+          "gross_bps": 0.33528341201593015,
+          "gross_usd": 898.6571428569448,
+          "mean_hold_hours": 10.695274390243902,
+          "median_hold_hours": 10.0,
+          "net_bps": 0.15728341201593016,
+          "share_crossing_session_close": 0.0,
+          "status": "MEASURED",
+          "symbol": "GBPUSD",
+          "t_stat_bps_unweighted": 0.9487938999082679,
+          "t_stat_pnl": 0.7283672515424842,
+          "trades": 6560,
+          "trades_crossing_session_close": 0,
+          "trades_year_end_marked": 27,
+          "turnover_usd": 26802910.92999994,
+          "win_rate": 0.5007621951219512
+        },
+        "USDCHF": {
+          "bps_per_exposure_hour": 0.11273965089357682,
+          "exit_reasons": {
+            "end of test": 18,
+            "session_close": 5265,
+            "stop": 2724
+          },
+          "gross_bps": 0.6864770425023528,
+          "gross_usd": 5376.598571403233,
+          "mean_hold_hours": 6.089047083801674,
+          "median_hold_hours": 6.0,
+          "net_bps": 0.5084770425023528,
+          "share_crossing_session_close": 0.0,
+          "status": "MEASURED",
+          "symbol": "USDCHF",
+          "t_stat_bps_unweighted": 1.594488756168418,
+          "t_stat_pnl": 1.5671427772333204,
+          "trades": 8007,
+          "trades_crossing_session_close": 0,
+          "trades_year_end_marked": 18,
+          "turnover_usd": 78321607.84000008,
+          "win_rate": 0.44211315099288123
+        }
+      },
+      "pooled": {
+        "bps_per_exposure_hour": 0.0419158498955779,
+        "exit_reasons": {
+          "end of test": 53,
+          "session_close": 18895,
+          "stop": 2764
+        },
+        "gross_bps": 0.3596264860951519,
+        "gross_usd": 5016.744285688025,
+        "mean_hold_hours": 8.579725497420782,
+        "median_hold_hours": 9.0,
+        "net_bps": 0.18162648609515192,
+        "share_crossing_session_close": 0.0,
+        "status": "MEASURED",
+        "t_stat_bps_unweighted": 1.1799304916356943,
+        "t_stat_pnl": 1.2480383348062232,
+        "trades": 21712,
+        "trades_crossing_session_close": 0,
+        "trades_year_end_marked": 53,
+        "turnover_usd": 139498743.2700012,
+        "win_rate": 0.47904384672070743
+      }
+    },
+    "truncated": {
+      "per_instrument": {
+        "EURUSD": {
+          "bps_per_exposure_hour": 0.49557780218158276,
+          "exit_reasons": {
+            "session_close": 549
+          },
+          "gross_bps": 3.6712475800956232,
+          "gross_usd": 840.2899999999953,
+          "mean_hold_hours": 7.408014571948998,
+          "median_hold_hours": 8.0,
+          "net_bps": 3.4932475800956233,
+          "share_crossing_session_close": 0.0,
+          "status": "MEASURED",
+          "symbol": "EURUSD",
+          "t_stat_bps_unweighted": 2.1698277108845234,
+          "t_stat_pnl": 2.1324927895484675,
+          "trades": 549,
+          "trades_crossing_session_close": 0,
+          "trades_year_end_marked": 28,
+          "turnover_usd": 2288840.46,
+          "win_rate": 0.5209471766848816
+        },
+        "GBPUSD": {
+          "bps_per_exposure_hour": 0.6668056888350479,
+          "exit_reasons": {
+            "end of test": 2,
+            "session_close": 541
+          },
+          "gross_bps": 5.666006350432617,
+          "gross_usd": 1210.279999999992,
+          "mean_hold_hours": 8.497237569060774,
+          "median_hold_hours": 8.0,
+          "net_bps": 5.488006350432617,
+          "share_crossing_session_close": 0.0,
+          "status": "MEASURED",
+          "symbol": "GBPUSD",
+          "t_stat_bps_unweighted": 4.334643315779903,
+          "t_stat_pnl": 4.152913193238594,
+          "trades": 543,
+          "trades_crossing_session_close": 0,
+          "trades_year_end_marked": 28,
+          "turnover_usd": 2136037.139999999,
+          "win_rate": 0.5543278084714549
+        },
+        "USDCHF": {
+          "bps_per_exposure_hour": 1.2857030737506476,
+          "exit_reasons": {
+            "end of test": 6,
+            "session_close": 1241,
+            "stop": 484
+          },
+          "gross_bps": 8.97838171894733,
+          "gross_usd": 14997.425714284518,
+          "mean_hold_hours": 6.983246678220682,
+          "median_hold_hours": 6.0,
+          "net_bps": 8.80038171894733,
+          "share_crossing_session_close": 0.0,
+          "status": "MEASURED",
+          "symbol": "USDCHF",
+          "t_stat_bps_unweighted": 7.599697141485017,
+          "t_stat_pnl": 7.581115754132401,
+          "trades": 1731,
+          "trades_crossing_session_close": 0,
+          "trades_year_end_marked": 27,
+          "turnover_usd": 16703929.709999999,
+          "win_rate": 0.5147313691507799
+        }
+      },
+      "pooled": {
+        "bps_per_exposure_hour": 1.0967146298848311,
+        "exit_reasons": {
+          "end of test": 8,
+          "session_close": 2331,
+          "stop": 484
+        },
+        "gross_bps": 8.068602957165448,
+        "gross_usd": 17047.995714284505,
+        "mean_hold_hours": 7.357066950053135,
+        "median_hold_hours": 7.0,
+        "net_bps": 7.890602957165448,
+        "share_crossing_session_close": 0.0,
+        "status": "MEASURED",
+        "t_stat_bps_unweighted": 8.770109192251995,
+        "t_stat_pnl": 8.33499094369352,
+        "trades": 2823,
+        "trades_crossing_session_close": 0,
+        "trades_year_end_marked": 83,
+        "turnover_usd": 21128807.310000017,
+        "win_rate": 0.5235565001771165
+      }
+    }
+  },
+  "verdict": "CARRY, NOT A TRADABLE INTRADAY SIGNAL. Overnight exposure accounts for 5.561 of the book's 13.553 gross bps (41.0%, 11783 USD): that is money the position earned after the session close of its entry day and would not have earned under a strict intraday rule. Removing it the same-trades way -- identical entries, exits cut at the session close -- leaves 8.069 gross / 7.891 net bps, i.e. 59.0% of the 13.375. That is the generous reading and it is NOT a pass: 7.891 net is still below the 13.375 bps round-trip break-even, and it only stays positive because the 480-hour hold keeps the entry set down to 2823 trades. Let the rule trade normally once the slot is freed -- flat every session, every break taken -- and it takes 21712 trades at 0.360 gross / 0.182 net bps, 1.4% of the edge. So the pre-registered criterion splits: the truncation view keeps 59% (would read as signal), the strict view keeps 1.4% (a collapse). Resolved by the cost test both survivors fail, and by the entry-selection test: the 7.89 bps exists only on the trade subset the long hold creates. Per hour of exposure the baseline earns 0.055 bps and the strict intraday rule 0.042 -- the same rate applied to far fewer hours, which is what carry looks like.",
+  "verdict_short": "carry -- 41.0% of the gross bps is overnight-only, the strict intraday rule keeps 1.4% of the net, and the most generous truncation reading keeps 59.0% but still fails the round-trip cost",
+  "wave": "WAVE_PARAMS"
+}

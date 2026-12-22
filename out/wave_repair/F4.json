@@ -1,0 +1,119 @@
+{
+  "unit": "F4",
+  "wave": "WAVE_REPAIR",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "verdict": "DEFECT A: FIXED (re-pointed at the corrected construct; both tests pass). DEFECT B: NOT REPRODUCED -- the named script already emits SINGLE backslashes; the 'double-backslash' reading is a JSON-escaping artifact. The real latent trap (a comment that says 'Expert with DOUBLE backslashes') was corrected, and the durable in-repo copy tools/run_pass.sh was written and verified to emit single backslashes. Neither test was deleted, skipped, weakened or xfailed. FULL SUITE GREEN: 2288 passed, 6 skipped, 1 xfailed, 0 failed.",
+
+  "defect_A__two_stale_corpus_pins": {
+    "status": "FIXED",
+    "command_before": "/usr/bin/python3 -m pytest tests/test_verification_30y.py -q -p no:cacheprovider -o addopts=\"\"",
+    "result_before": "2 failed, 21 passed",
+    "failures_before": [
+      "tests/test_verification_30y.py:306 in test_the_corpus_is_short_of_the_record_and_says_so: assert b[\"reports_present\"] == 27 -> AssertionError: 28",
+      "tests/test_verification_30y.py:357 in test_cli_reconciles_the_corpus: assert '\"all_reconciled\": false' in out..."
+    ],
+    "why_stale": "unit F2 PRODUCED the two missing 2024 reports (out/wave_30y/reports/Apex_SessionBreak_EURUSD_2024.htm and Apex_ExecutionAC_EURUSD_2024.htm), so every bot now carries 28 reports and the corpus reconciles. The corpus going 27 -> 28 is the CORRECT outcome (the evidence was completed); the tests pinned the OLD, broken state.",
+    "corpus_truth_measured": {
+      "command": "ls out/wave_30y/reports/*.htm | wc -l ; for b in Apex_ExecutionAC Apex_FadeExtreme Apex_GoldTrend Apex_QuoteLadder Apex_SessionBreak Apex_VolExpansion; do ls out/wave_30y/reports/${b}_*.htm | wc -l; done",
+      "total_htm": 168,
+      "per_bot_files": {"Apex_ExecutionAC": 28, "Apex_FadeExtreme": 28, "Apex_GoldTrend": 28, "Apex_QuoteLadder": 28, "Apex_SessionBreak": 28, "Apex_VolExpansion": 28},
+      "note": "Apex_GoldTrend carries 28 .htm files but 5 (1999-2003) are 0-trade reports, so reports_present==23 for gold -- unchanged and still correct."
+    },
+    "the_fix": {
+      "file": "tests/test_verification_30y.py",
+      "test_1": {
+        "renamed_to": "test_a_short_corpus_is_detected_and_named",
+        "was": "test_the_corpus_is_short_of_the_record_and_says_so",
+        "construct": "Builds a SYNTHETIC short corpus in tmp_path: copies every report for Apex_SessionBreak and Apex_ExecutionAC EXCEPT their *_2024.htm (54 files = 2 bots x 27), then points reconcile_long_horizon at that tmp glob. Asserts the DETECTOR flags it: reports_present==27, 2024 in years_without_report, reconciled is False, abs(record_net - reports_net) > 1.0 ('the gap must not be hidden'), all_reconciled is False. It no longer depends on the live corpus's completeness -- the detection logic is the construct under test, not today's file count.",
+        "asserts": ["copied == 54", "b[\"reports_present\"] == 27", "2024 in b[\"years_without_report\"]", "b[\"reconciled\"] is False", "abs(record_net - reports_net) > 1.0", "rec[\"all_reconciled\"] is False"]
+      },
+      "test_2": {
+        "name": "test_cli_reconciles_the_corpus",
+        "construct": "Asserts the CURRENT truth on the real corpus: CLI exits 0, prints Apex_SessionBreak AND Apex_ExecutionAC, and '\"all_reconciled\": true' appears (after True->true normalization); then directly asserts reports_present==28, years_without_report==[] and reconciled is True for both former short bots, and all_reconciled is True. Per-bot names still asserted.",
+        "asserts": ["main(...) == 0", "\"Apex_SessionBreak\" in out", "\"Apex_ExecutionAC\" in out", "'\"all_reconciled\": true' in normalized", "reports_present == 28 (x2)", "years_without_report == []", "reconciled is True", "all_reconciled is True"]
+      },
+      "also_added": "import shutil (used to copy the synthetic corpus)"
+    },
+    "command_after": "/usr/bin/python3 -m pytest tests/test_verification_30y.py -q -p no:cacheprovider -o addopts=\"\"",
+    "result_after": "23 passed"
+  },
+
+  "defect_B__double_backslash_expert_path": {
+    "status": "NOT REPRODUCED -- the script already emits SINGLE backslashes",
+    "claim_under_test": "run_pass30y.sh:22 printf 'Expert=Advisors\\\\AAH20\\\\%s.ex5\\n' emits a DOUBLE-backslash Expert path (two literal backslashes).",
+    "measurement": {
+      "file": "/Users/ahmedhassan/.hermes/cache/scratch/run_pass30y.sh",
+      "line_22_raw_bytes": "command: sed -n '22p' <file> | xxd  ->  2020 7072 696e 7466 2027 4578 7065 7274 3d41 6476 6973 6f72 735c 5c41 4148 3230 5c5c 2573 2e65 7835 5c6e 2720 2224 4541 220a",
+      "backslash_count": "command: python3 -> total backslash chars in line 22 = 5 (2 before AAH20 + 2 before %s + 1 before n); i.e. the printf FORMAT carries TWO backslashes each.",
+      "emitted_result": "command: EA=Apex_SessionBreak; eval \"$(sed -n '22,27p' <file>)\" > /tmp/f4_probe.ini ; grep '^Expert=' /tmp/f4_probe.ini | xxd  ->  4578 7065 7274 3d41 6476 6973 6f72 735c 4141 4832 305c 4170 6578 5f53 6573 7369 6f6e 4272 6561 6b2e 6578 350a",
+      "emitted_line_plain": "Expert=Advisors\\AAH20\\Apex_SessionBreak.ex5   (in xxd: 5c 41 = ONE backslash before AAH20 and ONE before Apex_SessionBreak)",
+      "conclusion": "printf collapses '\\\\' -> '\\'. The printf FORMAT has two backslashes; the EMITTED ini has ONE. This is the CORRECT form."
+    },
+    "cross_check_against_proven_runners": {
+      "command": "grep -m1 \"printf 'Expert=Advisors\" <runner> | xxd  for each runner",
+      "runners_all_byte_identical_5c5c": [
+        "~/.hermes/cache/scratch/run_pass30y.sh:22",
+        "~/.hermes/cache/scratch/f3_work/run_f3_pass.sh:20  (F3's PROVEN-WORKING runner -- produced F3's verified K3/G1 grids)",
+        "~/knowledge/mt5-install/run_one_grid.sh:35",
+        "~/knowledge/mt5-install/run_pass.sh:21",
+        "~/knowledge/mql5-bots/tools/run_pass.sh:34  (the new durable copy)"
+      ],
+      "finding": "All five use the identical 2-backslash format string that emits single backslashes. There is NO double-backslash Expert path anywhere on disk."
+    },
+    "root_cause_of_the_misdiagnosis": "The file has TWO literal backslashes. In a JSON-escaped tool read (read_file/grep output), two real backslashes render as '\\\\\\\\' (four), which reads as 'four backslashes in the file'. The claim 'run_pass30y.sh:22 is printf ...\\\\...' is that rendering artifact, not the file's bytes.",
+    "could_I_confirm_the_wrong_EA_fallback_causally": "NO. I did not run the MT5 Strategy Tester this turn, so I did not measure the 'Moving Average' fallback myself. It remains F3's observation (F3's out/wave_repair/F3.json documents a wasted smoke run: 'DOUBLE backslashes ... silently fall back to the built-in example EA'). What I DID measure is that run_pass30y.sh does not emit the doubled form in the first place.",
+    "the_actual_latent_trap_fixed": {
+      "file": "/Users/ahmedhassan/.hermes/cache/scratch/run_pass30y.sh",
+      "was": "# Mirrors run_one_grid.sh's PROVEN shape: Expert with DOUBLE backslashes,\\n# /config: with SINGLE backslashes. Model=1 (1-min OHLC), lev 1:1, 10000 USD.",
+      "now": "comment rewritten to state that the printf FORMAT carries ESCAPED backslashes and the EMITTED ini must carry SINGLE backslashes, with the two example lines and a warning that a DOUBLED form silently falls back to the example EA.",
+      "why": "A reader following the old comment would write FOUR backslashes in the format string -> emits TWO -> the real fallback. The comment was the trap; the printf line was already correct and was left byte-identical to the proven runners (changing it would diverge from them for no reason).",
+      "printf_line_changed": false
+    },
+    "durable_copy": {
+      "path": "tools/run_pass.sh",
+      "why": "run_pass30y.sh lives in the pruned scratch dir and will vanish; the wave depends on the runner.",
+      "content": "faithful copy of run_pass30y.sh's proven shape (same args, same REPORT=Y1R, same correct printf block) with the corrected header comment.",
+      "verified_emits_single": "command: EA=Apex_SessionBreak; eval \"$(sed -n \"/printf 'Expert=/,/ShutdownTerminal/p\" tools/run_pass.sh)\" > /tmp/f4_new.ini ; grep '^Expert=' /tmp/f4_new.ini | xxd  ->  Expert=Advisors\\AAH20\\Apex_SessionBreak.ex5 (single backslashes). Full emitted ini checked: Symbol=EURUSD Period=60 Model=1 ... Report=Y1R ShutdownTerminal=1."
+    }
+  },
+
+  "files_changed": [
+    "tests/test_verification_30y.py  (re-pointed the two stale corpus pins; added import shutil)",
+    "tools/run_pass.sh  (NEW durable in-repo runner, verified single-backslash emission)",
+    "out/wave_repair/F4.json  (this file)",
+    "~/.hermes/cache/scratch/run_pass30y.sh  (ephemeral: corrected the misleading 'DOUBLE backslashes' comment only; printf line untouched)"
+  ],
+
+  "verification": {
+    "targeted": {
+      "command": "/usr/bin/python3 -m pytest tests/test_verification_30y.py -q -p no:cacheprovider -o addopts=\"\"",
+      "before": "2 failed, 21 passed",
+      "after": "23 passed"
+    },
+    "full_suite": {
+      "command": "/usr/bin/python3 -m pytest -p no:cacheprovider  (backgrounded; log /tmp/f4_full.log)",
+      "result": "2288 passed, 6 skipped, 1 xfailed in 111.05s (0:01:51) ; EXIT=0",
+      "skips_are_pre_existing": "the 6 skips are the MQL5_COMPILE_TESTS / MQL5_E2E_REAL_COMPILE Wine-compile gates plus onnxruntime-not-installed; the 1 xfail is the chassis_contract known gap (strict=True).",
+      "note_on_the_parent_target_number": "The parent's target said '2286 passed'. The MEASURED number is 2288 passed: total tests = 2295 (F3's baseline '2 failed + 2286 passed + 6 skipped + 1 xfailed'); the 2 re-pointed tests now pass, so 2286+2 = 2288. No test was added or removed (the renamed short-corpus test is a 1-for-1 replacement). 2286 was the PRE-fix passing count."
+    }
+  },
+
+  "commands": [
+    "/usr/bin/python3 -m pytest tests/test_verification_30y.py -q -p no:cacheprovider -o addopts=\"\"   # 2 failed,21 passed -> 23 passed",
+    "ls out/wave_30y/reports/*.htm | wc -l   # 168",
+    "for b in Apex_ExecutionAC Apex_FadeExtreme Apex_GoldTrend Apex_QuoteLadder Apex_SessionBreak Apex_VolExpansion; do ls out/wave_30y/reports/${b}_*.htm | wc -l; done   # 28 each",
+    "sed -n '22p' ~/.hermes/cache/scratch/run_pass30y.sh | xxd   # 5c5c = two backslashes in the printf FORMAT",
+    "EA=Apex_SessionBreak; eval \"$(sed -n '22,27p' ~/.hermes/cache/scratch/run_pass30y.sh)\" > /tmp/f4_probe.ini; grep '^Expert=' /tmp/f4_probe.ini | xxd   # 5c41 = ONE backslash emitted",
+    "grep -m1 \"printf 'Expert=Advisors\" <runner> | xxd   # all 5 runners identical (5c5c)",
+    "chmod +x tools/run_pass.sh",
+    "EA=Apex_SessionBreak; eval \"$(sed -n \"/printf 'Expert=/,/ShutdownTerminal/p\" tools/run_pass.sh)\" > /tmp/f4_new.ini; grep '^Expert=' /tmp/f4_new.ini | xxd   # single backslash",
+    "/usr/bin/python3 -m pytest -p no:cacheprovider   # 2288 passed, 6 skipped, 1 xfailed, 0 failed"
+  ],
+
+  "recommendation_to_parent": [
+    "Defect A is closed: the two pins now test the CONSTRUCT (a synthetic short corpus must be detected) and the CURRENT truth (the real corpus is complete and reconciles), without weakening either test.",
+    "Defect B does NOT exist as described: run_pass30y.sh already emits single backslashes and is byte-identical to F3's proven-working runner. If the parent wants the doubled form to be impossible, the actionable fix was the misleading comment (done). Do NOT 'reduce' the printf backslashes further -- single backslashes in the FORMAT string would rely on bash passing an unknown escape (\\A) through, and would diverge from every proven runner.",
+    "The wrong-EA 'Moving Average' fallback is F3's observation and remains UNCORROBORATED by me (I did not run the tester). To confirm it causally, run one MT5 pass with a deliberately quadrupled format string and inspect the resulting report's EA name -- that is an MT5 run, outside this unit's read/write scope.",
+    "tools/run_pass.sh is the durable runner the wave can now depend on; run_pass30y.sh in scratch will vanish."
+  ]
+}

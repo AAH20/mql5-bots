@@ -1,0 +1,105 @@
+{
+  "at_book_median_notional": {
+    "Apex_ExecutionAC": {
+      "mean_bps": 18.361029798181313,
+      "portfolio_notional_usd": 2385.6,
+      "ratio_vs_1m": 0.6581236626791549,
+      "size_multiple_smaller": 419.1817572099262
+    },
+    "Apex_FadeExtreme": {
+      "mean_bps": 18.760650652041367,
+      "portfolio_notional_usd": 7866.6,
+      "ratio_vs_1m": 0.6724474747374198,
+      "size_multiple_smaller": 127.11972135357078
+    },
+    "Apex_GoldTrend": {
+      "mean_bps": 18.74193838025429,
+      "portfolio_notional_usd": 7539.07,
+      "ratio_vs_1m": 0.6717767613307688,
+      "size_multiple_smaller": 132.64235509154312
+    },
+    "Apex_SessionBreak": {
+      "mean_bps": 18.768710428238627,
+      "portfolio_notional_usd": 8009.82,
+      "ratio_vs_1m": 0.6727363653655392,
+      "size_multiple_smaller": 124.84675061362178
+    },
+    "Apex_VolExpansion": {
+      "mean_bps": 18.748561417220788,
+      "portfolio_notional_usd": 7654.2,
+      "ratio_vs_1m": 0.6720141541891412,
+      "size_multiple_smaller": 130.6472263593844
+    }
+  },
+  "at_measured_notional": {
+    "mean_bps": 27.899057334354787,
+    "median_bps": 25.523954550233864,
+    "n_observations": 5760,
+    "n_symbols": 48,
+    "per_symbol_mean_bps": {
+      "AAON": 59.41842881203146,
+      "ACM": 45.021864985035364,
+      "AEP": 13.34874280641933,
+      "AMD": 27.66571838512298,
+      "AMZN": 13.440203067943793,
+      "ANET": 28.152768351681562,
+      "AVGO": 18.465148459135627,
+      "CARR": 25.03547604899374,
+      "CAT": 19.25095559529251,
+      "CEG": 25.890253263246603,
+      "CIEN": 39.7813019954313,
+      "COHR": 46.43420299336865,
+      "CSCO": 19.78407205591974,
+      "D": 15.980445746686168,
+      "DELL": 38.1019805987793,
+      "DLR": 21.57657587522574,
+      "DUK": 12.617624677990188,
+      "EME": 31.447542940977232,
+      "EMR": 20.96512508461262,
+      "EQIX": 15.939798929478044,
+      "ETN": 24.452365915718605,
+      "FIX": 33.237357830881315,
+      "FN": 49.880225810499354,
+      "GOOGL": 13.79207409049076,
+      "HPE": 33.88266963217883,
+      "HUBB": 24.736634980372408,
+      "INTC": 31.42811258246574,
+      "IRM": 34.48133114540969,
+      "J": 34.56771279644468,
+      "LII": 32.051971772377854,
+      "MSFT": 13.674229398058669,
+      "MTZ": 41.73114248512495,
+      "MU": 31.143125971327237,
+      "NEE": 17.182701969112248,
+      "NRG": 36.02860397048112,
+      "NVDA": 16.187136614700147,
+      "NVT": 34.39502435505009,
+      "ORCL": 24.634635642016868,
+      "PWR": 27.420641681508506,
+      "ROK": 22.491562164165188,
+      "SMCI": 47.686989964617105,
+      "SO": 11.943177638590102,
+      "STX": 31.397058792642607,
+      "TSM": 18.061654371863824,
+      "TT": 22.052063823442612,
+      "VRT": 32.41783465436295,
+      "VST": 26.058924514219708,
+      "WDC": 33.81955680753462
+    },
+    "portfolio_notional_usd": 1000000.0
+  },
+  "corpus": {
+    "asset_class": "US equities only -- MEASURED from the file listing",
+    "fx_pairs_present": [],
+    "n_symbols": 48,
+    "path": "/Users/ahmedhassan/knowledge/dcc-phase-signals/data/prices"
+  },
+  "impact_scaling": "impact_bps = sigma * sqrt(participation); participation is linear in notional, so the impact term scales with sqrt(notional). At 125x-419x smaller size that term falls 11x-20x.",
+  "model": "dccsignals.costs_impl.SpreadImpactModel",
+  "not_measured_rule": "None where the model cannot price a case; never 0",
+  "purpose": "what 22.185 bps per position change actually describes: which corpus, and at what size",
+  "reproduces_a2_22_185": false,
+  "unit": "R7",
+  "wave": "WAVE_PARAMS",
+  "what_this_does_not_claim": "it does NOT show the FX books are profitable at retail size. An equity spread/impact model cannot price FX at any notional. It shows that the number A2 names `measured_mean_bps_per_change` was measured on a different asset class at 125x-419x the size the books trade, so it is a STRESS BOUND for FX, not a measurement."
+}

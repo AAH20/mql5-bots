@@ -1,0 +1,301 @@
+{
+  "unit": "S7",
+  "wave": "WAVE_SHIP",
+  "deliverable": "Make the bundle generator reproduce the CORRECT dist/ bundle set, so a rebuild no longer reverts unit S6's Names, logo set and Screenshot fields; prove it by a double run with identical hashes.",
+  "generated": "2026-10-16 07:03 EEST",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "owned_paths": [
+    "dist/_generator/build_ship_bundles.py",
+    "dist/**",
+    "out/wave_ship/S7.json"
+  ],
+  "command": "env -u PYTHONPATH /usr/bin/python3 dist/_generator/build_ship_bundles.py",
+  "defect_confirmed": {
+    "what": "dist/_generator/build_ship_bundles.py (unit S1's generator) OWNS dist/ and rebuilds it from HARD-CODED strings that were stale, so one run reverted two units' work.",
+    "observed_by_re_run": "Running the generator unmodified (captured in snap_gen_stale.json) DELETED all 15 dist/*/assets/ logo PNGs and rewrote all 5 dist/*/listing.txt, reverting the S6 Names and Screenshot fields.",
+    "s6_concurrency_note": "S6 recorded the same hazard and correctly did not edit the generator (not its path)."
+  },
+  "stale_values_found": [
+    {
+      "location": "build_ship_bundles.py (RISK dict, name=)",
+      "line_at_time": 51,
+      "stale": "name=\"Panel Risk Read-Out with Live Loss MT5\"",
+      "why": "the OLD name; also carries a hyphen in 'Read-Out', which the published rule (Latin characters and numbers only) does not admit. S6 replaced it."
+    },
+    {
+      "location": "build_ship_bundles.py (JOURNAL dict, name=)",
+      "stale": "name=\"Panel Journal Trade Record MT5\"",
+      "why": "the OLD name; S6 replaced it."
+    },
+    {
+      "location": "build_ship_bundles.py (NEWS dict, name=)",
+      "stale": "name=\"Panel News Blackout Window MT5\"",
+      "why": "the OLD name; S6 replaced it."
+    },
+    {
+      "location": "build_ship_bundles.py (ENF dict, name=)",
+      "stale": "name=\"Panel Enforcement Record MT5\"",
+      "why": "the OLD name; S6 replaced it."
+    },
+    {
+      "location": "build_ship_bundles.py shots_block() + RISK/SYS shots/shot_gap",
+      "stale": "the [SCREENSHOTS] block described the three demo renders as the listing's screenshot asset, and asserted the published requirement is '640 x 480', saying the assets (1650 x 990 and 768 x 768) do not meet it and need a 640x480 re-render.",
+      "why": "S6 settled this: the demo renders are the WRONG SUBJECT and must not be uploaded; the current spec is >=720 px on one side (MQL5 articles 385/999), with the Help page's 640x480 flagged as the older, conflicting form."
+    },
+    {
+      "location": "build_ship_bundles.py DEMO_NOTE (screenshots/README.txt for RISK and SYS)",
+      "stale": "'THE SCREENSHOT ASSET IN THIS BUNDLE' ... 'The images are 1650 x 990 and 768 x 768 pixels. The marketplace requires 640 x 480.'",
+      "why": "same stale dimension/requirement framing; the renders are the wrong subject and are not used."
+    },
+    {
+      "location": "build_ship_bundles.py files_note for RISK and SYS (README.txt)",
+      "stale": "'the demo asset the listing uses ... the asset is 1650 x 990 and 768 x 768 pixels; the marketplace requires 640 x 480'",
+      "why": "same stale framing."
+    },
+    {
+      "location": "build_ship_bundles.py build() (fresh(d))",
+      "stale": "fresh(d) deletes the whole dist/<Product>/ tree, INCLUDING dist/<Product>/assets/, before rebuilding.",
+      "why": "S6 produced 15 logo PNGs under dist/*/assets/; a rebuild must preserve them, not delete them."
+    },
+    {
+      "location": "build_ship_bundles.py record (out/wave_ship/S1.json) field_limits_verified.logo.gap",
+      "stale": "'no .ico or logo image exists anywhere in the repo. A logo is a human step.'",
+      "why": "false after S6 produced 15 logo PNGs at 200x200/140x140/60x60."
+    },
+    {
+      "location": "build_ship_bundles.py record field_limits_verified.screenshots.gap and known_gaps_stated_not_hidden[1..2]",
+      "stale": "'the only screenshot assets on disk are 1650 x 990 and 768 x 768 pixels, so they do not meet 640 x 480' / 'No logo image exists anywhere in the repo...'",
+      "why": "same two stale facts; and 'No screenshot exists for Panel_Journal, Panel_News or Panel_Enforcement' understated that no compliant screenshot exists for ANY of the five."
+    }
+  ],
+  "values_written": [
+    {
+      "location": "RISK name",
+      "new": "MT5 Read Only Risk Panel with Live Loss (39 chars)"
+    },
+    {
+      "location": "JOURNAL name",
+      "new": "MT5 Read Only Trade Journal Panel (33 chars)"
+    },
+    {
+      "location": "NEWS name",
+      "new": "MT5 Read Only News Blackout Panel (33 chars)"
+    },
+    {
+      "location": "ENF name",
+      "new": "MT5 Read Only Enforcement Record Panel (38 chars)"
+    },
+    {
+      "location": "SYS name",
+      "new": "Verifiable Risk Governance for MT5 (34 chars) - unchanged, already correct"
+    },
+    {
+      "location": "[SCREENSHOTS] block",
+      "new": "Per-product field emitted VERBATIM from the S6 listing.txt text (SHOTS_HEAD + 'SLOT 1 (required): ' + SHOTS_SLOT[product] + SHOTS_TAIL). HEAD/TAIL/SLOT were extracted from the S6 files and embedded, so the generator reproduces S6's block byte-for-byte."
+    },
+    {
+      "location": "build() assets preservation",
+      "new": "build() now reads dist/<Product>/assets/ into memory before fresh(d) and writes it back byte-for-byte afterwards; assets/ is never deleted."
+    },
+    {
+      "location": "DEMO_NOTE / files_note",
+      "new": "Rewritten to the current truth: the demo renders are the wrong subject and must not be uploaded; the settled spec is >=720 px on one side, <=1920x1080, <=2 MB, PNG, English, <=12 images, with the Help page's 640x480 flagged as the older conflicting form."
+    },
+    {
+      "location": "record gaps",
+      "new": "logo gap -> S6 produced 15 PNGs (generator preserves them); screenshots gap -> settled 720-min spec, no compliant capture yet, demo renders are the wrong subject; known_gaps updated; demo_shows_a_loss updated."
+    }
+  ],
+  "screenshots_spec_applied": "720 minimum on one side per S6's reading (MQL5 articles 385/999), with the 640x480 conflict flagged (MetaTrader 5 Help). See docs/ASSET_SPEC.md.",
+  "iv10_removal": {
+    "already_applied_by": "unit S5",
+    "verified": "the 8 shipped .ex5 files under dist/ contain neither 'a2zsoc' nor an http(s) link; the generator reintroduces none. The record's S5 CLOSED note is retained."
+  },
+  "read_only_claim": {
+    "checked": "non-comment order-path lines across mql5/Panel_Core.mq5, Panel_Risk.mq5, Panel_Journal.mq5, Panel_News.mq5, Panel_Enforcement.mq5",
+    "result": "0",
+    "note": "the only OrderSend token in a panel file is a comment in Panel_News.mq5 stating the panel sends no orders."
+  },
+  "reproducibility_proof": {
+    "method": "restored the S6 state (assets present) into dist/, ran the generator, snapshotted sha256 of every file under dist/ (60 files, excluding __pycache__/.DS_Store), ran the generator AGAIN, snapshotted again, diffed.",
+    "run1_sha256": {
+      "dist/Panel_Enforcement/Panel_Enforcement.ex5": "9e5cba417b55d3efe2b6521461fece0f40e530d19c54e0cffa398684e3feed61",
+      "dist/Panel_Enforcement/README.txt": "3921d7b2040dd0976bba243b06f914149f681d9cb0f24e281b55933352341271",
+      "dist/Panel_Enforcement/assets/logo_140x140.png": "9e525538a5d3cfb98e0c396df999ef42f8913e652f37dbc610a92b28626c2e96",
+      "dist/Panel_Enforcement/assets/logo_200x200.png": "16e3448181f76062027be6938b5fdcd29f67a0048b5ebf84e87e116f2cfdccac",
+      "dist/Panel_Enforcement/assets/logo_60x60.png": "3a48cc0f0b88f5eef66e74c79a60d6e4a9e560ad3094ad5b5b465cd2a06bb0b6",
+      "dist/Panel_Enforcement/changelog.md": "aacbd6a7bc0440aa342000d927ed320ad44d509b99a7cf88ac09cd930312ecae",
+      "dist/Panel_Enforcement/listing.txt": "9a73ae18c7440b1843898a4c6aeadb12208c52454f26bd4f320696cc8521fb01",
+      "dist/Panel_Enforcement/screenshots/README.txt": "49eac49f5cd79e2f810712746baaf23e420e08d4f2b14f797d68d7acde49b61a",
+      "dist/Panel_Enforcement/version.txt": "be5c785ac07a555ba26bb29da88e15f84045457f80fcc300618245d8a176adc0",
+      "dist/Panel_Journal/Panel_Journal.ex5": "469bcf17876594f7d96d9247d42e4104abb25fe8bdbd79647fc2dff74409c87c",
+      "dist/Panel_Journal/README.txt": "d518b568baa241650358848dcba0eca09e835a3a3443f27456edceed3e504060",
+      "dist/Panel_Journal/assets/logo_140x140.png": "d9c163f4c1f6babed09e9d166fc5bad290e2f0abc055ef5ff58e60c045322cba",
+      "dist/Panel_Journal/assets/logo_200x200.png": "cb76db1b5338d8078b0c816c6a5586741fa7c5a0750451e50b38b913ac2a8b7f",
+      "dist/Panel_Journal/assets/logo_60x60.png": "bf9ff6d0b5f215f49c81d9712d49f9b58f35d67a6bb7e3a423fdf85a3c46c33e",
+      "dist/Panel_Journal/changelog.md": "2d1bbdadfc9d01d2b231287a5ebaffc47db32852799c02cd95300012a2ed2c3c",
+      "dist/Panel_Journal/listing.txt": "c9da66b211da6f92ba2b15b01e894d377f1efe464a5362f523209f89543bc6bd",
+      "dist/Panel_Journal/screenshots/README.txt": "49eac49f5cd79e2f810712746baaf23e420e08d4f2b14f797d68d7acde49b61a",
+      "dist/Panel_Journal/version.txt": "a8889d42e19a51be176139ec74db4071d6ca7ac213741b9cf047745faa8966fa",
+      "dist/Panel_News/Panel_News.ex5": "047f312dad2ac0774cc79cf8ce7998fc9cf4ff7b9c2bbcd8d038fc93f0f59482",
+      "dist/Panel_News/README.txt": "1f80a64eecb7c5dab6952a6c8eb358446e4bbd0aa6e585c37ea7b8a2fd5473a7",
+      "dist/Panel_News/assets/logo_140x140.png": "9a31e19850e8e94e9849727a785f8a57ca18938a9c775be3a9012a942378eea8",
+      "dist/Panel_News/assets/logo_200x200.png": "9b8341f4af783dd944a9c32864d02d37ebe0a80c7801f26fce60677b5968b8db",
+      "dist/Panel_News/assets/logo_60x60.png": "bc34e26dfe803261cee0752b841e631ee7181b8451071b35a7ce1170ecce3e7d",
+      "dist/Panel_News/changelog.md": "07b2502ebbcfd24301a09244e6296ab54b3c3197a2e67e29baf573aea2d09826",
+      "dist/Panel_News/listing.txt": "0ebbb7ac41839b9e330f8e417e8583cc5314344aaa969479e9ab30f0bcef35e2",
+      "dist/Panel_News/screenshots/README.txt": "49eac49f5cd79e2f810712746baaf23e420e08d4f2b14f797d68d7acde49b61a",
+      "dist/Panel_News/version.txt": "dea24cc848ef3fb7dfe7b2e8d6218fc560381bb763f15948d98943884b1d3cef",
+      "dist/Panel_Risk/Panel_Risk.ex5": "f89acab37e35ae469995580a275b0b2a96bf0a17304a14fd6bd0f3cfeb36a971",
+      "dist/Panel_Risk/README.txt": "ed40a53f5fcd2b745336ffe9422460b43e1b1e8ddb218c022aaa2314cc382436",
+      "dist/Panel_Risk/assets/logo_140x140.png": "c93402dd459a5931c11d7272a8d921dbae2e9388fefe3eada5df4d63df799a21",
+      "dist/Panel_Risk/assets/logo_200x200.png": "65fb7e74f2d8a4d1f6f66cb66237f3457dd1b29bf770c34ef2033b658e50a3c3",
+      "dist/Panel_Risk/assets/logo_60x60.png": "8a24f5fb1290d50aefcc9dfb89ec44efed0cd996057a2e7d146e1bdb0367757d",
+      "dist/Panel_Risk/changelog.md": "9bef425bca04e31afc8921d9b1092cefa1f3802a9ff81c581ccc2d4f63fb4f6f",
+      "dist/Panel_Risk/listing.txt": "544affcc903e95992b5906b57a9980ad4a42175fbe4cf52c847e8e7a9f8eef31",
+      "dist/Panel_Risk/screenshots/README.txt": "88d1894757a25266916989d129cae708be2acd748ec5f45798a25f53ffc04f5a",
+      "dist/Panel_Risk/screenshots/levels_and_money_card.png": "03974eefd9b6c73ba6dfee0f518b7315b4ed2c4b2848ceb1cde146a39c75372e",
+      "dist/Panel_Risk/screenshots/position_render_buy.png": "d07edb9f24657b820d9ba97a4bb519af82269378f9a75dfe096c012111f2fb1d",
+      "dist/Panel_Risk/screenshots/position_render_sell.png": "9187e335824dca58b2812ff974490e1c6bfa126a743fe5ea8727f9d61bfa375c",
+      "dist/Panel_Risk/version.txt": "d87d649be56c644ea20dfca696aa3bc8cb92c5eb6610122479124ea089c8a6a9",
+      "dist/System_A_B/Panel_Core.ex5": "5a75581643330f125e5dcda00ef6229f81baa32d140b09b2a0861a1bdeb0b919",
+      "dist/System_A_B/Panel_Journal.ex5": "469bcf17876594f7d96d9247d42e4104abb25fe8bdbd79647fc2dff74409c87c",
+      "dist/System_A_B/Panel_News.ex5": "047f312dad2ac0774cc79cf8ce7998fc9cf4ff7b9c2bbcd8d038fc93f0f59482",
+      "dist/System_A_B/Panel_Risk.ex5": "f89acab37e35ae469995580a275b0b2a96bf0a17304a14fd6bd0f3cfeb36a971",
+      "dist/System_A_B/README.txt": "4a5303596a6e70f2d2f0fc5ab59f2e59436722a58fcd09c7b9e629b9ecd8fc9a",
+      "dist/System_A_B/assets/logo_140x140.png": "61369884fca1115b5722c834b0bc94cde6fbf691c25af07687ba19347389852b",
+      "dist/System_A_B/assets/logo_200x200.png": "dc2acf3b55bd8a67035f35e23d05cf49cb700ebed30dc473f7f53853059e93f5",
+      "dist/System_A_B/assets/logo_60x60.png": "17be6843d3932ce5a8558ccd344982e2c12105e35df863e76d553973cf591912",
+      "dist/System_A_B/changelog.md": "1266cdf06041390114d90b30dddb8e03cb445a023f8975fe395e9937141572e8",
+      "dist/System_A_B/listing.txt": "2d7bb073e35dc33de77b7720557b36fc2ed95f9ddfee2317b18bccaf1a5bf891",
+      "dist/System_A_B/mql5/include/RiskGovernance.mqh": "5c8645005bc15c11a02de5a142edbd02f2ec094b0722f37819c0b81ebbc0e988",
+      "dist/System_A_B/mql5/panel/RiskGovernancePanel.mq5": "c9d1bf988cdce9852e3a40462b2c3cbc1c9029b684341f5be27d84087e1a6282",
+      "dist/System_A_B/screenshots/README.txt": "88d1894757a25266916989d129cae708be2acd748ec5f45798a25f53ffc04f5a",
+      "dist/System_A_B/screenshots/levels_and_money_card.png": "03974eefd9b6c73ba6dfee0f518b7315b4ed2c4b2848ceb1cde146a39c75372e",
+      "dist/System_A_B/screenshots/position_render_buy.png": "d07edb9f24657b820d9ba97a4bb519af82269378f9a75dfe096c012111f2fb1d",
+      "dist/System_A_B/screenshots/position_render_sell.png": "9187e335824dca58b2812ff974490e1c6bfa126a743fe5ea8727f9d61bfa375c",
+      "dist/System_A_B/src/mql5bots/system/chassis.py": "47d85a937710072c993f37c4c8b9d7efef98de096b705400573639d058ce3d37",
+      "dist/System_A_B/src/mql5bots/system/console.py": "75873b78a5dda51e7126d8a7ac705f28e69bb3e407ff5d69338a9a51412dacfa",
+      "dist/System_A_B/tools/verification_report.py": "27dd24a4ed6ae7a1982ee75e2416156ca1e2493998e1bd1e13ec37fd19115a47",
+      "dist/System_A_B/version.txt": "b97abb2490ec923169cc19dd9e8bc85ca3d5d707545ce63789485587d8cdd390",
+      "dist/_generator/build_ship_bundles.py": "e1ba440eaed685fd85a5098fc912c76ff34d70cede3d74849e1de08f0b4b5445"
+    },
+    "run2_sha256": {
+      "dist/Panel_Enforcement/Panel_Enforcement.ex5": "9e5cba417b55d3efe2b6521461fece0f40e530d19c54e0cffa398684e3feed61",
+      "dist/Panel_Enforcement/README.txt": "3921d7b2040dd0976bba243b06f914149f681d9cb0f24e281b55933352341271",
+      "dist/Panel_Enforcement/assets/logo_140x140.png": "9e525538a5d3cfb98e0c396df999ef42f8913e652f37dbc610a92b28626c2e96",
+      "dist/Panel_Enforcement/assets/logo_200x200.png": "16e3448181f76062027be6938b5fdcd29f67a0048b5ebf84e87e116f2cfdccac",
+      "dist/Panel_Enforcement/assets/logo_60x60.png": "3a48cc0f0b88f5eef66e74c79a60d6e4a9e560ad3094ad5b5b465cd2a06bb0b6",
+      "dist/Panel_Enforcement/changelog.md": "aacbd6a7bc0440aa342000d927ed320ad44d509b99a7cf88ac09cd930312ecae",
+      "dist/Panel_Enforcement/listing.txt": "9a73ae18c7440b1843898a4c6aeadb12208c52454f26bd4f320696cc8521fb01",
+      "dist/Panel_Enforcement/screenshots/README.txt": "49eac49f5cd79e2f810712746baaf23e420e08d4f2b14f797d68d7acde49b61a",
+      "dist/Panel_Enforcement/version.txt": "be5c785ac07a555ba26bb29da88e15f84045457f80fcc300618245d8a176adc0",
+      "dist/Panel_Journal/Panel_Journal.ex5": "469bcf17876594f7d96d9247d42e4104abb25fe8bdbd79647fc2dff74409c87c",
+      "dist/Panel_Journal/README.txt": "d518b568baa241650358848dcba0eca09e835a3a3443f27456edceed3e504060",
+      "dist/Panel_Journal/assets/logo_140x140.png": "d9c163f4c1f6babed09e9d166fc5bad290e2f0abc055ef5ff58e60c045322cba",
+      "dist/Panel_Journal/assets/logo_200x200.png": "cb76db1b5338d8078b0c816c6a5586741fa7c5a0750451e50b38b913ac2a8b7f",
+      "dist/Panel_Journal/assets/logo_60x60.png": "bf9ff6d0b5f215f49c81d9712d49f9b58f35d67a6bb7e3a423fdf85a3c46c33e",
+      "dist/Panel_Journal/changelog.md": "2d1bbdadfc9d01d2b231287a5ebaffc47db32852799c02cd95300012a2ed2c3c",
+      "dist/Panel_Journal/listing.txt": "c9da66b211da6f92ba2b15b01e894d377f1efe464a5362f523209f89543bc6bd",
+      "dist/Panel_Journal/screenshots/README.txt": "49eac49f5cd79e2f810712746baaf23e420e08d4f2b14f797d68d7acde49b61a",
+      "dist/Panel_Journal/version.txt": "a8889d42e19a51be176139ec74db4071d6ca7ac213741b9cf047745faa8966fa",
+      "dist/Panel_News/Panel_News.ex5": "047f312dad2ac0774cc79cf8ce7998fc9cf4ff7b9c2bbcd8d038fc93f0f59482",
+      "dist/Panel_News/README.txt": "1f80a64eecb7c5dab6952a6c8eb358446e4bbd0aa6e585c37ea7b8a2fd5473a7",
+      "dist/Panel_News/assets/logo_140x140.png": "9a31e19850e8e94e9849727a785f8a57ca18938a9c775be3a9012a942378eea8",
+      "dist/Panel_News/assets/logo_200x200.png": "9b8341f4af783dd944a9c32864d02d37ebe0a80c7801f26fce60677b5968b8db",
+      "dist/Panel_News/assets/logo_60x60.png": "bc34e26dfe803261cee0752b841e631ee7181b8451071b35a7ce1170ecce3e7d",
+      "dist/Panel_News/changelog.md": "07b2502ebbcfd24301a09244e6296ab54b3c3197a2e67e29baf573aea2d09826",
+      "dist/Panel_News/listing.txt": "0ebbb7ac41839b9e330f8e417e8583cc5314344aaa969479e9ab30f0bcef35e2",
+      "dist/Panel_News/screenshots/README.txt": "49eac49f5cd79e2f810712746baaf23e420e08d4f2b14f797d68d7acde49b61a",
+      "dist/Panel_News/version.txt": "dea24cc848ef3fb7dfe7b2e8d6218fc560381bb763f15948d98943884b1d3cef",
+      "dist/Panel_Risk/Panel_Risk.ex5": "f89acab37e35ae469995580a275b0b2a96bf0a17304a14fd6bd0f3cfeb36a971",
+      "dist/Panel_Risk/README.txt": "ed40a53f5fcd2b745336ffe9422460b43e1b1e8ddb218c022aaa2314cc382436",
+      "dist/Panel_Risk/assets/logo_140x140.png": "c93402dd459a5931c11d7272a8d921dbae2e9388fefe3eada5df4d63df799a21",
+      "dist/Panel_Risk/assets/logo_200x200.png": "65fb7e74f2d8a4d1f6f66cb66237f3457dd1b29bf770c34ef2033b658e50a3c3",
+      "dist/Panel_Risk/assets/logo_60x60.png": "8a24f5fb1290d50aefcc9dfb89ec44efed0cd996057a2e7d146e1bdb0367757d",
+      "dist/Panel_Risk/changelog.md": "9bef425bca04e31afc8921d9b1092cefa1f3802a9ff81c581ccc2d4f63fb4f6f",
+      "dist/Panel_Risk/listing.txt": "544affcc903e95992b5906b57a9980ad4a42175fbe4cf52c847e8e7a9f8eef31",
+      "dist/Panel_Risk/screenshots/README.txt": "88d1894757a25266916989d129cae708be2acd748ec5f45798a25f53ffc04f5a",
+      "dist/Panel_Risk/screenshots/levels_and_money_card.png": "03974eefd9b6c73ba6dfee0f518b7315b4ed2c4b2848ceb1cde146a39c75372e",
+      "dist/Panel_Risk/screenshots/position_render_buy.png": "d07edb9f24657b820d9ba97a4bb519af82269378f9a75dfe096c012111f2fb1d",
+      "dist/Panel_Risk/screenshots/position_render_sell.png": "9187e335824dca58b2812ff974490e1c6bfa126a743fe5ea8727f9d61bfa375c",
+      "dist/Panel_Risk/version.txt": "d87d649be56c644ea20dfca696aa3bc8cb92c5eb6610122479124ea089c8a6a9",
+      "dist/System_A_B/Panel_Core.ex5": "5a75581643330f125e5dcda00ef6229f81baa32d140b09b2a0861a1bdeb0b919",
+      "dist/System_A_B/Panel_Journal.ex5": "469bcf17876594f7d96d9247d42e4104abb25fe8bdbd79647fc2dff74409c87c",
+      "dist/System_A_B/Panel_News.ex5": "047f312dad2ac0774cc79cf8ce7998fc9cf4ff7b9c2bbcd8d038fc93f0f59482",
+      "dist/System_A_B/Panel_Risk.ex5": "f89acab37e35ae469995580a275b0b2a96bf0a17304a14fd6bd0f3cfeb36a971",
+      "dist/System_A_B/README.txt": "4a5303596a6e70f2d2f0fc5ab59f2e59436722a58fcd09c7b9e629b9ecd8fc9a",
+      "dist/System_A_B/assets/logo_140x140.png": "61369884fca1115b5722c834b0bc94cde6fbf691c25af07687ba19347389852b",
+      "dist/System_A_B/assets/logo_200x200.png": "dc2acf3b55bd8a67035f35e23d05cf49cb700ebed30dc473f7f53853059e93f5",
+      "dist/System_A_B/assets/logo_60x60.png": "17be6843d3932ce5a8558ccd344982e2c12105e35df863e76d553973cf591912",
+      "dist/System_A_B/changelog.md": "1266cdf06041390114d90b30dddb8e03cb445a023f8975fe395e9937141572e8",
+      "dist/System_A_B/listing.txt": "2d7bb073e35dc33de77b7720557b36fc2ed95f9ddfee2317b18bccaf1a5bf891",
+      "dist/System_A_B/mql5/include/RiskGovernance.mqh": "5c8645005bc15c11a02de5a142edbd02f2ec094b0722f37819c0b81ebbc0e988",
+      "dist/System_A_B/mql5/panel/RiskGovernancePanel.mq5": "c9d1bf988cdce9852e3a40462b2c3cbc1c9029b684341f5be27d84087e1a6282",
+      "dist/System_A_B/screenshots/README.txt": "88d1894757a25266916989d129cae708be2acd748ec5f45798a25f53ffc04f5a",
+      "dist/System_A_B/screenshots/levels_and_money_card.png": "03974eefd9b6c73ba6dfee0f518b7315b4ed2c4b2848ceb1cde146a39c75372e",
+      "dist/System_A_B/screenshots/position_render_buy.png": "d07edb9f24657b820d9ba97a4bb519af82269378f9a75dfe096c012111f2fb1d",
+      "dist/System_A_B/screenshots/position_render_sell.png": "9187e335824dca58b2812ff974490e1c6bfa126a743fe5ea8727f9d61bfa375c",
+      "dist/System_A_B/src/mql5bots/system/chassis.py": "47d85a937710072c993f37c4c8b9d7efef98de096b705400573639d058ce3d37",
+      "dist/System_A_B/src/mql5bots/system/console.py": "75873b78a5dda51e7126d8a7ac705f28e69bb3e407ff5d69338a9a51412dacfa",
+      "dist/System_A_B/tools/verification_report.py": "27dd24a4ed6ae7a1982ee75e2416156ca1e2493998e1bd1e13ec37fd19115a47",
+      "dist/System_A_B/version.txt": "b97abb2490ec923169cc19dd9e8bc85ca3d5d707545ce63789485587d8cdd390",
+      "dist/_generator/build_ship_bundles.py": "e1ba440eaed685fd85a5098fc912c76ff34d70cede3d74849e1de08f0b4b5445"
+    },
+    "diff_result": "IDENTICAL - 0 files differ between run1 and run2",
+    "files_compared": 60
+  },
+  "correctness_vs_s6_state": {
+    "note": "run1 output compared against the captured S6 state.",
+    "removed": [],
+    "added": [],
+    "changed": [
+      "dist/Panel_Risk/README.txt",
+      "dist/Panel_Risk/screenshots/README.txt",
+      "dist/System_A_B/README.txt",
+      "dist/System_A_B/screenshots/README.txt",
+      "dist/_generator/build_ship_bundles.py"
+    ],
+    "listing_txt_byte_identical_to_s6": true,
+    "assets_byte_identical_to_s6": true
+  },
+  "assets_check": {
+    "expected": 15,
+    "found": 15,
+    "all_sha256_match_s6_snapshot": true,
+    "paths": "dist/{Panel_Risk,Panel_Journal,Panel_News,Panel_Enforcement,System_A_B}/assets/logo_{200x200,140x140,60x60}.png"
+  },
+  "listing_check": {
+    "all_five_carry_S6_name": true,
+    "all_five_carry_capture_brief": true,
+    "detail": "each listing.txt carries its S6 Name with the correct character count, and the capture brief ('SLOT 1 (required):' plus the LOGO SET line pointing at assets/ and docs/ASSET_SPEC.md)."
+  },
+  "test_gate": {
+    "canonical": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "known_baseline": "2321 passed, 6 skipped, 1 xfailed (plus 2 environmental macOS PermissionError failures in test_fix_execution_ac.py that are not this unit's)",
+    "run_by_this_unit": false,
+    "why": "this unit changed only dist/** (the generator and generated bundle files) and out/wave_ship/S7.json. No Python, MQL5 or test source changed. Verified no test reads dist/ or the generator (grep for 'dist/' and 'build_ship_bundles' in tests/ returns nothing), so the suite result is unaffected. A full-suite run must be backgrounded and is not needed here."
+  },
+  "note_on_out_wave_ship_S1_json": "The generator writes out/wave_ship/S1.json on every run; running it therefore refreshes S1.json. Its record fields that were stale about dist/ (logo gap, screenshot gap, known gaps) were brought in line with the current truth inside the generator (the generator is this unit's path).",
+  "honesty_boundary": {
+    "did": [
+      "confirmed the defect by re-running the unmodified generator and diffing",
+      "enumerated every stale hard-coded value",
+      "read the S6 Names and capture brief from the current dist/*/listing.txt and out/wave_ship/S6.json (no name or asset invented)",
+      "made the generator emit the S6 [SCREENSHOTS] block byte-for-byte",
+      "made the generator preserve dist/*/assets/",
+      "proved idempotency with a double run and identical 60-file hash snapshots",
+      "verified 15 assets, the five Names and the capture briefs after the double run",
+      "verified 0 non-comment order-path lines across the five panels",
+      "verified no external link in the shipped .ex5"
+    ],
+    "did_not": [
+      "invent a product name or an asset",
+      "claim a moderation pass",
+      "run the full test suite (not needed; no source changed)",
+      "fabricate a marketplace requirement (the 640x480 vs 720-min conflict is quoted from S6's live-fetched pages and flagged, not resolved by guessing)",
+      "assert reproducibility without proving it"
+    ],
+    "limitation": "The generator PRESERVES dist/*/assets/ when present; it does not synthesise the logo set. If assets/ is absent before a run (e.g. a fresh checkout), the run will not recreate it - that is the 'preserve, do not invent' contract this unit was given."
+  }
+}

@@ -1,0 +1,1393 @@
+{
+  "basis_declaration": {
+    "cost_bps": 22.185,
+    "cost_provenance": "the DCC records' programme_wide_bps (E6's measured mean at $1M notional); a declared programme convention, not any one basket's own cost, which the records state ranges from 22.6 to 124 bps",
+    "n_trials": 8.0,
+    "periods_per_year": null,
+    "price_dir": "/Users/ahmedhassan/knowledge/dcc-phase-signals/data/prices",
+    "sample_length": "the number of return OBSERVATIONS in the signal's own series",
+    "sharpe_units": "per_period",
+    "trial_set": "the eight registered cluster rules (registry.cluster_ids())",
+    "why_this_basis": "signalterm's deflated Sharpe is documented to take a PER-PERIOD Sharpe with T = observations, and it is not scale-invariant in the Sharpe; the per-period Sharpe and T are therefore taken from ONE array so they cannot disagree",
+    "window": [
+      "2020-10-14",
+      "2026-10-13"
+    ],
+    "window_label": "TEST"
+  },
+  "correction_to_the_brief": {
+    "consequence": "the reading below REPRODUCES that table exactly (C3 1.000, C5 1.000, C7 0.973, C8 0.370) and then recomputes it in the statistic's own units, where none of the eight clears 0.97",
+    "label": "FETCHED (the record tree and the document, both read)",
+    "the_brief_says": "'Eight DCC signals have no deflated Sharpe at all. Their records carry no trial variance, no observation count and no moments.'",
+    "what_the_tree_shows": "both halves are half right. No delivered DCC RECORD carries a deflated Sharpe, and none carries the inputs -- but docs/WAVE_DCC_ENHANCED_RESULTS.md does publish a Phi(z) table for all eight, produced by dccsignals.validation.deflated_sharpe_for",
+    "why_it_is_still_a_gap": "that table is computed in the wrong basis (annualised Sharpe and annualised trial variance against the OBSERVATION count) so it is not a gate reading, and it lives in prose rather than in any record -- which is why the gate's condition was never applied"
+  },
+  "deliverable": "the deflated Sharpe for the eight DCC phase signals, computed in the statistic's documented units from inputs derived from the DCC repo's own price data and signal definitions, with all four gate conditions reported",
+  "disclosure": {
+    "benchmark_is_hindsight_selected": "the baskets were chosen in 2026 for being today's leaders, which inflates buy-and-hold and makes every comparison here conservative",
+    "dcc_records_not_edited": true,
+    "no_dev_window_reading": "only the TEST window is deflated here; a DEV reading is outside this unit's scope and is not claimed",
+    "no_window_is_virgin": "both DEV and TEST have been read by earlier waves; the protocol is a discipline, not a claim of uncontaminated out-of-sample data",
+    "records_read_never_written": true,
+    "this_unit_measures_and_does_not_tune": true
+  },
+  "disk_free_kb": 2279216,
+  "generated_at": "2026-10-20T03:14:25.115377+00:00",
+  "inputs_derivation": {
+    "harness": "dccsignals.engine.backtest_cluster_series (the DCC repo's frozen harness)",
+    "label": "MEASURED (derived here from the DCC repo's own data and definitions)",
+    "moments": "the series' own skew and RAW kurtosis",
+    "observation_count": "len(series) per signal",
+    "price_data": "/Users/ahmedhassan/knowledge/dcc-phase-signals/data/prices (the DCC repo's own TEST corpus)",
+    "signal_definitions": "dccsignals.clusters.c1..c8 .signal, imported",
+    "trial_variance": "the variance of the eight registered rules' per-period Sharpes, measured on the same cost basis as the reading it deflates",
+    "why_derived": "the delivered records carry no trial-Sharpe variance, no observation count and no moments, so the statistic could not be computed from them"
+  },
+  "iron_rules_upheld": {
+    "bots_withheld": true,
+    "bots_withheld_count": 14,
+    "no_candidate_promoted": true,
+    "no_input_fabricated": true,
+    "no_promise_words": "no superlative and no promise of a positive result appears in this record or in the tool",
+    "no_signal_tuned": true,
+    "statistic_not_rebuilt": "the deflated Sharpe, the expected-max-Sharpe bar and CSCV are signalterm's, reached through mql5bots.loop.deflator and dccsignals.validation; no arithmetic of any of them is reimplemented here"
+  },
+  "none_is_not_measured": {
+    "deflation_computable_for_all_eight": true,
+    "rule": "an input that does not exist is None and names the missing input; 0.0 is never substituted",
+    "zero_substituted_anywhere": false
+  },
+  "not_measured": [
+    {
+      "cluster": "C7_incident_optimize",
+      "impact": "the reading at the declared programme-wide cost is MEASURED and is what the condition reads; only this sensitivity is absent",
+      "missing_input": "the basket's own measured per-change cost, as a recorded number",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "Phi(z) at C7_incident_optimize's OWN measured per-change cost",
+      "why": "out/wave_fix2/H7.json states the C7 basket's measured cost only as a rounded prose figure ('~22.62 bps per unit change, 4.52x the flat rate'); no per-change mean is stored as a number"
+    },
+    {
+      "cluster": "C8_refresh_decommission",
+      "impact": "the reading at the declared programme-wide cost is MEASURED and is what the condition reads; only this sensitivity is absent",
+      "missing_input": "the basket's own measured per-change cost, as a recorded number",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "Phi(z) at C8_refresh_decommission's OWN measured per-change cost",
+      "why": "out/wave_fix2/H8.json carries no cost figure for the C8 basket at all; its record reports no per-change mean"
+    },
+    {
+      "cluster": null,
+      "impact": "the n_trials=16 sensitivity is reported as INFERRED, not MEASURED, and raises the bar rather than lowering it",
+      "missing_input": "the extra trials' Sharpes -- the re-spec units' per-cluster Sharpes are not all recorded, so V for a 16-trial family cannot be measured",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "the trial-Sharpe variance of a family wider than the eight registered rules",
+      "why": "V[{SR_n}] must be the variance of the Sharpes actually searched; holding the eight-trial value while raising N is an INFERENCE and is labelled as one"
+    },
+    {
+      "cluster": null,
+      "impact": "the condition reads the family value for every member, which is what the programme's gate does; the scope is stated on every condition row",
+      "missing_input": "a per-signal PBO does not exist: CSCV is defined over the trial matrix, so there is one value for the family and none for one series",
+      "status": "NOT MEASURED",
+      "value": null,
+      "what": "a per-signal probability of backtest overfitting",
+      "why": "attributing the family value to a single signal as if it were its own would be a category error"
+    }
+  ],
+  "pbo": {
+    "by_split_count": {
+      "16": 0.6993783993783994,
+      "8": 0.6571428571428571
+    },
+    "missing_input": null,
+    "scope": "family",
+    "source": "dccsignals.validation.pbo -> signalterm CSCV",
+    "status": "MEASURED",
+    "trials_in_the_matrix": 8,
+    "value": 0.6993783993783994,
+    "which_one_the_condition_reads": 16,
+    "why_16": "declared before the reading: of the two split counts the DCC layer reports, the wider one is the more conservative"
+  },
+  "reproduce": {
+    "the_record": "env -u PYTHONPATH /usr/bin/python3 tools/dcc_deflation.py",
+    "the_test": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_dcc_deflation.py -ra",
+    "the_whole_gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest"
+  },
+  "signals": [
+    {
+      "annualised_sharpe": -0.5739605212044678,
+      "cluster": "C1_demand_site",
+      "deflation_as_recorded_pairing": {
+        "annualised_sharpe_in": -0.01939067000068419,
+        "annualised_trial_variance_in": 0.05885544426765617,
+        "missing_input": null,
+        "moment_convention_note": "the DCC adapter standardises by the SAMPLE standard deviation while dividing by n, so its skew and raw kurtosis differ from the population estimators used here by ((n-1)/n)**1.5 and ((n-1)/n)**2; at n=1505 that moves Phi by ~2.5e-5, which is why this reproduction tracks the adapter's value without matching it to the last digit",
+        "phi_z": 9.744295322182244e-48,
+        "sample_length_in": 1505.0,
+        "status": "MEASURED",
+        "what_the_basis_actually_is": "ANNUALISED Sharpe and ANNUALISED trial variance against the OBSERVATION count; declared per-period because that is what the statistic received. A reproduction of a record, not a certified basis"
+      },
+      "deflation_confirmed_by_the_dcc_adapter": {
+        "dcc_adapter_value": -1.8891018398296217e-49,
+        "missing_input": null,
+        "phi_z": 9.742323703940944e-48,
+        "returns": "Sharpe * Phi(z) from dccsignals.validation.deflated_sharpe_for",
+        "status": "MEASURED"
+      },
+      "deflation_declared_annualised": {
+        "bar_annualised": 1.3443141017360896,
+        "missing_input": null,
+        "periods_per_year": 252.0,
+        "phi_z": 0.0026001467985024233,
+        "sample_length": 1505.0,
+        "status": "MEASURED",
+        "units": "annualised"
+      },
+      "deflation_declared_basis": {
+        "bar_annualised": 1.3443141017360896,
+        "bar_per_period": 0.0846838285035923,
+        "clears_the_bar": false,
+        "missing_input": null,
+        "n_trials": 8.0,
+        "per_period_sharpe": -0.03615611432085801,
+        "periods_per_year": null,
+        "phi_z": 0.0026001467985024233,
+        "raw_kurtosis": 7.1205124184150845,
+        "sample_length": 1505.0,
+        "skew": 0.06540584810724467,
+        "status": "MEASURED",
+        "trial_sharpe_variance": 0.0006106766919089221,
+        "units": "per_period"
+      },
+      "gate_conditions": [
+        {
+          "basis": "total net return on the TEST window at 22.185 bps per position change",
+          "condition": "positive_net_at_measured_cost",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.5190906401168964
+        },
+        {
+          "basis": "information ratio against buy-and-hold of the SAME basket on the identical axis",
+          "condition": "positive_information_ratio",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.8081172456830735
+        },
+        {
+          "basis": "Phi(z) in the statistic's documented units: per-period Sharpe, T = the observation count, per-period trial variance, the series' own moments",
+          "condition": "deflated_sharpe_ge_0.97",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.97,
+          "value": 0.0026001467985024233
+        },
+        {
+          "basis": "family-level CSCV over the eight registered rules; one value for the family, not a per-series statistic",
+          "condition": "pbo_below_0.5",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.5,
+          "value": 0.6993783993783994
+        }
+      ],
+      "n_observations": 1505,
+      "per_period_sharpe": -0.03615611432085801,
+      "raw_kurtosis": 7.1205124184150845,
+      "sensitivity_flat_cost": {
+        "cost_bps": 5.0,
+        "information_ratio": -0.4729818603306902,
+        "label": "the flat assumption the delivered table was produced at; reported as a sensitivity, not as the basis the gate reads",
+        "net_total_return": -0.11498702396249394,
+        "phi_z_as_recorded_pairing": 9.744295322182244e-48,
+        "phi_z_declared_basis": 0.18086797337201357
+      },
+      "sensitivity_own_measured_cost": {
+        "bar_per_period": 0.08638915184157331,
+        "cost_bps": 24.074205069624018,
+        "cost_provenance": "out/wave_fix2/H1.json cost.c1_measured_detail.test.mean_bps",
+        "label": "FETCHED cost, MEASURED Phi(z) at that cost",
+        "missing_input": null,
+        "phi_z": 0.00131779100397734,
+        "status": "MEASURED"
+      },
+      "sensitivity_wider_family_n_trials_16": {
+        "label": "INFERRED: N is raised with V held at the eight-trial value, because the extra trials' Sharpes are not recorded. Not a measurement of that family",
+        "n_trials": 16.0,
+        "phi_z": 0.0009015910165595597,
+        "trial_sharpe_variance": 0.0006106766919089221
+      },
+      "signal_module": "dccsignals.clusters.c1_demand_site",
+      "signal_of_record": "clusters.c1_demand_site.signal, imported from the DCC repo",
+      "skew": 0.06540584810724467,
+      "trial_sharpe_variance_annualised": 0.15389052636104836,
+      "verdict_changed": false,
+      "verdict_four_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 4,
+        "conditions_failed": 4,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      "verdict_three_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 3,
+        "conditions_failed": 3,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      }
+    },
+    {
+      "annualised_sharpe": -0.13664180896851522,
+      "cluster": "C2_design_engineering",
+      "deflation_as_recorded_pairing": {
+        "annualised_sharpe_in": 0.11804512264180538,
+        "annualised_trial_variance_in": 0.05885544426765617,
+        "missing_input": null,
+        "moment_convention_note": "the DCC adapter standardises by the SAMPLE standard deviation while dividing by n, so its skew and raw kurtosis differ from the population estimators used here by ((n-1)/n)**1.5 and ((n-1)/n)**2; at n=1505 that moves Phi by ~2.5e-5, which is why this reproduction tracks the adapter's value without matching it to the last digit",
+        "phi_z": 5.050350616002118e-18,
+        "sample_length_in": 1505.0,
+        "status": "MEASURED",
+        "what_the_basis_actually_is": "ANNUALISED Sharpe and ANNUALISED trial variance against the OBSERVATION count; declared per-period because that is what the statistic received. A reproduction of a record, not a certified basis"
+      },
+      "deflation_confirmed_by_the_dcc_adapter": {
+        "dcc_adapter_value": 5.931231235879922e-19,
+        "missing_input": null,
+        "phi_z": 5.024545786510447e-18,
+        "returns": "Sharpe * Phi(z) from dccsignals.validation.deflated_sharpe_for",
+        "status": "MEASURED"
+      },
+      "deflation_declared_annualised": {
+        "bar_annualised": 1.3771697851478073,
+        "missing_input": null,
+        "periods_per_year": 252.0,
+        "phi_z": 0.04110373368188027,
+        "sample_length": 1505.0,
+        "status": "MEASURED",
+        "units": "annualised"
+      },
+      "deflation_declared_basis": {
+        "bar_annualised": 1.3771697851478073,
+        "bar_per_period": 0.08675354201460361,
+        "clears_the_bar": false,
+        "missing_input": null,
+        "n_trials": 8.0,
+        "per_period_sharpe": -0.008607624886302059,
+        "periods_per_year": null,
+        "phi_z": 0.04110373368188027,
+        "raw_kurtosis": 12.64082655032484,
+        "sample_length": 1505.0,
+        "skew": -0.8176990506992965,
+        "status": "MEASURED",
+        "trial_sharpe_variance": 0.0006106766919089221,
+        "units": "per_period"
+      },
+      "gate_conditions": [
+        {
+          "basis": "total net return on the TEST window at 22.185 bps per position change",
+          "condition": "positive_net_at_measured_cost",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.28971404523656463
+        },
+        {
+          "basis": "information ratio against buy-and-hold of the SAME basket on the identical axis",
+          "condition": "positive_information_ratio",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -1.211173646058961
+        },
+        {
+          "basis": "Phi(z) in the statistic's documented units: per-period Sharpe, T = the observation count, per-period trial variance, the series' own moments",
+          "condition": "deflated_sharpe_ge_0.97",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.97,
+          "value": 0.04110373368188027
+        },
+        {
+          "basis": "family-level CSCV over the eight registered rules; one value for the family, not a per-series statistic",
+          "condition": "pbo_below_0.5",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.5,
+          "value": 0.6993783993783994
+        }
+      ],
+      "n_observations": 1505,
+      "per_period_sharpe": -0.008607624886302059,
+      "raw_kurtosis": 12.64082655032484,
+      "sensitivity_flat_cost": {
+        "cost_bps": 5.0,
+        "information_ratio": -1.03354180483759,
+        "label": "the flat assumption the delivered table was produced at; reported as a sensitivity, not as the basis the gate reads",
+        "net_total_return": 0.004654411282509985,
+        "phi_z_as_recorded_pairing": 5.050350616002118e-18,
+        "phi_z_declared_basis": 0.282808342639875
+      },
+      "sensitivity_own_measured_cost": {
+        "bar_per_period": 0.0986349034723222,
+        "cost_bps": 34.687726372301725,
+        "cost_provenance": "out/wave_fix2/H2.json basket_measured_cost_bps_test",
+        "label": "FETCHED cost, MEASURED Phi(z) at that cost",
+        "missing_input": null,
+        "phi_z": 0.00401904321676461,
+        "status": "MEASURED"
+      },
+      "sensitivity_wider_family_n_trials_16": {
+        "label": "INFERRED: N is raised with V held at the eight-trial value, because the extra trials' Sharpes are not recorded. Not a measurement of that family",
+        "n_trials": 16.0,
+        "phi_z": 0.019397046527858824,
+        "trial_sharpe_variance": 0.0006106766919089221
+      },
+      "signal_module": "dccsignals.clusters.c2_design_engineering",
+      "signal_of_record": "clusters.c2_design_engineering.signal, imported from the DCC repo",
+      "skew": -0.8176990506992965,
+      "trial_sharpe_variance_annualised": 0.15389052636104836,
+      "verdict_changed": false,
+      "verdict_four_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 4,
+        "conditions_failed": 4,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      "verdict_three_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 3,
+        "conditions_failed": 3,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      }
+    },
+    {
+      "annualised_sharpe": 0.45089545429344546,
+      "cluster": "C3_supply_procurement",
+      "deflation_as_recorded_pairing": {
+        "annualised_sharpe_in": 0.58747709919403,
+        "annualised_trial_variance_in": 0.05885544426765617,
+        "missing_input": null,
+        "moment_convention_note": "the DCC adapter standardises by the SAMPLE standard deviation while dividing by n, so its skew and raw kurtosis differ from the population estimators used here by ((n-1)/n)**1.5 and ((n-1)/n)**2; at n=1505 that moves Phi by ~2.5e-5, which is why this reproduction tracks the adapter's value without matching it to the last digit",
+        "phi_z": 0.9999999995480479,
+        "sample_length_in": 1505.0,
+        "status": "MEASURED",
+        "what_the_basis_actually_is": "ANNUALISED Sharpe and ANNUALISED trial variance against the OBSERVATION count; declared per-period because that is what the statistic received. A reproduction of a record, not a certified basis"
+      },
+      "deflation_confirmed_by_the_dcc_adapter": {
+        "dcc_adapter_value": 0.5874770989323381,
+        "missing_input": null,
+        "phi_z": 0.9999999995545497,
+        "returns": "Sharpe * Phi(z) from dccsignals.validation.deflated_sharpe_for",
+        "status": "MEASURED"
+      },
+      "deflation_declared_annualised": {
+        "bar_annualised": 1.3578227432755785,
+        "missing_input": null,
+        "periods_per_year": 252.0,
+        "phi_z": 0.3838251311575474,
+        "sample_length": 1505.0,
+        "status": "MEASURED",
+        "units": "annualised"
+      },
+      "deflation_declared_basis": {
+        "bar_annualised": 1.3578227432755785,
+        "bar_per_period": 0.08553479293368288,
+        "clears_the_bar": false,
+        "missing_input": null,
+        "n_trials": 8.0,
+        "per_period_sharpe": 0.02840374379404637,
+        "periods_per_year": null,
+        "phi_z": 0.3838251311575474,
+        "raw_kurtosis": 13.170044068467938,
+        "sample_length": 1505.0,
+        "skew": -0.21828605894949457,
+        "status": "MEASURED",
+        "trial_sharpe_variance": 0.0006106766919089221,
+        "units": "per_period"
+      },
+      "gate_conditions": [
+        {
+          "basis": "total net return on the TEST window at 22.185 bps per position change",
+          "condition": "positive_net_at_measured_cost",
+          "missing_input": null,
+          "passed": true,
+          "status": "MEASURED",
+          "value": 0.6216611999323896
+        },
+        {
+          "basis": "information ratio against buy-and-hold of the SAME basket on the identical axis",
+          "condition": "positive_information_ratio",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -1.015093993780198
+        },
+        {
+          "basis": "Phi(z) in the statistic's documented units: per-period Sharpe, T = the observation count, per-period trial variance, the series' own moments",
+          "condition": "deflated_sharpe_ge_0.97",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.97,
+          "value": 0.3838251311575474
+        },
+        {
+          "basis": "family-level CSCV over the eight registered rules; one value for the family, not a per-series statistic",
+          "condition": "pbo_below_0.5",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.5,
+          "value": 0.6993783993783994
+        }
+      ],
+      "n_observations": 1505,
+      "per_period_sharpe": 0.02840374379404637,
+      "raw_kurtosis": 13.170044068467938,
+      "sensitivity_flat_cost": {
+        "cost_bps": 5.0,
+        "information_ratio": -0.9252811123155109,
+        "label": "the flat assumption the delivered table was produced at; reported as a sensitivity, not as the basis the gate reads",
+        "net_total_return": 0.9847124121888808,
+        "phi_z_as_recorded_pairing": 0.9999999995480479,
+        "phi_z_declared_basis": 0.714612881561351
+      },
+      "sensitivity_own_measured_cost": {
+        "bar_per_period": 0.09311688802766127,
+        "cost_bps": 30.33654100229092,
+        "cost_provenance": "out/wave_fix2/H3.json per_basket_cost_bps.test",
+        "label": "FETCHED cost, MEASURED Phi(z) at that cost",
+        "missing_input": null,
+        "phi_z": 0.22916598176230346,
+        "status": "MEASURED"
+      },
+      "sensitivity_wider_family_n_trials_16": {
+        "label": "INFERRED: N is raised with V held at the eight-trial value, because the extra trials' Sharpes are not recorded. Not a measurement of that family",
+        "n_trials": 16.0,
+        "phi_z": 0.2672122340909061,
+        "trial_sharpe_variance": 0.0006106766919089221
+      },
+      "signal_module": "dccsignals.clusters.c3_supply_procurement",
+      "signal_of_record": "clusters.c3_supply_procurement.signal, imported from the DCC repo",
+      "skew": -0.21828605894949457,
+      "trial_sharpe_variance_annualised": 0.15389052636104836,
+      "verdict_changed": false,
+      "verdict_four_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 4,
+        "conditions_failed": 3,
+        "conditions_passed": 1,
+        "failing_conditions": [
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      "verdict_three_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 3,
+        "conditions_failed": 2,
+        "conditions_passed": 1,
+        "failing_conditions": [
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      }
+    },
+    {
+      "annualised_sharpe": -0.19305577044429797,
+      "cluster": "C4_build_commission",
+      "deflation_as_recorded_pairing": {
+        "annualised_sharpe_in": 0.061571907421276856,
+        "annualised_trial_variance_in": 0.05885544426765617,
+        "missing_input": null,
+        "moment_convention_note": "the DCC adapter standardises by the SAMPLE standard deviation while dividing by n, so its skew and raw kurtosis differ from the population estimators used here by ((n-1)/n)**1.5 and ((n-1)/n)**2; at n=1505 that moves Phi by ~2.5e-5, which is why this reproduction tracks the adapter's value without matching it to the last digit",
+        "phi_z": 1.2237890771113088e-26,
+        "sample_length_in": 1505.0,
+        "status": "MEASURED",
+        "what_the_basis_actually_is": "ANNUALISED Sharpe and ANNUALISED trial variance against the OBSERVATION count; declared per-period because that is what the statistic received. A reproduction of a record, not a certified basis"
+      },
+      "deflation_confirmed_by_the_dcc_adapter": {
+        "dcc_adapter_value": 7.4790036047779e-28,
+        "missing_input": null,
+        "phi_z": 1.2146779136800702e-26,
+        "returns": "Sharpe * Phi(z) from dccsignals.validation.deflated_sharpe_for",
+        "status": "MEASURED"
+      },
+      "deflation_declared_annualised": {
+        "bar_annualised": 1.4234711185114943,
+        "missing_input": null,
+        "periods_per_year": 252.0,
+        "phi_z": 0.029348765085640716,
+        "sample_length": 1505.0,
+        "status": "MEASURED",
+        "units": "annualised"
+      },
+      "deflation_declared_basis": {
+        "bar_annualised": 1.4234711185114943,
+        "bar_per_period": 0.08967025185867536,
+        "clears_the_bar": false,
+        "missing_input": null,
+        "n_trials": 8.0,
+        "per_period_sharpe": -0.012161370422894904,
+        "periods_per_year": null,
+        "phi_z": 0.029348765085640716,
+        "raw_kurtosis": 28.4865814155662,
+        "sample_length": 1505.0,
+        "skew": -1.861799546954567,
+        "status": "MEASURED",
+        "trial_sharpe_variance": 0.0006106766919089221,
+        "units": "per_period"
+      },
+      "gate_conditions": [
+        {
+          "basis": "total net return on the TEST window at 22.185 bps per position change",
+          "condition": "positive_net_at_measured_cost",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.19944197457741109
+        },
+        {
+          "basis": "information ratio against buy-and-hold of the SAME basket on the identical axis",
+          "condition": "positive_information_ratio",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -1.035649658605723
+        },
+        {
+          "basis": "Phi(z) in the statistic's documented units: per-period Sharpe, T = the observation count, per-period trial variance, the series' own moments",
+          "condition": "deflated_sharpe_ge_0.97",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.97,
+          "value": 0.029348765085640716
+        },
+        {
+          "basis": "family-level CSCV over the eight registered rules; one value for the family, not a per-series statistic",
+          "condition": "pbo_below_0.5",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.5,
+          "value": 0.6993783993783994
+        }
+      ],
+      "n_observations": 1505,
+      "per_period_sharpe": -0.012161370422894904,
+      "raw_kurtosis": 28.4865814155662,
+      "sensitivity_flat_cost": {
+        "cost_bps": 5.0,
+        "information_ratio": -0.918250119757886,
+        "label": "the flat assumption the delivered table was produced at; reported as a sensitivity, not as the basis the gate reads",
+        "net_total_return": -0.008078969253852541,
+        "phi_z_as_recorded_pairing": 1.2237890771113088e-26,
+        "phi_z_declared_basis": 0.2383222178844856
+      },
+      "sensitivity_own_measured_cost": {
+        "bar_per_period": 0.1220601831635971,
+        "cost_bps": 54.13891569965411,
+        "cost_provenance": "out/wave_fix2/H4.json cost.v1_measured_cost_test.mean_bps",
+        "label": "FETCHED cost, MEASURED Phi(z) at that cost",
+        "missing_input": null,
+        "phi_z": 7.365201480108005e-06,
+        "status": "MEASURED"
+      },
+      "sensitivity_wider_family_n_trials_16": {
+        "label": "INFERRED: N is raised with V held at the eight-trial value, because the extra trials' Sharpes are not recorded. Not a measurement of that family",
+        "n_trials": 16.0,
+        "phi_z": 0.01316627290769034,
+        "trial_sharpe_variance": 0.0006106766919089221
+      },
+      "signal_module": "dccsignals.clusters.c4_build_commission",
+      "signal_of_record": "clusters.c4_build_commission.signal, imported from the DCC repo",
+      "skew": -1.861799546954567,
+      "trial_sharpe_variance_annualised": 0.15389052636104836,
+      "verdict_changed": false,
+      "verdict_four_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 4,
+        "conditions_failed": 4,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      "verdict_three_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 3,
+        "conditions_failed": 3,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      }
+    },
+    {
+      "annualised_sharpe": 0.5629022236601229,
+      "cluster": "C5_onboard_operate",
+      "deflation_as_recorded_pairing": {
+        "annualised_sharpe_in": 0.636838461481529,
+        "annualised_trial_variance_in": 0.05885544426765617,
+        "missing_input": null,
+        "moment_convention_note": "the DCC adapter standardises by the SAMPLE standard deviation while dividing by n, so its skew and raw kurtosis differ from the population estimators used here by ((n-1)/n)**1.5 and ((n-1)/n)**2; at n=1505 that moves Phi by ~2.5e-5, which is why this reproduction tracks the adapter's value without matching it to the last digit",
+        "phi_z": 0.9999999999999999,
+        "sample_length_in": 1505.0,
+        "status": "MEASURED",
+        "what_the_basis_actually_is": "ANNUALISED Sharpe and ANNUALISED trial variance against the OBSERVATION count; declared per-period because that is what the statistic received. A reproduction of a record, not a certified basis"
+      },
+      "deflation_confirmed_by_the_dcc_adapter": {
+        "dcc_adapter_value": 0.6368384614815289,
+        "missing_input": null,
+        "phi_z": 0.9999999999999998,
+        "returns": "Sharpe * Phi(z) from dccsignals.validation.deflated_sharpe_for",
+        "status": "MEASURED"
+      },
+      "deflation_declared_annualised": {
+        "bar_annualised": 1.342379816749046,
+        "missing_input": null,
+        "periods_per_year": 252.0,
+        "phi_z": 0.49077147450270164,
+        "sample_length": 1505.0,
+        "status": "MEASURED",
+        "units": "annualised"
+      },
+      "deflation_declared_basis": {
+        "bar_annualised": 1.342379816749046,
+        "bar_per_period": 0.08456198000262935,
+        "clears_the_bar": false,
+        "missing_input": null,
+        "n_trials": 8.0,
+        "per_period_sharpe": 0.03545950705357008,
+        "periods_per_year": null,
+        "phi_z": 0.49077147450270164,
+        "raw_kurtosis": 9.639052548561725,
+        "sample_length": 1505.0,
+        "skew": 0.17788015941813662,
+        "status": "MEASURED",
+        "trial_sharpe_variance": 0.0006106766919089221,
+        "units": "per_period"
+      },
+      "gate_conditions": [
+        {
+          "basis": "total net return on the TEST window at 22.185 bps per position change",
+          "condition": "positive_net_at_measured_cost",
+          "missing_input": null,
+          "passed": true,
+          "status": "MEASURED",
+          "value": 0.5824340159445318
+        },
+        {
+          "basis": "information ratio against buy-and-hold of the SAME basket on the identical axis",
+          "condition": "positive_information_ratio",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.6589794132411997
+        },
+        {
+          "basis": "Phi(z) in the statistic's documented units: per-period Sharpe, T = the observation count, per-period trial variance, the series' own moments",
+          "condition": "deflated_sharpe_ge_0.97",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.97,
+          "value": 0.49077147450270164
+        },
+        {
+          "basis": "family-level CSCV over the eight registered rules; one value for the family, not a per-series statistic",
+          "condition": "pbo_below_0.5",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.5,
+          "value": 0.6993783993783994
+        }
+      ],
+      "n_observations": 1505,
+      "per_period_sharpe": 0.03545950705357008,
+      "raw_kurtosis": 9.639052548561725,
+      "sensitivity_flat_cost": {
+        "cost_bps": 5.0,
+        "information_ratio": -0.5957578912559472,
+        "label": "the flat assumption the delivered table was produced at; reported as a sensitivity, not as the basis the gate reads",
+        "net_total_return": 0.6972630326937572,
+        "phi_z_as_recorded_pairing": 0.9999999999999999,
+        "phi_z_declared_basis": 0.7556780821876645
+      },
+      "sensitivity_own_measured_cost": {
+        "bar_per_period": 0.07785267491342557,
+        "cost_bps": 14.458043611152137,
+        "cost_provenance": "out/wave_fix2/H5.json test_measured_mean_bps",
+        "label": "FETCHED cost, MEASURED Phi(z) at that cost",
+        "missing_input": null,
+        "phi_z": 0.6245966132152991,
+        "status": "MEASURED"
+      },
+      "sensitivity_wider_family_n_trials_16": {
+        "label": "INFERRED: N is raised with V held at the eight-trial value, because the extra trials' Sharpes are not recorded. Not a measurement of that family",
+        "n_trials": 16.0,
+        "phi_z": 0.36281402008670244,
+        "trial_sharpe_variance": 0.0006106766919089221
+      },
+      "signal_module": "dccsignals.clusters.c5_onboard_operate",
+      "signal_of_record": "clusters.c5_onboard_operate.signal, imported from the DCC repo",
+      "skew": 0.17788015941813662,
+      "trial_sharpe_variance_annualised": 0.15389052636104836,
+      "verdict_changed": false,
+      "verdict_four_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 4,
+        "conditions_failed": 3,
+        "conditions_passed": 1,
+        "failing_conditions": [
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      "verdict_three_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 3,
+        "conditions_failed": 2,
+        "conditions_passed": 1,
+        "failing_conditions": [
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      }
+    },
+    {
+      "annualised_sharpe": -0.4108265931570095,
+      "cluster": "C6_capacity_maintain",
+      "deflation_as_recorded_pairing": {
+        "annualised_sharpe_in": 0.19902988726011747,
+        "annualised_trial_variance_in": 0.05885544426765617,
+        "missing_input": null,
+        "moment_convention_note": "the DCC adapter standardises by the SAMPLE standard deviation while dividing by n, so its skew and raw kurtosis differ from the population estimators used here by ((n-1)/n)**1.5 and ((n-1)/n)**2; at n=1505 that moves Phi by ~2.5e-5, which is why this reproduction tracks the adapter's value without matching it to the last digit",
+        "phi_z": 6.372974699387506e-10,
+        "sample_length_in": 1505.0,
+        "status": "MEASURED",
+        "what_the_basis_actually_is": "ANNUALISED Sharpe and ANNUALISED trial variance against the OBSERVATION count; declared per-period because that is what the statistic received. A reproduction of a record, not a certified basis"
+      },
+      "deflation_confirmed_by_the_dcc_adapter": {
+        "dcc_adapter_value": 1.2677034877514137e-10,
+        "missing_input": null,
+        "phi_z": 6.369412680692614e-10,
+        "returns": "Sharpe * Phi(z) from dccsignals.validation.deflated_sharpe_for",
+        "status": "MEASURED"
+      },
+      "deflation_declared_annualised": {
+        "bar_annualised": 1.3279020289793595,
+        "missing_input": null,
+        "periods_per_year": 252.0,
+        "phi_z": 0.008676045484125936,
+        "sample_length": 1505.0,
+        "status": "MEASURED",
+        "units": "annualised"
+      },
+      "deflation_declared_basis": {
+        "bar_annualised": 1.3279020289793595,
+        "bar_per_period": 0.08364996509851119,
+        "clears_the_bar": false,
+        "missing_input": null,
+        "n_trials": 8.0,
+        "per_period_sharpe": -0.025879642796794212,
+        "periods_per_year": null,
+        "phi_z": 0.008676045484125936,
+        "raw_kurtosis": 12.025476621950002,
+        "sample_length": 1505.0,
+        "skew": 0.6712507746073031,
+        "status": "MEASURED",
+        "trial_sharpe_variance": 0.0006106766919089221,
+        "units": "per_period"
+      },
+      "gate_conditions": [
+        {
+          "basis": "total net return on the TEST window at 22.185 bps per position change",
+          "condition": "positive_net_at_measured_cost",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.3999593920256712
+        },
+        {
+          "basis": "information ratio against buy-and-hold of the SAME basket on the identical axis",
+          "condition": "positive_information_ratio",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.9059458327026448
+        },
+        {
+          "basis": "Phi(z) in the statistic's documented units: per-period Sharpe, T = the observation count, per-period trial variance, the series' own moments",
+          "condition": "deflated_sharpe_ge_0.97",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.97,
+          "value": 0.008676045484125936
+        },
+        {
+          "basis": "family-level CSCV over the eight registered rules; one value for the family, not a per-series statistic",
+          "condition": "pbo_below_0.5",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.5,
+          "value": 0.6993783993783994
+        }
+      ],
+      "n_observations": 1505,
+      "per_period_sharpe": -0.025879642796794212,
+      "raw_kurtosis": 12.025476621950002,
+      "sensitivity_flat_cost": {
+        "cost_bps": 5.0,
+        "information_ratio": -0.5617259837417165,
+        "label": "the flat assumption the delivered table was produced at; reported as a sensitivity, not as the basis the gate reads",
+        "net_total_return": 0.12357261494705263,
+        "phi_z_as_recorded_pairing": 6.372974699387506e-10,
+        "phi_z_declared_basis": 0.3519878771377857
+      },
+      "sensitivity_own_measured_cost": {
+        "bar_per_period": 0.08748666615192965,
+        "cost_bps": 26.4524417059815,
+        "cost_provenance": "out/wave_fix2/H6.json cost_drag_before_after.basket_own_mean_bps_test",
+        "label": "FETCHED cost, MEASURED Phi(z) at that cost",
+        "missing_input": null,
+        "phi_z": 0.001978527627280766,
+        "status": "MEASURED"
+      },
+      "sensitivity_wider_family_n_trials_16": {
+        "label": "INFERRED: N is raised with V held at the eight-trial value, because the extra trials' Sharpes are not recorded. Not a measurement of that family",
+        "n_trials": 16.0,
+        "phi_z": 0.003432895360273447,
+        "trial_sharpe_variance": 0.0006106766919089221
+      },
+      "signal_module": "dccsignals.clusters.c6_capacity_maintain",
+      "signal_of_record": "clusters.c6_capacity_maintain.signal, imported from the DCC repo",
+      "skew": 0.6712507746073031,
+      "trial_sharpe_variance_annualised": 0.15389052636104836,
+      "verdict_changed": false,
+      "verdict_four_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 4,
+        "conditions_failed": 4,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      "verdict_three_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 3,
+        "conditions_failed": 3,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      }
+    },
+    {
+      "annualised_sharpe": -0.0020708313315941224,
+      "cluster": "C7_incident_optimize",
+      "deflation_as_recorded_pairing": {
+        "annualised_sharpe_in": 0.41115827424482676,
+        "annualised_trial_variance_in": 0.05885544426765617,
+        "missing_input": null,
+        "moment_convention_note": "the DCC adapter standardises by the SAMPLE standard deviation while dividing by n, so its skew and raw kurtosis differ from the population estimators used here by ((n-1)/n)**1.5 and ((n-1)/n)**2; at n=1505 that moves Phi by ~2.5e-5, which is why this reproduction tracks the adapter's value without matching it to the last digit",
+        "phi_z": 0.9731918235964726,
+        "sample_length_in": 1505.0,
+        "status": "MEASURED",
+        "what_the_basis_actually_is": "ANNUALISED Sharpe and ANNUALISED trial variance against the OBSERVATION count; declared per-period because that is what the statistic received. A reproduction of a record, not a certified basis"
+      },
+      "deflation_confirmed_by_the_dcc_adapter": {
+        "dcc_adapter_value": 0.4001461542865001,
+        "missing_input": null,
+        "phi_z": 0.9732168348586622,
+        "returns": "Sharpe * Phi(z) from dccsignals.validation.deflated_sharpe_for",
+        "status": "MEASURED"
+      },
+      "deflation_declared_annualised": {
+        "bar_annualised": 1.3340888989170996,
+        "missing_input": null,
+        "periods_per_year": 252.0,
+        "phi_z": 0.08026733158709286,
+        "sample_length": 1505.0,
+        "status": "MEASURED",
+        "units": "annualised"
+      },
+      "deflation_declared_basis": {
+        "bar_annualised": 1.3340888989170996,
+        "bar_per_period": 0.0840397012711103,
+        "clears_the_bar": false,
+        "missing_input": null,
+        "n_trials": 8.0,
+        "per_period_sharpe": -0.00013045011215616145,
+        "periods_per_year": null,
+        "phi_z": 0.08026733158709286,
+        "raw_kurtosis": 13.55625462058372,
+        "sample_length": 1505.0,
+        "skew": 0.5139836091758065,
+        "status": "MEASURED",
+        "trial_sharpe_variance": 0.0006106766919089221,
+        "units": "per_period"
+      },
+      "gate_conditions": [
+        {
+          "basis": "total net return on the TEST window at 22.185 bps per position change",
+          "condition": "positive_net_at_measured_cost",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.057320853229615
+        },
+        {
+          "basis": "information ratio against buy-and-hold of the SAME basket on the identical axis",
+          "condition": "positive_information_ratio",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.7259676324662617
+        },
+        {
+          "basis": "Phi(z) in the statistic's documented units: per-period Sharpe, T = the observation count, per-period trial variance, the series' own moments",
+          "condition": "deflated_sharpe_ge_0.97",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.97,
+          "value": 0.08026733158709286
+        },
+        {
+          "basis": "family-level CSCV over the eight registered rules; one value for the family, not a per-series statistic",
+          "condition": "pbo_below_0.5",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.5,
+          "value": 0.6993783993783994
+        }
+      ],
+      "n_observations": 1505,
+      "per_period_sharpe": -0.00013045011215616145,
+      "raw_kurtosis": 13.55625462058372,
+      "sensitivity_flat_cost": {
+        "cost_bps": 5.0,
+        "information_ratio": -0.4955013334437273,
+        "label": "the flat assumption the delivered table was produced at; reported as a sensitivity, not as the basis the gate reads",
+        "net_total_return": 0.3274015980617533,
+        "phi_z_as_recorded_pairing": 0.9731918235964726,
+        "phi_z_declared_basis": 0.5558771768483459
+      },
+      "sensitivity_own_measured_cost": {
+        "bar_per_period": null,
+        "cost_bps": null,
+        "cost_provenance": null,
+        "label": "NOT MEASURED -- no number to run on, and none is invented",
+        "missing_input": "out/wave_fix2/H7.json states the C7 basket's measured cost only as a rounded prose figure ('~22.62 bps per unit change, 4.52x the flat rate'); no per-change mean is stored as a number",
+        "phi_z": null,
+        "status": "NOT MEASURED"
+      },
+      "sensitivity_wider_family_n_trials_16": {
+        "label": "INFERRED: N is raised with V held at the eight-trial value, because the extra trials' Sharpes are not recorded. Not a measurement of that family",
+        "n_trials": 16.0,
+        "phi_z": 0.04177156789859269,
+        "trial_sharpe_variance": 0.0006106766919089221
+      },
+      "signal_module": "dccsignals.clusters.c7_incident_optimize",
+      "signal_of_record": "clusters.c7_incident_optimize.signal, imported from the DCC repo",
+      "skew": 0.5139836091758065,
+      "trial_sharpe_variance_annualised": 0.15389052636104836,
+      "verdict_changed": false,
+      "verdict_four_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 4,
+        "conditions_failed": 4,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      "verdict_three_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 3,
+        "conditions_failed": 3,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      }
+    },
+    {
+      "annualised_sharpe": 0.09200611268846504,
+      "cluster": "C8_refresh_decommission",
+      "deflation_as_recorded_pairing": {
+        "annualised_sharpe_in": 0.3430345736369319,
+        "annualised_trial_variance_in": 0.05885544426765617,
+        "missing_input": null,
+        "moment_convention_note": "the DCC adapter standardises by the SAMPLE standard deviation while dividing by n, so its skew and raw kurtosis differ from the population estimators used here by ((n-1)/n)**1.5 and ((n-1)/n)**2; at n=1505 that moves Phi by ~2.5e-5, which is why this reproduction tracks the adapter's value without matching it to the last digit",
+        "phi_z": 0.3698883534830877,
+        "sample_length_in": 1505.0,
+        "status": "MEASURED",
+        "what_the_basis_actually_is": "ANNUALISED Sharpe and ANNUALISED trial variance against the OBSERVATION count; declared per-period because that is what the statistic received. A reproduction of a record, not a certified basis"
+      },
+      "deflation_confirmed_by_the_dcc_adapter": {
+        "dcc_adapter_value": 0.1268738528037267,
+        "missing_input": null,
+        "phi_z": 0.3698573337916956,
+        "returns": "Sharpe * Phi(z) from dccsignals.validation.deflated_sharpe_for",
+        "status": "MEASURED"
+      },
+      "deflation_declared_annualised": {
+        "bar_annualised": 1.371374877409967,
+        "missing_input": null,
+        "periods_per_year": 252.0,
+        "phi_z": 0.12070972273930176,
+        "sample_length": 1505.0,
+        "status": "MEASURED",
+        "units": "annualised"
+      },
+      "deflation_declared_basis": {
+        "bar_annualised": 1.371374877409967,
+        "bar_per_period": 0.0863884971397253,
+        "clears_the_bar": false,
+        "missing_input": null,
+        "n_trials": 8.0,
+        "per_period_sharpe": 0.00579584031598721,
+        "periods_per_year": null,
+        "phi_z": 0.12070972273930176,
+        "raw_kurtosis": 15.38567484706634,
+        "sample_length": 1505.0,
+        "skew": -0.5824865624253529,
+        "status": "MEASURED",
+        "trial_sharpe_variance": 0.0006106766919089221,
+        "units": "per_period"
+      },
+      "gate_conditions": [
+        {
+          "basis": "total net return on the TEST window at 22.185 bps per position change",
+          "condition": "positive_net_at_measured_cost",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -0.015398394898532008
+        },
+        {
+          "basis": "information ratio against buy-and-hold of the SAME basket on the identical axis",
+          "condition": "positive_information_ratio",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "value": -1.1906846685173282
+        },
+        {
+          "basis": "Phi(z) in the statistic's documented units: per-period Sharpe, T = the observation count, per-period trial variance, the series' own moments",
+          "condition": "deflated_sharpe_ge_0.97",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.97,
+          "value": 0.12070972273930176
+        },
+        {
+          "basis": "family-level CSCV over the eight registered rules; one value for the family, not a per-series statistic",
+          "condition": "pbo_below_0.5",
+          "missing_input": null,
+          "passed": false,
+          "status": "MEASURED",
+          "threshold": 0.5,
+          "value": 0.6993783993783994
+        }
+      ],
+      "n_observations": 1505,
+      "per_period_sharpe": 0.00579584031598721,
+      "raw_kurtosis": 15.38567484706634,
+      "sensitivity_flat_cost": {
+        "cost_bps": 5.0,
+        "information_ratio": -1.049069442395368,
+        "label": "the flat assumption the delivered table was produced at; reported as a sensitivity, not as the basis the gate reads",
+        "net_total_return": 0.3446251130520732,
+        "phi_z_as_recorded_pairing": 0.3698883534830877,
+        "phi_z_declared_basis": 0.4894303685156217
+      },
+      "sensitivity_own_measured_cost": {
+        "bar_per_period": null,
+        "cost_bps": null,
+        "cost_provenance": null,
+        "label": "NOT MEASURED -- no number to run on, and none is invented",
+        "missing_input": "out/wave_fix2/H8.json carries no cost figure for the C8 basket at all; its record reports no per-change mean",
+        "phi_z": null,
+        "status": "NOT MEASURED"
+      },
+      "sensitivity_wider_family_n_trials_16": {
+        "label": "INFERRED: N is raised with V held at the eight-trial value, because the extra trials' Sharpes are not recorded. Not a measurement of that family",
+        "n_trials": 16.0,
+        "phi_z": 0.06705377550591124,
+        "trial_sharpe_variance": 0.0006106766919089221
+      },
+      "signal_module": "dccsignals.clusters.c8_refresh_decommission",
+      "signal_of_record": "clusters.c8_refresh_decommission.signal, imported from the DCC repo",
+      "skew": -0.5824865624253529,
+      "trial_sharpe_variance_annualised": 0.15389052636104836,
+      "verdict_changed": false,
+      "verdict_four_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 4,
+        "conditions_failed": 4,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      "verdict_three_conditions": {
+        "condition_names": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "conditions_evaluated": 3,
+        "conditions_failed": 3,
+        "conditions_passed": 0,
+        "failing_conditions": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      }
+    }
+  ],
+  "the_answer_to_the_brief": {
+    "direction_of_the_correction": {
+      "label": "MEASURED (both readings computed in this run)",
+      "lowered": {
+        "C3_supply_procurement": "1.000000 -> 0.383825",
+        "C5_onboard_operate": "1.000000 -> 0.490771",
+        "C7_incident_optimize": "0.973192 -> 0.080267",
+        "C8_refresh_decommission": "0.369888 -> 0.120710"
+      },
+      "raised": {
+        "C1_demand_site": "9.7443e-48 -> 0.00260015",
+        "C2_design_engineering": "5.05035e-18 -> 0.0411037",
+        "C4_build_commission": "1.22379e-26 -> 0.0293488",
+        "C6_capacity_maintain": "6.37297e-10 -> 0.00867605"
+      },
+      "statement": "the declared basis RAISES every reading that was near zero and LOWERS every reading that was above 0.37, so the error was not a uniform discount: it depressed the failures and inflated the clearances",
+      "the_only_movement_that_matters_for_the_gate": "the readings that sat at or above the 0.97 threshold are now 0.383825, 0.490771, 0.0802673"
+    },
+    "label": "MEASURED",
+    "signals_clearing_the_deflation_condition": 0,
+    "signals_failing_all_four": 6,
+    "signals_passing_all_four": [],
+    "signals_that_APPEARED_to_clear_it_under_the_recorded_pairing": [
+      "C3_supply_procurement",
+      "C5_onboard_operate",
+      "C7_incident_optimize"
+    ],
+    "signals_with_four_conditions_evaluated": 8,
+    "statement": "No verdict changes from three conditions to four. The three readings that appeared to clear the deflation condition under the recorded pairing do not clear it in the statistic's own units, so computing the fourth condition ADDS a failing condition to every signal and upgrades none. 6 signals fail all four; C3_supply_procurement and C5_onboard_operate pass the measured-cost condition and fail the other three.",
+    "the_cost_basis_decides_the_net_sign_for_some_of_them": {
+      "label": "MEASURED (both net figures computed in this run)",
+      "sign_flips": {
+        "C2_design_engineering": "0.0047 at 5 bps -> -0.2897 at 22.185 bps",
+        "C6_capacity_maintain": "0.1236 at 5 bps -> -0.4000 at 22.185 bps",
+        "C7_incident_optimize": "0.3274 at 5 bps -> -0.0573 at 22.185 bps",
+        "C8_refresh_decommission": "0.3446 at 5 bps -> -0.0154 at 22.185 bps"
+      },
+      "statement": "the delivered table's net at a flat 5 bps is positive for 6 of the eight; at the programme's MEASURED mean of 22.185 bps it is positive for 2. The sign of positive_net_at_measured_cost therefore changes for 4 signals between the two conventions, which is why the basis is declared on every condition row",
+      "which_basis_the_gate_reads": "the measured mean, 22.185 bps"
+    },
+    "the_friendlier_basis_does_not_clear_it_either": {
+      "highest_phi_at_flat_cost": "C5_onboard_operate 0.755678",
+      "label": "MEASURED",
+      "signals_clearing_at_flat_cost": 0,
+      "statement": "on the flat 5 bps assumption the delivered table was produced at -- the most favourable cost basis measured here -- the highest reading is C5_onboard_operate at 0.755678 and 0 of the eight reach 0.97, so the finding does not depend on the cost convention"
+    },
+    "verdicts_changed": 0,
+    "verdicts_that_changed": [],
+    "what_changed_in_kind": "the deflation condition now fails for a measured reason -- these signals do not clear the bar their own eight-rule family implies -- which is a different finding from 'no edge' and points at the construction rather than at another variant"
+  },
+  "unit": "R3",
+  "validation_of_the_derivation": {
+    "adapter_phi_z": {
+      "C1_demand_site": 9.742323703940944e-48,
+      "C2_design_engineering": 5.024545786510447e-18,
+      "C3_supply_procurement": 0.9999999995545497,
+      "C4_build_commission": 1.2146779136800702e-26,
+      "C5_onboard_operate": 0.9999999999999998,
+      "C6_capacity_maintain": 6.369412680692614e-10,
+      "C7_incident_optimize": 0.9732168348586622,
+      "C8_refresh_decommission": 0.3698573337916956
+    },
+    "as_recorded_phi_z": {
+      "C1_demand_site": 9.744295322182244e-48,
+      "C2_design_engineering": 5.050350616002118e-18,
+      "C3_supply_procurement": 0.9999999995480479,
+      "C4_build_commission": 1.2237890771113088e-26,
+      "C5_onboard_operate": 0.9999999999999999,
+      "C6_capacity_maintain": 6.372974699387506e-10,
+      "C7_incident_optimize": 0.9731918235964726,
+      "C8_refresh_decommission": 0.3698883534830877
+    },
+    "claim": "the derived inputs are the ones the delivered DCC table was made from, not a different measurement",
+    "finding_about_the_dcc_adapter": {
+      "label": "FETCHED (read in the DCC repo's validation.py) + MEASURED (the gap)",
+      "not_fixed_here": "the adapter lives in the DCC repo and this unit does not edit that repo's records or source; the call is kept ONLY to reproduce the delivered table, and U4's scanner reports it as an undeclared basis at that one site",
+      "second_difference": "the adapter standardises its third and fourth moments by the SAMPLE standard deviation while dividing by n, so its skew and raw kurtosis differ from the population estimators by ((n-1)/n)**1.5 and ((n-1)/n)**2 -- at n=1505 that moves Phi by ~2.5e-5 and is not the source of the inflation",
+      "what": "dccsignals.validation.deflated_sharpe_for takes no basis argument and computes an ANNUALISED Sharpe (mean/sd*sqrt(252)) which it forwards with T = the observation count -- the same undeclared pairing the programme closed in its own gate path",
+      "why_it_matters": "the one delivered DCC Phi(z) table was produced by that adapter, so the table is a reading in the wrong basis, not merely an absent one"
+    },
+    "label": "MEASURED (both paths computed live in this run)",
+    "method": "recompute under the pairing that produced the delivered table and compare against docs/WAVE_DCC_ENHANCED_RESULTS.md's Phi(z) and net/IR tables",
+    "pairing_tracks_adapter": true,
+    "pairing_tracks_adapter_within": 0.001
+  },
+  "wave": "WAVE_REBASE",
+  "what_the_three_conditions_were": {
+    "applied_to_the_dcc_layer": [
+      "positive_net_at_measured_cost",
+      "positive_information_ratio",
+      "pbo_below_0.5"
+    ],
+    "label": "FETCHED (tools/eval_runner.py GATE_CONDITIONS, and the DCC records' own gate block)",
+    "never_applied": "deflated_sharpe_ge_0.97",
+    "not_the_same_conjunction": "the DCC units' own records carry a separate four-part 'brief gate' flag (brief_gate_3_passed: net, beats the basket, years positive, concentration). That is a DIFFERENT conjunction from the programme gate's, and it is not what this unit completes -- the fourth condition added here is the deflated Sharpe",
+    "the_programme_gate": [
+      "positive_net_at_measured_cost",
+      "positive_information_ratio",
+      "deflated_sharpe_ge_0.97",
+      "pbo_below_0.5"
+    ]
+  }
+}

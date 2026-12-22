@@ -1,0 +1,18 @@
+{
+  "detail": "no journal at /Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Files/apex_forward_fills.csv -- the EA has not run on a live chart yet",
+  "journal": "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Files/apex_forward_fills.csv",
+  "journal_exists": false,
+  "min_required": 60,
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "positions": null,
+  "round_trips": 0,
+  "rows": 0,
+  "unit": "R26",
+  "unpaired_or_unpriced": null,
+  "verdict": {
+    "detail": "nothing to evaluate; a forward test needs forward trades",
+    "reason": "NO_FORWARD_TRADES",
+    "status": "REFUSED"
+  },
+  "wave": "WAVE_PARAMS"
+}

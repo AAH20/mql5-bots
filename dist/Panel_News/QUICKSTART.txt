@@ -1,0 +1,86 @@
+QUICKSTART -- MT5 Read Only News Blackout Panel
+===============================================
+
+This takes about a minute. Read it once before you start.
+
+WHAT THIS IS
+  A panel for MetaTrader 5. You attach it to a chart. It reads the terminal's
+  economic calendar and draws one of three states on the chart: BLOCKED, CLEAR or
+  NOT MEASURED. It places no trades.
+
+WHAT YOU NEED
+  - MetaTrader 5, installed and open, on a desktop computer.
+  - The file Panel_News.ex5. It is in this folder, next to this file.
+  - A live chart. This panel reads the economic calendar, which is not available in
+    the Strategy Tester, so it works on a live chart only.
+
+STEP 1 -- PUT THE FILE WHERE THE TERMINAL CAN SEE IT
+  1. In MetaTrader 5, open the menu File > Open Data Folder. A folder window opens.
+  2. In that window, open the folder named MQL5, then the folder named Experts.
+  3. Copy Panel_News.ex5 into the Experts folder.
+  4. Back in MetaTrader 5, look at the Navigator panel on the left side. If you
+     cannot see it, press Ctrl+N.
+  5. In the Navigator, find Expert Advisors. Right-click it and choose Refresh.
+     The panel should now appear in the list.
+     If it does not appear, close MetaTrader 5 completely and open it again.
+
+  If you bought this panel on the MQL5 Market, the terminal installs it for you and
+  it is already in the Navigator. Then go straight to Step 2.
+
+STEP 2 -- ATTACH IT TO A CHART
+  1. Open a chart: menu File > New Chart, then pick a symbol (for example EURUSD).
+  2. Drag the panel's name from the Navigator onto the chart, or double-click the
+     name in the Navigator.
+  3. MetaTrader 5 normally shows the attached program's name in the top-right corner
+     of the chart. The panel draws its state and rows as text on the chart. It draws
+     as soon as it is attached, and it re-reads the calendar on a poll, so the state
+     can change as an event comes inside the window.
+
+WHAT YOU SHOULD SEE ON THE CHART
+  One of three states:
+    BLOCKED      - a high-importance event sits inside the blackout window.
+    CLEAR        - the calendar is readable and no high-importance event is inside
+                   the window.
+    NOT MEASURED - the calendar could not be read at all. A missing calendar is
+                   unknown, never "nothing scheduled".
+
+  The rows:
+    - blackout lifts in N min - when the blackout ends (the headline row when the
+      state is BLOCKED)
+    - blackout events: N - how many high-importance events are holding the block
+    - blocked currencies - which currencies are holding the block
+    - detail and window - the holding events, the look-ahead in minutes, and the
+      panel's current time
+    - book - the live book, or NOT MEASURED
+    - calendar changes since poll: N
+
+  The blackout window is an input: it opens ahead of the release and stays shut for
+  a set cooldown after it.
+
+WHAT "READ-ONLY" MEANS
+  The panel reads the calendar and draws it, but it cannot place, close or change any
+  trade: it has no order path in it.
+
+IF NOTHING APPEARS
+  Check these, in this order:
+  1. Is the file in the MQL5\Experts folder? Not the Downloads folder, not the
+     Desktop.
+  2. Did you right-click Expert Advisors in the Navigator and choose Refresh, or
+     restart MetaTrader 5?
+  3. Is this a live chart? The panel does not work in the Strategy Tester.
+  4. If the state reads NOT MEASURED, the terminal's calendar may not have loaded
+     yet. Open the Calendar tab in the Toolbox at the bottom of the terminal (press
+     Ctrl+T if the Toolbox is hidden) and let it load, then look again.
+  5. Look at all four corners of the chart. The panel's position is set by its own
+     input. To change it: right-click the chart, then Expert Advisors, then
+     Properties, and open the Inputs tab.
+  6. Try the Algo Trading button on the main toolbar. Switch it on, then remove the
+     panel from the chart and attach it again.
+  7. Open the Experts tab in the Toolbox (Ctrl+T if hidden). Any message the panel
+     printed is listed there.
+  8. If it still does not draw, remove the panel from the chart and attach it again.
+
+WHAT THIS PANEL DOES NOT DO
+  It does not trade. It is not a signal and not a strategy. It blocks around the
+  event; it does not take a position into it, and it makes no claim about the
+  direction of the release. It makes no performance claim of any kind.

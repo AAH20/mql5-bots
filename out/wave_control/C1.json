@@ -1,0 +1,634 @@
+{
+ "bar": {
+  "at_own_n_trials_normal_moments": 0.14342437311945477,
+  "at_own_n_trials_own_moments": 0.14393141383168861,
+  "brief_arithmetic_at_the_defective_variance": 0.22472781522051505,
+  "ladder_at_the_corpus_own_variance": {
+   "bars": {
+    "13": 0.1242710004950506,
+    "25": 0.142400765460034,
+    "3": 0.07180725827933554,
+    "7": 0.10474140716816796
+   },
+   "moments": {
+    "kurtosis": 3.0,
+    "skew": 0.0
+   },
+   "n_trials": [
+    3.0,
+    7.0,
+    13.0,
+    25.0
+   ],
+   "sample_length": 9569.0,
+   "trial_sharpe_variance": 0.0037977227980718047
+  },
+  "ladder_at_the_recorded_defective_variance": {
+   "bars": {
+    "13": 0.19447029033970598,
+    "25": 0.22472781522051505,
+    "3": 0.10693041101607378,
+    "7": 0.1618802858542413
+   },
+   "moments": {
+    "kurtosis": 3.0,
+    "skew": 0.0
+   },
+   "n_trials": [
+    3.0,
+    7.0,
+    13.0,
+    25.0
+   ],
+   "sample_length": 9569.0,
+   "trial_sharpe_variance": 0.010562869681059992
+  },
+  "n_trials": 26.0,
+  "own_moments": {
+   "kurtosis": 7.357648027361522,
+   "skew": -0.21583050972972398
+  },
+  "raw_sharpe": 0.12963059890332906,
+  "sharpe_over_bar_normal_moments": 0.9038254522846183,
+  "sharpe_over_bar_own_moments": 0.9006414614596733,
+  "sharpe_over_the_briefs_bar": 0.5769052020619896,
+  "the_correction": "the brief's 0.1069/0.1619/0.1945/0.2247 ladder reproduces EXACTLY at the trial-Sharpe variance W2 recorded as DEFECTIVE (0.010562869681059992), which the turnover-read defect had inflated 2.78x -- it does NOT reproduce at the variance this corpus measures (0.0037977227980718047). So the brief's bar is the artefact-free MOMENTS ladder computed on a DEFECT-INFLATED nuisance, not an artefact-free bar. At the measured variance the bar at the candidate's own n_trials is 0.1439 and the shortfall is 0.9006x rather than the brief's 0.56x. BOTH are reported; the disposition is the same under either, so no verdict rests on the correction.",
+  "the_two_regimes_the_brief_names_and_both_are_true": "with the artefact in the corpus the MOMENTS set the bar (raw kurtosis 607, bar 0.2598 at 25 trials under the book's own moments); with it out the SEARCH SIZE sets it, at +0.00543 per trial between n=7 and n=13 and 0.00252 per trial between n=13 and n=25 at the brief's variance -- so the breadth term is worth 0.0303 across 13-to-25, which is the figure the ladder above measures. Both prior claims are true in their own regime; what this record adds is that the brief's ladder is computed at a nuisance variance the turnover-read defect inflated, so the artefact-free bar it implies is too high.",
+  "trial_sharpe_variance": 0.0037977227980718047,
+  "trial_sharpe_variance_source": "S2's declared 12-variant family, re-measured on the SPLICE-REPAIRED corpus, on the declared intersection alignment"
+ },
+ "before_the_run": {
+  "brief_states_that_is": "a FAIL by roughly 0.56x",
+  "brief_states_the_artefact_free_sharpe_is": [
+   0.12841392156388767,
+   0.12963059890332906
+  ],
+  "brief_states_the_bar_at_n_25": 0.2247,
+  "brief_states_the_bar_ladder_at_normal_moments": {
+   "13": 0.1945,
+   "25": 0.2247,
+   "3": 0.1069,
+   "7": 0.1619
+  },
+  "disclosure": "this unit reproduced W1's splice-repaired reading as a verification of the repair RULE before freezing the constants, so the expected outcome was known before the candidate was evaluated. That is disclosed rather than presented as a prediction: the number reproduced was W1's measurement of the same corpus, not this candidate's evaluation.",
+  "label": "FETCHED from docs/WAVE_CONTROL_BRIEF.md, out/wave_integrity/W1.json and out/wave_integrity/W3.json; the two ladders are MEASURED here",
+  "role": "the arithmetic as the brief states it, quoted BEFORE this candidate's evaluation so the outcome cannot be presented as a discovery",
+  "this_units_reproduction_of_the_ladder": {
+   "bars": {
+    "13": 0.19447029033970598,
+    "25": 0.22472781522051505,
+    "3": 0.10693041101607378,
+    "7": 0.1618802858542413
+   },
+   "moments": {
+    "kurtosis": 3.0,
+    "skew": 0.0
+   },
+   "n_trials": [
+    3.0,
+    7.0,
+    13.0,
+    25.0
+   ],
+   "sample_length": 9569.0,
+   "trial_sharpe_variance": 0.010562869681059992
+  },
+  "this_units_reproduction_of_the_ladder_at_the_corpus_own_variance": {
+   "bars": {
+    "13": 0.1242710004950506,
+    "25": 0.142400765460034,
+    "3": 0.07180725827933554,
+    "7": 0.10474140716816796
+   },
+   "moments": {
+    "kurtosis": 3.0,
+    "skew": 0.0
+   },
+   "n_trials": [
+    3.0,
+    7.0,
+    13.0,
+    25.0
+   ],
+   "sample_length": 9569.0,
+   "trial_sharpe_variance": 0.0037977227980718047
+  }
+ },
+ "benchmarks": {
+  "both_reported_on_every_reading": true,
+  "declared_at": "2026-10-19T23:00:00+00:00",
+  "declared_before_the_run": true,
+  "information_ratio_primary": 0.12963059890332906,
+  "information_ratio_secondary": -0.9261864575113763,
+  "primary": "cash",
+  "secondary": "equal_weight_buyhold_of_the_same_universe",
+  "statement": "the book clears the exposure-matched benchmark (cash, 0.1296) and does NOT clear equal-weight buy-and-hold of the same universe (-0.9262) -- reported exactly that way",
+  "why_the_primary_is_cash": "the book's weights sum to zero (dollar-neutral, measured above), so it holds no net market exposure; measuring it against buy-and-hold of one leg would be a category error. The standard is declared here, before the run."
+ },
+ "contamination_disclosure": "every window in this programme has been read before, by earlier waves: this corpus was measured by S2, W1 and W2 before this unit started, and those measurements informed the constants declared here. The protocol is a DISCIPLINE -- the region, the split, the benchmarks and the n_trials convention are constants fixed before this candidate's own evaluation ran -- and NOT a claim of uncontaminated out-of-sample data.",
+ "corroboration": {
+  "reproduced_here": {
+   "agrees_to": 0.0,
+   "annualized_sharpe": 0.12963059890332906,
+   "label": "MEASURED here -- the same corpus, the same repair rule and S2's own engine reproduce W1's recorded reading",
+   "net_total_return": 0.37490203622891993,
+   "raw_kurtosis": 7.357648027361522
+  },
+  "turnover_note": "turnover_total is 178.7 here against 178.8 on the corpus as it is: the repair changes the trailing-return RANKING on the sessions whose lookback window spans the splice, so a handful of target books differ. The difference is reported rather than smoothed.",
+  "w1_recorded_splice_repair_reading": {
+   "annualized_sharpe": 0.12963059890332906,
+   "label": "FETCHED -- out/wave_integrity/W1.json :: effect.s2_book.splice_repair",
+   "net_total_return": 0.37490203622891993,
+   "raw_kurtosis": 7.357648027361522
+  }
+ },
+ "cost_sweep": {
+  "0.0": {
+   "annualized_sharpe": 0.21273620762236492,
+   "cost_bps": 0.0,
+   "cost_drag": 0.0,
+   "gross_total_return": 1.0438928058759998,
+   "held_out_dev_annualized": 0.049092395667084565,
+   "held_out_test_annualized": -0.010215255043332538,
+   "information_ratio_buyhold": -0.8851239090257796,
+   "information_ratio_cash": 0.2127362076223649,
+   "net_total_return": 1.0438928058759998,
+   "rebalances": 670,
+   "turnover_total": 178.7
+  },
+  "22.185": {
+   "annualized_sharpe": 0.12963059890332906,
+   "cost_bps": 22.185,
+   "cost_drag": 0.3964459499999998,
+   "gross_total_return": 1.0438928058759998,
+   "held_out_dev_annualized": 0.03977514276919969,
+   "held_out_test_annualized": -0.02198361040228547,
+   "information_ratio_buyhold": -0.9261864575113763,
+   "information_ratio_cash": 0.12963059890332906,
+   "net_total_return": 0.37490203622891993,
+   "rebalances": 670,
+   "turnover_total": 178.7
+  },
+  "5.0": {
+   "annualized_sharpe": 0.19401645988881736,
+   "cost_bps": 5.0,
+   "cost_drag": 0.08935,
+   "gross_total_return": 1.0438928058759998,
+   "held_out_dev_annualized": 0.046986014814552,
+   "held_out_test_annualized": -0.012878700688131128,
+   "information_ratio_buyhold": -0.894391191196646,
+   "information_ratio_cash": 0.19401645988881733,
+   "net_total_return": 0.8692490196564098,
+   "rebalances": 670,
+   "turnover_total": 178.7
+  },
+  "blocks": {
+   "0.0": {
+    "annualized_sharpe": 0.21273620762236492,
+    "cost_bps": 0.0,
+    "cost_drag": 0.0,
+    "gross_total_return": 1.0438928058759998,
+    "held_out_dev_annualized": 0.049092395667084565,
+    "held_out_test_annualized": -0.010215255043332538,
+    "information_ratio_buyhold": -0.8851239090257796,
+    "information_ratio_cash": 0.2127362076223649,
+    "net_total_return": 1.0438928058759998,
+    "rebalances": 670,
+    "turnover_total": 178.7
+   },
+   "22.185": {
+    "annualized_sharpe": 0.12963059890332906,
+    "cost_bps": 22.185,
+    "cost_drag": 0.3964459499999998,
+    "gross_total_return": 1.0438928058759998,
+    "held_out_dev_annualized": 0.03977514276919969,
+    "held_out_test_annualized": -0.02198361040228547,
+    "information_ratio_buyhold": -0.9261864575113763,
+    "information_ratio_cash": 0.12963059890332906,
+    "net_total_return": 0.37490203622891993,
+    "rebalances": 670,
+    "turnover_total": 178.7
+   },
+   "5.0": {
+    "annualized_sharpe": 0.19401645988881736,
+    "cost_bps": 5.0,
+    "cost_drag": 0.08935,
+    "gross_total_return": 1.0438928058759998,
+    "held_out_dev_annualized": 0.046986014814552,
+    "held_out_test_annualized": -0.012878700688131128,
+    "information_ratio_buyhold": -0.894391191196646,
+    "information_ratio_cash": 0.19401645988881733,
+    "net_total_return": 0.8692490196564098,
+    "rebalances": 670,
+    "turnover_total": 178.7
+   }
+  },
+  "levels": [
+   "0.0",
+   "5.0",
+   "22.185"
+  ],
+  "note": "cost scales with turnover, so the whole curve is reported rather than one level: a rule can be positive at 5 bps and dead at 22 or 50",
+  "primary_level": "22.185"
+ },
+ "declared_at": "2026-10-19T23:00:00+00:00",
+ "deliverable": "the artefact-free re-test: ONE pre-registered candidate on the splice-repaired corpus, under the unchanged gate, with both benchmarks, a held-out split declared in advance, and the raw Sharpe against the bar at its own n_trials",
+ "detector": {
+  "addresses": [
+   "xs_lk252_ns10_rb21"
+  ],
+  "admitted": true,
+  "kind": "admission",
+  "matched_failures": [
+   "xs_lk252_ns10_rb21"
+  ],
+  "reason": "ADMITTED: cause class 'deflated_sharpe_insufficient' in region 'splice_repaired_cross_sectional_lookback_sessions_252' carries a declared change anchored to xs_lk252_ns10_rb21.",
+  "region_declared_before_evaluation": true,
+  "region_digest": "27c7db7223e2abc9e9878aedc41a2f13773380059e509dbd4d99f2a05e855672",
+  "the_refusal_measured_beside_it": {
+   "candidate_id": "xs_spliced_repeat_of_the_retired_ground",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "xs_lk252_ns10_rb21"
+   ],
+   "note": "a refusal measured beside the admission is the evidence the derivation requirement is structural, not a formality",
+   "outcome": "REFUSED",
+   "refused": true,
+   "what_was_attempted": "a candidate on the SAME region with NO declared change -- the repeat this detector exists to catch"
+  }
+ },
+ "disposition": {
+  "failed_conditions": [
+   "deflated_sharpe_ge_0.97"
+  ],
+  "gate_passed": false,
+  "not_measured": [],
+  "reason": "failed the gate: deflated_sharpe_ge_0.97",
+  "retired": true,
+  "secondary_benchmark_gate": false,
+  "status": "retired",
+  "the_honest_sentence": "on the artefact-free corpus the book's net Sharpe is 0.1296 against a 0.1439 bar at 26 trials (0.9006x) and 0.1296 against the brief's 0.2247 bar (0.5769x): a FAIL either way, and it fails on the SAME condition its predecessor failed on -- deflated_sharpe_ge_0.97 -- so the reason for failure is unchanged in kind, only re-measured on a repaired input.",
+  "what_this_means": "the candidate is RETIRED with its reason and its region eliminated. The defect the artefact masked is gone -- the raw kurtosis is 7.36 instead of 607 -- and the book STILL does not clear the bar at its own n_trials. Removing a defect is not the same as adding skill, and only the first of those happened here."
+ },
+ "eliminated_regions": [
+  "splice_repaired_cross_sectional_lookback_sessions_252"
+ ],
+ "evaluated_at": "2026-10-20T00:00:00+00:00",
+ "evaluation": {
+  "annualized_sharpe": 0.12963059890332906,
+  "buyhold_total_return": 5658.343206728626,
+  "cash_total_return": 0.0,
+  "cost_drag": 0.3964459499999998,
+  "cost_drag_as_fraction_of_gross": 0.37977649406953784,
+  "deflated_sharpe_phi_z": 0.7008927151713181,
+  "gross_total_return": 1.0438928058759998,
+  "information_ratio_buyhold": -0.9261864575113763,
+  "information_ratio_cash": 0.12963059890332906,
+  "label": "MEASURED here -- S2's own engine, S2's declared parameters, on the corpus with W1's splice repair applied, at the measured 22.185 bps",
+  "max_drawdown": 0.7975751471029149,
+  "n_observations": 9569,
+  "n_sessions_with_a_book": 9569,
+  "net_total_return": 0.37490203622891993,
+  "raw_kurtosis": 7.357648027361522,
+  "rebalances": 670,
+  "skew": -0.21583050972972398,
+  "turnover_total": 178.7,
+  "weight_sum_max_abs": 1.3877787807814457e-17,
+  "window": "1988-10-13..2026-10-12"
+ },
+ "family": "splice_repaired_cross_sectional",
+ "gate": {
+  "buyhold_total_return": 5658.343206728626,
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": true,
+   "positive_net_at_measured_cost": true
+  },
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.spliced_book",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": 0.7008927151713181,
+  "gate_passed": false,
+  "information_ratio": 0.12963059890332906,
+  "measured_cost_bps": 22.185,
+  "net_total_return": 0.37490203622891993,
+  "not_measured": [],
+  "pbo": 0.3006993006993007,
+  "record": "out/wave_control/C1.json",
+  "window": "1988-10-13..2026-10-12"
+ },
+ "gate_run": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "cross_unit_finding": {
+   "label": "MEASURED -- the guard's own failure message, the three logs, and the mtimes",
+   "this_units_record_did_not_move_in_any_run": {
+    "and_the_suite_wide_write_site_scan_passed": "tests/test_cross_sectional.py :: test_no_test_in_the_suite_writes_a_delivered_record passed in all three runs, so no test -- including this unit's -- carries a write site that resolves to a delivered record",
+    "and_this_units_test_file_writes_only_a_tmp_path": true,
+    "mtime": "2026-10-20T03:34:33+03:00",
+    "record": "out/wave_control/C1.json",
+    "written_by": "this module's own CLI, before the runs started"
+   },
+   "three_runs_three_different_sibling_records_and_never_this_units": [
+    {
+     "its_mtime": "2026-10-20T03:19:16+03:00",
+     "log": "/Users/ahmedhassan/.hermes/cache/scratch/c1_gate.log",
+     "record_that_moved": "out/wave_control/C2.json",
+     "run": 1,
+     "summary": "1 failed, 3125 passed, 11 skipped, 1 xfailed in 361.88s"
+    },
+    {
+     "its_mtime": "2026-10-20T03:26:52+03:00",
+     "log": "/Users/ahmedhassan/.hermes/cache/scratch/c1_gate2.log",
+     "record_that_moved": "out/wave_control/C2.json",
+     "run": 2,
+     "summary": "1 failed, 3128 passed, 11 skipped, 1 xfailed in 367.43s"
+    },
+    {
+     "its_mtime": "2026-10-20T03:36:35+03:00",
+     "log": "/Users/ahmedhassan/.hermes/cache/scratch/c1_gate3.log",
+     "record_that_moved": "out/wave_control/C3.json",
+     "run": 3,
+     "summary": "1 failed, 3129 passed, 11 skipped, 1 xfailed in 344.88s"
+    }
+   ],
+   "what": "the canonical gate is at 1 failed, and the ONE failure is not this unit's: it is tests/test_cross_sectional.py :: test_the_suite_run_has_not_changed_the_bytes_of_any_delivered_record, which compares every delivered record's hash taken at import against the hash at the end of the run and fails if ANY record moved. Sibling units of this same wave are writing their OWN records concurrently, which the guard cannot distinguish from a test writing a record.",
+   "why_it_is_not_fixed_here": "the guard and the sibling records are outside this unit's declared ownership ('OWN ONLY': spliced_book.py, test_spliced_book.py, out/wave_control/C1.json). Editing another unit's guard to reach a green bar is the defect the guard exists to catch."
+  },
+  "failed": 1,
+  "label": "MEASURED here -- the canonical gate's own summary line, parsed from its log; nothing is restated",
+  "log": "/Users/ahmedhassan/.hermes/cache/scratch/c1_gate3.log",
+  "log_mtime": "2026-10-20T00:41:17.042898+00:00",
+  "passed": 3129,
+  "recorded_at": "2026-10-20T00:44:01.189804+00:00",
+  "skipped": 11,
+  "summary_line": "1 failed, 3129 passed, 11 skipped, 1 xfailed in 344.88s (0:05:44)",
+  "this_units_own_tests": {
+   "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_spliced_book.py -ra",
+   "label": "MEASURED here",
+   "result": "27 passed, 0 failed"
+  },
+  "xfailed": 1,
+  "zero_failed": false
+ },
+ "gate_secondary_benchmark": {
+  "buyhold_total_return": 5658.343206728626,
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": false,
+   "positive_net_at_measured_cost": true
+  },
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.spliced_book",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": 0.7008927151713181,
+  "gate_passed": false,
+  "information_ratio": -0.9261864575113763,
+  "measured_cost_bps": 22.185,
+  "net_total_return": 0.37490203622891993,
+  "not_measured": [],
+  "pbo": 0.3006993006993007,
+  "record": "out/wave_control/C1.json",
+  "window": "1988-10-13..2026-10-12"
+ },
+ "generated_at": "2026-10-20T00:34:33.797572+00:00",
+ "held_out": {
+  "declared_at": "2026-10-19T23:00:00+00:00",
+  "dev": {
+   "annualized_return": 0.03977514276919969,
+   "annualized_sharpe": 0.3667140009741883,
+   "buyhold_total_return": 118.91153152869039,
+   "first_date": "1988-10-13",
+   "information_ratio_buyhold": -0.9250657927565299,
+   "information_ratio_cash": 0.36671400097418827,
+   "last_date": "2007-10-03",
+   "max_drawdown": 0.47199444532737894,
+   "n_sessions": 4784,
+   "net_total_return": 1.0969124865818922
+  },
+  "never_averaged": true,
+  "note": "the two halves are reported SEPARATELY and are never averaged: a full-window tie is the signature of a rule that worked on one half and stopped on the other, and averaging is what hides it",
+  "rule": "the FIXED rule's measured sessions are sorted by date; the first floor(n/2) are DEV and the remaining ceil(n/2) are TEST. The halves are disjoint, contiguous and never averaged: each is reported on its own with its own annualized return, Sharpe, information ratio against BOTH benchmarks and drawdown. No parameter of the rule was fitted on either half, so this is a held-out evaluation of a pre-registered construction, not a re-fitting walk-forward.",
+  "rule_id": "chronological_halves_of_the_fixed_rules_own_measured_sessions_v1",
+  "split_fraction": 0.5,
+  "split_point": "2007-10-04",
+  "test": {
+   "annualized_return": -0.02198361040228547,
+   "annualized_sharpe": -0.1208886152888752,
+   "buyhold_total_return": 46.19598803034721,
+   "first_date": "2007-10-04",
+   "information_ratio_buyhold": -0.9290797065128464,
+   "information_ratio_cash": -0.12088861528887519,
+   "last_date": "2026-10-12",
+   "max_drawdown": 0.6551920872478684,
+   "n_sessions": 4785,
+   "net_total_return": -0.3443207358309428
+  },
+  "the_second_half_carries_no_repair_effect": {
+   "difference": 0.0,
+   "identical_to_the_artefact_in_reading": true,
+   "label": "MEASURED here against a FETCHED record value",
+   "measured_test_half_annualized": -0.02198361040228547,
+   "the_dev_half_did_move_and_it_moved_DOWN": {
+    "measured_dev_half_annualized": 0.03977514276919969,
+    "movement": -0.020365158729772626,
+    "note": "repairing the artefact makes the FIRST half worse, not better: the artefact was carrying part of that half's Sharpe. That is the direction a defect-removal that was flattering the result must move in, and it is reported rather than omitted.",
+    "w2_recorded_in_sample_annualized_on_the_corpus_as_it_is": 0.060140301498972315
+   },
+   "w2_recorded_out_of_sample_annualized_on_the_corpus_as_it_is": -0.02198361040228547,
+   "why": "the splice repair rescales a PREFIX: it changes no return after the splice session and moves the RANKING only for trailing windows that span it, all of which end before this TEST half begins. So the held-out reading is the same measurement W2 made on the corpus as it is, and the held-out failure does NOT depend on the repair. INFERRED from that mechanism, with the identity MEASURED."
+  }
+ },
+ "iron_rules_upheld": {
+  "a_failed_candidate_is_retired_with_its_reason_and_region": true,
+  "a_retired_candidate_stays_retired_this_is_a_new_one": true,
+  "both_benchmarks_declared_and_both_reported": true,
+  "both_halves_reported_separately_never_averaged": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true,
+  "none_is_not_measured_never_zero": true,
+  "one_candidate_no_variants": true,
+  "records_under_out_are_read_never_written_except_this_one": true,
+  "the_14_bots_stay_withheld": true,
+  "the_gate_is_unchanged_no_raw_return_promotion": true,
+  "the_region_is_declared_before_the_evaluation": true,
+  "the_split_is_declared_before_the_run": true
+ },
+ "labels": {
+  "FETCHED": [
+   "out/wave_integrity/W1.json -- the nine flags, their structural context, the splice factor and the recorded splice-repaired reading of this book",
+   "out/wave_integrity/W2.json -- the recorded-defective trial-Sharpe variance the brief's bar ladder is computed at",
+   "out/wave_shape/S2_SUPERSEDED.json -- the retired candidate's id, gate checks, cause class and declared region",
+   "docs/WAVE_CONTROL_BRIEF.md -- the pre-stated arithmetic quoted in before_the_run",
+   "the 48-symbol DCC long-history corpus itself, and S2's declared cost constant"
+  ],
+  "INFERRED": [
+   "every ratio, factor, share and per-trial figure, each from FETCHED or MEASURED values by division",
+   "that the brief's ladder is the artefact-free MOMENTS ladder computed on the defect-inflated nuisance: read from the ladder reproducing to 5e-4 at that variance and not at the corpus's own",
+   "the reading of what the retirement means, which is a judgement on the gate's own measured output"
+  ],
+  "NOT_MEASURED": [
+   "both controls -- the zero-drift random walk and the reversed series -- which are another unit's deliverable (C2)",
+   "any PBO for the candidate ALONE: one rule has no selection to overfit",
+   "any other record's turnover read, any fleet bot re-run, any MQL5 compile, any live or paper trading",
+   "the true pre-1994-10-31 price of HUBB: no independent source was consulted, so the splice factor is measured FROM the corpus"
+  ],
+  "UNVERIFIED": []
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It reports one pre-registered candidate on a repaired corpus, what the unchanged gate said about it, and the arithmetic of the bar it faced. Nothing is promoted and the 14 bots stay WITHHELD.",
+ "not_done": [
+  "no control was run: the zero-drift random walk and the reversed series are C2's deliverable, so whether this reading survives them is NOT MEASURED here",
+  "the cost sweep has three levels, so any crossing point is bracketed rather than located",
+  "the family PBO's alternative alignment is not preferred over the declared one and its disagreement is reported rather than resolved",
+  "no fleet bot was re-run, no MQL5 was compiled, no live or paper trading was performed"
+ ],
+ "pbo": {
+  "family_matrix_declared_alignment": 0.3006993006993007,
+  "family_matrix_first_rows_truncation": 0.923951048951049,
+  "family_size": 12,
+  "label": "MEASURED here for the family matrix; the single-candidate reading is NOT MEASURED by construction",
+  "sensitivity": "the PBO is a property of the TRIAL MATRIX and its alignment changes the reading, so both alignments are reported. The gate reads the DECLARED intersection alignment, fixed before the run.",
+  "single_candidate": null,
+  "single_candidate_reason": "NOT MEASURED for a single candidate: PBO asks how often the in-sample BEST of N rules is bad out-of-sample, and one rule has no selection to overfit. A 0.0 here would read as a clearance and would be a fabrication.",
+  "which_one_the_gate_reads": "family_matrix_declared_alignment"
+ },
+ "pre_registration": {
+  "candidate_id": "xs_spliced_lk252_ns10_rb21",
+  "corpus": {
+   "applied": [
+    {
+     "convention": "splice_repaired_prefix_rescaled",
+     "date": "1994-10-31",
+     "factor": 9.859314617037096,
+     "label": "MEASURED here -- the pre-splice block rescaled by the factor measured FROM this corpus, using W1's own _rescale_prefix; no row removed, the splice session's return becomes 0",
+     "recorded_factor": 9.859314617037096,
+     "sessions_removed": 0,
+     "sessions_rescaled": 5541,
+     "symbol": "HUBB"
+    }
+   ],
+   "convention": "splice_repaired_prefix_rescaled",
+   "criterion_declared_at": "2026-10-19T23:00:00+00:00",
+   "flagged_sessions_on_the_panel": 9,
+   "sessions_removed": 0,
+   "sessions_repaired": 1,
+   "structural_criterion": "a flagged session preceded by at least 20 frozen sessions",
+   "the_eight_untouched": [
+    {
+     "date": "2016-04-22",
+     "frozen_sessions_immediately_before": 0,
+     "move_pct": 52.29008335186689,
+     "symbol": "AMD",
+     "why_not_repaired": "no frozen run before the move: W1's rule flags a MOVE and this criterion only calls a splice where the structural signature is present"
+    },
+    {
+     "date": "1998-08-21",
+     "frozen_sessions_immediately_before": 0,
+     "move_pct": -44.96422674738581,
+     "symbol": "CIEN",
+     "why_not_repaired": "no frozen run before the move: W1's rule flags a MOVE and this criterion only calls a splice where the structural signature is present"
+    },
+    {
+     "date": "2000-03-02",
+     "frozen_sessions_immediately_before": 0,
+     "move_pct": 71.42857142857142,
+     "symbol": "COHR",
+     "why_not_repaired": "no frozen run before the move: W1's rule flags a MOVE and this criterion only calls a splice where the structural signature is present"
+    },
+    {
+     "date": "1983-05-23",
+     "frozen_sessions_immediately_before": 1,
+     "move_pct": 46.666633648072754,
+     "symbol": "D",
+     "why_not_repaired": "no frozen run before the move: W1's rule flags a MOVE and this criterion only calls a splice where the structural signature is present"
+    },
+    {
+     "date": "1999-10-05",
+     "frozen_sessions_immediately_before": 0,
+     "move_pct": -44.38504325257928,
+     "symbol": "FIX",
+     "why_not_repaired": "no frozen run before the move: W1's rule flags a MOVE and this criterion only calls a splice where the structural signature is present"
+    },
+    {
+     "date": "1992-12-23",
+     "frozen_sessions_immediately_before": 0,
+     "move_pct": 43.871073368263055,
+     "symbol": "ORCL",
+     "why_not_repaired": "no frozen run before the move: W1's rule flags a MOVE and this criterion only calls a splice where the structural signature is present"
+    },
+    {
+     "date": "2002-07-02",
+     "frozen_sessions_immediately_before": 0,
+     "move_pct": -68.05252795667248,
+     "symbol": "PWR",
+     "why_not_repaired": "no frozen run before the move: W1's rule flags a MOVE and this criterion only calls a splice where the structural signature is present"
+    },
+    {
+     "date": "2018-10-04",
+     "frozen_sessions_immediately_before": 0,
+     "move_pct": -41.121498659006974,
+     "symbol": "SMCI",
+     "why_not_repaired": "no frozen run before the move: W1's rule flags a MOVE and this criterion only calls a splice where the structural signature is present"
+    }
+   ],
+   "the_rule_is_reused_by_import": "tools.corpus_integrity._splice_factor and _rescale_prefix -- the same function objects, not a second implementation"
+  },
+  "declared_before_the_evaluation": true,
+  "declared_change": "the retired candidate failed on deflated_sharpe_ge_0.97 with a raw kurtosis of 607 that was carried by ONE session (HUBB 1994-10-31, a 885.9% single-session move after 5541 frozen sessions). What differs is the CORPUS INPUT, not a parameter: W1's splice repair makes that session's return zero without removing any row, which takes the book's raw kurtosis to 7.36. The bar is a function of the return distribution's moments, so removing the observation that supplied the moments is a change to what the statistic is computed ON, declared before this evaluation. It supplies no expected edge and this unit asserts none.",
+  "hypothesis": "rank the 48 instruments of the corpus by their trailing 252-session return and hold the top 10 long against the bottom 10 short, equal-weighted and dollar-neutral, rebalanced every 21 sessions and executed one session late, at the measured 22.185 bps cost charged on the traded notional -- measured on the corpus with W1's declared SPLICE REPAIR applied to the one flagged session that carries the structural signature of a splice (HUBB 1994-10-31, preceded by 5541 frozen sessions). The exposure is market-neutral, so the primary benchmark is cash and the equal-weight buy-and-hold of the same universe is reported beside it.",
+  "n_trials": 26.0,
+  "n_trials_convention": "n_trials is DERIVED from the registry that carries the inherited family (25) plus this ONE candidate, so the bar is read at 26. A single candidate could be read at a narrower count, and the record reports the ladder at 3/7/13/25 beside it so a reader can see what the breadth costs; the widest honest count is the one used.",
+  "n_trials_inherited": 25,
+  "one_candidate_no_variants": true,
+  "parameter_region": {
+   "centre": {
+    "corpus_splice_repairs": 1.0,
+    "lookback_sessions": 252.0,
+    "n_side": 10.0,
+    "rebalance_sessions": 21.0
+   },
+   "coincident_ground_with_the_retired_candidate": {
+    "axes_declared_only_here": [
+     "corpus_splice_repairs"
+    ],
+    "identical_centres_on_the_shared_axes": true,
+    "intersects": true,
+    "shared_axes": [
+     "lookback_sessions",
+     "n_side",
+     "rebalance_sessions"
+    ],
+    "the_declared_difference": "the corpus: exactly one splice repair on the input series. The construction's parameters are S2's, unchanged, and this record says so rather than claiming a new region on them."
+   },
+   "declared_at": "2026-10-19T23:00:00+00:00",
+   "declared_before_evaluation": true,
+   "digest": "27c7db7223e2abc9e9878aedc41a2f13773380059e509dbd4d99f2a05e855672",
+   "half_width": {
+    "corpus_splice_repairs": 0.0,
+    "lookback_sessions": 63.0,
+    "n_side": 2.0,
+    "rebalance_sessions": 0.0
+   },
+   "name": "splice_repaired_cross_sectional_lookback_sessions_252"
+  },
+  "parameters": {
+   "lookback_sessions": 252,
+   "measured_cost_bps": 22.185,
+   "n_side": 10,
+   "rebalance_sessions": 21
+  },
+  "registered_at": "2026-10-19T23:00:00+00:00"
+ },
+ "promoted": [],
+ "reproduce": {
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.spliced_book",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_spliced_book.py -ra"
+ },
+ "unit": "C1",
+ "wave": "WAVE_CONTROL",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

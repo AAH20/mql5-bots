@@ -1,0 +1,227 @@
+{
+  "unit": "N1",
+  "wave": "WAVE_FIX3",
+  "kind": "docs",
+  "task": "Write the 7 per-unit reports WAVE_FIX2 never wrote, sourcing every figure from the records already on disk.",
+  "method": "READ-ONLY. No measurement was re-run and no result was recomputed. Each doc was written by reading its source record; every figure in each doc is a field of that record (decimal returns shown x100 as %/pp).",
+  "repos": [
+    "/Users/ahmedhassan/knowledge/dcc-phase-signals",
+    "/Users/ahmedhassan/knowledge/mql5-bots"
+  ],
+  "records_read": [
+    "dcc-phase-signals/out/wave_fix2/H1.json",
+    "dcc-phase-signals/out/wave_fix2/H2.json",
+    "dcc-phase-signals/out/wave_fix2/H3.json",
+    "dcc-phase-signals/out/wave_fix2/H6.json",
+    "dcc-phase-signals/out/wave_fix2/H7.json",
+    "dcc-phase-signals/out/wave_fix2/H8.json",
+    "mql5-bots/out/wave_fix2/G6.json"
+  ],
+  "docs": [
+    {
+      "doc": "docs/FIX2_C1_demand_site.md",
+      "repo": "dcc-phase-signals",
+      "record": "out/wave_fix2/H1.json",
+      "unit": "H1",
+      "cluster_or_bot": "C1_demand_site",
+      "basket": [
+        "EQIX",
+        "DLR",
+        "IRM"
+      ],
+      "contract_verdict": "still-losing",
+      "substantive_verdict": "improved-not-passing",
+      "buy_and_hold_test_total_return": 0.930771990970483,
+      "beats_buy_and_hold": false,
+      "best_variant": "L1_long_flat",
+      "gap_to_buy_and_hold_pp": -99.3141890257034,
+      "in_sample_lever": false,
+      "levers": [
+        "L1_long_flat",
+        "L2_lower_turnover_hysteresis",
+        "L3_cost_per_basket"
+      ]
+    },
+    {
+      "doc": "docs/FIX2_C2_design_engineering.md",
+      "repo": "dcc-phase-signals",
+      "record": "out/wave_fix2/H2.json",
+      "unit": "H2",
+      "cluster_or_bot": "C2_design_engineering",
+      "basket": [
+        "J",
+        "ACM",
+        "PWR",
+        "EME",
+        "FIX"
+      ],
+      "contract_verdict": "improved-not-passing",
+      "substantive_verdict": "improved-not-passing",
+      "buy_and_hold_test_total_return": 5.94360778376886,
+      "beats_buy_and_hold": false,
+      "best_variant": "V1_long_flat",
+      "gap_to_buy_and_hold_pp": -467.0653122019846,
+      "in_sample_lever": false,
+      "levers": [
+        "V1_long_flat",
+        "V2_hysteresis_0.25",
+        "V3_per_basket_cost"
+      ],
+      "note": "dev_result is all-null in the record (NOT MEASURED); DEV rows read from dev.variants."
+    },
+    {
+      "doc": "docs/FIX2_C3_supply_procurement.md",
+      "repo": "dcc-phase-signals",
+      "record": "out/wave_fix2/H3.json",
+      "unit": "H3",
+      "cluster_or_bot": "C3_supply_procurement",
+      "basket": [
+        "ETN",
+        "HUBB",
+        "VRT",
+        "SMCI",
+        "DELL",
+        "HPE",
+        "NVDA",
+        "AMD",
+        "AVGO"
+      ],
+      "contract_verdict": "improved-not-passing",
+      "substantive_verdict": "improved-not-passing",
+      "buy_and_hold_test_total_return": 12.124825139815206,
+      "beats_buy_and_hold": false,
+      "best_variant": "lever1_long_flat_5bps",
+      "gap_to_buy_and_hold_pp": -895.2564945061816,
+      "in_sample_lever": false,
+      "levers": [
+        "lever1_long_flat",
+        "lever2_turnover_band",
+        "lever3_per_basket_cost"
+      ],
+      "note": "brief_gate_3_passed=True while gate_passed=False (the M1 defect)."
+    },
+    {
+      "doc": "docs/FIX2_C6_capacity_maintain.md",
+      "repo": "dcc-phase-signals",
+      "record": "out/wave_fix2/H6.json",
+      "unit": "H6",
+      "cluster_or_bot": "C6_capacity_maintain",
+      "basket": [
+        "TT",
+        "CARR",
+        "LII",
+        "NVT",
+        "EMR",
+        "ROK"
+      ],
+      "contract_verdict": "fixed",
+      "substantive_verdict": "improved-not-passing",
+      "buy_and_hold_test_total_return": 1.831185217040527,
+      "beats_buy_and_hold": false,
+      "best_variant": "L1+L2_structural_fix",
+      "gap_to_buy_and_hold_pp": -145.228271332689,
+      "information_ratio_test": -0.8233787778415039,
+      "in_sample_lever": true,
+      "in_sample_note": "the long/flat lever (E7) was chosen ON the TEST window",
+      "trap": "contract verdict `fixed` must NOT be read as profitable: loses to buy-and-hold by 145.23 pp, IR negative, lever in-sample.",
+      "levers": [
+        "L0_v1_baseline",
+        "L1_long_flat",
+        "L2_hysteresis_0.25",
+        "L1+L2_structural_fix"
+      ]
+    },
+    {
+      "doc": "docs/FIX2_C7_incident_optimize.md",
+      "repo": "dcc-phase-signals",
+      "record": "out/wave_fix2/H7.json",
+      "unit": "H7",
+      "cluster_or_bot": "C7_incident_optimize",
+      "basket": [
+        "VST",
+        "NEE",
+        "NRG",
+        "SO",
+        "DUK",
+        "AEP",
+        "D",
+        "CEG"
+      ],
+      "contract_verdict": "improved-not-passing",
+      "substantive_verdict": "improved-not-passing",
+      "buy_and_hold_test_total_return": 1.5896450912314277,
+      "beats_buy_and_hold": false,
+      "best_variant": "J_band_long_flat_measured_model",
+      "gap_to_buy_and_hold_pp": -111.54597913541528,
+      "in_sample_lever": false,
+      "levers": [
+        "L1_long_flat",
+        "L2_band_0.25",
+        "L3_per_basket_cost"
+      ]
+    },
+    {
+      "doc": "docs/FIX2_C8_refresh_decommission.md",
+      "repo": "dcc-phase-signals",
+      "record": "out/wave_fix2/H8.json",
+      "unit": "H8",
+      "cluster_or_bot": "C8_refresh_decommission",
+      "basket": [
+        "WDC",
+        "STX",
+        "MU",
+        "INTC",
+        "TSM",
+        "CSCO",
+        "ANET",
+        "CIEN",
+        "COHR",
+        "FN"
+      ],
+      "contract_verdict": "improved-not-passing",
+      "substantive_verdict": "improved-not-passing",
+      "buy_and_hold_test_total_return": 9.695221788227546,
+      "beats_buy_and_hold": false,
+      "best_variant": "respec_long_flat@own-mean",
+      "gap_to_buy_and_hold_pp": -911.1220271087936,
+      "information_ratio_test": -1.416637174543758,
+      "in_sample_lever": true,
+      "in_sample_note": "rule_fitted_on_test_window = true (E7 long/flat chosen ON 2020-10-14..2026-10-13)",
+      "levers": [
+        "lever_1_long_flat",
+        "lever_2_turnover_band",
+        "lever_3_cost_per_basket"
+      ]
+    },
+    {
+      "doc": "docs/FIX2_Apex_QuoteLadder.md",
+      "repo": "mql5-bots",
+      "record": "out/wave_fix2/G6.json",
+      "unit": "G6",
+      "cluster_or_bot": "Apex_QuoteLadder",
+      "instrument": "EURUSD H1",
+      "contract_verdict": "still-losing",
+      "substantive_verdict": "still-losing",
+      "buy_and_hold_test_total_return": null,
+      "buy_and_hold_note": "NOT MEASURED - the record carries no buy-and-hold series for this unit",
+      "beats_buy_and_hold": null,
+      "best_variant": "re-measured F6 re-spec (min_touch_bps=68.9534) on the corrected harness",
+      "test_total_return_corrected": -0.2010487698463821,
+      "dev_total_return_corrected": -0.20949115425386433,
+      "baseline_unmodified": {
+        "measurable": false,
+        "total_return": null,
+        "trades": 0
+      },
+      "lever": "corrected stop fill: min(pos.stop, bar.open) long / max(pos.stop, bar.open) short",
+      "levers": [
+        "corrected_harness_stop_fill",
+        "F6_respec_min_touch_68.9534"
+      ]
+    }
+  ],
+  "disclosure": "No window in this programme is virgin. Both DEV and TEST were read by earlier waves; for C6 and C8 the long/flat lever was chosen ON the test window and is in-sample. The protocol is a discipline, not a claim of uncontaminated out-of-sample data.",
+  "evidence_boundary": "RUN (per the records): each unit module named in its record wrote its out/wave_fix2/*.json. READ (this unit N1): only the 7 records listed in records_read; no measurement was re-run, no result recomputed.",
+  "no_fabrication": "Every figure in every doc is a field of the corresponding record. Where a record carries no value, the doc states NOT MEASURED (never 0).",
+  "checks": "Validated with /usr/bin/python3 (json.load + per-doc record existence)."
+}

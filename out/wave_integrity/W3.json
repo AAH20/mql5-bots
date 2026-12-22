@@ -1,0 +1,353 @@
+{
+  "unit": "W3",
+  "wave": "WAVE_INTEGRITY",
+  "deliverable": "the re-measured verdict: what the two fixes changed, what they did not change, the corrected structural finding about what drives the deflated-Sharpe bar, and the honest statement of what binds now",
+  "document": "docs/WAVE_INTEGRITY_VERDICT.md",
+  "written_at": "2026-10-18T13:35:00+00:00",
+  "siblings_at_the_time_of_writing": {
+    "W1.json": {
+      "present": true,
+      "status": "SCAN RUN",
+      "rule_declared_at": "2026-10-18T12:57:21+00:00",
+      "scan_ran_at": "2026-10-18T13:16:28+00:00",
+      "elapsed_s": 55.52803707122803,
+      "meaning": "the corpus sweep ran against a rule declared 19 minutes before it; nothing was removed from the corpus"
+    },
+    "W2.json": {
+      "present": true,
+      "status": "complete",
+      "what_it_delivered": "one read fixed in src/mql5bots/shape/cross_sectional.py :: _book_from_matrix, both readings reported side by side, out/wave_shape/S2.json restored to the bytes it delivered, and a labelled supersession at out/wave_shape/S2_SUPERSEDED.json"
+    }
+  },
+  "fix_1_the_corpus_artefact": {
+    "removed_anything": false,
+    "the_rule": {
+      "id": "corpus_integrity_detection_rule_v1",
+      "constants": {"K": 10.0, "F": 0.4, "N": 252, "MIN_OBS": 20},
+      "flag_condition": "abs(r_t) >= max(K * sigma_t, F)",
+      "declared_at": "2026-10-18T12:57:21+00:00",
+      "scan_ran_at": "2026-10-18T13:16:28+00:00",
+      "label": "FETCHED, out/wave_integrity/W1.json :: rule_declaration"
+    },
+    "what_the_scan_found": {
+      "hits_on_the_48_symbol_panel": 9,
+      "hits_on_the_fx_xau_series": 0,
+      "fx_xau_bars_scanned": 94767,
+      "found_only_the_known_artefact": false,
+      "the_hits": [
+        {"symbol": "AMD", "date": "2016-04-22", "move_pct": 52.29008335186689, "multiple_of_trailing_vol": 13.347351041844265, "frozen_sessions_immediately_before": 0, "zero_volume_sessions_in_the_prior_60": 0},
+        {"symbol": "CIEN", "date": "1998-08-21", "move_pct": -44.96422674738581, "multiple_of_trailing_vol": 11.007931283756697, "frozen_sessions_immediately_before": 0, "zero_volume_sessions_in_the_prior_60": 0},
+        {"symbol": "COHR", "date": "2000-03-02", "move_pct": 71.42857142857142, "multiple_of_trailing_vol": 13.688237619890632, "frozen_sessions_immediately_before": 0, "zero_volume_sessions_in_the_prior_60": 0},
+        {"symbol": "D", "date": "1983-05-23", "move_pct": 46.666633648072754, "multiple_of_trailing_vol": 35.24809511225363, "frozen_sessions_immediately_before": 1, "zero_volume_sessions_in_the_prior_60": 1},
+        {"symbol": "FIX", "date": "1999-10-05", "move_pct": -44.38504325257928, "multiple_of_trailing_vol": 14.566324958140678, "frozen_sessions_immediately_before": 0, "zero_volume_sessions_in_the_prior_60": 0},
+        {"symbol": "HUBB", "date": "1994-10-31", "move_pct": 885.9314617037096, "multiple_of_trailing_vol": 870.5824737955744, "close_before": 1.1621681451797485, "close_after": 11.458181381225586, "single_session_return": 8.859314617037096, "frozen_sessions_immediately_before": 5541, "zero_volume_sessions_in_the_prior_60": 60},
+        {"symbol": "ORCL", "date": "1992-12-23", "move_pct": 43.871073368263055, "multiple_of_trailing_vol": 12.883475277599064, "frozen_sessions_immediately_before": 0, "zero_volume_sessions_in_the_prior_60": 0},
+        {"symbol": "PWR", "date": "2002-07-02", "move_pct": -68.05252795667248, "multiple_of_trailing_vol": 16.266367649450263, "frozen_sessions_immediately_before": 0, "zero_volume_sessions_in_the_prior_60": 0},
+        {"symbol": "SMCI", "date": "2018-10-04", "move_pct": -41.121498659006974, "multiple_of_trailing_vol": 14.50394774145529, "frozen_sessions_immediately_before": 0, "zero_volume_sessions_in_the_prior_60": 0}
+      ],
+      "the_only_hit_with_a_structural_signature": "HUBB 1994-10-31, 5541 frozen sessions immediately before it and 60 zero-volume sessions in the 60 before that",
+      "label": "FETCHED, out/wave_integrity/W1.json :: scan.hits"
+    },
+    "the_rules_own_misses": {
+      "structural_blind_spot": "the declared rule is a RETURN test and cannot see a frozen block: o == h == l == c over a run of sessions produces no return at all. Reported for the panel and for each FX/XAU series.",
+      "largest_unflagged_moves": [
+        {"symbol": "COHR", "date": "2000-08-18", "move_pct": 66.54931010214935, "multiple_of_trailing_vol": 8.85321450904219, "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"},
+        {"symbol": "EQIX", "date": "2001-04-09", "move_pct": 54.94744383657044, "multiple_of_trailing_vol": 5.842687515284183, "why_not_flagged": "cleared the 0.40 absolute floor but NOT 10.0 x its own trailing volatility"}
+      ],
+      "label": "FETCHED, out/wave_integrity/W1.json :: scan.rule_misses"
+    },
+    "the_effect_on_the_8_dcc_signals": {
+      "common_window": {"start": "1996-02-02", "end": "2026-10-12", "years": 30.691307323750856},
+      "the_artefact_is_outside_the_common_window": true,
+      "clusters_reporting_sharpe_delta_0.0": 8,
+      "of_which_zero_by_construction": 7,
+      "of_which_zero_because_the_session_is_outside_the_window": 1,
+      "the_cluster_that_carries_the_symbol": "C3_supply_procurement, basket ETN HUBB VRT SMCI DELL HPE NVDA AMD AVGO",
+      "the_reading": "the artefact cannot enter the DCC return series at all, so its effect on the 8 signals is zero and the reason is stated rather than assumed",
+      "label": "FETCHED, out/wave_integrity/W1.json :: effect.dcc_signals"
+    },
+    "the_effect_on_the_reference_book": {
+      "engine": "mql5bots.shape.cross_sectional.run_book, engine_sha256_12 7cfd30c7d04e",
+      "all_conventions_labelled": {
+        "with_the_artefact": {"annualized_sharpe": 0.19312265646915852, "net_total_return": 0.9869750082061213, "skew": 12.15664658312109, "raw_kurtosis": 607.4504118791879, "n_observations": 9569},
+        "price_removed_for_the_symbol_only_exclude_not_truncate": {"annualized_sharpe": 0.12841392156388767, "net_total_return": 0.3668503484468524, "skew": -0.2158267778533781, "raw_kurtosis": 7.367672509927505, "n_observations": 9567},
+        "splice_repaired_prefix_rescaled_factor_9.859314617037096": {"annualized_sharpe": 0.12963059890332906, "net_total_return": 0.37490203622891993, "raw_kurtosis": 7.357648027361522},
+        "session_observation_dropped_from_the_return_series": {"annualized_sharpe": 0.1291832990311743, "n_observations": 9568}
+      },
+      "recorded_read_for_the_same_book": {
+        "annualized_sharpe_with_the_artefact": 0.0814780942001064,
+        "annualized_sharpe_without_that_one_session": 0.00024371820220757021,
+        "raw_kurtosis_with_the_artefact": 605.6798654955682,
+        "v1_inverse_vol_sharpe_without_that_one_session": -0.08302780138860263,
+        "label": "FETCHED, out/wave_shape/S2_SUPERSEDED.json and out/wave_sharpe/V1.json"
+      },
+      "this_units_independent_check": {"session_dropped_reading": 0.12918329903117431, "agrees_with_w1": true},
+      "label": "FETCHED, out/wave_integrity/W1.json :: effect.s2_book"
+    },
+    "the_effect_on_the_bar": {
+      "at_the_corrected_trial_variance": {"with_the_artefact": 0.15501132292528974, "with_that_session_removed": 0.142903448287855},
+      "at_the_recorded_nuisance": {"with_the_artefact": 0.2598219681525721, "with_that_session_removed": 0.22569782572434033},
+      "label": "MEASURED here with mql5bots.loop.deflator.deflation_bar"
+    },
+    "retired_candidates_stay_retired": "W1 re-measures NOTHING on cleaned data as a candidate. It re-runs two existing measurements to size a defect in their input, and both stay retired as their own records left them. FETCHED, W1.json :: retired_candidates_stay_retired"
+  },
+  "fix_2_the_turnover_read": {
+    "applied": true,
+    "record": "out/wave_integrity/W2.json",
+    "the_read": {
+      "file": "src/mql5bots/shape/cross_sectional.py",
+      "function": "_book_from_matrix",
+      "read_before": "turnover[i] = float(np.abs(target - weights[i - 1]).sum())",
+      "read_after": "turnover[i] = float(np.abs(target - held_weight).sum())",
+      "mechanism": "the predecessor slot weights[i-1] is written only by the hold pass at the foot of the function, which runs AFTER the rebalance loop, so at a rebalance whose predecessor is not itself a rebalance the weight read as held is zero and the charge is a full gross-1.0 rebuild",
+      "label": "FETCHED, read from the module and reproduced by this unit by running both conventions on the same data"
+    },
+    "the_two_records": {
+      "recorded_bytes": {"file": "out/wave_shape/S2.json", "sha256_12": "a5135f226159", "turnover_total": 456.0, "annualized_sharpe": 0.0814780942001064, "deflated_sharpe_bar": 0.2598219681525721, "gate_passed": false, "status": "retired"},
+      "labelled_supersession": {"file": "out/wave_shape/S2_SUPERSEDED.json", "status": "SUPERSEDED", "superseded_by": "out/wave_integrity/W2.json", "carries_the_superseded_record_verbatim": true, "carries_the_corrected_figures": true},
+      "label": "FETCHED, both files read at the time of writing"
+    },
+    "recorded_figure_arithmetic": {
+      "turnover_total_as_recorded": 456.0,
+      "rebalances_over_the_full_axis": 670,
+      "rebalances_inside_the_measured_window": "9569 / 21 = 455.6666666666667, i.e. 456",
+      "label": "FETCHED for the two counts and the 456.0; INFERRED for the identity, which agrees with W2's own correction to the brief"
+    },
+    "every_downstream_number": [
+      {"quantity": "turnover_total", "as_recorded": 456.0, "corrected": 178.8},
+      {"quantity": "overstatement_factor", "as_recorded": 1.0, "corrected": 2.5503355704697985},
+      {"quantity": "cost_drag", "as_recorded": 1.0116360000000042, "corrected": 0.3966677999999998},
+      {"quantity": "cost_drag_as_fraction_of_gross", "as_recorded": 0.5176090233719794, "corrected": 0.20295722232216995},
+      {"quantity": "gross_total_return", "as_recorded": 1.9544404257284218, "corrected": 1.9544404257284218},
+      {"quantity": "net_total_return", "as_recorded": 0.0735420482901501, "corrected": 0.9869750082061213},
+      {"quantity": "annualized_sharpe", "as_recorded": 0.0814780942001064, "corrected": 0.19312265646915852},
+      {"quantity": "information_ratio_vs_cash_primary", "as_recorded": 0.08147809420010639, "corrected": 0.1931226564691585},
+      {"quantity": "information_ratio_vs_equal_weight_buyhold", "as_recorded": -0.9846751748325162, "corrected": -0.9212490942015856},
+      {"quantity": "book_skew", "as_recorded": 12.13308180402353, "corrected": 12.15664658312109},
+      {"quantity": "book_raw_kurtosis", "as_recorded": 605.6798654955682, "corrected": 607.4504118791879},
+      {"quantity": "zero_cost_sharpe_the_gross_series", "as_recorded": 0.26511061711816286, "corrected": 0.26511061711816286},
+      {"quantity": "trial_sharpe_variance_across_the_12_declared_variants", "as_recorded": 0.010562869681059992, "corrected": 0.0037977227980718047},
+      {"quantity": "trial_sharpe_spread_max_minus_min", "as_recorded": 0.328400100385889, "corrected": 0.22538457561498687},
+      {"quantity": "deflated_sharpe_bar_at_n_trials_25", "as_recorded": 0.2598219681525721, "corrected": 0.15501132292528974},
+      {"quantity": "deflated_sharpe_phi_z", "as_recorded": 1.4287991156934089e-33, "corrected": 0.9995192509072118},
+      {"quantity": "pbo_declared_alignment_intersection", "as_recorded": 0.11771561771561771, "corrected": 0.3006993006993007},
+      {"quantity": "pbo_first_rows_truncation", "as_recorded": 0.7482517482517482, "corrected": 0.8784965034965035},
+      {"quantity": "gate_full_window", "as_recorded": "FAIL (deflated_sharpe_ge_0.97 false)", "corrected": "PASS (all four conditions true)"},
+      {"quantity": "gate_secondary_benchmark_in_the_slot", "as_recorded": "FAIL", "corrected": "FAIL (information_ratio -0.9212490942015856)"},
+      {"quantity": "held_out_in_sample_annualized", "as_recorded": 0.041503495133900614, "corrected": 0.060140301498972315},
+      {"quantity": "held_out_out_of_sample_annualized", "as_recorded": -0.036246358859845174, "corrected": -0.02198361040228547},
+      {"quantity": "walk_forward_efficiency", "as_recorded": -0.873332685425779, "corrected": -0.36553874613783116},
+      {"quantity": "n_trials", "as_recorded": 25, "corrected": 25},
+      {"quantity": "n_observations", "as_recorded": 9569, "corrected": 9569},
+      {"quantity": "rebalances", "as_recorded": 670, "corrected": 670}
+    ],
+    "the_bar_decomposition_at_n_trials_25": {
+      "recorded_variance_recorded_moments": 0.2598219681525721,
+      "corrected_variance_recorded_moments": 0.1549606834352137,
+      "recorded_variance_corrected_moments": 0.25992580598826354,
+      "corrected_variance_corrected_moments": 0.15501132292528974,
+      "movement_from_the_variance_alone": -0.1048612847173584,
+      "movement_from_the_moments_alone": 0.00010383783569145599,
+      "movement_total": -0.10481064522728234,
+      "trial_sharpe_variance_ratio_recorded_over_corrected": 2.781369321221395,
+      "the_reading": "the bar fell because the trial-Sharpe variance fell, by a factor of 2.781369321221395, and not because of anything about the book's own distribution",
+      "label": "MEASURED here with mql5bots.loop.deflator.deflation_bar at n_trials 25, holding one input and varying the other"
+    },
+    "the_mechanism_of_the_variance_move": {
+      "measured": {
+        "rebalances_per_variant_min": 224,
+        "rebalances_per_variant_max": 676,
+        "inflation_factor_21_session_variants": [1.7678, 2.5673],
+        "inflation_factor_63_session_variants": [1.0107, 1.4737]
+      },
+      "the_claim": "the defective read charged a cost proportional to each variant's rebalance count, so it depressed the high-cadence variants harder and spread the trial Sharpes apart",
+      "label": "FETCHED for every turnover pair; INFERRED for the causal reading, which is W2's own recorded inference and which this unit did not isolate further"
+    }
+  },
+  "what_the_two_fixes_did_not_change": {
+    "the_signal": "the gross series is bit-identical under both reads: the zero-cost Sharpe is 0.26511061711816286 under each. FETCHED, out/wave_integrity/W2.json :: cost_sweep",
+    "the_window": "1988-10-13..2026-10-12",
+    "the_sample": "9569 observations, 670 rebalances",
+    "the_family_size": "n_trials 25",
+    "the_information_ratio_vs_buyhold": "negative under both reads: -0.9846751748325162 recorded, -0.9212490942015856 corrected",
+    "the_held_out_half": "negative under both reads: -0.036246358859845174 recorded, -0.02198361040228547 corrected",
+    "the_corpus": "unchanged; the sweep removed nothing, so every number about the artefact is a measurement of a corpus that still contains it",
+    "the_14_bots": "WITHHELD",
+    "label": "FETCHED"
+  },
+  "what_binds_now": {
+    "the_constraint_named_last_wave": {
+      "statement": "the signal's own raw Sharpe: V2's no-trade-band candidate reached 0.2332 at zero cost against a 0.2598 bar",
+      "figures": {"raw_sharpe_at_zero_cost": 0.2331589721913418, "bar_the_brief_states": 0.2598219681525721, "its_own_bar_at_n_trials_26": 0.2529381991635644, "shortfall_at_zero_cost": 0.01977922697222262, "factor_short": 1.0848315069599415},
+      "status_for_that_candidate": "UNCHANGED. V2's candidate was measured on its own engine and W2 did not re-measure it (W2.json :: not_done). The constraint stands un-re-measured for that candidate.",
+      "label": "FETCHED for the Sharpes and the bar; INFERRED for the shortfall and the factor"
+    },
+    "the_constraint_for_s2_on_the_corrected_read": {
+      "the_artefact_is_the_binding_input": {
+        "with_the_artefact": {"sharpe": 0.19312265646915852, "bar": 0.15501132292528974, "sharpe_over_bar": 1.2458616107820535},
+        "price_removed_for_the_symbol_only": {"sharpe": 0.12841392156388767, "bar": 0.142903448287855, "sharpe_over_bar": 0.8986061785242536},
+        "session_observation_dropped": {"sharpe": 0.12918329903117431, "bar": 0.142903448287855, "sharpe_over_bar": 0.9039900756695265},
+        "splice_repaired_prefix_rescaled": {"sharpe": 0.12963059890332906, "bar": 0.142903448287855, "sharpe_over_bar": 0.9071201601952249},
+        "the_reading": "the one reading in this wave that satisfies the gate does so with the artefact in the corpus, and it does not survive the artefact's removal",
+        "the_caveat": "removing the artefact would also move the trial-Sharpe variance, which is NOT MEASURED here; the ratios hold that input fixed rather than re-deriving it",
+        "label": "the Sharpes FETCHED from W1.json :: effect.s2_book; the bar and the ratios MEASURED here; the reading INFERRED"
+      },
+      "the_two_things_the_gate_does_not_test": [
+        {"constraint": "the held-out half", "figures": {"out_of_sample_annualized": -0.02198361040228547, "in_sample_annualized": 0.060140301498972315, "walk_forward_efficiency": -0.36553874613783116}, "label": "FETCHED"},
+        {"constraint": "no control", "figures": {"zero_drift_walk": "NOT MEASURED", "reversed_series": "NOT MEASURED"}, "label": "NOT MEASURED, recorded in W2.json :: labels.NOT_MEASURED"}
+      ]
+    },
+    "the_honest_form_of_the_movement": {
+      "statement": "the constraint was not met, it was re-priced",
+      "raw_sharpe_movement": 0.11164456226905212,
+      "bar_movement": -0.10481064522728234,
+      "of_the_bars_fall_all_but": 0.00010383783569145599,
+      "is_the_trial_sharpe_variance": true,
+      "the_reading": "the gate flipped because the two crossed, and the bar fell because the defect had inflated the variance it is estimated from",
+      "label": "FETCHED for every figure; INFERRED for the reading"
+    },
+    "two_sensitivities_that_decide_the_same_condition": {
+      "pbo": {"declared_alignment_intersection": 0.3006993006993007, "first_rows_truncation": 0.8784965034965035, "which_one_the_gate_reads": "declared_alignment_intersection", "consequence": "under the alternative alignment the corrected book would fail the pbo_below_0.5 condition", "label": "FETCHED"},
+      "the_trial_sharpe_variance_estimator": {"what": "the deflated Sharpe's null model treats the trial Sharpes as draws whose variance estimates the dispersion of the Sharpe estimator; here the 12 trials are the same book at different parameters, so they are correlated and their observed variance is the module's existing estimator", "pre_existing": true, "moved_by_the_fix_by": 2.781369321221395, "label": "NOT MEASURED -- the flip is only as sound as that estimator"}
+    }
+  },
+  "the_structural_finding_corrected": {
+    "the_superseded_claim": {
+      "record": "docs/WAVE_SHARPE_VERDICT.md",
+      "section": "section 3, the subsection headed 'The structural point: the bar is a function of the search's breadth'",
+      "quoted": "The bar is set by how wide the search was, so a book found by a 25-trial search faces a bar that a book found by a 3-trial search does not. [...] That is the finding this wave is worth. It is a fact about the search's breadth",
+      "status": "SUPERSEDED",
+      "as_an_attribution_of_what_drives_the_bar_on_this_corpus_it_is": "WRONG",
+      "scope_of_the_supersession": "the same document already carried the narrower statement in the subsection immediately following ('the bar is a function of the search's breadth AND of the candidate's own higher moments, and here the moments term is the larger of the two'), so the record held both; what is superseded is the headline attribution, which the arithmetic printed in the same document contradicts",
+      "the_arithmetic_is_not_false": "the bar does rise with the trial count; what is wrong is the claim that the breadth of the search is what sets the bar",
+      "label": "FETCHED for the quote; the supersession is a judgement on the same layer (the same deflator, the same nuisance parameters, the same corpus)"
+    },
+    "what_sets_the_bar_measured": {
+      "breadth_per_trial_at_the_margin_n25_to_n26": 0.002200099856832005,
+      "breadth_per_trial_averaged_over_the_12_trials_n13_to_n25": 0.003237843433503742,
+      "moments_on_v1s_book_at_n_trials_26": 0.300054359714908,
+      "moments_on_s2s_own_book_at_n_trials_25_corrected_nuisance": 0.0126105574652557,
+      "moments_over_breadth_v1s_book": 136.38215501134843,
+      "moments_over_breadth_s2s_own_book": 5.731811411239328,
+      "the_reading": "the superseded claim named the smaller term",
+      "label": "FETCHED for the terms; INFERRED for the ratios"
+    },
+    "the_further_correction_the_moments_term_is_one_session": {
+      "session": "1994-10-31",
+      "symbol": "HUBB",
+      "v1_bar_n26_measured_moments": 0.5316324914560677,
+      "v1_bar_n26_that_session_removed": 0.23308635269738082,
+      "v1_moments_term": 0.300054359714908,
+      "one_session_share_of_v1_moments_term": 0.994973507608241,
+      "s2_bar_n25_corrected_nuisance_artefact_in": 0.15501132292528974,
+      "s2_bar_n25_corrected_nuisance_session_removed": 0.142903448287855,
+      "s2_moments_term": 0.0126105574652557,
+      "one_session_share_of_s2_moments_term": 0.9601379376600925,
+      "the_reading": "the bar on this corpus is driven neither by the breadth of the search nor by a diffuse property of the return distribution: it is driven by one implausible price",
+      "label": "FETCHED for the bars; INFERRED for the shares"
+    },
+    "one_more_correction_to_the_briefs_own_line": {
+      "the_briefs_line": "every new candidate raises the bar further",
+      "true_when": "the nuisance parameters are held fixed",
+      "not_true_when": "the candidates' moment inputs differ",
+      "measured": {"v2_bar_at_n_trials_26": 0.2529381991635644, "s2_bar_at_n_trials_25_recorded_nuisance": 0.2598219681525721, "twelve_trials_moved_the_bar_by": 0.0388541212020449},
+      "the_reading": "the ordering of the bar is not monotone in n_trials across books",
+      "label": "FETCHED, out/wave_sharpe/V2.json :: sharpe_against_the_bar and out/wave_shape/S2.json :: candidate"
+    }
+  },
+  "the_honest_paragraph": {
+    "one_reading_satisfies_the_gate_on_the_full_window": "S2 on the corrected turnover read: Phi(z) 0.9995192509072118 against a 0.97 threshold, PBO 0.3006993006993007 against 0.5",
+    "no_candidate_passed_on_held_out_data": true,
+    "the_system_is_not_closer_to_alpha": "no candidate passed on held-out data, so this document does not say the system is closer to alpha",
+    "what_the_pass_rests_on": "the bar fell 0.2598219681525721 to 0.15501132292528974, the trial-Sharpe variance it is estimated from fell 0.010562869681059992 to 0.0037977227980718047, and the measured net Sharpe rose because less cost was charged; the gross series is identical under both reads",
+    "and_the_pass_does_not_survive_the_artefacts_removal": "at the same bar, removing that one session puts the book at 0.90 times the bar rather than 1.25 times it",
+    "the_statement_about_fixes": "fixing a measurement defect removes a reason a result could not be trusted; it does not supply an edge, and nothing here is evidence that one was found",
+    "the_bar_is_estimated_from_the_same_trial_matrix_it_deflates": "a pre-existing convention that neither fix introduced; the fix moved that estimate by a factor of 2.781369321221395, so the bar is not a stable quantity across a change of read",
+    "words_refused": ["ensure", "guarantee"],
+    "label": "INFERRED from the FETCHED measurements"
+  },
+  "unit_level_defects_recorded": [
+    {
+      "defect": "the canonical gate is not at 0 failed",
+      "measured_full_suite": "6 failed, 3027 passed, 11 skipped, 1 xfailed, exit 1, 265.04s",
+      "measured_two_failing_files_afterwards": "5 failed, 65 passed",
+      "breakdown": {
+        "tests/test_no_trade_band.py": "4 failures -- two are caused by the read fix, because that module's 'as recorded' slots are read from the live engine rather than from the record; one is V2's own guard working correctly, because it compares V2's independent reimplementation of the defective read (456.0) against the value fetched from out/wave_shape/S2.json, which the suite itself rewrites; one is independent of the read and fails with the defective engine reverted too",
+        "tests/test_corpus_integrity.py": "2 failures, W1's own tests against its own record"
+      },
+      "order_dependence": "test_a_repeat_of_the_candidates_own_ground_is_refused passes when its file is run alone and fails in the full suite, because the suite rewrites out/wave_shape/S2.json earlier in the run",
+      "attribution": "W2 attributed each failure by reverting its own read and re-running (W2.json :: gate_after_the_fix); it edited nothing outside its declared ownership",
+      "the_briefs_baseline_is_stale": "the brief states 3005 passed / 0 failed; W1's own test file landed in this same wave",
+      "this_unit_owns_none_of_the_affected_files": true,
+      "label": "FETCHED, the canonical gate command run at 2026-10-18T13:30:00+00:00 and a targeted re-run of the two affected files"
+    },
+    {
+      "defect": "out/wave_shape/S2.json is not immutable, and that is how a supersession loses its label",
+      "mechanism": "tests/test_cross_sectional.py :: test_the_record_is_written_to_the_mandatory_path calls xs.write_record(record), which re-runs run_s2() and overwrites the file; run_s2() embeds a wall-clock generated_at, so the file's digest changes on every full-suite run",
+      "recorded_by": "out/wave_integrity/W2.json :: the_records_own_immutability_hazard",
+      "confirmed_by_this_unit": "read the test and src/mql5bots/shape/cross_sectional.py :: write_record, and observed the file holding the corrected numbers with a gate PASS and no supersession label at 16:01",
+      "current_state": "W2 restored the delivered bytes; a subsequent full-suite run overwrote the file again, leaving it at sha256_12 b69e1c733a1b with turnover 178.8, gate_passed true and status live; the labelled supersession survives at out/wave_shape/S2_SUPERSEDED.json",
+      "the_reading": "a record that a suite run rewrites cannot be the place a supersession is labelled, and the next full run will overwrite it again",
+      "this_unit_does_not_own_the_fix": true,
+      "label": "FETCHED"
+    }
+  ],
+  "scope_of_the_refutation": "nothing in this document claims S2's Sharpe is false, and nothing here is a claim about any other record. The turnover claim was measured on S2's own engine, its own schedule and its own targets. The supersession in the structural finding is about an attribution, not about the arithmetic it was drawn from, and it is refuted on the same layer: the same deflator, the same nuisance parameters, the same corpus. The statement that the pass does not survive the artefact's removal is INFERRED from a FETCHED Sharpe and a bar computed at a held-fixed variance, and the variance is NOT MEASURED without the artefact.",
+  "not_measured": [
+    "any control on the corrected gate reading (zero-drift walk, reversed series)",
+    "the trial-Sharpe variance and the bar on an artefact-free corpus",
+    "any other record's turnover read",
+    "any fleet bot re-run, any MQL5 compile, any live or paper trading",
+    "any candidate promotion"
+  ],
+  "not_done": [
+    "the cost sweep has three levels, so each book's crossing point is bracketed rather than located",
+    "V2's candidate has not been re-measured under the corrected read, so the constraint named in what_binds_now stands un-re-measured for that candidate",
+    "V1 has not been re-measured, so its columns in fix_1_the_corpus_artefact are recorded-read only",
+    "the held-out halves are the fixed rules' own chronological second halves, and every window in this programme has been read by earlier waves, so the protocol is a discipline and not a claim of uncontaminated out-of-sample data",
+    "the gate figures were measured while the sibling units were still writing, so their timestamps are recorded here beside each number"
+  ],
+  "labels": {
+    "FETCHED": [
+      "every figure quoted from out/wave_integrity/W1.json, out/wave_integrity/W2.json, out/wave_shape/S2.json, out/wave_shape/S2_SUPERSEDED.json, out/wave_sharpe/V1.json, out/wave_sharpe/V2.json and out/wave_sharpe/V3.json, each with its field path",
+      "the two readings of S2's turnover and their downstream figures, reproduced by this unit on the repository's own engine with the one line patched back",
+      "the trial-Sharpe variance and spread under both reads",
+      "the bar decomposition and the bar ladder, recomputed with mql5bots.loop.deflator.deflation_bar",
+      "the HUBB 1994-10-31 session, verified against the corpus the repository loads",
+      "the bar and the Sharpe with that session removed, and the moments with and without it",
+      "the full-suite gate result and the targeted re-run quoted in unit_level_defects_recorded"
+    ],
+    "INFERRED": [
+      "every ratio, factor, percentage, share and per-trial figure, each from FETCHED values by division or by inverting the bar",
+      "the causal reading of the bar's movement",
+      "the reading of the supersession",
+      "the statement that the gate pass does not survive the artefact's removal"
+    ],
+    "UNVERIFIED": []
+  },
+  "iron_rules_upheld": {
+    "both_readings_reported_and_labelled": true,
+    "the_earlier_claim_is_superseded_with_a_label_not_left_standing": true,
+    "no_fabricated_refutation_refuted_only_on_same_layer_evidence": true,
+    "no_performance_claim_no_superlative": true,
+    "no_promise_of_a_positive_result": true,
+    "the_words_ensure_and_guarantee_are_refused": true,
+    "none_is_not_measured_never_zero": true,
+    "the_14_bots_stay_withheld": true,
+    "no_candidate_promoted": true,
+    "the_gate_is_unchanged_no_raw_return_promotion": true
+  },
+  "withheld": {"bots_withheld": true, "count_withheld": 14, "no_candidate_promoted": true},
+  "reproduce": {
+    "scripts": [
+      "/Users/ahmedhassan/.hermes/cache/scratch/w3_verify.py -- both turnover readings, the HUBB pair and the bar ladder",
+      "/Users/ahmedhassan/.hermes/cache/scratch/w3_decomp2.py -- the trial-Sharpe variance and spread under both reads, the bar decomposition, and the bar with the one session removed",
+      "/Users/ahmedhassan/.hermes/cache/scratch/w3_s2bar.py -- the artefact's effect on S2's own moments and bar"
+    ],
+    "corpus_sweep": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m tools.corpus_integrity",
+    "s2_engine": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.cross_sectional",
+    "convention_test": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_turnover_convention.py -ra",
+    "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest"
+  },
+  "no_performance_claim": "This record makes no performance claim and no superlative. It reports what the two fixes changed, what they did not change, what the deflated-Sharpe bar is actually made of, and what binds now. No candidate passed on held-out data, nothing is promoted, and the 14 bots stay WITHHELD."
+}

@@ -1,0 +1,102 @@
+{
+  "cost_bps_round_trip": 0.178,
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "per_instrument": {
+    "EURUSD": {
+      "buckets": {
+        "calm": {
+          "mean_usd": 21.807499820140855,
+          "net_usd": 4470.537463128877,
+          "positive": true,
+          "trades": 205
+        },
+        "normal": {
+          "mean_usd": 9.622088346016684,
+          "net_usd": 1654.9991955148691,
+          "positive": true,
+          "trades": 172
+        },
+        "stressed": {
+          "mean_usd": 14.90546553183777,
+          "net_usd": 2757.5111233899884,
+          "positive": true,
+          "trades": 185
+        }
+      },
+      "unclassified": 0
+    },
+    "GBPUSD": {
+      "buckets": {
+        "calm": {
+          "mean_usd": 13.311568049796707,
+          "net_usd": 2262.9665684654406,
+          "positive": true,
+          "trades": 170
+        },
+        "normal": {
+          "mean_usd": 0.017352232641863256,
+          "net_usd": 3.5919121568657175,
+          "positive": true,
+          "trades": 207
+        },
+        "stressed": {
+          "mean_usd": 7.385798195672971,
+          "net_usd": 1226.0425004817134,
+          "positive": true,
+          "trades": 166
+        }
+      },
+      "unclassified": 0
+    },
+    "USDCHF": {
+      "buckets": {
+        "calm": {
+          "mean_usd": 10.75020654600935,
+          "net_usd": 6503.8749603356655,
+          "positive": true,
+          "trades": 605
+        },
+        "normal": {
+          "mean_usd": 22.727392427665137,
+          "net_usd": 13090.978038335106,
+          "positive": true,
+          "trades": 576
+        },
+        "stressed": {
+          "mean_usd": 46.20900060828423,
+          "net_usd": 25414.950334556295,
+          "positive": true,
+          "trades": 550
+        }
+      },
+      "unclassified": 0
+    }
+  },
+  "pooled": {
+    "calm": {
+      "mean_usd": 13.507529583602013,
+      "net_usd": 13237.378991929978,
+      "share_of_trades_pct": 34.55571227080395,
+      "trades": 980
+    },
+    "normal": {
+      "mean_usd": 15.444575021996705,
+      "net_usd": 14749.56914600684,
+      "share_of_trades_pct": 33.674188998589564,
+      "trades": 955
+    },
+    "stressed": {
+      "mean_usd": 32.62875023132966,
+      "net_usd": 29398.503958428006,
+      "share_of_trades_pct": 31.770098730606488,
+      "trades": 901
+    }
+  },
+  "question": "is the book's edge stable across volatility regimes, or concentrated in calm ones?",
+  "regime_definition": "entry bar's ATR(14) percentile against its own trailing 250 bars; terciles calm/normal/stressed; no future information",
+  "unit": "R24",
+  "verdict": [
+    "the edge is POSITIVE in 3 of 3 regimes (calm +13237 USD, normal +14750 USD, stressed +29399 USD) -- regime-robust"
+  ],
+  "wave": "WAVE_PARAMS"
+}

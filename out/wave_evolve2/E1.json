@@ -1,0 +1,3418 @@
+{
+ "declared_at": "2026-10-18T00:30:00+00:00",
+ "deliverable": "the derivations: three families, each registered through the loop with its citation, its declared change and its declared parameter region, and each evaluated under the UNCHANGED gate",
+ "derivations": [
+  {
+   "cause_class": "information_ratio_insufficient",
+   "cites": [
+    "yield_curve_regime"
+   ],
+   "declared_change": "the yield-curve STATE is kept and the threshold neighbourhood is unchanged, because yield_curve_regime's recorded cause was the information ratio and not the threshold. What differs is WHAT IS HELD: the state no longer dials the risky asset against CASH (the shape that lost to buy-and-hold with IR -0.3540); it selects between TWO ASSETS -- the equity index while risk_on and a 10Y duration position while risk_off -- so the held book is never cash and the comparison to buy-and-hold is no longer the same shape. This addresses the cited cause because the recorded failure was beta given up for a smaller drawdown, and a rotation gives up no beta at all: the risk_off leg is a different asset rather than no asset.",
+   "detector": {
+    "admitted": true,
+    "kind": "admission",
+    "matched_failures": [
+     "yield_curve_regime"
+    ],
+    "reason": "ADMITTED: cause class 'information_ratio_insufficient' in region 'yield_curve_threshold_sessions_20' carries a declared change anchored to yield_curve_regime."
+   },
+   "evidence": {
+    "buyhold_total_return": 11.57960228735328,
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "deflated_sharpe_phi_z": 1.0,
+    "information_ratio": -0.3378564371634332,
+    "measured_cost_bps": 22.185,
+    "net_total_return": 6.909964584274704,
+    "pbo": 1.0,
+    "record": "out/wave_alpha/A1.json",
+    "window": "2005-01-01..2026-10-16"
+   },
+   "family": "E1-a",
+   "gate_evidence": {
+    "buyhold_total_return": 11.57960228735328,
+    "checks": {
+     "deflated_sharpe_ge_0.97": true,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": true
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": 1.0,
+    "gate_passed": false,
+    "information_ratio": -0.3378564371634332,
+    "measured_cost_bps": 22.185,
+    "net_total_return": 6.909964584274704,
+    "not_measured": [],
+    "pbo": 1.0,
+    "record": "out/wave_alpha/A1.json",
+    "window": "2005-01-01..2026-10-16"
+   },
+   "hypothesis": "the yield-curve state as an ASSET SELECTOR: hold the equity index while the curve is risk_on and a 10Y duration position while it is risk_off, executed one session late, at the measured cost charged on BOTH legs of a rotation",
+   "id": "yield_curve_two_asset",
+   "measurement": {
+    "annualized_sharpe": 0.566298820254817,
+    "axis_first": "1976-06-01",
+    "axis_last": "2026-10-09",
+    "buyhold_total_return": 11.57960228735328,
+    "charges_both_legs": true,
+    "cost_bps_per_change": 22.185,
+    "cost_drag": 0.026622,
+    "deflated_sharpe_phi_z": 1.0,
+    "duration_buyhold_total_return": 0.6782943314978267,
+    "family": [
+     "two_asset_switch",
+     "two_asset_switch_flipped",
+     "cash_dial_incumbent",
+     "buyhold"
+    ],
+    "family_readings": [
+     {
+      "annualized_sharpe": 0.566298820254817,
+      "buyhold_total_return": 11.57960228735328,
+      "cost_drag": 0.026622,
+      "duration_buyhold_total_return": 0.6782943314978267,
+      "information_ratio": -0.3378564371634332,
+      "information_ratio_vs_duration_buyhold": 0.3889490845594178,
+      "n_observations": 5438,
+      "net_total_return": 6.909964584274704,
+      "reading": "two_asset_switch",
+      "switches": 6
+     },
+     {
+      "annualized_sharpe": 0.5051496641053844,
+      "buyhold_total_return": 11.57960228735328,
+      "cost_drag": 0.026622,
+      "duration_buyhold_total_return": 0.6782943314978267,
+      "information_ratio": -0.39956182827258246,
+      "information_ratio_vs_duration_buyhold": 0.30331787230741336,
+      "n_observations": 5438,
+      "net_total_return": 1.5305259933617377,
+      "reading": "two_asset_switch_flipped",
+      "switches": 6
+     },
+     {
+      "annualized_sharpe": 0.569204873758982,
+      "buyhold_total_return": 11.57960228735328,
+      "cost_drag": 0.013311,
+      "duration_buyhold_total_return": 0.6782943314978267,
+      "information_ratio": -0.35400809628144414,
+      "information_ratio_vs_duration_buyhold": 0.38342494033702773,
+      "n_observations": 5438,
+      "net_total_return": 6.882602356608736,
+      "reading": "cash_dial_incumbent",
+      "switches": 6
+     }
+    ],
+    "information_ratio": -0.3378564371634332,
+    "information_ratio_vs_duration_buyhold": 0.3889490845594178,
+    "lag_sessions": 1,
+    "n_observations": 5438,
+    "n_trials": 13,
+    "n_trials_source": "registry.n_trials()",
+    "net_total_return": 6.909964584274704,
+    "pbo": 1.0,
+    "raw_kurtosis": 11.782897016034278,
+    "reading": "two_asset_switch",
+    "reproduces_the_record": {
+     "delta_information_ratio": 0.0,
+     "delta_net_total_return": 0.0,
+     "measured_information_ratio": -0.35400809628144414,
+     "measured_net_total_return": 6.882602356608736,
+     "reading": "cash_dial_incumbent",
+     "record": "out/wave_alpha/A1.json",
+     "record_information_ratio": -0.35400809628144414,
+     "record_net_total_return": 6.882602356608736
+    },
+    "skew": -0.2654116531606347,
+    "switches": 6,
+    "threshold_sessions": 20,
+    "trial_sharpe_variance": 0.0013084557214205167,
+    "window": "2005-01-01..2026-10-16"
+   },
+   "parameter_region": {
+    "centre": {
+     "scale": 0.0,
+     "threshold_sessions": 20.0
+    },
+    "declared_at": "2026-10-18T00:30:00+00:00",
+    "declared_before_evaluation": true,
+    "digest": "998bc22ea81b8e208a41c4efa278358adc9d1d4ab537f73f5c146b307fa94edd",
+    "half_width": {
+     "scale": 0.0,
+     "threshold_sessions": 5.0
+    },
+    "name": "yield_curve_threshold_sessions_20"
+   },
+   "promoted": false,
+   "retired": true,
+   "retirement_reason": "failed the gate: positive_information_ratio, pbo_below_0.5"
+  },
+  {
+   "cause_class": "cost_exceeds_edge",
+   "cites": [
+    "Apex_FadeExtreme"
+   ],
+   "declared_change": "Apex_FadeExtreme's recorded cause is cost exceeds edge with the gross edge already NEGATIVE before cost (-1.5439 bps per round trip against the measured 22.185 bps), and the record states no viable turnover exists for it. What differs is the TRADE COUNT: the derivation caps the book at 24 round trips a year, cutting 11,721 measured round trips by 94.27%, which is the ledger's own stated remedy for this cause class (cut the number of trades). The change follows from the cause because cost is charged per round trip: removing round trips removes cost, and the report states whether that is enough, which for a negative per-round-trip edge it is not.",
+   "detector": {
+    "admitted": true,
+    "kind": "admission",
+    "matched_failures": [],
+    "reason": "ADMITTED: cause class 'cost_exceeds_edge' in region 'fade_extreme_turnover_reduction_pct_94_27' carries a declared change anchored to Apex_FadeExtreme."
+   },
+   "evidence": {
+    "buyhold_total_return": null,
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "deflated_sharpe_phi_z": null,
+    "information_ratio": null,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -3.769059802240001,
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "1999-01-01..2026-12-31"
+   },
+   "family": "E1-b",
+   "gate_evidence": {
+    "buyhold_total_return": null,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": null,
+    "gate_passed": false,
+    "information_ratio": null,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -3.769059802240001,
+    "not_measured": [
+     "positive_information_ratio",
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "1999-01-01..2026-12-31"
+   },
+   "hypothesis": "fewer, larger-horizon entries: cap the book at 24 round trips a year and hold the measured gross book fixed, so the only thing that changes is the traded notional the measured cost is charged on",
+   "id": "fade_extreme_count_cut",
+   "measurement": {
+    "bot": "Apex_FadeExtreme",
+    "cap_roundtrips": 672.0,
+    "cap_roundtrips_per_year": 24.0,
+    "cost_bps_per_change": 22.185,
+    "cost_bps_per_roundtrip": 44.37,
+    "cost_total_at_cap_usd": 23455.55802240001,
+    "cost_total_before_usd": 409111.0053282,
+    "edge_per_roundtrip_bps": -1.5439,
+    "edge_per_roundtrip_rises_above_cost": false,
+    "evidence": {
+     "measured_cost_bps": 22.185,
+     "record": "out/wave_alpha/A2.json",
+     "window": "1999-01-01..2026-12-31"
+    },
+    "gross_net_usd": -14235.04,
+    "holds_the_gross_book_fixed": true,
+    "implied_edge_per_roundtrip_bps_at_cap": -26.92789164072819,
+    "median_notional_usd": 7866.6,
+    "missing_years": [],
+    "model": "the record's own cost model: a round trip is two position changes and the cost is charged on the traded notional, so cutting the count cuts the cost line and leaves the measured gross book where it is",
+    "net_at_cap_usd": -37690.59802240001,
+    "net_before_usd": -423346.0453282,
+    "period": "H1",
+    "required_roundtrips": null,
+    "required_roundtrips_record": null,
+    "required_turnover_reduction_pct_record": null,
+    "symbol": "EURUSD",
+    "the_answer_to_the_brief": "the edge per round trip does NOT rise above the measured 22.185 bps: it is the record's own measured property of the entry rule (-1.5439 bps) and cutting the count does not change it. The count cut removes COST, and where the gross edge is already negative before cost there is no count that turns the net positive -- the record states exactly that by reporting no viable turnover for this bot.",
+    "trades_total": 11721.0,
+    "turnover_reduction_pct": 94.26670079344765,
+    "years_served": 28
+   },
+   "parameter_region": {
+    "centre": {
+     "turnover_reduction_pct": 94.27
+    },
+    "declared_at": "2026-10-18T00:30:00+00:00",
+    "declared_before_evaluation": true,
+    "digest": "c7b81e30ea32d0afbc055aec879a7b72555a1959ebfb8e06461c79e0d4f62db2",
+    "half_width": {
+     "turnover_reduction_pct": 0.5
+    },
+    "name": "fade_extreme_turnover_reduction_pct_94_27"
+   },
+   "promoted": false,
+   "retired": true,
+   "retirement_reason": "failed the gate: positive_net_at_measured_cost, positive_information_ratio, deflated_sharpe_ge_0.97, pbo_below_0.5 (not measured: positive_information_ratio, deflated_sharpe_ge_0.97, pbo_below_0.5)"
+  },
+  {
+   "cause_class": "cost_exceeds_edge",
+   "cites": [
+    "Apex_SessionBreak"
+   ],
+   "declared_change": "Apex_SessionBreak's recorded cause is cost exceeds edge with the gross edge already NEGATIVE before cost (-1.3081 bps per round trip against the measured 22.185 bps), and the record states no viable turnover exists for it. What differs is the TRADE COUNT: the derivation caps the book at 24 round trips a year, cutting 5,922 measured round trips by 88.65%. The change follows from the cause because the measured cost is charged per round trip, so a smaller count pays less of it; the report states whether that reaches a positive net, which for a negative per-round-trip edge it cannot.",
+   "detector": {
+    "admitted": true,
+    "kind": "admission",
+    "matched_failures": [],
+    "reason": "ADMITTED: cause class 'cost_exceeds_edge' in region 'session_break_turnover_reduction_pct_88_65' carries a declared change anchored to Apex_SessionBreak."
+   },
+   "evidence": {
+    "buyhold_total_return": null,
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "deflated_sharpe_phi_z": null,
+    "information_ratio": null,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -3.008742194047999,
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "1999-01-01..2026-12-31"
+   },
+   "family": "E1-b",
+   "gate_evidence": {
+    "buyhold_total_return": null,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": null,
+    "gate_passed": false,
+    "information_ratio": null,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -3.008742194047999,
+    "not_measured": [
+     "positive_information_ratio",
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "1999-01-01..2026-12-31"
+   },
+   "hypothesis": "fewer, larger-horizon entries on the session-open book: cap the book at 24 round trips a year and hold the measured gross book fixed",
+   "id": "session_break_count_cut",
+   "measurement": {
+    "bot": "Apex_SessionBreak",
+    "cap_roundtrips": 672.0,
+    "cap_roundtrips_per_year": 24.0,
+    "cost_bps_per_change": 22.185,
+    "cost_bps_per_roundtrip": 44.37,
+    "cost_total_at_cap_usd": 23882.59194047999,
+    "cost_total_before_usd": 210465.34147548,
+    "edge_per_roundtrip_bps": -1.3081,
+    "edge_per_roundtrip_rises_above_cost": false,
+    "evidence": {
+     "measured_cost_bps": 22.185,
+     "record": "out/wave_alpha/A2.json",
+     "window": "1999-01-01..2026-12-31"
+    },
+    "gross_net_usd": -6204.83,
+    "holds_the_gross_book_fixed": true,
+    "implied_edge_per_roundtrip_bps_at_cap": -11.527572375147601,
+    "median_notional_usd": 8009.82,
+    "missing_years": [],
+    "model": "the record's own cost model: a round trip is two position changes and the cost is charged on the traded notional, so cutting the count cuts the cost line and leaves the measured gross book where it is",
+    "net_at_cap_usd": -30087.421940479988,
+    "net_before_usd": -216670.17147548,
+    "period": "H1",
+    "required_roundtrips": null,
+    "required_roundtrips_record": null,
+    "required_turnover_reduction_pct_record": null,
+    "symbol": "EURUSD",
+    "the_answer_to_the_brief": "the edge per round trip does NOT rise above the measured 22.185 bps: it is the record's own measured property of the entry rule (-1.3081 bps) and cutting the count does not change it. The count cut removes COST, and where the gross edge is already negative before cost there is no count that turns the net positive -- the record states exactly that by reporting no viable turnover for this bot.",
+    "trades_total": 5922.0,
+    "turnover_reduction_pct": 88.65248226950355,
+    "years_served": 28
+   },
+   "parameter_region": {
+    "centre": {
+     "turnover_reduction_pct": 88.65
+    },
+    "declared_at": "2026-10-18T00:30:00+00:00",
+    "declared_before_evaluation": true,
+    "digest": "9eb9862113b03c9cb9d3ffa7c16d281bb491f5b5fb8fa31039524e26db2f2788",
+    "half_width": {
+     "turnover_reduction_pct": 0.5
+    },
+    "name": "session_break_turnover_reduction_pct_88_65"
+   },
+   "promoted": false,
+   "retired": true,
+   "retirement_reason": "failed the gate: positive_net_at_measured_cost, positive_information_ratio, deflated_sharpe_ge_0.97, pbo_below_0.5 (not measured: positive_information_ratio, deflated_sharpe_ge_0.97, pbo_below_0.5)"
+  },
+  {
+   "cause_class": "turnover_excessive",
+   "cites": [
+    "Apex_GoldTrend"
+   ],
+   "declared_change": "Apex_GoldTrend's recorded cause is turnover excessive: the record itself states a 97.83% turnover reduction is required for its 0.9642 bps per-round-trip edge to survive the measured 22.185 bps cost. What differs is the TURNOVER: the derivation reaches that STATED reduction -- not an approximation of it -- and re-measures the resulting information ratio against buy-and-hold on the identical window and date axis, at the record's own annual frequency. The change follows from the cause because the required reduction is the record's own statement of the cut this candidate needs, and reaching it is the only way to test whether the net and the information ratio survive together.",
+   "detector": {
+    "admitted": true,
+    "kind": "admission",
+    "matched_failures": [],
+    "reason": "ADMITTED: cause class 'turnover_excessive' in region 'gold_trend_turnover_reduction_pct_97_83' carries a declared change anchored to Apex_GoldTrend."
+   },
+   "evidence": {
+    "buyhold_total_return": 2.9105579431430257,
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "deflated_sharpe_phi_z": null,
+    "information_ratio": -0.9692423591023973,
+    "measured_cost_bps": 22.185,
+    "net_total_return": 0.00028302921273937046,
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "2004-01-01..2026-12-31"
+   },
+   "family": "E1-c",
+   "gate_evidence": {
+    "buyhold_total_return": 2.9105579431430257,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": true
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": null,
+    "gate_passed": false,
+    "information_ratio": -0.9692423591023973,
+    "measured_cost_bps": 22.185,
+    "net_total_return": 0.00028302921273937046,
+    "not_measured": [
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "2004-01-01..2026-12-31"
+   },
+   "hypothesis": "reach the record's own stated 97.83% turnover reduction on the Donchian book, holding the measured gross book fixed, and report the resulting information ratio beside the net rather than instead of it",
+   "id": "gold_trend_turnover_cut",
+   "measurement": {
+    "active_annual_returns": [
+     -0.10584373238864893,
+     -0.10401386276306245,
+     -0.014476234261930641,
+     -0.22253235495601945,
+     -0.22165108026760516,
+     -0.06724891963541638,
+     -0.010261691758624167,
+     -0.18644468478990944,
+     -0.26397973250996476,
+     -0.4491397614799342,
+     0.08051616288838312
+    ],
+    "annual_returns": [
+     -0.04392565255764411,
+     0.018033925849970676,
+     0.06302080937287367,
+     -0.06103095568399722,
+     0.21757621903164828,
+     -0.06901919062712632,
+     0.02526963266829308,
+     0.05616457244080948,
+     -0.06154401392254572,
+     -0.008308955683997222,
+     -0.053713072161094215,
+     -0.1219755420473524,
+     -0.022382660513384518,
+     0.026545453974777377,
+     -0.031604307104223316,
+     -0.03508166250231962,
+     0.024018925849970674,
+     -0.10179013039964271,
+     -0.01284336733170692,
+     -0.05511842557025542,
+     0.008144279259131878,
+     0.19648233550874528,
+     0.04336481136180878
+    ],
+    "bot": "Apex_GoldTrend",
+    "buyhold_total_return": 2.9105579431430257,
+    "buyhold_total_return_record": 2.9106,
+    "cost_total_usd": 2008.5197078726057,
+    "exact_break_even_reduction_pct": 97.8269421589978,
+    "grid": [
+     {
+      "information_ratio": -2.9617194683198287,
+      "net_total_usd": -90547.16188353,
+      "reduction_pct": 0.0
+     },
+     {
+      "information_ratio": -2.945801931821128,
+      "net_total_usd": -89621.57676469469,
+      "reduction_pct": 1.0
+     },
+     {
+      "information_ratio": -2.929809122776968,
+      "net_total_usd": -88695.99164585937,
+      "reduction_pct": 2.0
+     },
+     {
+      "information_ratio": -2.913740588995506,
+      "net_total_usd": -87770.40652702408,
+      "reduction_pct": 3.0
+     },
+     {
+      "information_ratio": -2.897595875490328,
+      "net_total_usd": -86844.82140818879,
+      "reduction_pct": 4.0
+     },
+     {
+      "information_ratio": -2.881374524470567,
+      "net_total_usd": -85919.23628935349,
+      "reduction_pct": 5.0
+     },
+     {
+      "information_ratio": -2.8650760753312103,
+      "net_total_usd": -84993.65117051818,
+      "reduction_pct": 6.0
+     },
+     {
+      "information_ratio": -2.848700064643637,
+      "net_total_usd": -84068.06605168288,
+      "reduction_pct": 7.0
+     },
+     {
+      "information_ratio": -2.8322460261463642,
+      "net_total_usd": -83142.4809328476,
+      "reduction_pct": 8.0
+     },
+     {
+      "information_ratio": -2.8157134907360315,
+      "net_total_usd": -82216.8958140123,
+      "reduction_pct": 9.0
+     },
+     {
+      "information_ratio": -2.7991019864586253,
+      "net_total_usd": -81291.31069517699,
+      "reduction_pct": 10.0
+     },
+     {
+      "information_ratio": -2.78241103850094,
+      "net_total_usd": -80365.7255763417,
+      "reduction_pct": 11.0
+     },
+     {
+      "information_ratio": -2.7656401691823107,
+      "net_total_usd": -79440.1404575064,
+      "reduction_pct": 12.0
+     },
+     {
+      "information_ratio": -2.748788897946606,
+      "net_total_usd": -78514.55533867108,
+      "reduction_pct": 13.0
+     },
+     {
+      "information_ratio": -2.731856741354496,
+      "net_total_usd": -77588.9702198358,
+      "reduction_pct": 14.0
+     },
+     {
+      "information_ratio": -2.7148432130760076,
+      "net_total_usd": -76663.38510100049,
+      "reduction_pct": 15.0
+     },
+     {
+      "information_ratio": -2.6977478238833794,
+      "net_total_usd": -75737.79998216519,
+      "reduction_pct": 16.0
+     },
+     {
+      "information_ratio": -2.680570081644221,
+      "net_total_usd": -74812.21486332988,
+      "reduction_pct": 17.0
+     },
+     {
+      "information_ratio": -2.663309491314988,
+      "net_total_usd": -73886.6297444946,
+      "reduction_pct": 18.0
+     },
+     {
+      "information_ratio": -2.645965554934788,
+      "net_total_usd": -72961.04462565931,
+      "reduction_pct": 19.0
+     },
+     {
+      "information_ratio": -2.6285377716195284,
+      "net_total_usd": -72035.459506824,
+      "reduction_pct": 20.0
+     },
+     {
+      "information_ratio": -2.6110256375564105,
+      "net_total_usd": -71109.87438798869,
+      "reduction_pct": 21.0
+     },
+     {
+      "information_ratio": -2.5934286459987885,
+      "net_total_usd": -70184.28926915338,
+      "reduction_pct": 22.0
+     },
+     {
+      "information_ratio": -2.5757462872614028,
+      "net_total_usd": -69258.7041503181,
+      "reduction_pct": 23.0
+     },
+     {
+      "information_ratio": -2.5579780487160027,
+      "net_total_usd": -68333.11903148278,
+      "reduction_pct": 24.0
+     },
+     {
+      "information_ratio": -2.5401234147873644,
+      "net_total_usd": -67407.53391264749,
+      "reduction_pct": 25.0
+     },
+     {
+      "information_ratio": -2.522181866949726,
+      "net_total_usd": -66481.94879381219,
+      "reduction_pct": 26.0
+     },
+     {
+      "information_ratio": -2.504152883723642,
+      "net_total_usd": -65556.36367497689,
+      "reduction_pct": 27.0
+     },
+     {
+      "information_ratio": -2.486035940673285,
+      "net_total_usd": -64630.7785561416,
+      "reduction_pct": 28.0
+     },
+     {
+      "information_ratio": -2.4678305104041898,
+      "net_total_usd": -63705.19343730629,
+      "reduction_pct": 29.0
+     },
+     {
+      "information_ratio": -2.449536062561474,
+      "net_total_usd": -62779.60831847099,
+      "reduction_pct": 30.0
+     },
+     {
+      "information_ratio": -2.4311520638285335,
+      "net_total_usd": -61854.0231996357,
+      "reduction_pct": 31.0
+     },
+     {
+      "information_ratio": -2.4126779779262373,
+      "net_total_usd": -60928.4380808004,
+      "reduction_pct": 32.0
+     },
+     {
+      "information_ratio": -2.394113265612629,
+      "net_total_usd": -60002.852961965094,
+      "reduction_pct": 33.0
+     },
+     {
+      "information_ratio": -2.3754573846831564,
+      "net_total_usd": -59077.2678431298,
+      "reduction_pct": 34.0
+     },
+     {
+      "information_ratio": -2.356709789971448,
+      "net_total_usd": -58151.68272429449,
+      "reduction_pct": 35.0
+     },
+     {
+      "information_ratio": -2.337869933350636,
+      "net_total_usd": -57226.097605459196,
+      "reduction_pct": 36.0
+     },
+     {
+      "information_ratio": -2.3189372637352665,
+      "net_total_usd": -56300.5124866239,
+      "reduction_pct": 37.0
+     },
+     {
+      "information_ratio": -2.29991122708379,
+      "net_total_usd": -55374.9273677886,
+      "reduction_pct": 38.0
+     },
+     {
+      "information_ratio": -2.2807912664016676,
+      "net_total_usd": -54449.34224895331,
+      "reduction_pct": 39.0
+     },
+     {
+      "information_ratio": -2.2615768217450976,
+      "net_total_usd": -53523.75713011801,
+      "reduction_pct": 40.0
+     },
+     {
+      "information_ratio": -2.242267330225391,
+      "net_total_usd": -52598.172011282695,
+      "reduction_pct": 41.0
+     },
+     {
+      "information_ratio": -2.2228622260140027,
+      "net_total_usd": -51672.586892447405,
+      "reduction_pct": 42.0
+     },
+     {
+      "information_ratio": -2.2033609403482486,
+      "net_total_usd": -50747.0017736121,
+      "reduction_pct": 43.0
+     },
+     {
+      "information_ratio": -2.183762901537718,
+      "net_total_usd": -49821.4166547768,
+      "reduction_pct": 44.0
+     },
+     {
+      "information_ratio": -2.1640675349714114,
+      "net_total_usd": -48895.83153594151,
+      "reduction_pct": 45.0
+     },
+     {
+      "information_ratio": -2.144274263125607,
+      "net_total_usd": -47970.24641710621,
+      "reduction_pct": 46.0
+     },
+     {
+      "information_ratio": -2.1243825055724974,
+      "net_total_usd": -47044.6612982709,
+      "reduction_pct": 47.0
+     },
+     {
+      "information_ratio": -2.1043916789895993,
+      "net_total_usd": -46119.0761794356,
+      "reduction_pct": 48.0
+     },
+     {
+      "information_ratio": -2.0843011971699656,
+      "net_total_usd": -45193.4910606003,
+      "reduction_pct": 49.0
+     },
+     {
+      "information_ratio": -2.064110471033224,
+      "net_total_usd": -44267.905941765006,
+      "reduction_pct": 50.0
+     },
+     {
+      "information_ratio": -2.043818908637451,
+      "net_total_usd": -43342.32082292969,
+      "reduction_pct": 51.0
+     },
+     {
+      "information_ratio": -2.0234259151919285,
+      "net_total_usd": -42416.7357040944,
+      "reduction_pct": 52.0
+     },
+     {
+      "information_ratio": -2.0029308930707725,
+      "net_total_usd": -41491.15058525909,
+      "reduction_pct": 53.0
+     },
+     {
+      "information_ratio": -1.9823332418274913,
+      "net_total_usd": -40565.5654664238,
+      "reduction_pct": 54.0
+     },
+     {
+      "information_ratio": -1.9616323582104684,
+      "net_total_usd": -39639.9803475885,
+      "reduction_pct": 55.0
+     },
+     {
+      "information_ratio": -1.9408276361794183,
+      "net_total_usd": -38714.395228753194,
+      "reduction_pct": 56.0
+     },
+     {
+      "information_ratio": -1.9199184669228206,
+      "net_total_usd": -37788.810109917904,
+      "reduction_pct": 57.0
+     },
+     {
+      "information_ratio": -1.898904238876369,
+      "net_total_usd": -36863.22499108261,
+      "reduction_pct": 58.0
+     },
+     {
+      "information_ratio": -1.8777843377424615,
+      "net_total_usd": -35937.6398722473,
+      "reduction_pct": 59.0
+     },
+     {
+      "information_ratio": -1.8565581465107466,
+      "net_total_usd": -35012.054753412005,
+      "reduction_pct": 60.0
+     },
+     {
+      "information_ratio": -1.8352250454797716,
+      "net_total_usd": -34086.46963457669,
+      "reduction_pct": 61.0
+     },
+     {
+      "information_ratio": -1.8137844122797382,
+      "net_total_usd": -33160.884515741396,
+      "reduction_pct": 62.0
+     },
+     {
+      "information_ratio": -1.792235621896411,
+      "net_total_usd": -32235.2993969061,
+      "reduction_pct": 63.0
+     },
+     {
+      "information_ratio": -1.7705780466961998,
+      "net_total_usd": -31309.7142780708,
+      "reduction_pct": 64.0
+     },
+     {
+      "information_ratio": -1.7488110564524426,
+      "net_total_usd": -30384.129159235497,
+      "reduction_pct": 65.0
+     },
+     {
+      "information_ratio": -1.7269340183729271,
+      "net_total_usd": -29458.5440404002,
+      "reduction_pct": 66.0
+     },
+     {
+      "information_ratio": -1.7049462971286689,
+      "net_total_usd": -28532.9589215649,
+      "reduction_pct": 67.0
+     },
+     {
+      "information_ratio": -1.6828472548839861,
+      "net_total_usd": -27607.37380272959,
+      "reduction_pct": 68.0
+     },
+     {
+      "information_ratio": -1.660636251327903,
+      "net_total_usd": -26681.788683894305,
+      "reduction_pct": 69.0
+     },
+     {
+      "information_ratio": -1.6383126437069007,
+      "net_total_usd": -25756.203565059008,
+      "reduction_pct": 70.0
+     },
+     {
+      "information_ratio": -1.6158757868590667,
+      "net_total_usd": -24830.618446223703,
+      "reduction_pct": 71.0
+     },
+     {
+      "information_ratio": -1.5933250332496607,
+      "net_total_usd": -23905.033327388403,
+      "reduction_pct": 72.0
+     },
+     {
+      "information_ratio": -1.5706597330081333,
+      "net_total_usd": -22979.448208553105,
+      "reduction_pct": 73.0
+     },
+     {
+      "information_ratio": -1.5478792339666412,
+      "net_total_usd": -22053.8630897178,
+      "reduction_pct": 74.0
+     },
+     {
+      "information_ratio": -1.5249828817000783,
+      "net_total_usd": -21128.277970882504,
+      "reduction_pct": 75.0
+     },
+     {
+      "information_ratio": -1.5019700195676708,
+      "net_total_usd": -20202.6928520472,
+      "reduction_pct": 76.0
+     },
+     {
+      "information_ratio": -1.4788399887561647,
+      "net_total_usd": -19277.107733211902,
+      "reduction_pct": 77.0
+     },
+     {
+      "information_ratio": -1.455592128324644,
+      "net_total_usd": -18351.522614376598,
+      "reduction_pct": 78.0
+     },
+     {
+      "information_ratio": -1.4322257752510192,
+      "net_total_usd": -17425.937495541297,
+      "reduction_pct": 79.0
+     },
+     {
+      "information_ratio": -1.408740264480219,
+      "net_total_usd": -16500.352376706,
+      "reduction_pct": 80.0
+     },
+     {
+      "information_ratio": -1.3851349289741262,
+      "net_total_usd": -15574.767257870695,
+      "reduction_pct": 81.0
+     },
+     {
+      "information_ratio": -1.3614090997632982,
+      "net_total_usd": -14649.182139035405,
+      "reduction_pct": 82.0
+     },
+     {
+      "information_ratio": -1.3375621060005058,
+      "net_total_usd": -13723.5970202001,
+      "reduction_pct": 83.0
+     },
+     {
+      "information_ratio": -1.3135932750161412,
+      "net_total_usd": -12798.011901364804,
+      "reduction_pct": 84.0
+     },
+     {
+      "information_ratio": -1.2895019323755172,
+      "net_total_usd": -11872.426782529503,
+      "reduction_pct": 85.0
+     },
+     {
+      "information_ratio": -1.2652874019381242,
+      "net_total_usd": -10946.841663694202,
+      "reduction_pct": 86.0
+     },
+     {
+      "information_ratio": -1.240949005918863,
+      "net_total_usd": -10021.256544858901,
+      "reduction_pct": 87.0
+     },
+     {
+      "information_ratio": -1.2164860649513094,
+      "net_total_usd": -9095.6714260236,
+      "reduction_pct": 88.0
+     },
+     {
+      "information_ratio": -1.1918978981530524,
+      "net_total_usd": -8170.086307188299,
+      "reduction_pct": 89.0
+     },
+     {
+      "information_ratio": -1.1671838231931457,
+      "net_total_usd": -7244.501188353,
+      "reduction_pct": 90.0
+     },
+     {
+      "information_ratio": -1.1423431563617206,
+      "net_total_usd": -6318.916069517699,
+      "reduction_pct": 91.0
+     },
+     {
+      "information_ratio": -1.1173752126418024,
+      "net_total_usd": -5393.330950682394,
+      "reduction_pct": 92.0
+     },
+     {
+      "information_ratio": -1.0922793057833784,
+      "net_total_usd": -4467.745831847095,
+      "reduction_pct": 93.0
+     },
+     {
+      "information_ratio": -1.067054748379763,
+      "net_total_usd": -3542.1607130118055,
+      "reduction_pct": 94.0
+     },
+     {
+      "information_ratio": -1.0417008519463051,
+      "net_total_usd": -2616.5755941765046,
+      "reduction_pct": 95.0
+     },
+     {
+      "information_ratio": -1.0162169270014905,
+      "net_total_usd": -1690.9904753412047,
+      "reduction_pct": 96.0
+     },
+     {
+      "information_ratio": -0.9906022831504777,
+      "net_total_usd": -765.405356505903,
+      "reduction_pct": 97.0
+     },
+     {
+      "information_ratio": -0.9648562291711278,
+      "net_total_usd": 160.17976232939736,
+      "reduction_pct": 98.0
+     },
+     {
+      "information_ratio": -0.9389780731025682,
+      "net_total_usd": 1085.7648811646984,
+      "reduction_pct": 99.0
+     },
+     {
+      "information_ratio": -0.9129671223363429,
+      "net_total_usd": 2011.3499999999995,
+      "reduction_pct": 100.0
+     }
+    ],
+    "grid_step_pct": 1.0,
+    "gross_edge_bps_per_roundtrip": 0.9642,
+    "gross_net_total_usd": 2011.3499999999995,
+    "information_ratio": -0.9692423591023973,
+    "information_ratio_before": -2.9617194683198287,
+    "information_ratio_record_at_measured_cost": -2.9617205215032967,
+    "missing_benchmark_years": [
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "missing_years": [
+     1999,
+     2000,
+     2001,
+     2002,
+     2003
+    ],
+    "model": "the record's own model: the measured gross book is held fixed and the cost line is scaled by (1 - reduction), then the information ratio is recomputed at the record's own annual frequency against buy-and-hold on the identical window",
+    "n_years": 11,
+    "net_before_total_return": -9.054716188353,
+    "net_before_usd": -90547.16188353,
+    "net_total_return": 0.00028302921273937046,
+    "net_total_usd": 2.8302921273937045,
+    "per_year": [
+     {
+      "annual_return": -0.04392565255764411,
+      "cost_usd": 34.116525576441084,
+      "gross_net_usd": -405.14,
+      "net_usd": -439.25652557644105,
+      "trades": 47.0,
+      "year": 2004
+     },
+     {
+      "annual_return": 0.018033925849970676,
+      "cost_usd": 95.09074150029322,
+      "gross_net_usd": 275.43,
+      "net_usd": 180.33925849970677,
+      "trades": 131.0,
+      "year": 2005
+     },
+     {
+      "annual_return": 0.06302080937287367,
+      "cost_usd": 87.83190627126321,
+      "gross_net_usd": 718.04,
+      "net_usd": 630.2080937287368,
+      "trades": 121.0,
+      "year": 2006
+     },
+     {
+      "annual_return": -0.06103095568399722,
+      "cost_usd": 90.00955683997222,
+      "gross_net_usd": -520.3,
+      "net_usd": -610.3095568399722,
+      "trades": 124.0,
+      "year": 2007
+     },
+     {
+      "annual_return": 0.21757621903164828,
+      "cost_usd": 100.89780968351725,
+      "gross_net_usd": 2276.66,
+      "net_usd": 2175.7621903164827,
+      "trades": 139.0,
+      "year": 2008
+     },
+     {
+      "annual_return": -0.06901919062712632,
+      "cost_usd": 87.83190627126321,
+      "gross_net_usd": -602.36,
+      "net_usd": -690.1919062712632,
+      "trades": 121.0,
+      "year": 2009
+     },
+     {
+      "annual_return": 0.02526963266829308,
+      "cost_usd": 89.28367331706922,
+      "gross_net_usd": 341.98,
+      "net_usd": 252.69632668293082,
+      "trades": 123.0,
+      "year": 2010
+     },
+     {
+      "annual_return": 0.05616457244080948,
+      "cost_usd": 97.99427559190522,
+      "gross_net_usd": 659.64,
+      "net_usd": 561.6457244080948,
+      "trades": 135.0,
+      "year": 2011
+     },
+     {
+      "annual_return": -0.06154401392254572,
+      "cost_usd": 86.3801392254572,
+      "gross_net_usd": -529.06,
+      "net_usd": -615.4401392254572,
+      "trades": 119.0,
+      "year": 2012
+     },
+     {
+      "annual_return": -0.008308955683997222,
+      "cost_usd": 90.00955683997222,
+      "gross_net_usd": 6.92,
+      "net_usd": -83.08955683997222,
+      "trades": 124.0,
+      "year": 2013
+     },
+     {
+      "annual_return": -0.053713072161094215,
+      "cost_usd": 82.7507216109422,
+      "gross_net_usd": -454.38,
+      "net_usd": -537.1307216109421,
+      "trades": 114.0,
+      "year": 2014
+     },
+     {
+      "annual_return": -0.1219755420473524,
+      "cost_usd": 78.39542047352418,
+      "gross_net_usd": -1141.36,
+      "net_usd": -1219.755420473524,
+      "trades": 108.0,
+      "year": 2015
+     },
+     {
+      "annual_return": -0.022382660513384518,
+      "cost_usd": 83.4766051338452,
+      "gross_net_usd": -140.35,
+      "net_usd": -223.8266051338452,
+      "trades": 115.0,
+      "year": 2016
+     },
+     {
+      "annual_return": 0.026545453974777377,
+      "cost_usd": 103.07546025222624,
+      "gross_net_usd": 368.53,
+      "net_usd": 265.45453974777377,
+      "trades": 142.0,
+      "year": 2017
+     },
+     {
+      "annual_return": -0.031604307104223316,
+      "cost_usd": 80.57307104223318,
+      "gross_net_usd": -235.47,
+      "net_usd": -316.0430710422332,
+      "trades": 111.0,
+      "year": 2018
+     },
+     {
+      "annual_return": -0.03508166250231962,
+      "cost_usd": 95.81662502319624,
+      "gross_net_usd": -255.0,
+      "net_usd": -350.81662502319625,
+      "trades": 132.0,
+      "year": 2019
+     },
+     {
+      "annual_return": 0.024018925849970674,
+      "cost_usd": 95.09074150029322,
+      "gross_net_usd": 335.28,
+      "net_usd": 240.18925849970674,
+      "trades": 131.0,
+      "year": 2020
+     },
+     {
+      "annual_return": -0.10179013039964271,
+      "cost_usd": 79.12130399642719,
+      "gross_net_usd": -938.78,
+      "net_usd": -1017.9013039964271,
+      "trades": 109.0,
+      "year": 2021
+     },
+     {
+      "annual_return": -0.01284336733170692,
+      "cost_usd": 89.28367331706922,
+      "gross_net_usd": -39.15,
+      "net_usd": -128.4336733170692,
+      "trades": 123.0,
+      "year": 2022
+     },
+     {
+      "annual_return": -0.05511842557025542,
+      "cost_usd": 85.6542557025542,
+      "gross_net_usd": -465.53,
+      "net_usd": -551.1842557025542,
+      "trades": 118.0,
+      "year": 2023
+     },
+     {
+      "annual_return": 0.008144279259131878,
+      "cost_usd": 92.18720740868122,
+      "gross_net_usd": 173.63,
+      "net_usd": 81.44279259131878,
+      "trades": 127.0,
+      "year": 2024
+     },
+     {
+      "annual_return": 0.19648233550874528,
+      "cost_usd": 108.15664491254725,
+      "gross_net_usd": 2072.98,
+      "net_usd": 1964.8233550874527,
+      "trades": 149.0,
+      "year": 2025
+     },
+     {
+      "annual_return": 0.04336481136180878,
+      "cost_usd": 75.49188638191217,
+      "gross_net_usd": 509.14,
+      "net_usd": 433.6481136180878,
+      "trades": 104.0,
+      "year": 2026
+     }
+    ],
+    "period": "H4",
+    "reproduces_the_record": {
+     "at_a_zero_percent_reduction_the_recomputed_ratio": -2.9617194683198287,
+     "delta": 1.0531834679916585e-06,
+     "reading": "the recomputation at a 0% reduction is the record's own series; where it agrees with the record's ir_vs_buyhold the derived ratios below were measured by the same convention, frequency and sample, and the residual is the record's own 2-decimal rounding of the per-year rows",
+     "the_records_own_ratio_at_the_measured_cost": -2.9617205215032967
+    },
+    "required_reduction_for_positive_ir_pct": null,
+    "stated_reduction_pct": 97.83,
+    "symbol": "XAUUSD",
+    "the_reading_the_brief_asks_for": "reaching the record's own stated 97.83% turnover reduction moves the net from -90547.16 USD to 2.83 USD and moves the information ratio against buy-and-hold from -2.9617 to -0.9692 at the record's own annual frequency. The brief's warning is the point: a lever that lifts the net while the information ratio stays negative has not improved the candidate.",
+    "years_served": 23
+   },
+   "parameter_region": {
+    "centre": {
+     "turnover_reduction_pct": 97.83
+    },
+    "declared_at": "2026-10-18T00:30:00+00:00",
+    "declared_before_evaluation": true,
+    "digest": "3526cfb3b77681023a990047dc8f8d7fbb2910707b0c5a5e0ed75576e8ef0164",
+    "half_width": {
+     "turnover_reduction_pct": 0.5
+    },
+    "name": "gold_trend_turnover_reduction_pct_97_83"
+   },
+   "promoted": false,
+   "retired": true,
+   "retirement_reason": "failed the gate: positive_information_ratio, deflated_sharpe_ge_0.97, pbo_below_0.5 (not measured: deflated_sharpe_ge_0.97, pbo_below_0.5)"
+  },
+  {
+   "cause_class": "turnover_excessive",
+   "cites": [
+    "Apex_VolExpansion"
+   ],
+   "declared_change": "Apex_VolExpansion's recorded cause is turnover excessive: the record states a 90.35% turnover reduction is required for its 4.2796 bps per-round-trip edge to survive the measured 22.185 bps cost. What differs is the TURNOVER: the derivation reaches that stated reduction and re-measures the resulting information ratio against buy-and-hold on the identical window and date axis, at the record's own annual frequency. The change follows from the cause because the reduction is the record's own statement of what this candidate needs, and this candidate is the one whose gross edge is positive, so the cut is the lever that can move its net.",
+   "detector": {
+    "admitted": true,
+    "kind": "admission",
+    "matched_failures": [],
+    "reason": "ADMITTED: cause class 'turnover_excessive' in region 'vol_expansion_turnover_reduction_pct_90_35' carries a declared change anchored to Apex_VolExpansion."
+   },
+   "evidence": {
+    "buyhold_total_return": 0.1298034993270527,
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "deflated_sharpe_phi_z": null,
+    "information_ratio": -0.06957299627053855,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -7.020435963015643e-05,
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "1999-01-01..2026-12-31"
+   },
+   "family": "E1-c",
+   "gate_evidence": {
+    "buyhold_total_return": 0.1298034993270527,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": false
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": null,
+    "gate_passed": false,
+    "information_ratio": -0.06957299627053855,
+    "measured_cost_bps": 22.185,
+    "net_total_return": -7.020435963015643e-05,
+    "not_measured": [
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "1999-01-01..2026-12-31"
+   },
+   "hypothesis": "reach the record's own stated 90.35% turnover reduction on the volatility-regime book, holding the measured gross book fixed, and report the resulting information ratio beside the net",
+   "id": "vol_expansion_turnover_cut",
+   "measurement": {
+    "active_annual_returns": [
+     -0.0677997161098379,
+     -0.1119475699785642,
+     -0.15579978028617092,
+     -0.04603258434615909,
+     -0.04457022847825063,
+     -0.09304548105884636,
+     -0.015452101590773357,
+     -0.17603502283430816,
+     0.09060594002582759,
+     0.7859237248473219,
+     -0.12126295356048745,
+     0.1871635042787579,
+     -0.02660515651528858,
+     -0.06369955604540957,
+     -0.17266692449970025,
+     -0.11190491267496291,
+     0.08663187572507727,
+     0.34346073235849084,
+     -0.006713528480797981,
+     -0.057310181708443486,
+     0.01353977033592843,
+     -0.14125964910387298,
+     -0.04330480144730921,
+     -0.09399719172843758,
+     -0.055011540548117355,
+     -0.06746176152044198,
+     -0.14172833177737,
+     -0.06768198327888193
+    ],
+    "annual_returns": [
+     -0.17638652633864002,
+     -0.08024084211288002,
+     -0.03462668422576,
+     -0.047807763169320006,
+     -0.04514557237699,
+     -0.06577941448987001,
+     0.01817161841534,
+     -0.026742302641100002,
+     0.04120204603835,
+     0.38179126973589,
+     0.01715315788712,
+     0.029151506566569996,
+     -0.08323098686686001,
+     0.11398853947177999,
+     0.06688204603834999,
+     -0.041053177659190004,
+     0.03519188815123,
+     0.15853026973589,
+     0.04748188815123,
+     -0.13923775003618,
+     0.04376796709479,
+     -0.16031097373372002,
+     0.05896526973588999,
+     -0.07534325660275,
+     0.07738861841534,
+     0.027744236830679996,
+     -0.06816533554631,
+     -0.07340994082851
+    ],
+    "bot": "Apex_VolExpansion",
+    "buyhold_total_return": 0.1298034993270527,
+    "buyhold_total_return_record": 0.1298,
+    "cost_total_usd": 1419.0720435963005,
+    "exact_break_even_reduction_pct": 90.35477404986933,
+    "grid": [
+     {
+      "information_ratio": -0.290148123256522,
+      "net_total_usd": -13287.039778199996,
+      "reduction_pct": 0.0
+     },
+     {
+      "information_ratio": -0.2879531666474539,
+      "net_total_usd": -13139.985680417998,
+      "reduction_pct": 1.0
+     },
+     {
+      "information_ratio": -0.28575257794190617,
+      "net_total_usd": -12992.931582636,
+      "reduction_pct": 2.0
+     },
+     {
+      "information_ratio": -0.2835463563910465,
+      "net_total_usd": -12845.877484854003,
+      "reduction_pct": 3.0
+     },
+     {
+      "information_ratio": -0.2813345014314729,
+      "net_total_usd": -12698.823387072001,
+      "reduction_pct": 4.0
+     },
+     {
+      "information_ratio": -0.2791170126870229,
+      "net_total_usd": -12551.769289290001,
+      "reduction_pct": 5.0
+     },
+     {
+      "information_ratio": -0.27689388997058306,
+      "net_total_usd": -12404.715191508,
+      "reduction_pct": 6.0
+     },
+     {
+      "information_ratio": -0.2746651332859022,
+      "net_total_usd": -12257.661093725997,
+      "reduction_pct": 7.0
+     },
+     {
+      "information_ratio": -0.27243074282940466,
+      "net_total_usd": -12110.606995944,
+      "reduction_pct": 8.0
+     },
+     {
+      "information_ratio": -0.27019071899200575,
+      "net_total_usd": -11963.552898162,
+      "reduction_pct": 9.0
+     },
+     {
+      "information_ratio": -0.2679450623609281,
+      "net_total_usd": -11816.498800380003,
+      "reduction_pct": 10.0
+     },
+     {
+      "information_ratio": -0.2656937737215186,
+      "net_total_usd": -11669.444702597999,
+      "reduction_pct": 11.0
+     },
+     {
+      "information_ratio": -0.26343685405906636,
+      "net_total_usd": -11522.390604816,
+      "reduction_pct": 12.0
+     },
+     {
+      "information_ratio": -0.2611743045606202,
+      "net_total_usd": -11375.336507034002,
+      "reduction_pct": 13.0
+     },
+     {
+      "information_ratio": -0.2589061266168068,
+      "net_total_usd": -11228.282409251999,
+      "reduction_pct": 14.0
+     },
+     {
+      "information_ratio": -0.2566323218236485,
+      "net_total_usd": -11081.228311470004,
+      "reduction_pct": 15.0
+     },
+     {
+      "information_ratio": -0.2543528919843803,
+      "net_total_usd": -10934.174213687998,
+      "reduction_pct": 16.0
+     },
+     {
+      "information_ratio": -0.25206783911126585,
+      "net_total_usd": -10787.120115906,
+      "reduction_pct": 17.0
+     },
+     {
+      "information_ratio": -0.2497771654274131,
+      "net_total_usd": -10640.066018124,
+      "reduction_pct": 18.0
+     },
+     {
+      "information_ratio": -0.2474808733685877,
+      "net_total_usd": -10493.011920342,
+      "reduction_pct": 19.0
+     },
+     {
+      "information_ratio": -0.2451789655850249,
+      "net_total_usd": -10345.95782256,
+      "reduction_pct": 20.0
+     },
+     {
+      "information_ratio": -0.24287144494323973,
+      "net_total_usd": -10198.903724778,
+      "reduction_pct": 21.0
+     },
+     {
+      "information_ratio": -0.24055831452783472,
+      "net_total_usd": -10051.849626996001,
+      "reduction_pct": 22.0
+     },
+     {
+      "information_ratio": -0.23823957764330445,
+      "net_total_usd": -9904.795529214001,
+      "reduction_pct": 23.0
+     },
+     {
+      "information_ratio": -0.23591523781583795,
+      "net_total_usd": -9757.741431432003,
+      "reduction_pct": 24.0
+     },
+     {
+      "information_ratio": -0.23358529879511733,
+      "net_total_usd": -9610.687333650003,
+      "reduction_pct": 25.0
+     },
+     {
+      "information_ratio": -0.23124976455611296,
+      "net_total_usd": -9463.633235868,
+      "reduction_pct": 26.0
+     },
+     {
+      "information_ratio": -0.22890863930087443,
+      "net_total_usd": -9316.579138085997,
+      "reduction_pct": 27.0
+     },
+     {
+      "information_ratio": -0.22656192746031772,
+      "net_total_usd": -9169.525040303999,
+      "reduction_pct": 28.0
+     },
+     {
+      "information_ratio": -0.2242096336960075,
+      "net_total_usd": -9022.470942522,
+      "reduction_pct": 29.0
+     },
+     {
+      "information_ratio": -0.2218517629019342,
+      "net_total_usd": -8875.416844739999,
+      "reduction_pct": 30.0
+     },
+     {
+      "information_ratio": -0.2194883202062865,
+      "net_total_usd": -8728.362746958002,
+      "reduction_pct": 31.0
+     },
+     {
+      "information_ratio": -0.21711931097321743,
+      "net_total_usd": -8581.308649176,
+      "reduction_pct": 32.0
+     },
+     {
+      "information_ratio": -0.21474474080460484,
+      "net_total_usd": -8434.254551394,
+      "reduction_pct": 33.0
+     },
+     {
+      "information_ratio": -0.2123646155418056,
+      "net_total_usd": -8287.200453611998,
+      "reduction_pct": 34.0
+     },
+     {
+      "information_ratio": -0.20997894126740282,
+      "net_total_usd": -8140.14635583,
+      "reduction_pct": 35.0
+     },
+     {
+      "information_ratio": -0.207587724306946,
+      "net_total_usd": -7993.092258048,
+      "reduction_pct": 36.0
+     },
+     {
+      "information_ratio": -0.20519097123068392,
+      "net_total_usd": -7846.038160266002,
+      "reduction_pct": 37.0
+     },
+     {
+      "information_ratio": -0.20278868885528983,
+      "net_total_usd": -7698.984062484002,
+      "reduction_pct": 38.0
+     },
+     {
+      "information_ratio": -0.20038088424557757,
+      "net_total_usd": -7551.929964702002,
+      "reduction_pct": 39.0
+     },
+     {
+      "information_ratio": -0.19796756471621035,
+      "net_total_usd": -7404.87586692,
+      "reduction_pct": 40.0
+     },
+     {
+      "information_ratio": -0.19554873783339982,
+      "net_total_usd": -7257.821769138003,
+      "reduction_pct": 41.0
+     },
+     {
+      "information_ratio": -0.19312441141659525,
+      "net_total_usd": -7110.767671356001,
+      "reduction_pct": 42.0
+     },
+     {
+      "information_ratio": -0.19069459354016435,
+      "net_total_usd": -6963.713573574001,
+      "reduction_pct": 43.0
+     },
+     {
+      "information_ratio": -0.1882592925350628,
+      "net_total_usd": -6816.659475792001,
+      "reduction_pct": 44.0
+     },
+     {
+      "information_ratio": -0.1858185169904934,
+      "net_total_usd": -6669.605378010001,
+      "reduction_pct": 45.0
+     },
+     {
+      "information_ratio": -0.18337227575555468,
+      "net_total_usd": -6522.551280228,
+      "reduction_pct": 46.0
+     },
+     {
+      "information_ratio": -0.1809205779408778,
+      "net_total_usd": -6375.497182446003,
+      "reduction_pct": 47.0
+     },
+     {
+      "information_ratio": -0.17846343292025157,
+      "net_total_usd": -6228.443084664002,
+      "reduction_pct": 48.0
+     },
+     {
+      "information_ratio": -0.1760008503322357,
+      "net_total_usd": -6081.388986882001,
+      "reduction_pct": 49.0
+     },
+     {
+      "information_ratio": -0.17353284008176081,
+      "net_total_usd": -5934.334889099999,
+      "reduction_pct": 50.0
+     },
+     {
+      "information_ratio": -0.17105941234171612,
+      "net_total_usd": -5787.280791318,
+      "reduction_pct": 51.0
+     },
+     {
+      "information_ratio": -0.168580577554523,
+      "net_total_usd": -5640.226693536001,
+      "reduction_pct": 52.0
+     },
+     {
+      "information_ratio": -0.16609634643369509,
+      "net_total_usd": -5493.172595754,
+      "reduction_pct": 53.0
+     },
+     {
+      "information_ratio": -0.16360672996538392,
+      "net_total_usd": -5346.118497972,
+      "reduction_pct": 54.0
+     },
+     {
+      "information_ratio": -0.16111173940990967,
+      "net_total_usd": -5199.06440019,
+      "reduction_pct": 55.0
+     },
+     {
+      "information_ratio": -0.158611386303277,
+      "net_total_usd": -5052.010302408001,
+      "reduction_pct": 56.0
+     },
+     {
+      "information_ratio": -0.15610568245867507,
+      "net_total_usd": -4904.956204626002,
+      "reduction_pct": 57.0
+     },
+     {
+      "information_ratio": -0.15359463996796116,
+      "net_total_usd": -4757.9021068440015,
+      "reduction_pct": 58.0
+     },
+     {
+      "information_ratio": -0.15107827120312883,
+      "net_total_usd": -4610.8480090620005,
+      "reduction_pct": 59.0
+     },
+     {
+      "information_ratio": -0.1485565888177577,
+      "net_total_usd": -4463.79391128,
+      "reduction_pct": 60.0
+     },
+     {
+      "information_ratio": -0.14602960574844684,
+      "net_total_usd": -4316.739813498001,
+      "reduction_pct": 61.0
+     },
+     {
+      "information_ratio": -0.1434973352162299,
+      "net_total_usd": -4169.685715716002,
+      "reduction_pct": 62.0
+     },
+     {
+      "information_ratio": -0.140959790727972,
+      "net_total_usd": -4022.631617934,
+      "reduction_pct": 63.0
+     },
+     {
+      "information_ratio": -0.1384169860777477,
+      "net_total_usd": -3875.577520152,
+      "reduction_pct": 64.0
+     },
+     {
+      "information_ratio": -0.13586893534819988,
+      "net_total_usd": -3728.52342237,
+      "reduction_pct": 65.0
+     },
+     {
+      "information_ratio": -0.1333156529118791,
+      "net_total_usd": -3581.4693245880007,
+      "reduction_pct": 66.0
+     },
+     {
+      "information_ratio": -0.13075715343256208,
+      "net_total_usd": -3434.4152268059997,
+      "reduction_pct": 67.0
+     },
+     {
+      "information_ratio": -0.12819345186655057,
+      "net_total_usd": -3287.3611290239996,
+      "reduction_pct": 68.0
+     },
+     {
+      "information_ratio": -0.12562456346394815,
+      "net_total_usd": -3140.3070312420023,
+      "reduction_pct": 69.0
+     },
+     {
+      "information_ratio": -0.12305050376991633,
+      "net_total_usd": -2993.2529334600013,
+      "reduction_pct": 70.0
+     },
+     {
+      "information_ratio": -0.12047128862590788,
+      "net_total_usd": -2846.198835678001,
+      "reduction_pct": 71.0
+     },
+     {
+      "information_ratio": -0.11788693417087812,
+      "net_total_usd": -2699.144737896001,
+      "reduction_pct": 72.0
+     },
+     {
+      "information_ratio": -0.11529745684247324,
+      "net_total_usd": -2552.0906401140005,
+      "reduction_pct": 73.0
+     },
+     {
+      "information_ratio": -0.11270287337819476,
+      "net_total_usd": -2405.0365423320013,
+      "reduction_pct": 74.0
+     },
+     {
+      "information_ratio": -0.11010320081654054,
+      "net_total_usd": -2257.98244455,
+      "reduction_pct": 75.0
+     },
+     {
+      "information_ratio": -0.10749845649812144,
+      "net_total_usd": -2110.928346768001,
+      "reduction_pct": 76.0
+     },
+     {
+      "information_ratio": -0.10488865806675243,
+      "net_total_usd": -1963.8742489860006,
+      "reduction_pct": 77.0
+     },
+     {
+      "information_ratio": -0.10227382347051923,
+      "net_total_usd": -1816.820151204001,
+      "reduction_pct": 78.0
+     },
+     {
+      "information_ratio": -0.09965397096281867,
+      "net_total_usd": -1669.766053422,
+      "reduction_pct": 79.0
+     },
+     {
+      "information_ratio": -0.09702911910337271,
+      "net_total_usd": -1522.7119556399998,
+      "reduction_pct": 80.0
+     },
+     {
+      "information_ratio": -0.09439928675921597,
+      "net_total_usd": -1375.657857858001,
+      "reduction_pct": 81.0
+     },
+     {
+      "information_ratio": -0.09176449310565599,
+      "net_total_usd": -1228.603760076001,
+      "reduction_pct": 82.0
+     },
+     {
+      "information_ratio": -0.08912475762720543,
+      "net_total_usd": -1081.5496622940018,
+      "reduction_pct": 83.0
+     },
+     {
+      "information_ratio": -0.08648010011848646,
+      "net_total_usd": -934.4955645120012,
+      "reduction_pct": 84.0
+     },
+     {
+      "information_ratio": -0.08383054068510656,
+      "net_total_usd": -787.4414667300011,
+      "reduction_pct": 85.0
+     },
+     {
+      "information_ratio": -0.0811760997445048,
+      "net_total_usd": -640.387368948001,
+      "reduction_pct": 86.0
+     },
+     {
+      "information_ratio": -0.07851679802676882,
+      "net_total_usd": -493.33327116600117,
+      "reduction_pct": 87.0
+     },
+     {
+      "information_ratio": -0.07585265657542153,
+      "net_total_usd": -346.27917338400107,
+      "reduction_pct": 88.0
+     },
+     {
+      "information_ratio": -0.07318369674817765,
+      "net_total_usd": -199.22507560200097,
+      "reduction_pct": 89.0
+     },
+     {
+      "information_ratio": -0.07050994021766871,
+      "net_total_usd": -52.17097782000042,
+      "reduction_pct": 90.0
+     },
+     {
+      "information_ratio": -0.06783140897213705,
+      "net_total_usd": 94.88311996199945,
+      "reduction_pct": 91.0
+     },
+     {
+      "information_ratio": -0.06514812531609765,
+      "net_total_usd": 241.93721774399955,
+      "reduction_pct": 92.0
+     },
+     {
+      "information_ratio": -0.06246011187096747,
+      "net_total_usd": 388.99131552599965,
+      "reduction_pct": 93.0
+     },
+     {
+      "information_ratio": -0.05976739157566225,
+      "net_total_usd": 536.0454133079984,
+      "reduction_pct": 94.0
+     },
+     {
+      "information_ratio": -0.05706998768715963,
+      "net_total_usd": 683.0995110899985,
+      "reduction_pct": 95.0
+     },
+     {
+      "information_ratio": -0.054367923781028754,
+      "net_total_usd": 830.1536088719986,
+      "reduction_pct": 96.0
+     },
+     {
+      "information_ratio": -0.051661223751925535,
+      "net_total_usd": 977.2077066539987,
+      "reduction_pct": 97.0
+     },
+     {
+      "information_ratio": -0.04894991181405331,
+      "net_total_usd": 1124.2618044359988,
+      "reduction_pct": 98.0
+     },
+     {
+      "information_ratio": -0.04623401250158822,
+      "net_total_usd": 1271.3159022179989,
+      "reduction_pct": 99.0
+     },
+     {
+      "information_ratio": -0.043513550669069104,
+      "net_total_usd": 1418.369999999999,
+      "reduction_pct": 100.0
+     }
+    ],
+    "grid_step_pct": 1.0,
+    "gross_edge_bps_per_roundtrip": 4.2796,
+    "gross_net_total_usd": 1418.369999999999,
+    "information_ratio": -0.06957299627053855,
+    "information_ratio_before": -0.290148123256522,
+    "information_ratio_record_at_measured_cost": -0.29014812325652195,
+    "missing_benchmark_years": [],
+    "missing_years": [],
+    "model": "the record's own model: the measured gross book is held fixed and the cost line is scaled by (1 - reduction), then the information ratio is recomputed at the record's own annual frequency against buy-and-hold on the identical window",
+    "n_years": 28,
+    "net_before_total_return": -1.3287039778199996,
+    "net_before_usd": -13287.039778199996,
+    "net_total_return": -7.020435963015643e-05,
+    "net_total_usd": -0.7020435963015643,
+    "per_year": [
+     {
+      "annual_return": -0.17638652633864002,
+      "cost_usd": 78.65526338640002,
+      "gross_net_usd": -1685.21,
+      "net_usd": -1763.8652633864,
+      "trades": 24.0,
+      "year": 1999
+     },
+     {
+      "annual_return": -0.08024084211288002,
+      "cost_usd": 26.21842112880001,
+      "gross_net_usd": -776.19,
+      "net_usd": -802.4084211288001,
+      "trades": 8.0,
+      "year": 2000
+     },
+     {
+      "annual_return": -0.03462668422576,
+      "cost_usd": 52.43684225760002,
+      "gross_net_usd": -293.83,
+      "net_usd": -346.2668422576,
+      "trades": 16.0,
+      "year": 2001
+     },
+     {
+      "annual_return": -0.047807763169320006,
+      "cost_usd": 39.32763169320001,
+      "gross_net_usd": -438.75,
+      "net_usd": -478.07763169320003,
+      "trades": 12.0,
+      "year": 2002
+     },
+     {
+      "annual_return": -0.04514557237699,
+      "cost_usd": 29.495723769900007,
+      "gross_net_usd": -421.96,
+      "net_usd": -451.4557237699,
+      "trades": 9.0,
+      "year": 2003
+     },
+     {
+      "annual_return": -0.06577941448987001,
+      "cost_usd": 55.71414489870001,
+      "gross_net_usd": -602.08,
+      "net_usd": -657.7941448987001,
+      "trades": 17.0,
+      "year": 2004
+     },
+     {
+      "annual_return": 0.01817161841534,
+      "cost_usd": 19.663815846600006,
+      "gross_net_usd": 201.38,
+      "net_usd": 181.71618415339998,
+      "trades": 6.0,
+      "year": 2005
+     },
+     {
+      "annual_return": -0.026742302641100002,
+      "cost_usd": 32.77302641100001,
+      "gross_net_usd": -234.65,
+      "net_usd": -267.423026411,
+      "trades": 10.0,
+      "year": 2006
+     },
+     {
+      "annual_return": 0.04120204603835,
+      "cost_usd": 49.15953961650001,
+      "gross_net_usd": 461.18,
+      "net_usd": 412.0204603835,
+      "trades": 15.0,
+      "year": 2007
+     },
+     {
+      "annual_return": 0.38179126973589,
+      "cost_usd": 3.2773026411000012,
+      "gross_net_usd": 3821.19,
+      "net_usd": 3817.9126973589,
+      "trades": 1.0,
+      "year": 2008
+     },
+     {
+      "annual_return": 0.01715315788712,
+      "cost_usd": 26.21842112880001,
+      "gross_net_usd": 197.75,
+      "net_usd": 171.5315788712,
+      "trades": 8.0,
+      "year": 2009
+     },
+     {
+      "annual_return": 0.029151506566569996,
+      "cost_usd": 42.604934334300005,
+      "gross_net_usd": 334.12,
+      "net_usd": 291.5150656657,
+      "trades": 13.0,
+      "year": 2010
+     },
+     {
+      "annual_return": -0.08323098686686001,
+      "cost_usd": 85.20986866860001,
+      "gross_net_usd": -747.1,
+      "net_usd": -832.3098686686001,
+      "trades": 26.0,
+      "year": 2011
+     },
+     {
+      "annual_return": 0.11398853947177999,
+      "cost_usd": 6.5546052822000025,
+      "gross_net_usd": 1146.44,
+      "net_usd": 1139.8853947178,
+      "trades": 2.0,
+      "year": 2012
+     },
+     {
+      "annual_return": 0.06688204603834999,
+      "cost_usd": 49.15953961650001,
+      "gross_net_usd": 717.98,
+      "net_usd": 668.8204603835,
+      "trades": 15.0,
+      "year": 2013
+     },
+     {
+      "annual_return": -0.041053177659190004,
+      "cost_usd": 95.04177659190003,
+      "gross_net_usd": -315.49,
+      "net_usd": -410.53177659190004,
+      "trades": 29.0,
+      "year": 2014
+     },
+     {
+      "annual_return": 0.03519188815123,
+      "cost_usd": 22.941118487700006,
+      "gross_net_usd": 374.86,
+      "net_usd": 351.9188815123,
+      "trades": 7.0,
+      "year": 2015
+     },
+     {
+      "annual_return": 0.15853026973589,
+      "cost_usd": 3.2773026411000012,
+      "gross_net_usd": 1588.58,
+      "net_usd": 1585.3026973588999,
+      "trades": 1.0,
+      "year": 2016
+     },
+     {
+      "annual_return": 0.04748188815123,
+      "cost_usd": 22.941118487700006,
+      "gross_net_usd": 497.76,
+      "net_usd": 474.8188815123,
+      "trades": 7.0,
+      "year": 2017
+     },
+     {
+      "annual_return": -0.13923775003618,
+      "cost_usd": 124.53750036180004,
+      "gross_net_usd": -1267.84,
+      "net_usd": -1392.3775003618,
+      "trades": 38.0,
+      "year": 2018
+     },
+     {
+      "annual_return": 0.04376796709479,
+      "cost_usd": 36.05032905210001,
+      "gross_net_usd": 473.73,
+      "net_usd": 437.67967094790004,
+      "trades": 11.0,
+      "year": 2019
+     },
+     {
+      "annual_return": -0.16031097373372002,
+      "cost_usd": 170.41973733720002,
+      "gross_net_usd": -1432.69,
+      "net_usd": -1603.1097373372002,
+      "trades": 52.0,
+      "year": 2020
+     },
+     {
+      "annual_return": 0.05896526973588999,
+      "cost_usd": 3.2773026411000012,
+      "gross_net_usd": 592.93,
+      "net_usd": 589.6526973588999,
+      "trades": 1.0,
+      "year": 2021
+     },
+     {
+      "annual_return": -0.07534325660275,
+      "cost_usd": 81.93256602750002,
+      "gross_net_usd": -671.5,
+      "net_usd": -753.4325660275,
+      "trades": 25.0,
+      "year": 2022
+     },
+     {
+      "annual_return": 0.07738861841534,
+      "cost_usd": 19.663815846600006,
+      "gross_net_usd": 793.55,
+      "net_usd": 773.8861841534,
+      "trades": 6.0,
+      "year": 2023
+     },
+     {
+      "annual_return": 0.027744236830679996,
+      "cost_usd": 39.32763169320001,
+      "gross_net_usd": 316.77,
+      "net_usd": 277.44236830679995,
+      "trades": 12.0,
+      "year": 2024
+     },
+     {
+      "annual_return": -0.06816533554631,
+      "cost_usd": 68.82335546310001,
+      "gross_net_usd": -612.83,
+      "net_usd": -681.6533554631001,
+      "trades": 21.0,
+      "year": 2025
+     },
+     {
+      "annual_return": -0.07340994082851,
+      "cost_usd": 134.36940828510004,
+      "gross_net_usd": -599.73,
+      "net_usd": -734.0994082851,
+      "trades": 41.0,
+      "year": 2026
+     }
+    ],
+    "period": "H1",
+    "reproduces_the_record": {
+     "at_a_zero_percent_reduction_the_recomputed_ratio": -0.290148123256522,
+     "delta": -5.551115123125783e-17,
+     "reading": "the recomputation at a 0% reduction is the record's own series; where it agrees with the record's ir_vs_buyhold the derived ratios below were measured by the same convention, frequency and sample, and the residual is the record's own 2-decimal rounding of the per-year rows",
+     "the_records_own_ratio_at_the_measured_cost": -0.29014812325652195
+    },
+    "required_reduction_for_positive_ir_pct": null,
+    "stated_reduction_pct": 90.35,
+    "symbol": "GBPJPY",
+    "the_reading_the_brief_asks_for": "reaching the record's own stated 90.35% turnover reduction moves the net from -13287.04 USD to -0.70 USD and moves the information ratio against buy-and-hold from -0.2901 to -0.0696 at the record's own annual frequency. The brief's warning is the point: a lever that lifts the net while the information ratio stays negative has not improved the candidate.",
+    "years_served": 28
+   },
+   "parameter_region": {
+    "centre": {
+     "turnover_reduction_pct": 90.35
+    },
+    "declared_at": "2026-10-18T00:30:00+00:00",
+    "declared_before_evaluation": true,
+    "digest": "f669557d1fc0e4643891ada2b5d7bc7156498ef1be7813c1e8f48d95f830bd3a",
+    "half_width": {
+     "turnover_reduction_pct": 0.5
+    },
+    "name": "vol_expansion_turnover_reduction_pct_90_35"
+   },
+   "promoted": false,
+   "retired": true,
+   "retirement_reason": "failed the gate: positive_net_at_measured_cost, positive_information_ratio, deflated_sharpe_ge_0.97, pbo_below_0.5 (not measured: deflated_sharpe_ge_0.97, pbo_below_0.5)"
+  },
+  {
+   "cause_class": "turnover_excessive",
+   "cites": [
+    "Apex_ExecutionAC"
+   ],
+   "declared_change": "Apex_ExecutionAC's recorded cause is turnover excessive: the record states a 95.93% turnover reduction is required for its 1.8074 bps per-round-trip edge to survive the measured 22.185 bps cost. What differs is the TURNOVER: the derivation reaches that stated reduction and re-measures the resulting information ratio against buy-and-hold on the identical window and date axis, at the record's own annual frequency. The change follows from the cause because this bot is the one whose information ratio against buy-and-hold is POSITIVE before cost (+0.1876) and negative after it (-1.4059), so a turnover cut is the specific lever the record points at and its effect on the ratio is the thing to measure.",
+   "detector": {
+    "admitted": true,
+    "kind": "admission",
+    "matched_failures": [],
+    "reason": "ADMITTED: cause class 'turnover_excessive' in region 'execution_ac_turnover_reduction_pct_95_93' carries a declared change anchored to Apex_ExecutionAC."
+   },
+   "evidence": {
+    "buyhold_total_return": -0.04606178916992065,
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "deflated_sharpe_phi_z": null,
+    "information_ratio": -0.19536301927279529,
+    "measured_cost_bps": 22.185,
+    "net_total_return": 0.0001271821786561304,
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "1999-01-01..2026-12-31"
+   },
+   "family": "E1-c",
+   "gate_evidence": {
+    "buyhold_total_return": -0.04606178916992065,
+    "checks": {
+     "deflated_sharpe_ge_0.97": false,
+     "pbo_below_0.5": false,
+     "positive_information_ratio": false,
+     "positive_net_at_measured_cost": true
+    },
+    "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+    "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+    "deflated_sharpe_phi_z": null,
+    "gate_passed": false,
+    "information_ratio": -0.19536301927279529,
+    "measured_cost_bps": 22.185,
+    "net_total_return": 0.0001271821786561304,
+    "not_measured": [
+     "deflated_sharpe_ge_0.97",
+     "pbo_below_0.5"
+    ],
+    "pbo": null,
+    "record": "out/wave_alpha/A2.json",
+    "window": "1999-01-01..2026-12-31"
+   },
+   "hypothesis": "reach the record's own stated 95.93% turnover reduction on the execution-scheduling book, holding the measured gross book fixed, and report the resulting information ratio beside the net",
+   "id": "execution_ac_turnover_cut",
+   "measurement": {
+    "active_annual_returns": [
+     -0.02788352851443404,
+     -0.016269294330834336,
+     -0.027634613178075598,
+     -0.00778428752711649,
+     -0.021135339303033518,
+     -0.023475008466612247,
+     -0.005191273849144751,
+     -0.00905766452137409,
+     0.005812791655498695,
+     0.015277824940726138,
+     0.006186308858668492,
+     0.004881687680016483,
+     -0.01782662995295224,
+     0.004511348475296106,
+     -0.004543609045174618,
+     0.01876379326693979,
+     0.019525751979962133,
+     -0.0024691265079883687,
+     -0.010289713611185775,
+     -0.002320358822340232,
+     0.0009021753076164096,
+     0.003912525367063963,
+     0.00034197455076141747,
+     0.021278382511963657,
+     -0.0014948418494741302,
+     0.008093636267786274,
+     0.00017879421101218984,
+     -0.005908895072980931
+    ],
+    "annual_returns": [
+     -0.173868929974288,
+     -0.07967617169119999,
+     -0.083661777863984,
+     0.1712849570772,
+     0.178979066264704,
+     0.05390026957596802,
+     -0.132237432232864,
+     0.10573243599387198,
+     0.11211677710784002,
+     -0.03026700075614399,
+     0.03450146385292801,
+     -0.06126348418996799,
+     -0.049673716116431996,
+     0.023027151354160003,
+     0.040256487950976,
+     -0.10367230873776,
+     -0.08284211446079999,
+     -0.035072317772063995,
+     0.13225606626470401,
+     -0.048028218375007994,
+     -0.01993443147672,
+     0.09291948795097602,
+     -0.06842311897795199,
+     -0.038314602411776,
+     0.030138421686272007,
+     -0.054129995482848005,
+     0.13508646912622402,
+     -0.049006251507359995
+    ],
+    "bot": "Apex_ExecutionAC",
+    "buyhold_total_return": -0.04606178916992065,
+    "buyhold_total_return_record": -0.0461,
+    "cost_total_usd": 1458.7081782134387,
+    "exact_break_even_reduction_pct": 95.92645143919215,
+    "grid": [
+     {
+      "information_ratio": -1.405894404779432,
+      "net_total_usd": -34380.5157792,
+      "reduction_pct": 0.0
+     },
+     {
+      "information_ratio": -1.4057410795153507,
+      "net_total_usd": -34022.110821407994,
+      "reduction_pct": 1.0
+     },
+     {
+      "information_ratio": -1.4055810928330175,
+      "net_total_usd": -33663.705863615985,
+      "reduction_pct": 2.0
+     },
+     {
+      "information_ratio": -1.4054141274205447,
+      "net_total_usd": -33305.300905824006,
+      "reduction_pct": 3.0
+     },
+     {
+      "information_ratio": -1.4052398481095274,
+      "net_total_usd": -32946.89594803199,
+      "reduction_pct": 4.0
+     },
+     {
+      "information_ratio": -1.405057900696362,
+      "net_total_usd": -32588.490990239992,
+      "reduction_pct": 5.0
+     },
+     {
+      "information_ratio": -1.4048679106737565,
+      "net_total_usd": -32230.086032448005,
+      "reduction_pct": 6.0
+     },
+     {
+      "information_ratio": -1.4046694818646421,
+      "net_total_usd": -31871.681074655997,
+      "reduction_pct": 7.0
+     },
+     {
+      "information_ratio": -1.4044621949499523,
+      "net_total_usd": -31513.276116863995,
+      "reduction_pct": 8.0
+     },
+     {
+      "information_ratio": -1.4042456058808974,
+      "net_total_usd": -31154.871159071998,
+      "reduction_pct": 9.0
+     },
+     {
+      "information_ratio": -1.4040192441654278,
+      "net_total_usd": -30796.466201279993,
+      "reduction_pct": 10.0
+     },
+     {
+      "information_ratio": -1.403782611017556,
+      "net_total_usd": -30438.06124348801,
+      "reduction_pct": 11.0
+     },
+     {
+      "information_ratio": -1.40353517735705,
+      "net_total_usd": -30079.656285696,
+      "reduction_pct": 12.0
+     },
+     {
+      "information_ratio": -1.4032763816457536,
+      "net_total_usd": -29721.251327904007,
+      "reduction_pct": 13.0
+     },
+     {
+      "information_ratio": -1.4030056275453562,
+      "net_total_usd": -29362.846370112,
+      "reduction_pct": 14.0
+     },
+     {
+      "information_ratio": -1.4027222813798617,
+      "net_total_usd": -29004.441412319993,
+      "reduction_pct": 15.0
+     },
+     {
+      "information_ratio": -1.402425669384245,
+      "net_total_usd": -28646.036454528,
+      "reduction_pct": 16.0
+     },
+     {
+      "information_ratio": -1.4021150747188138,
+      "net_total_usd": -28287.631496735994,
+      "reduction_pct": 17.0
+     },
+     {
+      "information_ratio": -1.401789734226595,
+      "net_total_usd": -27929.226538944004,
+      "reduction_pct": 18.0
+     },
+     {
+      "information_ratio": -1.4014488349086032,
+      "net_total_usd": -27570.821581152002,
+      "reduction_pct": 19.0
+     },
+     {
+      "information_ratio": -1.4010915100890946,
+      "net_total_usd": -27212.41662336,
+      "reduction_pct": 20.0
+     },
+     {
+      "information_ratio": -1.4007168352398172,
+      "net_total_usd": -26854.011665568003,
+      "reduction_pct": 21.0
+     },
+     {
+      "information_ratio": -1.400323823428793,
+      "net_total_usd": -26495.60670777601,
+      "reduction_pct": 22.0
+     },
+     {
+      "information_ratio": -1.3999114203552776,
+      "net_total_usd": -26137.201749983997,
+      "reduction_pct": 23.0
+     },
+     {
+      "information_ratio": -1.3994784989281412,
+      "net_total_usd": -25778.79679219199,
+      "reduction_pct": 24.0
+     },
+     {
+      "information_ratio": -1.3990238533399786,
+      "net_total_usd": -25420.3918344,
+      "reduction_pct": 25.0
+     },
+     {
+      "information_ratio": -1.3985461925836795,
+      "net_total_usd": -25061.986876608004,
+      "reduction_pct": 26.0
+     },
+     {
+      "information_ratio": -1.3980441333518872,
+      "net_total_usd": -24703.58191881601,
+      "reduction_pct": 27.0
+     },
+     {
+      "information_ratio": -1.3975161922526587,
+      "net_total_usd": -24345.17696102399,
+      "reduction_pct": 28.0
+     },
+     {
+      "information_ratio": -1.3969607772665826,
+      "net_total_usd": -23986.772003232,
+      "reduction_pct": 29.0
+     },
+     {
+      "information_ratio": -1.3963761783614728,
+      "net_total_usd": -23628.367045439994,
+      "reduction_pct": 30.0
+     },
+     {
+      "information_ratio": -1.3957605571703902,
+      "net_total_usd": -23269.962087648,
+      "reduction_pct": 31.0
+     },
+     {
+      "information_ratio": -1.395111935626981,
+      "net_total_usd": -22911.557129856,
+      "reduction_pct": 32.0
+     },
+     {
+      "information_ratio": -1.3944281834387093,
+      "net_total_usd": -22553.152172063994,
+      "reduction_pct": 33.0
+     },
+     {
+      "information_ratio": -1.3937070042633088,
+      "net_total_usd": -22194.747214271996,
+      "reduction_pct": 34.0
+     },
+     {
+      "information_ratio": -1.3929459204363783,
+      "net_total_usd": -21836.342256480006,
+      "reduction_pct": 35.0
+     },
+     {
+      "information_ratio": -1.3921422560781587,
+      "net_total_usd": -21477.937298688004,
+      "reduction_pct": 36.0
+     },
+     {
+      "information_ratio": -1.3912931183848185,
+      "net_total_usd": -21119.532340895992,
+      "reduction_pct": 37.0
+     },
+     {
+      "information_ratio": -1.390395376883537,
+      "net_total_usd": -20761.127383103998,
+      "reduction_pct": 38.0
+     },
+     {
+      "information_ratio": -1.3894456404008564,
+      "net_total_usd": -20402.722425312004,
+      "reduction_pct": 39.0
+     },
+     {
+      "information_ratio": -1.3884402314595212,
+      "net_total_usd": -20044.317467520003,
+      "reduction_pct": 40.0
+     },
+     {
+      "information_ratio": -1.3873751577796816,
+      "net_total_usd": -19685.912509727998,
+      "reduction_pct": 41.0
+     },
+     {
+      "information_ratio": -1.3862460805150316,
+      "net_total_usd": -19327.507551936,
+      "reduction_pct": 42.0
+     },
+     {
+      "information_ratio": -1.385048278802298,
+      "net_total_usd": -18969.102594144006,
+      "reduction_pct": 43.0
+     },
+     {
+      "information_ratio": -1.3837766101422864,
+      "net_total_usd": -18610.697636352008,
+      "reduction_pct": 44.0
+     },
+     {
+      "information_ratio": -1.3824254660612019,
+      "net_total_usd": -18252.292678560003,
+      "reduction_pct": 45.0
+     },
+     {
+      "information_ratio": -1.3809887224206114,
+      "net_total_usd": -17893.887720767998,
+      "reduction_pct": 46.0
+     },
+     {
+      "information_ratio": -1.3794596836514124,
+      "net_total_usd": -17535.482762976004,
+      "reduction_pct": 47.0
+     },
+     {
+      "information_ratio": -1.377831020079477,
+      "net_total_usd": -17177.077805184,
+      "reduction_pct": 48.0
+     },
+     {
+      "information_ratio": -1.3760946973857822,
+      "net_total_usd": -16818.672847392005,
+      "reduction_pct": 49.0
+     },
+     {
+      "information_ratio": -1.3742418970989516,
+      "net_total_usd": -16460.267889600003,
+      "reduction_pct": 50.0
+     },
+     {
+      "information_ratio": -1.3722629268500082,
+      "net_total_usd": -16101.862931807995,
+      "reduction_pct": 51.0
+     },
+     {
+      "information_ratio": -1.3701471189238628,
+      "net_total_usd": -15743.457974015997,
+      "reduction_pct": 52.0
+     },
+     {
+      "information_ratio": -1.367882715415292,
+      "net_total_usd": -15385.053016224003,
+      "reduction_pct": 53.0
+     },
+     {
+      "information_ratio": -1.3654567380338078,
+      "net_total_usd": -15026.648058431998,
+      "reduction_pct": 54.0
+     },
+     {
+      "information_ratio": -1.3628548402961222,
+      "net_total_usd": -14668.243100639997,
+      "reduction_pct": 55.0
+     },
+     {
+      "information_ratio": -1.3600611394903892,
+      "net_total_usd": -14309.838142847997,
+      "reduction_pct": 56.0
+     },
+     {
+      "information_ratio": -1.3570580253857951,
+      "net_total_usd": -13951.433185056003,
+      "reduction_pct": 57.0
+     },
+     {
+      "information_ratio": -1.3538259421864345,
+      "net_total_usd": -13593.028227264002,
+      "reduction_pct": 58.0
+     },
+     {
+      "information_ratio": -1.3503431396813916,
+      "net_total_usd": -13234.623269472002,
+      "reduction_pct": 59.0
+     },
+     {
+      "information_ratio": -1.3465853889148276,
+      "net_total_usd": -12876.21831168,
+      "reduction_pct": 60.0
+     },
+     {
+      "information_ratio": -1.3425256569824804,
+      "net_total_usd": -12517.813353888005,
+      "reduction_pct": 61.0
+     },
+     {
+      "information_ratio": -1.338133734747308,
+      "net_total_usd": -12159.408396095996,
+      "reduction_pct": 62.0
+     },
+     {
+      "information_ratio": -1.33337581035291,
+      "net_total_usd": -11801.003438304002,
+      "reduction_pct": 63.0
+     },
+     {
+      "information_ratio": -1.3282139803996658,
+      "net_total_usd": -11442.598480511995,
+      "reduction_pct": 64.0
+     },
+     {
+      "information_ratio": -1.3226056895446339,
+      "net_total_usd": -11084.193522719997,
+      "reduction_pct": 65.0
+     },
+     {
+      "information_ratio": -1.3165030881151942,
+      "net_total_usd": -10725.788564928,
+      "reduction_pct": 66.0
+     },
+     {
+      "information_ratio": -1.3098522961323804,
+      "net_total_usd": -10367.383607135998,
+      "reduction_pct": 67.0
+     },
+     {
+      "information_ratio": -1.3025925609993814,
+      "net_total_usd": -10008.978649344,
+      "reduction_pct": 68.0
+     },
+     {
+      "information_ratio": -1.2946552951483978,
+      "net_total_usd": -9650.573691552001,
+      "reduction_pct": 69.0
+     },
+     {
+      "information_ratio": -1.2859629793500218,
+      "net_total_usd": -9292.168733760005,
+      "reduction_pct": 70.0
+     },
+     {
+      "information_ratio": -1.2764279174709494,
+      "net_total_usd": -8933.763775968,
+      "reduction_pct": 71.0
+     },
+     {
+      "information_ratio": -1.2659508296607975,
+      "net_total_usd": -8575.358818176004,
+      "reduction_pct": 72.0
+     },
+     {
+      "information_ratio": -1.2544192739039526,
+      "net_total_usd": -8216.953860384,
+      "reduction_pct": 73.0
+     },
+     {
+      "information_ratio": -1.2417058915152956,
+      "net_total_usd": -7858.548902592,
+      "reduction_pct": 74.0
+     },
+     {
+      "information_ratio": -1.2276664817947522,
+      "net_total_usd": -7500.143944800002,
+      "reduction_pct": 75.0
+     },
+     {
+      "information_ratio": -1.2121379264831182,
+      "net_total_usd": -7141.738987007999,
+      "reduction_pct": 76.0
+     },
+     {
+      "information_ratio": -1.1949360082950373,
+      "net_total_usd": -6783.334029215999,
+      "reduction_pct": 77.0
+     },
+     {
+      "information_ratio": -1.175853202780623,
+      "net_total_usd": -6424.929071423998,
+      "reduction_pct": 78.0
+     },
+     {
+      "information_ratio": -1.1546565729764338,
+      "net_total_usd": -6066.524113631998,
+      "reduction_pct": 79.0
+     },
+     {
+      "information_ratio": -1.1310859662537054,
+      "net_total_usd": -5708.119155839999,
+      "reduction_pct": 80.0
+     },
+     {
+      "information_ratio": -1.104852807080301,
+      "net_total_usd": -5349.714198047997,
+      "reduction_pct": 81.0
+     },
+     {
+      "information_ratio": -1.0756399016992113,
+      "net_total_usd": -4991.309240256001,
+      "reduction_pct": 82.0
+     },
+     {
+      "information_ratio": -1.0431028214433349,
+      "net_total_usd": -4632.904282464004,
+      "reduction_pct": 83.0
+     },
+     {
+      "information_ratio": -1.0068736041707282,
+      "net_total_usd": -4274.499324672002,
+      "reduction_pct": 84.0
+     },
+     {
+      "information_ratio": -0.966567689294081,
+      "net_total_usd": -3916.0943668800023,
+      "reduction_pct": 85.0
+     },
+     {
+      "information_ratio": -0.9217951423422128,
+      "net_total_usd": -3557.689409088002,
+      "reduction_pct": 86.0
+     },
+     {
+      "information_ratio": -0.8721772631526322,
+      "net_total_usd": -3199.2844512959996,
+      "reduction_pct": 87.0
+     },
+     {
+      "information_ratio": -0.8173695078287342,
+      "net_total_usd": -2840.879493503999,
+      "reduction_pct": 88.0
+     },
+     {
+      "information_ratio": -0.7570911610360661,
+      "net_total_usd": -2482.474535711999,
+      "reduction_pct": 89.0
+     },
+     {
+      "information_ratio": -0.6911612438836839,
+      "net_total_usd": -2124.069577919999,
+      "reduction_pct": 90.0
+     },
+     {
+      "information_ratio": -0.61953866450715,
+      "net_total_usd": -1765.6646201279978,
+      "reduction_pct": 91.0
+     },
+     {
+      "information_ratio": -0.5423626980413326,
+      "net_total_usd": -1407.2596623359996,
+      "reduction_pct": 92.0
+     },
+     {
+      "information_ratio": -0.4599878620082371,
+      "net_total_usd": -1048.8547045439982,
+      "reduction_pct": 93.0
+     },
+     {
+      "information_ratio": -0.37300577974035615,
+      "net_total_usd": -690.4497467520018,
+      "reduction_pct": 94.0
+     },
+     {
+      "information_ratio": -0.28224654690627043,
+      "net_total_usd": -332.0447889600018,
+      "reduction_pct": 95.0
+     },
+     {
+      "information_ratio": -0.18875416210069249,
+      "net_total_usd": 26.360168831998863,
+      "reduction_pct": 96.0
+     },
+     {
+      "information_ratio": -0.09373488431976845,
+      "net_total_usd": 384.7651266239991,
+      "reduction_pct": 97.0
+     },
+     {
+      "information_ratio": 0.0015168952196796272,
+      "net_total_usd": 743.1700844159994,
+      "reduction_pct": 98.0
+     },
+     {
+      "information_ratio": 0.09570525786318188,
+      "net_total_usd": 1101.5750422079998,
+      "reduction_pct": 99.0
+     },
+     {
+      "information_ratio": 0.1876186683033784,
+      "net_total_usd": 1459.98,
+      "reduction_pct": 100.0
+     }
+    ],
+    "grid_step_pct": 1.0,
+    "gross_edge_bps_per_roundtrip": 1.8074,
+    "gross_net_total_usd": 1459.98,
+    "information_ratio": -0.19536301927279529,
+    "information_ratio_before": -1.405894404779432,
+    "information_ratio_record_at_measured_cost": -1.4058944047794322,
+    "missing_benchmark_years": [],
+    "missing_years": [],
+    "model": "the record's own model: the measured gross book is held fixed and the cost line is scaled by (1 - reduction), then the information ratio is recomputed at the record's own annual frequency against buy-and-hold on the identical window",
+    "n_years": 28,
+    "net_before_total_return": -3.4380515779200005,
+    "net_before_usd": -34380.5157792,
+    "net_total_return": 0.0001271821786561304,
+    "net_total_usd": 1.2718217865613042,
+    "per_year": [
+     {
+      "annual_return": -0.173868929974288,
+      "cost_usd": 127.94929974287987,
+      "gross_net_usd": -1610.74,
+      "net_usd": -1738.68929974288,
+      "trades": 297.0,
+      "year": 1999
+     },
+     {
+      "annual_return": -0.07967617169119999,
+      "cost_usd": 129.24171691199987,
+      "gross_net_usd": -667.52,
+      "net_usd": -796.7617169119999,
+      "trades": 300.0,
+      "year": 2000
+     },
+     {
+      "annual_return": -0.083661777863984,
+      "cost_usd": 73.66777863983992,
+      "gross_net_usd": -762.95,
+      "net_usd": -836.61777863984,
+      "trades": 171.0,
+      "year": 2001
+     },
+     {
+      "annual_return": 0.1712849570772,
+      "cost_usd": 32.31042922799997,
+      "gross_net_usd": 1745.16,
+      "net_usd": 1712.849570772,
+      "trades": 75.0,
+      "year": 2002
+     },
+     {
+      "annual_return": 0.178979066264704,
+      "cost_usd": 10.339337352959989,
+      "gross_net_usd": 1800.13,
+      "net_usd": 1789.79066264704,
+      "trades": 24.0,
+      "year": 2003
+     },
+     {
+      "annual_return": 0.05390026957596802,
+      "cost_usd": 68.06730424031991,
+      "gross_net_usd": 607.07,
+      "net_usd": 539.0026957596801,
+      "trades": 158.0,
+      "year": 2004
+     },
+     {
+      "annual_return": -0.132237432232864,
+      "cost_usd": 114.59432232863988,
+      "gross_net_usd": -1207.78,
+      "net_usd": -1322.37432232864,
+      "trades": 266.0,
+      "year": 2005
+     },
+     {
+      "annual_return": 0.10573243599387198,
+      "cost_usd": 3.015640061279997,
+      "gross_net_usd": 1060.34,
+      "net_usd": 1057.32435993872,
+      "trades": 7.0,
+      "year": 2006
+     },
+     {
+      "annual_return": 0.11211677710784002,
+      "cost_usd": 17.23222892159998,
+      "gross_net_usd": 1138.4,
+      "net_usd": 1121.1677710784002,
+      "trades": 40.0,
+      "year": 2007
+     },
+     {
+      "annual_return": -0.03026700075614399,
+      "cost_usd": 90.9000075614399,
+      "gross_net_usd": -211.77,
+      "net_usd": -302.6700075614399,
+      "trades": 211.0,
+      "year": 2008
+     },
+     {
+      "annual_return": 0.03450146385292801,
+      "cost_usd": 72.37536147071992,
+      "gross_net_usd": 417.39,
+      "net_usd": 345.0146385292801,
+      "trades": 168.0,
+      "year": 2009
+     },
+     {
+      "annual_return": -0.06126348418996799,
+      "cost_usd": 93.4848418996799,
+      "gross_net_usd": -519.15,
+      "net_usd": -612.6348418996799,
+      "trades": 217.0,
+      "year": 2010
+     },
+     {
+      "annual_return": -0.049673716116431996,
+      "cost_usd": 57.29716116431994,
+      "gross_net_usd": -439.44,
+      "net_usd": -496.73716116431996,
+      "trades": 133.0,
+      "year": 2011
+     },
+     {
+      "annual_return": 0.023027151354160003,
+      "cost_usd": 36.61848645839996,
+      "gross_net_usd": 266.89,
+      "net_usd": 230.27151354160003,
+      "trades": 85.0,
+      "year": 2012
+     },
+     {
+      "annual_return": 0.040256487950976,
+      "cost_usd": 24.125120490239976,
+      "gross_net_usd": 426.69,
+      "net_usd": 402.56487950976003,
+      "trades": 56.0,
+      "year": 2013
+     },
+     {
+      "annual_return": -0.10367230873776,
+      "cost_usd": 81.8530873775999,
+      "gross_net_usd": -954.87,
+      "net_usd": -1036.7230873776,
+      "trades": 190.0,
+      "year": 2014
+     },
+     {
+      "annual_return": -0.08284211446079999,
+      "cost_usd": 86.16114460799992,
+      "gross_net_usd": -742.26,
+      "net_usd": -828.4211446079998,
+      "trades": 200.0,
+      "year": 2015
+     },
+     {
+      "annual_return": -0.035072317772063995,
+      "cost_usd": 28.433177720639968,
+      "gross_net_usd": -322.29,
+      "net_usd": -350.72317772063997,
+      "trades": 66.0,
+      "year": 2016
+     },
+     {
+      "annual_return": 0.13225606626470401,
+      "cost_usd": 10.339337352959989,
+      "gross_net_usd": 1332.9,
+      "net_usd": 1322.56066264704,
+      "trades": 24.0,
+      "year": 2017
+     },
+     {
+      "annual_return": -0.048028218375007994,
+      "cost_usd": 43.942183750079955,
+      "gross_net_usd": -436.34,
+      "net_usd": -480.2821837500799,
+      "trades": 102.0,
+      "year": 2018
+     },
+     {
+      "annual_return": -0.01993443147672,
+      "cost_usd": 23.694314767199977,
+      "gross_net_usd": -175.65,
+      "net_usd": -199.3443147672,
+      "trades": 55.0,
+      "year": 2019
+     },
+     {
+      "annual_return": 0.09291948795097602,
+      "cost_usd": 24.125120490239976,
+      "gross_net_usd": 953.32,
+      "net_usd": 929.1948795097601,
+      "trades": 56.0,
+      "year": 2020
+     },
+     {
+      "annual_return": -0.06842311897795199,
+      "cost_usd": 59.451189779519936,
+      "gross_net_usd": -624.78,
+      "net_usd": -684.2311897795199,
+      "trades": 138.0,
+      "year": 2021
+     },
+     {
+      "annual_return": -0.038314602411776,
+      "cost_usd": 62.03602411775993,
+      "gross_net_usd": -321.11,
+      "net_usd": -383.14602411775996,
+      "trades": 144.0,
+      "year": 2022
+     },
+     {
+      "annual_return": 0.030138421686272007,
+      "cost_usd": 13.785783137279985,
+      "gross_net_usd": 315.17,
+      "net_usd": 301.38421686272005,
+      "trades": 32.0,
+      "year": 2023
+     },
+     {
+      "annual_return": -0.054129995482848005,
+      "cost_usd": 26.70995482847997,
+      "gross_net_usd": -514.59,
+      "net_usd": -541.29995482848,
+      "trades": 62.0,
+      "year": 2024
+     },
+     {
+      "annual_return": 0.13508646912622402,
+      "cost_usd": 8.185308737759993,
+      "gross_net_usd": 1359.05,
+      "net_usd": 1350.86469126224,
+      "trades": 19.0,
+      "year": 2025
+     },
+     {
+      "annual_return": -0.049006251507359995,
+      "cost_usd": 38.77251507359996,
+      "gross_net_usd": -451.29,
+      "net_usd": -490.06251507359997,
+      "trades": 90.0,
+      "year": 2026
+     }
+    ],
+    "period": "H1",
+    "reproduces_the_record": {
+     "at_a_zero_percent_reduction_the_recomputed_ratio": -1.405894404779432,
+     "delta": 2.220446049250313e-16,
+     "reading": "the recomputation at a 0% reduction is the record's own series; where it agrees with the record's ir_vs_buyhold the derived ratios below were measured by the same convention, frequency and sample, and the residual is the record's own 2-decimal rounding of the per-year rows",
+     "the_records_own_ratio_at_the_measured_cost": -1.4058944047794322
+    },
+    "required_reduction_for_positive_ir_pct": 98.0,
+    "stated_reduction_pct": 95.93,
+    "symbol": "EURUSD",
+    "the_reading_the_brief_asks_for": "reaching the record's own stated 95.93% turnover reduction moves the net from -34380.52 USD to 1.27 USD and moves the information ratio against buy-and-hold from -1.4059 to -0.1954 at the record's own annual frequency. The brief's warning is the point: a lever that lifts the net while the information ratio stays negative has not improved the candidate.",
+    "years_served": 28
+   },
+   "parameter_region": {
+    "centre": {
+     "turnover_reduction_pct": 95.93
+    },
+    "declared_at": "2026-10-18T00:30:00+00:00",
+    "declared_before_evaluation": true,
+    "digest": "8870c9dbdfe6365eddf56cf80ae8a3feaf76a87434aeef4ccdace33208af9a59",
+    "half_width": {
+     "turnover_reduction_pct": 0.5
+    },
+    "name": "execution_ac_turnover_reduction_pct_95_93"
+   },
+   "promoted": false,
+   "retired": true,
+   "retirement_reason": "failed the gate: positive_information_ratio, deflated_sharpe_ge_0.97, pbo_below_0.5 (not measured: deflated_sharpe_ge_0.97, pbo_below_0.5)"
+  }
+ ],
+ "eliminated_regions": [
+  "execution_ac_turnover_reduction_pct_95_93",
+  "fade_extreme_turnover_reduction_pct_94_27",
+  "gold_trend_turnover_reduction_pct_97_83",
+  "session_break_turnover_reduction_pct_88_65",
+  "vol_expansion_turnover_reduction_pct_90_35",
+  "yield_curve_threshold_sessions_20"
+ ],
+ "evaluated_at": "2026-10-18T01:40:25.909373+00:00",
+ "evidence_boundary": "MEASURED HERE: E1-a's two-asset rotation on the frozen FRED inputs (the same signal module, the same execution lag, the same measured cost, the same held-out window), with the information ratio, the deflated Sharpe and the PBO wired from signalterm; E1-b's count-cut arithmetic on the record's own measured per-round-trip edge; and E1-c's turnover-cut re-measurement at the record's own annual frequency against buy-and-hold on the identical axis. NOT MEASURED HERE: no fleet bot was re-run, no strategy logic was modified, no MQL5 was compiled, and no bot is promoted.",
+ "failure_ledger": {
+  "n_failures_after": 13,
+  "n_failures_before": 7,
+  "no_delete": true,
+  "rule": "the ledger exposes no prune/remove/delete method and record() only appends: a failure is never deleted, so the eliminated set only accumulates."
+ },
+ "gate_passed_by": [],
+ "generated_at": "2026-10-18T01:42:15.304729+00:00",
+ "iron_rules_upheld": {
+  "a_derivation_cites_a_real_failure_id": true,
+  "a_failed_derivation_is_retired_with_its_reason_and_its_region_eliminated": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true,
+  "none_is_not_measured_never_zero": true,
+  "the_14_bots_stay_withheld": true,
+  "the_gate_is_unchanged_no_raw_return_promotion": true,
+  "the_parameter_region_is_declared_before_evaluation": true
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It records which derivations were admitted, what they were measured at, and what the unchanged gate said. Nothing is promoted and no bot is named as passing.",
+ "promoted": [],
+ "refusals_measured": [
+  {
+   "candidate_id": "control_repeat_of_the_retired_ground",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "yield_curve_regime",
+    "yield_curve_two_asset"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'information_ratio_insufficient' and parameter region 'yield_curve_threshold_sessions_20' match retired failure(s) yield_curve_regime, yield_curve_two_asset, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "refused": true,
+   "what_was_attempted": "a repeat of the retired ground, no change"
+  },
+  {
+   "candidate_id": "control_change_with_no_citation",
+   "kind": "missing_derivation",
+   "matched_failures": [
+    "yield_curve_regime",
+    "yield_curve_two_asset"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: a declared change cites no failure. A change with no citation is a claim, not a derivation: the failure it came from must be named.",
+   "refused": true,
+   "what_was_attempted": "a declared change with no citation"
+  },
+  {
+   "candidate_id": "yield_curve_two_asset__control_repeat",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "yield_curve_regime",
+    "yield_curve_two_asset"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'information_ratio_insufficient' and parameter region 'yield_curve_threshold_sessions_20' match retired failure(s) yield_curve_regime, yield_curve_two_asset, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "refused": true,
+   "what_was_attempted": "a repeat of yield_curve_two_asset's own eliminated region"
+  },
+  {
+   "candidate_id": "fade_extreme_count_cut__control_repeat",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "fade_extreme_count_cut"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'cost_exceeds_edge' and parameter region 'fade_extreme_turnover_reduction_pct_94_27' match retired failure(s) fade_extreme_count_cut, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "refused": true,
+   "what_was_attempted": "a repeat of fade_extreme_count_cut's own eliminated region"
+  },
+  {
+   "candidate_id": "session_break_count_cut__control_repeat",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "session_break_count_cut"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'cost_exceeds_edge' and parameter region 'session_break_turnover_reduction_pct_88_65' match retired failure(s) session_break_count_cut, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "refused": true,
+   "what_was_attempted": "a repeat of session_break_count_cut's own eliminated region"
+  },
+  {
+   "candidate_id": "gold_trend_turnover_cut__control_repeat",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "gold_trend_turnover_cut"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'turnover_excessive' and parameter region 'gold_trend_turnover_reduction_pct_97_83' match retired failure(s) gold_trend_turnover_cut, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "refused": true,
+   "what_was_attempted": "a repeat of gold_trend_turnover_cut's own eliminated region"
+  },
+  {
+   "candidate_id": "vol_expansion_turnover_cut__control_repeat",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "vol_expansion_turnover_cut"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'turnover_excessive' and parameter region 'vol_expansion_turnover_reduction_pct_90_35' match retired failure(s) vol_expansion_turnover_cut, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "refused": true,
+   "what_was_attempted": "a repeat of vol_expansion_turnover_cut's own eliminated region"
+  },
+  {
+   "candidate_id": "execution_ac_turnover_cut__control_repeat",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "execution_ac_turnover_cut"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'turnover_excessive' and parameter region 'execution_ac_turnover_reduction_pct_95_93' match retired failure(s) execution_ac_turnover_cut, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "refused": true,
+   "what_was_attempted": "a repeat of execution_ac_turnover_cut's own eliminated region"
+  }
+ ],
+ "registry": {
+  "derivations_registered": [
+   "yield_curve_two_asset",
+   "fade_extreme_count_cut",
+   "session_break_count_cut",
+   "gold_trend_turnover_cut",
+   "vol_expansion_turnover_cut",
+   "execution_ac_turnover_cut"
+  ],
+  "n_trials_after": 13,
+  "n_trials_before": 7,
+  "n_trials_source": "registry.n_trials()",
+  "seeded_from_records": true
+ },
+ "reproduce": {
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.loop.derivations",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_derivations.py -ra"
+ },
+ "sources": {
+  "/Users/ahmedhassan/knowledge/macro-data/T10Y2Y.csv": {
+   "sha256_12": "b589142e78fa"
+  },
+  "out/wave_alpha/A1.json": {
+   "sha256_12": "d1856e426e5a"
+  },
+  "out/wave_alpha/A2.json": {
+   "sha256_12": "d8797378e501"
+  },
+  "out/wave_alpha/data/DGS10.csv": {
+   "sha256_12": "b972c9a2bbfb"
+  },
+  "out/wave_alpha/data/NASDAQCOM.csv": {
+   "sha256_12": "b1c65ade2486"
+  },
+  "out/wave_evolve/M1.json": {
+   "sha256_12": "1369b46df285"
+  }
+ },
+ "tdd": {
+  "green": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_derivations.py -ra",
+  "green_result": "66 passed",
+  "iron_law": "the test file was written FIRST; the module was created as a STUB so the first run failed with ASSERTIONS about the missing behaviour, never an import error",
+  "red": "tests/test_derivations.py against the stub -> 45 failed, 10 passed, 0 collection errors (assertion failures, not ImportError)"
+ },
+ "the_cycle_produced": {
+  "admitted_by_the_detector": 6,
+  "candidates_declared": 6,
+  "negative_controls_refused": 8,
+  "negative_controls_run": 8,
+  "note": "the loop was measured end to end for the first time: candidates were DERIVED from recorded failures, admitted through the detector on their citation and declared change, measured, and put to the unchanged gate. What the gate said is what is recorded, and nothing was promoted.",
+  "passed_the_gate": 0,
+  "refused_by_the_detector": 0,
+  "regions_eliminated": 6,
+  "retired_with_their_reason": 6
+ },
+ "the_detectors_reach": {
+  "cause_class_correspondence": {
+   "cost exceeds edge": "cost_exceeds_edge",
+   "information ratio insufficient": "information_ratio_insufficient",
+   "no trade": "no_trade",
+   "not measured": "not_measured",
+   "sample insufficient": "sample_insufficient",
+   "turnover excessive": "turnover_excessive"
+  },
+  "cause_class_gap": "M1 writes the classes as prose and M2 as the gate's tokens, so the declared correspondence above is applied before the join; the join as landed carries neither the mapping nor a numeric region for the FX records.",
+  "expressible_by_the_detector": [
+   "Apex_ExecutionAC",
+   "Apex_FadeExtreme",
+   "Apex_GoldTrend",
+   "Apex_QuoteLadder",
+   "Apex_SessionBreak",
+   "Apex_VolExpansion",
+   "yield_curve_regime"
+  ],
+  "failures_in_the_ledger": 13,
+  "note": "the detector holds the retired failures it can EXPRESS. Two gaps are measured here rather than papered over, and both are the landed modules' own behaviour.",
+  "records_needing_a_region_adaptation": [
+   {
+    "candidate_id": "Apex_ExecutionAC",
+    "error": "InvalidRegion",
+    "ledger_region": "instrument=EURUSD;period=H1",
+    "reason": "the declared region carries no numeric axis; the region the detector was given is the ledger's own declared numeric parameters as a point declaration, with the categorical axes dropped"
+   },
+   {
+    "candidate_id": "Apex_FadeExtreme",
+    "error": "InvalidRegion",
+    "ledger_region": "instrument=EURUSD;period=H1",
+    "reason": "the declared region carries no numeric axis; the region the detector was given is the ledger's own declared numeric parameters as a point declaration, with the categorical axes dropped"
+   },
+   {
+    "candidate_id": "Apex_GoldTrend",
+    "error": "InvalidRegion",
+    "ledger_region": "instrument=XAUUSD;period=H4",
+    "reason": "the declared region carries no numeric axis; the region the detector was given is the ledger's own declared numeric parameters as a point declaration, with the categorical axes dropped"
+   },
+   {
+    "candidate_id": "Apex_QuoteLadder",
+    "error": "InvalidRegion",
+    "ledger_region": "instrument=EURUSD;period=H1",
+    "reason": "the declared region carries no numeric axis; the region the detector was given is the ledger's own declared numeric parameters as a point declaration, with the categorical axes dropped"
+   },
+   {
+    "candidate_id": "Apex_SessionBreak",
+    "error": "InvalidRegion",
+    "ledger_region": "instrument=EURUSD;period=H1",
+    "reason": "the declared region carries no numeric axis; the region the detector was given is the ledger's own declared numeric parameters as a point declaration, with the categorical axes dropped"
+   },
+   {
+    "candidate_id": "Apex_VolExpansion",
+    "error": "InvalidRegion",
+    "ledger_region": "instrument=GBPJPY;period=H1",
+    "reason": "the declared region carries no numeric axis; the region the detector was given is the ledger's own declared numeric parameters as a point declaration, with the categorical axes dropped"
+   }
+  ],
+  "region_gap": "six of the seven recorded regions are FX regions with no numeric axis, and M2's region_from_declared_buckets REFUSES to check a region it cannot express rather than silently dropping it (InvalidRegion). Those records reach the detector through the numeric parameters the ledger ITSELF declares for them, as a point declaration; the categorical instrument/period are dropped, so the detector cannot tell the EURUSD book from the GBPJPY book by region. Only the yield-curve region is numeric as declared, and it is the one E1-a re-occupies -- which is why E1-a's citation is load-bearing and E1-b/E1-c are admitted on their citation and declared change alone."
+ },
+ "the_three_answers": {
+  "E1-a": {
+   "cites": [
+    "yield_curve_regime"
+   ],
+   "gate_checks": {
+    "deflated_sharpe_ge_0.97": true,
+    "pbo_below_0.5": false,
+    "positive_information_ratio": false,
+    "positive_net_at_measured_cost": true
+   },
+   "gate_passed": false,
+   "measured": {
+    "buyhold_total_return": 11.57960228735328,
+    "deflated_sharpe_phi_z": 1.0,
+    "gap_to_buy_and_hold": -4.6696377030785765,
+    "information_ratio": -0.3378564371634332,
+    "information_ratio_moved_by": 0.01615165911801092,
+    "information_ratio_of_the_cited_failure": -0.35400809628144414,
+    "n_observations": 5438,
+    "net_total_return": 6.909964584274704,
+    "pbo": 1.0,
+    "switches": 6
+   },
+   "the_answer": "changing WHAT IS HELD moved the ratio the failure named in the right direction (-0.3540 -> -0.3379) and left it NEGATIVE, so the strategy still does not beat buy-and-hold on the identical window; the gate also fails the PBO. The derivation is retired and its region is eliminated.",
+   "what_changed": "WHAT IS HELD: the state rotates between two assets instead of dialling the risky asset against cash"
+  },
+  "E1-b": {
+   "cites": [
+    "Apex_FadeExtreme",
+    "Apex_SessionBreak"
+   ],
+   "gate_passed": false,
+   "per_bot": [
+    {
+     "cites": [
+      "Apex_FadeExtreme"
+     ],
+     "edge_per_roundtrip_bps": -1.5439,
+     "gate_checks": {
+      "deflated_sharpe_ge_0.97": false,
+      "pbo_below_0.5": false,
+      "positive_information_ratio": false,
+      "positive_net_at_measured_cost": false
+     },
+     "gate_passed": false,
+     "id": "fade_extreme_count_cut",
+     "implied_edge_per_roundtrip_bps_at_cap": -26.92789164072819,
+     "net_at_cap_usd": -37690.59802240001,
+     "net_before_usd": -423346.0453282,
+     "not_measured": [
+      "positive_information_ratio",
+      "deflated_sharpe_ge_0.97",
+      "pbo_below_0.5"
+     ],
+     "required_roundtrips": null,
+     "turnover_reduction_pct": 94.26670079344765
+    },
+    {
+     "cites": [
+      "Apex_SessionBreak"
+     ],
+     "edge_per_roundtrip_bps": -1.3081,
+     "gate_checks": {
+      "deflated_sharpe_ge_0.97": false,
+      "pbo_below_0.5": false,
+      "positive_information_ratio": false,
+      "positive_net_at_measured_cost": false
+     },
+     "gate_passed": false,
+     "id": "session_break_count_cut",
+     "implied_edge_per_roundtrip_bps_at_cap": -11.527572375147601,
+     "net_at_cap_usd": -30087.421940479988,
+     "net_before_usd": -216670.17147548,
+     "not_measured": [
+      "positive_information_ratio",
+      "deflated_sharpe_ge_0.97",
+      "pbo_below_0.5"
+     ],
+     "required_roundtrips": null,
+     "turnover_reduction_pct": 88.65248226950355
+    }
+   ],
+   "the_answer": "the edge per round trip did NOT rise above the measured 22.185 bps. It is the record's own measured property of the entry rule and a count cut does not change it; the cut removes COST. On both cited books the gross edge is already negative before cost, so the net is negative at every count -- the record states exactly that by reporting no viable turnover.",
+   "what_changed": "the TRADE COUNT: a declared cap of 24 round trips a year on the measured gross book"
+  },
+  "E1-c": {
+   "cites": [
+    "Apex_ExecutionAC",
+    "Apex_GoldTrend",
+    "Apex_VolExpansion"
+   ],
+   "gate_passed": false,
+   "per_bot": [
+    {
+     "cites": [
+      "Apex_GoldTrend"
+     ],
+     "exact_break_even_reduction_pct": 97.8269421589978,
+     "gate_checks": {
+      "deflated_sharpe_ge_0.97": false,
+      "pbo_below_0.5": false,
+      "positive_information_ratio": false,
+      "positive_net_at_measured_cost": true
+     },
+     "gate_passed": false,
+     "id": "gold_trend_turnover_cut",
+     "information_ratio": -0.9692423591023973,
+     "information_ratio_before": -2.9617194683198287,
+     "missing_benchmark_years": [
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015
+     ],
+     "n_years_measured": 11,
+     "net_before_usd": -90547.16188353,
+     "net_total_usd": 2.8302921273937045,
+     "not_measured": [
+      "deflated_sharpe_ge_0.97",
+      "pbo_below_0.5"
+     ],
+     "required_reduction_for_positive_ir_pct": null,
+     "stated_reduction_pct": 97.83
+    },
+    {
+     "cites": [
+      "Apex_VolExpansion"
+     ],
+     "exact_break_even_reduction_pct": 90.35477404986933,
+     "gate_checks": {
+      "deflated_sharpe_ge_0.97": false,
+      "pbo_below_0.5": false,
+      "positive_information_ratio": false,
+      "positive_net_at_measured_cost": false
+     },
+     "gate_passed": false,
+     "id": "vol_expansion_turnover_cut",
+     "information_ratio": -0.06957299627053855,
+     "information_ratio_before": -0.290148123256522,
+     "missing_benchmark_years": [],
+     "n_years_measured": 28,
+     "net_before_usd": -13287.039778199996,
+     "net_total_usd": -0.7020435963015643,
+     "not_measured": [
+      "deflated_sharpe_ge_0.97",
+      "pbo_below_0.5"
+     ],
+     "required_reduction_for_positive_ir_pct": null,
+     "stated_reduction_pct": 90.35
+    },
+    {
+     "cites": [
+      "Apex_ExecutionAC"
+     ],
+     "exact_break_even_reduction_pct": 95.92645143919215,
+     "gate_checks": {
+      "deflated_sharpe_ge_0.97": false,
+      "pbo_below_0.5": false,
+      "positive_information_ratio": false,
+      "positive_net_at_measured_cost": true
+     },
+     "gate_passed": false,
+     "id": "execution_ac_turnover_cut",
+     "information_ratio": -0.19536301927279529,
+     "information_ratio_before": -1.405894404779432,
+     "missing_benchmark_years": [],
+     "n_years_measured": 28,
+     "net_before_usd": -34380.5157792,
+     "net_total_usd": 1.2718217865613042,
+     "not_measured": [
+      "deflated_sharpe_ge_0.97",
+      "pbo_below_0.5"
+     ],
+     "required_reduction_for_positive_ir_pct": 98.0,
+     "stated_reduction_pct": 95.93
+    }
+   ],
+   "the_answer": "every one of them reached its stated reduction, and reaching it moved the net to roughly break-even. The INFORMATION RATIO against buy-and-hold -- reported beside the net, never instead of it -- stayed NEGATIVE on all three, so no candidate here is an improvement on the term the gate requires. The gate also fails the deflated Sharpe and the PBO, which the record never measured for these books and which an annual series of this length cannot support.",
+   "what_changed": "the TURNOVER: each reaches the record's own STATED reduction"
+  }
+ },
+ "unit": "E1",
+ "wave": "WAVE_EVOLVE2",
+ "what_this_does_NOT_claim": "Eliminating failures does NOT produce alpha. It produces CONVERGENCE on what is left, and a derivation that passes this gate would still be a derived candidate rather than a fleet bot. The 14 bots stay withheld.",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

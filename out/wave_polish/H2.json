@@ -1,0 +1,272 @@
+{
+  "unit": "H5",
+  "completes": "H2",
+  "wave": "WAVE_POLISH",
+  "generated": "2026-10-17 09:44 EEST",
+  "task": "finish unit H2's UI work: verify the five rewritten panels compile, re-capture the four panels still showing the pre-rewrite render, vision-check each capture, and record what H2 changed. Also correct three doc claims refuted by unit H1's measurement.",
+  "state_H2_left_on_disk": {
+    "verified_before_any_edit": true,
+    "panel_sources_rewritten": true,
+    "panel_sizes_at_H5_start_bytes": {
+      "Panel_Core": 21772,
+      "Panel_Enforcement": 35838,
+      "Panel_Journal": 45020,
+      "Panel_News": 39899,
+      "Panel_Risk": 27279
+    },
+    "Panel_Risk_was_18195_before_the_rewrite": true,
+    "tests_test_panel_ui_contract_py": "EXISTS (35 tests, all passing)",
+    "captures": "dist/Panel_Risk/assets/screenshot_1.png was re-captured by H2 at 07:03; the other four still carried the 04:25-04:31 pre-rewrite captures",
+    "not_finished": [
+      "the re-captures for Panel_Core, Panel_Journal, Panel_News and Panel_Enforcement",
+      "out/wave_polish/H2.json",
+      "a verified compile of the rewritten sources"
+    ]
+  },
+  "compile": {
+    "tool": "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_Core.mq5 mql5/Panel_Risk.mq5 mql5/Panel_Journal.mq5 mql5/Panel_News.mq5 mql5/Panel_Enforcement.mq5",
+    "log": "/tmp/h5_compile_final.txt (captured by this unit; full text reproduced below)",
+    "note": "MetaEditor exits 1 EVEN ON SUCCESS and writes its log as UTF-16LE, so a plain grep returns nothing ('Binary file matches'). compile_mql5.sh decodes with iconv and treats the log's 'Result: N errors' line plus the .ex5 on disk as authoritative. The runner's own exit code was 0.",
+    "result_lines": {
+      "Panel_Core": "Result: 0 errors, 0 warnings, 905 ms elapsed, cpu='X64 Regular'",
+      "Panel_Risk": "Result: 0 errors, 0 warnings, 921 ms elapsed, cpu='X64 Regular'",
+      "Panel_Journal": "Result: 0 errors, 0 warnings, 1088 ms elapsed, cpu='X64 Regular'",
+      "Panel_News": "Result: 0 errors, 0 warnings, 1092 ms elapsed, cpu='X64 Regular'",
+      "Panel_Enforcement": "Result: 0 errors, 0 warnings, 1202 ms elapsed, cpu='X64 Regular'"
+    },
+    "runner_exit_code": 0,
+    "all_five_zero_errors": true
+  },
+  "panel_sources": {
+    "Panel_Core": {
+      "bytes": 21772,
+      "mtime": "2026-10-17 07:09",
+      "rewritten_by_H2": true
+    },
+    "Panel_Risk": {
+      "bytes": 27279,
+      "mtime": "2026-10-17 07:09",
+      "rewritten_by_H2": true
+    },
+    "Panel_Journal": {
+      "bytes": 45020,
+      "mtime": "2026-10-17 07:09",
+      "rewritten_by_H2": true
+    },
+    "Panel_News": {
+      "bytes": 40948,
+      "mtime": "2026-10-17 09:36",
+      "rewritten_by_H2": true,
+      "H5_edits": "two render fixes (frame created before the row labels; an unused label slot set to one space, never \"\") — see defects_found_and_fixed"
+    },
+    "Panel_Enforcement": {
+      "bytes": 36154,
+      "mtime": "2026-10-17 09:37",
+      "rewritten_by_H2": true,
+      "H5_edits": "one render fix (an unused label slot set to one space)"
+    }
+  },
+  "defects_found_and_fixed": [
+    {
+      "id": "H5-D1",
+      "panel": "Panel_News",
+      "severity": "render regression — the panel drew NO row text at all",
+      "how_found": "Measured, not eyeballed. The first post-rewrite capture of Panel_News contained only ~30 pixels of the palette's value tone inside the whole panel region; the text bands were header / CLEAR / detail / Refresh and nothing else. The MQL5 Experts log confirmed the panel had initialised and rendered ('Panel_News render: status=CLEAR detail=no events in +/-30 min book=book: NOT MEASURED'), so the rows existed but were not on screen.",
+      "cause": "MT5 paints chart objects in CREATION order. In Panel_News the row labels are created in OnInit (the loop over NEWS_ROWS) and the frame (OBJ_RECTANGLE_LABEL, the panel background) is created later, on the first RenderPanel call — so the frame was painted over the rows. All four sibling panels create the frame BEFORE their row labels; Panel_News was the only one that did not.",
+      "fix": "Create the frame in OnInit, immediately after g_frame is sized and before the row-label loop. CreateBack() is idempotent (ObjectFind guard) and RegisterObject() de-duplicates, so RenderPanel re-asserting the geometry on every render is unchanged.",
+      "verified": "Re-captured after the fix: 7 row bands render inside the panel, each with text in the label column and (for the key/value rows) the value column. Before: ~30 value-tone pixels in the panel. After: 350-680 bright pixels per row band."
+    },
+    {
+      "id": "H5-D2",
+      "panel": "Panel_News and Panel_Enforcement",
+      "severity": "stray text — the literal word 'Label' drawn on the panel",
+      "how_found": "The value column of Panel_News's wide rows carried a five-glyph word reading 'Label' (read from a nearest-neighbour pixel map, then confirmed by vision on a 12x zoom of just that word). An MQL5 dump of every chart object — ObjectsTotal(0) == 26, all 26 created by the panel — showed NO object whose text was 'Label', and no object of any other type existed. A controlled experiment then set the unused value object's text to '<V0>' / ' ' / 'x' for rows 0/1/6 in one build: '<V0>' and '<V6>' appeared exactly where 'Label' had been, and the row set to a single space went blank. That identified the owner (the unused value object) and the fix.",
+      "cause": "In this terminal build an OBJ_LABEL whose OBJPROP_TEXT is set to the EMPTY string renders the literal word 'Label' instead of nothing. DrawRows() initialised all three per-row objects (key / value / wide) to \"\" and only filled the ones a row uses, so every unused slot painted 'Label'.",
+      "fix": "The unused slots are initialised to a single space (\" \"), which was measured to draw nothing, instead of \"\". Applied to Panel_News and Panel_Enforcement (the two panels with an unused slot; the other three have none).",
+      "verified": "Panel_News re-captured: ink in the value column of the wide rows went from 152 and 173 pixels to 0 and 0. Vision then read the panel cleanly — 'no blackout', 'blackout events 0', 'blocked currencies none', 'book NOT MEASURED', 'calendar changes since poll 0', 'read-only: places no orders' — where it had previously reported the rows as garbled.",
+      "why_it_matters": "The word 'Label' is drawn OVER the row text, which is why the pre-fix vision passes reported the labels as corrupted ('nobbblackout', 'tabeldar changes since poll')."
+    }
+  ],
+  "captures": [
+    {
+      "path": "dist/Panel_Core/assets/screenshot_1.png",
+      "dimensions_px": [
+        1277,
+        536
+      ],
+      "bytes": 208024,
+      "sha256": "2b947376c659eeeeeee907debff1e4c0f7757acc63ae410ffafa022e921f8ea1",
+      "format": "PNG",
+      "product": "Panel_Core",
+      "produced_by": "bash ~/.hermes/cache/scratch/h5/h5_capture.sh start Panel_Core 45  -> computer_use capture app='wine'  ->  python3 ~/.hermes/cache/scratch/h2/crop_panel.py <capture> dist/Panel_Core/assets/screenshot_1.png",
+      "vision_finding": "Real EURUSD H1 candlestick chart (green candles, price scale 1.11040-1.12720, time axis 13-16 Oct 2026, volume bars) with the L1/L2 shell drawn: header 'mql5-bots panel', 'read-only panel: places no trades', 'chart 75834835300165', 'tabs 1', and a Refresh button. No row is clipped; nothing overlaps. NO dollar sign, NO plus sign, NO profit figure, NO backtest table, NO equity curve. ACCEPT.",
+      "notes": "Vision reads the header as 'mq15_bots_panel'; the SOURCE says 'mql5-bots panel'. That is the documented vision-transcription artifact (unit T1 filed the same reading), checked against the source and not a product defect. 'tabs 1' is correct: the shell registers only its own Refresh tab."
+    },
+    {
+      "path": "dist/Panel_Journal/assets/screenshot_1.png",
+      "dimensions_px": [
+        1277,
+        536
+      ],
+      "bytes": 243023,
+      "sha256": "51c9866fa68afee3be0f57acb7b014930c5a8323b27edc4b799e2c94ea0e1e65",
+      "format": "PNG",
+      "product": "Panel_Journal",
+      "produced_by": "bash ~/.hermes/cache/scratch/h5/h5_capture.sh start Panel_Journal 45  -> computer_use capture app='wine'  ->  python3 ~/.hermes/cache/scratch/h2/crop_panel.py <capture> dist/Panel_Journal/assets/screenshot_1.png",
+      "vision_finding": "Real EURUSD H1 candlestick chart with the journal panel: 'PanelJournal -- EURUSD', 'Performance (page 1 of 4)', 'read-only: EURUSD PERIOD_H1', then eight rows — Win rate, Profit factor, Expectancy, Net realised, Gross profit, Gross loss, Payoff ratio, Closed trades — every one reading NOT MEASURED — and the Prev / Refresh / Next buttons. No row clipped, no overlap. NO dollar sign, NO plus sign, NO profit figure, NO backtest table, NO equity curve. ACCEPT.",
+      "notes": "All eight statistics are the literal NOT MEASURED because the MetaQuotes-Demo account has 0 closed deals ('0 positions, 0 orders' in the terminal log). That is the panel proving its discipline; it is not a rendering defect and no zero was fabricated in its place."
+    },
+    {
+      "path": "dist/Panel_News/assets/screenshot_1.png",
+      "dimensions_px": [
+        1277,
+        536
+      ],
+      "bytes": 223634,
+      "sha256": "6f2bcb668e5961cbc52cc26d254087c5b1e1da92528e116d867ccccc30df0b7e",
+      "format": "PNG",
+      "product": "Panel_News",
+      "produced_by": "bash ~/.hermes/cache/scratch/h5/h5_capture.sh start Panel_News 45  -> computer_use capture app='wine'  ->  python3 ~/.hermes/cache/scratch/h2/crop_panel.py <capture> dist/Panel_News/assets/screenshot_1.png",
+      "vision_finding": "Real EURUSD H1 candlestick chart with the news panel: header 'NEWS WINDOW EURUSD', status 'CLEAR' (teal), 'no events in +/-30 min', then the rows 'window +/-30 min   now 2026.10.16 23:59', 'no blackout', 'blackout events   0', 'blocked currencies   none', 'book   NOT MEASURED' (orange), 'calendar changes since poll   0', 'read-only: places no orders', and a Refresh button. No row clipped, no overlap. NO dollar sign, NO profit figure, NO backtest table, NO equity curve. ACCEPT.",
+      "notes": "The only '+' anywhere in the panel is in the panel's own window notation '+/-30 min' — a look-ahead parameter, not a profit figure. 'book: NOT MEASURED' is honest: the market is shut (Saturday), so there is no Depth of Market to read. The calendar IS being read live (the row carries the terminal's own timestamp). 'CLEAR' rather than 'BLOCKED' because no HIGH-importance event sat inside the panel's +/-30 minute window at capture time — recorded, not hidden."
+    },
+    {
+      "path": "dist/Panel_Enforcement/assets/screenshot_1.png",
+      "dimensions_px": [
+        1277,
+        536
+      ],
+      "bytes": 290216,
+      "sha256": "366f3a5f03eba4e3d46c31c446595112fa7aba69485d45dee2f406a41e999379",
+      "format": "PNG",
+      "product": "Panel_Enforcement",
+      "produced_by": "bash ~/.hermes/cache/scratch/h5/h5_capture.sh start Panel_Enforcement 45  -> computer_use capture app='wine'  ->  python3 ~/.hermes/cache/scratch/h2/crop_panel.py <capture> dist/Panel_Enforcement/assets/screenshot_1.png",
+      "vision_finding": "Real EURUSD H1 candlestick chart carrying the record read from MQL5/Files/enforcement_record.json: 'read-only: no order path; it displays a record', 'source: enforcement_record.json', the counts refusals 698 / 404 / 294 / gate events 700 / approvals 2, 'chain head' + a 64-character hex string, 'seal commitment' + a 64-character hex string, 'rules that fired' (correlation_cap x1, hard_gate_drawdown x399, '+4 more rule(s)'), 'reasons (the gate's own string)' (correlated above 0.70 with a holder x1, drawdown limit 0.01 breached x399, '+6 more reason(s)'), 'record file sha256' + hex, 'NOT the seal: a fingerprint of the file bytes', 'NOT VERIFIED HERE - verify: enforcement_record.py verify'. No row clipped, no overlap. NO dollar sign, NO profit figure, NO backtest table, NO equity curve. ACCEPT.",
+      "notes": "The counts the panel renders were cross-checked against the record itself (out/wave_market/enforcement_record.json): refusals 698, governance_refusals 404, declined_refusals 294, gate_events 700, approvals 2, chain_entries 702 — all match. The record's file sha256 begins 51b38563bff7, which is what the panel shows. NO HASH IS VERIFIED FROM THIS IMAGE: vision garbles long hex and dropped digits from 'chain entries 702' on the first pass, so the hex strings are reported as the panel's own read-out and were NOT recomputed or compared against the image."
+    },
+    {
+      "path": "dist/Panel_Risk/assets/screenshot_1.png",
+      "dimensions_px": [
+        1193,
+        411
+      ],
+      "bytes": 190078,
+      "sha256": "c235d63f1f1f930d78b2cab2db55cc4b385a27d29a0bd5b7f7db9752197a8f0a",
+      "format": "PNG",
+      "product": "Panel_Risk",
+      "produced_by": "captured by unit H2 at 07:03 (NOT re-captured by H5 — it already carried the rewritten render)",
+      "vision_finding": "Real EURUSD H1 candlestick chart with the risk panel: 'RISK PANEL', 'Risk amount 1000.00', 'Position size 10.00', 'Exposure NOT MEASURED', 'Margin estimate NOT MEASURED', 'Money at stop NOT MEASURED', 'Unrealised P/L NOT MEASURED', 'read-only: no order path'. No panel row clipped, no overlap. NO dollar sign, NO plus sign, NO profit figure, NO backtest table, NO equity curve. ACCEPT.",
+      "notes": "The four NOT MEASURED rows are the panel's honest state: the demo account holds 0 open positions, so exposure / margin / money-at-stop / unrealised are genuinely not computable. 'Risk amount' and 'Position size' are read-outs, not performance claims. The exact figures are not asserted from the image. Re-read by H5 from the shipped file; its dimensions and bytes are the ones listed above."
+    }
+  ],
+  "capture_method": {
+    "mandated_mechanism_NOT_used": "ChartScreenShot — non-functional in this Wine MT5 build: error 4110 (ERR_CHART_SCREENSHOT_FAILED) for every size, format, alignment and chart, measured by unit T1 (out/wave_ship/T1.json). NOT retried here.",
+    "used": "A BACKGROUND PIXEL READ of the MT5 window (computer_use action='capture', app='wine'), cropped to the chart pane by ~/.hermes/cache/scratch/h2/crop_panel.py. The read has no side effects: it does not raise, focus or front the window, does not move the cursor, and sends no synthetic input.",
+    "no_window_raise_evidence": "No focus_app, raise_window, delivery_mode='foreground', click, type, key, drag or scroll action was ever issued in this unit. Every computer_use call in this unit was action='capture' with mode='vision'.",
+    "panes_hidden": "config/terminal.ini is PATCHED (not deleted) so the docked panes (59393 status strip, 32841 Toolbox, 32843 Market Watch, 32845 Navigator, 32846 Strategy Tester) are IsVisible=0, and the window is fitted to the display (Left 0 Top 25 Right 1512 Bottom 919). This is unit T1's proven approach; the patch is generated by ~/.hermes/cache/scratch/h5/make_terminal_ini.py.",
+    "why_not_H2s_approach": "H2's harness DELETED terminal.ini, so MT5 regenerated it with the panes visible and squeezed the chart (its Panel_Risk capture is 1193x411). Patching instead keeps the chart full-height.",
+    "restored": "terminal.ini and MQL5/Profiles/Charts/Default/ are restored from a backup taken before the first launch (chart01.chr md5 c84830d5a3beb3aeb6c4f9610133bab7, 2742 bytes). Verified after the last run: the profile holds the operator's chart01.chr and chart02.chr, terminal.ini is the pre-run file, no terminal64.exe survives and the tester lock is released.",
+    "spec_compliance_per_capture": ">= 720 px on at least one side; <= 1920x1080; <= 2 MB; PNG."
+  },
+  "vision_method_note": "Vision was used to READ each capture, but its readings were not trusted on their own. On the pre-fix Panel_News capture vision reported a full set of rows with values when the pixels provably contained no row text at all (~30 value-tone pixels in the panel), and it garbled long hex. Every legibility/clipping claim above is therefore backed by a pixel measurement (bright-pixel bands inside the panel, their x-extents and their pixel counts), with vision used to confirm the wording. The one time vision produced a decisive result — reading '<V0>'/'<V1>'/'<V6>' after the controlled experiment — it matched the sentinel exactly.",
+  "read_only_check": {
+    "claim": "0 order-path lines in all five panels, before and after the H5 edits.",
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_ui_contract.py",
+    "result": "35 passed",
+    "guard": "test_no_panel_carries_an_order_path scans every line for OrderSend, OrderSendAsync, PositionOpen, PositionClose, CTrade, TRADE_ACTION_DEAL, trade.Buy, trade.Sell",
+    "what_H5_changed": "rendering only — object creation order and the text an unused label carries. No measurement, threshold, input default or data source was touched."
+  },
+  "doc_corrections": [
+    {
+      "file": "docs/PRODUCT_LADDER.md",
+      "line": 113,
+      "was": "It is **untestable in MT5's tester** (book §6.2.1) and we have **no DOM history**.",
+      "now": "It **IS testable in MT5's tester** — measured: 529 trades on US500 Daily 2024-2025 (Model=1, unit H1) ... we have **no DOM history** ... and on EURUSD the ladder's quoted spread is 5,867 bps of price, so the touch test never fires.",
+      "why": "Refuted by measurement, not opinion: unit H1 filled 529 trades on US500 D1 2024-2025. The caveat is RELABELLED, not deleted — what the bot lacks is DOM history, and the EURUSD empty book is a ladder-scale effect."
+    },
+    {
+      "file": "docs/LAUNCH_STRATEGY.md",
+      "line": 65,
+      "was": "quote_ladder is not merely untestable on our FRED data — it is untestable in MT5's tester, full stop.",
+      "now": "quote_ladder is not testable on our FRED data — but it IS testable in MT5's tester. Measured: 529 trades on US500 Daily 2024-2025 (Model=1, unit H1) ...",
+      "why": "Same refutation. The flat-bar finding survives for close-only FRED data; the 'untestable in the tester' half does not."
+    },
+    {
+      "file": "docs/LAUNCH_STRATEGY.md",
+      "line": 139,
+      "was": "quote_ladder is not a strategy and cannot be tested anywhere without DOM history (§6.2.1).",
+      "now": "quote_ladder is not a strategy — but it IS testable in MT5's tester: measured, 529 trades on US500 Daily 2024-2025 (Model=1, unit H1). What it cannot be tested against is DOM history (§6.2.1); and on EURUSD the quoted spread is 5,867 bps of price, so the touch test never fires.",
+      "why": "Same refutation, same relabel. 'Not a strategy' and 'no DOM history' both stand."
+    },
+    {
+      "checked": "No test in tests/, harness/ or tools/ references the old wording (grep for 'untestable in MT5', 'cannot be tested anywhere', 'untestable in the tester' returns nothing), so the corrections break no guard."
+    }
+  ],
+  "measurement_source_for_the_corrections": {
+    "unit": "H1",
+    "record": "out/wave_polish/H1.json",
+    "quoted": {
+      "post_fix_us500_d1_2024_2025_total_trades": 529,
+      "eurusd_spread_price_units": 1.29077,
+      "eurusd_spread_bps_of_price": "5,867",
+      "eurusd_touches": "touchB=0 and touchS=0 on every one of 364,214 ticks",
+      "reference_is_still_a_loser": "395 trades, -20.0%, profit factor 0.0354"
+    },
+    "honesty": "A trade COUNT is not a result and no performance claim is made here. The bot's own reference remains a measured loser; the 529 is a measurement of whether the bot can trade at all, which is what the doc claims were about."
+  },
+  "files_created_or_modified": {
+    "owned_and_written": [
+      "mql5/Panel_News.mq5 (two render fixes)",
+      "mql5/Panel_Enforcement.mq5 (one render fix)",
+      "dist/Panel_Core/assets/screenshot_1.png",
+      "dist/Panel_Journal/assets/screenshot_1.png",
+      "dist/Panel_News/assets/screenshot_1.png",
+      "dist/Panel_Enforcement/assets/screenshot_1.png",
+      "docs/PRODUCT_LADDER.md",
+      "docs/LAUNCH_STRATEGY.md",
+      "out/wave_polish/H2.json"
+    ],
+    "not_touched": [
+      "mql5/Panel_Core.mq5, mql5/Panel_Risk.mq5, mql5/Panel_Journal.mq5 (read only)",
+      "dist/Panel_Risk/assets/screenshot_1.png (H2's capture, kept)",
+      "tests/test_panel_ui_contract.py, all other tests",
+      "out/wave_ship/T1.json and every other unit's record"
+    ],
+    "outside_the_repo_restored": [
+      "MT5 config/terminal.ini (patched for the captures, restored)",
+      "MT5 MQL5/Profiles/Charts/Default/chart01.chr + chart02.chr (stashed, restored)"
+    ],
+    "scratch_harness_this_unit": [
+      "~/.hermes/cache/scratch/h5/h5_capture.sh",
+      "~/.hermes/cache/scratch/h5/make_terminal_ini.py",
+      "~/.hermes/cache/scratch/h5/launch_noea.sh (the no-EA control launch)",
+      "~/.hermes/cache/scratch/h5/backup/ (terminal.ini + chart profiles)"
+    ]
+  },
+  "gate": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "run_by": "this unit, backgrounded, from the repository root",
+    "log": "/tmp/h5_gate.txt",
+    "summary_line": "============ 2395 passed, 6 skipped, 1 xfailed in 164.52s (0:02:44) ============",
+    "exit_code": 0,
+    "failed": 0,
+    "zero_failed": true,
+    "note": "The brief's baseline was 2364 passed / 0 failed; this run is ============ 2395 passed, 6 skipped, 1 xfailed in 164.52s (0:02:44) ============ — the suite grew and 0 failed is kept."
+  },
+  "honesty_notes": [
+    "No performance claim of any kind is made, and no plus-dollar, profit or backtest imagery is shipped.",
+    "No withheld bot (Apex_*) appears in any capture.",
+    "The panels are read-only in every capture; nothing places an order.",
+    "A hash is never verified from an image; the enforcement capture's hex strings are the panel's own read-out and are reported as such.",
+    "The captures are real pixel reads of the terminal window; nothing was drawn, retouched, upscaled or synthesised. The crop only removes window chrome outside the chart.",
+    "Two of the five captures (Panel_Core, Panel_Journal) were taken before the two render fixes, which do not touch those panels — they contain no unused row slot and no out-of-order object creation. Their pixels are unchanged by the fixes."
+  ],
+  "open_items_for_the_parent": [
+    "Panel_News ships a CLEAR capture, not BLOCKED: no HIGH-importance event sat inside the panel's default +/-30 minute window at capture time.",
+    "Panel_Journal ships an all-NOT MEASURED capture: the demo account has no closed deals.",
+    "Panel_Risk shows 0 open positions, so its exposure / margin / money-at-stop / unrealised rows are honestly NOT MEASURED.",
+    "Panel_Enforcement's record is displayed, not verified: the panel says so on the chart ('NOT VERIFIED HERE - verify: enforcement_record.py verify').",
+    "The ChartScreenShot mechanism is still non-functional in this Wine build (err 4110, measured by T1). If a screenshot strictly from inside the MQL program is a hard requirement, this host cannot meet it.",
+    "The two H5 render fixes are in the panels' rendering path only. If a later unit moves object creation again, the CREATION-ORDER rule (frame before its children) and the NON-EMPTY-TEXT rule (an unused label carries one space) both need to survive; neither is guarded by a test today, because both are runtime rendering properties that a source-level guard cannot see."
+  ]
+}

@@ -1,0 +1,1325 @@
+{
+  "bars": {
+    "EURUSD": {
+      "h1": {
+        "bars": 173019,
+        "first": "1997-06-11T00:00:00+00:00",
+        "last": "2026-10-20T20:00:00+00:00"
+      },
+      "h1_over_h4_bar_ratio": 3.957705240524281,
+      "h4": {
+        "bars": 43717,
+        "first": "1997-06-11T00:00:00+00:00",
+        "last": "2026-10-20T20:00:00+00:00"
+      },
+      "h4_over_h1_bar_width": 2.147465632116057,
+      "m1_rows": 10076279,
+      "median_h1_bar_bps": 13.745704467354136,
+      "median_h4_bar_bps": 29.518427932867155,
+      "series_source": "cache"
+    },
+    "GBPUSD": {
+      "h1": {
+        "bars": 170265,
+        "first": "1995-06-14T00:00:00+00:00",
+        "last": "2026-10-20T20:00:00+00:00"
+      },
+      "h1_over_h4_bar_ratio": 3.9189126982300273,
+      "h4": {
+        "bars": 43447,
+        "first": "1995-06-14T00:00:00+00:00",
+        "last": "2026-10-20T20:00:00+00:00"
+      },
+      "h4_over_h1_bar_width": 2.2065158152459743,
+      "m1_rows": 9762654,
+      "median_h1_bar_bps": 13.43968444575194,
+      "median_h4_bar_bps": 29.65487628146698,
+      "series_source": "cache"
+    },
+    "USDCHF": {
+      "h1": {
+        "bars": 173435,
+        "first": "1995-05-23T00:00:00+00:00",
+        "last": "2026-10-20T20:00:00+00:00"
+      },
+      "h1_over_h4_bar_ratio": 3.9202323636445833,
+      "h4": {
+        "bars": 44241,
+        "first": "1995-05-23T00:00:00+00:00",
+        "last": "2026-10-20T20:00:00+00:00"
+      },
+      "h4_over_h1_bar_width": 2.178330670083459,
+      "m1_rows": 9953856,
+      "median_h1_bar_bps": 14.729810739059209,
+      "median_h4_bar_bps": 32.08639849741738,
+      "series_source": "cache"
+    }
+  },
+  "baseline_gate": {
+    "h1_book_note": "the same re-pricing routine applied to the H1 book must land on R27's published 0.177, otherwise the H4 break-even would be measured by a different method than the budget it is compared with",
+    "h1_book_reference": {
+      "abs_diff_vs_r27": 1.8953418948391976e-05,
+      "breakeven_k": {
+        "bracket": [
+          0.1,
+          0.25
+        ],
+        "method": "interpolated between measured grid points",
+        "value": 0.1773601237336547
+      },
+      "ci": {
+        "blocks_years": 28,
+        "ci95_width_bps": 9.654644283803984,
+        "gross_bps_ci95": [
+          8.850437381134453,
+          18.505081664938437
+        ],
+        "method": "year-block bootstrap, seed 20261024",
+        "net_bps_ci95": [
+          8.672437381134452,
+          18.327081664938436
+        ],
+        "net_excludes_zero": true,
+        "resamples": 2000,
+        "se_bps": 2.5271393470166097
+      },
+      "distinct_days": 2189,
+      "gross_bps": 13.552548462444358,
+      "gross_usd": 28713.967142839258,
+      "implied_breakeven_bps_per_leg": 6.687274231222179,
+      "implied_breakeven_fraction_of_median_bar": 0.28158937066985706,
+      "levels": {
+        "0.00": {
+          "gross_bps": 13.552548462444358,
+          "mean_abs_offset_bps_per_fill": 0.0,
+          "net_bps": 13.374548462444357
+        },
+        "0.10": {
+          "gross_bps": 5.405070555513547,
+          "mean_abs_offset_bps_per_fill": 3.702066759754537,
+          "net_bps": 5.2270705555135475
+        },
+        "0.25": {
+          "gross_bps": -4.730132769994254,
+          "mean_abs_offset_bps_per_fill": 8.308098098357876,
+          "net_bps": -4.908132769994254
+        },
+        "0.50": {
+          "gross_bps": -16.765604768614345,
+          "mean_abs_offset_bps_per_fill": 13.856544251561377,
+          "net_bps": -16.943604768614346
+        },
+        "1.00": {
+          "gross_bps": -27.052784855975176,
+          "mean_abs_offset_bps_per_fill": 18.813742778054504,
+          "net_bps": -27.230784855975177
+        }
+      },
+      "mean_fill_bar_bps": 40.41989156232677,
+      "mean_trade_bps": 13.085311829926122,
+      "median_entry_bar_bps": 20.097494227315412,
+      "median_exit_bar_bps": 31.42585690272672,
+      "median_fill_bar_bps": 23.748319104922885,
+      "median_hold_calendar_hours": 212.0,
+      "net_bps": 13.374548462444357,
+      "r27_recorded_breakeven_k": 0.1773411703147063,
+      "t_stat_bps_gross": 4.517260961962037,
+      "t_stat_bps_net": 4.455812487391464,
+      "t_stat_pnl": 5.04354072299065,
+      "trades": 2835,
+      "turnover_usd": 21187134.82000002,
+      "win_rate": 0.308994708994709
+    },
+    "harness_equivalence": "run_bars on H1 must equal entry_controls.run; reported per instrument as harness_reproduces_run",
+    "passed": true,
+    "per_instrument": {
+      "EURUSD": {
+        "abs_diff_bps": 3.716138508025324e-12,
+        "atr_reimplementation_identical": true,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 6,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "distinct_days": 560,
+        "fill_widths_match_r27": true,
+        "gross_bps_measured": 27.666073437668327,
+        "gross_bps_recorded_r17": 27.666073437672043,
+        "harness_gross_bps": 27.666073437668327,
+        "harness_reproduces_run": true,
+        "harness_trades": 561,
+        "median_entry_bar_bps": 18.752221827229242,
+        "median_exit_bar_bps": 25.37130476923468,
+        "net_bps_at_venue_cost": 27.488073437668326,
+        "r27_recorded_entry_bar_bps": 18.752221827229242,
+        "r27_recorded_exit_bar_bps": 25.37130476923468,
+        "reproduced": true,
+        "status": "MEASURED",
+        "trades_measured": 561,
+        "trades_recorded_r17": 561
+      },
+      "GBPUSD": {
+        "abs_diff_bps": 1.638866820030671e-11,
+        "atr_reimplementation_identical": true,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "distinct_days": 543,
+        "fill_widths_match_r27": true,
+        "gross_bps_measured": 14.279216003824192,
+        "gross_bps_recorded_r17": 14.279216003840581,
+        "harness_gross_bps": 14.279216003824192,
+        "harness_reproduces_run": true,
+        "harness_trades": 543,
+        "median_entry_bar_bps": 18.031587865971577,
+        "median_exit_bar_bps": 31.120662209488064,
+        "net_bps_at_venue_cost": 14.101216003824192,
+        "r27_recorded_entry_bar_bps": 18.031587865971577,
+        "r27_recorded_exit_bar_bps": 31.120662209488064,
+        "reproduced": true,
+        "status": "MEASURED",
+        "trades_measured": 543,
+        "trades_recorded_r17": 543
+      },
+      "USDCHF": {
+        "abs_diff_bps": 8.062883694037737e-12,
+        "atr_reimplementation_identical": true,
+        "cell": {
+          "atr_mult": 2.0,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "distinct_days": 1484,
+        "fill_widths_match_r27": true,
+        "gross_bps_measured": 11.476450009892865,
+        "gross_bps_recorded_r17": 11.476450009900928,
+        "harness_gross_bps": 11.476450009892865,
+        "harness_reproduces_run": true,
+        "harness_trades": 1731,
+        "median_entry_bar_bps": 21.557837408521163,
+        "median_exit_bar_bps": 33.63120976265818,
+        "net_bps_at_venue_cost": 11.298450009892864,
+        "r27_recorded_entry_bar_bps": 21.557837408521163,
+        "r27_recorded_exit_bar_bps": 33.63120976265818,
+        "reproduced": true,
+        "status": "MEASURED",
+        "trades_measured": 1731,
+        "trades_recorded_r17": 1731
+      }
+    },
+    "requirement": "R17 reproduced exactly on H1 (trades and gross bps) and R27's published median fill-bar widths reproduced for the same fills"
+  },
+  "data_provenance": "one M1 parse per instrument feeds both the H1 and the H4 series, so the timeframe comparison can never be a data comparison. `series_source` says whether this run re-parsed the .hcc files or reloaded a cache keyed on their sizes and mtimes; the H1 baseline gate re-verifies the bars against R17 and R27 either way.",
+  "effect_on_family_trial_count": 9,
+  "findings": [
+    "BASELINE (H1): R17 reproduced exactly -- EURUSD 561/27.6661, GBPUSD 543/14.2792, USDCHF 1731/11.4765 (trades/gross bps) -- and the median entry/exit fill-bar widths of those same fills match R27's published figures. The bar-space harness reproduces entry_controls.run to 1e-9 on all three, so the H4 numbers below come from the SAME rule, evaluated by the same code, on bars built from the same M1 rows.",
+    "METHOD CONTROL: the same re-pricing routine applied to the H1 book returns k=0.1774 against R27's published 0.1773 (difference 0.00002), so the H4 break-even below is measured exactly the way the 0.177 budget was measured.",
+    "TRADE COUNT: H1 takes 2835 trades in 2587 instrument-days (1.10/day); H4 time-invariant takes 2057 in 1991 (1.03/day), a 1.38x fall -- NOT the 3.9x the bar count falls by. The rule already caps itself at one entry per day per side, so most of the 16 signal slots an H1 day offers were discarded by that cap anyway: removing three bars in four removes OPPORTUNITY, not trades. Prediction (a) therefore does not bite on trade count.",
+    "BAR WIDTH: the median H4 bar is 2.18x the median H1 bar, not 4x -- a high-low range grows roughly with the square root of duration, so four times the time buys about two times the width. On the bars actually filled the ratio is 1.69x (39.7 bps vs 23.5 bps), which is the number that prices every fill.",
+    "POOLED NET: 2.866 bps gross, 2.688 bps net at the 0.178 round-trip cost on 2057 trades, median fill bar 39.7 bps. Year-block 95% CI on net: [-3.64, 8.97], width 12.61 bps over 28 blocks -- it straddles zero, so the positive point estimate is NOT distinguishable from no edge; t on per-trade net bps is 0.51.",
+    "IMPLIED BREAK-EVEN: 1.34 bps per leg (net/2), which is 0.034 of the observed median fill bar. The MEASURED re-pricing break-even -- every fill moved k x its own bar range, exactly R27's method -- is k=0.0247, against R27's 0.177 book budget: 0.14x the budget, i.e. a 7.2x thinner execution margin. In the units a desk pays, H4 can absorb 1.34 bps per leg where H1 absorbed 6.69, and R27 declared 2.0 bps per leg realistic: the whole H4 edge is smaller than the slippage already assumed.",
+    "THE INSTRUMENT IT WAS FITTED TO IS THE ONE THAT DIES: EURUSD H1 27.49 bps net on 561 trades becomes -9.58 bps net on 496 trades at H4, while USDCHF carries the pooled result (4.08 bps on 1087). The H4 book is not the H1 book with fewer trades -- it is a different book.",
+    "CONVENTION CHECK: every H4 convention sits inside the budget -- B_H4_time_invariant_hold_hours 2057 trades, 2.688 bps net, k 0.0247; C_H4_time_invariant_hold_120_bars 1551 trades, 8.820 bps net, k 0.0792; D_H4_naive_bar_count 566 trades, 1.197 bps net, k 0.0102. The SIGN of the answer does not depend on the convention; its size does (a 120-printed-bar hold keeps positions through the weekend gap and earns far more than the calendar-hours hold), which is itself a reason not to call any of these numbers a property of the timeframe alone."
+  ],
+  "hypothesis": {
+    "admissible_outcomes": "either prediction, or survival; all three are reported",
+    "declared_before_run": true,
+    "falsified_only_if": "H4 fires often enough to measure AND clears k>=0.177",
+    "prediction_a_evidence_starved": "H4 fires ~4x less often, so the CI widens until no usable statement can be made",
+    "prediction_b_execution_dead": "H4 bars are wide enough that 0.177x of a bar's range costs more than the edge, so net goes non-positive"
+  },
+  "hypothesis_pre_registered": true,
+  "not_measured": {
+    "three_hour_opening_range_at_h4": {
+      "h4_hours_available": 6,
+      "nearest_expressible": "range_bars=1 (variants B and C), labelled as a 4h range, not 3h",
+      "per_instrument_alignment": {
+        "EURUSD": {
+          "declared_open_hour_utc": 6,
+          "declared_session": [
+            6,
+            22
+          ],
+          "h4_slots_inside_the_session": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "hours_of_the_declared_session_dropped": 2,
+          "is_the_3h_opening_range": false,
+          "opening_range_bar_covers": [
+            8,
+            12
+          ],
+          "opening_range_bar_starts_hour_utc": 8
+        },
+        "GBPUSD": {
+          "declared_open_hour_utc": 8,
+          "declared_session": [
+            8,
+            24
+          ],
+          "h4_slots_inside_the_session": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "hours_of_the_declared_session_dropped": 0,
+          "is_the_3h_opening_range": false,
+          "opening_range_bar_covers": [
+            8,
+            12
+          ],
+          "opening_range_bar_starts_hour_utc": 8
+        },
+        "USDCHF": {
+          "declared_open_hour_utc": 8,
+          "declared_session": [
+            8,
+            24
+          ],
+          "h4_slots_inside_the_session": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "hours_of_the_declared_session_dropped": 0,
+          "is_the_3h_opening_range": false,
+          "opening_range_bar_covers": [
+            8,
+            12
+          ],
+          "opening_range_bar_starts_hour_utc": 8
+        }
+      },
+      "reason": "an H4 bar cannot express a 3-hour opening range. H4 slots begin at hours [0, 4, 8, 12, 16, 20] UTC and each H4 bar covers [h, h+4h), so no bar begins at the declared 06:00 open and NO 3-hour window starting at 06:00 can be assembled from whole H4 bars. The nearest expressible stand-in is ONE H4 bar (4h): at open_hour=6 that is the 08:00-12:00 bar, so the first two declared session hours are dropped and the range spans 08:00-12:00 instead of 06:00-09:00. It is a different rule, it is labelled a 4h range in every variant that uses it, and it is never called the 3h opening range.",
+      "session_bars_per_day_at_h1": 16,
+      "session_bars_per_day_at_h4": 4,
+      "status": "NOT MEASURED"
+    }
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0.0 for an unmeasured quantity",
+  "predictions_resolution": {
+    "a_evidence_starved": true,
+    "b_execution_dead": true,
+    "decisive": "b_execution_dead",
+    "reading": "trade count fell only 1.38x, so (a) does not bite on count; but the net interval still contains zero and the break-even is 0.14x of the budget, so the execution channel is what decides it"
+  },
+  "question": "does the session-break rule survive at H4, where bars are wider and rarer, against the measured 0.177x bar-range slippage budget?",
+  "trial_accounting_note": "this is a TIMEFRAME audit of cells already selected in R17, not a new parameter search: atr_mult and open_hour are held at R17's values and no cell is chosen by its H4 result. The 9 measured cells are counted as trials anyway, because three timeframe conventions x three instruments is a family that was searched.",
+  "trials_in_this_test": 9,
+  "unit": "R39",
+  "variants": [
+    {
+      "kind": "h4",
+      "label": "parameters held constant in TIME: 3h range -> 1 H4 bar, 14h ATR -> 4 bars, 480h hold by calendar hours, session 06:00-22:00 clock hours",
+      "name": "B_H4_time_invariant_hold_hours",
+      "parameters": {
+        "atr_lookback": 4,
+        "hold_bars": null,
+        "hold_calendar_hours": 480,
+        "hold_index_bars": null,
+        "range_bars": 1
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "breakeven_k": {
+            "method": "already non-positive at k=0 (dies before any slippage)",
+            "value": 0.0
+          },
+          "cell": {
+            "atr_lookback_bars": 4,
+            "atr_mult": 15.0,
+            "hold_bars": null,
+            "hold_calendar_hours": 480,
+            "hold_index_bars": null,
+            "open_hour": 6,
+            "range_bars": 1
+          },
+          "ci": {
+            "blocks_years": 28,
+            "ci95_width_bps": 42.73196144551292,
+            "gross_bps_ci95": [
+              -29.96404549561956,
+              12.767915949893364
+            ],
+            "method": "year-block bootstrap, seed 20261024",
+            "net_bps_ci95": [
+              -30.14204549561956,
+              12.589915949893363
+            ],
+            "net_excludes_zero": false,
+            "resamples": 2000,
+            "se_bps": 10.809916471866076
+          },
+          "clears_r27_budget_0.177": false,
+          "distinct_days": 496,
+          "gross_bps": -9.405525490963932,
+          "gross_usd": -931.0425000006476,
+          "implied_breakeven_bps_per_leg": -4.791762745481966,
+          "implied_breakeven_fraction_of_median_bar": -0.1410165833509072,
+          "levels": {
+            "0.00": {
+              "gross_bps": -9.405525490963932,
+              "mean_abs_offset_bps_per_fill": 0.0,
+              "net_bps": -9.583525490963932
+            },
+            "0.10": {
+              "gross_bps": -16.742914788005102,
+              "mean_abs_offset_bps_per_fill": 4.2994610082881115,
+              "net_bps": -16.920914788005103
+            },
+            "0.25": {
+              "gross_bps": -25.53180540357284,
+              "mean_abs_offset_bps_per_fill": 9.520834844007915,
+              "net_bps": -25.70980540357284
+            },
+            "0.50": {
+              "gross_bps": -36.49894558365961,
+              "mean_abs_offset_bps_per_fill": 16.181832391208044,
+              "net_bps": -36.67694558365961
+            },
+            "1.00": {
+              "gross_bps": -47.05942395331718,
+              "mean_abs_offset_bps_per_fill": 22.614156418397005,
+              "net_bps": -47.237423953317176
+            }
+          },
+          "mean_fill_bar_bps": 46.250483051929244,
+          "mean_trade_bps": -5.048444152752693,
+          "median_entry_bar_bps": 28.325710050229233,
+          "median_exit_bar_bps": 40.7275237502636,
+          "median_fill_bar_bps": 33.98013646067493,
+          "median_hold_calendar_hours": 480.0,
+          "net_bps": -9.583525490963932,
+          "status": "MEASURED",
+          "t_stat_bps_gross": -0.5642143130035089,
+          "t_stat_bps_net": -0.5841075998609784,
+          "t_stat_pnl": -1.077932223057275,
+          "trades": 496,
+          "turnover_usd": 989888.8699999993,
+          "win_rate": 0.4737903225806452
+        },
+        "GBPUSD": {
+          "breakeven_k": {
+            "bracket": [
+              0.0,
+              0.1
+            ],
+            "method": "interpolated between measured grid points",
+            "value": 0.02479162809803093
+          },
+          "cell": {
+            "atr_lookback_bars": 4,
+            "atr_mult": 15.0,
+            "hold_bars": null,
+            "hold_calendar_hours": 480,
+            "hold_index_bars": null,
+            "open_hour": 8,
+            "range_bars": 1
+          },
+          "ci": {
+            "blocks_years": 28,
+            "ci95_width_bps": 31.022879517979973,
+            "gross_bps_ci95": [
+              -13.967040215516116,
+              17.05583930246386
+            ],
+            "method": "year-block bootstrap, seed 20261024",
+            "net_bps_ci95": [
+              -14.145040215516117,
+              16.877839302463858
+            ],
+            "net_excludes_zero": false,
+            "resamples": 2000,
+            "se_bps": 7.753063505983212
+          },
+          "clears_r27_budget_0.177": false,
+          "distinct_days": 474,
+          "gross_bps": 2.0788752801510713,
+          "gross_usd": 190.24750000029655,
+          "implied_breakeven_bps_per_leg": 0.9504376400755357,
+          "implied_breakeven_fraction_of_median_bar": 0.027256251055173382,
+          "levels": {
+            "0.00": {
+              "gross_bps": 2.0788752801510713,
+              "mean_abs_offset_bps_per_fill": 0.0,
+              "net_bps": 1.9008752801510713
+            },
+            "0.10": {
+              "gross_bps": -5.5885327361140975,
+              "mean_abs_offset_bps_per_fill": 4.108825164530913,
+              "net_bps": -5.7665327361140974
+            },
+            "0.25": {
+              "gross_bps": -15.343393896076302,
+              "mean_abs_offset_bps_per_fill": 9.34619567849501,
+              "net_bps": -15.521393896076303
+            },
+            "0.50": {
+              "gross_bps": -28.21139120828462,
+              "mean_abs_offset_bps_per_fill": 16.285543194368866,
+              "net_bps": -28.38939120828462
+            },
+            "1.00": {
+              "gross_bps": -39.334913328447186,
+              "mean_abs_offset_bps_per_fill": 22.28601659058419,
+              "net_bps": -39.51291332844718
+            }
+          },
+          "mean_fill_bar_bps": 44.882479300183434,
+          "mean_trade_bps": 3.897279557167596,
+          "median_entry_bar_bps": 29.92722367886995,
+          "median_exit_bar_bps": 41.59326938104918,
+          "median_fill_bar_bps": 34.87044634831163,
+          "median_hold_calendar_hours": 480.0,
+          "net_bps": 1.9008752801510713,
+          "status": "MEASURED",
+          "t_stat_bps_gross": 0.4609850473513934,
+          "t_stat_bps_net": 0.4399305304185147,
+          "t_stat_pnl": 0.25390501022907863,
+          "trades": 474,
+          "turnover_usd": 915146.2900000011,
+          "win_rate": 0.48945147679324896
+        },
+        "USDCHF": {
+          "breakeven_k": {
+            "bracket": [
+              0.0,
+              0.1
+            ],
+            "method": "interpolated between measured grid points",
+            "value": 0.035234936252354035
+          },
+          "cell": {
+            "atr_lookback_bars": 4,
+            "atr_mult": 2.0,
+            "hold_bars": null,
+            "hold_calendar_hours": 480,
+            "hold_index_bars": null,
+            "open_hour": 8,
+            "range_bars": 1
+          },
+          "ci": {
+            "blocks_years": 28,
+            "ci95_width_bps": 15.202491665698403,
+            "gross_bps_ci95": [
+              -3.133375109626795,
+              12.069116556071608
+            ],
+            "method": "year-block bootstrap, seed 20261024",
+            "net_bps_ci95": [
+              -3.311375109626795,
+              11.891116556071607
+            ],
+            "net_excludes_zero": false,
+            "resamples": 2000,
+            "se_bps": 3.9235680449301027
+          },
+          "clears_r27_budget_0.177": false,
+          "distinct_days": 1021,
+          "gross_bps": 4.2610586786023585,
+          "gross_usd": 3930.990000000418,
+          "implied_breakeven_bps_per_leg": 2.0415293393011793,
+          "implied_breakeven_fraction_of_median_bar": 0.04497493641167747,
+          "levels": {
+            "0.00": {
+              "gross_bps": 4.2610586786023585,
+              "mean_abs_offset_bps_per_fill": 0.0,
+              "net_bps": 4.083058678602359
+            },
+            "0.10": {
+              "gross_bps": -7.32703857055776,
+              "mean_abs_offset_bps_per_fill": 5.785648761136465,
+              "net_bps": -7.50503857055776
+            },
+            "0.25": {
+              "gross_bps": -21.704547802315304,
+              "mean_abs_offset_bps_per_fill": 12.933031685164384,
+              "net_bps": -21.882547802315305
+            },
+            "0.50": {
+              "gross_bps": -38.5261278138302,
+              "mean_abs_offset_bps_per_fill": 21.338136543426604,
+              "net_bps": -38.7041278138302
+            },
+            "1.00": {
+              "gross_bps": -52.90929155312935,
+              "mean_abs_offset_bps_per_fill": 28.608037408671013,
+              "net_bps": -53.08729155312935
+            }
+          },
+          "mean_fill_bar_bps": 63.00658046429885,
+          "mean_trade_bps": 4.61124750980666,
+          "median_entry_bar_bps": 38.496191334261006,
+          "median_exit_bar_bps": 55.22374950595032,
+          "median_fill_bar_bps": 45.392600905848276,
+          "median_hold_calendar_hours": 136.0,
+          "net_bps": 4.083058678602359,
+          "status": "MEASURED",
+          "t_stat_bps_gross": 1.0148973903805665,
+          "t_stat_bps_net": 0.9757210644289558,
+          "t_stat_pnl": 0.9576618721607436,
+          "trades": 1087,
+          "turnover_usd": 9225383.400000012,
+          "win_rate": 0.27230910763569455
+        }
+      },
+      "pooled": {
+        "breakeven_k": {
+          "bracket": [
+            0.0,
+            0.1
+          ],
+          "method": "interpolated between measured grid points",
+          "value": 0.02469020454764218
+        },
+        "ci": {
+          "blocks_years": 28,
+          "ci95_width_bps": 12.609838867950971,
+          "gross_bps_ci95": [
+            -3.45844780151693,
+            9.15139106643404
+          ],
+          "method": "year-block bootstrap, seed 20261024",
+          "net_bps_ci95": [
+            -3.63644780151693,
+            8.97339106643404
+          ],
+          "net_excludes_zero": false,
+          "resamples": 2000,
+          "se_bps": 3.2133297140057375
+        },
+        "clears_r27_budget_0.177": false,
+        "distinct_days": 1745,
+        "gross_bps": 2.866194997791761,
+        "gross_usd": 3190.195000000059,
+        "h1_reference_median_fill_bar_bps": 23.46457108887792,
+        "implied_breakeven_bps_per_leg": 1.3440974988958805,
+        "implied_breakeven_fraction_of_median_bar": 0.03388704692795372,
+        "levels": {
+          "0.00": {
+            "gross_bps": 2.866194997791761,
+            "mean_abs_offset_bps_per_fill": 0.0,
+            "net_bps": 2.688194997791761
+          },
+          "0.10": {
+            "gross_bps": -8.021503371027437,
+            "mean_abs_offset_bps_per_fill": 5.040892557828825,
+            "net_bps": -8.199503371027438
+          },
+          "0.25": {
+            "gross_bps": -21.521910762715436,
+            "mean_abs_offset_bps_per_fill": 11.283731782211106,
+            "net_bps": -21.699910762715437
+          },
+          "0.50": {
+            "gross_bps": -37.49775875454485,
+            "mean_abs_offset_bps_per_fill": 18.930525407328513,
+            "net_bps": -37.675758754544844
+          },
+          "1.00": {
+            "gross_bps": -51.272941527187264,
+            "mean_abs_offset_bps_per_fill": 25.705945605584446,
+            "net_bps": -51.45094152718726
+          }
+        },
+        "mean_fill_bar_bps": 54.7898336153314,
+        "mean_trade_bps": 2.1175052277549558,
+        "median_entry_bar_bps": 33.2956032163694,
+        "median_exit_bar_bps": 47.75299273892905,
+        "median_fill_bar_bps": 39.66404926795562,
+        "median_fill_bar_vs_h1": 1.690380323497844,
+        "median_hold_calendar_hours": 480.0,
+        "net_bps": 2.688194997791761,
+        "status": "MEASURED",
+        "t_stat_bps_gross": 0.5617848445718864,
+        "t_stat_bps_net": 0.5145605444742591,
+        "t_stat_pnl": 0.748649377225566,
+        "trades": 2057,
+        "turnover_usd": 11130418.560000004,
+        "win_rate": 0.3709285367039378
+      },
+      "trades_total": 2057
+    },
+    {
+      "kind": "h4",
+      "label": "same as B but the hold counts 120 BARS THE TAPE ACTUALLY PRINTED, so weekend and holiday gaps do not burn the hold -- the literal reading of hold 480h / 4",
+      "name": "C_H4_time_invariant_hold_120_bars",
+      "parameters": {
+        "atr_lookback": 4,
+        "hold_bars": null,
+        "hold_calendar_hours": null,
+        "hold_index_bars": 120,
+        "range_bars": 1
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "breakeven_k": {
+            "method": "already non-positive at k=0 (dies before any slippage)",
+            "value": 0.0
+          },
+          "cell": {
+            "atr_lookback_bars": 4,
+            "atr_mult": 15.0,
+            "hold_bars": null,
+            "hold_calendar_hours": null,
+            "hold_index_bars": 120,
+            "open_hour": 6,
+            "range_bars": 1
+          },
+          "ci": {
+            "blocks_years": 28,
+            "ci95_width_bps": 48.37008179063852,
+            "gross_bps_ci95": [
+              -32.24730839571276,
+              16.122773394925762
+            ],
+            "method": "year-block bootstrap, seed 20261024",
+            "net_bps_ci95": [
+              -32.425308395712754,
+              15.944773394925761
+            ],
+            "net_excludes_zero": false,
+            "resamples": 2000,
+            "se_bps": 12.452065609424382
+          },
+          "clears_r27_budget_0.177": false,
+          "distinct_days": 367,
+          "gross_bps": -6.640708893999686,
+          "gross_usd": -490.1174999995201,
+          "implied_breakeven_bps_per_leg": -3.409354446999843,
+          "implied_breakeven_fraction_of_median_bar": -0.10508129092227975,
+          "levels": {
+            "0.00": {
+              "gross_bps": -6.640708893999686,
+              "mean_abs_offset_bps_per_fill": 0.0,
+              "net_bps": -6.818708893999686
+            },
+            "0.10": {
+              "gross_bps": -13.931793805231399,
+              "mean_abs_offset_bps_per_fill": 4.231728856211337,
+              "net_bps": -14.1097938052314
+            },
+            "0.25": {
+              "gross_bps": -23.01480345565561,
+              "mean_abs_offset_bps_per_fill": 9.488845291225878,
+              "net_bps": -23.19280345565561
+            },
+            "0.50": {
+              "gross_bps": -34.774677925948616,
+              "mean_abs_offset_bps_per_fill": 16.264831531652202,
+              "net_bps": -34.95267792594861
+            },
+            "1.00": {
+              "gross_bps": -46.75293191868836,
+              "mean_abs_offset_bps_per_fill": 22.96776994875833,
+              "net_bps": -46.93093191868836
+            }
+          },
+          "mean_fill_bar_bps": 45.12882489484404,
+          "mean_trade_bps": -12.14544168869701,
+          "median_entry_bar_bps": 32.758413151514894,
+          "median_exit_bar_bps": 32.4099081719267,
+          "median_fill_bar_bps": 32.4449235166084,
+          "median_hold_calendar_hours": 672.0,
+          "net_bps": -6.818708893999686,
+          "status": "MEASURED",
+          "t_stat_bps_gross": -0.9668362776670595,
+          "t_stat_bps_net": -0.981005944101249,
+          "t_stat_pnl": -0.5719096508455773,
+          "trades": 367,
+          "turnover_usd": 738049.9699999999,
+          "win_rate": 0.48501362397820164
+        },
+        "GBPUSD": {
+          "breakeven_k": {
+            "method": "already non-positive at k=0 (dies before any slippage)",
+            "value": 0.0
+          },
+          "cell": {
+            "atr_lookback_bars": 4,
+            "atr_mult": 15.0,
+            "hold_bars": null,
+            "hold_calendar_hours": null,
+            "hold_index_bars": 120,
+            "open_hour": 8,
+            "range_bars": 1
+          },
+          "ci": {
+            "blocks_years": 28,
+            "ci95_width_bps": 31.49618976744148,
+            "gross_bps_ci95": [
+              -24.242344658442597,
+              7.253845108998883
+            ],
+            "method": "year-block bootstrap, seed 20261024",
+            "net_bps_ci95": [
+              -24.4203446584426,
+              7.075845108998883
+            ],
+            "net_excludes_zero": false,
+            "resamples": 2000,
+            "se_bps": 8.089614249633977
+          },
+          "clears_r27_budget_0.177": false,
+          "distinct_days": 350,
+          "gross_bps": -9.443107778945281,
+          "gross_usd": -659.4324999992581,
+          "implied_breakeven_bps_per_leg": -4.810553889472641,
+          "implied_breakeven_fraction_of_median_bar": -0.1500592439815558,
+          "levels": {
+            "0.00": {
+              "gross_bps": -9.443107778945281,
+              "mean_abs_offset_bps_per_fill": 0.0,
+              "net_bps": -9.621107778945282
+            },
+            "0.10": {
+              "gross_bps": -16.815643419695007,
+              "mean_abs_offset_bps_per_fill": 3.990909212345009,
+              "net_bps": -16.993643419695008
+            },
+            "0.25": {
+              "gross_bps": -26.10771044876563,
+              "mean_abs_offset_bps_per_fill": 9.1018542318548,
+              "net_bps": -26.28571044876563
+            },
+            "0.50": {
+              "gross_bps": -38.06627858561044,
+              "mean_abs_offset_bps_per_fill": 15.705167206114133,
+              "net_bps": -38.24427858561044
+            },
+            "1.00": {
+              "gross_bps": -49.11792202067162,
+              "mean_abs_offset_bps_per_fill": 21.818408228262136,
+              "net_bps": -49.29592202067162
+            }
+          },
+          "mean_fill_bar_bps": 42.253559985838656,
+          "mean_trade_bps": -7.742951879339839,
+          "median_entry_bar_bps": 31.37001033396084,
+          "median_exit_bar_bps": 33.651703103450444,
+          "median_fill_bar_bps": 32.05769775878599,
+          "median_hold_calendar_hours": 672.0,
+          "net_bps": -9.621107778945282,
+          "status": "MEASURED",
+          "t_stat_bps_gross": -0.6424096260181232,
+          "t_stat_bps_net": -0.6571777551777964,
+          "t_stat_pnl": -0.7957981156202261,
+          "trades": 350,
+          "turnover_usd": 698321.48,
+          "win_rate": 0.49714285714285716
+        },
+        "USDCHF": {
+          "breakeven_k": {
+            "bracket": [
+              0.1,
+              0.25
+            ],
+            "method": "interpolated between measured grid points",
+            "value": 0.1037335045825489
+          },
+          "cell": {
+            "atr_lookback_bars": 4,
+            "atr_mult": 2.0,
+            "hold_bars": null,
+            "hold_calendar_hours": null,
+            "hold_index_bars": 120,
+            "open_hour": 8,
+            "range_bars": 1
+          },
+          "ci": {
+            "blocks_years": 28,
+            "ci95_width_bps": 20.577166883277407,
+            "gross_bps_ci95": [
+              2.577044742216219,
+              23.154211625493627
+            ],
+            "method": "year-block bootstrap, seed 20261024",
+            "net_bps_ci95": [
+              2.399044742216219,
+              22.976211625493626
+            ],
+            "net_excludes_zero": true,
+            "resamples": 2000,
+            "se_bps": 5.195253006107685
+          },
+          "clears_r27_budget_0.177": false,
+          "distinct_days": 788,
+          "gross_bps": 12.454799659107353,
+          "gross_usd": 8797.08999999987,
+          "implied_breakeven_bps_per_leg": 6.138399829553676,
+          "implied_breakeven_fraction_of_median_bar": 0.13207394801700492,
+          "levels": {
+            "0.00": {
+              "gross_bps": 12.454799659107353,
+              "mean_abs_offset_bps_per_fill": 0.0,
+              "net_bps": 12.276799659107352
+            },
+            "0.10": {
+              "gross_bps": 0.542203686158245,
+              "mean_abs_offset_bps_per_fill": 5.909607825598835,
+              "net_bps": 0.364203686158245
+            },
+            "0.25": {
+              "gross_bps": -14.090308934581616,
+              "mean_abs_offset_bps_per_fill": 13.120732582117801,
+              "net_bps": -14.268308934581617
+            },
+            "0.50": {
+              "gross_bps": -31.706046142509614,
+              "mean_abs_offset_bps_per_fill": 21.828608059630383,
+              "net_bps": -31.884046142509614
+            },
+            "1.00": {
+              "gross_bps": -48.421435278382496,
+              "mean_abs_offset_bps_per_fill": 30.12812411154841,
+              "net_bps": -48.599435278382494
+            }
+          },
+          "mean_fill_bar_bps": 64.65173626928656,
+          "mean_trade_bps": 13.511961991553974,
+          "median_entry_bar_bps": 39.75429282117396,
+          "median_exit_bar_bps": 56.00078892845652,
+          "median_fill_bar_bps": 46.476992031489345,
+          "median_hold_calendar_hours": 152.0,
+          "net_bps": 12.276799659107352,
+          "status": "MEASURED",
+          "t_stat_bps_gross": 2.2068194622967447,
+          "t_stat_bps_net": 2.177747898556827,
+          "t_stat_pnl": 2.1476573211325287,
+          "trades": 834,
+          "turnover_usd": 7063212.769999999,
+          "win_rate": 0.26618705035971224
+        }
+      },
+      "pooled": {
+        "breakeven_k": {
+          "bracket": [
+            0.0,
+            0.1
+          ],
+          "method": "interpolated between measured grid points",
+          "value": 0.0791822672737535
+        },
+        "ci": {
+          "blocks_years": 28,
+          "ci95_width_bps": 18.468044949037374,
+          "gross_bps_ci95": [
+            0.13170028096410655,
+            18.59974523000148
+          ],
+          "method": "year-block bootstrap, seed 20261024",
+          "net_bps_ci95": [
+            -0.046299719035893444,
+            18.42174523000148
+          ],
+          "net_excludes_zero": false,
+          "resamples": 2000,
+          "se_bps": 4.7332735258565615
+        },
+        "clears_r27_budget_0.177": false,
+        "distinct_days": 1351,
+        "gross_bps": 8.997545999963148,
+        "gross_usd": 7647.540000001091,
+        "h1_reference_median_fill_bar_bps": 23.46457108887792,
+        "implied_breakeven_bps_per_leg": 4.409772999981573,
+        "implied_breakeven_fraction_of_median_bar": 0.11267939195832109,
+        "levels": {
+          "0.00": {
+            "gross_bps": 8.997545999963148,
+            "mean_abs_offset_bps_per_fill": 0.0,
+            "net_bps": 8.819545999963147
+          },
+          "0.10": {
+            "gross_bps": -2.140738244249897,
+            "mean_abs_offset_bps_per_fill": 5.079610342424076,
+            "net_bps": -2.318738244249897
+          },
+          "0.25": {
+            "gross_bps": -15.852598963950006,
+            "mean_abs_offset_bps_per_fill": 11.354446277572743,
+            "net_bps": -16.030598963950005
+          },
+          "0.50": {
+            "gross_bps": -32.495060093655354,
+            "mean_abs_offset_bps_per_fill": 19.130277766594485,
+            "net_bps": -32.67306009365535
+          },
+          "1.00": {
+            "gross_bps": -48.333776025575894,
+            "mean_abs_offset_bps_per_fill": 26.558652456555404,
+            "net_bps": -48.51177602557589
+          }
+        },
+        "mean_fill_bar_bps": 54.977803210855114,
+        "mean_trade_bps": 2.6444655341297665,
+        "median_entry_bar_bps": 36.072515004522046,
+        "median_exit_bar_bps": 43.383947939263045,
+        "median_fill_bar_bps": 39.13557681969655,
+        "median_fill_bar_vs_h1": 1.667858179527799,
+        "median_hold_calendar_hours": 672.0,
+        "net_bps": 8.819545999963147,
+        "status": "MEASURED",
+        "t_stat_bps_gross": 0.507780779274533,
+        "t_stat_bps_net": 0.4736018582243824,
+        "t_stat_pnl": 1.7904461041927697,
+        "trades": 1551,
+        "turnover_usd": 8499584.220000003,
+        "win_rate": 0.37008381689232756
+      },
+      "trades_total": 1551
+    },
+    {
+      "kind": "h4",
+      "label": "NAIVE port: H1 bar COUNTS reused unchanged (3 / 14 / 480 bars), which rescales the rule to a 12h range, a 56h ATR and a 1920h hold -- a different rule",
+      "name": "D_H4_naive_bar_count",
+      "parameters": {
+        "atr_lookback": 14,
+        "hold_bars": 480,
+        "hold_calendar_hours": null,
+        "hold_index_bars": null,
+        "range_bars": 3
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "breakeven_k": {
+            "bracket": [
+              0.0,
+              0.1
+            ],
+            "method": "interpolated between measured grid points",
+            "value": 0.06136925846916634
+          },
+          "cell": {
+            "atr_lookback_bars": 14,
+            "atr_mult": 15.0,
+            "hold_bars": 480,
+            "hold_calendar_hours": null,
+            "hold_index_bars": null,
+            "open_hour": 6,
+            "range_bars": 3
+          },
+          "ci": {
+            "blocks_years": 28,
+            "ci95_width_bps": 133.52163993681938,
+            "gross_bps_ci95": [
+              -63.915655721243326,
+              69.60598421557607
+            ],
+            "method": "year-block bootstrap, seed 20261024",
+            "net_bps_ci95": [
+              -64.09365572124332,
+              69.42798421557607
+            ],
+            "net_excludes_zero": false,
+            "resamples": 2000,
+            "se_bps": 34.44196008997933
+          },
+          "clears_r27_budget_0.177": false,
+          "distinct_days": 121,
+          "gross_bps": 5.456255367551151,
+          "gross_usd": 111.41571428564075,
+          "implied_breakeven_bps_per_leg": 2.6391276837755755,
+          "implied_breakeven_fraction_of_median_bar": 0.0740159127258931,
+          "levels": {
+            "0.00": {
+              "gross_bps": 5.456255367551151,
+              "mean_abs_offset_bps_per_fill": 0.0,
+              "net_bps": 5.278255367551151
+            },
+            "0.10": {
+              "gross_bps": -3.1445579699655415,
+              "mean_abs_offset_bps_per_fill": 5.060880721685519,
+              "net_bps": -3.3225579699655414
+            },
+            "0.25": {
+              "gross_bps": -14.240371069304537,
+              "mean_abs_offset_bps_per_fill": 11.59064631115136,
+              "net_bps": -14.418371069304538
+            },
+            "0.50": {
+              "gross_bps": -27.87786128529726,
+              "mean_abs_offset_bps_per_fill": 19.336024127731967,
+              "net_bps": -28.05586128529726
+            },
+            "1.00": {
+              "gross_bps": -38.55618070547455,
+              "mean_abs_offset_bps_per_fill": 25.456301722127144,
+              "net_bps": -38.73418070547455
+            }
+          },
+          "mean_fill_bar_bps": 54.98229467230493,
+          "mean_trade_bps": -8.397637477638312,
+          "median_entry_bar_bps": 26.875862569913828,
+          "median_exit_bar_bps": 46.08294930875567,
+          "median_fill_bar_bps": 35.656220217795486,
+          "median_hold_calendar_hours": 1920.0,
+          "net_bps": 5.278255367551151,
+          "status": "MEASURED",
+          "t_stat_bps_gross": -0.23807194033421172,
+          "t_stat_bps_net": -0.24311821739634165,
+          "t_stat_pnl": 0.1542610166117181,
+          "trades": 121,
+          "turnover_usd": 204198.12999999998,
+          "win_rate": 0.47107438016528924
+        },
+        "GBPUSD": {
+          "breakeven_k": {
+            "method": "already non-positive at k=0 (dies before any slippage)",
+            "value": 0.0
+          },
+          "cell": {
+            "atr_lookback_bars": 14,
+            "atr_mult": 15.0,
+            "hold_bars": 480,
+            "hold_calendar_hours": null,
+            "hold_index_bars": null,
+            "open_hour": 8,
+            "range_bars": 3
+          },
+          "ci": {
+            "blocks_years": 28,
+            "ci95_width_bps": 107.3093546504871,
+            "gross_bps_ci95": [
+              -62.08025326292506,
+              45.22910138756203
+            ],
+            "method": "year-block bootstrap, seed 20261024",
+            "net_bps_ci95": [
+              -62.25825326292506,
+              45.051101387562035
+            ],
+            "net_excludes_zero": false,
+            "resamples": 2000,
+            "se_bps": 26.802840372162343
+          },
+          "clears_r27_budget_0.177": false,
+          "distinct_days": 114,
+          "gross_bps": -10.247902520596252,
+          "gross_usd": -201.52428571434888,
+          "implied_breakeven_bps_per_leg": -5.2129512602981265,
+          "implied_breakeven_fraction_of_median_bar": -0.1717497562728278,
+          "levels": {
+            "0.00": {
+              "gross_bps": -10.247902520596252,
+              "mean_abs_offset_bps_per_fill": 0.0,
+              "net_bps": -10.425902520596253
+            },
+            "0.10": {
+              "gross_bps": -20.089272774282424,
+              "mean_abs_offset_bps_per_fill": 5.485547856029786,
+              "net_bps": -20.267272774282425
+            },
+            "0.25": {
+              "gross_bps": -31.935768032592296,
+              "mean_abs_offset_bps_per_fill": 12.095277986914361,
+              "net_bps": -32.1137680325923
+            },
+            "0.50": {
+              "gross_bps": -48.05810576057534,
+              "mean_abs_offset_bps_per_fill": 21.18310073326596,
+              "net_bps": -48.236105760575335
+            },
+            "1.00": {
+              "gross_bps": -64.84284459695515,
+              "mean_abs_offset_bps_per_fill": 30.686885973163943,
+              "net_bps": -65.02084459695514
+            }
+          },
+          "mean_fill_bar_bps": 59.02617301490214,
+          "mean_trade_bps": -13.042513562695845,
+          "median_entry_bar_bps": 25.7804273630677,
+          "median_exit_bar_bps": 36.0307558835684,
+          "median_fill_bar_bps": 30.352015475452863,
+          "median_hold_calendar_hours": 1920.0,
+          "net_bps": -10.425902520596253,
+          "status": "MEASURED",
+          "t_stat_bps_gross": -0.4437831607562001,
+          "t_stat_bps_net": -0.44983976957127847,
+          "t_stat_pnl": -0.3548040573121217,
+          "trades": 114,
+          "turnover_usd": 196649.30000000002,
+          "win_rate": 0.5
+        },
+        "USDCHF": {
+          "breakeven_k": {
+            "bracket": [
+              0.0,
+              0.1
+            ],
+            "method": "interpolated between measured grid points",
+            "value": 0.014208132199486282
+          },
+          "cell": {
+            "atr_lookback_bars": 14,
+            "atr_mult": 2.0,
+            "hold_bars": 480,
+            "hold_calendar_hours": null,
+            "hold_index_bars": null,
+            "open_hour": 8,
+            "range_bars": 3
+          },
+          "ci": {
+            "blocks_years": 28,
+            "ci95_width_bps": 40.32301915301261,
+            "gross_bps_ci95": [
+              -16.730119058709793,
+              23.592900094302816
+            ],
+            "method": "year-block bootstrap, seed 20261024",
+            "net_bps_ci95": [
+              -16.908119058709794,
+              23.414900094302816
+            ],
+            "net_excludes_zero": false,
+            "resamples": 2000,
+            "se_bps": 10.275779124543659
+          },
+          "clears_r27_budget_0.177": false,
+          "distinct_days": 331,
+          "gross_bps": 1.892736285727625,
+          "gross_usd": 531.2828571427913,
+          "implied_breakeven_bps_per_leg": 0.8573681428638126,
+          "implied_breakeven_fraction_of_median_bar": 0.0186748780230759,
+          "levels": {
+            "0.00": {
+              "gross_bps": 1.892736285727625,
+              "mean_abs_offset_bps_per_fill": 0.0,
+              "net_bps": 1.7147362857276252
+            },
+            "0.10": {
+              "gross_bps": -10.175959737452848,
+              "mean_abs_offset_bps_per_fill": 6.126036702089022,
+              "net_bps": -10.353959737452849
+            },
+            "0.25": {
+              "gross_bps": -24.44233696391151,
+              "mean_abs_offset_bps_per_fill": 13.386743965187305,
+              "net_bps": -24.620336963911512
+            },
+            "0.50": {
+              "gross_bps": -39.65063369197456,
+              "mean_abs_offset_bps_per_fill": 21.118125856862733,
+              "net_bps": -39.82863369197456
+            },
+            "1.00": {
+              "gross_bps": -49.6355023774541,
+              "mean_abs_offset_bps_per_fill": 26.148261045568074,
+              "net_bps": -49.8135023774541
+            }
+          },
+          "mean_fill_bar_bps": 66.77027894115304,
+          "mean_trade_bps": 4.175089028507204,
+          "median_entry_bar_bps": 31.22551088070519,
+          "median_exit_bar_bps": 60.21783983494103,
+          "median_fill_bar_bps": 45.910240581191076,
+          "median_hold_calendar_hours": 144.0,
+          "net_bps": 1.7147362857276252,
+          "status": "MEASURED",
+          "t_stat_bps_gross": 0.3687298924191491,
+          "t_stat_bps_net": 0.3530095280383025,
+          "t_stat_pnl": 0.17193604073912436,
+          "trades": 331,
+          "turnover_usd": 2806956.5799999977,
+          "win_rate": 0.17522658610271905
+        }
+      },
+      "pooled": {
+        "breakeven_k": {
+          "bracket": [
+            0.0,
+            0.1
+          ],
+          "method": "interpolated between measured grid points",
+          "value": 0.010223505631835324
+        },
+        "ci": {
+          "blocks_years": 28,
+          "ci95_width_bps": 36.00252661261936,
+          "gross_bps_ci95": [
+            -15.871385957197436,
+            20.131140655421927
+          ],
+          "method": "year-block bootstrap, seed 20261024",
+          "net_bps_ci95": [
+            -16.049385957197437,
+            19.953140655421926
+          ],
+          "net_excludes_zero": false,
+          "resamples": 2000,
+          "se_bps": 9.027576390867837
+        },
+        "clears_r27_budget_0.177": false,
+        "distinct_days": 492,
+        "gross_bps": 1.3753155876692194,
+        "gross_usd": 441.1742857140824,
+        "h1_reference_median_fill_bar_bps": 23.46457108887792,
+        "implied_breakeven_bps_per_leg": 0.5986577938346097,
+        "implied_breakeven_fraction_of_median_bar": 0.014687732804864904,
+        "levels": {
+          "0.00": {
+            "gross_bps": 1.3753155876692194,
+            "mean_abs_offset_bps_per_fill": 0.0,
+            "net_bps": 1.1973155876692194
+          },
+          "0.10": {
+            "gross_bps": -10.336083914482542,
+            "mean_abs_offset_bps_per_fill": 5.769323624209911,
+            "net_bps": -10.514083914482542
+          },
+          "0.25": {
+            "gross_bps": -24.25228657995798,
+            "mean_abs_offset_bps_per_fill": 12.742653969318992,
+            "net_bps": -24.43028657995798
+          },
+          "0.50": {
+            "gross_bps": -39.41662481519808,
+            "mean_abs_offset_bps_per_fill": 20.750233324504332,
+            "net_bps": -39.594624815198074
+          },
+          "1.00": {
+            "gross_bps": -49.862491443172786,
+            "mean_abs_offset_bps_per_fill": 26.914473348765206,
+            "net_bps": -50.04049144317278
+          }
+        },
+        "mean_fill_bar_bps": 62.690465916200345,
+        "mean_trade_bps": -1.9805763471831759,
+        "median_entry_bar_bps": 29.393275568187615,
+        "median_exit_bar_bps": 52.46929230539397,
+        "median_fill_bar_bps": 40.75903352737469,
+        "median_fill_bar_vs_h1": 1.73704575178424,
+        "median_hold_calendar_hours": 756.0,
+        "net_bps": 1.1973155876692194,
+        "status": "MEASURED",
+        "t_stat_bps_gross": -0.1703490029598791,
+        "t_stat_bps_net": -0.1856587498272407,
+        "t_stat_pnl": 0.1369625002777632,
+        "trades": 566,
+        "turnover_usd": 3207804.0099999965,
+        "win_rate": 0.303886925795053
+      },
+      "trades_total": 566
+    }
+  ],
+  "venue": {
+    "cost_bps_round_trip": 0.178,
+    "r27_breakeven_bps_per_leg": 6.687274231226405,
+    "r27_breakeven_fractional_bar_range": 0.1773411703147063,
+    "spread_bps_per_leg": 0.089
+  },
+  "verdict": "H4 IS NOT TRADEABLE UNDER THE MEASURED 0.177x BUDGET. The pooled net is still positive at 2.688 bps, but the rule's break-even is k=0.0247 of one fill bar's range -- 0.14x of R27's 0.177, a 7.2x thinner execution margin -- which is 1.34 bps per leg against the 6.69 bps per leg H1 absorbed and the 2.0 bps per leg R27 declared realistic: the entire H4 edge is smaller than the slippage already assumed. BOTH pre-registered predictions hold, and the execution one is decisive: (a) the evidence is starved -- 2057 trades, but a 95% CI of [-3.64, 8.97] that contains zero, so no edge is established either way; and (b) the fills are structurally more expensive -- 2.18x wider bars, 1.69x the cost per fill. The mechanism is that four times the bar duration buys only about two times the RANGE while the one-entry-per-day cap means the trade count falls 1.38x, not 3.9x, so the gross edge per trade cannot keep up with the width it now has to cross.",
+  "wave": "WAVE_PARAMS"
+}

@@ -1,0 +1,3 @@
+Panel_News
+1.02
+MT5 build 6259

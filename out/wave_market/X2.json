@@ -1,0 +1,190 @@
+{
+  "id": "X2",
+  "kind": "listing + pricing",
+  "wave": "WAVE_MARKET",
+  "unit": "X2",
+  "title": "The listing and the price for Panel_Enforcement -- the flagship intersection product that had a panel, a doc and no listing copy and no price",
+  "owns": [
+    "docs/LISTING_PANEL_ENFORCEMENT.md",
+    "out/wave_market/X2.json"
+  ],
+  "shared_file_appended_only": {
+    "path": "docs/PRICING_DECISION.md",
+    "rule": "APPENDED a section (section 8); the four M6 entries in section 4 were NOT reworded or rewritten. Appending is the only edit."
+  },
+  "the_gap_it_closes": {
+    "finding": "WAVE_MARKET produced listings for Panel_Risk (docs/LISTING_PANEL_RISK.md), Panel_Journal and Panel_News (docs/LISTING_PANEL_JOURNAL_NEWS.md) and the System/Verification layer (docs/LISTING_SYSTEM_AND_VERIFICATION.md), but Panel_Enforcement -- the sealed enforcement record ON the chart, the empty intersection the whole wave was about (docs/WAVE_MARKET_POSITIONING.md section 3.3) -- had a panel (mql5/Panel_Enforcement.mq5), a doc (docs/PANEL_ENFORCEMENT.md) and NO listing copy and NO price.",
+    "source": "docs/WAVE_MARKET_POSITIONING.md section 3.3; out/wave_market/X1.json (the build record); the listing-file census (search_files LISTING*.md under docs/)"
+  },
+  "register_matched": {
+    "statement": "The listing is written in the SAME register as docs/LISTING_PANEL_RISK.md: title, short description, feature bullets (the rows it draws), what it refuses, the evidence boundary, and its own may-use / may-not-use number list -- plus category/comparator and a price band, as the sibling carries.",
+    "source": "docs/LISTING_PANEL_RISK.md (the register read and matched); docs/WAVE_MARKET_POSITIONING.md section 1.3 (the guard register: 'it never opens a trade', 'no strategy, no opinion on direction')"
+  },
+  "produced_artifacts": [
+    {
+      "path": "docs/LISTING_PANEL_ENFORCEMENT.md",
+      "bytes": 17382,
+      "lines": 293,
+      "sha256": "65417d285243092897a0003d838806a4166070ce9e797d54518b44c939b5d185",
+      "note": "the listing; a NEW file. docs/LISTINGS_PANEL_SUITE.md is NOT edited."
+    },
+    {
+      "path": "docs/PRICING_DECISION.md",
+      "bytes": 13870,
+      "lines": 247,
+      "sha256": "c4f2ba93e3c01aa1aa9da8713129e3dd31228028df357fd9fbc11bb5b83904d0",
+      "note": "APPENDED section 8 only; the existing entries are untouched"
+    },
+    {
+      "path": "out/wave_market/X2.json",
+      "note": "this record"
+    }
+  ],
+  "listing_claims": [
+    {
+      "claim": "the panel is read-only with no order path; INVARIANT: read-only-account is declared in the source",
+      "source": "mql5/Panel_Enforcement.mq5 line 66 (INVARIANT marker); out/wave_market/X1.json read_only_invariant; tests/test_panel_enforcement.py::test_panel_has_no_order_path"
+    },
+    {
+      "claim": "the panel does NOT verify the chain or the seal; verification is /usr/bin/python3 tools/enforcement_record.py verify (Python); the panel draws 'NOT VERIFIED HERE - verify: enforcement_record.py verify'",
+      "source": "mql5/Panel_Enforcement.mq5 line 489 (the drawn line); docs/PANEL_ENFORCEMENT.md; out/wave_market/X1.json the_honest_boundary.panel_does_not_verify"
+    },
+    {
+      "claim": "the 'record file sha256' row is NOT the seal; it is the SHA-256 of the record file bytes via the terminal's CryptEncode; the panel labels it 'NOT the seal' on the chart",
+      "source": "mql5/Panel_Enforcement.mq5 line 486 (the drawn label 'NOT the seal: a fingerprint of the file bytes'); docs/PANEL_ENFORCEMENT.md; out/wave_market/X1.json the_honest_boundary.file_hash_is_not_the_seal"
+    },
+    {
+      "claim": "a value the panel cannot compute renders the literal token NOT MEASURED; a measured zero still renders 0",
+      "source": "mql5/Panel_Enforcement.mq5 line 369 (return \"NOT MEASURED\"); docs/PANEL_ENFORCEMENT.md; out/wave_market/X1.json the_honest_boundary.not_measured_contract"
+    },
+    {
+      "claim": "the compile: Result: 0 errors, 0 warnings, an .ex5 produced (31114 bytes); the MetaEditor build returns exit 1 even on a clean compile",
+      "source": "docs/PANEL_ENFORCEMENT.md (the quoted compile log); out/wave_market/X1.json compile; mql5/Panel_Enforcement.ex5 measured this session at 31114 bytes"
+    },
+    {
+      "claim": "the panel source is 22001 bytes / 539 lines",
+      "source": "wc -c and wc -l of mql5/Panel_Enforcement.mq5, run this session"
+    },
+    {
+      "claim": "the record's own measured facts, re-verified by its own verifier this session: 702 chain entries; 700 gate events; 2 approvals; 698 refusals (404 enforcement-firing, 294 declined); per-rule tallies hard_gate_drawdown 399, stop_always 1, sizing_zero 1, correlation_cap 1, position_count_cap 1, total_open_risk_cap 1; chain head f0774ab9...; seal 0068c2ef...",
+      "source": "/usr/bin/python3 tools/enforcement_record.py verify out/wave_market/enforcement_record.json -> VERDICT: VERIFIED, every check PASS (chain_length 702, chain_head f0774ab9..., seal_commitment 0068c2ef..., refusals 698, enforcement_rules_match, counts_match); docs/ENFORCEMENT_RECORD.md; out/wave_market/M4.json"
+    },
+    {
+      "claim": "the record file is 339430 bytes",
+      "source": "wc -c of out/wave_market/enforcement_record.json, run this session"
+    },
+    {
+      "claim": "the record file's SHA-256 is 51b38563... -- the fingerprint the panel would draw (mirrored in Python; the terminal's own CryptEncode is not exercised on this host)",
+      "source": "shasum -a 256 out/wave_market/enforcement_record.json = 51b38563bff7ef8ff5886af1e6d6aa553320951f12313b22a1e36f66545b0445, run this session; out/wave_market/X1.json"
+    },
+    {
+      "claim": "the enforcement record's own test contract: 13 mutations each required to FAIL; 27 tests",
+      "source": "docs/ENFORCEMENT_RECORD.md; out/wave_market/M4.json teeth"
+    },
+    {
+      "claim": "this panel's contract is 35 tests; the programme suite is 2248 passed / 0 failed",
+      "source": "out/wave_market/X1.json tests; the suite run this session: '2248 passed, 6 skipped, 1 xfailed' (0 failed)"
+    },
+    {
+      "claim": "static gates clean: harness.mq5_lint.lint_mq5 and harness.parity.check_ea both return [] for the panel",
+      "source": "/usr/bin/python3 -c 'from harness.mq5_lint import lint_mq5; print(lint_mq5(\"mql5/Panel_Enforcement.mq5\"))' -> [] ; PYTHONPATH=src /usr/bin/python3 -c 'from harness import parity; print(parity.check_ea(\"mql5/Panel_Enforcement.mq5\"))' -> []"
+    },
+    {
+      "claim": "market shape (category traction, not our results): Tier A leaders 12,946-38,417 demo downloads; Tier B maximum ~35; the disclosure gap 0 of 4; the modal $99-$100; the cleared floor $49-$50; Tier B runs $59-$950",
+      "source": "docs/WAVE_MARKET_POSITIONING.md sections 1.2, 1.3, 5; docs/PRICING_DECISION.md sections 1, 6"
+    },
+    {
+      "claim": "comparator published figures quoted: Forex Trade Manager $99 / 687 rev; Trade Assistant $100 / 216 rev; Local Trade Copier $50 / 149 rev",
+      "source": "docs/WAVE_MARKET_POSITIONING.md section 1.2 (live re-verified 2026-10-15); docs/PRICING_DECISION.md section 1"
+    },
+    {
+      "claim": "MT5 build 6259 -- measured from the terminal's own log",
+      "source": "docs/PANEL_ENFORCEMENT.md; out/wave_market/X1.json; docs/PRICING_DECISION.md may-use list"
+    },
+    {
+      "claim": "the panel was NOT attached to a chart and NOT run on this host; the runtime file read and the terminal's CryptEncode are not exercised here; the fingerprint is mirrored in Python by the test",
+      "source": "docs/PANEL_ENFORCEMENT.md 'Stub / not exercised'; out/wave_market/X1.json not_done; the mandatory honest boundary stated in the listing"
+    }
+  ],
+  "price_decision": {
+    "product": "Panel_Enforcement",
+    "entry_usd": 59,
+    "band_usd": [59, 99],
+    "rule_applied": "M6's zero-review rule (docs/PRICING_DECISION.md section 2): a new listing has ZERO reviews and cannot price at the top of the band on day one, so every entry is BELOW the $99-$100 modal -- the modal is earned toward, not opened at.",
+    "why_59": "Above the volume tier's cleared floor ($49-$50) so it does not undercut the sibling Panel_Risk at $49; equal to the measured floor of the enforcement tier (Tier B runs $59-$950); below the $99-$100 modal per the zero-review rule. It does not price into Tier B's thin top ($700 / $950, zero reviews).",
+    "ladder": [
+      {"rule": "enter", "price_usd": 59},
+      {"rule": "review base reaches the low tens", "price_usd": 79},
+      {"rule": "review base approaches the smaller incumbent (Local Trade Copier 149)", "price_usd": 99}
+    ],
+    "commission_net_usd_at_59": 47.2,
+    "commission_note": "flat 20% (MQL5 Market rules section VII.4); 59 * 0.8 = 47.20",
+    "source": "docs/PRICING_DECISION.md (section 2 the zero-review rule; section 3 commission; the appended section 8); out/wave_market/M6.json"
+  },
+  "rules_compliance": {
+    "section_IV_3": "No superlative-degree feature words and no profit hint in the name, logo, screenshots or description. Prohibited words ('ultimate', 'best', 'dominating', 'most powerful') and the vocabulary ('outperforms', 'faster than', 'sub-millisecond', 'zero-latency', 'institutional-grade', 'AI-driven') appear in the listing ONLY inside the may-not-use list, named in order to forbid them.",
+    "register": "The listing is written in the MECHANISM register the guard tier already uses: 'it never opens a trade', 'no strategy, no opinion on direction', 'one rule. No exceptions.'",
+    "section_IV_11": "short bullets, no emojis, no large bold blocks, no excessive links",
+    "section_IV_21": "English throughout",
+    "source": "docs/WAVE_MARKET_POSITIONING.md section 4; docs/LISTING_PANEL_RISK.md (the register matched)"
+  },
+  "may_use": [
+    "the panel is read-only with no order path (INVARIANT: read-only-account)",
+    "the panel renders the enforcement state and the literal token NOT MEASURED",
+    "the panel does NOT verify the chain or the seal; verification is enforcement_record.py verify (Python)",
+    "the record file sha256 row is a fingerprint of the file bytes, NOT the seal; the panel labels it 'NOT the seal'",
+    "the compile: Result: 0 errors, 0 warnings; an .ex5 produced (31114 bytes); panel source 22001 bytes / 539 lines",
+    "the record's own measured facts (re-verified this session): 702 chain entries; 700 gate events; 2 approvals; 698 refusals (404 enforcement-firing, 294 declined); per-rule tallies hard_gate_drawdown 399, stop_always 1, sizing_zero 1, correlation_cap 1, position_count_cap 1, total_open_risk_cap 1; chain head f0774ab9...; seal 0068c2ef...; record file 339430 bytes",
+    "the record file sha256 51b38563... -- the fingerprint the panel would draw",
+    "the enforcement record's contract: 13 mutations, 27 tests; this panel's contract: 35 tests; the suite: 2248 passed / 0 failed",
+    "the market shape (category traction, not our results): Tier A leaders 12,946-38,417 demo downloads; Tier B maximum ~35; Tier B runs $59-$950; the disclosure gap 0 of 4; the modal $99-$100; the cleared floor $49-$50",
+    "comparator published figures: Forex Trade Manager $99 / 687 rev; Trade Assistant $100 / 216 rev; Local Trade Copier $50 / 149 rev",
+    "the entry price $59 and the band $59-$99",
+    "MT5 build 6259 -- measured from the terminal's own log"
+  ],
+  "may_not_use": [
+    "any performance claim for this panel or for any of the 14 bots",
+    "a competitor's review or download count presented as our own traction",
+    "any commercial figure for us (no customers, no subscribers, no revenue, no AUM)",
+    "superlative-degree feature words; the prohibited vocabulary (outperforms, faster than, institutional-grade, sub-millisecond, zero-latency, AI-driven, profitable, winner)",
+    "any latency figure -- none was measured for this panel",
+    "any claim that the panel places an order, sizes a position on the account, or holds a risk budget",
+    "any claim that the panel verifies the chain or the seal, or that it emits the chain",
+    "any claim that the displayed enforcement state is proven genuine by the panel alone",
+    "any claim that the record file sha256 row is the seal"
+  ],
+  "the_honest_boundaries_stated_not_softened": {
+    "panel_displays_does_not_verify": "The panel DISPLAYS the record's declared state. It does NOT verify the chain or the seal -- tools/enforcement_record.py verify does that, in Python. Stated in the listing's register, in the honest-boundary section, and on the chart (the panel draws 'NOT VERIFIED HERE - verify: enforcement_record.py verify').",
+    "file_hash_is_not_the_seal": "The 'record file sha256' row is the SHA-256 of the record file BYTES, not the seal; the panel labels it 'NOT the seal' on the chart.",
+    "not_chart_attached_not_run": "The panel was NOT chart-attached and NOT run on this host: the runtime file read and the terminal's CryptEncode are not exercised here; the fingerprint is mirrored in Python by the test.",
+    "read_only": "The panel is READ-ONLY and places no orders."
+  },
+  "not_done": [
+    "The panel was NOT attached to a chart and NOT run; no Strategy Tester pass was made (stated in the listing's evidence boundary).",
+    "No live or demo account was traded -- the panel has no order path.",
+    "No screenshot or session capture was produced.",
+    "The terminal's own CryptEncode computation was not run on this host; the fingerprint is mirrored in Python.",
+    "No bot was run, no window re-measured, no MQL5 source recompiled by this unit; no listing published and no sale made.",
+    "docs/LISTINGS_PANEL_SUITE.md was NOT edited (strict traceability guard); no test was reworded or weakened; docs/PANEL_ENFORCEMENT.md and mql5/Panel_Enforcement.mq5 were NOT edited."
+  ],
+  "evidence_commands": [
+    "/usr/bin/python3 tools/enforcement_record.py verify out/wave_market/enforcement_record.json   # VERDICT: VERIFIED, every check PASS",
+    "shasum -a 256 out/wave_market/enforcement_record.json   # 51b38563...",
+    "wc -c mql5/Panel_Enforcement.mq5 mql5/Panel_Enforcement.ex5   # 22001 / 31114",
+    "PYTHONPATH=src /usr/bin/python3 -c 'from harness import parity; print(parity.check_ea(\"mql5/Panel_Enforcement.mq5\"))'   # []",
+    "/usr/bin/python3 -c 'from harness.mq5_lint import lint_mq5; print(lint_mq5(\"mql5/Panel_Enforcement.mq5\"))'   # []",
+    "/usr/bin/python3 -c 'from harness import claim_audit as ca; print(ca.audit_file(\"docs/LISTING_PANEL_ENFORCEMENT.md\"), ca.audit_file(\"docs/PRICING_DECISION.md\"))'   # [] []",
+    "/usr/bin/python3 -m pytest -p no:cacheprovider -o addopts=\"\" -q   # the mandatory green bar"
+  ],
+  "suite": {
+    "command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest -p no:cacheprovider -o addopts=\"\" -q",
+    "baseline": "2248 passed, 6 skipped, 1 xfailed, 0 failed",
+    "after": "2248 passed, 6 skipped, 1 xfailed, 0 failed",
+    "delta": "this unit added two docs (one new, one appended) and no test; the suite is unchanged and green"
+  },
+  "no_fabrication": {
+    "every_number_has_a_command": true,
+    "no_performance_claim": "No performance claim is made for the panel or for any of the 14 bots. This is a governance read-out, never a signal.",
+    "no_commercial_claim": "No customers, no subscribers, no revenue, no AUM is claimed."
+  }
+}

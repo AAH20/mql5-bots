@@ -1,0 +1,393 @@
+{
+ "comparison_note": "U1 has not landed, so no bot has a US500 information ratio and no gap exists. The FX side is complete and is recorded in full; the cross-instrument answer is NOT MEASURED until a US500 IR exists on a window that can be matched to the FX one.",
+ "comparison_status": "BLOCKED ON U1",
+ "generated": "2026-10-20T09:50:16+03:00",
+ "inputs": {
+  "crosscheck_findings": [],
+  "fx_cost_bps": 22.185,
+  "fx_horizon": "out/wave_30y/Y1.json",
+  "fx_ir": "out/wave_alpha/A2.json",
+  "fx_status": "READ",
+  "u1_progress": {
+   "latest_probe_report": "FadeExtreme_US500_H1_2020.htm",
+   "note": "U1's probe runs exist but carry no buy-and-hold comparator and are single-year windows, so they supply NO information ratio and are excluded from every table. Their existence is recorded so the absence is read as 'not yet measured', not as 'measured and empty'.",
+   "probe_reports_on_disk": 6,
+   "state": "IN FLIGHT -- U1 probe reports on disk, no U1.json",
+   "usable": false
+  },
+  "us500": "out/wave_us500/U1.json",
+  "us500_cost_bps": null,
+  "us500_status": "BLOCKED -- U1.json ABSENT"
+ },
+ "no_performance_claim": "This record compares recorded measurements. It promotes no bot, asserts no edge, and makes no promise about any result. The 14 bots stay withheld.",
+ "not_done": [
+  "No US500 information ratio: out/wave_us500/U1.json is absent (BLOCKED, not measured).",
+  "No gap is computed for any bot; an absent measurement is not a zero.",
+  "No bot runs here: this unit measures nothing new, it lays two existing measurements side by side.",
+  "The six FX IRs are read at the 22.185 bps measured cost recorded by A2; the instrument comparison does not re-price them."
+ ],
+ "owns": [
+  "tools/ir_by_instrument.py",
+  "docs/IR_BY_INSTRUMENT.md",
+  "out/wave_us500/U2.json"
+ ],
+ "purpose": "compare each of the six FX bots' information ratio against buy-and-hold with the same bot's information ratio on US500, naming the window each was measured on",
+ "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+ "rows": [
+  {
+   "bot": "Apex_ExecutionAC",
+   "comparability": {
+    "gap_is_valid": false,
+    "reason": "the US500 side carries no information ratio (BLOCKED -- U1.json ABSENT)",
+    "verdict": "NOT MEASURED"
+   },
+   "fx": {
+    "cost_bps_charged": 22.185,
+    "extra": {
+     "buyhold_total_return": -0.0461,
+     "ir_at_other_cost_levels": {
+      "0.0": 0.1876186683033784,
+      "5.0": -1.1863622627853836
+     },
+     "missing_years": [],
+     "net_usd_at_this_cost": -34380.52,
+     "period": "H1",
+     "positive_year_ratio": "12/28",
+     "record_status": "MEASURED",
+     "symbol": "EURUSD",
+     "trades_total": 3386.0,
+     "years_served": 28
+    },
+    "information_ratio_vs_buyhold": -1.4058944047794322,
+    "instrument": "EURUSD H1",
+    "note": "IR against buy-and-hold on the identical window, at the 22.185 bps measured cost",
+    "source": "out/wave_alpha/A2.json",
+    "status": "MEASURED",
+    "window": "1999..2026 (year bounds)",
+    "window_granularity": "year",
+    "window_years": 27.997
+   },
+   "gap_us500_minus_fx": null,
+   "improvement_size": null,
+   "ir_improves_on_us500": null,
+   "labels": {
+    "fx_ir": "FETCHED from out/wave_alpha/A2.json",
+    "gap": "NOT COMPUTED",
+    "us500_ir": "NOT MEASURED (no US500 IR exists)"
+   },
+   "still_negative_after_improvement": null,
+   "us500": {
+    "cost_bps_charged": null,
+    "extra": {},
+    "information_ratio_vs_buyhold": null,
+    "instrument": "US500",
+    "note": "out/wave_us500/U1.json did not exist when this unit ran, so no bot has a US500 information ratio. Every US500 cell is NOT MEASURED and every gap is None. This is an ABSENCE OF A MEASUREMENT, never a zero, and it is not a bot failure.",
+    "source": "out/wave_us500/U1.json",
+    "status": "BLOCKED -- U1.json ABSENT",
+    "window": "NOT RECORDED",
+    "window_granularity": null,
+    "window_years": null
+   }
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "comparability": {
+    "gap_is_valid": false,
+    "reason": "the US500 side carries no information ratio (BLOCKED -- U1.json ABSENT)",
+    "verdict": "NOT MEASURED"
+   },
+   "fx": {
+    "cost_bps_charged": 22.185,
+    "extra": {
+     "buyhold_total_return": -0.0461,
+     "ir_at_other_cost_levels": {
+      "0.0": -0.40309940336528893,
+      "5.0": -2.7737233974365365
+     },
+     "missing_years": [],
+     "net_usd_at_this_cost": -423346.05,
+     "period": "H1",
+     "positive_year_ratio": "5/28",
+     "record_status": "MEASURED",
+     "symbol": "EURUSD",
+     "trades_total": 11721.0,
+     "years_served": 28
+    },
+    "information_ratio_vs_buyhold": -6.17655250061285,
+    "instrument": "EURUSD H1",
+    "note": "IR against buy-and-hold on the identical window, at the 22.185 bps measured cost",
+    "source": "out/wave_alpha/A2.json",
+    "status": "MEASURED",
+    "window": "1999..2026 (year bounds)",
+    "window_granularity": "year",
+    "window_years": 27.997
+   },
+   "gap_us500_minus_fx": null,
+   "improvement_size": null,
+   "ir_improves_on_us500": null,
+   "labels": {
+    "fx_ir": "FETCHED from out/wave_alpha/A2.json",
+    "gap": "NOT COMPUTED",
+    "us500_ir": "NOT MEASURED (no US500 IR exists)"
+   },
+   "still_negative_after_improvement": null,
+   "us500": {
+    "cost_bps_charged": null,
+    "extra": {},
+    "information_ratio_vs_buyhold": null,
+    "instrument": "US500",
+    "note": "out/wave_us500/U1.json did not exist when this unit ran, so no bot has a US500 information ratio. Every US500 cell is NOT MEASURED and every gap is None. This is an ABSENCE OF A MEASUREMENT, never a zero, and it is not a bot failure.",
+    "source": "out/wave_us500/U1.json",
+    "status": "BLOCKED -- U1.json ABSENT",
+    "window": "NOT RECORDED",
+    "window_granularity": null,
+    "window_years": null
+   }
+  },
+  {
+   "bot": "Apex_GoldTrend",
+   "comparability": {
+    "gap_is_valid": false,
+    "reason": "the US500 side carries no information ratio (BLOCKED -- U1.json ABSENT)",
+    "verdict": "NOT MEASURED"
+   },
+   "fx": {
+    "cost_bps_charged": 22.185,
+    "extra": {
+     "buyhold_total_return": 2.9106,
+     "ir_at_other_cost_levels": {
+      "0.0": -0.9129671223363429,
+      "5.0": -1.468108714585643
+     },
+     "missing_years": [
+      1999,
+      2000,
+      2001,
+      2002,
+      2003
+     ],
+     "net_usd_at_this_cost": -90547.22,
+     "period": "H4",
+     "positive_year_ratio": "11/23",
+     "record_status": "MEASURED",
+     "symbol": "XAUUSD",
+     "trades_total": 2767.0,
+     "years_served": 23
+    },
+    "information_ratio_vs_buyhold": -2.9617205215032967,
+    "instrument": "XAUUSD H4",
+    "note": "IR against buy-and-hold on the identical window, at the 22.185 bps measured cost",
+    "source": "out/wave_alpha/A2.json",
+    "status": "MEASURED",
+    "window": "2004..2026 (year bounds)",
+    "window_granularity": "year",
+    "window_years": 22.998
+   },
+   "gap_us500_minus_fx": null,
+   "improvement_size": null,
+   "ir_improves_on_us500": null,
+   "labels": {
+    "fx_ir": "FETCHED from out/wave_alpha/A2.json",
+    "gap": "NOT COMPUTED",
+    "us500_ir": "NOT MEASURED (no US500 IR exists)"
+   },
+   "still_negative_after_improvement": null,
+   "us500": {
+    "cost_bps_charged": null,
+    "extra": {},
+    "information_ratio_vs_buyhold": null,
+    "instrument": "US500",
+    "note": "out/wave_us500/U1.json did not exist when this unit ran, so no bot has a US500 information ratio. Every US500 cell is NOT MEASURED and every gap is None. This is an ABSENCE OF A MEASUREMENT, never a zero, and it is not a bot failure.",
+    "source": "out/wave_us500/U1.json",
+    "status": "BLOCKED -- U1.json ABSENT",
+    "window": "NOT RECORDED",
+    "window_granularity": null,
+    "window_years": null
+   }
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "comparability": {
+    "gap_is_valid": false,
+    "reason": "the FX side carries no information ratio (NOT MEASURED)",
+    "verdict": "NOT MEASURED"
+   },
+   "fx": {
+    "cost_bps_charged": 22.185,
+    "extra": {
+     "buyhold_total_return": null,
+     "ir_at_other_cost_levels": {
+      "0.0": null,
+      "5.0": null
+     },
+     "missing_years": [],
+     "net_usd_at_this_cost": null,
+     "period": "H1",
+     "positive_year_ratio": "0/28",
+     "record_status": "NOT MEASURED -- the EA opened 0 trades in every measured year; its net is None, an EMPTY BOOK is not a P&L of zero, and no costed figure exists",
+     "symbol": "EURUSD",
+     "trades_total": 0.0,
+     "years_served": 28
+    },
+    "information_ratio_vs_buyhold": null,
+    "instrument": "EURUSD H1",
+    "note": "NOT MEASURED -- the EA opened 0 trades in every measured year; its net is None, an EMPTY BOOK is not a P&L of zero, and no costed figure exists",
+    "source": "out/wave_alpha/A2.json",
+    "status": "NOT MEASURED",
+    "window": "1999..2026 (year bounds)",
+    "window_granularity": "year",
+    "window_years": 27.997
+   },
+   "gap_us500_minus_fx": null,
+   "improvement_size": null,
+   "ir_improves_on_us500": null,
+   "labels": {
+    "fx_ir": "FETCHED from out/wave_alpha/A2.json",
+    "gap": "NOT COMPUTED",
+    "us500_ir": "NOT MEASURED (no US500 IR exists)"
+   },
+   "still_negative_after_improvement": null,
+   "us500": {
+    "cost_bps_charged": null,
+    "extra": {},
+    "information_ratio_vs_buyhold": null,
+    "instrument": "US500",
+    "note": "out/wave_us500/U1.json did not exist when this unit ran, so no bot has a US500 information ratio. Every US500 cell is NOT MEASURED and every gap is None. This is an ABSENCE OF A MEASUREMENT, never a zero, and it is not a bot failure.",
+    "source": "out/wave_us500/U1.json",
+    "status": "BLOCKED -- U1.json ABSENT",
+    "window": "NOT RECORDED",
+    "window_granularity": null,
+    "window_years": null
+   }
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "comparability": {
+    "gap_is_valid": false,
+    "reason": "the US500 side carries no information ratio (BLOCKED -- U1.json ABSENT)",
+    "verdict": "NOT MEASURED"
+   },
+   "fx": {
+    "cost_bps_charged": 22.185,
+    "extra": {
+     "buyhold_total_return": -0.0461,
+     "ir_at_other_cost_levels": {
+      "0.0": -0.23957171504902172,
+      "5.0": -1.9597130259900006
+     },
+     "missing_years": [],
+     "net_usd_at_this_cost": -216670.17,
+     "period": "H1",
+     "positive_year_ratio": "7/28",
+     "record_status": "MEASURED",
+     "symbol": "EURUSD",
+     "trades_total": 5922.0,
+     "years_served": 28
+    },
+    "information_ratio_vs_buyhold": -7.646737493173848,
+    "instrument": "EURUSD H1",
+    "note": "IR against buy-and-hold on the identical window, at the 22.185 bps measured cost",
+    "source": "out/wave_alpha/A2.json",
+    "status": "MEASURED",
+    "window": "1999..2026 (year bounds)",
+    "window_granularity": "year",
+    "window_years": 27.997
+   },
+   "gap_us500_minus_fx": null,
+   "improvement_size": null,
+   "ir_improves_on_us500": null,
+   "labels": {
+    "fx_ir": "FETCHED from out/wave_alpha/A2.json",
+    "gap": "NOT COMPUTED",
+    "us500_ir": "NOT MEASURED (no US500 IR exists)"
+   },
+   "still_negative_after_improvement": null,
+   "us500": {
+    "cost_bps_charged": null,
+    "extra": {},
+    "information_ratio_vs_buyhold": null,
+    "instrument": "US500",
+    "note": "out/wave_us500/U1.json did not exist when this unit ran, so no bot has a US500 information ratio. Every US500 cell is NOT MEASURED and every gap is None. This is an ABSENCE OF A MEASUREMENT, never a zero, and it is not a bot failure.",
+    "source": "out/wave_us500/U1.json",
+    "status": "BLOCKED -- U1.json ABSENT",
+    "window": "NOT RECORDED",
+    "window_granularity": null,
+    "window_years": null
+   }
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "comparability": {
+    "gap_is_valid": false,
+    "reason": "the US500 side carries no information ratio (BLOCKED -- U1.json ABSENT)",
+    "verdict": "NOT MEASURED"
+   },
+   "fx": {
+    "cost_bps_charged": 22.185,
+    "extra": {
+     "buyhold_total_return": 0.1298,
+     "ir_at_other_cost_levels": {
+      "0.0": -0.043513550669069104,
+      "5.0": -0.10368057752332964
+     },
+     "missing_years": [],
+     "net_usd_at_this_cost": -13287.04,
+     "period": "H1",
+     "positive_year_ratio": "14/28",
+     "record_status": "MEASURED",
+     "symbol": "GBPJPY",
+     "trades_total": 433.0,
+     "years_served": 28
+    },
+    "information_ratio_vs_buyhold": -0.29014812325652195,
+    "instrument": "GBPJPY H1",
+    "note": "IR against buy-and-hold on the identical window, at the 22.185 bps measured cost",
+    "source": "out/wave_alpha/A2.json",
+    "status": "MEASURED",
+    "window": "1999..2026 (year bounds)",
+    "window_granularity": "year",
+    "window_years": 27.997
+   },
+   "gap_us500_minus_fx": null,
+   "improvement_size": null,
+   "ir_improves_on_us500": null,
+   "labels": {
+    "fx_ir": "FETCHED from out/wave_alpha/A2.json",
+    "gap": "NOT COMPUTED",
+    "us500_ir": "NOT MEASURED (no US500 IR exists)"
+   },
+   "still_negative_after_improvement": null,
+   "us500": {
+    "cost_bps_charged": null,
+    "extra": {},
+    "information_ratio_vs_buyhold": null,
+    "instrument": "US500",
+    "note": "out/wave_us500/U1.json did not exist when this unit ran, so no bot has a US500 information ratio. Every US500 cell is NOT MEASURED and every gap is None. This is an ABSENCE OF A MEASUREMENT, never a zero, and it is not a bot failure.",
+    "source": "out/wave_us500/U1.json",
+    "status": "BLOCKED -- U1.json ABSENT",
+    "window": "NOT RECORDED",
+    "window_granularity": null,
+    "window_years": null
+   }
+  }
+ ],
+ "summary": {
+  "bots": 6,
+  "comparable_pairs": 0,
+  "improved_on_us500": [],
+  "improved_on_us500_and_still_negative": [],
+  "measured_on_both_sides": 0,
+  "not_measured_on_us500": 6,
+  "one_line_answer": "BLOCKED: no US500 information ratio exists yet, so no bot can be said to improve or to get worse on that instrument."
+ },
+ "unit": "U2",
+ "units": {
+  "information_ratio": "ratio against buy-and-hold on the identical window; dimensionless"
+ },
+ "wave": "WAVE_US500",
+ "window_rule": {
+  "averaging": "no bot's IR is averaged with another's, and no gap is averaged across bots",
+  "rule": "two IRs may be subtracted ONLY if their measurement windows are identical. A pair on different windows is reported NOT COMPARABLE with both windows named, and its gap is None. ir_gap() raises rather than returning a number for such a pair.",
+  "why": "this programme has shipped the defect of comparing IRs from different windows five times; the guard is a raising function, not a note in a document."
+ }
+}

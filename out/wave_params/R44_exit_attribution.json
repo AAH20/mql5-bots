@@ -1,0 +1,1724 @@
+{
+  "answers": {
+    "component_edge_depends_on": "time_stop",
+    "component_edge_depends_on_meaning": "the component whose removal destroys the evidence base (trade count and t) once entries are re-derived by the unmodified engine. It is NOT the component that supplies the most bps, and under the pre-registered bps rule no single component owns the edge",
+    "constructed_target_overlay_net_bps": -1.5700132041839294,
+    "engine_resimulated_time_stop_off": {
+      "net_bps": 10.896013131289791,
+      "t_stat": 0.9671172846695376,
+      "trades": 597
+    },
+    "entry_only_net_bps": 4.7808016922808925,
+    "most_contributing_component_by_marginal_bps": "atr_stop",
+    "most_contributing_component_by_pnl_route": "time_stop",
+    "most_contributing_marginal_bps": 0.39432757186715683,
+    "most_contributing_share_of_net": 0.02948343063501734,
+    "pnl_by_route_bps": {
+      "boundary_mark": 2.459914574953364,
+      "stop": -31.99764408254077,
+      "time_stop": 42.91227797003173
+    },
+    "pooled_net_bps_full": 13.374548462444386,
+    "removal_destroys_edge_strict_rule": {
+      "atr_stop": false,
+      "target": false,
+      "time_stop": false
+    },
+    "strict_rule_any_single_removal_takes_net_through_zero": false,
+    "strict_rule_dependency": "none",
+    "target_component_in_shipped_rule": false,
+    "target_contribution_bps": 0.0
+  },
+  "baseline_gate": {
+    "all_reproduce": true,
+    "checks": {
+      "EURUSD": {
+        "gross_bps": 27.666073437668327,
+        "ok": true,
+        "r17_gross_bps": 27.666073437672043,
+        "r17_trades": 561,
+        "trades": 561
+      },
+      "GBPUSD": {
+        "gross_bps": 14.279216003824192,
+        "ok": true,
+        "r17_gross_bps": 14.279216003840581,
+        "r17_trades": 543,
+        "trades": 543
+      },
+      "USDCHF": {
+        "gross_bps": 11.476450009892865,
+        "ok": true,
+        "r17_gross_bps": 11.476450009900928,
+        "r17_trades": 1731,
+        "trades": 1731
+      }
+    }
+  },
+  "component_depended_on": "none",
+  "decision_rule_fixed_before_the_run": "a component 'carries the edge' when removing it alone takes pooled net bps from positive through zero; it 'contributes most' when its removal cost is the largest of the three; if no single removal crosses zero the edge does not depend on any one exit component",
+  "design": {
+    "entry_schedule": "pass 1 = the shipped engine, unchanged; its trade list is the frozen entry set (time, side, price, lots, stop reconstructed from the same ATR(14) the engine used)",
+    "not_a_book": "entries are frozen, so long-hold variants overlap positions that the live engine would never have taken together. These are attributions, not deployable equity curves; the engine-resimulated column is the check",
+    "target_overlay": "entry +/- atr_mult*ATR (the stop mirrored, 1:1 R), intrabar fill, stop priority on an ambiguous bar -- constructed, not part of the rule",
+    "variant_replay": "pass 2 replays that schedule once per variant, arming or disarming closes only; bar order is the engine's own (time stop, stop, target, year-end mark)"
+  },
+  "distinct_configurations": 5,
+  "effect_on_family_trial_count": "no new free parameter is introduced -- each variant is the frozen R17 cell with a component armed or disarmed, so the family trial count used to deflate the historical claim is unchanged by this test. The constructed target overlay adds 1 tried idea (a 1:1 R target) to that family.",
+  "engine_facts": {
+    "closes_implemented_in_entry_controls_run": [
+      "stop",
+      "time_stop",
+      "end of test"
+    ],
+    "consequence": "the brief's three exit components are two in the shipped rule; (a) full and (b) no_target are the same code path, as are (c)/(e) and (d)/(f)",
+    "evidence": "tools/entry_controls.py opens every position with tp=0.0 and the only reads of a position are `stop`, `at`, `entry`, `lots`, `unit` -- no target price is ever computed or compared",
+    "shipped_rule_has_target": false
+  },
+  "engine_resimulated": {
+    "full": {
+      "exit_counts_by_reason": {
+        "end of test": 83,
+        "stop": 1647,
+        "time_stop": 1105
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.02927689594356261,
+        "stop": 0.580952380952381,
+        "time_stop": 0.3897707231040564
+      },
+      "gross_bps": 13.552548462444358,
+      "gross_bps_by_reason": {
+        "end of test": 2.4640424693346956,
+        "stop": -31.873716493941973,
+        "time_stop": 42.96222248705161
+      },
+      "mean_hold_hours": 246.8906525573192,
+      "median_hold_hours": 212.0,
+      "net_bps": 13.374548462444386,
+      "net_bps_by_reason": {
+        "end of test": 2.459914574953364,
+        "stop": -31.99764408254077,
+        "time_stop": 42.91227797003173
+      },
+      "net_cost_identity_residual_bps": 2.842170943040401e-14,
+      "share_boundary_mark": 0.02927689594356261,
+      "share_stopped_out": 0.580952380952381,
+      "share_target": 0.0,
+      "share_time_stop": 0.3897707231040564,
+      "t_stat": 5.04354072299065,
+      "t_stat_net": 4.977442415778578,
+      "trades": 2835
+    },
+    "no_atr_stop": null,
+    "no_atr_stop_status": "NOT MEASURED in this column -- not expressible through the unmodified engine without also removing the entries it gates",
+    "note": "the unmodified engine with entries re-derived, net of the venue cost. Only two configurations are expressible this way: no-ATR-stop cannot be expressed at all (a large atr_mult makes the entry gate `stop >= bar.open` reject every entry), so its cell here is null, not zero",
+    "time_stop_off": {
+      "exit_counts_by_reason": {
+        "end of test": 84,
+        "stop": 513
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.1407035175879397,
+        "stop": 0.8592964824120602
+      },
+      "gross_bps": 11.074013131289778,
+      "gross_bps_by_reason": {
+        "end of test": 62.405752511806696,
+        "stop": -51.33173938051691
+      },
+      "mean_hold_hours": 1207.0871021775545,
+      "median_hold_hours": 115.0,
+      "net_bps": 10.896013131289791,
+      "net_bps_by_reason": {
+        "end of test": 62.38805405256539,
+        "stop": -51.49204092127557
+      },
+      "net_cost_identity_residual_bps": 1.4210854715202004e-14,
+      "share_boundary_mark": 0.1407035175879397,
+      "share_stopped_out": 0.8592964824120602,
+      "share_target": 0.0,
+      "share_time_stop": 0.0,
+      "t_stat": 0.9671172846695376,
+      "t_stat_net": 0.9515918132342986,
+      "trades": 597
+    }
+  },
+  "hypothesis": "H_exit_owned: removing any ONE exit component changes net bps by less than the distance to zero, i.e. the edge is the entry plus exposure, not an exit structure. H_exit_dependent: one component carries the whole result and its removal takes net bps through zero.",
+  "hypothesis_pre_registered": true,
+  "identical_variant_pairs": [
+    {
+      "identical": true,
+      "variants": [
+        "full",
+        "no_target"
+      ],
+      "why": "same armed components -- the target does not exist in the shipped rule, so variants differing only in an unarmable component cannot differ"
+    },
+    {
+      "identical": true,
+      "variants": [
+        "no_atr_stop",
+        "only_time_stop"
+      ],
+      "why": "same armed components -- the target does not exist in the shipped rule, so variants differing only in an unarmable component cannot differ"
+    },
+    {
+      "identical": true,
+      "variants": [
+        "no_time_stop",
+        "only_atr_stop"
+      ],
+      "why": "same armed components -- the target does not exist in the shipped rule, so variants differing only in an unarmable component cannot differ"
+    }
+  ],
+  "not_measured_rule": "null where a quantity cannot be computed; never 0 for an unmeasured one",
+  "per_symbol": {
+    "EURUSD": {
+      "bars_h1": 173019,
+      "cell": {
+        "atr_mult": 15.0,
+        "hold_bars": 480,
+        "open_hour": 6
+      },
+      "engine_resimulated": {
+        "full": {
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 112,
+            "time_stop": 421
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.049910873440285206,
+            "stop": 0.19964349376114082,
+            "time_stop": 0.750445632798574
+          },
+          "gross_bps": 27.666073437668327,
+          "gross_bps_by_reason": {
+            "end of test": 4.04670655078851,
+            "stop": -40.780199710818756,
+            "time_stop": 64.39956659769858
+          },
+          "mean_hold_hours": 425.0748663101604,
+          "median_hold_hours": 480.0,
+          "net_bps": 27.488073437668344,
+          "net_bps_by_reason": {
+            "end of test": 4.037523272610084,
+            "stop": -40.82204234412635,
+            "time_stop": 64.27259250918453
+          },
+          "net_cost_identity_residual_bps": 1.7763568394002505e-14,
+          "share_boundary_mark": 0.049910873440285206,
+          "share_stopped_out": 0.19964349376114082,
+          "share_target": 0.0,
+          "share_time_stop": 0.750445632798574,
+          "t_stat": 3.706615719789431,
+          "t_stat_net": 3.6829481836939366,
+          "trades": 561
+        },
+        "time_stop_off": {
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 53
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.345679012345679,
+            "stop": 0.654320987654321
+          },
+          "gross_bps": 37.717581300068,
+          "gross_bps_by_reason": {
+            "end of test": 187.00396896876543,
+            "stop": -149.2863876686974
+          },
+          "mean_hold_hours": 2986.679012345679,
+          "median_hold_hours": 1374.0,
+          "net_bps": 37.53958130006801,
+          "net_bps_by_reason": {
+            "end of test": 186.95026083818885,
+            "stop": -149.41067953812086
+          },
+          "net_cost_identity_residual_bps": 7.105427357601002e-15,
+          "share_boundary_mark": 0.345679012345679,
+          "share_stopped_out": 0.654320987654321,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 0.7258660531998048,
+          "t_stat_net": 0.7224451028125031,
+          "trades": 81
+        }
+      },
+      "entries_frozen": 561,
+      "status": "MEASURED",
+      "variants": {
+        "entry_only": {
+          "components": {
+            "atr_stop": false,
+            "target": false,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 561
+          },
+          "exit_share_by_reason": {
+            "end of test": 1.0
+          },
+          "gross_bps": 25.331420997535105,
+          "gross_bps_by_reason": {
+            "end of test": 25.331420997535105
+          },
+          "label": "no exit at all -- every position runs to the year boundary (the entry alone)",
+          "mean_hold_hours": 4446.668449197861,
+          "median_hold_hours": 4444.0,
+          "net_bps": 25.153420997535118,
+          "net_bps_by_reason": {
+            "end of test": 25.153420997535118
+          },
+          "net_cost_identity_residual_bps": 1.4210854715202004e-14,
+          "share_boundary_mark": 1.0,
+          "share_stopped_out": 0.0,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 0.8369132260051401,
+          "t_stat_net": 0.8310341565355597,
+          "trades": 561,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "full": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 112,
+            "time_stop": 421
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.049910873440285206,
+            "stop": 0.19964349376114082,
+            "time_stop": 0.750445632798574
+          },
+          "gross_bps": 27.666073437668327,
+          "gross_bps_by_reason": {
+            "end of test": 4.04670655078851,
+            "stop": -40.780199710818756,
+            "time_stop": 64.39956659769858
+          },
+          "label": "the shipped exit: ATR stop + 480h time stop (no target exists in the engine)",
+          "mean_hold_hours": 425.0748663101604,
+          "median_hold_hours": 480.0,
+          "net_bps": 27.488073437668344,
+          "net_bps_by_reason": {
+            "end of test": 4.037523272610084,
+            "stop": -40.82204234412635,
+            "time_stop": 64.27259250918453
+          },
+          "net_cost_identity_residual_bps": 1.7763568394002505e-14,
+          "share_boundary_mark": 0.049910873440285206,
+          "share_stopped_out": 0.19964349376114082,
+          "share_target": 0.0,
+          "share_time_stop": 0.750445632798574,
+          "t_stat": 3.706615719789431,
+          "t_stat_net": 3.6829481836939366,
+          "trades": 561,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "no_atr_stop": {
+          "components": {
+            "atr_stop": false,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 30,
+            "time_stop": 531
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.053475935828877004,
+            "time_stop": 0.946524064171123
+          },
+          "gross_bps": 26.303741695997953,
+          "gross_bps_by_reason": {
+            "end of test": 3.390170665970688,
+            "time_stop": 22.913571030027263
+          },
+          "label": "time stop only; the ATR stop is not armed",
+          "mean_hold_hours": 472.75579322638146,
+          "median_hold_hours": 484.0,
+          "net_bps": 26.125741695997988,
+          "net_bps_by_reason": {
+            "end of test": 3.3803461710496867,
+            "time_stop": 22.745395524948297
+          },
+          "net_cost_identity_residual_bps": 3.552713678800501e-14,
+          "share_boundary_mark": 0.053475935828877004,
+          "share_stopped_out": 0.0,
+          "share_target": 0.0,
+          "share_time_stop": 0.946524064171123,
+          "t_stat": 3.2702256232266493,
+          "t_stat_net": 3.248216842587002,
+          "trades": 561,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "no_target": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 112,
+            "time_stop": 421
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.049910873440285206,
+            "stop": 0.19964349376114082,
+            "time_stop": 0.750445632798574
+          },
+          "gross_bps": 27.666073437668327,
+          "gross_bps_by_reason": {
+            "end of test": 4.04670655078851,
+            "stop": -40.780199710818756,
+            "time_stop": 64.39956659769858
+          },
+          "label": "full with the target removed -- identical to (a): the engine never reads tp",
+          "mean_hold_hours": 425.0748663101604,
+          "median_hold_hours": 480.0,
+          "net_bps": 27.488073437668344,
+          "net_bps_by_reason": {
+            "end of test": 4.037523272610084,
+            "stop": -40.82204234412635,
+            "time_stop": 64.27259250918453
+          },
+          "net_cost_identity_residual_bps": 1.7763568394002505e-14,
+          "share_boundary_mark": 0.049910873440285206,
+          "share_stopped_out": 0.19964349376114082,
+          "share_target": 0.0,
+          "share_time_stop": 0.750445632798574,
+          "t_stat": 3.706615719789431,
+          "t_stat_net": 3.6829481836939366,
+          "trades": 561,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "no_time_stop": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 235,
+            "stop": 326
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.41889483065953653,
+            "stop": 0.5811051693404634
+          },
+          "gross_bps": 64.06079663737984,
+          "gross_bps_by_reason": {
+            "end of test": 182.80417314999397,
+            "stop": -118.74337651261425
+          },
+          "label": "ATR stop only; the time stop is not armed (hold runs to the year boundary)",
+          "mean_hold_hours": 2265.5204991087344,
+          "median_hold_hours": 1259.0,
+          "net_bps": 63.88279663737981,
+          "net_bps_by_reason": {
+            "end of test": 182.73486678111908,
+            "stop": -118.85207014373945
+          },
+          "net_cost_identity_residual_bps": 2.842170943040401e-14,
+          "share_boundary_mark": 0.41889483065953653,
+          "share_stopped_out": 0.5811051693404634,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 3.38292476495696,
+          "t_stat_net": 3.3735820561759673,
+          "trades": 561,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "only_atr_stop": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 235,
+            "stop": 326
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.41889483065953653,
+            "stop": 0.5811051693404634
+          },
+          "gross_bps": 64.06079663737984,
+          "gross_bps_by_reason": {
+            "end of test": 182.80417314999397,
+            "stop": -118.74337651261425
+          },
+          "label": "ATR stop only (identical configuration to no_time_stop)",
+          "mean_hold_hours": 2265.5204991087344,
+          "median_hold_hours": 1259.0,
+          "net_bps": 63.88279663737981,
+          "net_bps_by_reason": {
+            "end of test": 182.73486678111908,
+            "stop": -118.85207014373945
+          },
+          "net_cost_identity_residual_bps": 2.842170943040401e-14,
+          "share_boundary_mark": 0.41889483065953653,
+          "share_stopped_out": 0.5811051693404634,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 3.38292476495696,
+          "t_stat_net": 3.3735820561759673,
+          "trades": 561,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "only_target": {
+          "components": {
+            "atr_stop": false,
+            "target": true,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 198,
+            "target": 363
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.35294117647058826,
+            "target": 0.6470588235294118
+          },
+          "gross_bps": -14.780983058444242,
+          "gross_bps_by_reason": {
+            "end of test": -145.56725567450547,
+            "target": 130.78627261606115
+          },
+          "label": "CONSTRUCTED overlay: entry +/- atr_mult*ATR target, no stop, no time stop",
+          "mean_hold_hours": 1979.9144385026739,
+          "median_hold_hours": 1041.0,
+          "net_bps": -14.958983058444257,
+          "net_bps_by_reason": {
+            "end of test": -145.62451389679617,
+            "target": 130.66553083835197
+          },
+          "net_cost_identity_residual_bps": 1.4210854715202004e-14,
+          "share_boundary_mark": 0.35294117647058826,
+          "share_stopped_out": 0.0,
+          "share_target": 0.6470588235294118,
+          "share_time_stop": 0.0,
+          "t_stat": -0.8451512642629949,
+          "t_stat_net": -0.8553248494342965,
+          "trades": 561,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "only_time_stop": {
+          "components": {
+            "atr_stop": false,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 30,
+            "time_stop": 531
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.053475935828877004,
+            "time_stop": 0.946524064171123
+          },
+          "gross_bps": 26.303741695997953,
+          "gross_bps_by_reason": {
+            "end of test": 3.390170665970688,
+            "time_stop": 22.913571030027263
+          },
+          "label": "time stop only (identical configuration to no_atr_stop)",
+          "mean_hold_hours": 472.75579322638146,
+          "median_hold_hours": 484.0,
+          "net_bps": 26.125741695997988,
+          "net_bps_by_reason": {
+            "end of test": 3.3803461710496867,
+            "time_stop": 22.745395524948297
+          },
+          "net_cost_identity_residual_bps": 3.552713678800501e-14,
+          "share_boundary_mark": 0.053475935828877004,
+          "share_stopped_out": 0.0,
+          "share_target": 0.0,
+          "share_time_stop": 0.946524064171123,
+          "t_stat": 3.2702256232266493,
+          "t_stat_net": 3.248216842587002,
+          "trades": 561,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        }
+      }
+    },
+    "GBPUSD": {
+      "bars_h1": 170265,
+      "cell": {
+        "atr_mult": 15.0,
+        "hold_bars": 480,
+        "open_hour": 8
+      },
+      "engine_resimulated": {
+        "full": {
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 107,
+            "time_stop": 408
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.05156537753222836,
+            "stop": 0.19705340699815838,
+            "time_stop": 0.7513812154696132
+          },
+          "gross_bps": 14.279216003824192,
+          "gross_bps_by_reason": {
+            "end of test": 1.1011044498973528,
+            "stop": -41.3567080045009,
+            "time_stop": 54.53481955842776
+          },
+          "mean_hold_hours": 434.7955801104972,
+          "median_hold_hours": 480.0,
+          "net_bps": 14.101216003824188,
+          "net_bps_by_reason": {
+            "end of test": 1.0920431274523694,
+            "stop": -41.397398945314784,
+            "time_stop": 54.40657182168658
+          },
+          "net_cost_identity_residual_bps": 3.552713678800501e-15,
+          "share_boundary_mark": 0.05156537753222836,
+          "share_stopped_out": 0.19705340699815838,
+          "share_target": 0.0,
+          "share_time_stop": 0.7513812154696132,
+          "t_stat": 1.8326588473119327,
+          "t_stat_net": 1.8098640250109952,
+          "trades": 543
+        },
+        "time_stop_off": {
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 69
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.28865979381443296,
+            "stop": 0.711340206185567
+          },
+          "gross_bps": -39.334593974291856,
+          "gross_bps_by_reason": {
+            "end of test": 114.19466634868417,
+            "stop": -153.529260322976
+          },
+          "mean_hold_hours": 2486.814432989691,
+          "median_hold_hours": 1093.0,
+          "net_bps": -39.51259397429182,
+          "net_bps_by_reason": {
+            "end of test": 114.15387640785329,
+            "stop": -153.6664703821451
+          },
+          "net_cost_identity_residual_bps": 3.552713678800501e-14,
+          "share_boundary_mark": 0.28865979381443296,
+          "share_stopped_out": 0.711340206185567,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": -1.077646455576598,
+          "t_stat_net": -1.0825055416309752,
+          "trades": 97
+        }
+      },
+      "entries_frozen": 543,
+      "status": "MEASURED",
+      "variants": {
+        "entry_only": {
+          "components": {
+            "atr_stop": false,
+            "target": false,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 543
+          },
+          "exit_share_by_reason": {
+            "end of test": 1.0
+          },
+          "gross_bps": -21.190830043339048,
+          "gross_bps_by_reason": {
+            "end of test": -21.190830043339048
+          },
+          "label": "no exit at all -- every position runs to the year boundary (the entry alone)",
+          "mean_hold_hours": 4482.965009208103,
+          "median_hold_hours": 4509.0,
+          "net_bps": -21.36883004333906,
+          "net_bps_by_reason": {
+            "end of test": -21.36883004333906
+          },
+          "net_cost_identity_residual_bps": 1.0658141036401503e-14,
+          "share_boundary_mark": 1.0,
+          "share_stopped_out": 0.0,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": -0.701293153980857,
+          "t_stat_net": -0.7071786176813248,
+          "trades": 543,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "full": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 107,
+            "time_stop": 408
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.05156537753222836,
+            "stop": 0.19705340699815838,
+            "time_stop": 0.7513812154696132
+          },
+          "gross_bps": 14.279216003824192,
+          "gross_bps_by_reason": {
+            "end of test": 1.1011044498973528,
+            "stop": -41.3567080045009,
+            "time_stop": 54.53481955842776
+          },
+          "label": "the shipped exit: ATR stop + 480h time stop (no target exists in the engine)",
+          "mean_hold_hours": 434.7955801104972,
+          "median_hold_hours": 480.0,
+          "net_bps": 14.101216003824188,
+          "net_bps_by_reason": {
+            "end of test": 1.0920431274523694,
+            "stop": -41.397398945314784,
+            "time_stop": 54.40657182168658
+          },
+          "net_cost_identity_residual_bps": 3.552713678800501e-15,
+          "share_boundary_mark": 0.05156537753222836,
+          "share_stopped_out": 0.19705340699815838,
+          "share_target": 0.0,
+          "share_time_stop": 0.7513812154696132,
+          "t_stat": 1.8326588473119327,
+          "t_stat_net": 1.8098640250109952,
+          "trades": 543,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "no_atr_stop": {
+          "components": {
+            "atr_stop": false,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 31,
+            "time_stop": 512
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.0570902394106814,
+            "time_stop": 0.9429097605893186
+          },
+          "gross_bps": 10.358059598158496,
+          "gross_bps_by_reason": {
+            "end of test": 0.22045496830641195,
+            "time_stop": 10.137604629852087
+          },
+          "label": "time stop only; the ATR stop is not armed",
+          "mean_hold_hours": 477.3756906077348,
+          "median_hold_hours": 484.0,
+          "net_bps": 10.180059598158497,
+          "net_bps_by_reason": {
+            "end of test": 0.2098429686573795,
+            "time_stop": 9.970216629501113
+          },
+          "net_cost_identity_residual_bps": 1.7763568394002505e-15,
+          "share_boundary_mark": 0.0570902394106814,
+          "share_stopped_out": 0.0,
+          "share_target": 0.0,
+          "share_time_stop": 0.9429097605893186,
+          "t_stat": 1.2095341691534582,
+          "t_stat_net": 1.1887558073941058,
+          "trades": 543,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "no_target": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 107,
+            "time_stop": 408
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.05156537753222836,
+            "stop": 0.19705340699815838,
+            "time_stop": 0.7513812154696132
+          },
+          "gross_bps": 14.279216003824192,
+          "gross_bps_by_reason": {
+            "end of test": 1.1011044498973528,
+            "stop": -41.3567080045009,
+            "time_stop": 54.53481955842776
+          },
+          "label": "full with the target removed -- identical to (a): the engine never reads tp",
+          "mean_hold_hours": 434.7955801104972,
+          "median_hold_hours": 480.0,
+          "net_bps": 14.101216003824188,
+          "net_bps_by_reason": {
+            "end of test": 1.0920431274523694,
+            "stop": -41.397398945314784,
+            "time_stop": 54.40657182168658
+          },
+          "net_cost_identity_residual_bps": 3.552713678800501e-15,
+          "share_boundary_mark": 0.05156537753222836,
+          "share_stopped_out": 0.19705340699815838,
+          "share_target": 0.0,
+          "share_time_stop": 0.7513812154696132,
+          "t_stat": 1.8326588473119327,
+          "t_stat_net": 1.8098640250109952,
+          "trades": 543,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "no_time_stop": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 218,
+            "stop": 325
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.4014732965009208,
+            "stop": 0.5985267034990792
+          },
+          "gross_bps": 15.79106103794273,
+          "gross_bps_by_reason": {
+            "end of test": 141.92337498401363,
+            "stop": -126.13231394607091
+          },
+          "label": "ATR stop only; the time stop is not armed (hold runs to the year boundary)",
+          "mean_hold_hours": 2198.6795580110497,
+          "median_hold_hours": 1256.0,
+          "net_bps": 15.61306103794275,
+          "net_bps_by_reason": {
+            "end of test": 141.8586212965941,
+            "stop": -126.24556025865144
+          },
+          "net_cost_identity_residual_bps": 1.9539925233402755e-14,
+          "share_boundary_mark": 0.4014732965009208,
+          "share_stopped_out": 0.5985267034990792,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 0.8906511349289636,
+          "t_stat_net": 0.8806103454496922,
+          "trades": 543,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "only_atr_stop": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 218,
+            "stop": 325
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.4014732965009208,
+            "stop": 0.5985267034990792
+          },
+          "gross_bps": 15.79106103794273,
+          "gross_bps_by_reason": {
+            "end of test": 141.92337498401363,
+            "stop": -126.13231394607091
+          },
+          "label": "ATR stop only (identical configuration to no_time_stop)",
+          "mean_hold_hours": 2198.6795580110497,
+          "median_hold_hours": 1256.0,
+          "net_bps": 15.61306103794275,
+          "net_bps_by_reason": {
+            "end of test": 141.8586212965941,
+            "stop": -126.24556025865144
+          },
+          "net_cost_identity_residual_bps": 1.9539925233402755e-14,
+          "share_boundary_mark": 0.4014732965009208,
+          "share_stopped_out": 0.5985267034990792,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 0.8906511349289636,
+          "t_stat_net": 0.8806103454496922,
+          "trades": 543,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "only_target": {
+          "components": {
+            "atr_stop": false,
+            "target": true,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 204,
+            "target": 339
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.3756906077348066,
+            "target": 0.6243093922651933
+          },
+          "gross_bps": -14.745252576827065,
+          "gross_bps_by_reason": {
+            "end of test": -146.95858705902464,
+            "target": 132.21333448219755
+          },
+          "label": "CONSTRUCTED overlay: entry +/- atr_mult*ATR target, no stop, no time stop",
+          "mean_hold_hours": 2086.1767955801106,
+          "median_hold_hours": 1110.0,
+          "net_bps": -14.923252576827075,
+          "net_bps_by_reason": {
+            "end of test": -147.0203917402204,
+            "target": 132.09713916339342
+          },
+          "net_cost_identity_residual_bps": 8.881784197001252e-15,
+          "share_boundary_mark": 0.3756906077348066,
+          "share_stopped_out": 0.0,
+          "share_target": 0.6243093922651933,
+          "share_time_stop": 0.0,
+          "t_stat": -0.7291196099791342,
+          "t_stat_net": -0.7379197871388952,
+          "trades": 543,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "only_time_stop": {
+          "components": {
+            "atr_stop": false,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 31,
+            "time_stop": 512
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.0570902394106814,
+            "time_stop": 0.9429097605893186
+          },
+          "gross_bps": 10.358059598158496,
+          "gross_bps_by_reason": {
+            "end of test": 0.22045496830641195,
+            "time_stop": 10.137604629852087
+          },
+          "label": "time stop only (identical configuration to no_atr_stop)",
+          "mean_hold_hours": 477.3756906077348,
+          "median_hold_hours": 484.0,
+          "net_bps": 10.180059598158497,
+          "net_bps_by_reason": {
+            "end of test": 0.2098429686573795,
+            "time_stop": 9.970216629501113
+          },
+          "net_cost_identity_residual_bps": 1.7763568394002505e-15,
+          "share_boundary_mark": 0.0570902394106814,
+          "share_stopped_out": 0.0,
+          "share_target": 0.0,
+          "share_time_stop": 0.9429097605893186,
+          "t_stat": 1.2095341691534582,
+          "t_stat_net": 1.1887558073941058,
+          "trades": 543,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        }
+      }
+    },
+    "USDCHF": {
+      "bars_h1": 173435,
+      "cell": {
+        "atr_mult": 2.0,
+        "hold_bars": 480,
+        "open_hour": 8
+      },
+      "engine_resimulated": {
+        "full": {
+          "exit_counts_by_reason": {
+            "end of test": 27,
+            "stop": 1428,
+            "time_stop": 276
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.01559792027729636,
+            "stop": 0.8249566724436742,
+            "time_stop": 0.15944540727902945
+          },
+          "gross_bps": 11.476450009892865,
+          "gross_bps_by_reason": {
+            "end of test": 2.4159404823070223,
+            "stop": -29.40956375195504,
+            "time_stop": 38.47007327954088
+          },
+          "mean_hold_hours": 130.19872905834777,
+          "median_hold_hours": 28.0,
+          "net_bps": 11.298450009892862,
+          "net_bps_by_reason": {
+            "end of test": 2.4131538184555725,
+            "stop": -29.55566957976988,
+            "time_stop": 38.440965771207146
+          },
+          "net_cost_identity_residual_bps": 1.7763568394002505e-15,
+          "share_boundary_mark": 0.01559792027729636,
+          "share_stopped_out": 0.8249566724436742,
+          "share_target": 0.0,
+          "share_time_stop": 0.15944540727902945,
+          "t_stat": 3.7187349434456745,
+          "t_stat_net": 3.6611320486587267,
+          "trades": 1731
+        },
+        "time_stop_off": {
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 391
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.06682577565632458,
+            "stop": 0.9331742243436754
+          },
+          "gross_bps": 13.837996029059685,
+          "gross_bps_by_reason": {
+            "end of test": 47.78302957639982,
+            "stop": -33.9450335473401
+          },
+          "mean_hold_hours": 566.799522673031,
+          "median_hold_hours": 26.0,
+          "net_bps": 13.659996029059716,
+          "net_bps_by_reason": {
+            "end of test": 47.770335573931206,
+            "stop": -34.11033954487151
+          },
+          "net_cost_identity_residual_bps": 3.197442310920451e-14,
+          "share_boundary_mark": 0.06682577565632458,
+          "share_stopped_out": 0.9331742243436754,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 1.122372891333126,
+          "t_stat_net": 1.107955023016793,
+          "trades": 419
+        }
+      },
+      "entries_frozen": 1731,
+      "status": "MEASURED",
+      "variants": {
+        "entry_only": {
+          "components": {
+            "atr_stop": false,
+            "target": false,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 1731
+          },
+          "exit_share_by_reason": {
+            "end of test": 1.0
+          },
+          "gross_bps": 5.4400432459674,
+          "gross_bps_by_reason": {
+            "end of test": 5.4400432459674
+          },
+          "label": "no exit at all -- every position runs to the year boundary (the entry alone)",
+          "mean_hold_hours": 4483.44020797227,
+          "median_hold_hours": 4609.0,
+          "net_bps": 5.262043245967393,
+          "net_bps_by_reason": {
+            "end of test": 5.262043245967393
+          },
+          "net_cost_identity_residual_bps": 7.105427357601002e-15,
+          "share_boundary_mark": 1.0,
+          "share_stopped_out": 0.0,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 0.32823953653027466,
+          "t_stat_net": 0.31749954839877725,
+          "trades": 1731,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "full": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 27,
+            "stop": 1428,
+            "time_stop": 276
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.01559792027729636,
+            "stop": 0.8249566724436742,
+            "time_stop": 0.15944540727902945
+          },
+          "gross_bps": 11.476450009892865,
+          "gross_bps_by_reason": {
+            "end of test": 2.4159404823070223,
+            "stop": -29.40956375195504,
+            "time_stop": 38.47007327954088
+          },
+          "label": "the shipped exit: ATR stop + 480h time stop (no target exists in the engine)",
+          "mean_hold_hours": 130.19872905834777,
+          "median_hold_hours": 28.0,
+          "net_bps": 11.298450009892862,
+          "net_bps_by_reason": {
+            "end of test": 2.4131538184555725,
+            "stop": -29.55566957976988,
+            "time_stop": 38.440965771207146
+          },
+          "net_cost_identity_residual_bps": 1.7763568394002505e-15,
+          "share_boundary_mark": 0.01559792027729636,
+          "share_stopped_out": 0.8249566724436742,
+          "share_target": 0.0,
+          "share_time_stop": 0.15944540727902945,
+          "t_stat": 3.7187349434456745,
+          "t_stat_net": 3.6611320486587267,
+          "trades": 1731,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "no_atr_stop": {
+          "components": {
+            "atr_stop": false,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 94,
+            "time_stop": 1637
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.05430387059503177,
+            "time_stop": 0.9456961294049683
+          },
+          "gross_bps": 11.669140339072959,
+          "gross_bps_by_reason": {
+            "end of test": 0.9067207694805337,
+            "time_stop": 10.762419569592426
+          },
+          "label": "time stop only; the ATR stop is not armed",
+          "mean_hold_hours": 467.33275563258235,
+          "median_hold_hours": 480.0,
+          "net_bps": 11.491140339072961,
+          "net_bps_by_reason": {
+            "end of test": 0.8973779083856038,
+            "time_stop": 10.593762430687349
+          },
+          "net_cost_identity_residual_bps": 3.552713678800501e-15,
+          "share_boundary_mark": 0.05430387059503177,
+          "share_stopped_out": 0.0,
+          "share_target": 0.0,
+          "share_time_stop": 0.9456961294049683,
+          "t_stat": 2.116357116234421,
+          "t_stat_net": 2.084102572652737,
+          "trades": 1731,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "no_target": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 27,
+            "stop": 1428,
+            "time_stop": 276
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.01559792027729636,
+            "stop": 0.8249566724436742,
+            "time_stop": 0.15944540727902945
+          },
+          "gross_bps": 11.476450009892865,
+          "gross_bps_by_reason": {
+            "end of test": 2.4159404823070223,
+            "stop": -29.40956375195504,
+            "time_stop": 38.47007327954088
+          },
+          "label": "full with the target removed -- identical to (a): the engine never reads tp",
+          "mean_hold_hours": 130.19872905834777,
+          "median_hold_hours": 28.0,
+          "net_bps": 11.298450009892862,
+          "net_bps_by_reason": {
+            "end of test": 2.4131538184555725,
+            "stop": -29.55566957976988,
+            "time_stop": 38.440965771207146
+          },
+          "net_cost_identity_residual_bps": 1.7763568394002505e-15,
+          "share_boundary_mark": 0.01559792027729636,
+          "share_stopped_out": 0.8249566724436742,
+          "share_target": 0.0,
+          "share_time_stop": 0.15944540727902945,
+          "t_stat": 3.7187349434456745,
+          "t_stat_net": 3.6611320486587267,
+          "trades": 1731,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "no_time_stop": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 131,
+            "stop": 1600
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.07567879838243789,
+            "stop": 0.9243212016175621
+          },
+          "gross_bps": 11.795782052866166,
+          "gross_bps_by_reason": {
+            "end of test": 45.22858471726649,
+            "stop": -33.43280266440033
+          },
+          "label": "ATR stop only; the time stop is not armed (hold runs to the year boundary)",
+          "mean_hold_hours": 453.0034662045061,
+          "median_hold_hours": 28.0,
+          "net_bps": 11.617782052866158,
+          "net_bps_by_reason": {
+            "end of test": 45.214630638714524,
+            "stop": -33.59684858584837
+          },
+          "net_cost_identity_residual_bps": 7.105427357601002e-15,
+          "share_boundary_mark": 0.07567879838243789,
+          "share_stopped_out": 0.9243212016175621,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 2.1241165532008717,
+          "t_stat_net": 2.0920891818974376,
+          "trades": 1731,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "only_atr_stop": {
+          "components": {
+            "atr_stop": true,
+            "target": false,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 131,
+            "stop": 1600
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.07567879838243789,
+            "stop": 0.9243212016175621
+          },
+          "gross_bps": 11.795782052866166,
+          "gross_bps_by_reason": {
+            "end of test": 45.22858471726649,
+            "stop": -33.43280266440033
+          },
+          "label": "ATR stop only (identical configuration to no_time_stop)",
+          "mean_hold_hours": 453.0034662045061,
+          "median_hold_hours": 28.0,
+          "net_bps": 11.617782052866158,
+          "net_bps_by_reason": {
+            "end of test": 45.214630638714524,
+            "stop": -33.59684858584837
+          },
+          "net_cost_identity_residual_bps": 7.105427357601002e-15,
+          "share_boundary_mark": 0.07567879838243789,
+          "share_stopped_out": 0.9243212016175621,
+          "share_target": 0.0,
+          "share_time_stop": 0.0,
+          "t_stat": 2.1241165532008717,
+          "t_stat_net": 2.0920891818974376,
+          "trades": 1731,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "only_target": {
+          "components": {
+            "atr_stop": false,
+            "target": true,
+            "time_stop": false
+          },
+          "exit_counts_by_reason": {
+            "end of test": 103,
+            "target": 1628
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.05950317735413056,
+            "target": 0.9404968226458694
+          },
+          "gross_bps": 2.1969133222849813,
+          "gross_bps_by_reason": {
+            "end of test": -32.46861723054985,
+            "target": 34.665530552834866
+          },
+          "label": "CONSTRUCTED overlay: entry +/- atr_mult*ATR target, no stop, no time stop",
+          "mean_hold_hours": 329.82322357019063,
+          "median_hold_hours": 13.0,
+          "net_bps": 2.018913322284985,
+          "net_bps_by_reason": {
+            "end of test": -32.47910728366805,
+            "target": 34.4980206059529
+          },
+          "net_cost_identity_residual_bps": 3.552713678800501e-15,
+          "share_boundary_mark": 0.05950317735413056,
+          "share_stopped_out": 0.0,
+          "share_target": 0.9404968226458694,
+          "share_time_stop": 0.0,
+          "t_stat": 0.49453200303727546,
+          "t_stat_net": 0.45446632687993627,
+          "trades": 1731,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        },
+        "only_time_stop": {
+          "components": {
+            "atr_stop": false,
+            "target": false,
+            "time_stop": true
+          },
+          "exit_counts_by_reason": {
+            "end of test": 94,
+            "time_stop": 1637
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.05430387059503177,
+            "time_stop": 0.9456961294049683
+          },
+          "gross_bps": 11.669140339072959,
+          "gross_bps_by_reason": {
+            "end of test": 0.9067207694805337,
+            "time_stop": 10.762419569592426
+          },
+          "label": "time stop only (identical configuration to no_atr_stop)",
+          "mean_hold_hours": 467.33275563258235,
+          "median_hold_hours": 480.0,
+          "net_bps": 11.491140339072961,
+          "net_bps_by_reason": {
+            "end of test": 0.8973779083856038,
+            "time_stop": 10.593762430687349
+          },
+          "net_cost_identity_residual_bps": 3.552713678800501e-15,
+          "share_boundary_mark": 0.05430387059503177,
+          "share_stopped_out": 0.0,
+          "share_target": 0.0,
+          "share_time_stop": 0.9456961294049683,
+          "t_stat": 2.116357116234421,
+          "t_stat_net": 2.084102572652737,
+          "trades": 1731,
+          "unresolved": {
+            "entry_bar_missing": 0,
+            "no_bar_to_exit_on": 0
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "entry_only": {
+      "delta_vs_full_net_bps": -8.593746770163493,
+      "exit_counts_by_reason": {
+        "end of test": 2835
+      },
+      "exit_share_by_reason": {
+        "end of test": 1.0
+      },
+      "gross_bps": 4.9588016922809,
+      "gross_bps_by_reason": {
+        "end of test": 4.9588016922809
+      },
+      "label": "no exit at all -- every position runs to the year boundary (the entry alone)",
+      "mean_hold_hours": 4476.07266313933,
+      "median_hold_hours": 4563.0,
+      "net_bps": 4.7808016922808925,
+      "net_bps_by_reason": {
+        "end of test": 4.7808016922808925
+      },
+      "net_cost_identity_residual_bps": 7.993605777301127e-15,
+      "removed_components": [
+        "atr_stop",
+        "time_stop",
+        "target"
+      ],
+      "share_boundary_mark": 1.0,
+      "share_stopped_out": 0.0,
+      "share_target": 0.0,
+      "share_time_stop": 0.0,
+      "t_stat": 0.3586069666442463,
+      "t_stat_net": 0.34573464105392354,
+      "trades": 2835
+    },
+    "full": {
+      "delta_vs_full_net_bps": 0.0,
+      "exit_counts_by_reason": {
+        "end of test": 83,
+        "stop": 1647,
+        "time_stop": 1105
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.02927689594356261,
+        "stop": 0.580952380952381,
+        "time_stop": 0.3897707231040564
+      },
+      "gross_bps": 13.552548462444358,
+      "gross_bps_by_reason": {
+        "end of test": 2.4640424693346956,
+        "stop": -31.873716493941973,
+        "time_stop": 42.96222248705161
+      },
+      "label": "the shipped exit: ATR stop + 480h time stop (no target exists in the engine)",
+      "mean_hold_hours": 246.8906525573192,
+      "median_hold_hours": 212.0,
+      "net_bps": 13.374548462444386,
+      "net_bps_by_reason": {
+        "end of test": 2.459914574953364,
+        "stop": -31.99764408254077,
+        "time_stop": 42.91227797003173
+      },
+      "net_cost_identity_residual_bps": 2.842170943040401e-14,
+      "removed_components": [
+        "target"
+      ],
+      "share_boundary_mark": 0.02927689594356261,
+      "share_stopped_out": 0.580952380952381,
+      "share_target": 0.0,
+      "share_time_stop": 0.3897707231040564,
+      "t_stat": 5.04354072299065,
+      "t_stat_net": 4.977442415778578,
+      "trades": 2835
+    },
+    "no_atr_stop": {
+      "delta_vs_full_net_bps": -0.39432757186715683,
+      "exit_counts_by_reason": {
+        "end of test": 155,
+        "time_stop": 2680
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.054673721340388004,
+        "time_stop": 0.9453262786596119
+      },
+      "gross_bps": 13.158220890577196,
+      "gross_bps_by_reason": {
+        "end of test": 1.112656345479371,
+        "time_stop": 12.045564545097832
+      },
+      "label": "time stop only; the ATR stop is not armed",
+      "mean_hold_hours": 470.3294532627866,
+      "median_hold_hours": 480.0,
+      "net_bps": 12.980220890577229,
+      "net_bps_by_reason": {
+        "end of test": 1.1031321761230912,
+        "time_stop": 11.877088714454143
+      },
+      "net_cost_identity_residual_bps": 3.375077994860476e-14,
+      "removed_components": [
+        "atr_stop",
+        "target"
+      ],
+      "share_boundary_mark": 0.054673721340388004,
+      "share_stopped_out": 0.0,
+      "share_target": 0.0,
+      "share_time_stop": 0.9453262786596119,
+      "t_stat": 2.9107919698599067,
+      "t_stat_net": 2.8714642783976236,
+      "trades": 2835
+    },
+    "no_target": {
+      "delta_vs_full_net_bps": 0.0,
+      "exit_counts_by_reason": {
+        "end of test": 83,
+        "stop": 1647,
+        "time_stop": 1105
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.02927689594356261,
+        "stop": 0.580952380952381,
+        "time_stop": 0.3897707231040564
+      },
+      "gross_bps": 13.552548462444358,
+      "gross_bps_by_reason": {
+        "end of test": 2.4640424693346956,
+        "stop": -31.873716493941973,
+        "time_stop": 42.96222248705161
+      },
+      "label": "full with the target removed -- identical to (a): the engine never reads tp",
+      "mean_hold_hours": 246.8906525573192,
+      "median_hold_hours": 212.0,
+      "net_bps": 13.374548462444386,
+      "net_bps_by_reason": {
+        "end of test": 2.459914574953364,
+        "stop": -31.99764408254077,
+        "time_stop": 42.91227797003173
+      },
+      "net_cost_identity_residual_bps": 2.842170943040401e-14,
+      "removed_components": [
+        "target"
+      ],
+      "share_boundary_mark": 0.02927689594356261,
+      "share_stopped_out": 0.580952380952381,
+      "share_target": 0.0,
+      "share_time_stop": 0.3897707231040564,
+      "t_stat": 5.04354072299065,
+      "t_stat_net": 4.977442415778578,
+      "trades": 2835
+    },
+    "no_time_stop": {
+      "delta_vs_full_net_bps": 4.436087583934897,
+      "exit_counts_by_reason": {
+        "end of test": 584,
+        "stop": 2251
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.20599647266313934,
+        "stop": 0.7940035273368606
+      },
+      "gross_bps": 17.988636046379316,
+      "gross_bps_by_reason": {
+        "end of test": 70.21812116830611,
+        "stop": -52.22948512192692
+      },
+      "label": "ATR stop only; the time stop is not armed (hold runs to the year boundary)",
+      "mean_hold_hours": 1146.0278659611993,
+      "median_hold_hours": 212.0,
+      "net_bps": 17.810636046379283,
+      "net_bps_by_reason": {
+        "end of test": 70.19291351648081,
+        "stop": -52.38227747010146
+      },
+      "net_cost_identity_residual_bps": 3.197442310920451e-14,
+      "removed_components": [
+        "time_stop",
+        "target"
+      ],
+      "share_boundary_mark": 0.20599647266313934,
+      "share_stopped_out": 0.7940035273368606,
+      "share_target": 0.0,
+      "share_time_stop": 0.0,
+      "t_stat": 3.4761397994886862,
+      "t_stat_net": 3.4417728229708215,
+      "trades": 2835
+    },
+    "only_atr_stop": {
+      "delta_vs_full_net_bps": 4.436087583934897,
+      "exit_counts_by_reason": {
+        "end of test": 584,
+        "stop": 2251
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.20599647266313934,
+        "stop": 0.7940035273368606
+      },
+      "gross_bps": 17.988636046379316,
+      "gross_bps_by_reason": {
+        "end of test": 70.21812116830611,
+        "stop": -52.22948512192692
+      },
+      "label": "ATR stop only (identical configuration to no_time_stop)",
+      "mean_hold_hours": 1146.0278659611993,
+      "median_hold_hours": 212.0,
+      "net_bps": 17.810636046379283,
+      "net_bps_by_reason": {
+        "end of test": 70.19291351648081,
+        "stop": -52.38227747010146
+      },
+      "net_cost_identity_residual_bps": 3.197442310920451e-14,
+      "removed_components": [
+        "time_stop",
+        "target"
+      ],
+      "share_boundary_mark": 0.20599647266313934,
+      "share_stopped_out": 0.7940035273368606,
+      "share_target": 0.0,
+      "share_time_stop": 0.0,
+      "t_stat": 3.4761397994886862,
+      "t_stat_net": 3.4417728229708215,
+      "trades": 2835
+    },
+    "only_target": {
+      "delta_vs_full_net_bps": -14.944561666628315,
+      "exit_counts_by_reason": {
+        "end of test": 505,
+        "target": 2330
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.1781305114638448,
+        "target": 0.8218694885361552
+      },
+      "gross_bps": -1.392013204183941,
+      "gross_bps_by_reason": {
+        "end of test": -56.540599291848864,
+        "target": 55.14858608766477
+      },
+      "label": "CONSTRUCTED overlay: entry +/- atr_mult*ATR target, no stop, no time stop",
+      "mean_hold_hours": 992.7513227513227,
+      "median_hold_hours": 108.0,
+      "net_bps": -1.5700132041839294,
+      "net_bps_by_reason": {
+        "end of test": -56.56144386916111,
+        "target": 54.99143066497712
+      },
+      "net_cost_identity_residual_bps": 1.1546319456101628e-14,
+      "removed_components": [
+        "atr_stop",
+        "time_stop"
+      ],
+      "share_boundary_mark": 0.1781305114638448,
+      "share_stopped_out": 0.0,
+      "share_target": 0.8218694885361552,
+      "share_time_stop": 0.0,
+      "t_stat": -0.3099242855410965,
+      "t_stat_net": -0.34955790685613053,
+      "trades": 2835
+    },
+    "only_time_stop": {
+      "delta_vs_full_net_bps": -0.39432757186715683,
+      "exit_counts_by_reason": {
+        "end of test": 155,
+        "time_stop": 2680
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.054673721340388004,
+        "time_stop": 0.9453262786596119
+      },
+      "gross_bps": 13.158220890577196,
+      "gross_bps_by_reason": {
+        "end of test": 1.112656345479371,
+        "time_stop": 12.045564545097832
+      },
+      "label": "time stop only (identical configuration to no_atr_stop)",
+      "mean_hold_hours": 470.3294532627866,
+      "median_hold_hours": 480.0,
+      "net_bps": 12.980220890577229,
+      "net_bps_by_reason": {
+        "end of test": 1.1031321761230912,
+        "time_stop": 11.877088714454143
+      },
+      "net_cost_identity_residual_bps": 3.375077994860476e-14,
+      "removed_components": [
+        "atr_stop",
+        "target"
+      ],
+      "share_boundary_mark": 0.054673721340388004,
+      "share_stopped_out": 0.0,
+      "share_target": 0.0,
+      "share_time_stop": 0.9453262786596119,
+      "t_stat": 2.9107919698599067,
+      "t_stat_net": 2.8714642783976236,
+      "trades": 2835
+    }
+  },
+  "question": "of the entry, the ATR stop, the mirrored target and the time stop, which one produces the edge? one component at a time, on an identical entry set",
+  "removal_contribution_bps": {
+    "atr_stop": 0.39432757186715683,
+    "target": 0.0,
+    "time_stop": -4.436087583934897
+  },
+  "replay_identity_gate": {
+    "all_replay": true,
+    "checks": {
+      "EURUSD": {
+        "exit_mismatches": 0,
+        "ok": true,
+        "trades_baseline": 561,
+        "trades_replayed": 561,
+        "unresolved": {
+          "entry_bar_missing": 0,
+          "no_bar_to_exit_on": 0
+        }
+      },
+      "GBPUSD": {
+        "exit_mismatches": 0,
+        "ok": true,
+        "trades_baseline": 543,
+        "trades_replayed": 543,
+        "unresolved": {
+          "entry_bar_missing": 0,
+          "no_bar_to_exit_on": 0
+        }
+      },
+      "USDCHF": {
+        "exit_mismatches": 0,
+        "ok": true,
+        "trades_baseline": 1731,
+        "trades_replayed": 1731,
+        "unresolved": {
+          "entry_bar_missing": 0,
+          "no_bar_to_exit_on": 0
+        }
+      }
+    }
+  },
+  "trials_in_this_test": 24,
+  "trials_note": "8 variant definitions x 3 instruments = 24 cells, all declared before the run. Nothing is selected on: the full configuration is the R17 cell, not a maximum of these variants.",
+  "unit": "R44",
+  "venue_bps_round_trip": 0.178,
+  "verdict": "The pooled book is 13.375 bps net over 2835 trades (t 5.04): 13.553 gross less the venue's 0.178. The P&L is not spread evenly across the routes that close the trades: the 58% of trades the ATR stop closes supply -32.00 bps between them, the 39% the 480-hour time stop closes supply +42.91 bps, and the 3% marked at the year boundary +2.46. Every bp of the edge, and more, sits in the positions that were still open at hour 480; the stop cohort is a -32.00 bps loss, not a source. Marginal, on the identical entry set: without the ATR stop 12.980 bps (t 2.91), without the time stop 17.811 bps (t 3.48), without the target 13.375 bps (t 5.04) -- all three stay above zero, so no single removal takes the pooled net through zero. The ATR stop is the largest positive marginal contributor at +0.394 bps, 2.9% of the net. What the ATR stop buys is precision, not return: removing it cuts the pooled t from 5.04 to 2.91. Removing the time stop changes bps by -4.436 on the frozen schedule, but that number is not realisable: with the entries re-derived by the unmodified engine the trade count falls from 2835 to 597 and t from 5.04 to 0.97 (net 10.896), because a position that is never time-stopped holds the single slot and blocks the next entry. The frozen-schedule figure is an artefact of overlapping positions that the one-position rule would never have allowed. The mirrored target contributes exactly +0.000 bps because the shipped rule has no target: `run` sets tp=0.0 and never reads it, so 'full' and 'no target' are the same trade list -- verified, not assumed. A constructed 1:1 R overlay (the stop distance mirrored to the profit side) earns -1.570 bps, so adding a target would destroy the edge rather than sharpen it. With no exit at all the book still earns 4.781 bps over 2835 trades, but at t 0.36: the exposure carries the return and the exit pair carries the significance. The exception is GBPUSD, where the entry alone is -21.369 bps, so an exit is indispensable there. ANSWER: the edge is not produced by one exit component -- 3 of the 4 single-component books stay positive -- but the component it depends on is the TIME STOP: that component contributes no bps of its own (removing it gains 4.436 on a frozen schedule), yet the 2835-trade sample, the +42.91 bps cohort it closes and the t of 5.04 all exist only because the hold is capped at 480 hours, and uncapped the engine takes 597 trades at t 0.97. The ATR stop is the largest single marginal contributor (+0.394 bps) and the precision leg; the target is not in the rule at all.",
+  "wave": "WAVE_PARAMS"
+}

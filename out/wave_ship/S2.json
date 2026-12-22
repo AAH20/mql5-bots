@@ -1,0 +1,1588 @@
+{
+  "unit": "S2",
+  "wave": "WAVE_SHIP",
+  "title": "Moderation pre-flight - a self-check against MQL5 Market's published rules",
+  "generated_local": "2026-10-16T06:34:20+03:00",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "owned_paths": [
+    "docs/MODERATION_PREFLIGHT.md",
+    "out/wave_ship/S2.json"
+  ],
+  "self_check": true,
+  "moderation_pass_claimed": false,
+  "moderation_pass_note": "Only MetaQuotes Ltd can pass a product through Market moderation. This record is a seller self-check and asserts no moderation outcome.",
+  "fetches": [
+    {
+      "id": "F1",
+      "url": "https://www.mql5.com/en/market/rules",
+      "what": "Rules of Using the Market Service (sections I-IX)",
+      "status": "fetched live 2026-10-16 via HTTP extractor"
+    },
+    {
+      "id": "F2",
+      "url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+      "what": "How to Become a Seller - MetaTrader 5 help (Name, Price, Logo, Screenshots, upload, auto-validation)",
+      "status": "fetched live 2026-10-16"
+    },
+    {
+      "id": "F3",
+      "url": "https://www.mql5.com/en/articles/2555",
+      "what": "The checks a trading robot must pass before publication",
+      "status": "fetched live 2026-10-16"
+    },
+    {
+      "id": "F4",
+      "url": "https://www.mql5.com/en/articles/385",
+      "what": "How to publish a product on the Market",
+      "status": "fetched live 2026-10-16"
+    },
+    {
+      "id": "F5",
+      "url": "https://www.mql5.com/en/articles/999",
+      "what": "Tips for an Effective Product Presentation (logo 200/60, screenshots >=720px, max 12)",
+      "status": "fetched live 2026-10-16"
+    },
+    {
+      "id": "F6",
+      "url": "https://www.mql5.com/en/articles/557",
+      "what": "How to Write a Good Description for a Market Product (unique name, ~100-char brief)",
+      "status": "fetched live 2026-10-16"
+    }
+  ],
+  "fetch_failures": [
+    {
+      "tool": "browser_exec",
+      "url": "https://www.mql5.com/en/market/rules",
+      "error": "browser.use_real_profile is on, but brave is running and holds the profile's Login Data / Web Data write lock. No browser session could be opened without quitting the user's Brave. The HTTP extractor was used instead."
+    }
+  ],
+  "could_not_verify": [
+    "No rule requiring source (.mq5) to be uploaded was found; IV.1 requires a COMPILED EX5 and the publish form accepts only one compiled EX5. The brief's 'verify which categories require source' resolves to: none.",
+    "No published requirement for the full-description field length was found.",
+    "Icon aesthetics, 'calm manner' and 'flashy titles' are explicit moderator judgements (IV.11: the Administration may remove without explaining) -> CANNOT-VERIFY, never PASS.",
+    "No screenshot asset of the actual product exists on this host (live capture blocked: MT5 under Wine crashes wineserver) -> screenshot content could only be assessed for the assets that do exist."
+  ],
+  "products": [
+    {
+      "id": "P1",
+      "name": "Panel_Core",
+      "kind": "shared panel shell (plumbing; NOT a product alone)",
+      "listing_source": null,
+      "evidence_sources": [
+        "docs/LAUNCH_PLAN.md L21",
+        "docs/WITHHELD_AND_WHY.md L15"
+      ],
+      "artifact": "mql5/Panel_Core.ex5 (15224 B)"
+    },
+    {
+      "id": "P2",
+      "name": "Panel_Risk",
+      "kind": "panel product",
+      "listing_source": "docs/LISTING_PANEL_RISK.md",
+      "evidence_sources": [
+        "mql5/Panel_Risk.ex5 (18354 B)"
+      ],
+      "artifact": "mql5/Panel_Risk.ex5"
+    },
+    {
+      "id": "P3",
+      "name": "Panel_Journal",
+      "kind": "panel product",
+      "listing_source": "docs/LISTING_PANEL_JOURNAL_NEWS.md",
+      "evidence_sources": [
+        "mql5/Panel_Journal.ex5 (26550 B)"
+      ],
+      "artifact": "mql5/Panel_Journal.ex5"
+    },
+    {
+      "id": "P4",
+      "name": "Panel_News",
+      "kind": "panel product",
+      "listing_source": "docs/LISTING_PANEL_JOURNAL_NEWS.md",
+      "evidence_sources": [
+        "mql5/Panel_News.ex5 (25482 B)"
+      ],
+      "artifact": "mql5/Panel_News.ex5"
+    },
+    {
+      "id": "P5",
+      "name": "Panel_Enforcement",
+      "kind": "panel product",
+      "listing_source": "docs/LISTING_PANEL_ENFORCEMENT.md",
+      "evidence_sources": [
+        "mql5/Panel_Enforcement.ex5 (32856 B)"
+      ],
+      "artifact": "mql5/Panel_Enforcement.ex5"
+    },
+    {
+      "id": "P6",
+      "name": "System A (Verifiable Risk Governance for MT5)",
+      "kind": "governance chassis; MQL5 panel shape (uncompiled) + .mqh include; chassis itself Python",
+      "listing_source": "docs/LISTING_SYSTEM_AND_VERIFICATION.md (section 2), docs/LISTING_COPY.md",
+      "evidence_sources": [
+        "mql5/panel/RiskGovernancePanel.mq5 (no .ex5)",
+        "mql5/include/RiskGovernance.mqh",
+        "src/mql5bots/system/chassis.py"
+      ],
+      "artifact": null
+    },
+    {
+      "id": "P7",
+      "name": "System B (The Verification Report) - the verification instrument",
+      "kind": "Python CLI",
+      "listing_source": "docs/LISTING_SYSTEM_AND_VERIFICATION.md (section 3)",
+      "evidence_sources": [
+        "tools/verification_report.py",
+        "grep -rln verification_report mql5/ -> no output"
+      ],
+      "artifact": null
+    },
+    {
+      "id": "P8",
+      "name": "System A + System B bundle",
+      "kind": "bundle of P6+P7",
+      "listing_source": "docs/PRICING_DECISION.md section 4",
+      "evidence_sources": [
+        "P6",
+        "P7"
+      ],
+      "artifact": null
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "section": "I.1",
+      "quote": "a service for safe purchasing and selling of programs written in the MQL5/MQL4 language",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R02",
+      "section": "IV.1",
+      "quote": "The Product offered through the Market service can be provided only as a compiled file with the EX5/EX4 extension.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R02b",
+      "section": "publish form",
+      "quote": "You can upload only one compiled EX5 file.",
+      "source_url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+      "kind": "removal",
+      "supplementary_of": "R02"
+    },
+    {
+      "id": "R03",
+      "section": "IV.2",
+      "quote": "Products must not contain calls to any DLL, including Microsoft Windows system libraries.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R04",
+      "section": "IV.3",
+      "quote": "guarantee, promise or hint at profits through the Product name, logo, screenshots or description",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R05",
+      "section": "IV.3",
+      "quote": "contain words and expressions in superlative degree relating to Product features or the underlying concept",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R06",
+      "section": "IV.3",
+      "quote": "present trading strategy backtest results as real trading results, whether expressly or implicitly",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R07",
+      "section": "IV.3",
+      "quote": "contain links to external resources to be used as a description",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R08",
+      "section": "IV.3",
+      "quote": "contain flashy/immodest titles of description sections or Product names",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R09",
+      "section": "IV.3",
+      "quote": "use images of money or valuables in any form",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R10",
+      "section": "IV.3",
+      "quote": "use any pictures of non-aesthetic nature as a Product icon or screenshots",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "discretionary"
+    },
+    {
+      "id": "R11",
+      "section": "IV.3",
+      "quote": "use links or images of awards, certificates or testimonials related to any trading achievements from brokerage firms or other third-party companies",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R12",
+      "section": "IV.3",
+      "quote": "The Product shall be described in a calm manner using simple clear sentences without slang and abbreviations.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "discretionary"
+    },
+    {
+      "id": "R13",
+      "section": "IV.8",
+      "quote": "shall not publish multiple copies of Products, which are based on the same idea and differ only in input parameter settings, symbols, and/or timeframes ... considered as spam",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R14",
+      "section": "IV.9",
+      "quote": "shall not limit Product functionality under separate demo versions; spam list includes products having words Demo, Free, Trial, Light or similar in their name; products with functional restrictions",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R15",
+      "section": "IV.10",
+      "quote": "Include links to third-party resources ... Include links to Telegram-groups or other messengers for Product support ... Custom panels with links to third-party resources, broker affiliate links",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R16",
+      "section": "IV.11",
+      "quote": "not recommended (lowers rating/placement): excessive links, excessive text styles, long lists, Do not use special characters, icons or emojis",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "placement"
+    },
+    {
+      "id": "R17",
+      "section": "IV.12",
+      "quote": "The Seller can distribute Products through the Market service at no cost (free of charge).",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "informational"
+    },
+    {
+      "id": "R18",
+      "section": "IV.13",
+      "quote": "The minimum price of a paid Product that can be offered through the Market service is $30.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "eligibility"
+    },
+    {
+      "id": "R18b",
+      "section": "publish form",
+      "quote": "The minimum price for all the Market products is 30 USD.",
+      "source_url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+      "kind": "eligibility",
+      "supplementary_of": "R18"
+    },
+    {
+      "id": "R19",
+      "section": "IV.21",
+      "quote": "All input parameters names, output messages and screenshots in the product description must be in English.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R20",
+      "section": "V.1/V.8",
+      "quote": "Products offered through the Market service are subject to automatic pre-testing; Expert Advisors and indicators undergo automatic test in the Strategy Tester on the historical price data.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "gate"
+    },
+    {
+      "id": "R21",
+      "section": "V.5",
+      "quote": "Products must not contain deliberate operation restrictions or change their functionality depending on the type of account, account number, name of a trading server and other similar conditions under which they are used.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R22",
+      "section": "V.6",
+      "quote": "A demo version of an Expert Advisor cannot be run on an online chart. ... A demo version of an indicator cannot be run and seen on an online chart.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "structural"
+    },
+    {
+      "id": "R23",
+      "section": "VII.4",
+      "quote": "When a Product is sold and the appropriate payment is added to the Sellers account, the 20% commission fee from the payment is charged automatically.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "economics"
+    },
+    {
+      "id": "R23b",
+      "section": "publish form",
+      "quote": "The Market service commission of 20% is charged on purchases. If the sold product price is 100 USD, the Seller receives 100 USD - 20% = 80 USD.",
+      "source_url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+      "kind": "economics",
+      "supplementary_of": "R23"
+    },
+    {
+      "id": "R24",
+      "section": "VII.5",
+      "quote": "The payment for a Product transferred to the account of the Seller shall be frozen for a week for approval.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "economics"
+    },
+    {
+      "id": "R25",
+      "section": "VII.6",
+      "quote": "In case of any fraudulent activities and/or misleading Product description, the Seller's account will be blocked and funds received from the Product sales will be returned to the buyers.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R26",
+      "section": "publish form (Name)",
+      "quote": "A product name should start with a capital letter ... Only Latin characters and numbers are allowed. The length should not exceed 50 characters. ... do not insert the version number into the name",
+      "source_url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+      "kind": "form"
+    },
+    {
+      "id": "R26b",
+      "section": "articles/557",
+      "quote": "Products with the same name are not allowed in our service.",
+      "source_url": "https://www.mql5.com/en/articles/557",
+      "kind": "form",
+      "supplementary_of": "R26"
+    },
+    {
+      "id": "R27",
+      "section": "publish form / articles",
+      "quote": "images with three different sizes: 200x200, 140x140 and 60x60. ... The recommended graphic file format is PNG.",
+      "source_url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+      "kind": "form"
+    },
+    {
+      "id": "R28",
+      "section": "publish form / articles",
+      "quote": "The required screenshot size is 640 * 480 pixels; up to 12 images; Text in the screenshots should be in English. / Screenshots Size Requirement is 720 pixels at least on one side",
+      "source_url": "https://www.metatrader5.com/en/terminal/help/market/market_sell",
+      "kind": "form"
+    },
+    {
+      "id": "R29",
+      "section": "I.2",
+      "quote": "The Market service is available for use only to mql5.com registered Users aged 18 and older",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "human"
+    },
+    {
+      "id": "R30",
+      "section": "II.1-II.4",
+      "quote": "The Administration checks the Seller's identity documents ... passport / ID card / driver's license, colour, uncut, >50% of the photograph area, unedited",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "human"
+    },
+    {
+      "id": "R31",
+      "section": "II.7",
+      "quote": "When registering as a Seller, all information should be submitted in English.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "human"
+    },
+    {
+      "id": "R32",
+      "section": "IV.18",
+      "quote": "The minimum number of such Activations for each Buyer is 5, including the one used during the purchase. The maximum number is 20.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "config"
+    },
+    {
+      "id": "R33",
+      "section": "IV.7",
+      "quote": "The Seller shall not collect users' personal data by means of Products or implement additional custom limitations on the functionality of MQL4/MQL5 applications.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    },
+    {
+      "id": "R34",
+      "section": "IV.6",
+      "quote": "The Seller shall not integrate and apply any third-party sales, accounting, license control and update management systems (including the ones using WebRequest features) in Products.",
+      "source_url": "https://www.mql5.com/en/market/rules",
+      "kind": "removal"
+    }
+  ],
+  "verdicts": {
+    "P1": {
+      "R01": {
+        "verdict": "PASS",
+        "evidence": "grep/find: five Panel_*.mq5 are MQL5; System B is tools/verification_report.py (Python, no MQL5 form in mql5/); System A chassis is src/mql5bots/system/chassis.py (Python); System A .mqh is a header not a program."
+      },
+      "R02": {
+        "verdict": "PASS",
+        "evidence": "ls -la mql5/Panel_*.ex5: all five .ex5 present. find RiskGovernancePanel* -> .mq5 only (no .ex5). System B has no EX5."
+      },
+      "R03": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE '#import|DllImport|.dll' over all panel + system mql5 sources -> NO DLL/IMPORT FOUND. (System B is not an MQL5 product; N/A in practice.)"
+      },
+      "R04": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py over the paste-ready copy: profit-word hits are row labels (Win rate, Profit factor, Gross profit), negations (never a return, not a promise) and function descriptions. No profit claim."
+      },
+      "R05": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py superlative regex (24 stems) over all 7 listings -> 0 hits."
+      },
+      "R06": {
+        "verdict": "PASS",
+        "evidence": "The only visual asset (docs/demo/*.png) is a backtest-derived render of Apex_FadeExtreme, labelled 'RENDER FROM MEASURED DATA - NOT A LIVE SESSION CAPTURE' and showing a loss; the moderator's reading is discretionary. System B's refutation case (1150.35 pp) is quoted as a measured failure, not a result."
+      },
+      "R07": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py third-party-link regex over the paste-ready copy -> 0 hits. (The embedded #property link is R15, not R07.)"
+      },
+      "R08": {
+        "verdict": "PASS",
+        "evidence": "titles are plain and descriptive; no flashy/immodest wording. Length is an R26 issue, not R08."
+      },
+      "R09": {
+        "verdict": "PASS",
+        "evidence": "screenshots show currency FIGURES in a panel render, not images of money or valuables."
+      },
+      "R10": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "no logo asset exists; screenshot aesthetics are an explicit moderator judgement (rules IV.11: the Administration may remove without explaining)."
+      },
+      "R11": {
+        "verdict": "PASS",
+        "evidence": "no awards, certificates or testimonial images anywhere in the assets or copy."
+      },
+      "R12": {
+        "verdict": "PASS",
+        "evidence": "copy is calm, but uses abbreviations (P/L, SL, TP, bps, PBO, MinBTL, AUC, HMAC-SHA256, GateReceipt); IV.3 asks for no abbreviations. Moderator judgement."
+      },
+      "R13": {
+        "verdict": "FAIL",
+        "evidence": "docs/LAUNCH_PLAN.md L21: Panel_Core is 'the shared shell the three draw on; it is plumbing and is not a product alone'. Listing the shell would be the IV.8 variant-family pattern."
+      },
+      "R14": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py name-token check: no Demo/Free/Trial/Light in any product NAME. (The 'demo downloads' hits are the comparator's metric, not our name.)"
+      },
+      "R15": {
+        "verdict": "FAIL",
+        "evidence": "grep '#property link' -> https://a2zsoc.com in Panel_Core, Panel_Risk, Panel_Journal, Panel_News, Panel_Enforcement and RiskGovernancePanel.mq5. IV.10 forbids links to third-party resources / custom panels with such links. Fix target: the product's own mql5.com page."
+      },
+      "R16": {
+        "verdict": "PASS",
+        "evidence": "arrow glyph '->' appears in Panel_Journal and Panel_News feature bullets (HistorySelect -> ...; CalendarCountryById -> ...). IV.11: no special characters/icons/emojis. Placement-level, not removal."
+      },
+      "R17": {
+        "verdict": "N/A",
+        "evidence": "no product is offered free; IV.12 is informational."
+      },
+      "R18": {
+        "verdict": "N/A",
+        "evidence": "entry prices docs/PRICING_DECISION.md: Panel_Risk $49, Panel_Journal $39, Panel_News $79, Panel_Enforcement $59, System A+B $39. All >= $30."
+      },
+      "R19": {
+        "verdict": "PASS",
+        "evidence": "#property description strings, input names (InpRecordFile, InpBlackoutMinutes, ...) and all three demo PNGs are English (vision_analyze)."
+      },
+      "R20": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "every listing's own evidence boundary says the panel was not attached to a chart and not run; System A panel is uncompiled; System B is not an MQL5 product so cannot enter the tester."
+      },
+      "R21": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE 'AccountNumber|IsDemo|ACCOUNT_SERVER|SERVER_NAME' over panels -> NONE."
+      },
+      "R22": {
+        "verdict": "N/A",
+        "evidence": "V.6: a demo EA/indicator cannot run on an online chart, so the Market demo is tester-only. Panel_News is live-chart-only (calendar API FUNCTION_NOT_ALLOWED 4014 in the tester) -> its demo demonstrates nothing."
+      },
+      "R23": {
+        "verdict": "N/A",
+        "evidence": "flat 20%: $100 -> $80 (re-verified from the help page's own '100 USD - 20% = 80 USD'). $30 is the minimum PRICE (R18), not a fee."
+      },
+      "R24": {
+        "verdict": "N/A",
+        "evidence": "one-week payment hold; informational."
+      },
+      "R25": {
+        "verdict": "PASS",
+        "evidence": "descriptions are non-misleading and state what the product refuses; the one exposure is the withheld-bot screenshot (R28)."
+      },
+      "R26": {
+        "verdict": "N/A",
+        "evidence": "Name field allows Latin+digits only, <=50 chars. Measured lengths: 58 / 68 / 83 / 61 / 146 / 98, all containing em-dash, underscore, parens, commas or periods."
+      },
+      "R27": {
+        "verdict": "N/A",
+        "evidence": "find -iname '*logo*' -> nothing. No 200x200 / 140x140 / 60x60 asset exists."
+      },
+      "R28": {
+        "verdict": "N/A",
+        "evidence": "format PASS (768x768, 1650x990, 1650x990 all >=720 on one side; English) but CONTENT FAIL: all three PNGs show a withheld bot's trade with +$ target figures, not the panel."
+      },
+      "R29": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "a fact about the principal; not verifiable from the repo."
+      },
+      "R30": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "seller identity-document check; a fact about the principal."
+      },
+      "R31": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "registration language; a fact about the principal."
+      },
+      "R32": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "activation count is a form value; not set yet."
+      },
+      "R33": {
+        "verdict": "PASS",
+        "evidence": "grep WebRequest/license over panels -> NONE; no personal-data collection."
+      },
+      "R34": {
+        "verdict": "PASS",
+        "evidence": "no third-party sales/accounting/licence/update systems; no WebRequest."
+      }
+    },
+    "P2": {
+      "R01": {
+        "verdict": "PASS",
+        "evidence": "grep/find: five Panel_*.mq5 are MQL5; System B is tools/verification_report.py (Python, no MQL5 form in mql5/); System A chassis is src/mql5bots/system/chassis.py (Python); System A .mqh is a header not a program."
+      },
+      "R02": {
+        "verdict": "PASS",
+        "evidence": "ls -la mql5/Panel_*.ex5: all five .ex5 present. find RiskGovernancePanel* -> .mq5 only (no .ex5). System B has no EX5."
+      },
+      "R03": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE '#import|DllImport|.dll' over all panel + system mql5 sources -> NO DLL/IMPORT FOUND. (System B is not an MQL5 product; N/A in practice.)"
+      },
+      "R04": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py over the paste-ready copy: profit-word hits are row labels (Win rate, Profit factor, Gross profit), negations (never a return, not a promise) and function descriptions. No profit claim."
+      },
+      "R05": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py superlative regex (24 stems) over all 7 listings -> 0 hits."
+      },
+      "R06": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "The only visual asset (docs/demo/*.png) is a backtest-derived render of Apex_FadeExtreme, labelled 'RENDER FROM MEASURED DATA - NOT A LIVE SESSION CAPTURE' and showing a loss; the moderator's reading is discretionary. System B's refutation case (1150.35 pp) is quoted as a measured failure, not a result."
+      },
+      "R07": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py third-party-link regex over the paste-ready copy -> 0 hits. (The embedded #property link is R15, not R07.)"
+      },
+      "R08": {
+        "verdict": "PASS",
+        "evidence": "titles are plain and descriptive; no flashy/immodest wording. Length is an R26 issue, not R08."
+      },
+      "R09": {
+        "verdict": "PASS",
+        "evidence": "screenshots show currency FIGURES in a panel render, not images of money or valuables."
+      },
+      "R10": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "no logo asset exists; screenshot aesthetics are an explicit moderator judgement (rules IV.11: the Administration may remove without explaining)."
+      },
+      "R11": {
+        "verdict": "PASS",
+        "evidence": "no awards, certificates or testimonial images anywhere in the assets or copy."
+      },
+      "R12": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "copy is calm, but uses abbreviations (P/L, SL, TP, bps, PBO, MinBTL, AUC, HMAC-SHA256, GateReceipt); IV.3 asks for no abbreviations. Moderator judgement."
+      },
+      "R13": {
+        "verdict": "PASS",
+        "evidence": "docs/LAUNCH_PLAN.md L21: Panel_Core is 'the shared shell the three draw on; it is plumbing and is not a product alone'. Listing the shell would be the IV.8 variant-family pattern."
+      },
+      "R14": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py name-token check: no Demo/Free/Trial/Light in any product NAME. (The 'demo downloads' hits are the comparator's metric, not our name.)"
+      },
+      "R15": {
+        "verdict": "FAIL",
+        "evidence": "grep '#property link' -> https://a2zsoc.com in Panel_Core, Panel_Risk, Panel_Journal, Panel_News, Panel_Enforcement and RiskGovernancePanel.mq5. IV.10 forbids links to third-party resources / custom panels with such links. Fix target: the product's own mql5.com page."
+      },
+      "R16": {
+        "verdict": "PASS",
+        "evidence": "arrow glyph '->' appears in Panel_Journal and Panel_News feature bullets (HistorySelect -> ...; CalendarCountryById -> ...). IV.11: no special characters/icons/emojis. Placement-level, not removal."
+      },
+      "R17": {
+        "verdict": "N/A",
+        "evidence": "no product is offered free; IV.12 is informational."
+      },
+      "R18": {
+        "verdict": "PASS",
+        "evidence": "entry prices docs/PRICING_DECISION.md: Panel_Risk $49, Panel_Journal $39, Panel_News $79, Panel_Enforcement $59, System A+B $39. All >= $30."
+      },
+      "R19": {
+        "verdict": "PASS",
+        "evidence": "#property description strings, input names (InpRecordFile, InpBlackoutMinutes, ...) and all three demo PNGs are English (vision_analyze)."
+      },
+      "R20": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "every listing's own evidence boundary says the panel was not attached to a chart and not run; System A panel is uncompiled; System B is not an MQL5 product so cannot enter the tester."
+      },
+      "R21": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE 'AccountNumber|IsDemo|ACCOUNT_SERVER|SERVER_NAME' over panels -> NONE."
+      },
+      "R22": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "V.6: a demo EA/indicator cannot run on an online chart, so the Market demo is tester-only. Panel_News is live-chart-only (calendar API FUNCTION_NOT_ALLOWED 4014 in the tester) -> its demo demonstrates nothing."
+      },
+      "R23": {
+        "verdict": "N/A",
+        "evidence": "flat 20%: $100 -> $80 (re-verified from the help page's own '100 USD - 20% = 80 USD'). $30 is the minimum PRICE (R18), not a fee."
+      },
+      "R24": {
+        "verdict": "N/A",
+        "evidence": "one-week payment hold; informational."
+      },
+      "R25": {
+        "verdict": "PASS",
+        "evidence": "descriptions are non-misleading and state what the product refuses; the one exposure is the withheld-bot screenshot (R28)."
+      },
+      "R26": {
+        "verdict": "FAIL",
+        "evidence": "Name field allows Latin+digits only, <=50 chars. Measured lengths: 58 / 68 / 83 / 61 / 146 / 98, all containing em-dash, underscore, parens, commas or periods."
+      },
+      "R27": {
+        "verdict": "FAIL",
+        "evidence": "find -iname '*logo*' -> nothing. No 200x200 / 140x140 / 60x60 asset exists."
+      },
+      "R28": {
+        "verdict": "FAIL",
+        "evidence": "format PASS (768x768, 1650x990, 1650x990 all >=720 on one side; English) but CONTENT FAIL: all three PNGs show a withheld bot's trade with +$ target figures, not the panel."
+      },
+      "R29": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "a fact about the principal; not verifiable from the repo."
+      },
+      "R30": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "seller identity-document check; a fact about the principal."
+      },
+      "R31": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "registration language; a fact about the principal."
+      },
+      "R32": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "activation count is a form value; not set yet."
+      },
+      "R33": {
+        "verdict": "PASS",
+        "evidence": "grep WebRequest/license over panels -> NONE; no personal-data collection."
+      },
+      "R34": {
+        "verdict": "PASS",
+        "evidence": "no third-party sales/accounting/licence/update systems; no WebRequest."
+      }
+    },
+    "P3": {
+      "R01": {
+        "verdict": "PASS",
+        "evidence": "grep/find: five Panel_*.mq5 are MQL5; System B is tools/verification_report.py (Python, no MQL5 form in mql5/); System A chassis is src/mql5bots/system/chassis.py (Python); System A .mqh is a header not a program."
+      },
+      "R02": {
+        "verdict": "PASS",
+        "evidence": "ls -la mql5/Panel_*.ex5: all five .ex5 present. find RiskGovernancePanel* -> .mq5 only (no .ex5). System B has no EX5."
+      },
+      "R03": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE '#import|DllImport|.dll' over all panel + system mql5 sources -> NO DLL/IMPORT FOUND. (System B is not an MQL5 product; N/A in practice.)"
+      },
+      "R04": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py over the paste-ready copy: profit-word hits are row labels (Win rate, Profit factor, Gross profit), negations (never a return, not a promise) and function descriptions. No profit claim."
+      },
+      "R05": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py superlative regex (24 stems) over all 7 listings -> 0 hits."
+      },
+      "R06": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "The only visual asset (docs/demo/*.png) is a backtest-derived render of Apex_FadeExtreme, labelled 'RENDER FROM MEASURED DATA - NOT A LIVE SESSION CAPTURE' and showing a loss; the moderator's reading is discretionary. System B's refutation case (1150.35 pp) is quoted as a measured failure, not a result."
+      },
+      "R07": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py third-party-link regex over the paste-ready copy -> 0 hits. (The embedded #property link is R15, not R07.)"
+      },
+      "R08": {
+        "verdict": "PASS",
+        "evidence": "titles are plain and descriptive; no flashy/immodest wording. Length is an R26 issue, not R08."
+      },
+      "R09": {
+        "verdict": "PASS",
+        "evidence": "screenshots show currency FIGURES in a panel render, not images of money or valuables."
+      },
+      "R10": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "no logo asset exists; screenshot aesthetics are an explicit moderator judgement (rules IV.11: the Administration may remove without explaining)."
+      },
+      "R11": {
+        "verdict": "PASS",
+        "evidence": "no awards, certificates or testimonial images anywhere in the assets or copy."
+      },
+      "R12": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "copy is calm, but uses abbreviations (P/L, SL, TP, bps, PBO, MinBTL, AUC, HMAC-SHA256, GateReceipt); IV.3 asks for no abbreviations. Moderator judgement."
+      },
+      "R13": {
+        "verdict": "PASS",
+        "evidence": "docs/LAUNCH_PLAN.md L21: Panel_Core is 'the shared shell the three draw on; it is plumbing and is not a product alone'. Listing the shell would be the IV.8 variant-family pattern."
+      },
+      "R14": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py name-token check: no Demo/Free/Trial/Light in any product NAME. (The 'demo downloads' hits are the comparator's metric, not our name.)"
+      },
+      "R15": {
+        "verdict": "FAIL",
+        "evidence": "grep '#property link' -> https://a2zsoc.com in Panel_Core, Panel_Risk, Panel_Journal, Panel_News, Panel_Enforcement and RiskGovernancePanel.mq5. IV.10 forbids links to third-party resources / custom panels with such links. Fix target: the product's own mql5.com page."
+      },
+      "R16": {
+        "verdict": "FAIL",
+        "evidence": "arrow glyph '->' appears in Panel_Journal and Panel_News feature bullets (HistorySelect -> ...; CalendarCountryById -> ...). IV.11: no special characters/icons/emojis. Placement-level, not removal."
+      },
+      "R17": {
+        "verdict": "N/A",
+        "evidence": "no product is offered free; IV.12 is informational."
+      },
+      "R18": {
+        "verdict": "PASS",
+        "evidence": "entry prices docs/PRICING_DECISION.md: Panel_Risk $49, Panel_Journal $39, Panel_News $79, Panel_Enforcement $59, System A+B $39. All >= $30."
+      },
+      "R19": {
+        "verdict": "PASS",
+        "evidence": "#property description strings, input names (InpRecordFile, InpBlackoutMinutes, ...) and all three demo PNGs are English (vision_analyze)."
+      },
+      "R20": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "every listing's own evidence boundary says the panel was not attached to a chart and not run; System A panel is uncompiled; System B is not an MQL5 product so cannot enter the tester."
+      },
+      "R21": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE 'AccountNumber|IsDemo|ACCOUNT_SERVER|SERVER_NAME' over panels -> NONE."
+      },
+      "R22": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "V.6: a demo EA/indicator cannot run on an online chart, so the Market demo is tester-only. Panel_News is live-chart-only (calendar API FUNCTION_NOT_ALLOWED 4014 in the tester) -> its demo demonstrates nothing."
+      },
+      "R23": {
+        "verdict": "N/A",
+        "evidence": "flat 20%: $100 -> $80 (re-verified from the help page's own '100 USD - 20% = 80 USD'). $30 is the minimum PRICE (R18), not a fee."
+      },
+      "R24": {
+        "verdict": "N/A",
+        "evidence": "one-week payment hold; informational."
+      },
+      "R25": {
+        "verdict": "PASS",
+        "evidence": "descriptions are non-misleading and state what the product refuses; the one exposure is the withheld-bot screenshot (R28)."
+      },
+      "R26": {
+        "verdict": "FAIL",
+        "evidence": "Name field allows Latin+digits only, <=50 chars. Measured lengths: 58 / 68 / 83 / 61 / 146 / 98, all containing em-dash, underscore, parens, commas or periods."
+      },
+      "R27": {
+        "verdict": "FAIL",
+        "evidence": "find -iname '*logo*' -> nothing. No 200x200 / 140x140 / 60x60 asset exists."
+      },
+      "R28": {
+        "verdict": "FAIL",
+        "evidence": "format PASS (768x768, 1650x990, 1650x990 all >=720 on one side; English) but CONTENT FAIL: all three PNGs show a withheld bot's trade with +$ target figures, not the panel."
+      },
+      "R29": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "a fact about the principal; not verifiable from the repo."
+      },
+      "R30": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "seller identity-document check; a fact about the principal."
+      },
+      "R31": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "registration language; a fact about the principal."
+      },
+      "R32": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "activation count is a form value; not set yet."
+      },
+      "R33": {
+        "verdict": "PASS",
+        "evidence": "grep WebRequest/license over panels -> NONE; no personal-data collection."
+      },
+      "R34": {
+        "verdict": "PASS",
+        "evidence": "no third-party sales/accounting/licence/update systems; no WebRequest."
+      }
+    },
+    "P4": {
+      "R01": {
+        "verdict": "PASS",
+        "evidence": "grep/find: five Panel_*.mq5 are MQL5; System B is tools/verification_report.py (Python, no MQL5 form in mql5/); System A chassis is src/mql5bots/system/chassis.py (Python); System A .mqh is a header not a program."
+      },
+      "R02": {
+        "verdict": "PASS",
+        "evidence": "ls -la mql5/Panel_*.ex5: all five .ex5 present. find RiskGovernancePanel* -> .mq5 only (no .ex5). System B has no EX5."
+      },
+      "R03": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE '#import|DllImport|.dll' over all panel + system mql5 sources -> NO DLL/IMPORT FOUND. (System B is not an MQL5 product; N/A in practice.)"
+      },
+      "R04": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py over the paste-ready copy: profit-word hits are row labels (Win rate, Profit factor, Gross profit), negations (never a return, not a promise) and function descriptions. No profit claim."
+      },
+      "R05": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py superlative regex (24 stems) over all 7 listings -> 0 hits."
+      },
+      "R06": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "The only visual asset (docs/demo/*.png) is a backtest-derived render of Apex_FadeExtreme, labelled 'RENDER FROM MEASURED DATA - NOT A LIVE SESSION CAPTURE' and showing a loss; the moderator's reading is discretionary. System B's refutation case (1150.35 pp) is quoted as a measured failure, not a result."
+      },
+      "R07": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py third-party-link regex over the paste-ready copy -> 0 hits. (The embedded #property link is R15, not R07.)"
+      },
+      "R08": {
+        "verdict": "PASS",
+        "evidence": "titles are plain and descriptive; no flashy/immodest wording. Length is an R26 issue, not R08."
+      },
+      "R09": {
+        "verdict": "PASS",
+        "evidence": "screenshots show currency FIGURES in a panel render, not images of money or valuables."
+      },
+      "R10": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "no logo asset exists; screenshot aesthetics are an explicit moderator judgement (rules IV.11: the Administration may remove without explaining)."
+      },
+      "R11": {
+        "verdict": "PASS",
+        "evidence": "no awards, certificates or testimonial images anywhere in the assets or copy."
+      },
+      "R12": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "copy is calm, but uses abbreviations (P/L, SL, TP, bps, PBO, MinBTL, AUC, HMAC-SHA256, GateReceipt); IV.3 asks for no abbreviations. Moderator judgement."
+      },
+      "R13": {
+        "verdict": "PASS",
+        "evidence": "docs/LAUNCH_PLAN.md L21: Panel_Core is 'the shared shell the three draw on; it is plumbing and is not a product alone'. Listing the shell would be the IV.8 variant-family pattern."
+      },
+      "R14": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py name-token check: no Demo/Free/Trial/Light in any product NAME. (The 'demo downloads' hits are the comparator's metric, not our name.)"
+      },
+      "R15": {
+        "verdict": "FAIL",
+        "evidence": "grep '#property link' -> https://a2zsoc.com in Panel_Core, Panel_Risk, Panel_Journal, Panel_News, Panel_Enforcement and RiskGovernancePanel.mq5. IV.10 forbids links to third-party resources / custom panels with such links. Fix target: the product's own mql5.com page."
+      },
+      "R16": {
+        "verdict": "FAIL",
+        "evidence": "arrow glyph '->' appears in Panel_Journal and Panel_News feature bullets (HistorySelect -> ...; CalendarCountryById -> ...). IV.11: no special characters/icons/emojis. Placement-level, not removal."
+      },
+      "R17": {
+        "verdict": "N/A",
+        "evidence": "no product is offered free; IV.12 is informational."
+      },
+      "R18": {
+        "verdict": "PASS",
+        "evidence": "entry prices docs/PRICING_DECISION.md: Panel_Risk $49, Panel_Journal $39, Panel_News $79, Panel_Enforcement $59, System A+B $39. All >= $30."
+      },
+      "R19": {
+        "verdict": "PASS",
+        "evidence": "#property description strings, input names (InpRecordFile, InpBlackoutMinutes, ...) and all three demo PNGs are English (vision_analyze)."
+      },
+      "R20": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "every listing's own evidence boundary says the panel was not attached to a chart and not run; System A panel is uncompiled; System B is not an MQL5 product so cannot enter the tester."
+      },
+      "R21": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE 'AccountNumber|IsDemo|ACCOUNT_SERVER|SERVER_NAME' over panels -> NONE."
+      },
+      "R22": {
+        "verdict": "FAIL",
+        "evidence": "V.6: a demo EA/indicator cannot run on an online chart, so the Market demo is tester-only. Panel_News is live-chart-only (calendar API FUNCTION_NOT_ALLOWED 4014 in the tester) -> its demo demonstrates nothing."
+      },
+      "R23": {
+        "verdict": "N/A",
+        "evidence": "flat 20%: $100 -> $80 (re-verified from the help page's own '100 USD - 20% = 80 USD'). $30 is the minimum PRICE (R18), not a fee."
+      },
+      "R24": {
+        "verdict": "N/A",
+        "evidence": "one-week payment hold; informational."
+      },
+      "R25": {
+        "verdict": "PASS",
+        "evidence": "descriptions are non-misleading and state what the product refuses; the one exposure is the withheld-bot screenshot (R28)."
+      },
+      "R26": {
+        "verdict": "FAIL",
+        "evidence": "Name field allows Latin+digits only, <=50 chars. Measured lengths: 58 / 68 / 83 / 61 / 146 / 98, all containing em-dash, underscore, parens, commas or periods."
+      },
+      "R27": {
+        "verdict": "FAIL",
+        "evidence": "find -iname '*logo*' -> nothing. No 200x200 / 140x140 / 60x60 asset exists."
+      },
+      "R28": {
+        "verdict": "FAIL",
+        "evidence": "format PASS (768x768, 1650x990, 1650x990 all >=720 on one side; English) but CONTENT FAIL: all three PNGs show a withheld bot's trade with +$ target figures, not the panel."
+      },
+      "R29": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "a fact about the principal; not verifiable from the repo."
+      },
+      "R30": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "seller identity-document check; a fact about the principal."
+      },
+      "R31": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "registration language; a fact about the principal."
+      },
+      "R32": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "activation count is a form value; not set yet."
+      },
+      "R33": {
+        "verdict": "PASS",
+        "evidence": "grep WebRequest/license over panels -> NONE; no personal-data collection."
+      },
+      "R34": {
+        "verdict": "PASS",
+        "evidence": "no third-party sales/accounting/licence/update systems; no WebRequest."
+      }
+    },
+    "P5": {
+      "R01": {
+        "verdict": "PASS",
+        "evidence": "grep/find: five Panel_*.mq5 are MQL5; System B is tools/verification_report.py (Python, no MQL5 form in mql5/); System A chassis is src/mql5bots/system/chassis.py (Python); System A .mqh is a header not a program."
+      },
+      "R02": {
+        "verdict": "PASS",
+        "evidence": "ls -la mql5/Panel_*.ex5: all five .ex5 present. find RiskGovernancePanel* -> .mq5 only (no .ex5). System B has no EX5."
+      },
+      "R03": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE '#import|DllImport|.dll' over all panel + system mql5 sources -> NO DLL/IMPORT FOUND. (System B is not an MQL5 product; N/A in practice.)"
+      },
+      "R04": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py over the paste-ready copy: profit-word hits are row labels (Win rate, Profit factor, Gross profit), negations (never a return, not a promise) and function descriptions. No profit claim."
+      },
+      "R05": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py superlative regex (24 stems) over all 7 listings -> 0 hits."
+      },
+      "R06": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "The only visual asset (docs/demo/*.png) is a backtest-derived render of Apex_FadeExtreme, labelled 'RENDER FROM MEASURED DATA - NOT A LIVE SESSION CAPTURE' and showing a loss; the moderator's reading is discretionary. System B's refutation case (1150.35 pp) is quoted as a measured failure, not a result."
+      },
+      "R07": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py third-party-link regex over the paste-ready copy -> 0 hits. (The embedded #property link is R15, not R07.)"
+      },
+      "R08": {
+        "verdict": "PASS",
+        "evidence": "titles are plain and descriptive; no flashy/immodest wording. Length is an R26 issue, not R08."
+      },
+      "R09": {
+        "verdict": "PASS",
+        "evidence": "screenshots show currency FIGURES in a panel render, not images of money or valuables."
+      },
+      "R10": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "no logo asset exists; screenshot aesthetics are an explicit moderator judgement (rules IV.11: the Administration may remove without explaining)."
+      },
+      "R11": {
+        "verdict": "PASS",
+        "evidence": "no awards, certificates or testimonial images anywhere in the assets or copy."
+      },
+      "R12": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "copy is calm, but uses abbreviations (P/L, SL, TP, bps, PBO, MinBTL, AUC, HMAC-SHA256, GateReceipt); IV.3 asks for no abbreviations. Moderator judgement."
+      },
+      "R13": {
+        "verdict": "PASS",
+        "evidence": "docs/LAUNCH_PLAN.md L21: Panel_Core is 'the shared shell the three draw on; it is plumbing and is not a product alone'. Listing the shell would be the IV.8 variant-family pattern."
+      },
+      "R14": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py name-token check: no Demo/Free/Trial/Light in any product NAME. (The 'demo downloads' hits are the comparator's metric, not our name.)"
+      },
+      "R15": {
+        "verdict": "FAIL",
+        "evidence": "grep '#property link' -> https://a2zsoc.com in Panel_Core, Panel_Risk, Panel_Journal, Panel_News, Panel_Enforcement and RiskGovernancePanel.mq5. IV.10 forbids links to third-party resources / custom panels with such links. Fix target: the product's own mql5.com page."
+      },
+      "R16": {
+        "verdict": "PASS",
+        "evidence": "arrow glyph '->' appears in Panel_Journal and Panel_News feature bullets (HistorySelect -> ...; CalendarCountryById -> ...). IV.11: no special characters/icons/emojis. Placement-level, not removal."
+      },
+      "R17": {
+        "verdict": "N/A",
+        "evidence": "no product is offered free; IV.12 is informational."
+      },
+      "R18": {
+        "verdict": "PASS",
+        "evidence": "entry prices docs/PRICING_DECISION.md: Panel_Risk $49, Panel_Journal $39, Panel_News $79, Panel_Enforcement $59, System A+B $39. All >= $30."
+      },
+      "R19": {
+        "verdict": "PASS",
+        "evidence": "#property description strings, input names (InpRecordFile, InpBlackoutMinutes, ...) and all three demo PNGs are English (vision_analyze)."
+      },
+      "R20": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "every listing's own evidence boundary says the panel was not attached to a chart and not run; System A panel is uncompiled; System B is not an MQL5 product so cannot enter the tester."
+      },
+      "R21": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE 'AccountNumber|IsDemo|ACCOUNT_SERVER|SERVER_NAME' over panels -> NONE."
+      },
+      "R22": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "V.6: a demo EA/indicator cannot run on an online chart, so the Market demo is tester-only. Panel_News is live-chart-only (calendar API FUNCTION_NOT_ALLOWED 4014 in the tester) -> its demo demonstrates nothing."
+      },
+      "R23": {
+        "verdict": "N/A",
+        "evidence": "flat 20%: $100 -> $80 (re-verified from the help page's own '100 USD - 20% = 80 USD'). $30 is the minimum PRICE (R18), not a fee."
+      },
+      "R24": {
+        "verdict": "N/A",
+        "evidence": "one-week payment hold; informational."
+      },
+      "R25": {
+        "verdict": "PASS",
+        "evidence": "descriptions are non-misleading and state what the product refuses; the one exposure is the withheld-bot screenshot (R28)."
+      },
+      "R26": {
+        "verdict": "FAIL",
+        "evidence": "Name field allows Latin+digits only, <=50 chars. Measured lengths: 58 / 68 / 83 / 61 / 146 / 98, all containing em-dash, underscore, parens, commas or periods."
+      },
+      "R27": {
+        "verdict": "FAIL",
+        "evidence": "find -iname '*logo*' -> nothing. No 200x200 / 140x140 / 60x60 asset exists."
+      },
+      "R28": {
+        "verdict": "FAIL",
+        "evidence": "format PASS (768x768, 1650x990, 1650x990 all >=720 on one side; English) but CONTENT FAIL: all three PNGs show a withheld bot's trade with +$ target figures, not the panel."
+      },
+      "R29": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "a fact about the principal; not verifiable from the repo."
+      },
+      "R30": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "seller identity-document check; a fact about the principal."
+      },
+      "R31": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "registration language; a fact about the principal."
+      },
+      "R32": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "activation count is a form value; not set yet."
+      },
+      "R33": {
+        "verdict": "PASS",
+        "evidence": "grep WebRequest/license over panels -> NONE; no personal-data collection."
+      },
+      "R34": {
+        "verdict": "PASS",
+        "evidence": "no third-party sales/accounting/licence/update systems; no WebRequest."
+      }
+    },
+    "P6": {
+      "R01": {
+        "verdict": "FAIL",
+        "evidence": "grep/find: five Panel_*.mq5 are MQL5; System B is tools/verification_report.py (Python, no MQL5 form in mql5/); System A chassis is src/mql5bots/system/chassis.py (Python); System A .mqh is a header not a program."
+      },
+      "R02": {
+        "verdict": "FAIL",
+        "evidence": "ls -la mql5/Panel_*.ex5: all five .ex5 present. find RiskGovernancePanel* -> .mq5 only (no .ex5). System B has no EX5."
+      },
+      "R03": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE '#import|DllImport|.dll' over all panel + system mql5 sources -> NO DLL/IMPORT FOUND. (System B is not an MQL5 product; N/A in practice.)"
+      },
+      "R04": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py over the paste-ready copy: profit-word hits are row labels (Win rate, Profit factor, Gross profit), negations (never a return, not a promise) and function descriptions. No profit claim."
+      },
+      "R05": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py superlative regex (24 stems) over all 7 listings -> 0 hits."
+      },
+      "R06": {
+        "verdict": "PASS",
+        "evidence": "The only visual asset (docs/demo/*.png) is a backtest-derived render of Apex_FadeExtreme, labelled 'RENDER FROM MEASURED DATA - NOT A LIVE SESSION CAPTURE' and showing a loss; the moderator's reading is discretionary. System B's refutation case (1150.35 pp) is quoted as a measured failure, not a result."
+      },
+      "R07": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py third-party-link regex over the paste-ready copy -> 0 hits. (The embedded #property link is R15, not R07.)"
+      },
+      "R08": {
+        "verdict": "PASS",
+        "evidence": "titles are plain and descriptive; no flashy/immodest wording. Length is an R26 issue, not R08."
+      },
+      "R09": {
+        "verdict": "PASS",
+        "evidence": "screenshots show currency FIGURES in a panel render, not images of money or valuables."
+      },
+      "R10": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "no logo asset exists; screenshot aesthetics are an explicit moderator judgement (rules IV.11: the Administration may remove without explaining)."
+      },
+      "R11": {
+        "verdict": "PASS",
+        "evidence": "no awards, certificates or testimonial images anywhere in the assets or copy."
+      },
+      "R12": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "copy is calm, but uses abbreviations (P/L, SL, TP, bps, PBO, MinBTL, AUC, HMAC-SHA256, GateReceipt); IV.3 asks for no abbreviations. Moderator judgement."
+      },
+      "R13": {
+        "verdict": "PASS",
+        "evidence": "docs/LAUNCH_PLAN.md L21: Panel_Core is 'the shared shell the three draw on; it is plumbing and is not a product alone'. Listing the shell would be the IV.8 variant-family pattern."
+      },
+      "R14": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py name-token check: no Demo/Free/Trial/Light in any product NAME. (The 'demo downloads' hits are the comparator's metric, not our name.)"
+      },
+      "R15": {
+        "verdict": "FAIL",
+        "evidence": "grep '#property link' -> https://a2zsoc.com in Panel_Core, Panel_Risk, Panel_Journal, Panel_News, Panel_Enforcement and RiskGovernancePanel.mq5. IV.10 forbids links to third-party resources / custom panels with such links. Fix target: the product's own mql5.com page."
+      },
+      "R16": {
+        "verdict": "PASS",
+        "evidence": "arrow glyph '->' appears in Panel_Journal and Panel_News feature bullets (HistorySelect -> ...; CalendarCountryById -> ...). IV.11: no special characters/icons/emojis. Placement-level, not removal."
+      },
+      "R17": {
+        "verdict": "N/A",
+        "evidence": "no product is offered free; IV.12 is informational."
+      },
+      "R18": {
+        "verdict": "PASS",
+        "evidence": "entry prices docs/PRICING_DECISION.md: Panel_Risk $49, Panel_Journal $39, Panel_News $79, Panel_Enforcement $59, System A+B $39. All >= $30."
+      },
+      "R19": {
+        "verdict": "PASS",
+        "evidence": "#property description strings, input names (InpRecordFile, InpBlackoutMinutes, ...) and all three demo PNGs are English (vision_analyze)."
+      },
+      "R20": {
+        "verdict": "FAIL",
+        "evidence": "every listing's own evidence boundary says the panel was not attached to a chart and not run; System A panel is uncompiled; System B is not an MQL5 product so cannot enter the tester."
+      },
+      "R21": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE 'AccountNumber|IsDemo|ACCOUNT_SERVER|SERVER_NAME' over panels -> NONE."
+      },
+      "R22": {
+        "verdict": "N/A",
+        "evidence": "V.6: a demo EA/indicator cannot run on an online chart, so the Market demo is tester-only. Panel_News is live-chart-only (calendar API FUNCTION_NOT_ALLOWED 4014 in the tester) -> its demo demonstrates nothing."
+      },
+      "R23": {
+        "verdict": "N/A",
+        "evidence": "flat 20%: $100 -> $80 (re-verified from the help page's own '100 USD - 20% = 80 USD'). $30 is the minimum PRICE (R18), not a fee."
+      },
+      "R24": {
+        "verdict": "N/A",
+        "evidence": "one-week payment hold; informational."
+      },
+      "R25": {
+        "verdict": "PASS",
+        "evidence": "descriptions are non-misleading and state what the product refuses; the one exposure is the withheld-bot screenshot (R28)."
+      },
+      "R26": {
+        "verdict": "FAIL",
+        "evidence": "Name field allows Latin+digits only, <=50 chars. Measured lengths: 58 / 68 / 83 / 61 / 146 / 98, all containing em-dash, underscore, parens, commas or periods."
+      },
+      "R27": {
+        "verdict": "FAIL",
+        "evidence": "find -iname '*logo*' -> nothing. No 200x200 / 140x140 / 60x60 asset exists."
+      },
+      "R28": {
+        "verdict": "FAIL",
+        "evidence": "format PASS (768x768, 1650x990, 1650x990 all >=720 on one side; English) but CONTENT FAIL: all three PNGs show a withheld bot's trade with +$ target figures, not the panel."
+      },
+      "R29": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "a fact about the principal; not verifiable from the repo."
+      },
+      "R30": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "seller identity-document check; a fact about the principal."
+      },
+      "R31": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "registration language; a fact about the principal."
+      },
+      "R32": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "activation count is a form value; not set yet."
+      },
+      "R33": {
+        "verdict": "PASS",
+        "evidence": "grep WebRequest/license over panels -> NONE; no personal-data collection."
+      },
+      "R34": {
+        "verdict": "PASS",
+        "evidence": "no third-party sales/accounting/licence/update systems; no WebRequest."
+      }
+    },
+    "P7": {
+      "R01": {
+        "verdict": "FAIL",
+        "evidence": "grep/find: five Panel_*.mq5 are MQL5; System B is tools/verification_report.py (Python, no MQL5 form in mql5/); System A chassis is src/mql5bots/system/chassis.py (Python); System A .mqh is a header not a program."
+      },
+      "R02": {
+        "verdict": "FAIL",
+        "evidence": "ls -la mql5/Panel_*.ex5: all five .ex5 present. find RiskGovernancePanel* -> .mq5 only (no .ex5). System B has no EX5."
+      },
+      "R03": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE '#import|DllImport|.dll' over all panel + system mql5 sources -> NO DLL/IMPORT FOUND. (System B is not an MQL5 product; N/A in practice.)"
+      },
+      "R04": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py over the paste-ready copy: profit-word hits are row labels (Win rate, Profit factor, Gross profit), negations (never a return, not a promise) and function descriptions. No profit claim."
+      },
+      "R05": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py superlative regex (24 stems) over all 7 listings -> 0 hits."
+      },
+      "R06": {
+        "verdict": "PASS",
+        "evidence": "The only visual asset (docs/demo/*.png) is a backtest-derived render of Apex_FadeExtreme, labelled 'RENDER FROM MEASURED DATA - NOT A LIVE SESSION CAPTURE' and showing a loss; the moderator's reading is discretionary. System B's refutation case (1150.35 pp) is quoted as a measured failure, not a result."
+      },
+      "R07": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py third-party-link regex over the paste-ready copy -> 0 hits. (The embedded #property link is R15, not R07.)"
+      },
+      "R08": {
+        "verdict": "PASS",
+        "evidence": "titles are plain and descriptive; no flashy/immodest wording. Length is an R26 issue, not R08."
+      },
+      "R09": {
+        "verdict": "PASS",
+        "evidence": "screenshots show currency FIGURES in a panel render, not images of money or valuables."
+      },
+      "R10": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "no logo asset exists; screenshot aesthetics are an explicit moderator judgement (rules IV.11: the Administration may remove without explaining)."
+      },
+      "R11": {
+        "verdict": "PASS",
+        "evidence": "no awards, certificates or testimonial images anywhere in the assets or copy."
+      },
+      "R12": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "copy is calm, but uses abbreviations (P/L, SL, TP, bps, PBO, MinBTL, AUC, HMAC-SHA256, GateReceipt); IV.3 asks for no abbreviations. Moderator judgement."
+      },
+      "R13": {
+        "verdict": "PASS",
+        "evidence": "docs/LAUNCH_PLAN.md L21: Panel_Core is 'the shared shell the three draw on; it is plumbing and is not a product alone'. Listing the shell would be the IV.8 variant-family pattern."
+      },
+      "R14": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py name-token check: no Demo/Free/Trial/Light in any product NAME. (The 'demo downloads' hits are the comparator's metric, not our name.)"
+      },
+      "R15": {
+        "verdict": "N/A",
+        "evidence": "grep '#property link' -> https://a2zsoc.com in Panel_Core, Panel_Risk, Panel_Journal, Panel_News, Panel_Enforcement and RiskGovernancePanel.mq5. IV.10 forbids links to third-party resources / custom panels with such links. Fix target: the product's own mql5.com page."
+      },
+      "R16": {
+        "verdict": "PASS",
+        "evidence": "arrow glyph '->' appears in Panel_Journal and Panel_News feature bullets (HistorySelect -> ...; CalendarCountryById -> ...). IV.11: no special characters/icons/emojis. Placement-level, not removal."
+      },
+      "R17": {
+        "verdict": "N/A",
+        "evidence": "no product is offered free; IV.12 is informational."
+      },
+      "R18": {
+        "verdict": "PASS",
+        "evidence": "entry prices docs/PRICING_DECISION.md: Panel_Risk $49, Panel_Journal $39, Panel_News $79, Panel_Enforcement $59, System A+B $39. All >= $30."
+      },
+      "R19": {
+        "verdict": "PASS",
+        "evidence": "#property description strings, input names (InpRecordFile, InpBlackoutMinutes, ...) and all three demo PNGs are English (vision_analyze)."
+      },
+      "R20": {
+        "verdict": "FAIL",
+        "evidence": "every listing's own evidence boundary says the panel was not attached to a chart and not run; System A panel is uncompiled; System B is not an MQL5 product so cannot enter the tester."
+      },
+      "R21": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE 'AccountNumber|IsDemo|ACCOUNT_SERVER|SERVER_NAME' over panels -> NONE."
+      },
+      "R22": {
+        "verdict": "N/A",
+        "evidence": "V.6: a demo EA/indicator cannot run on an online chart, so the Market demo is tester-only. Panel_News is live-chart-only (calendar API FUNCTION_NOT_ALLOWED 4014 in the tester) -> its demo demonstrates nothing."
+      },
+      "R23": {
+        "verdict": "N/A",
+        "evidence": "flat 20%: $100 -> $80 (re-verified from the help page's own '100 USD - 20% = 80 USD'). $30 is the minimum PRICE (R18), not a fee."
+      },
+      "R24": {
+        "verdict": "N/A",
+        "evidence": "one-week payment hold; informational."
+      },
+      "R25": {
+        "verdict": "PASS",
+        "evidence": "descriptions are non-misleading and state what the product refuses; the one exposure is the withheld-bot screenshot (R28)."
+      },
+      "R26": {
+        "verdict": "FAIL",
+        "evidence": "Name field allows Latin+digits only, <=50 chars. Measured lengths: 58 / 68 / 83 / 61 / 146 / 98, all containing em-dash, underscore, parens, commas or periods."
+      },
+      "R27": {
+        "verdict": "FAIL",
+        "evidence": "find -iname '*logo*' -> nothing. No 200x200 / 140x140 / 60x60 asset exists."
+      },
+      "R28": {
+        "verdict": "FAIL",
+        "evidence": "format PASS (768x768, 1650x990, 1650x990 all >=720 on one side; English) but CONTENT FAIL: all three PNGs show a withheld bot's trade with +$ target figures, not the panel."
+      },
+      "R29": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "a fact about the principal; not verifiable from the repo."
+      },
+      "R30": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "seller identity-document check; a fact about the principal."
+      },
+      "R31": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "registration language; a fact about the principal."
+      },
+      "R32": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "activation count is a form value; not set yet."
+      },
+      "R33": {
+        "verdict": "PASS",
+        "evidence": "grep WebRequest/license over panels -> NONE; no personal-data collection."
+      },
+      "R34": {
+        "verdict": "PASS",
+        "evidence": "no third-party sales/accounting/licence/update systems; no WebRequest."
+      }
+    },
+    "P8": {
+      "R01": {
+        "verdict": "FAIL",
+        "evidence": "grep/find: five Panel_*.mq5 are MQL5; System B is tools/verification_report.py (Python, no MQL5 form in mql5/); System A chassis is src/mql5bots/system/chassis.py (Python); System A .mqh is a header not a program."
+      },
+      "R02": {
+        "verdict": "FAIL",
+        "evidence": "ls -la mql5/Panel_*.ex5: all five .ex5 present. find RiskGovernancePanel* -> .mq5 only (no .ex5). System B has no EX5."
+      },
+      "R03": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE '#import|DllImport|.dll' over all panel + system mql5 sources -> NO DLL/IMPORT FOUND. (System B is not an MQL5 product; N/A in practice.)"
+      },
+      "R04": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py over the paste-ready copy: profit-word hits are row labels (Win rate, Profit factor, Gross profit), negations (never a return, not a promise) and function descriptions. No profit claim."
+      },
+      "R05": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py superlative regex (24 stems) over all 7 listings -> 0 hits."
+      },
+      "R06": {
+        "verdict": "PASS",
+        "evidence": "The only visual asset (docs/demo/*.png) is a backtest-derived render of Apex_FadeExtreme, labelled 'RENDER FROM MEASURED DATA - NOT A LIVE SESSION CAPTURE' and showing a loss; the moderator's reading is discretionary. System B's refutation case (1150.35 pp) is quoted as a measured failure, not a result."
+      },
+      "R07": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py third-party-link regex over the paste-ready copy -> 0 hits. (The embedded #property link is R15, not R07.)"
+      },
+      "R08": {
+        "verdict": "PASS",
+        "evidence": "titles are plain and descriptive; no flashy/immodest wording. Length is an R26 issue, not R08."
+      },
+      "R09": {
+        "verdict": "PASS",
+        "evidence": "screenshots show currency FIGURES in a panel render, not images of money or valuables."
+      },
+      "R10": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "no logo asset exists; screenshot aesthetics are an explicit moderator judgement (rules IV.11: the Administration may remove without explaining)."
+      },
+      "R11": {
+        "verdict": "PASS",
+        "evidence": "no awards, certificates or testimonial images anywhere in the assets or copy."
+      },
+      "R12": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "copy is calm, but uses abbreviations (P/L, SL, TP, bps, PBO, MinBTL, AUC, HMAC-SHA256, GateReceipt); IV.3 asks for no abbreviations. Moderator judgement."
+      },
+      "R13": {
+        "verdict": "PASS",
+        "evidence": "docs/LAUNCH_PLAN.md L21: Panel_Core is 'the shared shell the three draw on; it is plumbing and is not a product alone'. Listing the shell would be the IV.8 variant-family pattern."
+      },
+      "R14": {
+        "verdict": "PASS",
+        "evidence": "s2_scan.py name-token check: no Demo/Free/Trial/Light in any product NAME. (The 'demo downloads' hits are the comparator's metric, not our name.)"
+      },
+      "R15": {
+        "verdict": "FAIL",
+        "evidence": "grep '#property link' -> https://a2zsoc.com in Panel_Core, Panel_Risk, Panel_Journal, Panel_News, Panel_Enforcement and RiskGovernancePanel.mq5. IV.10 forbids links to third-party resources / custom panels with such links. Fix target: the product's own mql5.com page."
+      },
+      "R16": {
+        "verdict": "FAIL",
+        "evidence": "arrow glyph '->' appears in Panel_Journal and Panel_News feature bullets (HistorySelect -> ...; CalendarCountryById -> ...). IV.11: no special characters/icons/emojis. Placement-level, not removal."
+      },
+      "R17": {
+        "verdict": "N/A",
+        "evidence": "no product is offered free; IV.12 is informational."
+      },
+      "R18": {
+        "verdict": "PASS",
+        "evidence": "entry prices docs/PRICING_DECISION.md: Panel_Risk $49, Panel_Journal $39, Panel_News $79, Panel_Enforcement $59, System A+B $39. All >= $30."
+      },
+      "R19": {
+        "verdict": "PASS",
+        "evidence": "#property description strings, input names (InpRecordFile, InpBlackoutMinutes, ...) and all three demo PNGs are English (vision_analyze)."
+      },
+      "R20": {
+        "verdict": "FAIL",
+        "evidence": "every listing's own evidence boundary says the panel was not attached to a chart and not run; System A panel is uncompiled; System B is not an MQL5 product so cannot enter the tester."
+      },
+      "R21": {
+        "verdict": "PASS",
+        "evidence": "grep -rniE 'AccountNumber|IsDemo|ACCOUNT_SERVER|SERVER_NAME' over panels -> NONE."
+      },
+      "R22": {
+        "verdict": "N/A",
+        "evidence": "V.6: a demo EA/indicator cannot run on an online chart, so the Market demo is tester-only. Panel_News is live-chart-only (calendar API FUNCTION_NOT_ALLOWED 4014 in the tester) -> its demo demonstrates nothing."
+      },
+      "R23": {
+        "verdict": "N/A",
+        "evidence": "flat 20%: $100 -> $80 (re-verified from the help page's own '100 USD - 20% = 80 USD'). $30 is the minimum PRICE (R18), not a fee."
+      },
+      "R24": {
+        "verdict": "N/A",
+        "evidence": "one-week payment hold; informational."
+      },
+      "R25": {
+        "verdict": "PASS",
+        "evidence": "descriptions are non-misleading and state what the product refuses; the one exposure is the withheld-bot screenshot (R28)."
+      },
+      "R26": {
+        "verdict": "FAIL",
+        "evidence": "Name field allows Latin+digits only, <=50 chars. Measured lengths: 58 / 68 / 83 / 61 / 146 / 98, all containing em-dash, underscore, parens, commas or periods."
+      },
+      "R27": {
+        "verdict": "FAIL",
+        "evidence": "find -iname '*logo*' -> nothing. No 200x200 / 140x140 / 60x60 asset exists."
+      },
+      "R28": {
+        "verdict": "FAIL",
+        "evidence": "format PASS (768x768, 1650x990, 1650x990 all >=720 on one side; English) but CONTENT FAIL: all three PNGs show a withheld bot's trade with +$ target figures, not the panel."
+      },
+      "R29": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "a fact about the principal; not verifiable from the repo."
+      },
+      "R30": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "seller identity-document check; a fact about the principal."
+      },
+      "R31": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "registration language; a fact about the principal."
+      },
+      "R32": {
+        "verdict": "CANNOT-VERIFY",
+        "evidence": "activation count is a form value; not set yet."
+      },
+      "R33": {
+        "verdict": "PASS",
+        "evidence": "grep WebRequest/license over panels -> NONE; no personal-data collection."
+      },
+      "R34": {
+        "verdict": "PASS",
+        "evidence": "no third-party sales/accounting/licence/update systems; no WebRequest."
+      }
+    }
+  },
+  "cannot_be_satisfied_by_packaging": [
+    {
+      "id": "H1",
+      "rule": "R29/R30/R31",
+      "what": "Seller status, KYC (identity-document photographs in English) and the 18+ requirement. A fact about the principal - must be asked, not researched."
+    },
+    {
+      "id": "H2",
+      "rule": "R26",
+      "what": "Choose a <=50-char Latin+digit, unique Name per product; keep the long title for the description body."
+    },
+    {
+      "id": "H3",
+      "rule": "R27",
+      "what": "Produce the logo set 200x200 / 140x140 / 60x60. No asset exists."
+    },
+    {
+      "id": "H4",
+      "rule": "R28/R04/R06",
+      "what": "Produce a real capture of the PRODUCT on a chart. The current assets render a withheld bot's backtest trade. Needs a working terminal on a real desktop."
+    },
+    {
+      "id": "H5",
+      "rule": "R20",
+      "what": "Attach and run each panel (tester pass) so its runtime behaviour is proven. Every listing says the panel was never attached or run."
+    },
+    {
+      "id": "H6",
+      "rule": "R15",
+      "what": "Remove the #property link https://a2zsoc.com from all five panels (point it at the mql5.com product page) and recompile; re-read the Result: N errors log and the new .ex5."
+    },
+    {
+      "id": "H7",
+      "rule": "R01/R02",
+      "what": "Give System A and System B a compiled MQL5 EX5 deliverable, or drop the bundle. System B has NO MQL5 source; System A's panel is uncompiled and its library shape is a header. Engineering decision, not packaging."
+    },
+    {
+      "id": "H8",
+      "rule": "R20",
+      "what": "Upload, the automatic validation pass, and moderation itself. Only MetaQuotes can pass moderation."
+    }
+  ],
+  "commission": {
+    "rule": "VII.4 flat 20% (re-verified; help page states 100 USD - 20% = 80 USD)",
+    "minimum_price_rule": "IV.13 minimum PRICE of a paid product is $30 - NOT a minimum fee",
+    "correction": "Reading $30 as a minimum fee gives max(20%, $30) = $70 at $100; the flat-20% reading gives $80. Correct: $100 -> $80.",
+    "nets": {
+      "$39": "$31.20",
+      "$49": "$39.20",
+      "$59": "$47.20",
+      "$79": "$63.20",
+      "$99": "$79.20"
+    },
+    "realised": false,
+    "realised_note": "No listing published, no sale made -> no commission charged; none of these nets is a realised amount."
+  },
+  "commercial_claims": [],
+  "commercial_claims_note": "No revenue, CAC, LTV or retention figure is present - uncomputable at zero customers."
+}

@@ -1,0 +1,38 @@
+{
+ "target_off": {
+  "shipped_clock5_signal_gate": {
+   "all": 115.67,
+   "trades": 1405
+  },
+  "clock6_declared": {
+   "all": 121.26,
+   "trades": 1405
+  },
+  "entry_bar_session_gate": {
+   "all": -257.9,
+   "trades": 1213
+  },
+  "both_corrected": {
+   "all": -293.26,
+   "trades": 1213
+  }
+ },
+ "target_on": {
+  "shipped_clock5_signal_gate": {
+   "all": -477.21,
+   "trades": 1405
+  },
+  "clock6_declared": {
+   "all": -471.72,
+   "trades": 1405
+  },
+  "entry_bar_session_gate": {
+   "all": -551.25,
+   "trades": 1213
+  },
+  "both_corrected": {
+   "all": -486.24,
+   "trades": 1213
+  }
+ }
+}

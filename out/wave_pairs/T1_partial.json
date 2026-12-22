@@ -1,0 +1,444 @@
+{
+ "wave": "WAVE_PAIRS",
+ "unit": "T1-partial",
+ "status": "PARTIAL",
+ "why_partial": "31 of the planned grid cells completed before the MT5 session logged out; the remaining cells and all of T2 (USDCHF/SNB) are NOT MEASURED for that reason.",
+ "model": "Model=1, 1-minute OHLC, leverage 1:1, deposit 10,000 USD",
+ "n_reports": 31,
+ "rows": [
+  {
+   "bot": "Apex_ExecutionAC",
+   "sym": "GBPUSD",
+   "year": 2025,
+   "net": -14.0,
+   "trades": 1.0,
+   "dd": 14.0,
+   "ddpct": {
+    "abs": 14.0,
+    "rel_pct": 0.14
+   },
+   "pf": 0.0,
+   "bars": 6172.0
+  },
+  {
+   "bot": "Apex_ExecutionAC",
+   "sym": "GBPUSD",
+   "year": 2026,
+   "net": -12.0,
+   "trades": 1.0,
+   "dd": 12.0,
+   "ddpct": {
+    "abs": 12.0,
+    "rel_pct": 0.12
+   },
+   "pf": 0.0,
+   "bars": 4959.0
+  },
+  {
+   "bot": "Apex_ExecutionAC",
+   "sym": "USDJPY",
+   "year": 2024,
+   "net": -15.0,
+   "trades": 1.0,
+   "dd": 15.0,
+   "ddpct": {
+    "abs": 15.0,
+    "rel_pct": 0.15
+   },
+   "pf": 0.0,
+   "bars": 6202.0
+  },
+  {
+   "bot": "Apex_ExecutionAC",
+   "sym": "USDJPY",
+   "year": 2025,
+   "net": -11.48,
+   "trades": 1.0,
+   "dd": 11.48,
+   "ddpct": {
+    "abs": 11.48,
+    "rel_pct": 0.11
+   },
+   "pf": 0.0,
+   "bars": 6173.0
+  },
+  {
+   "bot": "Apex_ExecutionAC",
+   "sym": "USDJPY",
+   "year": 2026,
+   "net": -11.5,
+   "trades": 1.0,
+   "dd": 11.5,
+   "ddpct": {
+    "abs": 11.5,
+    "rel_pct": 0.12
+   },
+   "pf": 0.0,
+   "bars": 4960.0
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "sym": "GBPUSD",
+   "year": 2023,
+   "net": -63.95,
+   "trades": 383.0,
+   "dd": 247.68,
+   "ddpct": {
+    "abs": 423.06,
+    "rel_pct": 4.16
+   },
+   "pf": 0.98,
+   "bars": 6208.0
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "sym": "GBPUSD",
+   "year": 2024,
+   "net": 373.97,
+   "trades": 356.0,
+   "dd": 51.07,
+   "ddpct": {
+    "abs": 315.97,
+    "rel_pct": 3.01
+   },
+   "pf": 1.19,
+   "bars": 6202.0
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "sym": "GBPUSD",
+   "year": 2025,
+   "net": -351.2,
+   "trades": 353.0,
+   "dd": 556.09,
+   "ddpct": {
+    "abs": 630.22,
+    "rel_pct": 6.26
+   },
+   "pf": 0.82,
+   "bars": 6172.0
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "sym": "GBPUSD",
+   "year": 2026,
+   "net": -112.03,
+   "trades": 358.0,
+   "dd": 250.8,
+   "ddpct": {
+    "abs": 250.8,
+    "rel_pct": 2.51
+   },
+   "pf": 0.93,
+   "bars": 4959.0
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "sym": "USDJPY",
+   "year": 2024,
+   "net": -663.67,
+   "trades": 328.0,
+   "dd": 664.83,
+   "ddpct": {
+    "abs": 847.08,
+    "rel_pct": 8.32
+   },
+   "pf": 0.72,
+   "bars": 6202.0
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "sym": "USDJPY",
+   "year": 2025,
+   "net": -456.92,
+   "trades": 361.0,
+   "dd": 538.15,
+   "ddpct": {
+    "abs": 943.88,
+    "rel_pct": 9.07
+   },
+   "pf": 0.83,
+   "bars": 6173.0
+  },
+  {
+   "bot": "Apex_FadeExtreme",
+   "sym": "USDJPY",
+   "year": 2026,
+   "net": -160.5,
+   "trades": 274.0,
+   "dd": 372.38,
+   "ddpct": {
+    "abs": 403.49,
+    "rel_pct": 4.02
+   },
+   "pf": 0.87,
+   "bars": 4960.0
+  },
+  {
+   "bot": "Apex_GoldTrend",
+   "sym": "GBPUSD",
+   "year": 2024,
+   "net": 230.01,
+   "trades": 112.0,
+   "dd": 455.57,
+   "ddpct": {
+    "abs": 507.68,
+    "rel_pct": 5.05
+   },
+   "pf": 1.08,
+   "bars": 1553.0
+  },
+  {
+   "bot": "Apex_GoldTrend",
+   "sym": "USDJPY",
+   "year": 2024,
+   "net": 230.01,
+   "trades": 112.0,
+   "dd": 455.57,
+   "ddpct": {
+    "abs": 507.68,
+    "rel_pct": 5.05
+   },
+   "pf": 1.08,
+   "bars": 1553.0
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "sym": "GBPUSD",
+   "year": 2024,
+   "net": 0.0,
+   "trades": 0.0,
+   "dd": 0.0,
+   "ddpct": {
+    "abs": 0.0,
+    "rel_pct": 0.0
+   },
+   "pf": 0.0,
+   "bars": 6202.0
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "sym": "GBPUSD",
+   "year": 2025,
+   "net": 0.0,
+   "trades": 0.0,
+   "dd": 0.0,
+   "ddpct": {
+    "abs": 0.0,
+    "rel_pct": 0.0
+   },
+   "pf": 0.0,
+   "bars": 6172.0
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "sym": "GBPUSD",
+   "year": 2026,
+   "net": 0.0,
+   "trades": 0.0,
+   "dd": 0.0,
+   "ddpct": {
+    "abs": 0.0,
+    "rel_pct": 0.0
+   },
+   "pf": 0.0,
+   "bars": 4959.0
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "sym": "USDJPY",
+   "year": 2025,
+   "net": -82.91,
+   "trades": 363.0,
+   "dd": 155.04,
+   "ddpct": {
+    "abs": 318.32,
+    "rel_pct": 3.13
+   },
+   "pf": 0.96,
+   "bars": 6173.0
+  },
+  {
+   "bot": "Apex_QuoteLadder",
+   "sym": "USDJPY",
+   "year": 2026,
+   "net": 336.74,
+   "trades": 419.0,
+   "dd": 48.87,
+   "ddpct": {
+    "abs": 161.73,
+    "rel_pct": 1.58
+   },
+   "pf": 1.17,
+   "bars": 4960.0
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "sym": "GBPUSD",
+   "year": 2025,
+   "net": -477.1,
+   "trades": 226.0,
+   "dd": 513.04,
+   "ddpct": {
+    "abs": 526.62,
+    "rel_pct": 5.26
+   },
+   "pf": 0.7,
+   "bars": 6172.0
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "sym": "GBPUSD",
+   "year": 2026,
+   "net": -195.78,
+   "trades": 191.0,
+   "dd": 240.54,
+   "ddpct": {
+    "abs": 253.86,
+    "rel_pct": 2.54
+   },
+   "pf": 0.82,
+   "bars": 4959.0
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "sym": "USDJPY",
+   "year": 2024,
+   "net": 309.51,
+   "trades": 214.0,
+   "dd": 126.35,
+   "ddpct": {
+    "abs": 192.97,
+    "rel_pct": 1.92
+   },
+   "pf": 1.21,
+   "bars": 6202.0
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "sym": "USDJPY",
+   "year": 2025,
+   "net": 62.23,
+   "trades": 209.0,
+   "dd": 55.57,
+   "ddpct": {
+    "abs": 253.27,
+    "rel_pct": 2.47
+   },
+   "pf": 1.04,
+   "bars": 6173.0
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "sym": "USDJPY",
+   "year": 2026,
+   "net": -231.49,
+   "trades": 160.0,
+   "dd": 258.38,
+   "ddpct": {
+    "abs": 262.39,
+    "rel_pct": 2.62
+   },
+   "pf": 0.76,
+   "bars": 4960.0
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "sym": "GBPUSD",
+   "year": 2023,
+   "net": 0.0,
+   "trades": 0.0,
+   "dd": 0.0,
+   "ddpct": {
+    "abs": 0.0,
+    "rel_pct": 0.0
+   },
+   "pf": 0.0,
+   "bars": 0.0
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "sym": "GBPUSD",
+   "year": 2024,
+   "net": 182.71,
+   "trades": 146.0,
+   "dd": 30.57,
+   "ddpct": {
+    "abs": 150.34,
+    "rel_pct": 1.47
+   },
+   "pf": 1.16,
+   "bars": 6202.0
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "sym": "GBPUSD",
+   "year": 2025,
+   "net": -810.0,
+   "trades": 157.0,
+   "dd": 810.53,
+   "ddpct": {
+    "abs": 810.53,
+    "rel_pct": 8.11
+   },
+   "pf": 0.45,
+   "bars": 6172.0
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "sym": "GBPUSD",
+   "year": 2026,
+   "net": -267.75,
+   "trades": 120.0,
+   "dd": 279.92,
+   "ddpct": {
+    "abs": 279.92,
+    "rel_pct": 2.8
+   },
+   "pf": 0.75,
+   "bars": 4959.0
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "sym": "USDJPY",
+   "year": 2024,
+   "net": -801.36,
+   "trades": 328.0,
+   "dd": 864.39,
+   "ddpct": {
+    "abs": 908.17,
+    "rel_pct": 9.04
+   },
+   "pf": 0.72,
+   "bars": 6202.0
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "sym": "USDJPY",
+   "year": 2025,
+   "net": -33.12,
+   "trades": 94.0,
+   "dd": 222.32,
+   "ddpct": {
+    "abs": 349.68,
+    "rel_pct": 3.45
+   },
+   "pf": 0.97,
+   "bars": 6173.0
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "sym": "USDJPY",
+   "year": 2026,
+   "net": -131.72,
+   "trades": 244.0,
+   "dd": 268.35,
+   "ddpct": {
+    "abs": 306.08,
+    "rel_pct": 3.05
+   },
+   "pf": 0.92,
+   "bars": 4960.0
+  }
+ ]
+}

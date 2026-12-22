@@ -1,0 +1,52 @@
+{
+ "candidate": {
+  "hypothesis": "the yield-curve macro regime (FRED 10Y-2Y spread) as a risk dial",
+  "id": "yield_curve_regime",
+  "params": {
+   "dev_window": [
+    "1976-06-01",
+    "2004-12-31"
+   ],
+   "direction": "dial",
+   "measured_cost_bps": 22.185,
+   "scale": 0.0,
+   "test_window": [
+    "2005-01-01",
+    "2026-10-16"
+   ],
+   "threshold_sessions": 20,
+   "trial_family_size": 8
+  },
+  "registered_at": "2026-10-17T20:57:03.419365+00:00",
+  "source": "out/wave_alpha/A1.json",
+  "status": "retired",
+  "version": 1
+ },
+ "candidate_id": "yield_curve_regime",
+ "disposition": "fails-gate",
+ "gate_evidence": {
+  "buyhold_total_return": 11.57960228735328,
+  "checks": {
+   "deflated_sharpe_ge_0.97": true,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": false,
+   "positive_net_at_measured_cost": true
+  },
+  "command": "python out/wave_alpha/measure_a1.py",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": 1.0,
+  "gate_passed": false,
+  "information_ratio": -0.35400809628144414,
+  "measured_cost_bps": 22.185,
+  "n_trials": 7,
+  "net_total_return": 6.882602356608736,
+  "not_measured": [],
+  "pbo": 0.0,
+  "record": "out/wave_alpha/A1.json",
+  "window": "2005-01-01..2026-10-16"
+ },
+ "note": "the runner EVALUATES: gate_passed is the only pass signal, and this runner never promotes on a raw return. None is NOT MEASURED, never 0.",
+ "promoted": false,
+ "unit": "L1",
+ "wave": "WAVE_LOOP"
+}

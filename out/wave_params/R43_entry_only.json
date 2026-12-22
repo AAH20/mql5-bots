@@ -1,0 +1,2785 @@
+{
+  "answer": "THE ENTRY FORECASTS. The exit does not harvest the edge: with the ATR stop and the time stop removed and every one of R17's own entries simply held for a fixed 480 hours, the book still earns 13.582 bps gross / 13.404 bps net per round trip against R17's 13.553 -- 100.2% of the edge kept -- and that is 3.03 sd above a 20-seed random-direction control on the same entries (-0.058 bps mean, sd 4.507). The stop is P&L-neutral on those entries by construction: 58% of R17's trades exit on it, yet removing it moves the pooled figure by +0.029 bps. What the exit REALLY contributes is the entry schedule: the same signal run as a standalone fixed-hold book -- where the slot is freed only by the hold, not by a stop -- takes a different set of 51% of the entries and earns -0.449 bps (-3.3% of R17), indistinguishable from a coin (0.26 sd, 8 of 20 seeds beat it). The split shows why: the entries both books take earn 23.880 bps, the entries only the stop licenses earn 12.672 bps on 2560 trades, and the entries only a fixed-hold cadence produces earn -6.308 bps -- so the money is in the entry POPULATION the stop re-arms, not in the stop's truncation and not in the hold. The forecast is real and short-dated: on R17's entries 62.2% of the full 480-hour edge is already on the books after 24 hours (8.423 bps, 5.57 sd above its control).",
+  "baseline_gate": {
+    "all_reproduce": true,
+    "checks": {
+      "EURUSD": {
+        "atr_mult": 15.0,
+        "gross_bps": 27.666073,
+        "hold_bars": 480,
+        "ok": true,
+        "open_hour": 6,
+        "r17_bps": 27.666073,
+        "r17_trades": 561,
+        "t_stat": 3.706616,
+        "trades": 561
+      },
+      "GBPUSD": {
+        "atr_mult": 15.0,
+        "gross_bps": 14.279216,
+        "hold_bars": 480,
+        "ok": true,
+        "open_hour": 8,
+        "r17_bps": 14.279216,
+        "r17_trades": 543,
+        "t_stat": 1.832659,
+        "trades": 543
+      },
+      "USDCHF": {
+        "atr_mult": 2.0,
+        "gross_bps": 11.47645,
+        "hold_bars": 480,
+        "ok": true,
+        "open_hour": 8,
+        "r17_bps": 11.47645,
+        "r17_trades": 1731,
+        "t_stat": 3.718735,
+        "trades": 1731
+      }
+    },
+    "exits_in_the_baseline": {
+      "EURUSD": {
+        "end of test": 28,
+        "stop": 112,
+        "time_stop": 421
+      },
+      "GBPUSD": {
+        "end of test": 28,
+        "stop": 107,
+        "time_stop": 408
+      },
+      "USDCHF": {
+        "end of test": 27,
+        "stop": 1428,
+        "time_stop": 276
+      }
+    },
+    "gate": "R17 exact for all three instruments, or no stripped number is reported",
+    "pooled": {
+      "gross_bps": 13.552548,
+      "gross_usd": 28713.97,
+      "t_stat": 5.043541,
+      "trades": 2835
+    },
+    "share_exiting_on_the_stop": 0.580952
+  },
+  "confound_control_r17_entries_reheld": {
+    "POOLED": {
+      "120": {
+        "captured_frac_of_r17": 0.7807,
+        "captured_frac_of_r17_net": 0.7676,
+        "coinflip_direction": {
+          "max_gross_bps": 3.492619,
+          "mean_gross_bps": -0.345819,
+          "mean_net_bps": -0.523819,
+          "mean_trades": 2835.0,
+          "min_gross_bps": -3.388821,
+          "sd_gross_bps": 2.158865,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.0,
+          "z_of_real_over_control": 5.061
+        },
+        "hold_hours": 120,
+        "invert": {
+          "gross_bps": -10.581138124838704,
+          "gross_usd": -22418.39999999998,
+          "net_bps": -10.759138124838646,
+          "net_usd": -22795.53099979586,
+          "reasons": {
+            "fixed_hold": 2835
+          },
+          "t_stat_engine_pnl_net": -4.4427555754952355,
+          "t_stat_gross": -4.369450542385627,
+          "t_stat_gross_bps": -4.4023012472254,
+          "t_stat_net_bps": -4.484605609166246,
+          "trades": 2835,
+          "turnover_usd": 21187134.82000002,
+          "win_rate": 0.4606701940035273
+        },
+        "margin_over_coinflip_bps": 10.927,
+        "real": {
+          "gross_bps": 10.581138124838704,
+          "gross_usd": 22418.39999999998,
+          "net_bps": 10.403138124838666,
+          "net_usd": 22041.2690002039,
+          "reasons": {
+            "fixed_hold": 2835
+          },
+          "t_stat_engine_pnl_net": 4.296137241112126,
+          "t_stat_gross": 4.369450542385627,
+          "t_stat_gross_bps": 4.4023012472254,
+          "t_stat_net_bps": 4.319996885284567,
+          "trades": 2835,
+          "turnover_usd": 21187134.82000002,
+          "win_rate": 0.5386243386243387
+        }
+      },
+      "24": {
+        "captured_frac_of_r17": 0.6215,
+        "captured_frac_of_r17_net": 0.6084,
+        "coinflip_direction": {
+          "max_gross_bps": 2.874122,
+          "mean_gross_bps": 0.066715,
+          "mean_net_bps": -0.111285,
+          "mean_trades": 2835.0,
+          "min_gross_bps": -2.701762,
+          "sd_gross_bps": 1.500985,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.0,
+          "z_of_real_over_control": 5.567
+        },
+        "hold_hours": 24,
+        "invert": {
+          "gross_bps": -8.423196506567542,
+          "gross_usd": -17846.339999999967,
+          "net_bps": -8.601196506567527,
+          "net_usd": -18223.470999795936,
+          "reasons": {
+            "fixed_hold": 2835
+          },
+          "t_stat_engine_pnl_net": -6.214614395937011,
+          "t_stat_gross": -6.0867027151446305,
+          "t_stat_gross_bps": -6.1753694373552195,
+          "t_stat_net_bps": -6.326056623103453,
+          "trades": 2835,
+          "turnover_usd": 21187134.82000002,
+          "win_rate": 0.44761904761904764
+        },
+        "margin_over_coinflip_bps": 8.356,
+        "real": {
+          "gross_bps": 8.423196506567542,
+          "gross_usd": 17846.339999999967,
+          "net_bps": 8.245196506567538,
+          "net_usd": 17469.20900020396,
+          "reasons": {
+            "fixed_hold": 2835
+          },
+          "t_stat_engine_pnl_net": 5.958754564522339,
+          "t_stat_gross": 6.0867027151446305,
+          "t_stat_gross_bps": 6.1753694373552195,
+          "t_stat_net_bps": 6.0246822516069845,
+          "trades": 2835,
+          "turnover_usd": 21187134.82000002,
+          "win_rate": 0.5499118165784832
+        }
+      },
+      "480": {
+        "captured_frac_of_r17": 1.0022,
+        "captured_frac_of_r17_net": 0.989,
+        "coinflip_direction": {
+          "max_gross_bps": 12.020781,
+          "mean_gross_bps": -0.057571,
+          "mean_net_bps": -0.235571,
+          "mean_trades": 2835.0,
+          "min_gross_bps": -7.500811,
+          "sd_gross_bps": 4.506797,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.0,
+          "z_of_real_over_control": 3.026
+        },
+        "hold_hours": 480,
+        "invert": {
+          "gross_bps": -13.58201108572546,
+          "gross_usd": -28776.390000000014,
+          "net_bps": -13.760011085725473,
+          "net_usd": -29153.520999796045,
+          "reasons": {
+            "end of sample": 5,
+            "fixed_hold": 2830
+          },
+          "t_stat_engine_pnl_net": -3.009531750490898,
+          "t_stat_gross": -2.9706503930265145,
+          "t_stat_gross_bps": -2.9314394724907324,
+          "t_stat_net_bps": -2.974931897863388,
+          "trades": 2835,
+          "turnover_usd": 21187134.82000002,
+          "win_rate": 0.46455026455026455
+        },
+        "margin_over_coinflip_bps": 13.64,
+        "real": {
+          "gross_bps": 13.58201108572546,
+          "gross_usd": 28776.390000000014,
+          "net_bps": 13.404011085725472,
+          "net_usd": 28399.25900020404,
+          "reasons": {
+            "end of sample": 5,
+            "fixed_hold": 2830
+          },
+          "t_stat_engine_pnl_net": 2.9317674023280382,
+          "t_stat_gross": 2.9706503930265145,
+          "t_stat_gross_bps": 2.9314394724907324,
+          "t_stat_net_bps": 2.8879470471180784,
+          "trades": 2835,
+          "turnover_usd": 21187134.82000002,
+          "win_rate": 0.5343915343915344
+        }
+      },
+      "960": {
+        "captured_frac_of_r17": 0.5963,
+        "captured_frac_of_r17_net": 0.5832,
+        "coinflip_direction": {
+          "max_gross_bps": 15.725496,
+          "mean_gross_bps": 0.951902,
+          "mean_net_bps": 0.773902,
+          "mean_trades": 2835.0,
+          "min_gross_bps": -11.144858,
+          "sd_gross_bps": 7.756068,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.2,
+          "z_of_real_over_control": 0.919
+        },
+        "hold_hours": 960,
+        "invert": {
+          "gross_bps": -8.081706254984732,
+          "gross_usd": -17122.819999999898,
+          "net_bps": -8.259706254984762,
+          "net_usd": -17499.95099979596,
+          "reasons": {
+            "end of sample": 10,
+            "fixed_hold": 2825
+          },
+          "t_stat_engine_pnl_net": -1.252789164866175,
+          "t_stat_gross": -1.2257956692152479,
+          "t_stat_gross_bps": -1.5733201278917934,
+          "t_stat_net_bps": -1.6036479685382707,
+          "trades": 2835,
+          "turnover_usd": 21187134.82000002,
+          "win_rate": 0.4828924162257496
+        },
+        "margin_over_coinflip_bps": 7.13,
+        "real": {
+          "gross_bps": 8.081706254984732,
+          "gross_usd": 17122.819999999898,
+          "net_bps": 7.903706254984746,
+          "net_usd": 16745.689000203925,
+          "reasons": {
+            "end of sample": 10,
+            "fixed_hold": 2825
+          },
+          "t_stat_engine_pnl_net": 1.1988019066187126,
+          "t_stat_gross": 1.2257956692152479,
+          "t_stat_gross_bps": 1.5733201278917934,
+          "t_stat_net_bps": 1.5429922872453237,
+          "trades": 2835,
+          "turnover_usd": 21187134.82000002,
+          "win_rate": 0.5171075837742505
+        }
+      }
+    },
+    "per_instrument": {
+      "EURUSD": {
+        "120": {
+          "captured_frac_of_r17": 0.4669,
+          "captured_frac_of_r17_net": 0.4604,
+          "coinflip_direction": {
+            "max_gross_bps": 7.282734,
+            "mean_gross_bps": -1.259424,
+            "mean_net_bps": -1.437424,
+            "mean_trades": 561.0,
+            "min_gross_bps": -7.565713,
+            "sd_gross_bps": 4.029011,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.0,
+            "z_of_real_over_control": 3.518
+          },
+          "entries": 561,
+          "hold_hours": 120,
+          "invert": {
+            "gross_bps": -12.916587303293781,
+            "gross_usd": -3031.7399999999843,
+            "net_bps": -13.094587303293796,
+            "net_usd": -3073.5195898659877,
+            "reasons": {
+              "fixed_hold": 561
+            },
+            "t_stat_engine_pnl_net": -3.1169707271817884,
+            "t_stat_gross": -3.074783856326614,
+            "t_stat_gross_bps": -2.602997461408914,
+            "t_stat_net_bps": -2.6411287846150553,
+            "trades": 561,
+            "turnover_usd": 2347167.97,
+            "win_rate": 0.4563279857397504
+          },
+          "margin_over_coinflip_bps": 14.176,
+          "note": "R17's own 561 entries re-priced at a fixed 120-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 12.916587303293781,
+            "gross_usd": 3031.7399999999843,
+            "net_bps": 12.738587303293798,
+            "net_usd": 2989.960410133988,
+            "reasons": {
+              "fixed_hold": 561
+            },
+            "t_stat_engine_pnl_net": 3.0325896500703537,
+            "t_stat_gross": 3.074783856326614,
+            "t_stat_gross_bps": 2.602997461408914,
+            "t_stat_net_bps": 2.564866138202769,
+            "trades": 561,
+            "turnover_usd": 2347167.97,
+            "win_rate": 0.5418894830659536
+          }
+        },
+        "24": {
+          "captured_frac_of_r17": 0.1885,
+          "captured_frac_of_r17_net": 0.182,
+          "coinflip_direction": {
+            "max_gross_bps": 3.158743,
+            "mean_gross_bps": -0.485837,
+            "mean_net_bps": -0.663837,
+            "mean_trades": 561.0,
+            "min_gross_bps": -6.056192,
+            "sd_gross_bps": 2.455475,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.0,
+            "z_of_real_over_control": 2.321
+          },
+          "entries": 561,
+          "hold_hours": 24,
+          "invert": {
+            "gross_bps": -5.21424122876048,
+            "gross_usd": -1223.8700000000044,
+            "net_bps": -5.392241228760479,
+            "net_usd": -1265.6495898660041,
+            "reasons": {
+              "fixed_hold": 561
+            },
+            "t_stat_engine_pnl_net": -2.4523021526364803,
+            "t_stat_gross": -2.371422821733797,
+            "t_stat_gross_bps": -2.3699711229896328,
+            "t_stat_net_bps": -2.442977197952898,
+            "trades": 561,
+            "turnover_usd": 2347167.97,
+            "win_rate": 0.47058823529411764
+          },
+          "margin_over_coinflip_bps": 5.7001,
+          "note": "R17's own 561 entries re-priced at a fixed 24-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 5.21424122876048,
+            "gross_usd": 1223.8700000000044,
+            "net_bps": 5.036241228760477,
+            "net_usd": 1182.0904101340036,
+            "reasons": {
+              "fixed_hold": 561
+            },
+            "t_stat_engine_pnl_net": 2.2905321940189523,
+            "t_stat_gross": 2.371422821733797,
+            "t_stat_gross_bps": 2.3699711229896328,
+            "t_stat_net_bps": 2.296965048026366,
+            "trades": 561,
+            "turnover_usd": 2347167.97,
+            "win_rate": 0.5240641711229946
+          }
+        },
+        "480": {
+          "captured_frac_of_r17": 0.878,
+          "captured_frac_of_r17_net": 0.8716,
+          "coinflip_direction": {
+            "max_gross_bps": 13.21303,
+            "mean_gross_bps": -3.466037,
+            "mean_net_bps": -3.644037,
+            "mean_trades": 561.0,
+            "min_gross_bps": -17.399777,
+            "sd_gross_bps": 8.24846,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.0,
+            "z_of_real_over_control": 3.365
+          },
+          "entries": 561,
+          "hold_hours": 480,
+          "invert": {
+            "gross_bps": -24.29148690197911,
+            "gross_usd": -5701.61999999999,
+            "net_bps": -24.469486901979117,
+            "net_usd": -5743.399589865992,
+            "reasons": {
+              "end of sample": 1,
+              "fixed_hold": 560
+            },
+            "t_stat_engine_pnl_net": -2.9995761659502977,
+            "t_stat_gross": -2.9778559185676583,
+            "t_stat_gross_bps": -2.7134821625578343,
+            "t_stat_net_bps": -2.7339799927633135,
+            "trades": 561,
+            "turnover_usd": 2347167.97,
+            "win_rate": 0.44385026737967914
+          },
+          "margin_over_coinflip_bps": 27.7575,
+          "note": "R17's own 561 entries re-priced at a fixed 480-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 24.29148690197911,
+            "gross_usd": 5701.61999999999,
+            "net_bps": 24.113486901979144,
+            "net_usd": 5659.8404101339975,
+            "reasons": {
+              "end of sample": 1,
+              "fixed_hold": 560
+            },
+            "t_stat_engine_pnl_net": 2.9561336208928366,
+            "t_stat_gross": 2.9778559185676583,
+            "t_stat_gross_bps": 2.7134821625578343,
+            "t_stat_net_bps": 2.6929843323523572,
+            "trades": 561,
+            "turnover_usd": 2347167.97,
+            "win_rate": 0.5561497326203209
+          }
+        },
+        "960": {
+          "captured_frac_of_r17": 0.467,
+          "captured_frac_of_r17_net": 0.4606,
+          "coinflip_direction": {
+            "max_gross_bps": 15.028707,
+            "mean_gross_bps": -2.718208,
+            "mean_net_bps": -2.896208,
+            "mean_trades": 561.0,
+            "min_gross_bps": -40.18251,
+            "sd_gross_bps": 13.323608,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.15,
+            "z_of_real_over_control": 1.174
+          },
+          "entries": 561,
+          "hold_hours": 960,
+          "invert": {
+            "gross_bps": -12.920293897841434,
+            "gross_usd": -3032.609999999987,
+            "net_bps": -13.098293897841424,
+            "net_usd": -3074.389589865985,
+            "reasons": {
+              "end of sample": 2,
+              "fixed_hold": 559
+            },
+            "t_stat_engine_pnl_net": -1.0836086371936688,
+            "t_stat_gross": -1.0688927194743512,
+            "t_stat_gross_bps": -1.18763661555693,
+            "t_stat_net_bps": -1.2013786636011454,
+            "trades": 561,
+            "turnover_usd": 2347167.97,
+            "win_rate": 0.48841354723707664
+          },
+          "margin_over_coinflip_bps": 15.6385,
+          "note": "R17's own 561 entries re-priced at a fixed 960-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 12.920293897841434,
+            "gross_usd": 3032.609999999987,
+            "net_bps": 12.742293897841433,
+            "net_usd": 2990.830410133987,
+            "reasons": {
+              "end of sample": 2,
+              "fixed_hold": 559
+            },
+            "t_stat_engine_pnl_net": 1.05417643368546,
+            "t_stat_gross": 1.0688927194743512,
+            "t_stat_gross_bps": 1.18763661555693,
+            "t_stat_net_bps": 1.173894567512715,
+            "trades": 561,
+            "turnover_usd": 2347167.97,
+            "win_rate": 0.5115864527629234
+          }
+        }
+      },
+      "GBPUSD": {
+        "120": {
+          "captured_frac_of_r17": 0.4842,
+          "captured_frac_of_r17_net": 0.4717,
+          "coinflip_direction": {
+            "max_gross_bps": 14.811821,
+            "mean_gross_bps": 1.293166,
+            "mean_net_bps": 1.115166,
+            "mean_trades": 543.0,
+            "min_gross_bps": -6.724977,
+            "sd_gross_bps": 5.658888,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.2,
+            "z_of_real_over_control": 0.993
+          },
+          "entries": 543,
+          "hold_hours": 120,
+          "invert": {
+            "gross_bps": -6.914111989644496,
+            "gross_usd": -1476.8799999999933,
+            "net_bps": -7.092111989644506,
+            "net_usd": -1514.9014610919953,
+            "reasons": {
+              "fixed_hold": 543
+            },
+            "t_stat_engine_pnl_net": -1.5607272405390304,
+            "t_stat_gross": -1.5215685615518448,
+            "t_stat_gross_bps": -1.563423710116536,
+            "t_stat_net_bps": -1.6000948984448062,
+            "trades": 543,
+            "turnover_usd": 2136037.139999999,
+            "win_rate": 0.4714548802946593
+          },
+          "margin_over_coinflip_bps": 5.6209,
+          "note": "R17's own 543 entries re-priced at a fixed 120-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 6.914111989644496,
+            "gross_usd": 1476.8799999999933,
+            "net_bps": 6.736111989644499,
+            "net_usd": 1438.858538907994,
+            "reasons": {
+              "fixed_hold": 543
+            },
+            "t_stat_engine_pnl_net": 1.4824083174526503,
+            "t_stat_gross": 1.5215685615518448,
+            "t_stat_gross_bps": 1.563423710116536,
+            "t_stat_net_bps": 1.5267525217882658,
+            "trades": 543,
+            "turnover_usd": 2136037.139999999,
+            "win_rate": 0.5267034990791897
+          }
+        },
+        "24": {
+          "captured_frac_of_r17": 0.3657,
+          "captured_frac_of_r17_net": 0.3533,
+          "coinflip_direction": {
+            "max_gross_bps": 4.807641,
+            "mean_gross_bps": 0.275019,
+            "mean_net_bps": 0.097019,
+            "mean_trades": 543.0,
+            "min_gross_bps": -4.872715,
+            "sd_gross_bps": 2.788152,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.0,
+            "z_of_real_over_control": 1.774
+          },
+          "entries": 543,
+          "hold_hours": 24,
+          "invert": {
+            "gross_bps": -5.222427920892783,
+            "gross_usd": -1115.5299999999963,
+            "net_bps": -5.400427920892788,
+            "net_usd": -1153.5514610919975,
+            "reasons": {
+              "fixed_hold": 543
+            },
+            "t_stat_engine_pnl_net": -2.5134160962226457,
+            "t_stat_gross": -2.430639392835921,
+            "t_stat_gross_bps": -2.5091553767779766,
+            "t_stat_net_bps": -2.5846316674943415,
+            "trades": 543,
+            "turnover_usd": 2136037.139999999,
+            "win_rate": 0.4530386740331492
+          },
+          "margin_over_coinflip_bps": 4.9474,
+          "note": "R17's own 543 entries re-priced at a fixed 24-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 5.222427920892783,
+            "gross_usd": 1115.5299999999963,
+            "net_bps": 5.04442792089279,
+            "net_usd": 1077.508538907998,
+            "reasons": {
+              "fixed_hold": 543
+            },
+            "t_stat_engine_pnl_net": 2.3478517970289916,
+            "t_stat_gross": 2.430639392835921,
+            "t_stat_gross_bps": 2.5091553767779766,
+            "t_stat_net_bps": 2.433679086061616,
+            "trades": 543,
+            "turnover_usd": 2136037.139999999,
+            "win_rate": 0.5469613259668509
+          }
+        },
+        "480": {
+          "captured_frac_of_r17": 0.8937,
+          "captured_frac_of_r17_net": 0.8812,
+          "coinflip_direction": {
+            "max_gross_bps": 17.08842,
+            "mean_gross_bps": 0.413687,
+            "mean_net_bps": 0.235687,
+            "mean_trades": 543.0,
+            "min_gross_bps": -13.119388,
+            "sd_gross_bps": 9.295699,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.15,
+            "z_of_real_over_control": 1.328
+          },
+          "entries": 543,
+          "hold_hours": 480,
+          "invert": {
+            "gross_bps": -12.760967255466358,
+            "gross_usd": -2725.79,
+            "net_bps": -12.938967255466352,
+            "net_usd": -2763.811461091999,
+            "reasons": {
+              "end of sample": 1,
+              "fixed_hold": 542
+            },
+            "t_stat_engine_pnl_net": -1.4954091276303865,
+            "t_stat_gross": -1.47485664052196,
+            "t_stat_gross_bps": -0.7877232794995832,
+            "t_stat_net_bps": -0.8073078731921677,
+            "trades": 543,
+            "turnover_usd": 2136037.139999999,
+            "win_rate": 0.49171270718232046
+          },
+          "margin_over_coinflip_bps": 12.3473,
+          "note": "R17's own 543 entries re-priced at a fixed 480-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 12.760967255466358,
+            "gross_usd": 2725.79,
+            "net_bps": 12.58296725546635,
+            "net_usd": 2687.7685389079984,
+            "reasons": {
+              "end of sample": 1,
+              "fixed_hold": 542
+            },
+            "t_stat_engine_pnl_net": 1.4543033612514564,
+            "t_stat_gross": 1.47485664052196,
+            "t_stat_gross_bps": 0.7877232794995832,
+            "t_stat_net_bps": 0.7681386858069977,
+            "trades": 543,
+            "turnover_usd": 2136037.139999999,
+            "win_rate": 0.5082872928176796
+          }
+        },
+        "960": {
+          "captured_frac_of_r17": 0.8656,
+          "captured_frac_of_r17_net": 0.8531,
+          "coinflip_direction": {
+            "max_gross_bps": 32.798166,
+            "mean_gross_bps": -1.08405,
+            "mean_net_bps": -1.26205,
+            "mean_trades": 543.0,
+            "min_gross_bps": -20.670942,
+            "sd_gross_bps": 12.590274,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.05,
+            "z_of_real_over_control": 1.068
+          },
+          "entries": 543,
+          "hold_hours": 960,
+          "invert": {
+            "gross_bps": -12.360131528424601,
+            "gross_usd": -2640.16999999999,
+            "net_bps": -12.5381315284246,
+            "net_usd": -2678.19146109199,
+            "reasons": {
+              "end of sample": 2,
+              "fixed_hold": 541
+            },
+            "t_stat_engine_pnl_net": -1.0317583409682722,
+            "t_stat_gross": -1.0171049507912209,
+            "t_stat_gross_bps": -1.1580130425642308,
+            "t_stat_net_bps": -1.1723859183842462,
+            "trades": 543,
+            "turnover_usd": 2136037.139999999,
+            "win_rate": 0.4604051565377532
+          },
+          "margin_over_coinflip_bps": 13.4442,
+          "note": "R17's own 543 entries re-priced at a fixed 960-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 12.360131528424601,
+            "gross_usd": 2640.16999999999,
+            "net_bps": 12.182131528424595,
+            "net_usd": 2602.148538907989,
+            "reasons": {
+              "end of sample": 2,
+              "fixed_hold": 541
+            },
+            "t_stat_engine_pnl_net": 1.0024516436917295,
+            "t_stat_gross": 1.0171049507912209,
+            "t_stat_gross_bps": 1.1580130425642308,
+            "t_stat_net_bps": 1.1436401667442155,
+            "trades": 543,
+            "turnover_usd": 2136037.139999999,
+            "win_rate": 0.5395948434622467
+          }
+        }
+      },
+      "USDCHF": {
+        "120": {
+          "captured_frac_of_r17": 0.9343,
+          "captured_frac_of_r17_net": 0.9187,
+          "coinflip_direction": {
+            "max_gross_bps": 4.062026,
+            "mean_gross_bps": -0.427031,
+            "mean_net_bps": -0.605031,
+            "mean_trades": 1731.0,
+            "min_gross_bps": -4.397576,
+            "sd_gross_bps": 2.559574,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.0,
+            "z_of_real_over_control": 4.356
+          },
+          "entries": 1731,
+          "hold_hours": 120,
+          "invert": {
+            "gross_bps": -10.721896171101639,
+            "gross_usd": -17909.779999999988,
+            "net_bps": -10.899896171101588,
+            "net_usd": -18207.109948837904,
+            "reasons": {
+              "fixed_hold": 1731
+            },
+            "t_stat_engine_pnl_net": -3.6865918334009953,
+            "t_stat_gross": -3.62649078113386,
+            "t_stat_gross_bps": -3.290321861328947,
+            "t_stat_net_bps": -3.3534706322479924,
+            "trades": 1731,
+            "turnover_usd": 16703929.709999999,
+            "win_rate": 0.4586943963027152
+          },
+          "margin_over_coinflip_bps": 11.1489,
+          "note": "R17's own 1731 entries re-priced at a fixed 120-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 10.721896171101639,
+            "gross_usd": 17909.779999999988,
+            "net_bps": 10.543896171101611,
+            "net_usd": 17612.450051161944,
+            "reasons": {
+              "fixed_hold": 1731
+            },
+            "t_stat_engine_pnl_net": 3.5663859845852506,
+            "t_stat_gross": 3.62649078113386,
+            "t_stat_gross_bps": 3.290321861328947,
+            "t_stat_net_bps": 3.2271730904099125,
+            "trades": 1731,
+            "turnover_usd": 16703929.709999999,
+            "win_rate": 0.5413056036972848
+          }
+        },
+        "24": {
+          "captured_frac_of_r17": 0.8089,
+          "captured_frac_of_r17_net": 0.7934,
+          "coinflip_direction": {
+            "max_gross_bps": 3.505486,
+            "mean_gross_bps": 0.117721,
+            "mean_net_bps": -0.060279,
+            "mean_trades": 1731.0,
+            "min_gross_bps": -3.330378,
+            "sd_gross_bps": 1.883273,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.0,
+            "z_of_real_over_control": 4.867
+          },
+          "entries": 1731,
+          "hold_hours": 24,
+          "invert": {
+            "gross_bps": -9.283408317215656,
+            "gross_usd": -15506.939999999971,
+            "net_bps": -9.46140831721567,
+            "net_usd": -15804.269948837991,
+            "reasons": {
+              "fixed_hold": 1731
+            },
+            "t_stat_engine_pnl_net": -5.555882355390556,
+            "t_stat_gross": -5.4517021314777905,
+            "t_stat_gross_bps": -5.124179098796753,
+            "t_stat_net_bps": -5.2351658613396355,
+            "trades": 1731,
+            "turnover_usd": 16703929.709999999,
+            "win_rate": 0.43847487001733104
+          },
+          "margin_over_coinflip_bps": 9.1657,
+          "note": "R17's own 1731 entries re-priced at a fixed 24-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 9.283408317215656,
+            "gross_usd": 15506.939999999971,
+            "net_bps": 9.10540831721565,
+            "net_usd": 15209.610051161959,
+            "reasons": {
+              "fixed_hold": 1731
+            },
+            "t_stat_engine_pnl_net": 5.34750720903792,
+            "t_stat_gross": 5.4517021314777905,
+            "t_stat_gross_bps": 5.124179098796753,
+            "t_stat_net_bps": 5.013192336253865,
+            "trades": 1731,
+            "turnover_usd": 16703929.709999999,
+            "win_rate": 0.559214326978625
+          }
+        },
+        "480": {
+          "captured_frac_of_r17": 1.0615,
+          "captured_frac_of_r17_net": 1.046,
+          "coinflip_direction": {
+            "max_gross_bps": 17.048611,
+            "mean_gross_bps": 0.36111,
+            "mean_net_bps": 0.18311,
+            "mean_trades": 1731.0,
+            "min_gross_bps": -7.01156,
+            "sd_gross_bps": 5.481134,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.05,
+            "z_of_real_over_control": 2.157
+          },
+          "entries": 1731,
+          "hold_hours": 480,
+          "invert": {
+            "gross_bps": -12.18215135796333,
+            "gross_usd": -20348.980000000047,
+            "net_bps": -12.360151357963339,
+            "net_usd": -20646.309948838065,
+            "reasons": {
+              "end of sample": 3,
+              "fixed_hold": 1728
+            },
+            "t_stat_engine_pnl_net": -2.216478562009246,
+            "t_stat_gross": -2.1845871672305943,
+            "t_stat_gross_bps": -1.8174562466861286,
+            "t_stat_net_bps": -1.8505801184706352,
+            "trades": 1731,
+            "turnover_usd": 16703929.709999999,
+            "win_rate": 0.462738301559792
+          },
+          "margin_over_coinflip_bps": 11.821,
+          "note": "R17's own 1731 entries re-priced at a fixed 480-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 12.18215135796333,
+            "gross_usd": 20348.980000000047,
+            "net_bps": 12.004151357963321,
+            "net_usd": 20051.650051162036,
+            "reasons": {
+              "end of sample": 3,
+              "fixed_hold": 1728
+            },
+            "t_stat_engine_pnl_net": 2.1526948854904617,
+            "t_stat_gross": 2.1845871672305943,
+            "t_stat_gross_bps": 1.8174562466861286,
+            "t_stat_net_bps": 1.7843323749016209,
+            "trades": 1731,
+            "turnover_usd": 16703929.709999999,
+            "win_rate": 0.5355285961871751
+          }
+        },
+        "960": {
+          "captured_frac_of_r17": 0.5973,
+          "captured_frac_of_r17_net": 0.5818,
+          "coinflip_direction": {
+            "max_gross_bps": 22.053505,
+            "mean_gross_bps": 1.72796,
+            "mean_net_bps": 1.54996,
+            "mean_trades": 1731.0,
+            "min_gross_bps": -12.762913,
+            "sd_gross_bps": 9.222104,
+            "seed_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "seeds": 20,
+            "share_of_seeds_beating_real": 0.35,
+            "z_of_real_over_control": 0.556
+          },
+          "entries": 1731,
+          "hold_hours": 960,
+          "invert": {
+            "gross_bps": -6.854698384623384,
+            "gross_usd": -11450.039999999954,
+            "net_bps": -7.032698384623374,
+            "net_usd": -11747.369948837937,
+            "reasons": {
+              "end of sample": 6,
+              "fixed_hold": 1725
+            },
+            "t_stat_engine_pnl_net": -0.8746259470621176,
+            "t_stat_gross": -0.8524916839499684,
+            "t_stat_gross_bps": -0.7296726634442875,
+            "t_stat_net_bps": -0.7527049623139064,
+            "trades": 1731,
+            "turnover_usd": 16703929.709999999,
+            "win_rate": 0.488157134604275
+          },
+          "margin_over_coinflip_bps": 5.1267,
+          "note": "R17's own 1731 entries re-priced at a fixed 960-hour hold with the ATR stop never monitored; overlapping, slot not enforced -- a re-pricing of the recorded entry list, not a runnable book",
+          "real": {
+            "gross_bps": 6.854698384623384,
+            "gross_usd": 11450.039999999954,
+            "net_bps": 6.676698384623387,
+            "net_usd": 11152.71005116196,
+            "reasons": {
+              "end of sample": 6,
+              "fixed_hold": 1725
+            },
+            "t_stat_engine_pnl_net": 0.8303572635643833,
+            "t_stat_gross": 0.8524916839499684,
+            "t_stat_gross_bps": 0.7296726634442875,
+            "t_stat_net_bps": 0.7066403645746685,
+            "trades": 1731,
+            "turnover_usd": 16703929.709999999,
+            "win_rate": 0.511842865395725
+          }
+        }
+      }
+    },
+    "why": "the stripped engine necessarily takes a different number of trades than R17 (a stop that fires frees the single slot). Re-pricing R17's exact entry list at a fixed hold removes that confound: the entries, prices, sizes and directions are the recorded ones and the only change is that the stop never fires."
+  },
+  "effect_on_family_trial_count": 12,
+  "effect_on_family_trial_count_note": "12 new cells enter the family (3 instruments x 4 fixed holds). The inverted and the 240 random-direction runs are CONTROLS: no one could ship a coin-flip as a strategy, so they do not inflate the search. The primary verdict is read on hold 480 only, so the multiple comparison inside this test does not scale with the number of holds reported.",
+  "engine": {
+    "bps_estimator": "sum(pnl)/sum(notional) x 1e4 -- R17's own ratio estimator",
+    "cost": "net = gross - 0.178 bps x notional per round trip (R27's venue cost)",
+    "kept_identical_to_the_recorded_family": [
+      "signal bar = t - 1 hour",
+      "session gate open_hour <= signal hour < open_hour + 16",
+      "TR-ATR(14) warm-up requirement",
+      "opening-range break over the first 3 session bars",
+      "one-entry-per-side-per-day cap",
+      "one-position slot",
+      "direction-dependent admissibility gate (never enter on a bar that opened past the computed stop) -- counted per cell",
+      "sizing: lots = equity * risk / (stop_distance * unit_value), the stop distance is still the risk unit even though it never fires",
+      "flat 10,000 equity, compound off, per-instrument P&L unit"
+    ],
+    "stripped_exit": "no ATR stop, no target; the position is closed at the OPEN of the first H1 bar at or after entry_time + hold hours",
+    "structural_note_hour_of_day_pinning": "every hold in this test (24/120/480/960) is a whole number of days, and exit_at = entry_time + hold hours, so a single-slot fixed-hold book re-enters at the SAME hour of day every cycle (until a weekend gap shifts it). The stripped book therefore samples one hour-of-day path of the signal rather than the session, which the recorded rule does not: there a stop re-randomises the phase. This is a property of the stripped BOOK, not of the signal, and it is why the runnable cell and the literal cell are both reported.",
+    "year_end": "switched OFF in the primary engine: R17's 'end of test' mark is a tester artifact that also freed the slot for January. A sensitivity cell keeps it."
+  },
+  "engine_identity": {
+    "EURUSD/120": {
+      "admissible_skips": 0,
+      "engine_trades": 1450,
+      "entry_tape_share_buy": 0.4807,
+      "tape_identity": true,
+      "trades": 1450,
+      "trades_vs_r17": 2.5847
+    },
+    "EURUSD/24": {
+      "admissible_skips": 0,
+      "engine_trades": 7043,
+      "entry_tape_share_buy": 0.481,
+      "tape_identity": true,
+      "trades": 7043,
+      "trades_vs_r17": 12.5544
+    },
+    "EURUSD/480": {
+      "admissible_skips": 0,
+      "engine_trades": 484,
+      "entry_tape_share_buy": 0.4814,
+      "tape_identity": true,
+      "trades": 484,
+      "trades_vs_r17": 0.8627
+    },
+    "EURUSD/960": {
+      "admissible_skips": 0,
+      "engine_trades": 242,
+      "entry_tape_share_buy": 0.4959,
+      "tape_identity": true,
+      "trades": 242,
+      "trades_vs_r17": 0.4314
+    },
+    "GBPUSD/120": {
+      "admissible_skips": 0,
+      "engine_trades": 1427,
+      "entry_tape_share_buy": 0.4898,
+      "tape_identity": true,
+      "trades": 1427,
+      "trades_vs_r17": 2.628
+    },
+    "GBPUSD/24": {
+      "admissible_skips": 0,
+      "engine_trades": 6244,
+      "entry_tape_share_buy": 0.4907,
+      "tape_identity": true,
+      "trades": 6244,
+      "trades_vs_r17": 11.4991
+    },
+    "GBPUSD/480": {
+      "admissible_skips": 0,
+      "engine_trades": 478,
+      "entry_tape_share_buy": 0.4791,
+      "tape_identity": true,
+      "trades": 478,
+      "trades_vs_r17": 0.8803
+    },
+    "GBPUSD/960": {
+      "admissible_skips": 0,
+      "engine_trades": 239,
+      "entry_tape_share_buy": 0.4812,
+      "tape_identity": true,
+      "trades": 239,
+      "trades_vs_r17": 0.4401
+    },
+    "USDCHF/120": {
+      "admissible_skips": 0,
+      "engine_trades": 1451,
+      "entry_tape_share_buy": 0.5107,
+      "tape_identity": true,
+      "trades": 1451,
+      "trades_vs_r17": 0.8382
+    },
+    "USDCHF/24": {
+      "admissible_skips": 0,
+      "engine_trades": 6492,
+      "entry_tape_share_buy": 0.516,
+      "tape_identity": true,
+      "trades": 6492,
+      "trades_vs_r17": 3.7504
+    },
+    "USDCHF/480": {
+      "admissible_skips": 0,
+      "engine_trades": 484,
+      "entry_tape_share_buy": 0.5186,
+      "tape_identity": true,
+      "trades": 484,
+      "trades_vs_r17": 0.2796
+    },
+    "USDCHF/960": {
+      "admissible_skips": 0,
+      "engine_trades": 242,
+      "entry_tape_share_buy": 0.5207,
+      "tape_identity": true,
+      "trades": 242,
+      "trades_vs_r17": 0.1398
+    }
+  },
+  "entry_population_decomposition": {
+    "POOLED": {
+      "fixed_hold_only": {
+        "bps": -6.3076,
+        "entries": 1171,
+        "notional": 7140151.79,
+        "usd": -4503.72
+      },
+      "r17_only": {
+        "bps": 12.6725,
+        "entries": 2560,
+        "notional": 19467812.84,
+        "usd": 24670.67
+      },
+      "taken_by_both": {
+        "bps": 23.8799,
+        "entries": 275,
+        "notional": 1719321.98,
+        "usd": 4105.72
+      }
+    },
+    "at_hold_hours": 480,
+    "per_instrument": {
+      "EURUSD": {
+        "fixed_hold_only": {
+          "bps": -11.6743,
+          "entries": 387,
+          "notional": 1701889.69,
+          "usd": -1986.84
+        },
+        "r17_only": {
+          "bps": 29.4293,
+          "entries": 464,
+          "notional": 1925822.39,
+          "usd": 5667.56
+        },
+        "reason_split_of_r17_entries": {
+          "end of test": {
+            "bps": 41.8948,
+            "entries": 28,
+            "notional": 121093.8,
+            "usd": 507.32
+          },
+          "stop": {
+            "bps": -179.8159,
+            "entries": 112,
+            "notional": 551751.06,
+            "usd": -9921.36
+          },
+          "time_stop": {
+            "bps": 90.2792,
+            "entries": 421,
+            "notional": 1674323.11,
+            "usd": 15115.66
+          }
+        },
+        "taken_by_both": {
+          "bps": 0.8084,
+          "entries": 97,
+          "notional": 421345.58,
+          "usd": 34.06
+        }
+      },
+      "GBPUSD": {
+        "fixed_hold_only": {
+          "bps": -4.0632,
+          "entries": 397,
+          "notional": 1657691.89,
+          "usd": -673.56
+        },
+        "r17_only": {
+          "bps": 18.1551,
+          "entries": 462,
+          "notional": 1826382.07,
+          "usd": 3315.81
+        },
+        "reason_split_of_r17_entries": {
+          "end of test": {
+            "bps": 68.4932,
+            "entries": 28,
+            "notional": 108737.76,
+            "usd": 744.78
+          },
+          "stop": {
+            "bps": -197.9896,
+            "entries": 107,
+            "notional": 488299.78,
+            "usd": -9667.83
+          },
+          "time_stop": {
+            "bps": 75.691,
+            "entries": 408,
+            "notional": 1538999.6,
+            "usd": 11648.84
+          }
+        },
+        "taken_by_both": {
+          "bps": -19.0541,
+          "entries": 81,
+          "notional": 309655.07,
+          "usd": -590.02
+        }
+      },
+      "USDCHF": {
+        "fixed_hold_only": {
+          "bps": -4.8758,
+          "entries": 387,
+          "notional": 3780570.21,
+          "usd": -1843.32
+        },
+        "r17_only": {
+          "bps": 9.982,
+          "entries": 1634,
+          "notional": 15715608.38,
+          "usd": 15687.3
+        },
+        "reason_split_of_r17_entries": {
+          "end of test": {
+            "bps": 155.7599,
+            "entries": 27,
+            "notional": 261506.95,
+            "usd": 4073.23
+          },
+          "stop": {
+            "bps": -34.9972,
+            "entries": 1428,
+            "notional": 13710907.18,
+            "usd": -47984.39
+          },
+          "time_stop": {
+            "bps": 235.2545,
+            "entries": 276,
+            "notional": 2731515.58,
+            "usd": 64260.14
+          }
+        },
+        "taken_by_both": {
+          "bps": 47.1677,
+          "entries": 97,
+          "notional": 988321.33,
+          "usd": 4661.68
+        }
+      }
+    },
+    "reading_rule": "if taken_by_both earns what R17's whole population earns, the exit adds nothing; if it earns what the fixed-hold book earns, the extra entries are the whole difference",
+    "why": "the two readings of 'the same signals' differ in WHICH entries exist, because the one-position slot is freed by the stop in R17 but only by the fixed hold here. This splits the pooled entries into the ones both take, the ones only R17 takes (extra entries the stop licensed) and the ones only a fixed-hold cadence takes, and reports the same-hold bps of each -- so a gap between them is attributable to the population and not to the exit."
+  },
+  "hypothesis_pre_registered": true,
+  "not_measured_rule": "null where a quantity cannot be computed; never 0",
+  "pre_registered_hypothesis": {
+    "decision_rule": "on the pre-registered primary cell (POOLED at hold 480, R17's own hold): captured_frac = stripped_gross_bps / R17_gross_bps, z = (stripped - mean(coinflip)) / sd(coinflip). ENTRY_FORECASTS if captured_frac >= 0.60 and z >= 3.0; EXIT_HARVESTS if captured_frac < 0.25 or z < 1.0; else PARTIAL",
+    "h_entry": "if the entry forecasts drift, the same signal with the exit machinery stripped (no stop, no target, a fixed hold) keeps most of R17's edge and sits far above the random-direction control",
+    "h_exit": "if the entry does not forecast, the stripped engine collapses onto the random-direction control and the edge was produced by the exit structure",
+    "primary_cell_reason": "480 is R17's own hold, so the stripped number is a like-for-like restatement of R17 rather than a new cell that could be cherry-picked; 24/120/960 are secondary",
+    "registered_before": "any stripped-exit number was computed; this tool and its decision rule were written before the run"
+  },
+  "question": "does the session-break ENTRY forecast multi-day drift, or does the ATR-stop / time-stop EXIT structure harvest it?",
+  "r17_reference_bps": {
+    "per_instrument": {
+      "EURUSD": 27.666073,
+      "GBPUSD": 14.279216,
+      "USDCHF": 11.47645
+    },
+    "pooled": 13.552548
+  },
+  "results": {
+    "EURUSD": {
+      "120": {
+        "captured_frac_of_r17": -0.0142,
+        "captured_frac_of_r17_net": -0.0206,
+        "coinflip_direction": {
+          "max_gross_bps": 5.52866,
+          "mean_gross_bps": 0.259548,
+          "mean_net_bps": 0.081548,
+          "mean_trades": 1450.0,
+          "min_gross_bps": -5.701549,
+          "sd_gross_bps": 2.653917,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.55,
+          "z_of_real_over_control": -0.245
+        },
+        "entries": 1450,
+        "hold_hours": 120,
+        "invert": {
+          "gross_bps": 0.3914840313854941,
+          "gross_usd": 251.56999999999599,
+          "net_bps": 0.213484031385496,
+          "net_usd": 137.18612630399713,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 1449
+          },
+          "t_stat_engine_pnl_net": 0.07063809119836087,
+          "t_stat_gross": 0.1295382092636384,
+          "t_stat_gross_bps": 0.6525822689816951,
+          "t_stat_net_bps": 0.5992142418299565,
+          "trades": 1450,
+          "turnover_usd": 6426060.320000004,
+          "win_rate": 0.4993103448275862
+        },
+        "margin_over_coinflip_bps": -0.651,
+        "real": {
+          "gross_bps": -0.3914840313854941,
+          "gross_usd": -251.56999999999599,
+          "net_bps": -0.5694840313854936,
+          "net_usd": -365.95387369599575,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 1449
+          },
+          "t_stat_engine_pnl_net": -0.1884410092670078,
+          "t_stat_gross": -0.1295382092636384,
+          "t_stat_gross_bps": -0.6525822689816951,
+          "t_stat_net_bps": -0.7059502961334343,
+          "trades": 1450,
+          "turnover_usd": 6426060.320000004,
+          "win_rate": 0.4986206896551724
+        }
+      },
+      "24": {
+        "captured_frac_of_r17": -0.0126,
+        "captured_frac_of_r17_net": -0.019,
+        "coinflip_direction": {
+          "max_gross_bps": 0.970976,
+          "mean_gross_bps": 0.158789,
+          "mean_net_bps": -0.019211,
+          "mean_trades": 7043.0,
+          "min_gross_bps": -0.612218,
+          "sd_gross_bps": 0.43559,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.9,
+          "z_of_real_over_control": -1.164
+        },
+        "entries": 7043,
+        "hold_hours": 24,
+        "invert": {
+          "gross_bps": 0.3480633287344418,
+          "gross_usd": 1129.2799999999656,
+          "net_bps": 0.17006332873444147,
+          "net_usd": 551.7648658119624,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 7042
+          },
+          "t_stat_engine_pnl_net": 0.2928101460714958,
+          "t_stat_gross": 0.5992651333527672,
+          "t_stat_gross_bps": -0.8249666289750076,
+          "t_stat_net_bps": -1.1000625180362562,
+          "trades": 7043,
+          "turnover_usd": 32444670.460000128,
+          "win_rate": 0.4955274740877467
+        },
+        "margin_over_coinflip_bps": -0.5069,
+        "real": {
+          "gross_bps": -0.3480633287344418,
+          "gross_usd": -1129.2799999999656,
+          "net_bps": -0.5260633287344401,
+          "net_usd": -1706.7951341879623,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 7042
+          },
+          "t_stat_engine_pnl_net": -0.9056963457266927,
+          "t_stat_gross": -0.5992651333527672,
+          "t_stat_gross_bps": 0.8249666289750076,
+          "t_stat_net_bps": 0.5498707399137629,
+          "trades": 7043,
+          "turnover_usd": 32444670.460000128,
+          "win_rate": 0.4992190827772256
+        }
+      },
+      "480": {
+        "captured_frac_of_r17": -0.3324,
+        "captured_frac_of_r17_net": -0.3389,
+        "coinflip_direction": {
+          "max_gross_bps": 15.018307,
+          "mean_gross_bps": 1.462796,
+          "mean_net_bps": 1.284796,
+          "mean_trades": 484.0,
+          "min_gross_bps": -15.524045,
+          "sd_gross_bps": 8.31368,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.95,
+          "z_of_real_over_control": -1.282
+        },
+        "entries": 484,
+        "hold_hours": 480,
+        "invert": {
+          "gross_bps": 9.197190851110912,
+          "gross_usd": 1952.7800000000004,
+          "net_bps": 9.019190851110924,
+          "net_usd": 1914.9864121940027,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 483
+          },
+          "t_stat_engine_pnl_net": 0.9746097965161866,
+          "t_stat_gross": 0.9938476149757707,
+          "t_stat_gross_bps": 1.159217083150076,
+          "t_stat_net_bps": 1.1412283753713603,
+          "trades": 484,
+          "turnover_usd": 2123235.2699999996,
+          "win_rate": 0.5247933884297521
+        },
+        "margin_over_coinflip_bps": -10.66,
+        "real": {
+          "gross_bps": -9.197190851110912,
+          "gross_usd": -1952.7800000000004,
+          "net_bps": -9.375190851110887,
+          "net_usd": -1990.573587805995,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 483
+          },
+          "t_stat_engine_pnl_net": -1.01308536554399,
+          "t_stat_gross": -0.9938476149757707,
+          "t_stat_gross_bps": -1.159217083150076,
+          "t_stat_net_bps": -1.1772057909287927,
+          "trades": 484,
+          "turnover_usd": 2123235.2699999996,
+          "win_rate": 0.47520661157024796
+        }
+      },
+      "960": {
+        "captured_frac_of_r17": 0.1899,
+        "captured_frac_of_r17_net": 0.1834,
+        "coinflip_direction": {
+          "max_gross_bps": 38.573277,
+          "mean_gross_bps": -4.178251,
+          "mean_net_bps": -4.356251,
+          "mean_trades": 242.0,
+          "min_gross_bps": -41.52712,
+          "sd_gross_bps": 19.45938,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.2,
+          "z_of_real_over_control": 0.485
+        },
+        "entries": 242,
+        "hold_hours": 960,
+        "invert": {
+          "gross_bps": -5.252803887687736,
+          "gross_usd": -553.6900000000006,
+          "net_bps": -5.430803887687739,
+          "net_usd": -572.4527069480009,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 241
+          },
+          "t_stat_engine_pnl_net": -0.2854478789160856,
+          "t_stat_gross": -0.2760880702045939,
+          "t_stat_gross_bps": -0.75771569439125,
+          "t_stat_net_bps": -0.7665246794633189,
+          "trades": 242,
+          "turnover_usd": 1054084.6600000001,
+          "win_rate": 0.49586776859504134
+        },
+        "margin_over_coinflip_bps": 9.4311,
+        "real": {
+          "gross_bps": 5.252803887687736,
+          "gross_usd": 553.6900000000006,
+          "net_bps": 5.074803887687735,
+          "net_usd": 534.9272930520006,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 241
+          },
+          "t_stat_engine_pnl_net": 0.26672850559024747,
+          "t_stat_gross": 0.2760880702045939,
+          "t_stat_gross_bps": 0.75771569439125,
+          "t_stat_net_bps": 0.7489067093191805,
+          "trades": 242,
+          "turnover_usd": 1054084.6600000001,
+          "win_rate": 0.5041322314049587
+        }
+      }
+    },
+    "GBPUSD": {
+      "120": {
+        "captured_frac_of_r17": -0.0235,
+        "captured_frac_of_r17_net": -0.036,
+        "coinflip_direction": {
+          "max_gross_bps": 5.426833,
+          "mean_gross_bps": 0.124394,
+          "mean_net_bps": -0.053606,
+          "mean_trades": 1427.0,
+          "min_gross_bps": -4.617989,
+          "sd_gross_bps": 2.839595,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.55,
+          "z_of_real_over_control": -0.162
+        },
+        "entries": 1427,
+        "hold_hours": 120,
+        "invert": {
+          "gross_bps": 0.335463098007229,
+          "gross_usd": 195.95000000001383,
+          "net_bps": 0.15746309800722816,
+          "net_usd": 91.97701397801328,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 1426
+          },
+          "t_stat_engine_pnl_net": 0.054018944915035776,
+          "t_stat_gross": 0.11508562123456492,
+          "t_stat_gross_bps": 0.19265504427947427,
+          "t_stat_net_bps": 0.13747644965300695,
+          "trades": 1427,
+          "turnover_usd": 5841178.990000004,
+          "win_rate": 0.4954449894884373
+        },
+        "margin_over_coinflip_bps": -0.4599,
+        "real": {
+          "gross_bps": -0.335463098007229,
+          "gross_usd": -195.95000000001383,
+          "net_bps": -0.513463098007226,
+          "net_usd": -299.92298602201214,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 1426
+          },
+          "t_stat_engine_pnl_net": -0.17615474308579648,
+          "t_stat_gross": -0.11508562123456492,
+          "t_stat_gross_bps": -0.19265504427947427,
+          "t_stat_net_bps": -0.24783363890594115,
+          "trades": 1427,
+          "turnover_usd": 5841178.990000004,
+          "win_rate": 0.5031534688156972
+        }
+      },
+      "24": {
+        "captured_frac_of_r17": 0.0822,
+        "captured_frac_of_r17_net": 0.0698,
+        "coinflip_direction": {
+          "max_gross_bps": 1.080626,
+          "mean_gross_bps": 0.034185,
+          "mean_net_bps": -0.143815,
+          "mean_trades": 6244.0,
+          "min_gross_bps": -1.515137,
+          "sd_gross_bps": 0.650838,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.0,
+          "z_of_real_over_control": 1.752
+        },
+        "entries": 6244,
+        "hold_hours": 24,
+        "invert": {
+          "gross_bps": -1.1743767963324385,
+          "gross_usd": -2908.920000000006,
+          "net_bps": -1.3523767963324438,
+          "net_usd": -3349.8242835460196,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 6243
+          },
+          "t_stat_engine_pnl_net": -2.2391660983659922,
+          "t_stat_gross": -1.9445007873378048,
+          "t_stat_gross_bps": -2.259148562234339,
+          "t_stat_net_bps": -2.531962355835829,
+          "trades": 6244,
+          "turnover_usd": 24769903.570000026,
+          "win_rate": 0.49023062139654067
+        },
+        "margin_over_coinflip_bps": 1.1402,
+        "real": {
+          "gross_bps": 1.1743767963324385,
+          "gross_usd": 2908.920000000006,
+          "net_bps": 0.9963767963324388,
+          "net_usd": 2468.0157164540065,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 6243
+          },
+          "t_stat_engine_pnl_net": 1.6498143089326867,
+          "t_stat_gross": 1.9445007873378048,
+          "t_stat_gross_bps": 2.259148562234339,
+          "t_stat_net_bps": 1.986334768632852,
+          "trades": 6244,
+          "turnover_usd": 24769903.570000026,
+          "win_rate": 0.507847533632287
+        }
+      },
+      "480": {
+        "captured_frac_of_r17": -0.4498,
+        "captured_frac_of_r17_net": -0.4623,
+        "coinflip_direction": {
+          "max_gross_bps": 13.822473,
+          "mean_gross_bps": 0.30564,
+          "mean_net_bps": 0.12764,
+          "mean_trades": 478.0,
+          "min_gross_bps": -22.040952,
+          "sd_gross_bps": 8.479289,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.8,
+          "z_of_real_over_control": -0.794
+        },
+        "entries": 478,
+        "hold_hours": 480,
+        "invert": {
+          "gross_bps": 6.422761341497127,
+          "gross_usd": 1263.5799999999902,
+          "net_bps": 6.244761341497131,
+          "net_usd": 1228.5612241119907,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 477
+          },
+          "t_stat_engine_pnl_net": 0.6566641797116015,
+          "t_stat_gross": 0.6753890592671797,
+          "t_stat_gross_bps": 0.8568866469140279,
+          "t_stat_net_bps": 0.838342864486767,
+          "trades": 478,
+          "turnover_usd": 1967346.960000001,
+          "win_rate": 0.5104602510460251
+        },
+        "margin_over_coinflip_bps": -6.7284,
+        "real": {
+          "gross_bps": -6.422761341497127,
+          "gross_usd": -1263.5799999999902,
+          "net_bps": -6.600761341497142,
+          "net_usd": -1298.598775887993,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 477
+          },
+          "t_stat_engine_pnl_net": -0.6941142547750234,
+          "t_stat_gross": -0.6753890592671797,
+          "t_stat_gross_bps": -0.8568866469140279,
+          "t_stat_net_bps": -0.8754304293412899,
+          "trades": 478,
+          "turnover_usd": 1967346.960000001,
+          "win_rate": 0.4895397489539749
+        }
+      },
+      "960": {
+        "captured_frac_of_r17": -0.9593,
+        "captured_frac_of_r17_net": -0.9718,
+        "coinflip_direction": {
+          "max_gross_bps": 39.261772,
+          "mean_gross_bps": -1.321654,
+          "mean_net_bps": -1.499654,
+          "mean_trades": 239.0,
+          "min_gross_bps": -24.27946,
+          "sd_gross_bps": 16.662625,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.7,
+          "z_of_real_over_control": -0.743
+        },
+        "entries": 239,
+        "hold_hours": 960,
+        "invert": {
+          "gross_bps": 13.698638612840417,
+          "gross_usd": 1328.3800000000042,
+          "net_bps": 13.52063861284042,
+          "net_usd": 1311.1190409600047,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 238
+          },
+          "t_stat_engine_pnl_net": 0.7432259422721595,
+          "t_stat_gross": 0.7530192634674656,
+          "t_stat_gross_bps": 1.3408285907268613,
+          "t_stat_net_bps": 1.3315283859630245,
+          "trades": 239,
+          "turnover_usd": 969716.7999999996,
+          "win_rate": 0.5104602510460251
+        },
+        "margin_over_coinflip_bps": -12.377,
+        "real": {
+          "gross_bps": -13.698638612840417,
+          "gross_usd": -1328.3800000000042,
+          "net_bps": -13.876638612840415,
+          "net_usd": -1345.640959040004,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 238
+          },
+          "t_stat_engine_pnl_net": -0.7628127479829111,
+          "t_stat_gross": -0.7530192634674656,
+          "t_stat_gross_bps": -1.3408285907268613,
+          "t_stat_net_bps": -1.350128795490698,
+          "trades": 239,
+          "turnover_usd": 969716.7999999996,
+          "win_rate": 0.4895397489539749
+        }
+      }
+    },
+    "POOLED": {
+      "120": {
+        "captured_frac_of_r17": -0.0169,
+        "captured_frac_of_r17_net": -0.03,
+        "coinflip_direction": {
+          "max_gross_bps": 3.573906,
+          "mean_gross_bps": -0.44353,
+          "mean_net_bps": -0.62153,
+          "mean_trades": 4328.0,
+          "min_gross_bps": -3.054106,
+          "sd_gross_bps": 2.00374,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.45,
+          "z_of_real_over_control": 0.107
+        },
+        "hold_hours": 120,
+        "invert": {
+          "gross_bps": 0.2285627938933642,
+          "gross_usd": 607.4199999999752,
+          "net_bps": 0.050562793893366514,
+          "net_usd": 134.3738048679808,
+          "reasons": {
+            "end of sample": 3,
+            "fixed_hold": 4325
+          },
+          "t_stat_engine_pnl_net": 0.0225625682355376,
+          "t_stat_gross": 0.10199215414662814,
+          "t_stat_gross_bps": 0.6047380388901028,
+          "t_stat_net_bps": 0.5141400438025029,
+          "trades": 4328,
+          "turnover_usd": 26575628.94000003,
+          "win_rate": 0.49306839186691315
+        },
+        "margin_over_coinflip_bps": 0.215,
+        "real": {
+          "gross_bps": -0.2285627938933642,
+          "gross_usd": -607.4199999999752,
+          "net_bps": -0.40656279389336625,
+          "net_usd": -1080.466195131981,
+          "reasons": {
+            "end of sample": 3,
+            "fixed_hold": 4325
+          },
+          "t_stat_engine_pnl_net": -0.18142303588478087,
+          "t_stat_gross": -0.10199215414662814,
+          "t_stat_gross_bps": -0.6047380388901028,
+          "t_stat_net_bps": -0.6953360339777076,
+          "trades": 4328,
+          "turnover_usd": 26575628.94000003,
+          "win_rate": 0.5055452865064695
+        }
+      },
+      "24": {
+        "captured_frac_of_r17": 0.0436,
+        "captured_frac_of_r17_net": 0.0304,
+        "coinflip_direction": {
+          "max_gross_bps": 0.597287,
+          "mean_gross_bps": 0.085654,
+          "mean_net_bps": -0.092346,
+          "mean_trades": 19779.0,
+          "min_gross_bps": -0.388414,
+          "sd_gross_bps": 0.314516,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.05,
+          "z_of_real_over_control": 1.604
+        },
+        "hold_hours": 24,
+        "invert": {
+          "gross_bps": -0.5902774907305243,
+          "gross_usd": -7134.630000000083,
+          "net_bps": -0.768277490730516,
+          "net_usd": -9286.099706948004,
+          "reasons": {
+            "end of sample": 3,
+            "fixed_hold": 19776
+          },
+          "t_stat_engine_pnl_net": -1.6971144330295518,
+          "t_stat_gross": -1.3039397289518093,
+          "t_stat_gross_bps": -2.255758730483711,
+          "t_stat_net_bps": -2.707661851700818,
+          "trades": 19779,
+          "turnover_usd": 120869084.66000122,
+          "win_rate": 0.4950705293493099
+        },
+        "margin_over_coinflip_bps": 0.505,
+        "real": {
+          "gross_bps": 0.5902774907305243,
+          "gross_usd": 7134.630000000083,
+          "net_bps": 0.41227749073052455,
+          "net_usd": 4983.160293052064,
+          "reasons": {
+            "end of sample": 3,
+            "fixed_hold": 19776
+          },
+          "t_stat_engine_pnl_net": 0.9107478888006436,
+          "t_stat_gross": 1.3039397289518093,
+          "t_stat_gross_bps": 2.255758730483711,
+          "t_stat_net_bps": 1.8038556092666183,
+          "trades": 19779,
+          "turnover_usd": 120869084.66000122,
+          "win_rate": 0.5013398048435209
+        }
+      },
+      "480": {
+        "captured_frac_of_r17": -0.0331,
+        "captured_frac_of_r17_net": -0.0463,
+        "coinflip_direction": {
+          "max_gross_bps": 5.567148,
+          "mean_gross_bps": -1.388202,
+          "mean_net_bps": -1.566202,
+          "mean_trades": 1446.0,
+          "min_gross_bps": -11.498629,
+          "sd_gross_bps": 3.62169,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.4,
+          "z_of_real_over_control": 0.259
+        },
+        "hold_hours": 480,
+        "invert": {
+          "gross_bps": 0.44923661419674965,
+          "gross_usd": 397.9999999999713,
+          "net_bps": 0.27123661419675166,
+          "net_usd": 240.30136689397307,
+          "reasons": {
+            "end of sample": 3,
+            "fixed_hold": 1443
+          },
+          "t_stat_engine_pnl_net": 0.039664482823447124,
+          "t_stat_gross": 0.06569504994643319,
+          "t_stat_gross_bps": 0.7474592494064053,
+          "t_stat_net_bps": 0.7169271606981612,
+          "trades": 1446,
+          "turnover_usd": 8859473.77,
+          "win_rate": 0.5076071922544951
+        },
+        "margin_over_coinflip_bps": 0.939,
+        "real": {
+          "gross_bps": -0.44923661419674965,
+          "gross_usd": -397.9999999999713,
+          "net_bps": -0.6272366141967378,
+          "net_usd": -555.6986331059608,
+          "reasons": {
+            "end of sample": 3,
+            "fixed_hold": 1443
+          },
+          "t_stat_engine_pnl_net": -0.0917260860019293,
+          "t_stat_gross": -0.06569504994643319,
+          "t_stat_gross_bps": -0.7474592494064053,
+          "t_stat_net_bps": -0.7779913381146498,
+          "trades": 1446,
+          "turnover_usd": 8859473.77,
+          "win_rate": 0.491701244813278
+        }
+      },
+      "960": {
+        "captured_frac_of_r17": 0.7184,
+        "captured_frac_of_r17_net": 0.7052,
+        "coinflip_direction": {
+          "max_gross_bps": 20.539477,
+          "mean_gross_bps": -1.225225,
+          "mean_net_bps": -1.403225,
+          "mean_trades": 723.0,
+          "min_gross_bps": -13.503969,
+          "sd_gross_bps": 7.94342,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.05,
+          "z_of_real_over_control": 1.38
+        },
+        "hold_hours": 960,
+        "invert": {
+          "gross_bps": -9.735575466222679,
+          "gross_usd": -4288.269999999999,
+          "net_bps": -9.913575466222687,
+          "net_usd": -4366.674410982002,
+          "reasons": {
+            "end of sample": 3,
+            "fixed_hold": 720
+          },
+          "t_stat_engine_pnl_net": -0.720034593213519,
+          "t_stat_gross": -0.7071095780358954,
+          "t_stat_gross_bps": -0.4439043074592248,
+          "t_stat_net_bps": -0.459091512826119,
+          "trades": 723,
+          "turnover_usd": 4404742.190000003,
+          "win_rate": 0.4951590594744122
+        },
+        "margin_over_coinflip_bps": 10.961,
+        "real": {
+          "gross_bps": 9.735575466222679,
+          "gross_usd": 4288.269999999999,
+          "net_bps": 9.557575466222685,
+          "net_usd": 4209.865589018002,
+          "reasons": {
+            "end of sample": 3,
+            "fixed_hold": 720
+          },
+          "t_stat_engine_pnl_net": 0.6941843909391282,
+          "t_stat_gross": 0.7071095780358954,
+          "t_stat_gross_bps": 0.4439043074592248,
+          "t_stat_net_bps": 0.42871710209232894,
+          "trades": 723,
+          "turnover_usd": 4404742.190000003,
+          "win_rate": 0.5048409405255878
+        }
+      }
+    },
+    "USDCHF": {
+      "120": {
+        "captured_frac_of_r17": -0.0097,
+        "captured_frac_of_r17_net": -0.0252,
+        "coinflip_direction": {
+          "max_gross_bps": 6.027149,
+          "mean_gross_bps": -0.991136,
+          "mean_net_bps": -1.169136,
+          "mean_trades": 1451.0,
+          "min_gross_bps": -6.285893,
+          "sd_gross_bps": 3.378827,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.35,
+          "z_of_real_over_control": 0.26
+        },
+        "entries": 1451,
+        "hold_hours": 120,
+        "invert": {
+          "gross_bps": 0.11175261796387677,
+          "gross_usd": 159.8999999999686,
+          "net_bps": -0.0662473820361234,
+          "net_usd": -94.78933541403164,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 1450
+          },
+          "t_stat_engine_pnl_net": -0.017658452918477337,
+          "t_stat_gross": 0.029788173801560798,
+          "t_stat_gross_bps": 0.20866899568815625,
+          "t_stat_net_bps": 0.15964663073416993,
+          "trades": 1451,
+          "turnover_usd": 14308389.63,
+          "win_rate": 0.4844934527911785
+        },
+        "margin_over_coinflip_bps": 0.8794,
+        "real": {
+          "gross_bps": -0.11175261796387677,
+          "gross_usd": -159.8999999999686,
+          "net_bps": -0.2897526179638803,
+          "net_usd": -414.5893354139737,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 1450
+          },
+          "t_stat_engine_pnl_net": -0.07723528418060231,
+          "t_stat_gross": -0.029788173801560798,
+          "t_stat_gross_bps": -0.20866899568815625,
+          "t_stat_net_bps": -0.25769136064214115,
+          "trades": 1451,
+          "turnover_usd": 14308389.63,
+          "win_rate": 0.5148173673328739
+        }
+      },
+      "24": {
+        "captured_frac_of_r17": 0.0733,
+        "captured_frac_of_r17_net": 0.0578,
+        "coinflip_direction": {
+          "max_gross_bps": 1.018782,
+          "mean_gross_bps": 0.068406,
+          "mean_net_bps": -0.109594,
+          "mean_trades": 6492.0,
+          "min_gross_bps": -0.560688,
+          "sd_gross_bps": 0.443152,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.1,
+          "z_of_real_over_control": 1.744
+        },
+        "entries": 6492,
+        "hold_hours": 24,
+        "invert": {
+          "gross_bps": -0.8412585293643262,
+          "gross_usd": -5354.989999999965,
+          "net_bps": -1.01925852936433,
+          "net_usd": -6488.040289213989,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 6491
+          },
+          "t_stat_engine_pnl_net": -1.32025565179929,
+          "t_stat_gross": -1.0897056658961182,
+          "t_stat_gross_bps": -0.9545296320892219,
+          "t_stat_net_bps": -1.1937540438190852,
+          "trades": 6492,
+          "turnover_usd": 63654510.62999998,
+          "win_rate": 0.49922982131854593
+        },
+        "margin_over_coinflip_bps": 0.7729,
+        "real": {
+          "gross_bps": 0.8412585293643262,
+          "gross_usd": 5354.989999999965,
+          "net_bps": 0.6632585293643312,
+          "net_usd": 4221.939710785997,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 6491
+          },
+          "t_stat_engine_pnl_net": 0.8591489023939262,
+          "t_stat_gross": 1.0897056658961182,
+          "t_stat_gross_bps": 0.9545296320892219,
+          "t_stat_net_bps": 0.7153052203593585,
+          "trades": 6492,
+          "turnover_usd": 63654510.62999998,
+          "win_rate": 0.4973813924830561
+        }
+      },
+      "480": {
+        "captured_frac_of_r17": 0.515,
+        "captured_frac_of_r17_net": 0.4994,
+        "coinflip_direction": {
+          "max_gross_bps": 12.515529,
+          "mean_gross_bps": -3.356315,
+          "mean_net_bps": -3.534315,
+          "mean_trades": 484.0,
+          "min_gross_bps": -15.206888,
+          "sd_gross_bps": 7.674824,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.1,
+          "z_of_real_over_control": 1.207
+        },
+        "entries": 484,
+        "hold_hours": 480,
+        "invert": {
+          "gross_bps": -5.909884878614824,
+          "gross_usd": -2818.360000000018,
+          "net_bps": -6.087884878614824,
+          "net_usd": -2903.2462694120177,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 483
+          },
+          "t_stat_engine_pnl_net": -0.5357577959627156,
+          "t_stat_gross": -0.5200929998915813,
+          "t_stat_gross_bps": -0.6114493305188586,
+          "t_stat_net_bps": -0.628002928131746,
+          "trades": 484,
+          "turnover_usd": 4768891.540000003,
+          "win_rate": 0.48760330578512395
+        },
+        "margin_over_coinflip_bps": 9.2662,
+        "real": {
+          "gross_bps": 5.909884878614824,
+          "gross_usd": 2818.360000000018,
+          "net_bps": 5.73188487861483,
+          "net_usd": 2733.4737305880203,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 483
+          },
+          "t_stat_engine_pnl_net": 0.5044281960031967,
+          "t_stat_gross": 0.5200929998915813,
+          "t_stat_gross_bps": 0.6114493305188586,
+          "t_stat_net_bps": 0.5948957329059722,
+          "trades": 484,
+          "turnover_usd": 4768891.540000003,
+          "win_rate": 0.5103305785123967
+        }
+      },
+      "960": {
+        "captured_frac_of_r17": 1.8529,
+        "captured_frac_of_r17_net": 1.8374,
+        "coinflip_direction": {
+          "max_gross_bps": 28.356943,
+          "mean_gross_bps": 0.121406,
+          "mean_net_bps": -0.056594,
+          "mean_trades": 242.0,
+          "min_gross_bps": -32.752012,
+          "sd_gross_bps": 17.121314,
+          "seed_list": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "seeds": 20,
+          "share_of_seeds_beating_real": 0.1,
+          "z_of_real_over_control": 1.235
+        },
+        "entries": 242,
+        "hold_hours": 960,
+        "invert": {
+          "gross_bps": -21.264536055880754,
+          "gross_usd": -5062.960000000001,
+          "net_bps": -21.442536055880765,
+          "net_usd": -5105.340744994004,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 241
+          },
+          "t_stat_engine_pnl_net": -0.9374915951521985,
+          "t_stat_gross": -0.9297037423078134,
+          "t_stat_gross_bps": -1.1953214431334784,
+          "t_stat_net_bps": -1.2036400433399062,
+          "trades": 242,
+          "turnover_usd": 2380940.7299999986,
+          "win_rate": 0.4793388429752066
+        },
+        "margin_over_coinflip_bps": 21.1431,
+        "real": {
+          "gross_bps": 21.264536055880754,
+          "gross_usd": 5062.960000000001,
+          "net_bps": 21.08653605588077,
+          "net_usd": 5020.579255006005,
+          "reasons": {
+            "end of sample": 1,
+            "fixed_hold": 241
+          },
+          "t_stat_engine_pnl_net": 0.9219159692553284,
+          "t_stat_gross": 0.9297037423078134,
+          "t_stat_gross_bps": 1.1953214431334784,
+          "t_stat_net_bps": 1.1870028429270496,
+          "trades": 242,
+          "turnover_usd": 2380940.7299999986,
+          "win_rate": 0.5206611570247934
+        }
+      }
+    }
+  },
+  "self_audit_of_the_pre_registered_primary": "The pre-registered primary cell is retained unchanged and it still reads EXIT_HARVESTS, but its premise does not survive the run: stripping the exit does NOT keep the same entry list, because with a fixed hold the one-position slot is no longer freed by stops, so the runnable stripped book takes 51% of R17's entry count on a different set of bars. The cell therefore answers 'does a fixed-hold book built on this signal earn?' (no) and not 'does the entry forecast?' -- which the literal cell answers ENTRY_FORECASTS. Both are in the record and the disagreement is decomposed below rather than averaged away.",
+  "sensitivity_year_end_mark_kept": {
+    "captured_frac_of_r17": -0.2005,
+    "cell": "EURUSD/480",
+    "note": "R17 force-closes every open position at its calendar-year boundary; keeping that mark changes the trade set (it also frees the slot for January), so this cell separates the year-end artifact from the fixed hold itself",
+    "stats": {
+      "gross_bps": -5.5470594708573735,
+      "gross_usd": -1199.329999999987,
+      "net_bps": -5.725059470857386,
+      "net_usd": -1237.8153887219896,
+      "reasons": {
+        "end of sample": 1,
+        "end of test": 27,
+        "fixed_hold": 473
+      },
+      "t_stat_engine_pnl_net": -0.665909259215815,
+      "t_stat_gross": -0.64520491682106,
+      "t_stat_gross_bps": -1.0924309029615396,
+      "t_stat_net_bps": -1.1109886704541194,
+      "trades": 501,
+      "turnover_usd": 2162100.49,
+      "win_rate": 0.4550898203592814
+    },
+    "without_year_end_mark": -9.197190851110912
+  },
+  "trials_breakdown": {
+    "controls_not_selectable": 252,
+    "inverted_cells": 12,
+    "random_direction_runs": 240,
+    "real_fixed_hold_cells": 12,
+    "selectable_strategy_cells": 12,
+    "sensitivity_cells": 1
+  },
+  "trials_in_this_test": 264,
+  "unit": "R43",
+  "verdict": "Pre-registered cell (POOLED, hold 480, runnable stripped book): EXIT_HARVESTS -- -0.449 bps gross / -0.627 net on 1446 trades against R17's 13.553, i.e. -3.3% of the edge, 0.26 sd above a 20-seed random-direction control (mean -1.388, sd 3.622) with 8 of 20 seeds beating it. the entry does not carry the edge on its own: with the exit machinery stripped the fixed hold collapses onto the random-direction control, so the money was produced by the stop-bounded exit structure Literal cell (R17's own entries, stop never monitored, same hold): ENTRY_FORECASTS -- 13.582 bps gross / 13.404 net, 100.2% of R17, 3.03 sd above its control. The two readings disagree, and the entry population is why: the decomposition settles it -- both books take the same entries worth 23.880 bps, the stop-only extra entries are worth 12.672 bps on 2560 trades, and the fixed-hold-only entries are worth -6.308 bps. Secondary: 960 hours is the only positive fixed hold (9.736 bps, 1.38 sd, secondary cell, does not clear the bar); the 24-hour hold on R17's entries already carries 62.2% of the edge.",
+  "verdict_cell": "POOLED/480",
+  "verdict_label": "EXIT_HARVESTS",
+  "verdict_label_literal_same_signals_cell": "ENTRY_FORECASTS",
+  "verdict_label_note": "read on the PRE-REGISTERED cell and left as registered, even though the literal cell resolves the other way",
+  "verdict_metrics": {
+    "decomposition_fixed_hold_only_bps": -6.3076,
+    "decomposition_r17_only_bps": 12.6725,
+    "decomposition_taken_by_both_bps": 23.8799,
+    "literal_cell_captured_frac_of_r17": 1.0022,
+    "literal_cell_gross_bps": 13.58201108572546,
+    "literal_cell_net_bps": 13.404011085725472,
+    "literal_cell_t_stat_engine_pnl_net": 2.9317674023280382,
+    "literal_cell_z_over_coinflip": 3.026,
+    "pre_registered_captured_frac_of_r17": -0.0331,
+    "pre_registered_gross_bps": -0.44923661419674965,
+    "pre_registered_net_bps": -0.6272366141967378,
+    "pre_registered_z_over_coinflip": 0.259,
+    "r17_pooled_bps": 13.552548,
+    "share_of_r17_trades_exiting_on_the_stop": 0.580952
+  },
+  "wave": "WAVE_PARAMS"
+}

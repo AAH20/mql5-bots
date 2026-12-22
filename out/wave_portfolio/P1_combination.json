@@ -1,0 +1,93 @@
+{
+ "wave": "WAVE_PORTFOLIO",
+ "unit": "P1 combination",
+ "status": "MEASURED",
+ "question": "Every candidate was tested ALONE. Do the books hedge each other enough that the COMBINATION has positive expectancy?",
+ "answer": "They hedge. It does not help. Mean pairwise correlation is -0.038 and diversification cuts the annual volatility from a median 7.38% to 3.24% -- a 56% reduction -- while the combined mean stays at -0.09%/yr (Sharpe -0.029, 9/23 positive years). Diversification reduces variance; it cannot manufacture expectancy.",
+ "window": "2004-2026, 23 years, the common measured span of the five bots that traded",
+ "per_bot": [
+  {
+   "bot": "Apex_FadeExtreme",
+   "mean_pct": -2.794,
+   "sd_pct": 4.194,
+   "sharpe": -0.666,
+   "positive_years": "5/23"
+  },
+  {
+   "bot": "Apex_GoldTrend",
+   "mean_pct": 0.874,
+   "sd_pct": 8.025,
+   "sharpe": 0.109,
+   "positive_years": "11/23"
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "mean_pct": 2.189,
+   "sd_pct": 10.606,
+   "sharpe": 0.206,
+   "positive_years": "14/23"
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "mean_pct": -1.153,
+   "sd_pct": 2.057,
+   "sharpe": -0.561,
+   "positive_years": "7/23"
+  },
+  {
+   "bot": "Apex_ExecutionAC",
+   "mean_pct": 0.416,
+   "sd_pct": 7.379,
+   "sharpe": 0.056,
+   "positive_years": "10/23"
+  }
+ ],
+ "combined": {
+  "mean_pct": -0.094,
+  "sd_pct": 3.241,
+  "sharpe": -0.029,
+  "positive_years": "9/23",
+  "worst_year_pct": -5.313
+ },
+ "correlation": {
+  "mean_pairwise": -0.038,
+  "most_negative": [
+   {
+    "a": "Apex_FadeExtreme",
+    "b": "Apex_ExecutionAC",
+    "rho": -0.381
+   },
+   {
+    "a": "Apex_GoldTrend",
+    "b": "Apex_SessionBreak",
+    "rho": -0.326
+   },
+   {
+    "a": "Apex_FadeExtreme",
+    "b": "Apex_GoldTrend",
+    "rho": -0.147
+   }
+  ],
+  "most_positive": [
+   {
+    "a": "Apex_GoldTrend",
+    "b": "Apex_ExecutionAC",
+    "rho": 0.25
+   },
+   {
+    "a": "Apex_GoldTrend",
+    "b": "Apex_VolExpansion",
+    "rho": 0.205
+   }
+  ]
+ },
+ "the_gap_this_defines": {
+  "requirement": "a combined Sharpe of ~0.40 annualised would clear the deflation bar at n_trials~30; at the combined sd of 3.24% that needs a mean of about +1.30%/yr, i.e. roughly 1.4 percentage points MORE than the book has",
+  "why_it_cannot_be_claimed": "the -0.09%/yr is the KINDEST basis: Model=1 nets with spread in the fills. At the programme's measured 22.185 bps the same books were -423,346 / -216,670 / -90,547 / -34,381 / -13,287 in total (A2), so the combined mean at true cost is far below -0.09%, not near it."
+ },
+ "not_measured": [
+  "the combined book at the measured true cost, per year - only the totals exist (A2)",
+  "QuoteLadder: 0 trades, so it contributes no series and is excluded, not treated as 0"
+ ],
+ "conclusion": "Combination is not a lever. The variance problem is solved; the expectancy problem is untouched, and at the measured cost the book is deeply negative rather than flat."
+}

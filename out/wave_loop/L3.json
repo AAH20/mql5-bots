@@ -1,0 +1,546 @@
+{
+  "bots_withheld": true,
+  "chain_reused": {
+    "canonical_hashing": "tools/enforcement_record.py:_canon / _sha256_hex",
+    "chain_class": "mql5bots.evidence.audit_chain.AuditChain",
+    "note": "this tool defines no hashing, no linking and no seal of its own; it adds a payload schema for evaluation ticks inside the one existing chain",
+    "reused_from": "tools/enforcement_record.py",
+    "seal_function": "tools/enforcement_record.py:seal_commitment",
+    "second_audit_mechanism_built": false
+  },
+  "commands": [
+    "env -u PYTHONPATH /usr/bin/python3 tools/loop_schedule.py tick",
+    "env -u PYTHONPATH /usr/bin/python3 tools/loop_schedule.py status",
+    "env -u PYTHONPATH /usr/bin/python3 tools/loop_schedule.py verify",
+    "env -u PYTHONPATH /usr/bin/python3 tools/loop_schedule.py prove-idempotence --fresh",
+    "env -u PYTHONPATH /usr/bin/python3 tools/loop_schedule.py record --out out/wave_loop/L3.json"
+  ],
+  "deliverable": "a scheduled tick that re-evaluates the live registry as new data arrives and appends each evaluation to the EXISTING tamper-evident chain, idempotent by measurement and unable to promote on a raw return",
+  "doc": "docs/LOOP_SCHEDULE.md",
+  "evidence_boundary": "MEASURED HERE: the SHA-256 linkage of every entry this schedule appended (recomputable from the log alone with the repo's own AuditChain), the byte-identity of the log across a re-run on unchanged inputs, and the refusal of a raw-return promotion. NOT MEASURED HERE: no market data is fetched, no backtest is run, no bot is executed, and no performance figure is computed \u2014 a candidate whose evaluator is absent is recorded not_evaluated with a score of None (NOT MEASURED, never 0). The 14 bots stay withheld.",
+  "idempotence": {
+    "both_identical": true,
+    "change_response": {
+      "actions": [
+        "appended",
+        "noop",
+        "appended",
+        "noop"
+      ],
+      "actions_as_expected": true,
+      "chain_length": 16,
+      "entries_per_tick": 8,
+      "expected_actions": [
+        "appended",
+        "noop",
+        "appended",
+        "noop"
+      ],
+      "failed_checks": [],
+      "identical": true,
+      "label": "changed data: exactly one new tick, then no-op",
+      "log_sha256_after_final_run": "d6d05cdb2accf8cf777e7434d5212978129bad5e33a8f0be130b2de245e158d9",
+      "log_sha256_before_final_run": "d6d05cdb2accf8cf777e7434d5212978129bad5e33a8f0be130b2de245e158d9",
+      "log_verified_after": true,
+      "ticks": 2
+    },
+    "log_sha256": "2ffe8153820b7a01a485698f1e9ab4d6eab39c914fe6771bf5e724843606a7f4",
+    "method": "key the tick on a SHA-256 input digest (registry source, registry content, n_trials, data identity, gate specification, schedule version); a tick whose digest equals the last committed tick returns before any write; measured by running the tick twice on unchanged inputs and comparing the log file's SHA-256 before and after the second run",
+    "proofs": [
+      {
+        "chain_head_after_second_run": "734fae4589c6550a86a687b6ad5b29ed63dfa96b5396058860b363d917345155",
+        "chain_head_before_second_run": "734fae4589c6550a86a687b6ad5b29ed63dfa96b5396058860b363d917345155",
+        "chain_length_after_second_run": 8,
+        "chain_length_before_second_run": 8,
+        "failed_checks": [],
+        "file_hash_equals_canonical_hash": true,
+        "first_run_action": "appended",
+        "identical": true,
+        "label": "fresh log: append, then no-op",
+        "log_bytes_after_second_run": 17054,
+        "log_bytes_before_second_run": 17054,
+        "log_path": "/var/folders/v7/hj5dx2cs3d1493qpwx9rc3rc0000gn/T/loop_proof_txug4wy7/loop_log.json",
+        "log_sha256_after_second_run": "f6e990d9471d17eac078818b8d7c326682edabe27d7887c64a7ae9134bb8d124",
+        "log_sha256_before_second_run": "f6e990d9471d17eac078818b8d7c326682edabe27d7887c64a7ae9134bb8d124",
+        "log_verified_after": true,
+        "second_run_action": "noop",
+        "second_run_wrote_nothing": true,
+        "unchanged_inputs": {
+          "data": {
+            "declared": null,
+            "digest": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "kind": "none",
+            "note": "the registry declares no data block and no --data file was given: the data identity is 'not declared', which is NOT MEASURED, not a window"
+          },
+          "input_digest": "76361ac067abb1fff481af5fdb8eb2bc31f4f80159308100cd52b2f1fff46394",
+          "registry_source": "module:mql5bots.loop.registry"
+        }
+      },
+      {
+        "chain_head_after_second_run": "8c6fa1572f0837b7613f9d9d041aae5eef4f258873f432fba97e3bbcafbe574a",
+        "chain_head_before_second_run": "8c6fa1572f0837b7613f9d9d041aae5eef4f258873f432fba97e3bbcafbe574a",
+        "chain_length_after_second_run": 8,
+        "chain_length_before_second_run": 8,
+        "failed_checks": [],
+        "file_hash_equals_canonical_hash": true,
+        "first_run_action": "noop",
+        "identical": true,
+        "label": "canonical log: steady-state no-op",
+        "log_bytes_after_second_run": 17054,
+        "log_bytes_before_second_run": 17054,
+        "log_path": "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_loop/loop_log.json",
+        "log_sha256_after_second_run": "2ffe8153820b7a01a485698f1e9ab4d6eab39c914fe6771bf5e724843606a7f4",
+        "log_sha256_before_second_run": "2ffe8153820b7a01a485698f1e9ab4d6eab39c914fe6771bf5e724843606a7f4",
+        "log_verified_after": true,
+        "second_run_action": "noop",
+        "second_run_wrote_nothing": true,
+        "unchanged_inputs": {
+          "data": {
+            "declared": null,
+            "digest": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "kind": "none",
+            "note": "the registry declares no data block and no --data file was given: the data identity is 'not declared', which is NOT MEASURED, not a window"
+          },
+          "input_digest": "76361ac067abb1fff481af5fdb8eb2bc31f4f80159308100cd52b2f1fff46394",
+          "registry_source": "module:mql5bots.loop.registry"
+        }
+      }
+    ],
+    "requirement": "a re-run on UNCHANGED data must write NOTHING NEW; a scheduled job that appends a duplicate entry every tick corrupts its own audit trail"
+  },
+  "kind": "continuous schedule",
+  "log_format": "mql5bots.loop_schedule_log/1",
+  "log_state": {
+    "chain_genesis": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chain_head": "8c6fa1572f0837b7613f9d9d041aae5eef4f258873f432fba97e3bbcafbe574a",
+    "chain_length": 8,
+    "failed_checks": [],
+    "last_tick": {
+      "at": "2026-10-18T00:08:54Z",
+      "candidates": [
+        {
+          "candidate": "Apex_ExecutionAC",
+          "disposition": "retired",
+          "evidence": {
+            "buyhold_total_return": -0.0461,
+            "checks": {
+              "deflated_sharpe_ge_0.97": false,
+              "pbo_below_0.5": false,
+              "positive_information_ratio": false,
+              "positive_net_at_measured_cost": false
+            },
+            "command": "python tools/true_cost_retest.py",
+            "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+            "deflated_sharpe_phi_z": null,
+            "gate_passed": false,
+            "information_ratio": -1.4058944047794322,
+            "measured_cost_bps": 22.185,
+            "n_trials": 7,
+            "net_total_return": -3.4380515779200005,
+            "not_measured": [
+              "deflated_sharpe_ge_0.97",
+              "pbo_below_0.5"
+            ],
+            "pbo": null,
+            "record": "out/wave_alpha/A2.json",
+            "window": "1999-01-01..2026-12-31"
+          },
+          "gate": {
+            "applied": true,
+            "passed": false,
+            "reasons": [
+              "check failed: deflated_sharpe_ge_0.97",
+              "check failed: pbo_below_0.5",
+              "check failed: positive_information_ratio",
+              "check failed: positive_net_at_measured_cost",
+              "NOT MEASURED: deflated_sharpe_ge_0.97",
+              "NOT MEASURED: pbo_below_0.5"
+            ],
+            "source": "gate_evidence"
+          },
+          "reason": "the gate was applied (via gate_evidence) and the candidate failed; gate reasons: check failed: deflated_sharpe_ge_0.97; check failed: pbo_below_0.5; check failed: positive_information_ratio; check failed: positive_net_at_measured_cost; NOT MEASURED: deflated_sharpe_ge_0.97; NOT MEASURED: pbo_below_0.5",
+          "registered_status": "retired",
+          "runner_disposition": "fails-gate",
+          "score": null
+        },
+        {
+          "candidate": "Apex_FadeExtreme",
+          "disposition": "retired",
+          "evidence": {
+            "buyhold_total_return": -0.0461,
+            "checks": {
+              "deflated_sharpe_ge_0.97": false,
+              "pbo_below_0.5": false,
+              "positive_information_ratio": false,
+              "positive_net_at_measured_cost": false
+            },
+            "command": "python tools/true_cost_retest.py",
+            "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+            "deflated_sharpe_phi_z": null,
+            "gate_passed": false,
+            "information_ratio": -6.17655250061285,
+            "measured_cost_bps": 22.185,
+            "n_trials": 7,
+            "net_total_return": -42.334604532819995,
+            "not_measured": [
+              "deflated_sharpe_ge_0.97",
+              "pbo_below_0.5"
+            ],
+            "pbo": null,
+            "record": "out/wave_alpha/A2.json",
+            "window": "1999-01-01..2026-12-31"
+          },
+          "gate": {
+            "applied": true,
+            "passed": false,
+            "reasons": [
+              "check failed: deflated_sharpe_ge_0.97",
+              "check failed: pbo_below_0.5",
+              "check failed: positive_information_ratio",
+              "check failed: positive_net_at_measured_cost",
+              "NOT MEASURED: deflated_sharpe_ge_0.97",
+              "NOT MEASURED: pbo_below_0.5"
+            ],
+            "source": "gate_evidence"
+          },
+          "reason": "the gate was applied (via gate_evidence) and the candidate failed; gate reasons: check failed: deflated_sharpe_ge_0.97; check failed: pbo_below_0.5; check failed: positive_information_ratio; check failed: positive_net_at_measured_cost; NOT MEASURED: deflated_sharpe_ge_0.97; NOT MEASURED: pbo_below_0.5",
+          "registered_status": "retired",
+          "runner_disposition": "fails-gate",
+          "score": null
+        },
+        {
+          "candidate": "Apex_GoldTrend",
+          "disposition": "retired",
+          "evidence": {
+            "buyhold_total_return": 2.9106,
+            "checks": {
+              "deflated_sharpe_ge_0.97": false,
+              "pbo_below_0.5": false,
+              "positive_information_ratio": false,
+              "positive_net_at_measured_cost": false
+            },
+            "command": "python tools/true_cost_retest.py",
+            "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+            "deflated_sharpe_phi_z": null,
+            "gate_passed": false,
+            "information_ratio": -2.9617205215032967,
+            "measured_cost_bps": 22.185,
+            "n_trials": 7,
+            "net_total_return": -9.0547223269425,
+            "not_measured": [
+              "deflated_sharpe_ge_0.97",
+              "pbo_below_0.5"
+            ],
+            "pbo": null,
+            "record": "out/wave_alpha/A2.json",
+            "window": "2004-01-01..2026-12-31"
+          },
+          "gate": {
+            "applied": true,
+            "passed": false,
+            "reasons": [
+              "check failed: deflated_sharpe_ge_0.97",
+              "check failed: pbo_below_0.5",
+              "check failed: positive_information_ratio",
+              "check failed: positive_net_at_measured_cost",
+              "NOT MEASURED: deflated_sharpe_ge_0.97",
+              "NOT MEASURED: pbo_below_0.5"
+            ],
+            "source": "gate_evidence"
+          },
+          "reason": "the gate was applied (via gate_evidence) and the candidate failed; gate reasons: check failed: deflated_sharpe_ge_0.97; check failed: pbo_below_0.5; check failed: positive_information_ratio; check failed: positive_net_at_measured_cost; NOT MEASURED: deflated_sharpe_ge_0.97; NOT MEASURED: pbo_below_0.5",
+          "registered_status": "retired",
+          "runner_disposition": "fails-gate",
+          "score": null
+        },
+        {
+          "candidate": "Apex_QuoteLadder",
+          "disposition": "retired",
+          "evidence": {
+            "buyhold_total_return": null,
+            "checks": {
+              "deflated_sharpe_ge_0.97": false,
+              "pbo_below_0.5": false,
+              "positive_information_ratio": false,
+              "positive_net_at_measured_cost": false
+            },
+            "command": "python tools/true_cost_retest.py",
+            "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+            "deflated_sharpe_phi_z": null,
+            "gate_passed": false,
+            "information_ratio": null,
+            "measured_cost_bps": 22.185,
+            "n_trials": 7,
+            "net_total_return": null,
+            "not_measured": [
+              "positive_net_at_measured_cost",
+              "positive_information_ratio",
+              "deflated_sharpe_ge_0.97",
+              "pbo_below_0.5"
+            ],
+            "pbo": null,
+            "record": "out/wave_alpha/A2.json",
+            "window": "1999-01-01..2026-12-31"
+          },
+          "gate": {
+            "applied": true,
+            "passed": false,
+            "reasons": [
+              "check failed: deflated_sharpe_ge_0.97",
+              "check failed: pbo_below_0.5",
+              "check failed: positive_information_ratio",
+              "check failed: positive_net_at_measured_cost",
+              "NOT MEASURED: positive_net_at_measured_cost",
+              "NOT MEASURED: positive_information_ratio",
+              "NOT MEASURED: deflated_sharpe_ge_0.97",
+              "NOT MEASURED: pbo_below_0.5"
+            ],
+            "source": "gate_evidence"
+          },
+          "reason": "the gate was applied (via gate_evidence) and the candidate failed; gate reasons: check failed: deflated_sharpe_ge_0.97; check failed: pbo_below_0.5; check failed: positive_information_ratio; check failed: positive_net_at_measured_cost; NOT MEASURED: positive_net_at_measured_cost; NOT MEASURED: positive_information_ratio; NOT MEASURED: deflated_sharpe_ge_0.97; NOT MEASURED: pbo_below_0.5",
+          "registered_status": "retired",
+          "runner_disposition": "fails-gate",
+          "score": null
+        },
+        {
+          "candidate": "Apex_SessionBreak",
+          "disposition": "retired",
+          "evidence": {
+            "buyhold_total_return": -0.0461,
+            "checks": {
+              "deflated_sharpe_ge_0.97": false,
+              "pbo_below_0.5": false,
+              "positive_information_ratio": false,
+              "positive_net_at_measured_cost": false
+            },
+            "command": "python tools/true_cost_retest.py",
+            "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+            "deflated_sharpe_phi_z": null,
+            "gate_passed": false,
+            "information_ratio": -7.646737493173848,
+            "measured_cost_bps": 22.185,
+            "n_trials": 7,
+            "net_total_return": -21.667017147548005,
+            "not_measured": [
+              "deflated_sharpe_ge_0.97",
+              "pbo_below_0.5"
+            ],
+            "pbo": null,
+            "record": "out/wave_alpha/A2.json",
+            "window": "1999-01-01..2026-12-31"
+          },
+          "gate": {
+            "applied": true,
+            "passed": false,
+            "reasons": [
+              "check failed: deflated_sharpe_ge_0.97",
+              "check failed: pbo_below_0.5",
+              "check failed: positive_information_ratio",
+              "check failed: positive_net_at_measured_cost",
+              "NOT MEASURED: deflated_sharpe_ge_0.97",
+              "NOT MEASURED: pbo_below_0.5"
+            ],
+            "source": "gate_evidence"
+          },
+          "reason": "the gate was applied (via gate_evidence) and the candidate failed; gate reasons: check failed: deflated_sharpe_ge_0.97; check failed: pbo_below_0.5; check failed: positive_information_ratio; check failed: positive_net_at_measured_cost; NOT MEASURED: deflated_sharpe_ge_0.97; NOT MEASURED: pbo_below_0.5",
+          "registered_status": "retired",
+          "runner_disposition": "fails-gate",
+          "score": null
+        },
+        {
+          "candidate": "Apex_VolExpansion",
+          "disposition": "retired",
+          "evidence": {
+            "buyhold_total_return": 0.1298,
+            "checks": {
+              "deflated_sharpe_ge_0.97": false,
+              "pbo_below_0.5": false,
+              "positive_information_ratio": false,
+              "positive_net_at_measured_cost": false
+            },
+            "command": "python tools/true_cost_retest.py",
+            "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+            "deflated_sharpe_phi_z": null,
+            "gate_passed": false,
+            "information_ratio": -0.29014812325652195,
+            "measured_cost_bps": 22.185,
+            "n_trials": 7,
+            "net_total_return": -1.32870397782,
+            "not_measured": [
+              "deflated_sharpe_ge_0.97",
+              "pbo_below_0.5"
+            ],
+            "pbo": null,
+            "record": "out/wave_alpha/A2.json",
+            "window": "1999-01-01..2026-12-31"
+          },
+          "gate": {
+            "applied": true,
+            "passed": false,
+            "reasons": [
+              "check failed: deflated_sharpe_ge_0.97",
+              "check failed: pbo_below_0.5",
+              "check failed: positive_information_ratio",
+              "check failed: positive_net_at_measured_cost",
+              "NOT MEASURED: deflated_sharpe_ge_0.97",
+              "NOT MEASURED: pbo_below_0.5"
+            ],
+            "source": "gate_evidence"
+          },
+          "reason": "the gate was applied (via gate_evidence) and the candidate failed; gate reasons: check failed: deflated_sharpe_ge_0.97; check failed: pbo_below_0.5; check failed: positive_information_ratio; check failed: positive_net_at_measured_cost; NOT MEASURED: deflated_sharpe_ge_0.97; NOT MEASURED: pbo_below_0.5",
+          "registered_status": "retired",
+          "runner_disposition": "fails-gate",
+          "score": null
+        },
+        {
+          "candidate": "yield_curve_regime",
+          "disposition": "retired",
+          "evidence": {
+            "buyhold_total_return": 11.57960228735328,
+            "checks": {
+              "deflated_sharpe_ge_0.97": true,
+              "pbo_below_0.5": true,
+              "positive_information_ratio": false,
+              "positive_net_at_measured_cost": true
+            },
+            "command": "python out/wave_alpha/measure_a1.py",
+            "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+            "deflated_sharpe_phi_z": 1.0,
+            "gate_passed": false,
+            "information_ratio": -0.35400809628144414,
+            "measured_cost_bps": 22.185,
+            "n_trials": 7,
+            "net_total_return": 6.882602356608736,
+            "not_measured": [],
+            "pbo": 0.0,
+            "record": "out/wave_alpha/A1.json",
+            "window": "2005-01-01..2026-10-16"
+          },
+          "gate": {
+            "applied": true,
+            "passed": false,
+            "reasons": [
+              "check failed: positive_information_ratio"
+            ],
+            "source": "gate_evidence"
+          },
+          "reason": "the gate was applied (via gate_evidence) and the candidate failed; gate reasons: check failed: positive_information_ratio",
+          "registered_status": "retired",
+          "runner_disposition": "fails-gate",
+          "score": null
+        }
+      ],
+      "data": {
+        "declared": null,
+        "digest": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "kind": "none",
+        "note": "the registry declares no data block and no --data file was given: the data identity is 'not declared', which is NOT MEASURED, not a window"
+      },
+      "evaluator": "tools/eval_runner.py",
+      "input_digest": "76361ac067abb1fff481af5fdb8eb2bc31f4f80159308100cd52b2f1fff46394",
+      "n_trials": 7,
+      "registry_provisional": false,
+      "registry_source": "module:mql5bots.loop.registry",
+      "registry_source_note": "via default_registry()",
+      "tick": 1
+    },
+    "path": "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_loop/loop_log.json",
+    "seal_commitment": "c111337a22f0cecc81555b5940a6ace2df153d3968d62d685cf34d4c2d191cb2",
+    "ticks": 1,
+    "verified": true
+  },
+  "never_promotes_on_raw_return": {
+    "all_cases_hold": true,
+    "cases": [
+      {
+        "case": "a bare number (a raw return) cannot promote",
+        "expected": "REFUSED",
+        "ok": true,
+        "outcome": "REFUSED: a bare number (0.42) is a raw return; a candidate is evaluated under the gate or not at all"
+      },
+      {
+        "case": "a dict carrying net_return and no gate block cannot promote",
+        "expected": "REFUSED",
+        "ok": true,
+        "outcome": "REFUSED: the verdict offers ['net_return'] and no applied gate; a raw return promotes nothing"
+      },
+      {
+        "case": "a dict carrying 'return' and no gate block cannot promote",
+        "expected": "REFUSED",
+        "ok": true,
+        "outcome": "REFUSED: the verdict offers ['return'] and no applied gate; a raw return promotes nothing"
+      },
+      {
+        "case": "no gate verdict at all -> not_evaluated",
+        "expected": "not_evaluated",
+        "ok": true,
+        "outcome": "not_evaluated"
+      },
+      {
+        "case": "a claim of promoted=True with EMPTY gate evidence cannot promote",
+        "expected": "REFUSED",
+        "ok": true,
+        "outcome": "REFUSED: the verdict claims promoted=True but carries no gate evidence; a claim of promotion is not a gate verdict"
+      },
+      {
+        "case": "MIRROR: gate_evidence present + disposition promoted -> promoted",
+        "expected": "promoted",
+        "ok": true,
+        "outcome": "promoted"
+      },
+      {
+        "case": "gate_evidence present + disposition retired -> retired",
+        "expected": "retired",
+        "ok": true,
+        "outcome": "retired"
+      },
+      {
+        "case": "gate applied but passed=None (NOT MEASURED) -> blocked",
+        "expected": "blocked",
+        "ok": true,
+        "outcome": "blocked"
+      },
+      {
+        "case": "gate applied and passed=False -> retired",
+        "expected": "retired",
+        "ok": true,
+        "outcome": "retired"
+      },
+      {
+        "case": "MIRROR: gate applied and passed=True -> promoted",
+        "expected": "promoted",
+        "ok": true,
+        "outcome": "promoted"
+      },
+      {
+        "case": "MIRROR: an honest synthetic log verifies",
+        "expected": "verified=True",
+        "ok": true,
+        "outcome": "verified=True"
+      },
+      {
+        "case": "TAMPER: a rewritten disposition is caught",
+        "expected": "verified=False",
+        "ok": true,
+        "outcome": "verified=False"
+      },
+      {
+        "case": "TAMPER: dropping the last entry is caught by the seal",
+        "expected": "verified=False",
+        "ok": true,
+        "outcome": "verified=False"
+      }
+    ],
+    "guard": "tools/loop_schedule.py:disposition_for -> RawReturnPromotionRefused",
+    "rule": "promoted only on a verdict with gate.applied is True and gate.passed is True; gate.passed=None is NOT MEASURED and is blocked, never promoted"
+  },
+  "no_performance_claim": true,
+  "schedule_version": "1",
+  "siblings_at_write_time": {
+    "note": "unit L1 runs in parallel. This schedule codes against the interface the brief describes (a per-candidate machine-readable gate verdict) AND against the shape L1's own module returns; when the registry yields no candidates or the evaluator produces no verdict, the tick records not_evaluated with a score of None rather than inventing a score. The tick entry names the registry source it actually used.",
+    "src/mql5bots/loop/registry.py": "present",
+    "tools/eval_runner.py": "present"
+  },
+  "tool": "tools/loop_schedule.py",
+  "unit": "L3"
+}

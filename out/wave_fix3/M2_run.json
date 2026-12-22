@@ -1,0 +1,631 @@
+{
+  "contract_size_fx": 100000.0,
+  "scale_check": {
+    "audit_trail": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 2,
+      "fx_trades_matching_legacy_x100000": 2,
+      "legacy_trades": 44
+    },
+    "carry_differential": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 0,
+      "fx_trades_matching_legacy_x100000": 0,
+      "legacy_trades": 0
+    },
+    "em_basket": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 0,
+      "fx_trades_matching_legacy_x100000": 0,
+      "legacy_trades": 0
+    },
+    "execution_almgren_chriss": {
+      "all_fx_trades_are_exact_scales": false,
+      "fx_trades": 4,
+      "fx_trades_matching_legacy_x100000": 3,
+      "legacy_trades": 5
+    },
+    "fade_extreme": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 3,
+      "fx_trades_matching_legacy_x100000": 3,
+      "legacy_trades": 93
+    },
+    "gold_trend": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 2,
+      "fx_trades_matching_legacy_x100000": 2,
+      "legacy_trades": 5
+    },
+    "news_guard": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 0,
+      "fx_trades_matching_legacy_x100000": 0,
+      "legacy_trades": 0
+    },
+    "onnx_bridge": {
+      "all_fx_trades_are_exact_scales": false,
+      "fx_trades": 2,
+      "fx_trades_matching_legacy_x100000": 1,
+      "legacy_trades": 4
+    },
+    "pairs_neutral": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 4,
+      "fx_trades_matching_legacy_x100000": 4,
+      "legacy_trades": 117
+    },
+    "portfolio_governor": {
+      "all_fx_trades_are_exact_scales": false,
+      "fx_trades": 2,
+      "fx_trades_matching_legacy_x100000": 1,
+      "legacy_trades": 44
+    },
+    "quote_ladder": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 0,
+      "fx_trades_matching_legacy_x100000": 0,
+      "legacy_trades": 0
+    },
+    "risk_governor": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 2,
+      "fx_trades_matching_legacy_x100000": 2,
+      "legacy_trades": 44
+    },
+    "session_break": {
+      "all_fx_trades_are_exact_scales": true,
+      "fx_trades": 6,
+      "fx_trades_matching_legacy_x100000": 6,
+      "legacy_trades": 40
+    },
+    "vol_expansion": {
+      "all_fx_trades_are_exact_scales": false,
+      "fx_trades": 2,
+      "fx_trades_matching_legacy_x100000": 1,
+      "legacy_trades": 5
+    }
+  },
+  "series": {
+    "high": 1.69313,
+    "low": 0.98831,
+    "n": 2000,
+    "note": "DETERMINISTIC SYNTHETIC (harness.market.make_bars); NOT market data",
+    "seed": 20261014,
+    "start": 1.08
+  },
+  "strategies": {
+    "audit_trail": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9973.936073500037,
+        "measurable": true,
+        "sum_pnl": -12.8639265,
+        "total_cost": 26.40000000000004,
+        "total_return": -0.002606392649996292,
+        "trades": 44
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.336073499997,
+        "measurable": true,
+        "sum_pnl": 0.33607349999999947,
+        "total_cost": 0.0,
+        "total_return": 3.3607349999797975e-05,
+        "trades": 44
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 6460.599999999988,
+        "measurable": true,
+        "sum_pnl": -3515.4000000000115,
+        "total_cost": 48.0,
+        "total_return": -0.35394000000000125,
+        "trades": 2
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 6508.599999999988,
+        "measurable": true,
+        "sum_pnl": -3491.4000000000115,
+        "total_cost": 0.0,
+        "total_return": -0.3491400000000012,
+        "trades": 2
+      }
+    },
+    "carry_differential": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      }
+    },
+    "em_basket": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      }
+    },
+    "execution_almgren_chriss": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9999.009152231736,
+        "measurable": true,
+        "sum_pnl": -0.4814410403736864,
+        "total_cost": 1.01881345578,
+        "total_return": -9.908477682640804e-05,
+        "trades": 5
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.027965687517,
+        "measurable": true,
+        "sum_pnl": 0.02796568751631359,
+        "total_cost": 0.0,
+        "total_return": 2.796568751683992e-06,
+        "trades": 5
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 12679.690686725022,
+        "measurable": true,
+        "sum_pnl": 2695.9792863418206,
+        "total_cost": 32.5771992336,
+        "total_return": 0.26796906867250225,
+        "trades": 4
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 12712.267885958621,
+        "measurable": true,
+        "sum_pnl": 2712.2678859586204,
+        "total_cost": 0.0,
+        "total_return": 0.27122678859586213,
+        "trades": 4
+      }
+    },
+    "fade_extreme": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9944.249564000069,
+        "measurable": true,
+        "sum_pnl": -27.850436000000006,
+        "total_cost": 55.79999999999983,
+        "total_return": -0.005575043599993168,
+        "trades": 93
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.049564000003,
+        "measurable": true,
+        "sum_pnl": 0.049564000000000386,
+        "total_cost": 0.0,
+        "total_return": 4.956400000200034e-06,
+        "trades": 93
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 7560.399999999996,
+        "measurable": true,
+        "sum_pnl": -2403.600000000003,
+        "total_cost": 72.0,
+        "total_return": -0.2439600000000004,
+        "trades": 3
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 7632.399999999996,
+        "measurable": true,
+        "sum_pnl": -2367.600000000003,
+        "total_cost": 0.0,
+        "total_return": -0.23676000000000041,
+        "trades": 3
+      }
+    },
+    "gold_trend": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9997.082236000004,
+        "measurable": true,
+        "sum_pnl": -1.417764,
+        "total_cost": 2.9999999999999996,
+        "total_return": -0.00029177639999966587,
+        "trades": 5
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.082236,
+        "measurable": true,
+        "sum_pnl": 0.08223599999999998,
+        "total_cost": 0.0,
+        "total_return": 8.223600000079045e-06,
+        "trades": 5
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 6460.599999999988,
+        "measurable": true,
+        "sum_pnl": -3515.4000000000115,
+        "total_cost": 48.0,
+        "total_return": -0.35394000000000125,
+        "trades": 2
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 6508.599999999988,
+        "measurable": true,
+        "sum_pnl": -3491.4000000000115,
+        "total_cost": 0.0,
+        "total_return": -0.3491400000000012,
+        "trades": 2
+      }
+    },
+    "news_guard": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      }
+    },
+    "onnx_bridge": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9997.548550000005,
+        "measurable": true,
+        "sum_pnl": -1.2514500000000002,
+        "total_cost": 2.4,
+        "total_return": -0.00024514499999950257,
+        "trades": 4
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 9999.94855,
+        "measurable": true,
+        "sum_pnl": -0.05145000000000022,
+        "total_cost": 0.0,
+        "total_return": -5.145000000039701e-06,
+        "trades": 4
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 6194.500000000008,
+        "measurable": true,
+        "sum_pnl": -3781.4999999999914,
+        "total_cost": 48.0,
+        "total_return": -0.38054999999999917,
+        "trades": 2
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 6242.500000000008,
+        "measurable": true,
+        "sum_pnl": -3757.4999999999914,
+        "total_cost": 0.0,
+        "total_return": -0.37574999999999914,
+        "trades": 2
+      }
+    },
+    "pairs_neutral": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9929.39702423617,
+        "measurable": true,
+        "sum_pnl": -35.50297576392955,
+        "total_cost": 70.19999999999969,
+        "total_return": -0.0070602975763829345,
+        "trades": 117
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 9999.597024236065,
+        "measurable": true,
+        "sum_pnl": -0.4029757639295486,
+        "total_cost": 0.0,
+        "total_return": -4.0297576393455437e-05,
+        "trades": 117
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 8031.065733844397,
+        "measurable": true,
+        "sum_pnl": -1920.9342661556016,
+        "total_cost": 96.0,
+        "total_return": -0.1968934266155603,
+        "trades": 4
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 8127.065733844397,
+        "measurable": true,
+        "sum_pnl": -1872.9342661556016,
+        "total_cost": 0.0,
+        "total_return": -0.18729342661556025,
+        "trades": 4
+      }
+    },
+    "portfolio_governor": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9973.936073500037,
+        "measurable": true,
+        "sum_pnl": -12.8639265,
+        "total_cost": 26.40000000000004,
+        "total_return": -0.002606392649996292,
+        "trades": 44
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.336073499997,
+        "measurable": true,
+        "sum_pnl": 0.33607349999999947,
+        "total_cost": 0.0,
+        "total_return": 3.3607349999797975e-05,
+        "trades": 44
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 7735.474999999997,
+        "measurable": true,
+        "sum_pnl": -2240.5250000000024,
+        "total_cost": 48.0,
+        "total_return": -0.22645250000000028,
+        "trades": 2
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 7783.474999999997,
+        "measurable": true,
+        "sum_pnl": -2216.5250000000024,
+        "total_cost": 0.0,
+        "total_return": -0.22165250000000036,
+        "trades": 2
+      }
+    },
+    "quote_ladder": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.0,
+        "measurable": true,
+        "sum_pnl": 0,
+        "total_cost": 0.0,
+        "total_return": 0.0,
+        "trades": 0
+      }
+    },
+    "risk_governor": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9973.936073500037,
+        "measurable": true,
+        "sum_pnl": -12.8639265,
+        "total_cost": 26.40000000000004,
+        "total_return": -0.002606392649996292,
+        "trades": 44
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 10000.336073499997,
+        "measurable": true,
+        "sum_pnl": 0.33607349999999947,
+        "total_cost": 0.0,
+        "total_return": 3.3607349999797975e-05,
+        "trades": 44
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 6460.599999999988,
+        "measurable": true,
+        "sum_pnl": -3515.4000000000115,
+        "total_cost": 48.0,
+        "total_return": -0.35394000000000125,
+        "trades": 2
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 6508.599999999988,
+        "measurable": true,
+        "sum_pnl": -3491.4000000000115,
+        "total_cost": 0.0,
+        "total_return": -0.3491400000000012,
+        "trades": 2
+      }
+    },
+    "session_break": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9975.956289464308,
+        "measurable": true,
+        "sum_pnl": -12.04371053571428,
+        "total_cost": 24.000000000000036,
+        "total_return": -0.0024043710535692764,
+        "trades": 40
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 9999.956289464295,
+        "measurable": true,
+        "sum_pnl": -0.04371053571428585,
+        "total_cost": 0.0,
+        "total_return": -4.371053570539907e-06,
+        "trades": 40
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 8080.803571428576,
+        "measurable": true,
+        "sum_pnl": -1847.196428571424,
+        "total_cost": 144.0,
+        "total_return": -0.19191964285714236,
+        "trades": 6
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 8224.803571428576,
+        "measurable": true,
+        "sum_pnl": -1775.196428571424,
+        "total_cost": 0.0,
+        "total_return": -0.1775196428571424,
+        "trades": 6
+      }
+    },
+    "vol_expansion": {
+      "A legacy default (cs=1, spread=0.30 implicit)": {
+        "cost_per_lot_per_side": 0.3,
+        "final_equity": 9996.939909285718,
+        "measurable": true,
+        "sum_pnl": -1.5600907142857139,
+        "total_cost": 2.9999999999999996,
+        "total_return": -0.00030600907142819267,
+        "trades": 5
+      },
+      "B legacy gross   (cs=1, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 9999.939909285715,
+        "measurable": true,
+        "sum_pnl": -0.060090714285713887,
+        "total_cost": 0.0,
+        "total_return": -6.0090714285587765e-06,
+        "trades": 5
+      },
+      "C FX declared    (cs=100000, spread=0.00012)": {
+        "cost_per_lot_per_side": 12.0,
+        "final_equity": 8897.821428571444,
+        "measurable": true,
+        "sum_pnl": -1078.1785714285547,
+        "total_cost": 48.0,
+        "total_return": -0.11021785714285559,
+        "trades": 2
+      },
+      "D FX gross       (cs=100000, spread=0.00)": {
+        "cost_per_lot_per_side": 0.0,
+        "final_equity": 8945.821428571444,
+        "measurable": true,
+        "sum_pnl": -1054.1785714285547,
+        "total_cost": 0.0,
+        "total_return": -0.10541785714285556,
+        "trades": 2
+      }
+    }
+  }
+}

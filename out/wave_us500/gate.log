@@ -1,0 +1,250 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /Users/ahmedhassan/knowledge/mql5-bots
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.12.1, benchmark-5.2.3, asyncio-1.2.0, cov-7.1.0, hypothesis-6.141.1, timeout-2.4.0, Faker-37.12.0
+asyncio: mode=strict, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3384 items
+
+tests/test_attribution.py ..........                                     [  0%]
+tests/test_audit_trail.py ..........                                     [  0%]
+tests/test_audit_trail_ea.py ............s                               [  0%]
+tests/test_audit_trail_include.py ................                       [  1%]
+tests/test_bar_frequency.py ...........                                  [  1%]
+tests/test_baseline_store.py .......                                     [  1%]
+tests/test_bench_metrics.py ..........                                   [  2%]
+tests/test_book_model.py .....................                           [  2%]
+tests/test_book_ref.py .................                                 [  3%]
+tests/test_canonical_test_command.py ...                                 [  3%]
+tests/test_carry.py .................................................... [  5%]
+.......                                                                  [  5%]
+tests/test_carry_differential.py .................                       [  5%]
+tests/test_chassis_30y.py .................                              [  6%]
+tests/test_chassis_contract.py .......x.                                 [  6%]
+tests/test_check_mql5_cli.py ......                                      [  6%]
+tests/test_claim_audit.py ........................                       [  7%]
+tests/test_conformance.py .............................................. [  8%]
+...............................................                          [ 10%]
+tests/test_controls.py ................................................. [ 11%]
+....                                                                     [ 11%]
+tests/test_corpus_integrity.py ..................                        [ 12%]
+tests/test_cross_sectional.py .......................................... [ 13%]
+.................F                                                       [ 14%]
+tests/test_dcc_deflation.py ................................             [ 14%]
+tests/test_deflator_call_sites.py ...F...........                        [ 15%]
+tests/test_deflator_units.py .................                           [ 15%]
+tests/test_demo_spec.py ..............                                   [ 16%]
+tests/test_derivations.py .............................................. [ 17%]
+....................                                                     [ 18%]
+tests/test_disk_guard.py .............                                   [ 18%]
+tests/test_docs_encoding_fact.py ..                                      [ 18%]
+tests/test_dom_package.py ........                                       [ 18%]
+tests/test_dom_probe.py ..........                                       [ 19%]
+tests/test_dom_recorder_source.py ...............                        [ 19%]
+tests/test_e2e_ladder.py .....                                           [ 19%]
+tests/test_em_basket.py ................                                 [ 20%]
+tests/test_enforcement_record.py ...........................             [ 21%]
+tests/test_eval_contract.py ...........                                  [ 21%]
+tests/test_eval_package.py ................................              [ 22%]
+tests/test_evidence_contract.py ........                                 [ 22%]
+tests/test_evidence_package.py ..............................            [ 23%]
+tests/test_evolution_bench.py .......                                    [ 23%]
+tests/test_evolution_surface.py ........................................ [ 24%]
+..........                                                               [ 25%]
+tests/test_execution_ac.py ..........                                    [ 25%]
+tests/test_execution_ac_ea.py .................                          [ 25%]
+tests/test_f1_fade_extreme.py .........................                  [ 26%]
+tests/test_f2_gold_trend.py .......................                      [ 27%]
+tests/test_f3_session_break.py ......................................... [ 28%]
+                                                                         [ 28%]
+tests/test_fade_extreme.py ............                                  [ 28%]
+tests/test_failure_ledger.py ....................................        [ 30%]
+tests/test_feature_separation.py ......                                  [ 30%]
+tests/test_feed_model_fact.py .....                                      [ 30%]
+tests/test_fix2_execution_ac.py ..................                       [ 30%]
+tests/test_fix2_fade_extreme.py ....................                     [ 31%]
+tests/test_fix2_gold_trend.py ..............................             [ 32%]
+tests/test_fix2_quote_ladder.py ............                             [ 32%]
+tests/test_fix2_session_break.py .......................                 [ 33%]
+tests/test_fix2_vol_expansion.py ........................                [ 34%]
+tests/test_fix3_auc.py ...................................               [ 35%]
+tests/test_fix3_fade_extreme.py ............................             [ 35%]
+tests/test_fix3_gate.py ............                                     [ 36%]
+tests/test_fix3_gold_trend.py .....................                      [ 36%]
+tests/test_fix3_quote_ladder.py ...............                          [ 37%]
+tests/test_fix3_run_e2e.py ...........                                   [ 37%]
+tests/test_fix3_session_break.py .........................               [ 38%]
+tests/test_fix3_vol_expansion.py ........................                [ 39%]
+tests/test_fix_contract.py .........                                     [ 39%]
+tests/test_fix_execution_ac.py ..................                        [ 39%]
+tests/test_fix_fade_extreme.py .........................                 [ 40%]
+tests/test_fix_gold_trend.py ......................                      [ 41%]
+tests/test_fix_quote_ladder.py ..........................                [ 42%]
+tests/test_fix_session_break.py ..............                           [ 42%]
+tests/test_fix_vol_expansion.py ................                         [ 42%]
+tests/test_flat_bar_measurability.py ......                              [ 43%]
+tests/test_fleet_bench.py .........                                      [ 43%]
+tests/test_fleet_fill_mode.py ...............................            [ 44%]
+tests/test_gate_uses_the_deflator.py .....                               [ 44%]
+tests/test_gates.py ......................                               [ 45%]
+tests/test_gold_trend.py ...............                                 [ 45%]
+tests/test_gold_trend_ea.py ...................................s         [ 46%]
+tests/test_grounding_guard.py ........                                   [ 46%]
+tests/test_imbalance.py ...................                              [ 47%]
+tests/test_include_conformance.py ..............                         [ 47%]
+tests/test_include_lint.py ........                                      [ 48%]
+tests/test_journal_view.py ...................                           [ 48%]
+tests/test_l3_includes_bundle.py ...............                         [ 49%]
+tests/test_l4_harness_cli.py ...............                             [ 49%]
+tests/test_ladder_bench.py ........                                      [ 49%]
+tests/test_land_expand.py ...............                                [ 50%]
+tests/test_latency.py ...............                                    [ 50%]
+tests/test_launch_plan.py .............                                  [ 51%]
+tests/test_layout.py ...........                                         [ 51%]
+tests/test_listing.py .......                                            [ 51%]
+tests/test_listing_time_to_value.py ..........                           [ 51%]
+tests/test_listings_panel_suite.py .......................               [ 52%]
+tests/test_loop_deflator.py ...............................              [ 53%]
+tests/test_loop_registry.py ............................................ [ 54%]
+.........                                                                [ 55%]
+tests/test_mq5_lint.py ....................                              [ 55%]
+tests/test_mq5_panel_conformance.py ............                         [ 55%]
+tests/test_mql5_concentration_fix.py ...........                         [ 56%]
+tests/test_mql5_e2e.py .......................s                          [ 57%]
+tests/test_news_guard.py .........                                       [ 57%]
+tests/test_news_guard_ea.py ...................................          [ 58%]
+tests/test_no_network.py .....                                           [ 58%]
+tests/test_no_trade_band.py ............................................ [ 59%]
+..........                                                               [ 60%]
+tests/test_no_trade_band_guard.py .............                          [ 60%]
+tests/test_objective.py ......................                           [ 61%]
+tests/test_objective_concentration.py .........                          [ 61%]
+tests/test_onchart_event.py ...................                          [ 61%]
+tests/test_onnx_bridge.py ...........                                    [ 62%]
+tests/test_onnx_bridge_ea.py ..........                                  [ 62%]
+tests/test_onnx_export.py .....................s                         [ 63%]
+tests/test_package_includes.py .........                                 [ 63%]
+tests/test_pairs_neutral.py ..............                               [ 63%]
+tests/test_panel_capture.py ..............                               [ 64%]
+tests/test_panel_core_ttv.py ......                                      [ 64%]
+tests/test_panel_enforcement.py ...................................      [ 65%]
+tests/test_panel_journal_product.py ..................................   [ 66%]
+tests/test_panel_journal_source.py ....................                  [ 67%]
+tests/test_panel_model.py ..............................                 [ 67%]
+tests/test_panel_news_source.py ....................                     [ 68%]
+tests/test_panel_package.py .....                                        [ 68%]
+tests/test_panel_properties.py ................                          [ 69%]
+tests/test_panel_render_runtime.py ....................................s [ 70%]
+ssss                                                                     [ 70%]
+tests/test_panel_risk_product.py ................................        [ 71%]
+tests/test_panel_risk_source.py ..............                           [ 71%]
+tests/test_panel_ui_contract.py ...................................      [ 72%]
+tests/test_parity.py ........                                            [ 73%]
+tests/test_parity_report.py ..............                               [ 73%]
+tests/test_parity_risk_limits.py ......                                  [ 73%]
+tests/test_portfolio_combine.py ..............................           [ 74%]
+tests/test_portfolio_correlation.py .......................              [ 75%]
+tests/test_portfolio_governor.py ......................                  [ 75%]
+tests/test_premia_breadth.py .......................................     [ 77%]
+tests/test_premia_low_risk.py .......................................... [ 78%]
+..                                                                       [ 78%]
+tests/test_premia_seasonality.py ................................        [ 79%]
+tests/test_pricing.py .........                                          [ 79%]
+tests/test_python39_compat.py .......                                    [ 79%]
+tests/test_quote_ladder.py ..........                                    [ 80%]
+tests/test_quote_ladder_ea.py .....................s                     [ 80%]
+tests/test_quote_ladder_sizing.py ......                                 [ 80%]
+tests/test_recorder.py ............                                      [ 81%]
+tests/test_region_axis.py ................                               [ 81%]
+tests/test_registry_guard.py ...........                                 [ 82%]
+tests/test_render.py ..............                                      [ 82%]
+tests/test_repeat_detector.py .......................................... [ 83%]
+..........                                                               [ 83%]
+tests/test_replay.py ............                                        [ 84%]
+tests/test_report_benchmarks.py ..........                               [ 84%]
+tests/test_report_realised.py ..............                             [ 85%]
+tests/test_risk_governance_include.py ........................           [ 85%]
+tests/test_risk_governor.py ............                                 [ 86%]
+tests/test_risk_view.py ......................                           [ 86%]
+tests/test_sabotage.py ......                                            [ 86%]
+tests/test_searchspace.py ................                               [ 87%]
+tests/test_session_break.py ..............                               [ 87%]
+tests/test_session_break_ea.py ........................s                 [ 88%]
+tests/test_spliced_book.py ...........................                   [ 89%]
+tests/test_spread_prereg.py ......................                       [ 89%]
+tests/test_suite_metrics.py ...................                          [ 90%]
+tests/test_system_a_chassis.py ..................................        [ 91%]
+tests/test_system_a_console.py ........................................  [ 92%]
+tests/test_system_a_panel.py .........................                   [ 93%]
+tests/test_system_b_verification.py ........................             [ 94%]
+tests/test_tiers.py ..............................                       [ 95%]
+tests/test_tool_loader_registration.py .....                             [ 95%]
+tests/test_tools_standalone.py ....                                      [ 95%]
+tests/test_turnover_convention.py ..........                             [ 95%]
+tests/test_verification_30y.py .......................                   [ 96%]
+tests/test_vol_expansion.py ................                             [ 96%]
+tests/test_vol_expansion_ea.py ..............................            [ 97%]
+tests/test_vol_scaled.py ............................................... [ 99%]
+...                                                                      [ 99%]
+tests/test_yield_curve_regime.py .............................           [100%]
+
+=================================== FAILURES ===================================
+_____ test_the_suite_run_has_not_changed_the_bytes_of_any_delivered_record _____
+
+    def test_the_suite_run_has_not_changed_the_bytes_of_any_delivered_record():
+        """THE RULE, at runtime, on the delivered records this run can see.
+    
+        ``_DELIVERED_AT_IMPORT`` was taken before any test body ran, so a record whose bytes differ now
+        was written by something in this suite run. The only actor entitled to write a delivered record
+        is the unit that owns it -- never a test.
+    
+        COVERAGE, stated rather than implied: this catches every module that has already run. A module
+        that runs after this test is covered by the write-site scan above, which is suite-wide.
+        """
+        now = _delivered_records()
+        changed = sorted(path for path, digest in _DELIVERED_AT_IMPORT.items()
+                         if path in now and now[path] != digest)
+        removed = sorted(set(_DELIVERED_AT_IMPORT) - set(now))
+        assert len(_DELIVERED_AT_IMPORT) > 10, \
+            "the snapshot must hold the delivered set, or this test proves nothing"
+>       assert not changed, (
+            "this suite run CHANGED the bytes of %d delivered record(s): %s"
+            % (len(changed), "; ".join(changed)))
+E       AssertionError: this suite run CHANGED the bytes of 1 delivered record(s): out/wave_us500/U1.json
+E       assert not ['out/wave_us500/U1.json']
+
+tests/test_cross_sectional.py:726: AssertionError
+___________ test_every_deflated_sharpe_call_site_declares_its_basis ____________
+
+    def test_every_deflated_sharpe_call_site_declares_its_basis():
+        """Classes B and C, structurally: a call with no ``units=`` is the defect, whatever it passes."""
+        rows = [row for row in scan_tree(_repo_root())[0] if row[2] != "direct_import"]
+        suppressed = {(row[0], row[1]) for row in rows} & set(OUT_OF_SCOPE)
+        unexpected = [row for row in rows if (row[0], row[1]) not in OUT_OF_SCOPE]
+>       assert not unexpected, (
+            "deflated-Sharpe call sites that do not DECLARE their basis:\n%s\n"
+            "an omitted basis is the statistic's per-period default, which is invisible at runtime and "
+            "wrong by ~sqrt(periods_per_year) in z for an annualised input; declare units= (and "
+            "periods_per_year= for an annualised reading) or use deflated_sharpe_from_series"
+            % _format(unexpected))
+E       AssertionError: deflated-Sharpe call sites that do not DECLARE their basis:
+E           src/mql5bots/premia/seasonality.py:932  [undeclared_bar] deflation_bar(...) declares no units
+E         an omitted basis is the statistic's per-period default, which is invisible at runtime and wrong by ~sqrt(periods_per_year) in z for an annualised input; declare units= (and periods_per_year= for an annualised reading) or use deflated_sharpe_from_series
+E       assert not [('src/mql5bots/premia/seasonality.py', 932, 'undeclared_bar', 'deflation_bar(...) declares no units')]
+
+tests/test_deflator_call_sites.py:254: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_audit_trail_ea.py:165: set MQL5_COMPILE_TESTS=1 to run the Wine/MetaEditor compile
+SKIPPED [1] tests/test_gold_trend_ea.py:390: set MQL5_COMPILE_TESTS=1 to run the Wine/MetaEditor compile
+SKIPPED [1] tests/test_mql5_e2e.py:390: set MQL5_E2E_REAL_COMPILE=1 to run the real Wine/MetaEditor compile
+SKIPPED [1] tests/test_onnx_export.py:334: onnxruntime is not installed on this disk-constrained host: the descriptor path above ran on stdlib only; real .onnx graph export/execution is unverified
+SKIPPED [5] tests/test_panel_render_runtime.py:445: H6_LIVE_CAPTURE_DIR is not set: a live render needs a running MT5 terminal and a background pixel read of its window (H5's capture path); no live capture is available here, so this is NOT MEASURED
+SKIPPED [1] tests/test_quote_ladder_ea.py:296: set MQL5_COMPILE_TESTS=1 to run the Wine/MetaEditor compile
+SKIPPED [1] tests/test_session_break_ea.py:293: set MQL5_COMPILE_TESTS=1 to run the Wine/MetaEditor compile
+XFAIL tests/test_chassis_contract.py::test_every_entering_ea_routes_its_size_through_the_shared_header - KNOWN GAP, deliberately not closed in Wave 0. `mql5/include/RiskCalc.mqh` owns position sizing, but six EAs hand-roll an equivalent (each has its own RiskBasedLots + MarginCapLots). The duplication is real, but the two are NOT interchangeable: the EAs cap at 90% of FREE margin (a commission/swap/gap buffer) and floor at SYMBOL_VOLUME_MIN, while RiskLots takes a percentage risk_pct and has no such buffer. The EA version is the one PROVEN on the 1-minute-OHLC grid (0 'not enough money', 12 grid cells). Closing this is a two-part change, not a bulk edit: (1) extend RiskCalc.mqh to expose the free-margin buffer and the min-volume floor; (2) rewire the EAs behind a parity test, recompiling and re-running the grid to prove no regression. strict=True means this test FAILS the moment the gap closes, so the marker cannot be forgotten.
+FAILED tests/test_cross_sectional.py::test_the_suite_run_has_not_changed_the_bytes_of_any_delivered_record
+FAILED tests/test_deflator_call_sites.py::test_every_deflated_sharpe_call_site_declares_its_basis
+====== 2 failed, 3370 passed, 11 skipped, 1 xfailed in 615.64s (0:10:15) =======
+EXIT=1

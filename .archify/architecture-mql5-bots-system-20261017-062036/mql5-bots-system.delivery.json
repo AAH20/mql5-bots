@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b0d79de3-d25e-4902-925e-2b2c17e78e69",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/ahmedhassan/knowledge/mql5-bots/.archify/architecture-mql5-bots-system-20261017-062036/candidate.json",
+  "output": "/Users/ahmedhassan/knowledge/mql5-bots/.archify/architecture-mql5-bots-system-20261017-062036/mql5-bots-system.html",
+  "specification": {
+    "sha256": "74dcbc0a8530735fed07e1c83b1a5dae5eb1fcb954219fff00332be7c92c23d9",
+    "bytes": 7288
+  },
+  "artifact": {
+    "sha256": "101e39d6af13d8498d897cfdf9afdb0f37662c4600673400c18a1bf11d5956cf",
+    "bytes": 773009
+  }
+}

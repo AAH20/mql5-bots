@@ -1,0 +1,154 @@
+{
+  "unit": "R1",
+  "wave": "WAVE_TTV",
+  "title": "Time-to-value section in every listing doc + a §IV.3 claim-vs-metric-name guard that does not false-positive",
+  "owns": [
+    "tests/test_listing_time_to_value.py",
+    "docs/LISTING_*.md (section added only; existing content untouched)",
+    "out/wave_ttv/R1.json"
+  ],
+  "strategic_constraint": "The 14 bots are measured losers; NO listing may promise, hint at or imply performance. The only honest value is non-performance: visibility of real risk, a journal of what happened, proof a risk gate fired. The TTV sections therefore state a READ-ONLY instrument that places no trade and shows the account's real (including losing) state — never a return.",
+
+  "deliverables": {
+    "test_file": "tests/test_listing_time_to_value.py",
+    "test_count": 10,
+    "docs_sectioned": [
+      "docs/LISTING_COPY.md",
+      "docs/LISTING_PANEL_ENFORCEMENT.md",
+      "docs/LISTING_PANEL_JOURNAL_NEWS.md",
+      "docs/LISTING_PANEL_RISK.md",
+      "docs/LISTING_SYSTEM_AND_VERIFICATION.md"
+    ],
+    "heading": "## What you see in the first 60 seconds",
+    "heading_is_consistent": true
+  },
+
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "The listing set is exactly 5 docs/LISTING_*.md files.",
+      "command": "ls docs/LISTING_*.md",
+      "observed": "LISTING_COPY.md, LISTING_PANEL_ENFORCEMENT.md, LISTING_PANEL_JOURNAL_NEWS.md, LISTING_PANEL_RISK.md, LISTING_SYSTEM_AND_VERIFICATION.md"
+    },
+    {
+      "id": "C2",
+      "claim": "BEFORE this unit, 0 of the 5 listing docs carried a time-to-value section (RED).",
+      "command": "env -u PYTHONPATH .venv/bin/python -m pytest tests/test_listing_time_to_value.py -ra -p no:cacheprovider",
+      "observed": "4 failed, 6 passed. Section tests fail; the guard teeth tests already pass (guard does not false-positive on the untouched corpus)."
+    },
+    {
+      "id": "C3",
+      "claim": "RED assertion output (quoted).",
+      "command": "pytest tests/test_listing_time_to_value.py -ra  (see out/wave_ttv/R1_red.txt)",
+      "observed": "E   Left contains 5 more items, first extra item: 'LISTING_COPY.md'\nE   AssertionError: /Users/ahmedhassan/knowledge/mql5-bots/docs/LISTING_COPY.md: no 'What you see in the first 60 seconds' section\nE   assert None is not None"
+    },
+    {
+      "id": "C4",
+      "claim": "AFTER this unit, all 5 listing docs carry exactly one 'What you see in the first 60 seconds' section.",
+      "command": "grep -c 'What you see in the first 60 seconds' docs/LISTING_*.md",
+      "observed": "each file -> 1"
+    },
+    {
+      "id": "C5",
+      "claim": "The new test file is GREEN: 10 passed.",
+      "command": "env -u PYTHONPATH .venv/bin/python -m pytest tests/test_listing_time_to_value.py -ra -p no:cacheprovider",
+      "observed": "10 passed in 0.02s (out/wave_ttv/R1_green.txt)"
+    },
+    {
+      "id": "C6",
+      "claim": "Each TTV section states (a) it appears immediately with no configuration, (b) it is READ-ONLY and places no trade, (c) what to look at first. Enforced by three tests over ttv_section().",
+      "command": "pytest tests/test_listing_time_to_value.py -k 'time_to_value_section' -ra",
+      "observed": "3 passed (test_every_time_to_value_section_states_the_immediate_no_config_surface / _states_read_only_no_trades / _says_what_to_look_at_first)"
+    },
+    {
+      "id": "C7",
+      "claim": "The §IV.3 guard catches every FORBIDDEN construct (a promise/guarantee/hint of a profit outcome) on synthetic fixtures.",
+      "command": "pytest tests/test_listing_time_to_value.py::test_the_guard_catches_every_forbidden_construct -ra",
+      "observed": "passed. Fixtures: 'This EA will make you money.', 'Guaranteed returns every month.', 'Our bot generates profit on every trade.', 'A profitable trading system for MT5.', 'Double your account in a week.', 'It cannot lose.', 'You will earn a steady income.' -> each produces >=1 finding."
+    },
+    {
+      "id": "C8",
+      "claim": "The guard does NOT fire on LEGITIMATE metric names or the programme's own negative disclosure (no false positives).",
+      "command": "pytest tests/test_listing_time_to_value.py -k 'guard_passes or metric_names or negative_disclosure' -ra",
+      "observed": "passed. Passes: 'Win rate', 'Profit factor', 'Net realised', 'Gross profit', 'take-profit'; 'the reported profit is carried, not earned'; 'the realised result is negative on all 8 clusters'; 'the 14 bots are measured losers and are withheld'; 'It earns nothing; it is plumbing.'; 'Enter where the volume is and earn upward.'"
+    },
+    {
+      "id": "C9",
+      "claim": "The guard reports ZERO performance claims across the real listing set (the naive token match produced 13 false positives here; the construct test produces 0).",
+      "command": "pytest tests/test_listing_time_to_value.py::test_the_real_listing_set_carries_no_performance_claim -ra",
+      "observed": "passed; problems == []"
+    },
+    {
+      "id": "C10",
+      "claim": "READ-ONLY is TRUE: 0 non-comment order-path lines in all 5 panels.",
+      "command": "for f in mql5/Panel_*.mq5; do grep -nE 'OrderSend|PositionOpen|PositionClose|PositionModify|OrderClose|OrderModify|OrderDelete|TRADE_ACTION_DEAL|CTrade' \"$f\" | grep -vE '^[0-9]+:[[:space:]]*//' | wc -l; done",
+      "observed": "Panel_Core 0, Panel_Enforcement 0, Panel_Journal 0, Panel_News 0, Panel_Risk 0. (Panel_News's single raw match is a comment: '// INVARIANT: risk-gate ... This panel sends no ...'.)"
+    },
+    {
+      "id": "C11",
+      "claim": "The doc edits introduce no banned phrase, commercial claim or unlayered latency figure — the repo's own whole-tree guards stay green.",
+      "command": "env -u PYTHONPATH .venv/bin/python -m pytest tests/test_grounding_guard.py tests/test_claim_audit.py tests/test_docs_encoding_fact.py -ra -p no:cacheprovider",
+      "observed": "34 passed"
+    },
+    {
+      "id": "C12",
+      "claim": "The full suite gains exactly my 10 tests and adds ZERO new failures: the FAILED set is byte-identical before/after.",
+      "command": "env -u PYTHONPATH .venv/bin/python -m pytest -ra -p no:cacheprovider   [with R1 file]  vs  --ignore=tests/test_listing_time_to_value.py   [without]",
+      "observed": "with R1: 7 failed, 2297 passed, 6 skipped, 1 xfailed. without R1: 7 failed, 2287 passed, 6 skipped, 1 xfailed. Delta = +10 passed, 0 new failures. FAILED lines identical in both."
+    },
+    {
+      "id": "C13",
+      "claim": "The 7 suite failures are PRE-EXISTING and environmental, not caused by this unit.",
+      "command": "6x tests/test_f1_fade_extreme.py + 1x tests/test_tools_standalone.py; isolated: env -u PYTHONPATH .venv/bin/python -m pytest tests/test_f1_fade_extreme.py -W ignore::DeprecationWarning -ra",
+      "observed": "6 f1 failures are Python-3.12 'datetime.utcfromtimestamp() is deprecated' DeprecationWarnings promoted to errors by pytest.ini filterwarnings=error; with -W ignore::DeprecationWarning the file is 25 passed. The tools_standalone failure is 'ModuleNotFoundError: No module named matplotlib' in tools/demo_render.py — matplotlib is not installed on this host."
+    },
+    {
+      "id": "C14",
+      "claim": "The interpreter used is the repo venv (.venv/bin/python, Python 3.12.14, pytest 9.1.1), matching the repo's own green logs; /usr/bin/python3 is not usable here.",
+      "command": "/usr/bin/python3 --version ; env -u PYTHONPATH .venv/bin/python -c 'import sys,pytest;print(sys.version, pytest.__version__)'",
+      "observed": "/usr/bin/python3 is 3.9.6 and crashes at pytest startup (ImportError: cannot import name 'TypeAlias' from 'typing') because the session exports PYTHONPATH into a Python-3.14 venv. .venv/bin/python is 3.12.14 / pytest 9.1.1 (matches out/green.txt)."
+    },
+    {
+      "id": "C15",
+      "claim": "No performance claim was written anywhere in the new sections; the sections state read-only / no-trade truthfully.",
+      "command": "pytest tests/test_listing_time_to_value.py::test_the_real_listing_set_carries_no_performance_claim",
+      "observed": "0 findings. Panel docs state 'READ-ONLY ... no order path'. The two SYSTEM docs are not chart panels, so their sections state the truth: System B 'is read-only ... places no trade'; System A 'places no order of its own and transmits nothing — an order reaches the broker only through its own gate, in-process' (verbatim in spirit from docs/LISTING_SYSTEM_AND_VERIFICATION.md §1)."
+    }
+  ],
+
+  "guard_design": {
+    "problem": "A naive token match on 'profit' fires on row labels and on the programme's own required disclosure. 13 false positives were measured on this corpus.",
+    "approach": "Test the CONSTRUCT, not the token: an AFFIRMATIVE COMMITMENT to a profit OUTCOME. Two shapes — (1) an assurance word (profitable, risk-free, no-loss, guaranteed <outcome>, can't/cannot/never lose), (2) a commitment verb whose object is a profit outcome (make/earn/deliver/generate/produce/yield/grow/double/triple). Bare modals ('will') are NOT commitment verbs on their own.",
+    "exemptions": [
+      "A line that FORBIDS the vocabulary, or quotes it in backticks, NAMES it (never/ban/do not/not/no/claim/forbid/prohibit/may not, or a backtick).",
+      "A metric NAME (Win rate, Profit factor, Gross profit, Net realised, take-profit) has no commitment verb -> not a claim.",
+      "A negated commitment ('the reported profit is carried, not earned') is a disclosure -> not a claim.",
+      "'claim' is a prohibition marker because a may-not-use item reads 'any claim that the report makes a bot profitable' — a sentence ABOUT claims."
+    ],
+    "false_positives_on_real_corpus": 0
+  },
+
+  "red": {
+    "command": "env -u PYTHONPATH .venv/bin/python -m pytest tests/test_listing_time_to_value.py -ra -p no:cacheprovider",
+    "result": "4 failed, 6 passed",
+    "quoted_assertion": "Left contains 5 more items, first extra item: 'LISTING_COPY.md'",
+    "log": "out/wave_ttv/R1_red.txt"
+  },
+  "green": {
+    "command": "env -u PYTHONPATH .venv/bin/python -m pytest tests/test_listing_time_to_value.py -ra -p no:cacheprovider",
+    "result": "10 passed",
+    "log": "out/wave_ttv/R1_green.txt"
+  },
+  "full_suite": {
+    "with_R1": {"command": "env -u PYTHONPATH .venv/bin/python -m pytest -ra -p no:cacheprovider", "result": "7 failed, 2297 passed, 6 skipped, 1 xfailed", "log": "out/wave_ttv/R1_full_after.txt"},
+    "without_R1": {"command": "env -u PYTHONPATH .venv/bin/python -m pytest -ra -p no:cacheprovider --ignore=tests/test_listing_time_to_value.py", "result": "7 failed, 2287 passed, 6 skipped, 1 xfailed", "log": "out/wave_ttv/R1_full_noR1.txt"},
+    "delta": "+10 passed (exactly the new test file), 0 new failures; identical 7 pre-existing environmental failures"
+  },
+
+  "notes": [
+    "Parallel-wave observation: a SIBLING unit (WAVE_TTV R2) added tests/test_panel_core_ttv.py (6 tests) mid-run; that explains a +6 collection delta between an early baseline and later runs. It is not this unit's change and this unit did not touch it.",
+    "Only owned files were modified: tests/test_listing_time_to_value.py, the 5 docs/LISTING_*.md (section added only, existing content untouched), and out/wave_ttv/.",
+    "No bot logic, no panel source, and no existing test was touched.",
+    "None was never rendered as 0: the sections keep the docs' NOT MEASURED contract intact."
+  ]
+}

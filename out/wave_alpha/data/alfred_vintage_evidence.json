@@ -1,0 +1,196 @@
+{
+ "T10Y2Y": {
+  "final_n": 12591,
+  "vintages": {
+   "1990-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2000-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2010-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2020-01-01": {
+    "vintage_n": 10892,
+    "common": 10892,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2025-01-01": {
+    "vintage_n": 12143,
+    "common": 12143,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   }
+  }
+ },
+ "DGS10": {
+  "final_n": 16182,
+  "vintages": {
+   "1990-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2000-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2010-01-01": {
+    "vintage_n": 11981,
+    "common": 11981,
+    "n_diff": 1,
+    "max_abs_diff": 0.02000000000000135,
+    "examples": [
+     [
+      "1991-01-29",
+      8.05,
+      8.03
+     ]
+    ]
+   },
+   "2020-01-01": {
+    "vintage_n": 14483,
+    "common": 14483,
+    "n_diff": 1,
+    "max_abs_diff": 0.02000000000000135,
+    "examples": [
+     [
+      "1991-01-29",
+      8.05,
+      8.03
+     ]
+    ]
+   },
+   "2025-01-01": {
+    "vintage_n": 15734,
+    "common": 15734,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   }
+  }
+ },
+ "DGS2": {
+  "final_n": 12590,
+  "vintages": {
+   "1990-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2000-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2010-01-01": {
+    "vintage_n": 8389,
+    "common": 8389,
+    "n_diff": 2,
+    "max_abs_diff": 0.019999999999999574,
+    "examples": [
+     [
+      "1990-11-21",
+      7.53,
+      7.55
+     ],
+     [
+      "1995-11-29",
+      5.43,
+      5.42
+     ]
+    ]
+   },
+   "2020-01-01": {
+    "vintage_n": 10891,
+    "common": 10891,
+    "n_diff": 2,
+    "max_abs_diff": 0.019999999999999574,
+    "examples": [
+     [
+      "1990-11-21",
+      7.53,
+      7.55
+     ],
+     [
+      "1995-11-29",
+      5.43,
+      5.42
+     ]
+    ]
+   },
+   "2025-01-01": {
+    "vintage_n": 12142,
+    "common": 12142,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   }
+  }
+ },
+ "T10Y3M": {
+  "final_n": 11200,
+  "vintages": {
+   "1990-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2000-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2010-01-01": {
+    "vintage_n": 0,
+    "common": 0,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2020-01-01": {
+    "vintage_n": 9501,
+    "common": 9501,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   },
+   "2025-01-01": {
+    "vintage_n": 10752,
+    "common": 10752,
+    "n_diff": 0,
+    "max_abs_diff": 0.0,
+    "examples": []
+   }
+  }
+ }
+}

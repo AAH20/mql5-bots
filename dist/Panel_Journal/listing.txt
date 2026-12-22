@@ -1,0 +1,198 @@
+MQL5 MARKET SUBMISSION - ONE BLOCK PER FORM FIELD
+Product id (bundle name): Panel_Journal
+Paste each block into the matching field of the marketplace product form. No markdown.
+No editing required. ASCII only. Every block below is exactly what goes in the field.
+
+========================================================================
+[PRODUCT NAME]
+========================================================================
+MT5 Read Only Trade Journal Panel
+
+Character count: 33 of the published maximum of 50.
+
+Published name rules (MetaTrader 5 Help, How to Become a Seller): the name should
+start with a capital letter and be clear for non-professionals; only Latin
+characters and numbers are allowed; the length should not exceed 50 characters;
+do not insert the version number; do not overuse abbreviations.
+
+NOTE - DO NOT PASTE THIS NOTE. The product id Panel_Journal uses an
+underscore. The published name rule admits Latin characters and numbers, so the
+underscore is written as a space here. The product id stays the bundle name.
+
+========================================================================
+[SHORT DESCRIPTION]
+========================================================================
+A read-only MT5 panel that renders a trade journal over the account's own closed deals, in four pages of eight rows. Every figure is recomputed at runtime from the deal book; an uncomputable statistic says NOT MEASURED.
+
+NOTE - DO NOT PASTE THIS NOTE.
+Character count of the text above: 219.
+The published field limits I could find: MetaTrader 5 Help, How to Become a Seller, documents
+the Name field (max 50 characters) and the screenshot spec (640 x 480 pixels, up to 12 images,
+English text). It does NOT publish a short-description character limit, and I could not find one
+anywhere on mql5.com. Third-party submission drafts circulating on live product pages cite 100,
+150, 160, 250, 255 and 300, so the limit is UNVERIFIED. If the form caps the field below 219
+characters, paste this fallback instead (character count 135):
+
+Read-only MT5 panel: a trade journal over the account's own closed deals, four pages of eight rows, every figure recomputed at runtime.
+
+NOTE - DO NOT PASTE THIS NOTE. The compiled file also carries its own short
+description, set by the #property description directive inside it, which the
+terminal shows at program start:
+
+Read-only on-chart trade-journal panel; four paged metric pages; uncomputable statistics show NOT MEASURED.
+
+========================================================================
+[FULL DESCRIPTION]
+========================================================================
+Panel_Journal is a read-only on-chart panel for MetaTrader 5. It renders a trade journal over the account's own closed deals: four pages of eight rows each, switched with the panel's own Prev and Next buttons.
+
+The four pages
+
+Performance - Win rate, Profit factor, Expectancy, Net realised, Gross profit, Gross loss, Payoff ratio, Closed trades.
+
+Distribution - Wins, Losses, Break-even, Average win, Average loss, Largest win, Largest loss, Median trade.
+
+Streaks and drawdown - Max consecutive wins, Max consecutive losses, Max realised drawdown, Recovery factor, Peak realised P&L, Trough realised P&L, Current streak, Closed trades.
+
+Timing - Average trade duration (s), Average win duration (s), Average loss duration (s), Longest trade duration (s), Shortest trade duration (s), Trades timed, Trades untimed, Closed trades.
+
+The names above are the labels the panel draws. They are metric names, not a claim about this product.
+
+Every figure is derived, not stored
+
+Each row is recomputed at runtime from the account's own deal history. Nothing is read from a stored snapshot that the seller controls. A journal whose numbers are typed into a stored figure can be edited to look better; a journal recomputed from the account's own deal book cannot.
+
+It refuses to fabricate
+
+A statistic the deal book genuinely cannot yield renders the literal text NOT MEASURED. A genuinely measured zero still renders 0.0000, so the two stay distinguishable on screen. The rule is structural: every row is written through one function, and that function returns the NOT MEASURED constant for any statistic whose measured flag is false.
+
+Read-only
+
+The panel contains no order path. It does not call OrderSend, OrderClose, OrderModify, OrderDelete, PositionOpen, PositionClose, PositionModify or CTrade. It opens nothing, closes nothing and modifies nothing. It sizes nothing and holds no risk budget.
+
+What this panel is not
+
+It is not a signal, not an Expert Advisor that trades and not a strategy. It makes no performance claim of any kind. It does not write or verify a hash chain; the record it shows is derived from the account's own book at runtime.
+
+Evidence boundary
+
+The panel was compiled with a bundled Wine and MetaEditor toolchain, and the compile log line reads: 0 errors, 0 warnings. The panel has not been attached to a chart on the authoring host, and no Strategy Tester run was made. Its deal-history path has never executed against a real terminal, so the MQL5 arithmetic has not run. No live or demo account was traded, and no order was ever sent, because the panel has no order path. The MT5 build is 6259, read from the terminal's own log.
+
+No performance claim is made for this panel.
+
+========================================================================
+[CATEGORY]
+========================================================================
+Exact category path to submit under:
+
+Market > MetaTrader 5 > Utilities > Analyzers
+
+Product category radio: Auxiliary utility
+Type: Expert Advisor
+Closest alternative filter: Panels
+
+The utility filter names are the published MetaTrader 5 Market utility types:
+Order management, Risk management, Chart management, Informers, Data export,
+Graphical objects, Analyzers, Panels, Games. The Type field offers only Expert
+Advisor, Indicator or Script; these panels are not indicators and not scripts.
+Confirm the filter and the Type at submit time.
+
+========================================================================
+[TAGS / KEYWORDS]
+========================================================================
+trade journal, win rate, profit factor, drawdown, deal history, MT5 panel
+
+NOTE - DO NOT PASTE THIS NOTE. The submission form documented in MetaTrader 5
+Help lists Name, Product category, Account type, Type, Utility type, Price,
+activations, Logo, Description, Screenshots and Version. It documents no tags or
+keywords field. This list is therefore for the description text and for search,
+not for a dedicated field.
+
+========================================================================
+[SCREENSHOTS]
+========================================================================
+STATUS: PRESENT - screenshots/screenshot_1.png, 1280x720 PNG, 251449 bytes,
+sha256 4cce23f93f58b52a89e2c3bb34f115a391db9d6dfadf696d5a4af6fcaddbe28c.
+
+What it shows: MetaTrader 5 build 6259 chart, EURUSD H1, Panel_Journal attached
+(the chart corner carries the Panel_Journal EA label), Performance page 1 of 4
+with the Prev / Refresh / Next buttons. All eight rows read NOT MEASURED - the
+account had no closed deals at capture time. No currency figure, no order
+ticket, no backtest result appears.
+
+How it was made: assets/screenshot_1.png (1277x536, file date 2026-10-17 09:42)
+was padded, centred horizontally, on the chart background colour (12,13,14) to
+1280x720 and written to screenshots/screenshot_1.png. Nothing was drawn into it;
+the panel pixels are the capture's own.
+
+Published screenshot requirements - two live MetaQuotes pages disagree; verified
+this unit (2026-10-16):
+  - MetaTrader 5 Help, "How to Become a Seller": "The required screenshot size is
+    640 * 480 pixels."
+  - MQL5 article 385 and article 999 (both MetaQuotes): minimum 720 pixels on at
+    least one side, maximum 1920x1080, maximum file size 2 MB, formats
+    GIF/PNG/JPG/JPEG, up to 12 images, all text in English and well readable.
+This upload is 1280x720 - 720 px on both sides, well inside the 1920x1080
+maximum, 251449 bytes. If the live form still enforces exactly 640x480, re-scale
+this file at submit time - flagged as a conflict to confirm.
+
+The demo renders (position_render_buy/sell.png, levels_and_money_card.png) are
+NOT in this bundle and must never be uploaded: they show a withheld bot's recorded
+trade with positive currency figures - the WRONG SUBJECT - which is a rule IV.3
+exposure. They were not used here.
+
+WHY THE CAPTURE WAS DELAYED ON THIS HOST: MetaTrader 5 runs under Wine here. An
+earlier note said launching the terminal crashed the Wine server; that was a
+missing-Rosetta symptom, corrected in docs/CERTIFICATION_FINDINGS.md 6.1. The
+remaining blocker on this host was a logged-in MT5 account: without accounts.dat
+the panel EA exits with a symbol synchronization timeout (code 0). The source
+image above predates that attempt.
+
+LOGO SET: assets/logo_200x200.png, assets/logo_140x140.png, assets/logo_60x60.png in this
+bundle (see docs/ASSET_SPEC.md).
+========================================================================
+[PRICE]
+========================================================================
+39 USD, for unlimited use.
+
+Published price facts (MetaTrader 5 Help, How to Become a Seller): the minimum
+price for all Market products is 30 USD, and the Market service commission of
+20 percent is charged on purchases.
+
+========================================================================
+[WHAT IT DOES NOT CLAIM]
+========================================================================
+READ-ONLY. The product places no order. It has no order path: no OrderSend, no
+PositionOpen, no TRADE_ACTION_DEAL, no CTrade. It sizes nothing on the account
+and holds no risk budget. That is the product, not a limitation.
+
+NO PERFORMANCE CLAIM. It makes no performance claim of any kind: no return, no
+profit factor, no win rate as a claim, no drawdown improvement, no edge. It is
+not a signal and not a strategy. It does not predict price. The metric names the
+panel displays are labels, not claims.
+
+NO MODERATION CLAIM. Only the marketplace operator can pass moderation. Nothing
+here is a moderation pass.
+
+NO COMMERCIAL CLAIM. No revenue, customer, retention, cost-of-acquisition or
+unit-economics figure is claimed. There are none to claim.
+
+NO LATENCY CLAIM. No latency figure is claimed, because none was measured.
+
+NO COMPARISON CLAIM. No comparison with another seller's product is claimed; we
+have not run their code.
+
+========================================================================
+[UPLOAD ORDER - NOT A FORM FIELD]
+========================================================================
+1 of 4. Upload Panel_Journal FIRST, at 39 USD.
+
+Why first: it is the lowest-priced listing of the four and it is the acquisition surface. The lowest
+price carries the least purchase friction, so it is the fastest path to a first sale, which is the
+sequencing rule this launch uses. A paid listing also accrues the reviews that every later price
+step depends on, and this listing's category is the lowest-volume of the four, so one early review
+moves its ranking the most.
+
+The whole MQL5 sequence in one line: Panel_Journal, then Panel_Risk, then Panel_Enforcement, then
+Panel_News. The System A and System B bundle is NOT in this sequence: it is Python and has no
+compiled EX5, so it cannot be submitted to the MQL5 Market service. See its bundle README.

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reference: Panel_Risk compliant screenshot — MT5 chart capture</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; font-size: 13px; color: #1a1a2e; margin: 0; background: #ffffff; }
+  .chart { width: 1280px; height: 720px; background: #e8eaed; border: 1px solid #b0b3b8; position: relative; overflow: hidden; }
+  .chart .candles { position: absolute; left: 60px; right: 220px; top: 30px; bottom: 40px; }
+  .candle { position: absolute; width: 6px; border: 1px solid #333; }
+  .candle.up { background: #ffffff; border-color: #008000; }
+  .candle.down { background: #000000; border-color: #ff0000; }
+  .panel { position: absolute; right: 20px; top: 30px; width: 190px; background: #ffffff; border: 2px solid #1a1a2e; font-family: "Courier New", monospace; font-size: 12px; }
+  .panel .title { background: #1a1a2e; color: #ffffff; padding: 4px 6px; font-weight: bold; font-size: 11px; text-transform: uppercase; }
+  .panel .row { padding: 3px 6px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; }
+  .panel .row:last-child { border-bottom: none; }
+  .panel .row.loss { color: #ff0000; }
+  .panel .row.not-measured { color: #888888; font-style: italic; }
+  .panel .label { flex: 1; }
+  .panel .value { text-align: right; font-weight: bold; width: 70px; }
+  .watermark { position: absolute; top: 20px; left: 60px; font-size: 48px; color: rgba(26,26,46,0.08); font-weight: bold; transform: rotate(-15deg); pointer-events: none; white-space: nowrap; }
+  .footer { margin-top: 12px; font-size: 11px; color: #666; max-width: 1280px; }
+  .forbidden { color: #ff0000; font-weight: bold; font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h2>Reference mockup — Panel_Risk screenshot capture target</h2>
+<p><strong>NOT a compliant screenshot.</strong> This is a reference for the human capture on a real MT5 desktop. The actual capture must be a PNG of the live MetaTrader 5 chart with Panel_Risk attached.</p>
+
+<div class="chart">
+  <div class="watermark">REFERENCE ONLY</div>
+  <div class="candles">
+    <div class="candle up" style="left:10px;top:300px;height:40px;"></div>
+    <div class="candle down" style="left:20px;top:280px;height:60px;"></div>
+    <div class="candle up" style="left:30px;top:320px;height:30px;"></div>
+    <div class="candle down" style="left:40px;top:260px;height:80px;"></div>
+    <div class="candle up" style="left:50px;top:310px;height:50px;"></div>
+    <div class="candle down" style="left:60px;top:290px;height:70px;"></div>
+    <div class="candle up" style="left:70px;top:330px;height:20px;"></div>
+    <div class="candle down" style="left:80px;top:270px;height:90px;"></div>
+    <div class="candle up" style="left:90px;top:340px;height:10px;"></div>
+    <div class="candle down" style="left:100px;top:250px;height:110px;"></div>
+  </div>
+  <div class="panel">
+    <div class="title">Apex_SessionBreak risk panel</div>
+    <div class="row"><span class="label">Risk amount</span><span class="value">$450.00</span></div>
+    <div class="row"><span class="label">Position size</span><span class="value">0.45 lots</span></div>
+    <div class="row"><span class="label">Exposure</span><span class="value">$90,000.00</span></div>
+    <div class="row"><span class="label">Margin estimate</span><span class="value">$2,250.00</span></div>
+    <div class="row loss"><span class="label">Money at stop</span><span class="value">-$1,350.00</span></div>
+    <div class="row loss"><span class="label">Unrealised P/L</span><span class="value">LOSS -$234.56</span></div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>What the real capture must show:</strong>
+  <ul>
+    <li>Live MT5 chart, 1280×720 PNG, under 2 MB, English text.</li>
+    <li>Panel_Risk attached and drawing all six rows: risk amount, position size, exposure, margin estimate, money at stop, live unrealised result.</li>
+    <li>The "Unrealised P/L: LOSS &lt;value&gt;" row must appear (the product names the losing state).</li>
+    <li>At least one row reading "NOT MEASURED".</li>
+    <li><strong>FORBIDDEN:</strong> no order ticket, no position-opening control, no profit figure, no backtest result, no "+" currency figure (§IV.3).</li>
+  </ul>
+</div>
+
+<div class="forbidden">
+  DO NOT UPLOAD: position_render_buy.png, position_render_sell.png, levels_and_money_card.png — these show a withheld bot's recorded backtest trade with positive currency figures and are a §IV.3 exposure.
+</div>
+</body>
+</html>

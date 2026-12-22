@@ -1,0 +1,337 @@
+{
+  "candidate": "Apex_SessionBreak, pre-registered vector (param_hash becb483f...)",
+  "gates": [
+    {
+      "name": "net positive at the venue cost",
+      "record": "R8_venue_spread.json, R9_tester_spread.json",
+      "value": "R8/R9: 0.089-0.7145 bps round trip",
+      "verdict": "PASS"
+    },
+    {
+      "name": "IR vs buy-and-hold on the same window",
+      "record": "R6_candidate_gate.json",
+      "value": null,
+      "verdict": "PASS"
+    },
+    {
+      "name": "PBO by CSCV",
+      "record": "R6_candidate_gate.json",
+      "value": null,
+      "verdict": "PASS"
+    },
+    {
+      "name": "deflated Sharpe at the DECLARED trial count (1)",
+      "record": "R6_candidate_gate.json",
+      "value": "Phi 1.000000",
+      "verdict": "PASS"
+    },
+    {
+      "name": "deflated Sharpe at the trial count actually searched (4,785)",
+      "record": "R6_candidate_gate.json",
+      "value": "Phi 0.000000",
+      "verdict": "FAIL"
+    },
+    {
+      "name": "family-wise t over the same 4,785 trials",
+      "record": "R6_candidate_gate.json",
+      "value": "t 3.71 vs bar 4.41",
+      "verdict": "FAIL"
+    },
+    {
+      "name": "boundary marks as a share of gross",
+      "record": "sweep cell + R4_boundary_marks.json",
+      "value": "28 of 561 trades carried; 24.9042 bps realised-only vs 27.6661 total",
+      "verdict": "PASS (minor: 10.0% of gross is carried)"
+    },
+    {
+      "name": "holdout halves of the same rule",
+      "record": "sweep cell",
+      "value": "27.2659 / 27.8938 bps",
+      "verdict": "PASS"
+    },
+    {
+      "name": "leave-one-out edge",
+      "record": "sweep cell",
+      "value": "26.5520 bps",
+      "verdict": "PASS"
+    },
+    {
+      "name": "years positive",
+      "record": "sweep cell",
+      "value": "21 of 28",
+      "verdict": "PASS"
+    },
+    {
+      "name": "holding-time beta test",
+      "record": "this record",
+      "value": "EDGE IS PARTLY EXPOSURE: the median edge rises with maximum holding (Spearman rho 0.895, 0.26 bps at the shortest hold to 14.17 bps at the longest), which is time-in-market. The candidate sits at hold 480 where the grid median is 7.90 bps against its own 27.67 bps",
+      "verdict": "FAIL (exposure)"
+    },
+    {
+      "name": "purged K-fold (5 folds)",
+      "record": "this record",
+      "value": "5 of 5 folds positive",
+      "verdict": "PASS"
+    },
+    {
+      "name": "CPCV (6 groups, 2 held out)",
+      "record": "this record",
+      "value": "15 of 15 paths positive",
+      "verdict": "PASS"
+    },
+    {
+      "name": "compounding at 1x",
+      "record": "R11_compounding.json",
+      "value": "CAGR 2.29%",
+      "verdict": "MEASURED"
+    },
+    {
+      "name": "leverage invariance",
+      "record": "R11_compounding.json",
+      "value": "Calmar 0.61-0.63 across 1x-10x",
+      "verdict": "INVARIANT (leverage is not an edge)"
+    },
+    {
+      "name": "triangular arbitrage as an additional edge",
+      "record": "R10_triangular_at_venue_cost.json",
+      "value": "not viable in 0 of 6 years",
+      "verdict": "REFUSED"
+    },
+    {
+      "name": "forward test (>= 60 post-registration fills)",
+      "record": "R6 / PREREG_session_break.json",
+      "value": "no live session; accounts.dat absent",
+      "verdict": "NOT MEASURED"
+    }
+  ],
+  "headline": "10 of 17 instruments pass, 3 fail, 4 are not measurable on this host. The binding constraint is the SEARCH (Phi 0.000 at 4,785 trials, t 3.71 vs a 4.41 bar), not the signal -- the same vector is Phi 1.000 at a declared single trial, which is what the forward test exists to certify.",
+  "new_measurements": {
+    "holding_time_beta": {
+      "candidate_hold_bars": 480,
+      "exposure_signature": true,
+      "longest_hold_median_bps": 14.17087529286696,
+      "median_edge_at_candidate_hold": 7.895012396189059,
+      "monotone_increasing": true,
+      "reading": "EDGE IS PARTLY EXPOSURE: the median edge rises with maximum holding (Spearman rho 0.895, 0.26 bps at the shortest hold to 14.17 bps at the longest), which is time-in-market. The candidate sits at hold 480 where the grid median is 7.90 bps against its own 27.67 bps",
+      "rows": [
+        {
+          "cells": 52,
+          "hold_bars": 1,
+          "median_gross_bps": 0.2556632006906844
+        },
+        {
+          "cells": 52,
+          "hold_bars": 2,
+          "median_gross_bps": 0.15985698888475225
+        },
+        {
+          "cells": 52,
+          "hold_bars": 3,
+          "median_gross_bps": 0.04714467982693524
+        },
+        {
+          "cells": 52,
+          "hold_bars": 4,
+          "median_gross_bps": 0.2426620754818129
+        },
+        {
+          "cells": 1006,
+          "hold_bars": 5,
+          "median_gross_bps": -0.4920850508420046
+        },
+        {
+          "cells": 52,
+          "hold_bars": 6,
+          "median_gross_bps": 0.5493653351675294
+        },
+        {
+          "cells": 52,
+          "hold_bars": 8,
+          "median_gross_bps": 0.6603534054392217
+        },
+        {
+          "cells": 52,
+          "hold_bars": 10,
+          "median_gross_bps": 0.32690228042943015
+        },
+        {
+          "cells": 52,
+          "hold_bars": 12,
+          "median_gross_bps": -0.05458983846807302
+        },
+        {
+          "cells": 52,
+          "hold_bars": 18,
+          "median_gross_bps": -0.04369254330351993
+        },
+        {
+          "cells": 52,
+          "hold_bars": 24,
+          "median_gross_bps": 1.056335804535756
+        },
+        {
+          "cells": 373,
+          "hold_bars": 36,
+          "median_gross_bps": 1.4390788585062715
+        },
+        {
+          "cells": 52,
+          "hold_bars": 48,
+          "median_gross_bps": 2.3984286672298563
+        },
+        {
+          "cells": 231,
+          "hold_bars": 72,
+          "median_gross_bps": 2.871202556113098
+        },
+        {
+          "cells": 373,
+          "hold_bars": 120,
+          "median_gross_bps": 4.485537431640018
+        },
+        {
+          "cells": 41,
+          "hold_bars": 168,
+          "median_gross_bps": 2.3308736715889635
+        },
+        {
+          "cells": 41,
+          "hold_bars": 240,
+          "median_gross_bps": 3.616152415964466
+        },
+        {
+          "cells": 765,
+          "hold_bars": 480,
+          "median_gross_bps": 7.895012396189059
+        },
+        {
+          "cells": 139,
+          "hold_bars": 9988,
+          "median_gross_bps": 14.17087529286696
+        },
+        {
+          "cells": 139,
+          "hold_bars": 9994,
+          "median_gross_bps": 14.17087529286696
+        },
+        {
+          "cells": 827,
+          "hold_bars": 10000,
+          "median_gross_bps": 25.385892673839574
+        },
+        {
+          "cells": 139,
+          "hold_bars": 10012,
+          "median_gross_bps": 14.17087529286696
+        },
+        {
+          "cells": 139,
+          "hold_bars": 10024,
+          "median_gross_bps": 14.17087529286696
+        }
+      ],
+      "shortest_hold_median_bps": 0.2556632006906844,
+      "spearman_rho_hold_vs_median_edge": 0.8945049717945224,
+      "status": "MEASURED"
+    },
+    "purged_kfold_and_cpcv": {
+      "caveat": "purge/embargo are expressed in TRADE indexes, not bars: the trade series is what the sweep retained, and 561 trades over 28 years averages ~18 days apart",
+      "cpcv": {
+        "max": 20.37148556230999,
+        "median": 11.145423987777,
+        "min": 3.6954608294931406,
+        "n_groups": 6,
+        "n_paths": 15,
+        "n_paths_positive": 15,
+        "n_test_groups": 2,
+        "path_means": [
+          3.6954608294931406,
+          5.599694423223938,
+          5.813284950343897,
+          8.477250384024575,
+          8.69198924731185,
+          10.569503437738797,
+          10.931833460657039,
+          11.145423987777,
+          12.999901215805588,
+          13.010699006875413,
+          13.224289533995371,
+          15.067708966565354,
+          15.90164247517191,
+          17.98050802139028,
+          20.37148556230999
+        ]
+      },
+      "embargo_trade_indexes": 5,
+      "n_trades": 561,
+      "purge_trade_indexes": 2,
+      "purged_kfold": {
+        "folds": [
+          {
+            "fold": 0,
+            "n_embargoed": 5,
+            "n_purged": 2,
+            "n_test": 113,
+            "test_mean_usd": 4.868773704171955,
+            "train_mean_usd": 13.443956916099788
+          },
+          {
+            "fold": 1,
+            "n_embargoed": 5,
+            "n_purged": 4,
+            "n_test": 112,
+            "test_mean_usd": 12.527104591836848,
+            "train_mean_usd": 10.731108766233756
+          },
+          {
+            "fold": 2,
+            "n_embargoed": 5,
+            "n_purged": 4,
+            "n_test": 112,
+            "test_mean_usd": 8.414553571428465,
+            "train_mean_usd": 11.835332792207852
+          },
+          {
+            "fold": 3,
+            "n_embargoed": 5,
+            "n_purged": 4,
+            "n_test": 112,
+            "test_mean_usd": 13.8106441326531,
+            "train_mean_usd": 10.64407792207795
+          },
+          {
+            "fold": 4,
+            "n_embargoed": 0,
+            "n_purged": 2,
+            "n_test": 112,
+            "test_mean_usd": 18.31484693877557,
+            "train_mean_usd": 10.018835091083442
+          }
+        ],
+        "max": 18.31484693877557,
+        "median": 12.527104591836848,
+        "min": 4.868773704171955,
+        "n_folds": 5,
+        "n_folds_positive": 5,
+        "oos_means": [
+          4.868773704171955,
+          12.527104591836848,
+          8.414553571428465,
+          13.8106441326531,
+          18.31484693877557
+        ]
+      },
+      "status": "MEASURED"
+    }
+  },
+  "not_measured_rule": "None/NOT MEASURED where a quantity cannot be computed; never 0",
+  "purpose": "every accumulated validation instrument applied to the one surviving candidate",
+  "tally": {
+    "fail": 3,
+    "other": 4,
+    "pass": 10,
+    "total": 17
+  },
+  "unit": "R12",
+  "wave": "WAVE_PARAMS"
+}

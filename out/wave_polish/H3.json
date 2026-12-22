@@ -1,0 +1,366 @@
+{
+  "unit": "H3",
+  "wave": "WAVE_POLISH",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "deliverables": {
+    "marketing_assets": {
+      "path": "docs/MARKETING_ASSETS.md",
+      "sha256": "4ebb8ff23dc1657f4878b317ba980f33add294e15377a9aef002409f2bf0e42c",
+      "bytes": 15173
+    },
+    "architecture_diagram": {
+      "candidate": ".archify/architecture-mql5-bots-system-20261017-062036/candidate.json",
+      "candidate_sha256": "74dcbc0a8530735fed07e1c83b1a5dae5eb1fcb954219fff00332be7c92c23d9",
+      "html": ".archify/architecture-mql5-bots-system-20261017-062036/mql5-bots-system.html",
+      "html_sha256": "101e39d6af13d8498d897cfdf9afdb0f37662c4600673400c18a1bf11d5956cf",
+      "html_bytes": 773009,
+      "diagram_type": "architecture",
+      "quality_profile": "showcase",
+      "finalize_gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "finalize_diagnostics_total": 0,
+      "visual_review": "not-requested (automated gates only; no perceptual capture performed)",
+      "components": 15,
+      "connections": 12,
+      "cards": 4,
+      "command": "node ~/.hermes/skills/creative/archify/bin/archify.mjs finalize architecture .archify/architecture-mql5-bots-system-20261017-062036/candidate.json .archify/architecture-mql5-bots-system-20261017-062036/mql5-bots-system.html --quality showcase --json"
+    }
+  },
+  "warning_numbers": [
+    {
+      "claim": "swept cost model was 5 bps",
+      "value": 5.0,
+      "source": "docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md sections 1 and 6; ~/knowledge/dcc-phase-signals/out/wave_30y/Y2.json cost_convention.published_flat_bps"
+    },
+    {
+      "claim": "measured mean cost",
+      "value": 22.185,
+      "unit": "bps at $1M notional",
+      "source": "Y2.json cost_convention.measured_mean_bps; docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md section 1"
+    },
+    {
+      "claim": "measured max cost",
+      "value": 77.1,
+      "unit": "bps",
+      "source": "docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md section 1; docs/LISTING_COPY.md"
+    },
+    {
+      "claim": "cost model optimism ratio",
+      "value": 4.44,
+      "derivation": "22.185 / 5.0 = 4.437",
+      "source": "docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md section 6 states 4.44x; docs/LISTING_COPY.md"
+    },
+    {
+      "claim": "Apex_FadeExtreme realised hit rate",
+      "value": 37.62,
+      "unit": "percent",
+      "source": "docs/WAVE_FIX3_VERDICT.md (The decisive finding); docs/FIX_FadeExtreme_windows.md; docs/SYSTEM_C_BRIDGE.md section 3"
+    },
+    {
+      "claim": "Apex_FadeExtreme break-even hit rate",
+      "value": 36.97,
+      "unit": "percent",
+      "source": "same three files"
+    },
+    {
+      "claim": "Apex_FadeExtreme geometric-fair hit rate",
+      "value": 39.71,
+      "unit": "percent",
+      "source": "same three files"
+    },
+    {
+      "claim": "Apex_FadeExtreme implied spread",
+      "value": 0.919,
+      "unit": "pips",
+      "source": "same three files"
+    },
+    {
+      "claim": "take-profit turnover multiplier on Apex_VolExpansion",
+      "value": 5.59,
+      "derivation": "round trips 85 -> 475",
+      "source": "docs/FIX3_Apex_VolExpansion.md section 1 and section 10"
+    },
+    {
+      "claim": "Apex_VolExpansion net after cost, baseline vs 1R take-profit",
+      "value": "-4007.78 vs -9147.78",
+      "unit": "USD",
+      "source": "docs/FIX3_Apex_VolExpansion.md section 1"
+    },
+    {
+      "claim": "2R take-profit raw net, baseline vs variant",
+      "value": "-2631.67 -> +1521.04",
+      "unit": "USD",
+      "source": "docs/FIX3_Apex_VolExpansion.md sections 3 and 4"
+    },
+    {
+      "claim": "2R take-profit net after cost vs baseline",
+      "value": "-5160.33 vs -4007.78",
+      "unit": "USD",
+      "source": "docs/FIX3_Apex_VolExpansion.md sections 3 and 4"
+    },
+    {
+      "claim": "2R take-profit information ratio vs baseline",
+      "value": "-1.905 vs -1.144",
+      "source": "docs/FIX3_Apex_VolExpansion.md sections 3 and 4"
+    },
+    {
+      "claim": "probability of backtest overfitting",
+      "value": "0.657 / 0.699",
+      "label": "PRICE-ONLY",
+      "source": "docs/WITHHELD_AND_WHY.md; docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md section 6"
+    },
+    {
+      "claim": "minimum backtest length vs observed",
+      "value": "33.1 y vs 6.0 y",
+      "label": "PRICE-ONLY",
+      "source": "docs/WITHHELD_AND_WHY.md; docs/SYSTEM_PACKAGING_AND_ICP_PLAN.md section 6"
+    },
+    {
+      "claim": "fleet realised/carried decomposition",
+      "value": "carried +16405.81 on realised -19684.62, reported -3278.81, ratio 5.00x",
+      "unit": "USD",
+      "source": "docs/MQL5_CONCENTRATION_FIX.md; re-derived by tools/verification_report.py --fleet"
+    },
+    {
+      "claim": "report cells flagged with a carried top winner",
+      "value": "28 of 50",
+      "source": "docs/MQL5_CONCENTRATION_FIX.md"
+    },
+    {
+      "claim": "DCC information ratio",
+      "value": "-0.574 to -0.978 on all 8",
+      "label": "PRICE-ONLY",
+      "source": "docs/WITHHELD_AND_WHY.md; Y2.json"
+    }
+  ],
+  "other_asset_claims": [
+    {
+      "claim": "panel compile result",
+      "value": "0 errors, 0 warnings",
+      "source": "docs/WITHHELD_AND_WHY.md; ~/knowledge/mt5-install/compile_mql5.sh"
+    },
+    {
+      "claim": "panel .ex5 sizes",
+      "value": "Panel_Risk 14794, Panel_Journal 26780, Panel_News 21624, Panel_Core 16276 bytes",
+      "source": "docs/WITHHELD_AND_WHY.md"
+    },
+    {
+      "claim": "Panel_Journal .ex5 is not byte-reproducible",
+      "value": "4 compiles of identical source produced 4 sizes",
+      "source": "docs/WITHHELD_AND_WHY.md"
+    },
+    {
+      "claim": "enforcement record counts",
+      "value": "702 chain entries, 700 gate events, 2 approvals, 698 refusals (404 firing, 294 declined)",
+      "source": "tools/enforcement_record.py run; docs/DIRECT_CHANNEL_OFFER.md sections 2.4 and 7"
+    },
+    {
+      "claim": "chain head",
+      "value": "f0774ab9926e8f5b18c83258b573d7d961fe30c37113531547d4837391da9094",
+      "source": "docs/DIRECT_CHANNEL_OFFER.md section 2.4"
+    },
+    {
+      "claim": "seal commitment",
+      "value": "0068c2ef8fa9a40895f2041d601b0f6d0d6ed1267f25b99d847c91b96f3acfca",
+      "source": "docs/DIRECT_CHANNEL_OFFER.md section 2.4"
+    },
+    {
+      "claim": "test counts",
+      "value": "34 chassis, 24 verification, 27 enforcement-record, 125 across four suites",
+      "source": "docs/DIRECT_CHANNEL_OFFER.md sections 2.1 and 7"
+    },
+    {
+      "claim": "enforcement-record mutation set",
+      "value": "13 ways, verification must fail on each",
+      "source": "tests/test_enforcement_record.py; docs/DIRECT_CHANNEL_OFFER.md section 2.4"
+    },
+    {
+      "claim": "verification instrument sections",
+      "value": "5, fixed order",
+      "source": "tools/verification_report.py REQUIRED_SECTIONS line 114; docs/SYSTEM_B_VERIFICATION.md"
+    },
+    {
+      "claim": "verification instrument exit codes",
+      "value": "0 certified, 3 otherwise",
+      "source": "docs/DIRECT_CHANNEL_OFFER.md section 2.4"
+    },
+    {
+      "claim": "Apex_QuoteLadder over the measured horizon",
+      "value": "0 trades in 28 years, NOT MEASURED",
+      "source": "out/wave_30y/Y1.json; docs/WAVE_30Y_FX.md"
+    },
+    {
+      "claim": "Apex_GoldTrend missing years",
+      "value": "1999-2003 MISSING (gold history begins 2004)",
+      "source": "out/wave_30y/Y1.json; docs/WAVE_30Y_FX.md"
+    },
+    {
+      "claim": "entry prices",
+      "value": "Panel_Risk 49, Panel_Journal 39, Panel_News 79, Panel_Enforcement 59, systems 39",
+      "unit": "USD",
+      "source": "docs/PRICING_DECISION.md sections 4 and 8"
+    },
+    {
+      "claim": "marketplace commission and minimum price",
+      "value": "flat 20 percent; $30 minimum price of a paid product",
+      "source": "docs/PRICING_DECISION.md section 3, rules VII.4 and IV.13"
+    },
+    {
+      "claim": "net to seller at entry prices",
+      "value": "$49 nets $39.20; $100 nets $80",
+      "source": "docs/PRICING_DECISION.md section 3"
+    },
+    {
+      "claim": "regulatory posture",
+      "value": "DESIGNED TO SUPPORT MiFID II RTS 6, DORA, ISO/IEC 42001, EU AI Act; not certified, not compliant",
+      "source": "docs/DIRECT_CHANNEL_OFFER.md section 5"
+    },
+    {
+      "claim": "the 14 bots",
+      "value": "withheld at any price; measured losers",
+      "source": "docs/WITHHELD_AND_WHY.md; docs/DIRECT_CHANNEL_OFFER.md section 1.3"
+    },
+    {
+      "claim": "1-minute OHLC feed understates cost",
+      "value": "Model=1, bar-modelled, not a tick feed",
+      "source": "docs/WAVE_30Y_FX.md feed statement; out/wave_30y/Y1.json feed"
+    },
+    {
+      "claim": "demo artifacts",
+      "value": "demo/products/*.gif (panel_risk, panel_journal, panel_news, panel_enforcement, system); docs/demo/*.png; docs/media/panel_demo.gif",
+      "source": "demo/products/README.md; docs/DEMO_ARTIFACT.md; docs/DEMO_COMPARISON.md"
+    },
+    {
+      "claim": "live session capture blocked",
+      "value": "MT5 under Wine crashes wineserver; render labelled NOT A LIVE SESSION CAPTURE",
+      "source": "docs/DEMO_ARTIFACT.md; docs/WITHHELD_AND_WHY.md"
+    }
+  ],
+  "diagram_source_trace": {
+    "note": "components were authored from these traced locations; archify refused component sources without a pinned repository revision and this tree has no .git, so file:line evidence is carried in the diagram's cards and here",
+    "src/mql5bots/system/chassis.py": [
+      "DEFAULT_PORTFOLIO 62",
+      "GateReceipt 98",
+      "Order 127",
+      "Broker 146",
+      "Broker._verify 168",
+      "GovernanceGate 209",
+      "GovernanceGate.evaluate 326",
+      "Chassis 448",
+      "Chassis._route 587 (the one broker call)",
+      "build_default_portfolio 645",
+      "AuditChain import 55",
+      "self.chain = AuditChain() 480"
+    ],
+    "src/mql5bots/system/console.py": [
+      "Panel 86",
+      "PANELS 103 (Panel_Core, Panel_Journal, Panel_News, Panel_Risk)",
+      "read_source 162",
+      "panel_order_path_violations 247",
+      "read_only_violations 267",
+      "console_is_read_only 280",
+      "render_long_horizon 441"
+    ],
+    "tools/verification_report.py": [
+      "REQUIRED_SECTIONS 114 (five, fixed order)",
+      "Trade 142",
+      "load_book 244",
+      "cost_usd 275",
+      "economics 297",
+      "gate 348",
+      "attribute 359",
+      "realised_carried_split 384",
+      "strict_verdict imported 83",
+      "main 1089"
+    ],
+    "tools/enforcement_record.py": [
+      "_RULE_PATTERNS 92",
+      "GOVERNANCE_RULES 112",
+      "_RULE_COUNTER 129",
+      "ScheduledProbe 232",
+      "_build_chassis 272",
+      "derive_refusals 299",
+      "derive_counts 324",
+      "seal_commitment 337",
+      "build_record 345",
+      "verify_record 428",
+      "_gate_stats_agree 514"
+    ],
+    "mql5/Panel_Core.mq5": [
+      "header 2-15",
+      "PanelRegisterTab 104",
+      "PanelSetActionHandler 115",
+      "PanelBuild 205",
+      "OnChartEvent 355"
+    ],
+    "mql5/Panel_Risk.mq5": [
+      "#property description 31",
+      "OnInit 363"
+    ],
+    "mql5/Panel_Journal.mq5": [
+      "#property description 45",
+      "OnInit 824"
+    ],
+    "mql5/Panel_News.mq5": [
+      "#property description 40-42",
+      "OnInit 565"
+    ],
+    "mql5/Panel_Enforcement.mq5": [
+      "#property description 41",
+      "InpRecordFile 51",
+      "FileOpen 167",
+      "chain/seal parse 363-371"
+    ]
+  },
+  "edges_not_asserted": [
+    "No edge from the tab panels to Panel_Core: PanelRegisterTab appears only in Panel_Core.mq5, so the tab modules were not claimed to call it.",
+    "No #include edges: none of the five panels contains an #include directive.",
+    "No order path from the console or any panel: asserted read-only by console.read_only_violations()."
+  ],
+  "constraints_honoured": [
+    "No performance claim, superlative, or profit hint in the asset.",
+    "Every figure in the asset appears in the section 9 citation table.",
+    "The 14 bots are stated as withheld.",
+    "Every DCC figure carries the PRICE-ONLY label inline.",
+    "No customer, testimonial, logo, revenue, AUM or latency figure.",
+    "Regulatory frameworks are named as DESIGNED TO SUPPORT only.",
+    "Uncomputable values render NOT MEASURED; a measured zero stays 0.00.",
+    "No em dashes and no forbidden vocabulary in the asset prose (mechanically checked)."
+  ],
+  "disk": {
+    "checked_before_writing": true,
+    "note": "df -k /System/Volumes/Data showed ~1026044 KB free at start and ~524948 KB free at the end; .archify totals 876K"
+  },
+  "not_done": [
+    "No perceptual capture or visual review of the diagram was performed; only the four automated finalize gates are claimed.",
+    "No bot was run, no window re-measured, no MQL5 source compiled by this unit."
+  ],
+  "canonical_gate": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest -q  (backgrounded)",
+    "result": "5 failed, 2322 passed, 6 skipped, 1 xfailed in 119.11s",
+    "exit_code": 1,
+    "failures": [
+      "tests/test_chassis_contract.py::test_no_ea_writes_an_unbounded_per_tick_sink  (mql5/Apex_QuoteLadder.mq5:435, H1's owned EA)",
+      "tests/test_fix_execution_ac.py::test_realized_book_separation_is_not_measured_and_the_verdict_is_still_losing",
+      "tests/test_fix_execution_ac.py::test_the_full_book_separation_is_the_boundary_mechanism",
+      "tests/test_quote_ladder_sizing.py::test_the_ea_sizing_matches_the_reference_on_the_reference_inputs  (H1's owned RED test)",
+      "tests/test_quote_ladder_sizing.py::test_the_ea_quotes_a_ladder_the_served_symbol_can_actually_touch  (H1's owned RED test)"
+    ],
+    "h3_attribution": "None of the 5 failures touches an H3-owned path. Zero tests reference docs/MARKETING_ASSETS.md, .archify/**, or out/wave_polish/H3.json. 3 of the 5 are in H1's owned files (mql5/Apex_QuoteLadder.mq5 and tests/test_quote_ladder_sizing.py). H3 introduced no regression."
+  },
+  "asset_mechanical_guards": {
+    "em_dash": 0,
+    "curly_quotes": 0,
+    "forbidden_vocab": 0,
+    "negative_parallelism": 0,
+    "generic_kicker": 0,
+    "customer_claim": 1,
+    "PRICE_ONLY_mentions": 7,
+    "NOT_MEASURED_mentions": 5,
+    "designed_to_support": 0
+  }
+}

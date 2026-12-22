@@ -1,0 +1,185 @@
+{
+ "unit": "F1",
+ "wave": "WAVE_INTEGRITY",
+ "deliverable": "Re-point the tests that pinned the DEFECTIVE turnover readings at the corrected CONSTRUCT, and restore the canonical gate to 0 failed.",
+ "generated_at": "2026-10-18T16:45:00+03:00",
+ "declared_at": "2026-10-18T13:35:00+03:00",
+ "the_rule_applied": {
+  "statement": "A test that pins a defect is RE-POINTED at the corrected construct -- not deleted, not loosened. The behaviour worth testing is the CONVENTION: the turnover at a rebalance is sum(abs(target - held)), where held is the weight actually HELD at that instant. That behaviour does not depend on today's number.",
+  "also_applied": [
+   "NEVER delete a test; NEVER relax an assertion to make it pass. A test asserting something now false is rewritten to assert the TRUE thing.",
+   "W2's one-read fix STAYS. It was not reverted; no evidence was found that it is wrong.",
+   "None equals NOT MEASURED, never 0 -- no absent slot was filled with a zero by this unit.",
+   "The 14 bots stay WITHHELD; nothing here promotes anything."
+  ]
+ },
+ "files_owned_and_touched": {
+  "tests/test_no_trade_band.py": "MODIFIED -- 4 tests re-pointed (no test deleted, no assertion relaxed)",
+  "tests/test_corpus_integrity.py": "NOT MODIFIED -- its schema expectation matches the record writer; see corpus_integrity_schema below",
+  "out/wave_integrity/F1.json": "THIS RECORD"
+ },
+ "measured_at_start": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_no_trade_band.py tests/test_corpus_integrity.py",
+  "result": "5 failed, 65 passed in 8.47s",
+  "note": "The corpus_integrity failure resolved itself during this unit's run when unit W1 rewrote its own record (out/wave_integrity/W1.json, mtime 16:28:48). See the classification below."
+ },
+ "failing_tests": [
+  {
+   "id": "tests/test_no_trade_band.py::test_the_defect_is_demonstrated_on_a_panel_whose_ranking_never_changes",
+   "classification": "a",
+   "what_it_asserted": "demonstration[\"turnover_total_as_recorded\"] == pytest.approx(demonstration[\"rebalances\"] * 1.0)",
+   "observed": "assert 1.0 == 3.0 +/- 3.0e-06",
+   "why_it_went_red": "It pinned the OLD DEFECTIVE VALUE (one full gross-1.0 rebuild per rebalance = 3.0). nt.defect_demonstration() takes that slot from the LIVE engine (xs.run_book), which W2 corrected, so the engine now reports the traded notional: 1.0. The assertion was about the defect, not about the convention.",
+   "what_changed": "Re-pointed at the CONVENTION on a fixture whose ranking never changes: the turnover total must equal the INITIAL build (the fixture's gross exposure, derived as 2 * (1/(2*n_side)) with n_side=1 = 1.0), and must be STRICTLY BELOW one rebuild per rebalance. Added: the engine's own total must AGREE with the hand reading of the same schedule (turnover_total_with_the_previous_weights_held), and the traded notional after the build stays 0.0.",
+   "assertions_now": [
+    "demonstration[\"rebalances\"] == 3",
+    "demonstration[\"the_traded_notional_after_the_build_is\"] == 0.0",
+    "demonstration[\"turnover_total_as_recorded\"] == approx(initial_build)",
+    "demonstration[\"turnover_total_with_the_previous_weights_held\"] == approx(initial_build)",
+    "demonstration[\"turnover_total_as_recorded\"] < rebalances * initial_build",
+    "demonstration[\"turnover_total_as_recorded\"] == approx(demonstration[\"turnover_total_with_the_previous_weights_held\"])"
+   ],
+   "mutation_check": "RED -- restoring the defective demonstration (turnover_total_as_recorded = rebalances * 1.0) fails the test."
+  },
+  {
+   "id": "tests/test_no_trade_band.py::test_the_recorded_turnover_is_reproduced_from_s2s_own_schedule_and_targets",
+   "classification": "a",
+   "what_it_asserted": "measured[\"turnover_total_as_recorded\"] == pytest.approx(baseline[\"turnover_total\"])",
+   "observed": "assert 456.0 == 178.8 +/- 1.8e-04",
+   "why_it_went_red": "It pinned the OLD DEFECTIVE VALUE. nt.s2_corrected_reading()'s \"as_recorded\" slot is the hand reimplementation of the DEFECTIVE read (s2_turnover_readings -> 456.0); the record out/wave_shape/S2.json now carries the traded notional (178.8). The reproduction ran the wrong way round: the defective reading is no longer S2's number.",
+   "what_changed": "The reproduction now runs from the corrected construct to the record: the hand reading of S2's OWN schedule and targets (with_the_previous_weights_held) must reproduce the record's own turnover, cost drag, gross, net, annualized Sharpe and information ratio. Coverage was widened, not narrowed -- three fields became six.",
+   "assertions_now": [
+    "turnover_total_with_the_previous_weights_held == approx(baseline[\"turnover_total\"])",
+    "cost_drag_with_the_previous_weights_held == approx(baseline[\"cost_drag\"])",
+    "gross_total_return == approx(baseline[\"gross_total_return\"])",
+    "net_total_return_with_the_previous_weights_held == approx(baseline[\"net_total_return\"])",
+    "annualized_sharpe_with_the_previous_weights_held == approx(baseline[\"annualized_sharpe\"])",
+    "information_ratio_with_the_previous_weights_held == approx(baseline[\"information_ratio\"])"
+   ],
+   "mutation_check": "RED -- swapping the two readings turns the test red."
+  },
+  {
+   "id": "tests/test_no_trade_band.py::test_the_traded_notional_is_below_the_recorded_turnover",
+   "classification": "a",
+   "what_it_asserted": "measured[\"cost_drag_with_the_previous_weights_held\"] < measured[\"cost_drag_as_recorded\"]",
+   "observed": "assert 0.3966678 < 0.3966677999999998",
+   "why_it_went_red": "It pinned a RELATIONSHIP that only held while the ENGINE was defective. cost_drag_as_recorded is taken from the LIVE engine too, so after W2's fix it IS the corrected drag and the strict '<' is false. (The two assertions above it, turnover 178.8 < 456.0 and factor > 1.0, still held.)",
+   "what_changed": "Re-pointed at the construct and the relationship that is TRUE now: the comparison is between the RECONSTRUCTED defective read and the corrected one (direction, the overstatement factor, and the drag the defective read implies), plus the statement that the fix landed IN THE ENGINE -- the engine's own cost line equals the hand-corrected drag.",
+   "assertions_now": [
+    "traded < defective (turnover)",
+    "turnover_overstatement_factor > 1.0",
+    "turnover_overstatement_factor == approx(defective / traded)",
+    "rate * defective > cost_drag_with_the_previous_weights_held",
+    "rate * defective == approx(factor * cost_drag_with_the_previous_weights_held)",
+    "cost_drag_as_recorded == approx(cost_drag_with_the_previous_weights_held)"
+   ],
+   "mutation_checks": [
+    "RED -- swapping the two readings fails the test.",
+    "RED -- making the engine charge the defective drag again fails the test."
+   ]
+  },
+  {
+   "id": "tests/test_no_trade_band.py::test_a_repeat_of_the_candidates_own_ground_is_refused",
+   "classification": "a",
+   "what_it_asserted": "verdict.admitted is False and verdict.kind == \"repeat_refused\" for a repeat declaring nt.CAUSE_CLASS ('deflated_sharpe_insufficient') in nt.declared_region()",
+   "observed": "assert True is False -- Verdict(admitted=True, kind='admission', reason=\"ADMITTED: cause class 'deflated_sharpe_insufficient' in region 'cross_sectional_no_trade_band_10pct_of_position' shares no ground with any retired failure.\")",
+   "why_it_went_red": "The assertion pinned a CAUSE CLASS DERIVED FROM THE DEFECT. The detector refuses on (same cause class) AND (intersecting region) AND (no declared change). S2's retirement derives its classes from its own recorded gate: with the defective turnover, deflated_sharpe_ge_0.97 was FALSE, so 'deflated_sharpe_insufficient' was derived and matched the module's frozen CAUSE_CLASS. After W2's correction S2's recorded gate reports NO failing check, so the derived set is ('information_ratio_insufficient',) alone, and the frozen class matches no recorded failure -- so the refusal does not fire. The refusal RULE is intact.",
+   "causal_evidence_measured": [
+    "A detector holding a retirement with the DEFECTIVE-era classes ('deflated_sharpe_insufficient', 'information_ratio_insufficient') -> admitted=False, kind='repeat_refused'.",
+    "A detector holding a retirement with the CORRECTED-era classes ('information_ratio_insufficient',) -> admitted=True, kind='admission'.",
+    "A repeat declaring 'information_ratio_insufficient' in nt.declared_region() against the real detector -> admitted=False, kind='repeat_refused' (regions intersect: True).",
+    "So the refusal fired only on the class the defect created."
+   ],
+   "what_changed": "The cause class is now READ FROM THE RETIREMENT THE DETECTOR HOLDS (S2's own record, as it reports itself) instead of from the module's frozen constant, and EVERY class that retirement carries is asserted to refuse a repeat of the candidate's region with no citation and no declared change. Added the other half of the detector's declared contract: the same region WITH the citation and the declared change is the candidate, not a repeat (admitted, kind='admission').",
+   "assertions_now": [
+    "the detector holds a retirement for nt.S2_CANDIDATE_ID",
+    "that retirement carries at least one derived cause class",
+    "for each such class: a repeat in nt.declared_region() with addresses=() and declared_change='' is admitted=False and kind == 'repeat_refused'",
+    "nt.candidate_declaration() (same region, with citation and declared change) is admitted=True and kind == 'admission'"
+   ],
+   "mutation_check": "RED -- a detector holding no S2 retirement fails the test.",
+   "finding_raised": "F-1 below: no_trade_band.py's frozen CAUSE_CLASS is now stale relative to the corrected record. Not a test defect and not a regression of the fix; the file is outside this unit's ownership and was NOT edited."
+  },
+  {
+   "id": "tests/test_corpus_integrity.py::test_the_record_reports_the_rule_misses_and_the_hits",
+   "classification": "b",
+   "what_it_asserted": "rec[\"scan\"][\"hits\"] is truthy, and rec[\"scan\"][\"rule_misses\"][\"structural_blind_spot\"][\"what\"] is truthy",
+   "observed": "KeyError: 'structural_blind_spot' (and, per the brief, a 'hits' vs 'all_hits' mismatch in an earlier revision of the record)",
+   "which_side_was_right": "THE RECORD WAS THE OFFENDER, not the test. The record writer tools/corpus_integrity.py writes scan[\"hits\"] (line 1209) and scan[\"rule_misses\"][\"structural_blind_spot\"] (lines 1211-1214, spread from scan[\"dcc_corpus\"][\"rule_misses\"]). The test's schema expectation IS the writer's schema, so the test should read the record's ACTUAL schema and the record should carry the key -- it is genuinely a key the record should carry, and the writer carries it.",
+   "why_it_went_red": "The out/wave_integrity/W1.json on disk when this unit started was a revision whose scan block did not carry that key. Unit W1 rewrote its own record DURING this unit's run (out/wave_integrity/W1.json, mtime 2026-10-18 16:28:48).",
+   "what_changed": "NOTHING in tests/test_corpus_integrity.py. Re-run after W1's rewrite: 18 passed. The rewritten record carries scan[\"hits\"] (9 entries) and scan[\"rule_misses\"][\"structural_blind_spot\"][\"what\"], so the test reads the record's actual schema and passes with no edit.",
+   "caveat": "The fix landed on the RECORD side, by W1, while this unit was running. A future rewrite of W1.json that drops the key would break this test again, and the correct fix would then be in W1's writer, not in the test -- the test's expectation matches the declared writer. NOT MEASURED here: whether W1's record schema is frozen."
+  }
+ ],
+ "regressions_found": {
+  "count": 0,
+  "statement": "No test in the failing set was asserting genuinely correct behaviour that W2's fix broke. All four no_trade_band failures are classification (a) -- they pinned the old defective value or a class derived from it. The corpus_integrity failure is (b), a schema mismatch resolved on the record side."
+ },
+ "findings_for_the_owning_units": [
+  {
+   "id": "F-1",
+   "severity": "real, and it is a STALE DECLARATION rather than a broken rule",
+   "what": "src/mql5bots/shape/no_trade_band.py declares CAUSE_CLASS = 'deflated_sharpe_insufficient' (line 147). That class was derivable from S2's record only while S2's gate failed deflated_sharpe_ge_0.97 -- a failing check created by the defective turnover read. After W2's correction S2's recorded gate reports no failing check, and the class S2's retirement carries is ('information_ratio_insufficient',). The class V2 declares is now carried by NO recorded failure.",
+   "consequence": "A repeat of the band's DECLARED ground is no longer refused on that class (measured: admitted=True). The refusal rule itself is intact and refuses on the class the record does carry (measured: admitted=False, kind='repeat_refused').",
+   "why_it_is_not_a_regression_of_the_fix": "S2's recorded gate passing is a legitimate consequence of charging the traded notional instead of a full rebuild per rebalance, and the detector then behaved exactly per its own rule (cause class AND region). The stale thing is the constant V2 froze at declaration time.",
+   "recommended_action": "The unit that owns no_trade_band.py should re-derive its declared cause class from the corrected record (or declare it as the record's derived set) and record the supersession. OUTSIDE THIS UNIT'S OWNERSHIP -- not edited here.",
+   "evidence": "measured in this unit: held failure classes for xs_lk252_ns10_rb21 == ('information_ratio_insufficient',); repeat with 'deflated_sharpe_insufficient' admitted=True; repeat with 'information_ratio_insufficient' admitted=False."
+  },
+  {
+   "id": "F-2",
+   "severity": "real, in the record's own labels",
+   "what": "nt.defect_demonstration() fills its \"turnover_total_as_recorded\" slot from the LIVE engine (xs.run_book). After W2's fix that engine returns the CORRECTED total, so the slot reads 1.0 under a key that says \"as_recorded\". The same is true of s2_corrected_reading()'s \"turnover_total_as_recorded\" / \"cost_drag_as_recorded\" slots. The defective read now survives only in the RECONSTRUCTION (s2_turnover_readings -> 456.0).",
+   "consequence": "The record's minimal demonstration no longer demonstrates the defect FROM THE ENGINE: its two turnover slots agree (1.0 and 1.0). A reader of out/wave_shape/V2.json would see a \"before\" figure that is the after figure. (V2.json does not exist on disk; the demonstration travels in run_v2()'s record as the_before_figure_has_a_measured_defect.the_minimal_demonstration.)",
+   "recommended_action": "The owning unit should take the \"as_recorded\" slots from the reconstruction, or rename them to what they now hold. OUTSIDE THIS UNIT'S OWNERSHIP -- not edited here. W2's record already recommends the same change for two of these slots.",
+   "evidence": "measured: demonstration turnover_total_as_recorded == 1.0 == turnover_total_with_the_previous_weights_held; the reconstruction reads 456.0."
+  }
+ ],
+ "w2_fix_retained": {
+  "reverted": false,
+  "evidence_the_fix_is_live_in_the_engine": "measured: s2_corrected_reading(panel)[\"cost_drag_as_recorded\"] (read from the LIVE engine) == 0.3966678 == rate * turnover_total_with_the_previous_weights_held (22.185 bps on a traded notional of 178.8). The engine charges the traded notional, not a rebuild per rebalance.",
+  "baseline_stability_check": "out/wave_shape/S2.json is rewritten by the existing suite on every full run. After the canonical gate it still carries turnover_total 178.8, cost_drag 0.3966677999999998 and all four gate checks true, so the record's baseline that these tests reproduce is unchanged by the run."
+  },
+ "canonical_gate": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "how_run": "BACKGROUND (the foreground form is killed at this duration)",
+  "result": "3033 passed, 11 skipped, 1 xfailed in 257.39s (0:04:17)",
+  "failed": 0,
+  "target": "0 failed -- MET",
+  "the_two_owned_files": {
+   "tests/test_no_trade_band.py": "52 passed",
+   "tests/test_corpus_integrity.py": "18 passed",
+   "before_this_unit": "5 failed, 65 passed (the two files together)"
+  },
+  "skips_and_xfail_are_pre_existing_and_unrelated": [
+   "4 skips: Wine/MetaEditor compile tests, gated behind MQL5_COMPILE_TESTS / MQL5_E2E_REAL_COMPILE",
+   "1 skip: onnxruntime not installed on this host -- real .onnx export is NOT MEASURED",
+   "5 skips: H6_LIVE_CAPTURE_DIR unset -- a live render needs a running MT5 terminal, NOT MEASURED",
+   "1 skip: MQL5_COMPILE_TESTS unset (quote ladder EA)",
+   "1 xfail (strict): a known Wave 0 gap in the shared sizing header, deliberately not closed"
+  ]
+ },
+ "no_test_was_deleted_or_loosened": {
+  "deleted": 0,
+  "relaxed": 0,
+  "count_of_tests_in_the_two_files_before": 70,
+  "count_of_tests_in_the_two_files_after": 70,
+  "assertion_count_in_the_four_repointed_tests_before": 10,
+  "assertion_count_in_the_four_repointed_tests_after": 21,
+  "mutation_checks_run": 5,
+  "mutation_checks_all_red": true,
+  "how_checked": "Each re-pointed test was run against a deliberately mutated module (defective demonstration restored; the two readings swapped; the engine charging the defective drag; a detector holding no S2 retirement). Every mutation turned the test RED, and the unmutated module leaves all four GREEN."
+ },
+ "footprint": {
+  "files_written": ["tests/test_no_trade_band.py (modified in place)", "out/wave_integrity/F1.json (this record)"],
+  "bytes_written_by_this_unit": "tens of kilobytes; the gate log was written outside the repository, to the scratch directory",
+  "disk_checked_before_writing": "df -k /System/Volumes/Data: 858656 KB available at the start of this unit; 4077508 KB available after the gate run"
+ },
+ "not_done": [
+  "no control (zero-drift walk, reversed series) was run -- this unit re-pointed tests, it made no strategy measurement",
+  "whether W1's record schema is frozen is NOT MEASURED: W1 rewrote out/wave_integrity/W1.json while this unit ran, and a future rewrite that drops scan.rule_misses.structural_blind_spot would re-break the corpus_integrity test (whose expectation matches W1's own writer)",
+  "F-1 and F-2 are REPORTED and NOT FIXED: the files they belong to (src/mql5bots/shape/no_trade_band.py, and the record-generating slots it fills) are outside this unit's ownership",
+  "every other record that consumed this engine's turnover read is NOT MEASURED here"
+ ],
+ "no_performance_claim": "This record makes no performance claim, no superlative and no promise of a positive result. It records which tests pinned a defect, how each was re-pointed, the two stale declarations it found, and the gate count.",
+ "withheld": {"bots_withheld": true, "count_withheld": 14, "promoted": []}
+}

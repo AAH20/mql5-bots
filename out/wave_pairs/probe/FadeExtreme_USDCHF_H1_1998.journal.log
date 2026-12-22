@@ -1,0 +1,152 @@
+﻿CS	2	Logger	20:57:27	log was cleaned
+CS	0	20:57:27.894	Startup	MetaTester 5 build 6272, 16 Oct 2026
+CS	0	20:57:27.897	Startup	Windows 10 build 19045 on Wine 11.1 Darwin 25.5.0, 8 x VirtualApple @ 2.50GHz, x64, 1 / 7 Gb memory, 2 / 460 Gb disk, GMT+2
+CS	0	20:57:27.900	Server	MetaTester 5 started on 127.0.0.1:3005
+CS	0	20:57:27.905	Startup	cloud network mode is off
+CS	0	20:57:27.905	Startup	initialization finished
+CS	0	20:57:28.100	127.0.0.1	login (build 6272)
+CS	0	20:57:28.200	Network	9148 bytes of account info loaded
+CS	0	20:57:28.200	Network	1478 bytes of tester parameters loaded
+CS	0	20:57:28.200	Network	5828 bytes of input parameters loaded
+CS	0	20:57:28.223	Network	47606 bytes of symbols list loaded (12279 symbols)
+CS	0	20:57:28.224	Tester	expert file added: Experts\Advisors\AAH20\Apex_FadeExtreme.ex5. 16501 bytes loaded
+CS	0	20:57:28.227	Tester	1365 Mb available, 16 blocks set for ticks generating
+CS	0	20:57:28.227	Tester	initial deposit 10000.00 USD, leverage 1:1
+CS	0	20:57:28.230	Tester	successfully initialized
+CS	0	20:57:28.230	Network	75 Kb of total initialization data received
+CS	0	20:57:28.230	Tester	VirtualApple @ 2.50GHz, 8191 MB
+CS	0	20:57:28.249	Symbols	USDCHF: symbol to be synchronized
+CS	0	20:57:28.253	Symbols	USDCHF: symbol synchronized, 3720 bytes of symbol info received
+CS	0	20:57:28.262	History	USDCHF: load 27 bytes of history data to synchronize in 0:00:00.003
+CS	0	20:57:28.262	History	USDCHF: history synchronized from 1996.01.02 to 2015.12.31
+CS	0	20:57:28.265	History	USDCHF,H1: history cache allocated for 6517 bars and contains 260 bars from 1997.01.02 00:00 to 1997.12.31 00:00
+CS	0	20:57:28.265	History	USDCHF,H1: history begins from 1997.01.02 00:00
+CS	0	20:57:28.267	Tester	USDCHF,H1 (MetaQuotes-Demo): 1 minutes OHLC ticks generating
+CS	0	20:57:28.267	Tester	USDCHF,H1: testing of Experts\Advisors\AAH20\Apex_FadeExtreme.ex5 from 1998.01.01 00:00 to 1998.12.31 00:00 started with inputs:
+CS	0	20:57:28.267	Tester	  InpMaxRiskPerTrade=0.01
+CS	0	20:57:28.267	Tester	  InpMaxDrawdown=0.2
+CS	0	20:57:28.267	Tester	  InpMaxDailyLoss=0.05
+CS	0	20:57:28.267	Tester	  InpMaxPositions=3
+CS	0	20:57:28.267	Tester	  InpMaxLot=1.0
+CS	0	20:57:28.267	Tester	  InpLookback=20
+CS	0	20:57:28.267	Tester	  InpSigma=2.5
+CS	0	20:57:28.267	Tester	  InpAtrMult=1.5
+CS	0	20:57:28.267	Tester	  InpExitAtMean=true
+CS	0	20:57:28.267	Tester	  InpMagic=20261011
+CS	0	20:57:28.267	Tester	  InpSlippagePoints=20
+CS	0	20:57:28.294	Trade	1998.01.06 00:00:00   market sell 0.07 USDCHF sl: 1.50190 tp: 1.44440 (1.48020 / 1.48070 / 1.48020)
+CS	0	20:57:28.295	Trades	1998.01.06 00:00:00   deal #2 sell 0.07 USDCHF at 1.48020 done (based on order #2)
+CS	0	20:57:28.295	Trade	1998.01.06 00:00:00   deal performed [#2 sell 0.07 USDCHF at 1.48020]
+CS	0	20:57:28.295	Trade	1998.01.06 00:00:00   order performed sell 0.07 at 1.48020 [#2 sell 0.07 USDCHF at 1.48020]
+CS	0	20:57:28.297	Trade	1998.01.06 00:00:20   market sell 0.02 USDCHF sl: 1.50190 tp: 1.44440 (1.47360 / 1.47410 / 1.47360)
+CS	0	20:57:28.297	Trades	1998.01.06 00:00:20   deal #3 sell 0.02 USDCHF at 1.47360 done (based on order #3)
+CS	0	20:57:28.297	Trade	1998.01.06 00:00:20   deal performed [#3 sell 0.02 USDCHF at 1.47360]
+CS	0	20:57:28.297	Trade	1998.01.06 00:00:20   order performed sell 0.02 at 1.47360 [#3 sell 0.02 USDCHF at 1.47360]
+CS	0	20:57:28.297	Trade	1998.01.19 00:00:40   stop loss triggered #2 sell 0.07 USDCHF 1.48020 sl: 1.50190 tp: 1.44440 [#4 buy 0.07 USDCHF at 1.50190]
+CS	0	20:57:28.297	Trades	1998.01.19 00:00:40   deal #4 buy 0.07 USDCHF at 1.50190 done (based on order #4)
+CS	0	20:57:28.297	Trade	1998.01.19 00:00:40   deal performed [#4 buy 0.07 USDCHF at 1.50190]
+CS	0	20:57:28.297	Trade	1998.01.19 00:00:40   order performed buy 0.07 at 1.50190 [#4 buy 0.07 USDCHF at 1.50190]
+CS	0	20:57:28.297	Trade	1998.01.19 00:00:40   stop loss triggered #3 sell 0.02 USDCHF 1.47360 sl: 1.50190 tp: 1.44440 [#5 buy 0.02 USDCHF at 1.50190]
+CS	0	20:57:28.297	Trades	1998.01.19 00:00:40   deal #5 buy 0.02 USDCHF at 1.50190 done (based on order #5)
+CS	0	20:57:28.297	Trade	1998.01.19 00:00:40   deal performed [#5 buy 0.02 USDCHF at 1.50190]
+CS	0	20:57:28.297	Trade	1998.01.19 00:00:40   order performed buy 0.02 at 1.50190 [#5 buy 0.02 USDCHF at 1.50190]
+CS	0	20:57:28.298	Trade	1998.03.06 00:00:00   market sell 0.06 USDCHF sl: 1.51454 tp: 1.46609 (1.49150 / 1.49200 / 1.49150)
+CS	0	20:57:28.298	Trades	1998.03.06 00:00:00   deal #6 sell 0.06 USDCHF at 1.49150 done (based on order #6)
+CS	0	20:57:28.298	Trade	1998.03.06 00:00:00   deal performed [#6 sell 0.06 USDCHF at 1.49150]
+CS	0	20:57:28.298	Trade	1998.03.06 00:00:00   order performed sell 0.06 at 1.49150 [#6 sell 0.06 USDCHF at 1.49150]
+CS	0	20:57:28.298	Trade	1998.03.06 00:00:20   market sell 0.03 USDCHF sl: 1.51454 tp: 1.46609 (1.48430 / 1.48480 / 1.48430)
+CS	0	20:57:28.298	Trades	1998.03.06 00:00:20   deal #7 sell 0.03 USDCHF at 1.48430 done (based on order #7)
+CS	0	20:57:28.298	Trade	1998.03.06 00:00:20   deal performed [#7 sell 0.03 USDCHF at 1.48430]
+CS	0	20:57:28.298	Trade	1998.03.06 00:00:20   order performed sell 0.03 at 1.48430 [#7 sell 0.03 USDCHF at 1.48430]
+CS	0	20:57:28.298	Trade	1998.03.30 00:00:40   stop loss triggered #6 sell 0.06 USDCHF 1.49150 sl: 1.51454 tp: 1.46609 [#8 buy 0.06 USDCHF at 1.51454]
+CS	0	20:57:28.298	Trades	1998.03.30 00:00:40   deal #8 buy 0.06 USDCHF at 1.51454 done (based on order #8)
+CS	0	20:57:28.298	Trade	1998.03.30 00:00:40   deal performed [#8 buy 0.06 USDCHF at 1.51454]
+CS	0	20:57:28.298	Trade	1998.03.30 00:00:40   order performed buy 0.06 at 1.51454 [#8 buy 0.06 USDCHF at 1.51454]
+CS	0	20:57:28.298	Trade	1998.03.30 00:00:40   stop loss triggered #7 sell 0.03 USDCHF 1.48430 sl: 1.51454 tp: 1.46609 [#9 buy 0.03 USDCHF at 1.51454]
+CS	0	20:57:28.298	Trades	1998.03.30 00:00:40   deal #9 buy 0.03 USDCHF at 1.51454 done (based on order #9)
+CS	0	20:57:28.298	Trade	1998.03.30 00:00:40   deal performed [#9 buy 0.03 USDCHF at 1.51454]
+CS	0	20:57:28.298	Trade	1998.03.30 00:00:40   order performed buy 0.03 at 1.51454 [#9 buy 0.03 USDCHF at 1.51454]
+CS	0	20:57:28.298	Trade	1998.04.02 00:00:00   market sell 0.06 USDCHF sl: 1.55467 tp: 1.49524 (1.53380 / 1.53430 / 1.53380)
+CS	0	20:57:28.298	Trades	1998.04.02 00:00:00   deal #10 sell 0.06 USDCHF at 1.53380 done (based on order #10)
+CS	0	20:57:28.298	Trade	1998.04.02 00:00:00   deal performed [#10 sell 0.06 USDCHF at 1.53380]
+CS	0	20:57:28.298	Trade	1998.04.02 00:00:00   order performed sell 0.06 at 1.53380 [#10 sell 0.06 USDCHF at 1.53380]
+CS	0	20:57:28.298	Trade	1998.04.02 00:00:20   market sell 0.03 USDCHF sl: 1.55467 tp: 1.49524 (1.53730 / 1.53780 / 1.53730)
+CS	0	20:57:28.298	Trades	1998.04.02 00:00:20   deal #11 sell 0.03 USDCHF at 1.53730 done (based on order #11)
+CS	0	20:57:28.298	Trade	1998.04.02 00:00:20   deal performed [#11 sell 0.03 USDCHF at 1.53730]
+CS	0	20:57:28.298	Trade	1998.04.02 00:00:20   order performed sell 0.03 at 1.53730 [#11 sell 0.03 USDCHF at 1.53730]
+CS	0	20:57:28.298	Trade	1998.04.14 00:00:40   take profit triggered #10 sell 0.06 USDCHF 1.53380 sl: 1.55467 tp: 1.49524 [#12 buy 0.06 USDCHF at 1.49524]
+CS	0	20:57:28.298	Trades	1998.04.14 00:00:40   deal #12 buy 0.06 USDCHF at 1.49524 done (based on order #12)
+CS	0	20:57:28.298	Trade	1998.04.14 00:00:40   deal performed [#12 buy 0.06 USDCHF at 1.49524]
+CS	0	20:57:28.298	Trade	1998.04.14 00:00:40   order performed buy 0.06 at 1.49524 [#12 buy 0.06 USDCHF at 1.49524]
+CS	0	20:57:28.298	Trade	1998.04.14 00:00:40   take profit triggered #11 sell 0.03 USDCHF 1.53730 sl: 1.55467 tp: 1.49524 [#13 buy 0.03 USDCHF at 1.49524]
+CS	0	20:57:28.298	Trades	1998.04.14 00:00:40   deal #13 buy 0.03 USDCHF at 1.49524 done (based on order #13)
+CS	0	20:57:28.298	Trade	1998.04.14 00:00:40   deal performed [#13 buy 0.03 USDCHF at 1.49524]
+CS	0	20:57:28.298	Trade	1998.04.14 00:00:40   order performed buy 0.03 at 1.49524 [#13 buy 0.03 USDCHF at 1.49524]
+CS	0	20:57:28.298	Trade	1998.06.16 00:00:00   market sell 0.07 USDCHF sl: 1.52560 tp: 1.47933 (1.50680 / 1.50730 / 1.50680)
+CS	0	20:57:28.298	Trades	1998.06.16 00:00:00   deal #14 sell 0.07 USDCHF at 1.50680 done (based on order #14)
+CS	0	20:57:28.298	Trade	1998.06.16 00:00:00   deal performed [#14 sell 0.07 USDCHF at 1.50680]
+CS	0	20:57:28.298	Trade	1998.06.16 00:00:00   order performed sell 0.07 at 1.50680 [#14 sell 0.07 USDCHF at 1.50680]
+CS	0	20:57:28.298	Trade	1998.06.16 00:00:20   market sell 0.02 USDCHF sl: 1.52560 tp: 1.47933 (1.51030 / 1.51080 / 1.51030)
+CS	0	20:57:28.298	Trades	1998.06.16 00:00:20   deal #15 sell 0.02 USDCHF at 1.51030 done (based on order #15)
+CS	0	20:57:28.298	Trade	1998.06.16 00:00:20   deal performed [#15 sell 0.02 USDCHF at 1.51030]
+CS	0	20:57:28.298	Trade	1998.06.16 00:00:20   order performed sell 0.02 at 1.51030 [#15 sell 0.02 USDCHF at 1.51030]
+CS	0	20:57:28.298	Trade	1998.06.26 00:00:40   stop loss triggered #14 sell 0.07 USDCHF 1.50680 sl: 1.52560 tp: 1.47933 [#16 buy 0.07 USDCHF at 1.52560]
+CS	0	20:57:28.298	Trades	1998.06.26 00:00:40   deal #16 buy 0.07 USDCHF at 1.52560 done (based on order #16)
+CS	0	20:57:28.298	Trade	1998.06.26 00:00:40   deal performed [#16 buy 0.07 USDCHF at 1.52560]
+CS	0	20:57:28.298	Trade	1998.06.26 00:00:40   order performed buy 0.07 at 1.52560 [#16 buy 0.07 USDCHF at 1.52560]
+CS	0	20:57:28.298	Trade	1998.06.26 00:00:40   stop loss triggered #15 sell 0.02 USDCHF 1.51030 sl: 1.52560 tp: 1.47933 [#17 buy 0.02 USDCHF at 1.52560]
+CS	0	20:57:28.298	Trades	1998.06.26 00:00:40   deal #17 buy 0.02 USDCHF at 1.52560 done (based on order #17)
+CS	0	20:57:28.298	Trade	1998.06.26 00:00:40   deal performed [#17 buy 0.02 USDCHF at 1.52560]
+CS	0	20:57:28.298	Trade	1998.06.26 00:00:40   order performed buy 0.02 at 1.52560 [#17 buy 0.02 USDCHF at 1.52560]
+CS	0	20:57:28.299	Trade	1998.08.31 00:00:00   market buy 0.07 USDCHF sl: 1.42058 tp: 1.49556 (1.43750 / 1.43800 / 1.43750)
+CS	0	20:57:28.299	Trades	1998.08.31 00:00:00   deal #18 buy 0.07 USDCHF at 1.43800 done (based on order #18)
+CS	0	20:57:28.299	Trade	1998.08.31 00:00:00   deal performed [#18 buy 0.07 USDCHF at 1.43800]
+CS	0	20:57:28.299	Trade	1998.08.31 00:00:00   order performed buy 0.07 at 1.43800 [#18 buy 0.07 USDCHF at 1.43800]
+CS	0	20:57:28.299	Trade	1998.08.31 00:00:20   market buy 0.02 USDCHF sl: 1.42058 tp: 1.49556 (1.46230 / 1.46280 / 1.46230)
+CS	0	20:57:28.299	Trades	1998.08.31 00:00:20   deal #19 buy 0.02 USDCHF at 1.46280 done (based on order #19)
+CS	0	20:57:28.299	Trade	1998.08.31 00:00:20   deal performed [#19 buy 0.02 USDCHF at 1.46280]
+CS	0	20:57:28.299	Trade	1998.08.31 00:00:20   order performed buy 0.02 at 1.46280 [#19 buy 0.02 USDCHF at 1.46280]
+CS	0	20:57:28.299	Trade	1998.09.03 00:00:40   stop loss triggered #18 buy 0.07 USDCHF 1.43800 sl: 1.42058 tp: 1.49556 [#20 sell 0.07 USDCHF at 1.42058]
+CS	0	20:57:28.299	Trades	1998.09.03 00:00:40   deal #20 sell 0.07 USDCHF at 1.42058 done (based on order #20)
+CS	0	20:57:28.299	Trade	1998.09.03 00:00:40   deal performed [#20 sell 0.07 USDCHF at 1.42058]
+CS	0	20:57:28.299	Trade	1998.09.03 00:00:40   order performed sell 0.07 at 1.42058 [#20 sell 0.07 USDCHF at 1.42058]
+CS	0	20:57:28.299	Trade	1998.09.03 00:00:40   stop loss triggered #19 buy 0.02 USDCHF 1.46280 sl: 1.42058 tp: 1.49556 [#21 sell 0.02 USDCHF at 1.42058]
+CS	0	20:57:28.299	Trades	1998.09.03 00:00:40   deal #21 sell 0.02 USDCHF at 1.42058 done (based on order #21)
+CS	0	20:57:28.299	Trade	1998.09.03 00:00:40   deal performed [#21 sell 0.02 USDCHF at 1.42058]
+CS	0	20:57:28.299	Trade	1998.09.03 00:00:40   order performed sell 0.02 at 1.42058 [#21 sell 0.02 USDCHF at 1.42058]
+CS	0	20:57:28.299	Trade	1998.10.06 00:00:00   market buy 0.04 USDCHF sl: 1.31562 tp: 1.38685 (1.34080 / 1.34130 / 1.34080)
+CS	0	20:57:28.299	Trades	1998.10.06 00:00:00   deal #22 buy 0.04 USDCHF at 1.34130 done (based on order #22)
+CS	0	20:57:28.299	Trade	1998.10.06 00:00:00   deal performed [#22 buy 0.04 USDCHF at 1.34130]
+CS	0	20:57:28.299	Trade	1998.10.06 00:00:00   order performed buy 0.04 at 1.34130 [#22 buy 0.04 USDCHF at 1.34130]
+CS	0	20:57:28.299	Trade	1998.10.06 00:00:20   market buy 0.04 USDCHF sl: 1.31562 tp: 1.38685 (1.35640 / 1.35690 / 1.35640)
+CS	0	20:57:28.299	Trades	1998.10.06 00:00:20   deal #23 buy 0.04 USDCHF at 1.35690 done (based on order #23)
+CS	0	20:57:28.299	Trade	1998.10.06 00:00:20   deal performed [#23 buy 0.04 USDCHF at 1.35690]
+CS	0	20:57:28.299	Trade	1998.10.06 00:00:20   order performed buy 0.04 at 1.35690 [#23 buy 0.04 USDCHF at 1.35690]
+CS	0	20:57:28.299	Trade	1998.10.06 00:00:40   market buy 0.01 USDCHF sl: 1.31562 tp: 1.38685 (1.33490 / 1.33540 / 1.33490)
+CS	0	20:57:28.299	Trades	1998.10.06 00:00:40   deal #24 buy 0.01 USDCHF at 1.33540 done (based on order #24)
+CS	0	20:57:28.299	Trade	1998.10.06 00:00:40   deal performed [#24 buy 0.01 USDCHF at 1.33540]
+CS	0	20:57:28.299	Trade	1998.10.06 00:00:40   order performed buy 0.01 at 1.33540 [#24 buy 0.01 USDCHF at 1.33540]
+CS	0	20:57:28.299	Trade	1998.10.07 00:00:40   stop loss triggered #22 buy 0.04 USDCHF 1.34130 sl: 1.31562 tp: 1.38685 [#25 sell 0.04 USDCHF at 1.31562]
+CS	0	20:57:28.299	Trades	1998.10.07 00:00:40   deal #25 sell 0.04 USDCHF at 1.31562 done (based on order #25)
+CS	0	20:57:28.299	Trade	1998.10.07 00:00:40   deal performed [#25 sell 0.04 USDCHF at 1.31562]
+CS	0	20:57:28.299	Trade	1998.10.07 00:00:40   order performed sell 0.04 at 1.31562 [#25 sell 0.04 USDCHF at 1.31562]
+CS	0	20:57:28.299	Trade	1998.10.07 00:00:40   stop loss triggered #23 buy 0.04 USDCHF 1.35690 sl: 1.31562 tp: 1.38685 [#26 sell 0.04 USDCHF at 1.31562]
+CS	0	20:57:28.299	Trades	1998.10.07 00:00:40   deal #26 sell 0.04 USDCHF at 1.31562 done (based on order #26)
+CS	0	20:57:28.299	Trade	1998.10.07 00:00:40   deal performed [#26 sell 0.04 USDCHF at 1.31562]
+CS	0	20:57:28.299	Trade	1998.10.07 00:00:40   order performed sell 0.04 at 1.31562 [#26 sell 0.04 USDCHF at 1.31562]
+CS	0	20:57:28.299	Trade	1998.10.07 00:00:40   stop loss triggered #24 buy 0.01 USDCHF 1.33540 sl: 1.31562 tp: 1.38685 [#27 sell 0.01 USDCHF at 1.31562]
+CS	0	20:57:28.299	Trades	1998.10.07 00:00:40   deal #27 sell 0.01 USDCHF at 1.31562 done (based on order #27)
+CS	0	20:57:28.299	Trade	1998.10.07 00:00:40   deal performed [#27 sell 0.01 USDCHF at 1.31562]
+CS	0	20:57:28.299	Trade	1998.10.07 00:00:40   order performed sell 0.01 at 1.31562 [#27 sell 0.01 USDCHF at 1.31562]
+CS	0	20:57:28.300	Tester	final balance 9475.48 USD
+CS	0	20:57:28.300	Apex_FadeExtreme (USDCHF,H1)	1998.12.30 00:00:59   deinit reason=1 peak=10054.79
+CS	0	20:57:28.302	Tester	USDCHF,H1: 1036 ticks, 259 bars generated. Environment synchronized in 0:00:00.134. Test passed in 0:00:00.068 (including ticks preprocessing 0:00:00.003).
+CS	0	20:57:28.303	Tester	USDCHF,H1: total time from login to stop testing 0:00:00.202 (including 0:00:00.134 for history data synchronization)
+CS	0	20:57:28.303	Tester	1 Mb memory used including 0.47 Mb of history data, 64 Mb of tick data
+CS	0	20:57:28.303	Tester	log file "C:\Program Files\MetaTrader 5\Tester\Agent-127.0.0.1-3005\logs\20261020.log" written
+CS	0	20:57:28.304	Tester	test Experts\Advisors\AAH20\Apex_FadeExtreme.ex5 on USDCHF,H1 thread finished
+CS	0	20:57:28.718	127.0.0.1	tester forced to close
+CS	0	20:57:28.719	127.0.0.1	prepare for shutdown
+CS	0	20:57:28.719	127.0.0.1	stop immediately
+CS	0	20:57:28.719	127.0.0.1	shutdown finished
+CS	0	20:57:28.882	Server	MetaTester 5 stopped

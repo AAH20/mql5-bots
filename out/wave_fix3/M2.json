@@ -1,0 +1,735 @@
+{
+  "artifact_hashes": {
+    "docs/FIX3_RUN_E2E_FX.md": "5b70b74e18dead24f728264b396b79145199376f353043b4a9a2077f42653a74",
+    "harness/evaluate.py": "93e2a9a7a36dab7b3cb84de87c0ad631b9ca06ed63a7f546a18914765abbf068",
+    "tests/test_fix3_run_e2e.py": "a25228f45bf2dedba9d6e38fb5d2c291c944d79d76b8620bda07c582b652b4fb"
+  },
+  "backward_compatibility": {
+    "default_contract_size": 1.0,
+    "legacy_default_spread_preserved": true,
+    "mirrors_still_at_parity": [
+      "mql5bots.respec.quote_ladder.simulate",
+      "mql5bots.respec.g6_quote_ladder.simulate_corrected",
+      "mql5bots.respec.gold_trend.simulate_realised"
+    ],
+    "note": "contract_size defaults to 1.0, so every existing caller, mirror and pinned probe P&L (-0.30, -50.30, -10.30) is byte-identical",
+    "tests_deleted_repointed_or_weakened": 0
+  },
+  "bot_id": null,
+  "bot_performance_claim": false,
+  "cross_module_findings": [
+    {
+      "detail": "it sizes a stop-out in account currency; the fleet's strategies pass the default 1.0, so their SIZING is still unit-multiplier even now that P&L is not. This is a different defect in a module M2 does not own; reported, not silently repaired.",
+      "finding": "core.position_size(lot_value_per_point=1.0) is a SECOND, independent multiplier"
+    }
+  ],
+  "defect": {
+    "arithmetic": "pnl = direction * (price - entry) * lots   (no contract_size)",
+    "measured_symptom_from_F1": "EURUSD spread=0.00 -> -$0.13 over 1,470 trades; the same book at the default flat spread=0.30 -> -8.8%, i.e. the cost WAS the -8.8%",
+    "summary": "run_e2e booked a bare price difference with no contract multiplier, so an FX book was priced ~100,000x too small; with the price term collapsed to nothing the flat spread=0.30 default silently BECAME the whole result.",
+    "why_it_matters": "a harness that cannot price the instrument cannot score it, and cannot fail a bot for the right reason"
+  },
+  "disclosure": "No window in this programme is virgin. Both DEV and TEST were read by earlier waves; the protocol is a discipline, not a claim of uncontaminated out-of-sample data. All measurement in this record is on deterministic synthetic bars and makes no market claim.",
+  "entrypoint": "run_e2e",
+  "evidence_commands": [
+    "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_fix3_run_e2e.py -x -q   # RED",
+    "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_fix3_run_e2e.py -q      # GREEN 11 passed",
+    "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 ~/.hermes/cache/scratch/m2_fx_pricing_probe.py",
+    "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest                                  # 1846 passed",
+    "shasum -a 256 harness/evaluate.py tests/test_fix3_run_e2e.py docs/FIX3_RUN_E2E_FX.md"
+  ],
+  "findings": [
+    {
+      "evidence": "audit_trail, 44 trades: gross price-move P&L (B) +$0.336073; the flat 0.30 spread (A) charges $26.40 and the reported net is -$12.863926. The entire -0.26% is cost; the strategies contributed +0.0034%, i.e. noise.",
+      "finding": "the flat spread WAS the legacy result",
+      "id": 1,
+      "reproduces": "F1's 'the default spread produces the entire -8.8%', in shape"
+    },
+    {
+      "evidence": "with contract_size=100000 the same signal takes far fewer trades (audit_trail 44 -> 2, fade_extreme 93 -> 3, pairs_neutral 117 -> 4, session_break 40 -> 6) because the now-real P&L trips the bots' own drawdown/daily-loss gates, which could never fire while equity was ~100,000x too small.",
+      "finding": "the missing multiplier was also switching the bots' risk logic off",
+      "id": 2,
+      "pure_scale_check": {
+        "audit_trail": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 2,
+          "fx_trades_matching_legacy_x100000": 2,
+          "legacy_trades": 44
+        },
+        "carry_differential": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 0,
+          "fx_trades_matching_legacy_x100000": 0,
+          "legacy_trades": 0
+        },
+        "em_basket": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 0,
+          "fx_trades_matching_legacy_x100000": 0,
+          "legacy_trades": 0
+        },
+        "execution_almgren_chriss": {
+          "all_fx_trades_are_exact_scales": false,
+          "fx_trades": 4,
+          "fx_trades_matching_legacy_x100000": 3,
+          "legacy_trades": 5
+        },
+        "fade_extreme": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 3,
+          "fx_trades_matching_legacy_x100000": 3,
+          "legacy_trades": 93
+        },
+        "gold_trend": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 2,
+          "fx_trades_matching_legacy_x100000": 2,
+          "legacy_trades": 5
+        },
+        "news_guard": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 0,
+          "fx_trades_matching_legacy_x100000": 0,
+          "legacy_trades": 0
+        },
+        "onnx_bridge": {
+          "all_fx_trades_are_exact_scales": false,
+          "fx_trades": 2,
+          "fx_trades_matching_legacy_x100000": 1,
+          "legacy_trades": 4
+        },
+        "pairs_neutral": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 4,
+          "fx_trades_matching_legacy_x100000": 4,
+          "legacy_trades": 117
+        },
+        "portfolio_governor": {
+          "all_fx_trades_are_exact_scales": false,
+          "fx_trades": 2,
+          "fx_trades_matching_legacy_x100000": 1,
+          "legacy_trades": 44
+        },
+        "quote_ladder": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 0,
+          "fx_trades_matching_legacy_x100000": 0,
+          "legacy_trades": 0
+        },
+        "risk_governor": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 2,
+          "fx_trades_matching_legacy_x100000": 2,
+          "legacy_trades": 44
+        },
+        "session_break": {
+          "all_fx_trades_are_exact_scales": true,
+          "fx_trades": 6,
+          "fx_trades_matching_legacy_x100000": 6,
+          "legacy_trades": 40
+        },
+        "vol_expansion": {
+          "all_fx_trades_are_exact_scales": false,
+          "fx_trades": 2,
+          "fx_trades_matching_legacy_x100000": 1,
+          "legacy_trades": 5
+        }
+      }
+    },
+    {
+      "evidence": "the legacy harness reported -0.26% for audit_trail and -0.71% for pairs_neutral; priced correctly the same signals measure -34.9140% and -18.7293%.",
+      "finding": "the correct number is much worse, not better",
+      "id": 3,
+      "reading": "fixing the instrument removed a reason the numbers were unreadable; it supplies no edge and improves no bot."
+    }
+  ],
+  "fix": {
+    "constants": {
+      "FX_CONTRACT_SIZE": 100000.0,
+      "FX_PIP_SIZE": 0.0001,
+      "LEGACY_FLAT_SPREAD": 0.3
+    },
+    "contract_size": "new run_e2e parameter (units per lot). Applies to BOTH the price term and the spread leg: pnl = unrealized(hit)*contract_size - spread*lots*contract_size. Default 1.0 = byte-identical to the old arithmetic.",
+    "observability": "metrics now carry contract_size, spread, cost_per_lot_per_side and total_cost, so a P&L cannot be read without the pricing it was scored on.",
+    "spread_default": "spread is now Optional[float]=None, resolved by _resolve_spread: None + contract_size==1.0 -> legacy flat 0.30 (existing callers unchanged); None + contract_size!=1.0 -> ConfigError (a silent flat 0.30 on EURUSD is a 3,000-pip spread). Negative spread and non-positive contract_size also raise ConfigError."
+  },
+  "kind": "instrument",
+  "measurement_basis": {
+    "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 ~/.hermes/cache/scratch/m2_fx_pricing_probe.py",
+    "machine_readable": "out/wave_fix3/M2_run.json",
+    "pure_scale_check": {
+      "audit_trail": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 2,
+        "fx_trades_matching_legacy_x100000": 2,
+        "legacy_trades": 44
+      },
+      "carry_differential": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 0,
+        "fx_trades_matching_legacy_x100000": 0,
+        "legacy_trades": 0
+      },
+      "em_basket": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 0,
+        "fx_trades_matching_legacy_x100000": 0,
+        "legacy_trades": 0
+      },
+      "execution_almgren_chriss": {
+        "all_fx_trades_are_exact_scales": false,
+        "fx_trades": 4,
+        "fx_trades_matching_legacy_x100000": 3,
+        "legacy_trades": 5
+      },
+      "fade_extreme": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 3,
+        "fx_trades_matching_legacy_x100000": 3,
+        "legacy_trades": 93
+      },
+      "gold_trend": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 2,
+        "fx_trades_matching_legacy_x100000": 2,
+        "legacy_trades": 5
+      },
+      "news_guard": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 0,
+        "fx_trades_matching_legacy_x100000": 0,
+        "legacy_trades": 0
+      },
+      "onnx_bridge": {
+        "all_fx_trades_are_exact_scales": false,
+        "fx_trades": 2,
+        "fx_trades_matching_legacy_x100000": 1,
+        "legacy_trades": 4
+      },
+      "pairs_neutral": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 4,
+        "fx_trades_matching_legacy_x100000": 4,
+        "legacy_trades": 117
+      },
+      "portfolio_governor": {
+        "all_fx_trades_are_exact_scales": false,
+        "fx_trades": 2,
+        "fx_trades_matching_legacy_x100000": 1,
+        "legacy_trades": 44
+      },
+      "quote_ladder": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 0,
+        "fx_trades_matching_legacy_x100000": 0,
+        "legacy_trades": 0
+      },
+      "risk_governor": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 2,
+        "fx_trades_matching_legacy_x100000": 2,
+        "legacy_trades": 44
+      },
+      "session_break": {
+        "all_fx_trades_are_exact_scales": true,
+        "fx_trades": 6,
+        "fx_trades_matching_legacy_x100000": 6,
+        "legacy_trades": 40
+      },
+      "vol_expansion": {
+        "all_fx_trades_are_exact_scales": false,
+        "fx_trades": 2,
+        "fx_trades_matching_legacy_x100000": 1,
+        "legacy_trades": 5
+      }
+    },
+    "pure_scale_check_meaning": "A surviving trade at contract_size=100000 must equal a legacy trade x 100000 exactly. all_match=False means the FX run entered at DIFFERENT bars because the equity-dependent gates re-ordered the decisions (finding 2), not that the pricing is wrong.",
+    "raw_log": "out/wave_fix3/M2_run.txt",
+    "series": "harness.market.make_bars(n=2000, seed=20261014, start=1.0800, tick=0.00001) -- deterministic SYNTHETIC EURUSD-scale bars (low 0.98831, high 1.69313); NOT market data",
+    "table": {
+      "audit_trail": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -12.8639265,
+          "total_cost": 26.40000000000004,
+          "total_return": -0.002606392649996292,
+          "trades": 44
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0.33607349999999947,
+          "total_cost": 0.0,
+          "total_return": 3.3607349999797975e-05,
+          "trades": 44
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": -3515.4000000000115,
+          "total_cost": 48.0,
+          "total_return": -0.35394000000000125,
+          "trades": 2
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -3491.4000000000115,
+          "total_cost": 0.0,
+          "total_return": -0.3491400000000012,
+          "trades": 2
+        }
+      },
+      "carry_differential": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        }
+      },
+      "em_basket": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        }
+      },
+      "execution_almgren_chriss": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -0.4814410403736864,
+          "total_cost": 1.01881345578,
+          "total_return": -9.908477682640804e-05,
+          "trades": 5
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0.02796568751631359,
+          "total_cost": 0.0,
+          "total_return": 2.796568751683992e-06,
+          "trades": 5
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": 2695.9792863418206,
+          "total_cost": 32.5771992336,
+          "total_return": 0.26796906867250225,
+          "trades": 4
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 2712.2678859586204,
+          "total_cost": 0.0,
+          "total_return": 0.27122678859586213,
+          "trades": 4
+        }
+      },
+      "fade_extreme": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -27.850436000000006,
+          "total_cost": 55.79999999999983,
+          "total_return": -0.005575043599993168,
+          "trades": 93
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0.049564000000000386,
+          "total_cost": 0.0,
+          "total_return": 4.956400000200034e-06,
+          "trades": 93
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": -2403.600000000003,
+          "total_cost": 72.0,
+          "total_return": -0.2439600000000004,
+          "trades": 3
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -2367.600000000003,
+          "total_cost": 0.0,
+          "total_return": -0.23676000000000041,
+          "trades": 3
+        }
+      },
+      "gold_trend": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -1.417764,
+          "total_cost": 2.9999999999999996,
+          "total_return": -0.00029177639999966587,
+          "trades": 5
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0.08223599999999998,
+          "total_cost": 0.0,
+          "total_return": 8.223600000079045e-06,
+          "trades": 5
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": -3515.4000000000115,
+          "total_cost": 48.0,
+          "total_return": -0.35394000000000125,
+          "trades": 2
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -3491.4000000000115,
+          "total_cost": 0.0,
+          "total_return": -0.3491400000000012,
+          "trades": 2
+        }
+      },
+      "news_guard": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        }
+      },
+      "onnx_bridge": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -1.2514500000000002,
+          "total_cost": 2.4,
+          "total_return": -0.00024514499999950257,
+          "trades": 4
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -0.05145000000000022,
+          "total_cost": 0.0,
+          "total_return": -5.145000000039701e-06,
+          "trades": 4
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": -3781.4999999999914,
+          "total_cost": 48.0,
+          "total_return": -0.38054999999999917,
+          "trades": 2
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -3757.4999999999914,
+          "total_cost": 0.0,
+          "total_return": -0.37574999999999914,
+          "trades": 2
+        }
+      },
+      "pairs_neutral": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -35.50297576392955,
+          "total_cost": 70.19999999999969,
+          "total_return": -0.0070602975763829345,
+          "trades": 117
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -0.4029757639295486,
+          "total_cost": 0.0,
+          "total_return": -4.0297576393455437e-05,
+          "trades": 117
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": -1920.9342661556016,
+          "total_cost": 96.0,
+          "total_return": -0.1968934266155603,
+          "trades": 4
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -1872.9342661556016,
+          "total_cost": 0.0,
+          "total_return": -0.18729342661556025,
+          "trades": 4
+        }
+      },
+      "portfolio_governor": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -12.8639265,
+          "total_cost": 26.40000000000004,
+          "total_return": -0.002606392649996292,
+          "trades": 44
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0.33607349999999947,
+          "total_cost": 0.0,
+          "total_return": 3.3607349999797975e-05,
+          "trades": 44
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": -2240.5250000000024,
+          "total_cost": 48.0,
+          "total_return": -0.22645250000000028,
+          "trades": 2
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -2216.5250000000024,
+          "total_cost": 0.0,
+          "total_return": -0.22165250000000036,
+          "trades": 2
+        }
+      },
+      "quote_ladder": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0,
+          "total_cost": 0.0,
+          "total_return": 0.0,
+          "trades": 0
+        }
+      },
+      "risk_governor": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -12.8639265,
+          "total_cost": 26.40000000000004,
+          "total_return": -0.002606392649996292,
+          "trades": 44
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": 0.33607349999999947,
+          "total_cost": 0.0,
+          "total_return": 3.3607349999797975e-05,
+          "trades": 44
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": -3515.4000000000115,
+          "total_cost": 48.0,
+          "total_return": -0.35394000000000125,
+          "trades": 2
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -3491.4000000000115,
+          "total_cost": 0.0,
+          "total_return": -0.3491400000000012,
+          "trades": 2
+        }
+      },
+      "session_break": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -12.04371053571428,
+          "total_cost": 24.000000000000036,
+          "total_return": -0.0024043710535692764,
+          "trades": 40
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -0.04371053571428585,
+          "total_cost": 0.0,
+          "total_return": -4.371053570539907e-06,
+          "trades": 40
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": -1847.196428571424,
+          "total_cost": 144.0,
+          "total_return": -0.19191964285714236,
+          "trades": 6
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -1775.196428571424,
+          "total_cost": 0.0,
+          "total_return": -0.1775196428571424,
+          "trades": 6
+        }
+      },
+      "vol_expansion": {
+        "A_legacy_default": {
+          "cost_per_lot_per_side": 0.3,
+          "sum_pnl": -1.5600907142857139,
+          "total_cost": 2.9999999999999996,
+          "total_return": -0.00030600907142819267,
+          "trades": 5
+        },
+        "B_legacy_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -0.060090714285713887,
+          "total_cost": 0.0,
+          "total_return": -6.0090714285587765e-06,
+          "trades": 5
+        },
+        "C_fx_declared": {
+          "cost_per_lot_per_side": 12.0,
+          "sum_pnl": -1078.1785714285547,
+          "total_cost": 48.0,
+          "total_return": -0.11021785714285559,
+          "trades": 2
+        },
+        "D_fx_gross": {
+          "cost_per_lot_per_side": 0.0,
+          "sum_pnl": -1054.1785714285547,
+          "total_cost": 0.0,
+          "total_return": -0.10541785714285556,
+          "trades": 2
+        }
+      }
+    },
+    "variants": {
+      "A": "contract_size=1, spread implicit 0.30",
+      "B": "contract_size=1, spread=0.00",
+      "C": "contract_size=100000, spread=0.00012",
+      "D": "contract_size=100000, spread=0.00"
+    },
+    "why_synthetic": "no real EURUSD feed exists on this host (MT5 Strategy Tester needs MetaEditor, absent) and the FRED SP500 cache is close-only"
+  },
+  "module": "harness/evaluate.py",
+  "not_delivered": [
+    "no strategy parameter changed",
+    "no bot edge claimed or supplied",
+    "run_e2e does not sniff the instrument from the series: a caller who omits contract_size still gets the x1.0 arithmetic",
+    "no real-EURUSD measurement (no feed on this host)"
+  ],
+  "owner_files": [
+    "harness/evaluate.py",
+    "docs/FIX3_RUN_E2E_FX.md",
+    "tests/test_fix3_run_e2e.py",
+    "out/wave_fix3/M2.json"
+  ],
+  "pricing_contract": {
+    "cost_per_side": "spread * lots * contract_size",
+    "fx_reference": "1 standard lot = 100,000 units; 1 pip = 0.0001 price = $10 per lot",
+    "spread_units": "price units, per side",
+    "worked_example": "EURUSD 1.0800 -> 1.0900, 1 lot, spread 0.00012: gross $1,000, cost $12/side, final equity $10,976"
+  },
+  "suite": {
+    "dcc": {
+      "command": "cd /Users/ahmedhassan/knowledge/dcc-phase-signals && /usr/bin/python3 -m pytest",
+      "note": "matches the brief's 735 exactly. The DCC repo does not import harness.evaluate (only a docstring reference to harness.evaluate.concentration, which M2 did not touch).",
+      "result": "735 passed in 897.45s -- 0 FAILED"
+    },
+    "fx": {
+      "command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest",
+      "log": "out/wave_fix3/M2_full_suite.txt",
+      "note": "the FX count was 1823 at the start of WAVE_FIX3 and 1846 when M2 first ran the suite; it grows because sibling units are adding tests to this shared repo concurrently. 0 failed is the invariant.",
+      "ran_after_last_module_edit": true,
+      "result": "1941 passed, 6 skipped, 1 xfailed in 91.75s -- 0 FAILED"
+    }
+  },
+  "tdd": {
+    "green_command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_fix3_run_e2e.py -q",
+    "green_result": "11 passed in 0.26s",
+    "note": "the RED failure is the right reason: the module had no contract-size concept at all",
+    "red_command": "cd /Users/ahmedhassan/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_fix3_run_e2e.py -x -q",
+    "red_result": "ImportError: cannot import name 'FX_CONTRACT_SIZE' from 'harness.evaluate' -- 1 error in 0.25s (the feature did not exist)"
+  },
+  "tests": [
+    "test_a_price_move_is_multiplied_by_the_contract_size_into_account_currency",
+    "test_the_default_contract_size_is_one_unit_so_no_existing_measurement_moves",
+    "test_the_fx_contract_size_is_the_declared_constant",
+    "test_a_eurusd_take_profit_is_priced_in_account_currency",
+    "test_the_old_price_only_model_understates_the_same_trade_by_100_000x",
+    "test_the_cost_leg_is_in_account_currency_too",
+    "test_a_silent_flat_spread_is_refused_when_fx_pricing_is_declared",
+    "test_the_legacy_flat_default_is_unchanged_for_unit_multiplier_runs",
+    "test_the_flat_default_alone_turns_a_winner_into_a_loser_on_eurusd",
+    "test_the_result_records_the_pricing_basis_it_was_scored_on",
+    "test_a_non_positive_contract_size_is_refused"
+  ],
+  "unit": "M2",
+  "verdict": "fixed",
+  "verdict_basis": "the instrument defect is repaired and demonstrated by a failing-then-passing test plus a four-way measurement of the same book; this is an INSTRUMENT verdict, not a bot-performance claim. The pre-fix arithmetic is the recorded baseline: variant A/B are pinned by the tests and by the full suite."
+}

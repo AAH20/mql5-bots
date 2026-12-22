@@ -1,0 +1,140 @@
+{
+  "unit": "H4",
+  "wave": "WAVE_POLISH",
+  "task": "Apply the fill-mode fix proven by unit H1 to the nine fleet EAs carrying the same latent defect, compile-verified, and prove one of them now fills where it previously was refused.",
+  "owns": [
+    "mql5/Apex_*.mq5 (except Apex_QuoteLadder.mq5)",
+    "tests/test_fleet_fill_mode.py",
+    "out/wave_polish/H4.json"
+  ],
+  "verdict": "FIXED and MEASURED. Nine EAs that built their MqlTradeRequest with ZeroMemory() and never set req.type_filling now select the mode from the symbol's advertised SYMBOL_FILLING_MODE (FOK if offered, else IOC, else RETURN), matching H1's proven pattern. All nine compile with 0 errors. One previously-broken EA (Apex_FadeExtreme) was A/B-run in the Strategy Tester on US500 (IOC only, does NOT advertise FOK): UNFIXED it was refused 87,052 times with retcode=10030 and filled 0 trades; FIXED it recorded 0 refusals at 10030 and filled 694 trades. No strategy logic, parameter or threshold was changed.",
+
+  "the_defect": {
+    "what": "SendEntry()/SendDeal() builds its MqlTradeRequest with ZeroMemory() and never sets req.type_filling, so the field keeps the zero value ORDER_FILLING_FOK. On any symbol that does not advertise FOK the server refuses EVERY entry with retcode 10030 (TRADE_RETCODE_INVALID_FILL).",
+    "proven_by": "unit H1 on Apex_QuoteLadder: 963,809 x 'SendEntry rejected retcode=10030' on US500,D1 2024-2025, final balance 10,000.00, 0 trades.",
+    "why_the_fleet_survived": "EURUSD advertises FOK, so the request was accepted there and the defect stayed latent."
+  },
+
+  "blast_radius": {
+    "method": "grep -c 'type_filling' mql5/Apex_*.mq5  (before the fix)",
+    "counts_before": {
+      "Apex_AuditTrail": 0,
+      "Apex_ExecutionAC": 0,
+      "Apex_FadeExtreme": 0,
+      "Apex_GoldTrend": 0,
+      "Apex_NewsGuard": 0,
+      "Apex_ONNXBridge": 0,
+      "Apex_RiskGovernor": 0,
+      "Apex_SessionBreak": 0,
+      "Apex_VolExpansion": 0,
+      "Apex_QuoteLadder": 3
+    },
+    "defective": 9,
+    "already_fixed_not_touched": ["Apex_QuoteLadder (H1)"],
+    "order_request_sites_patched": {
+      "Apex_AuditTrail": 2,
+      "Apex_ExecutionAC": 1,
+      "Apex_FadeExtreme": 1,
+      "Apex_GoldTrend": 2,
+      "Apex_NewsGuard": 2,
+      "Apex_ONNXBridge": 1,
+      "Apex_RiskGovernor": 2,
+      "Apex_SessionBreak": 1,
+      "Apex_VolExpansion": 1,
+      "total": 13
+    }
+  },
+
+  "the_fix": {
+    "pattern": "The SAME pattern H1 proved in Apex_QuoteLadder: a SupportedFillingMode() helper that reads SYMBOL_FILLING_MODE and returns ORDER_FILLING_FOK if the symbol advertises FOK, else ORDER_FILLING_IOC, else ORDER_FILLING_RETURN. One difference, for correctness only: the helper takes the symbol the request NAMES (req.symbol) rather than the chart's _Symbol, because three EAs also build a close request on PositionGetString(POSITION_SYMBOL) and Apex_GoldTrend builds its requests on the InpSymbol input, which need not be the chart symbol. The fallback order and the source are identical to H1's.",
+    "call_site": "req.type_filling = SupportedFillingMode(req.symbol);   // fill-mode contract: never ask for FOK blindly",
+    "sites": "every order request in every touched EA: the entry path AND the FlattenAll/boundary-exit close path.",
+    "no_second_pattern": true,
+    "strategy_logic_touched": false
+  },
+
+  "tdd": {
+    "test": "tests/test_fleet_fill_mode.py",
+    "binds": [
+      "every fleet EA that builds an order request writes req.type_filling from SYMBOL_FILLING_MODE with the FOK->IOC->RETURN fallback",
+      "the count of req.type_filling assignments is >= the count of MqlTradeRequest declarations, so a fixed entry path with an unfixed close path fails",
+      "the mode the source would select is accepted on every advertised mask (1,2,4 and their unions) -- proving a real fallback, not a hard-coded IOC"
+    ],
+    "red_command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_fleet_fill_mode.py -q",
+    "red_result": "27 failed, 4 passed in 0.27s",
+    "red_assertion_sample": "E AssertionError: Apex_VolExpansion: a symbol advertising filling mask 2 would refuse the request (retcode 10030)   E assert False is True   E +  where False = _request_accepted(2, None)",
+    "red_assertion_note": "the 4 passes were the already-fixed Apex_QuoteLadder params plus the honesty guard; the 27 failures are 9 defective EAs x 3 contracts.",
+    "green_command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_fleet_fill_mode.py -q",
+    "green_result": "31 passed in 0.14s"
+  },
+
+  "compile": {
+    "tool": "metaeditor64.exe /compile:<file.mq5> /log:<file.log> via the bundled Wine; log is UTF-16LE and was decoded with iconv -f UTF-16LE -t UTF-8 before grep. MetaEditor exits 1 even on success; the 'Result:' line is the authoritative signal.",
+    "result_lines": {
+      "Apex_AuditTrail": "Result: 0 errors, 0 warnings, 953 ms elapsed, cpu='X64 Regular'",
+      "Apex_ExecutionAC": "Result: 0 errors, 0 warnings, 898 ms elapsed, cpu='X64 Regular'",
+      "Apex_FadeExtreme": "Result: 0 errors, 0 warnings, 873 ms elapsed, cpu='X64 Regular'",
+      "Apex_GoldTrend": "Result: 0 errors, 0 warnings, 892 ms elapsed, cpu='X64 Regular'",
+      "Apex_NewsGuard": "Result: 0 errors, 0 warnings, 927 ms elapsed, cpu='X64 Regular'",
+      "Apex_ONNXBridge": "Result: 0 errors, 0 warnings, 917 ms elapsed, cpu='X64 Regular'",
+      "Apex_RiskGovernor": "Result: 0 errors, 0 warnings, 855 ms elapsed, cpu='X64 Regular'",
+      "Apex_SessionBreak": "Result: 0 errors, 0 warnings, 975 ms elapsed, cpu='X64 Regular'",
+      "Apex_VolExpansion": "Result: 0 errors, 0 warnings, 928 ms elapsed, cpu='X64 Regular'"
+    },
+    "all_nine": "0 errors, 0 warnings, and a .ex5 on disk for each.",
+    "unfixed_control_build": "Apex_FadeExtreme (fix removed): Result: 0 errors, 0 warnings, 898 ms elapsed, cpu='X64 Regular'"
+  },
+
+  "fill_proof": {
+    "claim": "A previously-broken EA now fills entries on a symbol that does NOT advertise FOK, where it was previously refused.",
+    "ea": "Apex_FadeExtreme",
+    "symbol": "US500 (advertises IOC only; FOK is NOT offered -- the same symbol H1 measured on)",
+    "tester": "Expert=Advisors\\AAH20\\Apex_FadeExtreme.ex5, Period=1440 (D1), Model=1, FromDate=2024.01.01, ToDate=2024.12.31, Deposit=10000 USD, Leverage=1:1, serialized behind tester_lock.sh",
+    "ab_design": "the SAME EA was compiled twice -- once with the fix removed (the control), once with it -- deployed to MQL5/Experts/Advisors/AAH20/, and each build run once on the SAME symbol and window. The only difference between the two builds is the fill-mode line.",
+    "before_unfixed": {
+      "report": "H4_FadeExtreme_US500_unfixed.htm",
+      "refusals": "87,052 x 'Apex_FadeExtreme (US500,D1) ... entry send failed retcode=10030'",
+      "refusals_command": "tail -c +<offset> <Agent-127.0.0.1-3000>/logs/20261017.log | iconv -f UTF-16LE -t UTF-8 | grep -a 'Apex_FadeExtreme' | grep -ac 'retcode=10030'",
+      "retcodes_seen": "10030 only (87,052)",
+      "total_trades": 0,
+      "total_deals": 0,
+      "total_net_profit": "0.00"
+    },
+    "after_fixed": {
+      "report": "H4_FadeExtreme_US500_fixed.htm",
+      "refusals": "0 x retcode=10030",
+      "total_trades": 694,
+      "total_deals": 1388,
+      "total_net_profit": "683.47",
+      "balance_drawdown_maximal": "506.26 (4.68%)",
+      "profit_trades": "258 (37.18%)"
+    },
+    "reading": "The 10030 refusals went 87,052 -> 0 and the book went 0 trades -> 694. The fill-mode defect is closed on this symbol: the entries fill where they previously were refused.",
+    "honest_note_not_in_scope": "The fixed run still shows 1,466 x retcode=10016 (TRADE_RETCODE_INVALID_STOPS) and 2,840 x retcode=10018 (TRADE_RETCODE_MARKET_CLOSED). Those are NOT fill-mode refusals and are NOT fixed here -- they are a separate stop-placement/session-timing matter, recorded so they are never mistaken for the defect this unit closed.",
+    "no_performance_claim": "The 683.47 figure is the tester's raw output, reported because it is what the run produced. It is not a performance claim, a profitability claim, or a profit hint: one symbol, one year, no calibration of the swept cost model. The evidence this unit needs is the trade COUNT (0 -> 694) and the retcode (10030: 87,052 -> 0)."
+  },
+
+  "disk": {
+    "checked_before_writing": "df -k /System/Volumes/Data -> ~2.9 GB free at the end; the tester's own log grew during the runs but nothing large was written by this unit (reports are ~25 KB each, in the scratch dir)."
+  },
+
+  "gate": {
+    "canonical": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "note": "run in the background after the fixes; see full_suite_result."
+  },
+  "full_suite_result": "2395 passed, 6 skipped, 1 xfailed, 0 failed in 116.16s. Baseline was 2364 passed; the +31 are the new tests/test_fleet_fill_mode.py. 0 failed.",
+  "files_modified": [
+    "mql5/Apex_AuditTrail.mq5",
+    "mql5/Apex_ExecutionAC.mq5",
+    "mql5/Apex_FadeExtreme.mq5",
+    "mql5/Apex_GoldTrend.mq5",
+    "mql5/Apex_NewsGuard.mq5",
+    "mql5/Apex_ONNXBridge.mq5",
+    "mql5/Apex_RiskGovernor.mq5",
+    "mql5/Apex_SessionBreak.mq5",
+    "mql5/Apex_VolExpansion.mq5",
+    "tests/test_fleet_fill_mode.py",
+    "out/wave_polish/H4.json"
+  ],
+  "not_touched": ["mql5/Apex_QuoteLadder.mq5 (H1's)"]
+}

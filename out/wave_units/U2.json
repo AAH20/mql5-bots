@@ -1,0 +1,302 @@
+{
+ "unit": "U2",
+ "wave": "WAVE_UNITS",
+ "family": "units",
+ "deliverable": "the units verdict: what was fed to the deflated Sharpe against what the statistic requires, the size of the distortion, which recorded verdicts change, and why the controls could not have caught it",
+ "generated_at": "2026-10-20T01:23:36+00:00",
+ "document": {
+  "path": "docs/WAVE_UNITS_VERDICT.md",
+  "sha256": "a0f9cdbd937e5217e55a57f1df7f8d97df1e1fcc7e68e1eb9f4b5a13cbbed842"
+ },
+ "no_performance_claim": true,
+ "withheld": true,
+ "withheld_note": "the 14 bots stay WITHHELD. Nothing in this record promotes a candidate, and no bot is named as passing.",
+ "the_finding": {
+  "statement": "The gate fed the deflated Sharpe an ANNUALISED Sharpe and an ANNUALISED trial-Sharpe variance with sample_length set to the SESSION count. The statistic (signalterm/backtest/metrics/deflated.py) documents a PER-PERIOD Sharpe with sample_length T equal to the number of return observations behind it. The programme's only measured gate pass reads Phi(z) 0.9995192509072118 that way and 0.6777939676688332 under the documented units, below the 0.97 threshold.",
+  "label": "FETCHED (both Phi values, the call site and the contract) / INFERRED (that the pairing is the cause)"
+ },
+ "the_defect": {
+  "call_site": {
+   "file": "src/mql5bots/shape/cross_sectional.py",
+   "lines": "916-925",
+   "fed": [
+    "raw_sharpe = primary[\"annualized_sharpe\"]",
+    "trial_sharpes = [_annualized_sharpe(row) for row in aligned.values()]",
+    "sample_length = float(primary[\"n_observations\"] or 0) or None"
+   ],
+   "forwarded_unchanged_by": "src/mql5bots/shape/cross_sectional.py :: deflated_sharpe_for (line 712)",
+   "label": "FETCHED"
+  },
+  "the_statistics_contract": {
+   "file": "~/knowledge/signal-terminal/src/signalterm/backtest/metrics/deflated.py",
+   "lines": "12-15, 28",
+   "sharpe": "the observed Sharpe of the *selected* strategy, per period",
+   "trial_sharpe_variance": "V[SR], the variance of the trial Sharpe ratios (same period as the Sharpe)",
+   "sample_length": "T, the number of return observations behind `sharpe`",
+   "z_score": "(SR - SR0) * sqrt(T - 1) / sqrt(1 - skew*SR + ((kurtosis - 1)/4)*SR^2)",
+   "label": "FETCHED"
+  },
+  "annualisation_factor": {
+   "value": 252.0,
+   "source": "src/mql5bots/shape/cross_sectional.py:239-246, _annualized_sharpe returns mean/sqrt(var)*sqrt(TRADING_DAYS) with TRADING_DAYS = 252.0, so the per-session figure is the annualised one divided by sqrt(252) exactly",
+   "label": "FETCHED"
+  },
+  "inputs_for_the_passing_reading": {
+   "sharpe_annualised": 0.19312265646915852,
+   "sharpe_per_session": 0.01216558384641792,
+   "trial_sharpe_variance_annualised": 0.0037977227980718047,
+   "trial_sharpe_variance_per_session": 1.5070328563777004e-05,
+   "sample_length_sessions": 9569,
+   "n_trials": 25.0,
+   "skew": 12.15664658312109,
+   "raw_kurtosis": 607.4504118791879,
+   "source": "out/wave_control/C2.json :: primary, primary.measurement"
+  }
+ },
+ "the_arithmetic": {
+  "sqrt_252": 15.874507866387544,
+  "z_as_the_gate_computes_it": 3.301556935430991,
+  "z_under_documented_units": 0.461538836720431,
+  "z_ratio": 7.153367545169012,
+  "z_ratio_decomposition": "sqrt(252) * (0.9351717375950148 / 2.0753010398439886) = 15.874507866387544 * 0.4506197990751822 = 7.153367545169012: the numerator inflation is the units error, the denominator shrink is the fat-tailed correction responding to a Sharpe 15.9x too large for its sample",
+  "moment_term_as_the_gate_computes_it": 2.0753010398439886,
+  "moment_term_under_documented_units": 0.9351717375950148,
+  "phi_z_as_the_gate_computes_it": 0.9995192509072118,
+  "phi_z_under_documented_units": 0.6777939676688332,
+  "threshold": 0.97,
+  "bar_as_the_gate_computes_it": 0.15501132292528974,
+  "bar_per_session": 0.024859217733810342,
+  "bar_annualised_equivalent": 0.39462784746761304,
+  "sharpe_over_bar_as_the_gate_computes_it": 1.2458616107820535,
+  "sharpe_over_bar_under_documented_units": 0.48937919031425686,
+  "the_recorded_bar_is_a_third_scale": {
+   "ratio_of_the_recorded_bar_to_the_per_session_bar": 6.2355672083141656,
+   "a_genuine_annualisation_would_be": 15.874507866387544,
+   "note": "the records' bar is inverted with an annualised Sharpe against that same Sharpe's moment term, so it is neither the per-session bar nor an annualised one and cannot be compared with any Sharpe on a real scale",
+   "label": "MEASURED, and recorded independently by U1's script"
+  },
+  "the_briefs_line_checked": {
+   "brief_says": "bar_per_session 0.04176487251837442 annualises to roughly 0.663 against a book at 0.1931",
+   "product": 0.6629967973316078,
+   "book_over_that_bar": 0.2912874651075657,
+   "correction": "0.04176487251837442 is the REVERSED CONTROL's per-session bar, computed from that series' own moments (C2.json :: controls.reversed_series.matched_units_deflation.bar_per_session), so pairing it against the primary book's Sharpe crosses two readings. It illustrates the scale of a matched-units bar; it is not the book's own bar. The book's own pair is 0.01216558384641792 against 0.024859217733810342.",
+   "label": "FETCHED (both inputs) / MEASURED (product and ratio)"
+  },
+  "the_three_coherent_pairings": [
+   {
+    "pairing": "annualised Sharpe, T = sessions (the programme)",
+    "phi_z": 0.9995192509072118,
+    "bar": 0.15501132292528974
+   },
+   {
+    "pairing": "per-period Sharpe, T = observations (the statistic)",
+    "phi_z": 0.6777939676688332,
+    "bar_per_session": 0.024859217733810342
+   },
+   {
+    "pairing": "annualised Sharpe, T = years (37.97222222222222)",
+    "phi_z": 0.5813047329913568,
+    "bar": null,
+    "bar_reason": "NOT MEASURED: with raw kurtosis 607.4504118791879 the moment term grows like the Sharpe so z saturates; at a Sharpe of 1000 the same inputs give z 0.49378066654333946 and Phi 0.6892694557440027, so 0.97 is unreachable and the inversion has no root. None is not 0."
+   }
+  ]
+ },
+ "verdicts": {
+  "headline": "every recorded gate pass changes, and the records carry two of them that are the same measurement reached by two units",
+  "changes": [
+   {
+    "reading": "C2 primary, panel A, the corpus as it stands",
+    "source": "out/wave_control/C2.json :: primary, :: primary.gate",
+    "phi_z_recorded": 0.9995192509072118,
+    "phi_z_matched_units": 0.6777939676688332,
+    "deflation_condition_recorded": true,
+    "deflation_condition_matched_units": false,
+    "gate_recorded": "PASS",
+    "gate_matched_units": "fail",
+    "label": "FETCHED both Phi values, FAIL/PASS by the gate's own conjunction"
+   },
+   {
+    "reading": "S2 corrected, the turnover read repaired, same book and same numbers as the row above",
+    "source": "out/wave_integrity/W2.json :: both_readings.corrected",
+    "phi_z_recorded": 0.9995192509072118,
+    "phi_z_matched_units": 0.6777939676688332,
+    "deflation_condition_recorded": true,
+    "deflation_condition_matched_units": false,
+    "gate_recorded": "PASS",
+    "gate_matched_units": "fail",
+    "label": "FETCHED"
+   }
+  ],
+  "unchanged": [
+   {
+    "reading": "C1 candidate xs_spliced_lk252_ns10_rb21",
+    "source": "out/wave_control/C1.json :: evaluation",
+    "phi_z_recorded": 0.7008927151713181,
+    "phi_z_matched_units": 0.5135852604197528,
+    "gate_recorded": "fail",
+    "gate_matched_units": "fail"
+   },
+   {
+    "reading": "S2 as recorded, the defective turnover read",
+    "source": "out/wave_integrity/W2.json :: both_readings.recorded_defective",
+    "phi_z_recorded": 1.4287991156934089e-33,
+    "phi_z_matched_units": 0.21594308124893566,
+    "gate_recorded": "fail",
+    "gate_matched_units": "fail",
+    "note": "the matched reading is HIGHER than the recorded one: the defect is not a one-directional discount"
+   },
+   {
+    "reading": "V1 xs_vol_lk252_ns10_rb21",
+    "source": "out/wave_sharpe/V1.json :: candidate",
+    "phi_z_recorded": 0.0002136361672228827,
+    "phi_z_matched_units": 0.29824907240375464,
+    "gate_recorded": "fail",
+    "gate_matched_units": "fail",
+    "note": "higher under matched units and still far below the bar"
+   },
+   {
+    "reading": "V2 xs_lk252_ns10_rb21_band10pct_of_position",
+    "source": "out/wave_sharpe/V2.json :: candidate",
+    "phi_z_recorded": 0.002237308691775548,
+    "phi_z_matched_units": 0.37774909754802805,
+    "gate_recorded": "fail",
+    "gate_matched_units": "fail",
+    "note": "higher under matched units and still far below the bar"
+   },
+   {
+    "reading": "A1 yield-curve dial, n_trials 8, T 5438",
+    "source": "out/wave_alpha/A1.json :: gate_evidence",
+    "phi_z_recorded": 1.0,
+    "phi_z_matched_units": 0.9747988180747342,
+    "deflation_condition_recorded": true,
+    "deflation_condition_matched_units": true,
+    "gate_recorded": "fail on positive_information_ratio (-0.35400809628144414)",
+    "gate_matched_units": "fail on the same condition",
+    "label": "FETCHED recorded, MEASURED matched (this unit)"
+   },
+   {
+    "reading": "E1 two-asset switch, n_trials 13, T 5438",
+    "source": "out/wave_evolve2/E1.json :: derivations[0].measurement",
+    "phi_z_recorded": 1.0,
+    "phi_z_matched_units": 0.9900771646554444,
+    "deflation_condition_recorded": true,
+    "deflation_condition_matched_units": true,
+    "gate_recorded": "fail on positive_information_ratio (-0.3378564371634332) and pbo_below_0.5 (1.0)",
+    "gate_matched_units": "fail on the same conditions",
+    "label": "FETCHED recorded, MEASURED matched (this unit)"
+   }
+  ],
+  "restatements_of_the_changing_pass": [
+   "out/wave_control/C2.json :: primary.gate and :: survival_verdict",
+   "out/wave_control/C3.json :: controls.panel_A_corpus_as_it_stands.primary and :: verdict.the_one_gate_pass_in_the_wave",
+   "out/wave_integrity/W2.json :: both_readings.corrected",
+   "out/wave_integrity/W3.json :: the_honest_paragraph",
+   "docs/WAVE_INTEGRITY_VERDICT.md:338-341",
+   "docs/WAVE_CONTROL_VERDICT.md section 2 table, already qualified in its section 2b"
+  ],
+  "gate_blocks_reading_the_deflation_condition_true": {
+   "count": 9,
+   "distinct_readings_behind_them": 3,
+   "which": "the C2 primary reading (2 blocks), A1's (5 blocks across A1, L1, L3, loop_log and yield_curve_regime), E1's (2 blocks in E1 and E3)",
+   "how_counted": "a walk over every JSON under out/ for a `checks` block with deflated_sharpe_ge_0.97 true",
+   "label": "FETCHED"
+  },
+  "unmeasured_records": "Any record that carries a deflated-Sharpe probability without also carrying its skew, raw kurtosis, trial-Sharpe variance and observation count together is NOT MEASURED here: the matched-units number cannot be re-derived from it without re-running the wave that produced it. No such record is reported as unchanged on the strength of a guess."
+ },
+ "why_the_controls_did_not_catch_it": {
+  "the_design": "C2 ran the primary and both controls through one function, one gate, one cost and one book logic",
+  "c2_verbatim": "there is no branch in this module that treats a control differently from the primary -- all three readings come out of ONE function",
+  "source": "out/wave_control/C2.json :: identical_conditions",
+  "the_mechanism": "the deflation condition is computed per reading, upstream of any comparison, so the same wrong units were applied to the treatment and to both controls. A wrong ruler applied to both sides of a comparison cancels in the comparison and survives in the level.",
+  "the_controls_agree_under_both_conventions": [
+   {
+    "control": "reversed series",
+    "phi_z_as_the_gate_computes_it": 0.0,
+    "phi_z_matched_units": 0.0006110423402795776,
+    "verdict_either_way": "fail"
+   },
+   {
+    "control": "zero-drift random walk",
+    "phi_z_as_the_gate_computes_it": 0.0,
+    "phi_z_matched_units": 0.0037863942931781426,
+    "verdict_either_way": "fail"
+   }
+  ],
+  "why_the_control_column_shows_nothing": "both controls failed on net total return (-0.602439125538313 and -0.7628607841771892), so the deflation condition never decided their verdict and the two conventions had nothing to disagree about there",
+  "the_two_different_questions": {
+   "controls": "does an EDGE exist: is this P&L manufactured out of a driftless walk, or out of the sample's own drift",
+   "units_check": "is the MEASUREMENT comparable: is the number handed to the statistic on the scale the statistic defines"
+  },
+  "the_rule": "a clean control result does not validate a statistic computed in the wrong units. The controls vary the data and hold the measurement fixed, and the defect is in the measurement.",
+  "c2_verbatim_on_the_scope": "That is an artefact of the engine, not an edge, and it is independent of what the controls found.",
+  "label": "FETCHED for the readings and the quotations, INFERRED for the mechanism"
+ },
+ "the_honest_paragraph": "The gate did not fail to find an alpha here. It certified one that does not exist under its own statistic's units. The only reading the programme passed, on the corpus as it stands, is a deflated-Sharpe probability of 0.6777939676688332 once the Sharpe and its trial variance are placed on the period the statistic documents, against a threshold of 0.97. Nothing about the book changed in that sentence, only the units it was measured in. So the record has one fewer pass than it had, and the pass it loses was the one an earlier wave built its account on. The candidate on the repaired corpus fails under every pairing and was already retired on deflated_sharpe_ge_0.97. The two readings whose deflation condition survives matched units fail on the information ratio against buy-and-hold, which no units convention touches. The 14 bots stay WITHHELD.",
+ "state_of_the_code_when_written": {
+  "deflator_module": "carries the units contract (SHARPE_UNITS_PER_PERIOD, SHARPE_UNITS_ANNUALISED, sharpe_per_period, sharpe_annualised, normalise_sharpe_inputs, deflated_sharpe_from_series), default basis per-period passthrough, landed at 04:07:52 by another unit. sha256 prefix 5193a0734d8ed858",
+  "deflator_units_test": "tests/test_deflator_units.py, 17 tests, passing against the new module, landed 04:08:08. sha256 prefix 8ce3392df97d172f",
+  "call_sites": "NOT migrated: grep -rn \"units=\" src/mql5bots/shape/*.py returns nothing, and cross_sectional.py:916-925 still reads primary[\"annualized_sharpe\"] with sample_length = n_observations. The per-period default passes such a call through unchanged, so the gate still produces 0.9995192509072118 for those inputs",
+  "verified_by": "a re-run of this unit's script against the new module returned byte-identical readings",
+  "label": "FETCHED"
+ },
+ "the_canonical_gate": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "result": "3147 passed, 11 skipped, 1 xfailed, 0 failed in 344.07s",
+  "run": "in the background, output read back",
+  "note": "the brief's 3130 is stale by 17, the difference being tests a sibling unit landed while this one worked",
+  "label": "FETCHED"
+ },
+ "disk_free_kb": {
+  "before_this_document": 2330612,
+  "while_the_suite_ran": 2298208,
+  "command": "df -k /System/Volumes/Data"
+ },
+ "not_measured": [
+  "A re-run of the affected shape modules to regenerate their records under matched units: the records under out/ are immutable against this unit and the regenerating module belongs to another unit.",
+  "A matched-units bar for the primary under the annualised-Sharpe-with-T-in-years pairing: the target is unreachable at these moments and deflation_bar returns None, which is an absence and not a zero.",
+  "Any matched-units reading for a record that does not carry its own skew, raw kurtosis, trial-Sharpe variance and observation count together.",
+  "Any fleet bot re-run, any MQL5 compile, any live or paper trading, any promotion."
+ ],
+ "not_done": [
+  "The call-site migration and the gate change are another unit's path; this unit wrote no file under src/ or tools/.",
+  "The records restating the pass are superseded by this document rather than rewritten; out/ is immutable against this unit.",
+  "The Phi(z) values in the verdict table are re-derivations from each record's own recorded inputs, not fresh measurements of the books."
+ ],
+ "contamination": "every window in this programme has been read by earlier waves; the protocol is a discipline (constants frozen before the evaluation), not a claim of uncontaminated out-of-sample data",
+ "sibling_state": "out/wave_units/U1.json landed at 04:15 (sha256 prefix 301c962476412ccd) and its re-measurement is cited from it: 6 readings, 5 distinct measurements, 2 recorded gate passes, 0 under matched units, 2 verdicts changed, all 6 records reproducing their own Phi and bar. Its canonical gate run (3147 passed) agrees with this unit's",
+ "records_read": {
+  "out/wave_control/C1.json": "8ff769046faf4fe3ca42fa82a74aa3c4c998b1e649cbb508d314d9a0de962eec",
+  "out/wave_control/C2.json": "af637a3bdc5dda9d7cafa1dd5130ed0fb3f8b1b55cb146911295bcbeab4ec699",
+  "out/wave_control/C3.json": "44bc73074e508ce680817c06adb662eb14e1c8aca8e351ab8027eeaf49cc0adb",
+  "out/wave_alpha/A1.json": "d1856e426e5a83",
+  "out/wave_evolve2/E1.json": "cfa9398c99a59d",
+  "out/wave_integrity/W2.json": "2d5424562914b8a8"
+ },
+ "records_written_by_this_unit": [
+  "docs/WAVE_UNITS_VERDICT.md",
+  "out/wave_units/U2.json"
+ ],
+ "reproduce": [
+  "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 out/wave_units/remeasure_units.py",
+  "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_deflator_units.py -ra",
+  "env -u PYTHONPATH /usr/bin/python3 -m pytest"
+ ],
+ "labels": {
+  "fetched": [
+   "every Phi(z), bar, Sharpe, skew and kurtosis read from the records named beside it",
+   "the call site and the statistic's contract, both quoted from source",
+   "the two control Phi values under matched units, from C2.json :: units_finding"
+  ],
+  "measured": [
+   "the z values and their ratio, the moment terms, the bar ratios, the alternative pairings, and the matched-units Phi for A1 and E1",
+   "all computed with mql5bots.loop.deflator on inputs named in this record"
+  ],
+  "inferred": [
+   "the mechanism in why_the_controls_did_not_catch_it, which is a causal reading of the two Phi columns",
+   "the characterisation of the units error as sqrt(T-1) multiplying a per-year quantity"
+  ],
+  "unverified": [
+   "nothing in this record. The item that would be UNVERIFIED if stated is whether a matched-units control reading would pass on another corpus, and it is not stated."
+  ]
+ }
+}

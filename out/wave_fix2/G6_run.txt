@@ -1,0 +1,48 @@
+==============================================================================
+G6  the harness stop-fill phantom — fix, then re-measure Apex_QuoteLadder
+==============================================================================
+data : FRED SP500 daily close (REAL) | 2512 bars | DEV 1008 | TEST 502
+cost : measured mean 22.185 bps/side (dccsignals WAVE_ENHANCE E6)
+
+------------------------------------------------------------------------------
+1. THE DEFECT, MINIMISED — a long entered at 50 with its stop at 60
+------------------------------------------------------------------------------
+  OLD model (unfixed run_e2e / F6 simulate): 1 trade, net +9.40  -> booked a GAIN: True
+  CORRECTED engine                        : 1 trade(s), net -0.60 -> booked a GAIN: False
+
+------------------------------------------------------------------------------
+2. EXTRACTOR == CORRECTED run_e2e (or the re-measurement means nothing)
+------------------------------------------------------------------------------
+  trades 386/386 match=True | return -0.200024 vs -0.200024 match=True | pnls match=True
+
+------------------------------------------------------------------------------
+3. RE-MEASURE Apex_QuoteLadder — OLD model beside the CORRECTED engine
+------------------------------------------------------------------------------
+  DEV          OLD  trades=486   net=-0.1950   | CORRECTED trades=109   net=-0.2007   maxDD=0.2007
+  TEST         OLD  trades=244   net=-0.2019   | CORRECTED trades=70    net=-0.2002   maxDD=0.2002
+  DEV-respec   OLD  trades=409   net=0.3063    | CORRECTED trades=98    net=-0.2095   maxDD=0.2095
+  TEST-respec  OLD  trades=169   net=0.1156    | CORRECTED trades=91    net=-0.2010   maxDD=0.2010
+
+  THE DISCREPANCY F6 FOUND, RESOLVED ON THE RECORD (TEST window, frozen re-spec):
+    OLD harness fill model : trades=169 net=0.1156 | phantom stop wins=85 of 138, share=2.4888
+    CORRECTED engine      : trades=91 net=-0.2010 sharpe=-6.3184 maxDD=0.2010
+    CORRECTED engine      : phantom stop wins=0 of 72, share=-0.0000  (must be 0)
+    CORRECTED gate        : False
+    CORRECTED yearly      : {2023: -2010.49}
+    CORRECTED drawdown halt: {'halt_index': 225, 'bars': 502, 'min_equity': 7989.51230153618, 'halted': True}
+
+------------------------------------------------------------------------------
+4. CONTROLS on the CORRECTED engine — a market-neutral rule must not beat a coin
+------------------------------------------------------------------------------
+  reversed series  OLD net=0.1404    | CORRECTED net=-0.2013    (trades 174 -> 69)
+  zero-drift GBM   OLD net=0.0229    | CORRECTED net=-0.2015    (trades 192 -> 78)
+
+------------------------------------------------------------------------------
+5. RECORD (derived, never declared)
+------------------------------------------------------------------------------
+  baseline (unmodified QuoteLadder, corrected engine, TEST): trades=0 net=None
+  dev  =Result(total_return=-0.20949115425386433, sharpe=-2.3103402486565834, gate_passed=False)
+  test =Result(total_return=-0.2010487698463821, sharpe=-6.318438696257392, gate_passed=False)
+  VERDICT: still-losing
+  record written: /Users/ahmedhassan/knowledge/mql5-bots/out/wave_fix2/G6.json
+  verdict=still-losing

@@ -1,0 +1,3 @@
+Apex_SessionBreak
+1.00
+MT5 build 6259

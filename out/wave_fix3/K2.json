@@ -1,0 +1,657 @@
+{
+  "any_k2_variant_beats_baseline_net_of_cost": false,
+  "baseline_test_net_usd": -537.0868256446895,
+  "baseline_test_result": {
+    "gate_passed": false,
+    "sharpe": null,
+    "total_return": -537.0868256446895
+  },
+  "best_k2_variant_net_of_cost": "K2-A wider_tp_2R",
+  "best_variant_net_after_cost_usd": -4007.778841301063,
+  "best_variant_net_of_cost": "baseline (unmodified, stop only)",
+  "bot_id": "Apex_VolExpansion",
+  "buy_and_hold": {
+    "all_2019_2024": {
+      "first_open": 139.312,
+      "last_close": 196.607,
+      "return_pct": 41.12711037096588
+    },
+    "test_2023_2024": {
+      "first_open": 158.124,
+      "last_close": 196.607,
+      "return_pct": 24.337229010143947
+    }
+  },
+  "calibration": {
+    "archive_realised_winners": 0,
+    "defect_signature_reproduced": true,
+    "fixed_lots_measured": 0.06,
+    "modal_lots_archive": 0.06,
+    "port_baseline_realised_winners": 0,
+    "usdjpy_divisor_measured": 118.3416,
+    "usdjpy_divisor_rederived": 118.34160834280473
+  },
+  "comparison_vs_baseline": {
+    "K2-A wider_tp_2R": {
+      "baseline_information_ratio": -1.143520615558019,
+      "baseline_net_after_cost_usd": -4007.778841301063,
+      "beats_baseline_net_of_cost": false,
+      "gap_to_baseline_usd": -1152.5513156102897,
+      "information_ratio": -1.904860194255152,
+      "net_after_cost_usd": -5160.330156911353,
+      "test_baseline_net_after_cost_usd": -904.8205578233992,
+      "test_gap_to_baseline_usd": -1525.2782160892098,
+      "test_net_after_cost_usd": -2430.098773912609,
+      "turnover_multiple_vs_baseline": 4.305882352941176
+    },
+    "K2-B signal_exit": {
+      "baseline_information_ratio": -1.143520615558019,
+      "baseline_net_after_cost_usd": -4007.778841301063,
+      "beats_baseline_net_of_cost": false,
+      "gap_to_baseline_usd": -2727.1367636450113,
+      "information_ratio": -3.941155465916235,
+      "net_after_cost_usd": -6734.915604946074,
+      "test_baseline_net_after_cost_usd": -904.8205578233992,
+      "test_gap_to_baseline_usd": -1802.158570008979,
+      "test_net_after_cost_usd": -2706.9791278323783,
+      "turnover_multiple_vs_baseline": 4.141176470588236
+    }
+  },
+  "cost_model": {
+    "basis": "the programme's measured mean (NOT the flat 5 bps); charged on traded notional",
+    "measured_cost_bps_round_trip": 22.2
+  },
+  "defect": "Apex_VolExpansion's G3 take-profit removed the 'no profit exit' defect but created a TURNOVER defect: it closes trades fast, so the same signal re-fires and round trips go 85 -> 475 (x5.6). At the programme's measured 22.2 bps cost the extra churn swamps the wins it banks, and the UNMODIFIED baseline is the least-bad variant net of cost.",
+  "defect_measured": {
+    "baseline_net_after_cost_usd": -4007.778841301063,
+    "baseline_realised_winners": 0,
+    "baseline_trades": 85,
+    "g3_tp_1.5R_net_after_cost_usd": -9147.775341070737,
+    "g3_tp_1.5R_realised_winners": 242,
+    "g3_tp_1.5R_trades": 475,
+    "g3_tp_1.5R_turnover_multiple": 5.588235294117647
+  },
+  "dev_window": [
+    "2019-01-01",
+    "2022-12-31"
+  ],
+  "disclosure": "no window in this programme is virgin. Both DEV (2019-2022) and TEST (2023-2024) have been read by earlier waves, and the wider take-profit multiple (2R) is a STRUCTURAL rule (twice the EA's own declared stop multiple), not a value fitted to a window. The protocol is a discipline \u2014 freeze the rule before reading the test window \u2014 it is NOT a claim of uncontaminated out-of-sample data. The unmodified bot's result on the SAME test window is recorded as the baseline via ReSpec.record_baseline_test.",
+  "episodic_diagnostic_only": {
+    "episodic + TP 1.5R": {
+      "annual_net_after_cost": {
+        "2019": -509.0535320993263,
+        "2020": -893.2702673809156,
+        "2021": -434.4673400683139,
+        "2022": -666.8625956432206,
+        "2023": -844.8727751815746,
+        "2024": -950.0584584674546
+      },
+      "carried": 0,
+      "concentration_realised": 0.021807370016553862,
+      "cost_usd": 4472.352507655804,
+      "exit_reasons": {
+        "sl": 115,
+        "tp": 133
+      },
+      "information_ratio": -3.360030073579658,
+      "net_after_cost_usd": -4298.584968840807,
+      "positive_years_realised": 3,
+      "realised_net_usd": 173.76753881499704,
+      "realised_trades": 248,
+      "realised_winners": 133,
+      "take_profit_atr_mult": 1.5,
+      "trades": 248,
+      "win_rate": 0.5362903225806451
+    },
+    "episodic + TP 2R": {
+      "annual_net_after_cost": {
+        "2019": -406.8952764346088,
+        "2020": -1090.1066171634864,
+        "2021": -287.17823318258297,
+        "2022": -321.463597778435,
+        "2023": -669.2872547173308,
+        "2024": -561.035720659515
+      },
+      "carried": 0,
+      "concentration_realised": 0.02976426034714795,
+      "cost_usd": 4378.7982751627505,
+      "exit_reasons": {
+        "sl": 150,
+        "tp": 93
+      },
+      "information_ratio": -1.8582064474521882,
+      "net_after_cost_usd": -3335.9666999359615,
+      "positive_years_realised": 5,
+      "realised_net_usd": 1042.8315752267893,
+      "realised_trades": 243,
+      "realised_winners": 93,
+      "take_profit_atr_mult": 3.0,
+      "trades": 243,
+      "win_rate": 0.38271604938271603
+    },
+    "episodic + no TP": {
+      "annual_net_after_cost": {
+        "2019": -295.47952793317967,
+        "2020": -1501.9189174390112,
+        "2021": 0,
+        "2022": -741.7046434583043,
+        "2023": -241.24667504918025,
+        "2024": -452.90968527912526
+      },
+      "carried": 5,
+      "concentration_realised": null,
+      "cost_usd": 1166.1455058914194,
+      "exit_reasons": {
+        "sl": 69
+      },
+      "information_ratio": -1.0132575626934126,
+      "net_after_cost_usd": -3233.259449158802,
+      "positive_years_realised": 0,
+      "realised_net_usd": -2067.1139432673826,
+      "realised_trades": 69,
+      "realised_winners": 0,
+      "take_profit_atr_mult": null,
+      "trades": 74,
+      "win_rate": 0.0
+    }
+  },
+  "episodic_note": "DIAGNOSTIC, NOT pre-registered and NOT shipped: an ENTRY guard (one trade per volatility expansion) rather than an exit. It exists to explain WHY no exit fixes the turnover \u2014 the gate oscillates, so a closed trade re-fires inside the same expansion. It was designed after the TEST window had been read, so it is not admissible as a pre-registered fix and is reported only.",
+  "k2_variants": [
+    "K2-A wider_tp_2R",
+    "K2-B signal_exit"
+  ],
+  "kind": "fx-logic",
+  "measurement_path": "faithful Python port (reused from G3) of the EA's signal+exit structure over the real GBPJPY H1 bars the tester ran on (data/gbpjpy_h1_bars.csv, 49713 bars, server time). NOT a Strategy Tester run and not presented as one.",
+  "mql5_compile": "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_VolExpansion.mq5 -> 'Result: 0 errors, 0 warnings'",
+  "n_bars": 49713,
+  "owner_files": [
+    "mql5/Apex_VolExpansion.mq5",
+    "src/mql5bots/respec/k2_vol_expansion.py",
+    "docs/FIX3_Apex_VolExpansion.md",
+    "tests/test_fix3_vol_expansion.py",
+    "out/wave_fix3/K2.json"
+  ],
+  "params": {
+    "atr_mult": 1.5,
+    "cost_bps": 22.2,
+    "g3_shipped_tp_atr_mult": 1.5,
+    "lookback": 14,
+    "lots": 0.06,
+    "usdjpy_divisor": 118.3416,
+    "variant_a_reward_risk": 2.0,
+    "variant_a_wider_tp_atr_mult": 3.0,
+    "variant_b_signal_exit": true,
+    "vol_gate_mult": 1.5,
+    "vol_window": 60
+  },
+  "pre_registered": true,
+  "rule": "Fix the TURNOVER defect in Apex_VolExpansion, leaving the entry signal and the stop distance untouched, by comparing TWO pre-registered exits SEPARATELY, each net of the basket's own measured 22.2 bps cost: (K2-A) a WIDER take-profit at 3.0 x ATR = 2 x the stop distance (a 2R target); (K2-B) a SIGNAL-BASED exit that closes when the volatility expansion ends (ATR <= the EA's own gate threshold).",
+  "signal_exit_rejection": {
+    "g3_measured_test_net_after_cost_usd": -2706.9791278323783,
+    "g3_rejected": true,
+    "k2_baseline_net_after_cost_usd": -4007.778841301063,
+    "k2_signal_exit_net_after_cost_usd": -6734.915604946074,
+    "k2_verdict_on_signal_exit": "CONFIRMED"
+  },
+  "specs": {
+    "K2-A wider_tp_2R": {
+      "all": {
+        "annual_net_after_cost": {
+          "2019": -568.4802570090046,
+          "2020": -1271.5044946880157,
+          "2021": -331.7839154254669,
+          "2022": -558.4627158762588,
+          "2023": -947.7389886807061,
+          "2024": -1482.3597852319022
+        },
+        "carried": 1,
+        "cost_usd": 6681.370578393394,
+        "exit_reasons": {
+          "sl": 227,
+          "tp": 138
+        },
+        "information_ratio": -1.904860194255152,
+        "n_years": 6,
+        "net_after_cost_usd": -5160.330156911353,
+        "positive_years_realised": 5,
+        "realised_net_usd": 1521.0404214820412,
+        "realised_trades": 365,
+        "realised_winners": 138,
+        "trades": 366,
+        "win_rate": 0.3780821917808219
+      },
+      "baseline_test_result": {
+        "gate_passed": false,
+        "sharpe": null,
+        "total_return": -537.0868256446895
+      },
+      "dev_net_after_cost_usd": -2730.231382998745,
+      "gate_passed": false,
+      "need_positive_years": 1,
+      "params": {
+        "atr_mult": 1.5,
+        "cost_bps": 22.2,
+        "g3_shipped_tp_atr_mult": 1.5,
+        "lookback": 14,
+        "lots": 0.06,
+        "usdjpy_divisor": 118.3416,
+        "variant_a_reward_risk": 2.0,
+        "variant_a_wider_tp_atr_mult": 3.0,
+        "variant_b_signal_exit": true,
+        "vol_gate_mult": 1.5,
+        "vol_window": 60
+      },
+      "pre_registered": true,
+      "rule": "Fix the TURNOVER defect in Apex_VolExpansion, leaving the entry signal and the stop distance untouched, by comparing TWO pre-registered exits SEPARATELY, each net of the basket's own measured 22.2 bps cost: (K2-A) a WIDER take-profit at 3.0 x ATR = 2 x the stop distance (a 2R target); (K2-B) a SIGNAL-BASED exit that closes when the volatility expansion ends (ATR <= the EA's own gate threshold).",
+      "test": {
+        "concentration_realised": 0.042445998491409176,
+        "cost_usd": 2979.8517167251416,
+        "exit_reasons": {
+          "sl": 90,
+          "tp": 52
+        },
+        "information_ratio": -3.214127346095804,
+        "n_years": 2,
+        "net_after_cost_usd": -2430.098773912609,
+        "positive_years_realised": 2,
+        "realised_net_usd": 549.7529428125325,
+        "realised_trades": 142,
+        "realised_winners": 52,
+        "win_rate": 0.36619718309859156
+      },
+      "test_result": {
+        "gate_passed": false,
+        "sharpe": null,
+        "total_return": -2430.098773912609
+      },
+      "verdict": "still-losing"
+    },
+    "K2-B signal_exit": {
+      "all": {
+        "annual_net_after_cost": {
+          "2019": -870.4134307558998,
+          "2020": -972.0044186369847,
+          "2021": -783.6892153851991,
+          "2022": -1401.8294123356168,
+          "2023": -1253.8375865895305,
+          "2024": -1453.1415412428469
+        },
+        "carried": 1,
+        "cost_usd": 6388.289518140701,
+        "exit_reasons": {
+          "gate_revert": 265,
+          "sl": 86
+        },
+        "information_ratio": -3.941155465916235,
+        "n_years": 6,
+        "net_after_cost_usd": -6734.915604946074,
+        "positive_years_realised": 2,
+        "realised_net_usd": -346.62608680537363,
+        "realised_trades": 351,
+        "realised_winners": 158,
+        "trades": 352,
+        "win_rate": 0.45014245014245013
+      },
+      "baseline_test_result": {
+        "gate_passed": false,
+        "sharpe": null,
+        "total_return": -537.0868256446895
+      },
+      "dev_net_after_cost_usd": -4027.9364771137007,
+      "gate_passed": false,
+      "need_positive_years": 1,
+      "params": {
+        "atr_mult": 1.5,
+        "cost_bps": 22.2,
+        "g3_shipped_tp_atr_mult": 1.5,
+        "lookback": 14,
+        "lots": 0.06,
+        "usdjpy_divisor": 118.3416,
+        "variant_a_reward_risk": 2.0,
+        "variant_a_wider_tp_atr_mult": 3.0,
+        "variant_b_signal_exit": true,
+        "vol_gate_mult": 1.5,
+        "vol_window": 60
+      },
+      "pre_registered": true,
+      "rule": "SIGNAL-BASED exit: close when the volatility expansion ends (ATR <= the EA's own gate threshold). No take-profit, matching G3's rejected variant exactly, so the rejection is verified or refuted on the same footing.",
+      "test": {
+        "concentration_realised": 0.11739724832019535,
+        "cost_usd": 2699.401186395993,
+        "exit_reasons": {
+          "gate_revert": 91,
+          "sl": 38
+        },
+        "information_ratio": -9.604040728395399,
+        "n_years": 2,
+        "net_after_cost_usd": -2706.9791278323783,
+        "positive_years_realised": 1,
+        "realised_net_usd": -7.57794143638494,
+        "realised_trades": 129,
+        "realised_winners": 60,
+        "win_rate": 0.46511627906976744
+      },
+      "test_result": {
+        "gate_passed": false,
+        "sharpe": null,
+        "total_return": -2706.9791278323783
+      },
+      "verdict": "still-losing"
+    }
+  },
+  "test_window": [
+    "2023-01-01",
+    "2024-12-31"
+  ],
+  "unit": "K2",
+  "variants": {
+    "K2-A wider_tp_2R": {
+      "annual_net_after_cost": {
+        "2019": -568.4802570090046,
+        "2020": -1271.5044946880157,
+        "2021": -331.7839154254669,
+        "2022": -558.4627158762588,
+        "2023": -947.7389886807061,
+        "2024": -1482.3597852319022
+      },
+      "carried": 1,
+      "concentration_realised": 0.020042994844188335,
+      "cost_usd": 6681.370578393394,
+      "exit_reasons": {
+        "sl": 227,
+        "tp": 138
+      },
+      "information_ratio": -1.904860194255152,
+      "n_years": 6,
+      "net_after_cost_usd": -5160.330156911353,
+      "positive_years_realised": 5,
+      "realised_net_usd": 1521.0404214820412,
+      "realised_trades": 365,
+      "realised_winners": 138,
+      "test_cost_usd": 2979.8517167251416,
+      "test_information_ratio": -3.214127346095804,
+      "test_n_years": 2,
+      "test_net_after_cost_usd": -2430.098773912609,
+      "test_positive_years": 2,
+      "test_realised_net_usd": 549.7529428125325,
+      "test_realised_winners": 52,
+      "trades": 366,
+      "turnover_multiple_vs_baseline": 4.305882352941176,
+      "win_rate": 0.3780821917808219
+    },
+    "K2-B signal_exit": {
+      "annual_net_after_cost": {
+        "2019": -870.4134307558998,
+        "2020": -972.0044186369847,
+        "2021": -783.6892153851991,
+        "2022": -1401.8294123356168,
+        "2023": -1253.8375865895305,
+        "2024": -1453.1415412428469
+      },
+      "carried": 1,
+      "concentration_realised": 0.054522857451636986,
+      "cost_usd": 6388.289518140701,
+      "exit_reasons": {
+        "gate_revert": 265,
+        "sl": 86
+      },
+      "information_ratio": -3.941155465916235,
+      "n_years": 6,
+      "net_after_cost_usd": -6734.915604946074,
+      "positive_years_realised": 2,
+      "realised_net_usd": -346.62608680537363,
+      "realised_trades": 351,
+      "realised_winners": 158,
+      "test_cost_usd": 2699.401186395993,
+      "test_information_ratio": -9.604040728395399,
+      "test_n_years": 2,
+      "test_net_after_cost_usd": -2706.9791278323783,
+      "test_positive_years": 1,
+      "test_realised_net_usd": -7.57794143638494,
+      "test_realised_winners": 60,
+      "trades": 352,
+      "turnover_multiple_vs_baseline": 4.141176470588236,
+      "win_rate": 0.45014245014245013
+    },
+    "baseline (unmodified, stop only)": {
+      "annual_net_after_cost": {
+        "2019": -380.0416549572242,
+        "2020": -1564.860794465224,
+        "2021": 0,
+        "2022": -1158.0558340552138,
+        "2023": -312.0260379878494,
+        "2024": -592.7945198355499
+      },
+      "carried": 5,
+      "concentration_realised": null,
+      "cost_usd": 1376.1073556551542,
+      "exit_reasons": {
+        "sl": 80
+      },
+      "information_ratio": -1.143520615558019,
+      "n_years": 6,
+      "net_after_cost_usd": -4007.778841301063,
+      "positive_years_realised": 0,
+      "realised_net_usd": -2631.671485645909,
+      "realised_trades": 80,
+      "realised_winners": 0,
+      "test_cost_usd": 367.7337321787097,
+      "test_information_ratio": -2.2787627300024895,
+      "test_n_years": 2,
+      "test_net_after_cost_usd": -904.8205578233992,
+      "test_positive_years": 0,
+      "test_realised_net_usd": -537.0868256446895,
+      "test_realised_winners": 0,
+      "trades": 85,
+      "turnover_multiple_vs_baseline": 1.0,
+      "win_rate": 0.0
+    },
+    "g3_tp_1.5R (G3 SHIPPED, context)": {
+      "annual_net_after_cost": {
+        "2019": -1087.0496385765528,
+        "2020": -1354.9804574939958,
+        "2021": -733.0623922610486,
+        "2022": -1539.5379297607249,
+        "2023": -1864.5135774981632,
+        "2024": -2568.631345480253
+      },
+      "carried": 1,
+      "concentration_realised": 0.015226691580901744,
+      "cost_usd": 8690.63806100306,
+      "exit_reasons": {
+        "sl": 231,
+        "tp": 243
+      },
+      "information_ratio": -2.379609415901312,
+      "n_years": 6,
+      "net_after_cost_usd": -9147.775341070737,
+      "positive_years_realised": 3,
+      "realised_net_usd": -457.1372800676776,
+      "realised_trades": 474,
+      "realised_winners": 242,
+      "test_cost_usd": 3935.10667728001,
+      "test_information_ratio": -4.451963832704315,
+      "test_n_years": 2,
+      "test_net_after_cost_usd": -4433.1449229784175,
+      "test_positive_years": 0,
+      "test_realised_net_usd": -498.0382456984077,
+      "test_realised_winners": 91,
+      "trades": 475,
+      "turnover_multiple_vs_baseline": 5.588235294117647,
+      "win_rate": 0.510548523206751
+    }
+  },
+  "verdict": "still-losing",
+  "verdict_basis": "NEITHER pre-registered variant beats the unmodified baseline NET OF COST \u2014 the turnover defect is not fixed by either exit; the bot remains still-losing.",
+  "width_curve_diagnostic_only": {
+    "tp_0.7R (1.0xATR)": {
+      "annual_net_after_cost": {
+        "2019": -1239.0363160303934,
+        "2020": -1642.4114832702276,
+        "2021": -1176.7197385003672,
+        "2022": -2468.738655794508,
+        "2023": -1874.7851084849658,
+        "2024": -2753.2651545791305
+      },
+      "concentration_realised": 0.010648943082508477,
+      "cost_usd": 10627.437574276502,
+      "information_ratio": -2.8904973459020997,
+      "net_after_cost_usd": -11154.956456659595,
+      "positive_years_realised": 2,
+      "realised_net_usd": -527.5188823830931,
+      "realised_winners": 345,
+      "reward_risk": 0.6666666666666666,
+      "tp_atr_mult": 1.0,
+      "trades": 580,
+      "win_rate": 0.5958549222797928
+    },
+    "tp_1.0R (1.5xATR)": {
+      "annual_net_after_cost": {
+        "2019": -1087.0496385765528,
+        "2020": -1354.9804574939958,
+        "2021": -733.0623922610486,
+        "2022": -1539.5379297607249,
+        "2023": -1864.5135774981632,
+        "2024": -2568.631345480253
+      },
+      "concentration_realised": 0.015226691580901744,
+      "cost_usd": 8690.63806100306,
+      "information_ratio": -2.379609415901312,
+      "net_after_cost_usd": -9147.775341070737,
+      "positive_years_realised": 3,
+      "realised_net_usd": -457.1372800676776,
+      "realised_winners": 242,
+      "reward_risk": 1.0,
+      "tp_atr_mult": 1.5,
+      "trades": 475,
+      "win_rate": 0.510548523206751
+    },
+    "tp_1.3R (2.0xATR)": {
+      "annual_net_after_cost": {
+        "2019": -816.4668178512745,
+        "2020": -1485.338780228468,
+        "2021": -642.2814379003557,
+        "2022": -1263.6469612907558,
+        "2023": -1503.129027010426,
+        "2024": -1922.644359331677
+      },
+      "concentration_realised": 0.019641271621504378,
+      "cost_usd": 7629.581702123343,
+      "information_ratio": -2.6804767551472453,
+      "net_after_cost_usd": -7633.507383612956,
+      "positive_years_realised": 4,
+      "realised_net_usd": -3.9256814896126606,
+      "realised_winners": 184,
+      "reward_risk": 1.3333333333333333,
+      "tp_atr_mult": 2.0,
+      "trades": 417,
+      "win_rate": 0.4423076923076923
+    },
+    "tp_2.0R (3.0xATR)": {
+      "annual_net_after_cost": {
+        "2019": -568.4802570090046,
+        "2020": -1271.5044946880157,
+        "2021": -331.7839154254669,
+        "2022": -558.4627158762588,
+        "2023": -947.7389886807061,
+        "2024": -1482.3597852319022
+      },
+      "concentration_realised": 0.020042994844188335,
+      "cost_usd": 6681.370578393394,
+      "information_ratio": -1.904860194255152,
+      "net_after_cost_usd": -5160.330156911353,
+      "positive_years_realised": 5,
+      "realised_net_usd": 1521.0404214820412,
+      "realised_winners": 138,
+      "reward_risk": 2.0,
+      "tp_atr_mult": 3.0,
+      "trades": 366,
+      "win_rate": 0.3780821917808219
+    },
+    "tp_3.0R (4.5xATR)": {
+      "annual_net_after_cost": {
+        "2019": -362.113049341905,
+        "2020": -1499.243320257386,
+        "2021": -392.0596161813429,
+        "2022": -725.7058113123321,
+        "2023": -1145.9545536456642,
+        "2024": -1074.9737563122258
+      },
+      "concentration_realised": 0.03092826146420805,
+      "cost_usd": 6070.977393579265,
+      "information_ratio": -1.9176826671132383,
+      "net_after_cost_usd": -5200.050107050856,
+      "positive_years_realised": 5,
+      "realised_net_usd": 870.9272865284082,
+      "realised_winners": 91,
+      "reward_risk": 3.0,
+      "tp_atr_mult": 4.5,
+      "trades": 335,
+      "win_rate": 0.27245508982035926
+    },
+    "tp_4.0R (6.0xATR)": {
+      "annual_net_after_cost": {
+        "2019": -140.5863622404528,
+        "2020": -1588.862507713748,
+        "2021": -190.42595874992264,
+        "2022": -27.534087373206034,
+        "2023": -916.2655506239059,
+        "2024": -895.3672732882651
+      },
+      "concentration_realised": 0.038424278277502874,
+      "cost_usd": 5585.642505424972,
+      "information_ratio": -1.025153638977507,
+      "net_after_cost_usd": -3759.041739989501,
+      "positive_years_realised": 5,
+      "realised_net_usd": 1826.6007654354712,
+      "realised_winners": 72,
+      "reward_risk": 4.0,
+      "tp_atr_mult": 6.0,
+      "trades": 308,
+      "win_rate": 0.23452768729641693
+    },
+    "tp_5.3R (8.0xATR)": {
+      "annual_net_after_cost": {
+        "2019": -153.6186759589043,
+        "2020": -1504.8895007576127,
+        "2021": -380.1255644434665,
+        "2022": -538.8159892572388,
+        "2023": -485.3969620150475,
+        "2024": -372.57487723191275
+      },
+      "concentration_realised": 0.05845091200827481,
+      "cost_usd": 4737.0638372305275,
+      "information_ratio": -1.204138234474694,
+      "net_after_cost_usd": -3435.421569664184,
+      "positive_years_realised": 5,
+      "realised_net_usd": 1301.6422675663432,
+      "realised_winners": 47,
+      "reward_risk": 5.333333333333333,
+      "tp_atr_mult": 8.0,
+      "trades": 266,
+      "win_rate": 0.17803030303030304
+    },
+    "tp_8.0R (12.0xATR)": {
+      "annual_net_after_cost": {
+        "2019": 234.0434317988728,
+        "2020": -1375.0084687524427,
+        "2021": -861.5802097849389,
+        "2022": -153.2371988017137,
+        "2023": 106.58513731193767,
+        "2024": 632.2400567268267
+      },
+      "concentration_realised": 0.09199821624314046,
+      "cost_usd": 3776.8350483684544,
+      "information_ratio": -0.31627766557383513,
+      "net_after_cost_usd": -1416.9572515014615,
+      "positive_years_realised": 4,
+      "realised_net_usd": 2359.877796866993,
+      "realised_winners": 28,
+      "reward_risk": 8.0,
+      "tp_atr_mult": 12.0,
+      "trades": 214,
+      "win_rate": 0.13270142180094788
+    }
+  },
+  "width_curve_note": "DIAGNOSTIC, measured AFTER the pre-registration, to show the MECHANISM (turnover falls as the target widens). It is NOT used to select the shipped value \u2014 that was fixed at 2R by the structural rule in WIDER_TP_ATR_MULT."
+}

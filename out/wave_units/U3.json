@@ -1,0 +1,231 @@
+{
+ "unit": "U3",
+ "wave": "WAVE_UNITS",
+ "generated_at": "2026-10-20T01:45:00+00:00",
+ "deliverable": "the product's GATE path routed through the fixed deflator, a test that pins the gate's Phi to it, the before/after Phi both labelled, and every remaining deflated-Sharpe bypass in src/mql5bots/ named",
+ "disk_free_kb": 3418680,
+ "the_defect": {
+  "statement": "cross_sectional's gate path read signalterm's deflated Sharpe through a local helper that imported the statistic DIRECTLY, and fed it the book's ANNUALISED Sharpe and ANNUALISED trial-Sharpe variance with sample_length = the SESSION count (9569). signalterm's own contract is a PER-PERIOD Sharpe with T = the number of return OBSERVATIONS, so z = (SR - SR0)*sqrt(T-1)/sqrt(1 - skew*SR + ((kurt-1)/4)*SR^2) multiplied an annualised figure by a per-session sqrt(T-1).",
+  "site_as_the_brief_named_it": "src/mql5bots/shape/cross_sectional.py lines 916-925",
+  "site_as_it_actually_was": {
+   "direct_import": "src/mql5bots/shape/cross_sectional.py:718 -- inside deflated_sharpe_for(), `from signalterm.backtest.metrics.deflated import deflated_sharpe_probability as _dsr`",
+   "gate_call": "src/mql5bots/shape/cross_sectional.py:913-928 -- run_s2() calls that helper with the annualised Sharpe and variance",
+   "why_the_distinction_matters": "the IMPORT and the CALL are two sites. Removing the call alone would leave a helper through which the same bypass returns; removing the import alone would leave the gate reading a passthrough default. Both were changed."
+  },
+  "correction_to_the_brief": "the brief places the direct import at lines 916-925. It was at line 718, in the shared helper deflated_sharpe_for(); 916-925 was the gate's CALL to it. The defect is unchanged; only its address was one function off.",
+  "the_inputs_it_fed": {
+   "sharpe": 0.19312265646915852,
+   "sharpe_basis": "ANNUALISED",
+   "trial_sharpe_variance": 0.0037977227980718047,
+   "trial_variance_basis": "ANNUALISED",
+   "sample_length": 9569.0,
+   "sample_length_definition_as_used": "sessions (the book's n_observations)",
+   "n_trials": 25,
+   "skew": 12.15664658312109,
+   "raw_kurtosis": 607.4504118791879
+  },
+  "z_inflation_verified": {
+   "z_under_the_bypass": 3.3015569354309657,
+   "z_under_the_contract": 0.4615388367204311,
+   "ratio": 7.153367545168956,
+   "brief_said": 7.1534,
+   "agrees_with_the_brief": true,
+   "why_the_ratio_is_not_sqrt_252": "the moment term 1 - skew*SR + ((kurt-1)/4)*SR^2 is a function of the Sharpe itself, so the two bases do not share a denominator. Measured denominators differ, and the ratio 7.1534 is therefore neither sqrt(252) = 15.8745 nor a constant across books.",
+   "label": "FETCHED (computed here from the same six inputs, from the formula in signalterm's docstring)"
+  }
+ },
+ "the_pinning_test": {
+  "file": "tests/test_gate_uses_the_deflator.py",
+  "tests": 5,
+  "what_each_pins": {
+   "test_the_gate_phi_is_the_deflators_phi_for_the_books_own_series": "the record's deflated_sharpe_phi_z EQUALS deflator.deflated_sharpe_from_series on the book's own net return series (the shape where the per-period Sharpe and T come from one array)",
+   "test_the_two_honest_bases_agree_exactly": "the gate's Phi also equals the deflator's declared-annualised adapter on the same summary, so the two honest bases reach one reading",
+   "test_the_gate_phi_is_not_the_raw_annualised_passthrough": "the gate's Phi is NOT the raw pairing (asserted as an inequality), AND the raw pairing clears 0.97 while the contracted reading does not -- so a regression that restores the passthrough fails here rather than certifying a pass",
+   "test_the_bar_is_in_the_basis_the_sharpe_is_quoted_in": "the record carries a per-session bar, bar_annualised / sqrt(252) == bar_per_session exactly, and 'the Sharpe clears the bar' agrees with 'Phi clears 0.97'",
+   "test_the_module_holds_no_direct_signalterm_deflated_import": "no import statement of signalterm's deflated module remains in cross_sectional.py (the provenance STRING in the record's sources dict is a label, not an import, and is not matched)"
+  },
+  "red_evidence_before_the_fix": {
+   "run": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_gate_uses_the_deflator.py -ra",
+   "result": "5 failed in 47.40s",
+   "failures_that_matter": {
+    "test_the_gate_phi_is_the_deflators_phi_for_the_books_own_series": "AssertionError: gate reads: 0.9995192509072118 / deflator reads: 0.6777939676688332",
+    "test_the_two_honest_bases_agree_exactly": "AssertionError: gate reads: 0.9995192509072118 / declared reads: 0.6777939676688332",
+    "test_the_gate_phi_is_not_the_raw_annualised_passthrough": "AssertionError: the gate's Phi IS the raw annualised passthrough (0.9995192509072118)"
+   },
+   "kind_of_failure": "ASSERTION failures with both values printed -- not collection or import errors. Every symbol the test calls (run_s2, run_book, deflator.deflated_sharpe_from_series) existed before the fix.",
+   "label": "FETCHED (the pytest output of this unit's own run against the unmodified module)"
+  },
+  "green_after_the_fix": {
+   "run": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_gate_uses_the_deflator.py tests/test_cross_sectional.py -ra",
+   "result": "65 passed in 95.08s",
+   "label": "FETCHED"
+  },
+  "why_the_assertions_are_not_frozen_numbers": "the honest readings are computed live from the book this run measures. The only literals in the test are the 1e-12/1e-9 tolerances and the gate's 0.97 threshold, which is the gate's own constant."
+ },
+ "the_fix": {
+  "file": "src/mql5bots/shape/cross_sectional.py",
+  "routed_call_site": {
+   "lines": "951-956 (inside run_s2)",
+   "was": "phi_z = deflated_sharpe_for(raw_sharpe, registry=reg, trial_sharpe_variance=trial_variance, sample_length=<sessions>, skew=..., kurtosis=...)",
+   "now": "phi_z = df.deflated_sharpe_from_series(primary['net_series'], registry=reg, trial_sharpe_variance=trial_variance / TRADING_DAYS, skew=primary['skew'], kurtosis=primary['raw_kurtosis'])",
+   "why_this_shape": "the shape fits: the gate holds the primary book's return series, so the per-period Sharpe and T are derived from ONE array and cannot disagree. The trial variance is rescaled to the period by the same factor the deflator applies to a variance (its normalise_sharpe_inputs does exactly variance / periods_per_year)."
+  },
+  "shared_helper": {
+   "function": "deflated_sharpe_for",
+   "lines": "713-737",
+   "change": "the direct signalterm import is gone; the body is a call to mql5bots.loop.deflator.deflated_sharpe_probability with units / periods_per_year passed through. The default remains the statistic's documented PER-PERIOD basis, which is a passthrough for an existing compliant caller (controls.py:424 feeds per-session inputs and is unaffected: 214 sibling tests pass unchanged).",
+   "removed": "the module's private _resolve_n_trials: the deflator owns that rule, and a second copy is a second thing to drift."
+  },
+  "bar": {
+   "function": "deflation_bar_for",
+   "change": "gained units / periods_per_year and is now called from the gate with units=SHARPE_UNITS_ANNUALISED, periods_per_year=252 so the bar sits in the same basis as the Sharpe it is compared against; the per-session bar is computed and recorded beside it",
+   "before_the_fix": 0.15501132292528974,
+   "after_the_fix_annualised": 0.39462784746761304,
+   "after_the_fix_per_session": 0.024859217733810342,
+   "note": "the BEFORE bar is in neither coherent basis: an annualised variance inverted against the per-period moment term. It is a third number, and 0.1550 is not the per-session bar times sqrt(252) by any conversion."
+  },
+  "record_fields_added": [
+   "candidate.deflated_sharpe_inputs (source, sharpe_basis, the statistic's contract in words, sharpe_per_period, sharpe_annualised_reported, annualisation_factor, sample_length + its definition, trial variance in BOTH bases, skew, raw kurtosis, and a 'supersedes' note naming the pairing that was used before)",
+   "candidate.deflated_sharpe_bar_basis",
+   "candidate.deflated_sharpe_bar_per_period"
+  ],
+  "docstring": "the module's WHAT IS WIRED section now states the statistic's units contract and that no deflated-Sharpe read bypasses the deflator"
+ },
+ "the_re_measurement": {
+  "book": "S2 cross-sectional relative value, primary variant lk252/ns10/rb21, 48-symbol DCC long-history corpus, 9569 measured sessions, measured cost 22.185 bps per position change, n_trials 25 (registry-derived)",
+  "method": "BOTH readings are measured on the SAME book by THIS unit: the before value by running the unmodified module (the RED test), the after value by running the fixed module. Neither is inferred from the other.",
+  "the_phi": {
+   "before": 0.9995192509072118,
+   "after": 0.6777939676688332,
+   "delta": -0.3217252832383787,
+   "threshold": 0.97,
+   "before_label": "FETCHED -- the gate path before this fix, executed by this unit",
+   "after_label": "FETCHED -- the gate path after this fix, executed by this unit"
+  },
+  "the_gate": {
+   "before": {
+    "gate_passed": true,
+    "checks": {"positive_net_at_measured_cost": true, "positive_information_ratio": true, "deflated_sharpe_ge_0.97": true, "pbo_below_0.5": true},
+    "not_measured": [],
+    "label": "FETCHED -- the four conditions are the record's own, re-applied by the unchanged gate with the pre-fix Phi in the deflated-Sharpe slot"
+   },
+   "after": {
+    "gate_passed": false,
+    "checks": {"positive_net_at_measured_cost": true, "positive_information_ratio": true, "deflated_sharpe_ge_0.97": false, "pbo_below_0.5": true},
+    "not_measured": [],
+    "failed_conditions": ["deflated_sharpe_ge_0.97"],
+    "verdict_status": "retired",
+    "label": "FETCHED -- this unit's post-fix run of run_s2()"
+   },
+   "what_changed": "exactly ONE condition. The other three were and remain true on this book. The unfixed gate would have recorded a PASS on this book; the fixed one records a fail on deflation and nothing else."
+  },
+  "the_readings_that_are_NOT_this_pair": {
+   "out/wave_shape/S2.json": {
+    "phi_z": 1.4287991156934089e-33,
+    "annualized_sharpe": 0.0814780942001064,
+    "why_it_differs": "the delivered record was produced by an EARLIER version of the book (annualised Sharpe 0.0815, trial variance 0.01056, bar 0.2598); the book this run measures has annualised Sharpe 0.19312265646915852 and trial variance 0.0037977227980718047. It is a THIRD reading from a different book version, not a before/after of this fix, and it is not comparable to either.",
+    "left_untouched": "out/ records are immutable against this unit: S2.json was READ for context and never written. Its own owner must supersede it; the corrected reading of the CURRENT book lives in this file."
+   }
+  },
+  "no_candidate_is_claimed_to_pass": "the fixed gate returns gate_passed = false on this book. The programme still has 0 recorded gate passes. This fix removed a false pass; it did not create one."
+ },
+ "remaining_bypasses": {
+  "method": "grep -rn 'deflated_sharpe' src/mql5bots/ plus a scan for import statements of signalterm.backtest.metrics.deflated",
+  "direct_import_bypasses_remaining": [
+   {
+    "file": "src/mql5bots/alpha/yield_curve_regime.py",
+    "line": 343,
+    "shape": "deflated_sharpe_probability(sharpe, n_trials, trial_sharpe_variance, sample_length, skew, kurtosis) -- a wrapper that imports signalterm's statistic directly and takes NO basis parameter at all, so the basis cannot even be declared",
+    "live_callers": ["out/wave_alpha/measure_a1.py:206 -- feeds primary['net_annualized_sharpe'], an ANNUALISED trial variance and float(primary['n_observations']) as T"],
+    "in_my_ownership": false,
+    "status": "NOT FIXED -- alpha/ is outside U3's ownership. Fixing it means giving the wrapper a declared basis (or deleting it in favour of the deflator) and re-pointing tests/test_yield_curve_regime.py:265, which asserts the wrapper is a pure passthrough to signalterm."
+   }
+  ],
+  "bypasses_removed": [
+   {
+    "file": "src/mql5bots/shape/cross_sectional.py",
+    "line": 718,
+    "status": "REMOVED by this unit; the module now holds no import statement of signalterm.backtest.metrics.deflated, and a test asserts that"
+   }
+  ],
+  "legitimate_wiring": [
+   {
+    "file": "src/mql5bots/loop/deflator.py",
+    "line": "114, 121",
+    "why_not_a_bypass": "this IS the adapter. signalterm's statistic is wired there, not rebuilt, and every declared-basis call goes through it."
+   }
+  ],
+  "under_declared_calls_through_the_shared_helper": {
+   "shape": "xs.deflated_sharpe_for(<ANNUALISED sharpe>, trial_sharpe_variance=<ANNUALISED variance>, sample_length=<sessions>) with no units declaration, so the helper's per-period default forwards the inputs unchanged -- the same defect expressed at the CALL SITE rather than through an import",
+   "sites": [
+    {"file": "src/mql5bots/shape/controls.py", "line": 468, "caller": "measure_through_the_gate", "note": "THIS is the call that produced C2's 0.9995192509072118. It is also why the recorded C2 pass is still an artefact of its own call site after this fix."},
+    {"file": "src/mql5bots/shape/controls.py", "line": 722, "caller": "n_trials sensitivity (phi_z_including_the_wave_candidate)"},
+    {"file": "src/mql5bots/shape/no_trade_band.py", "line": 1092, "caller": "run_ntb"},
+    {"file": "src/mql5bots/shape/spliced_book.py", "line": 635, "caller": "run_spliced_book"},
+    {"file": "src/mql5bots/shape/vol_scaled.py", "line": 818, "caller": "run_vol_scaled"}
+   ],
+   "in_my_ownership": false,
+   "status": "NOT FIXED -- all four modules are outside U3's ownership. A prerequisite for controls.py: tests/test_controls.py:429 asserts that the two unit conventions give DIFFERENT readings ('or the sensitivity is vacuous'); declaring the basis there makes them agree, so that test must be re-pointed at the corrected construct in the same change, not deleted or relaxed."
+  },
+  "under_declared_calls_into_the_deflator": {
+   "shape": "df.deflated_sharpe_probability(<ANNUALISED sharpe>, ..., sample_length=<sessions>) with no units= -- the adapter's per-period default forwards it. Not an import bypass; an undeclared basis at the caller, which the deflator cannot refuse because the default IS a declaration.",
+   "sites": [
+    {"file": "src/mql5bots/loop/derivations.py", "line": 800, "caller": "the loop's own two-asset reading"},
+    {"file": "src/mql5bots/shape/spread_prereg.py", "line": 565, "caller": "run_spread_prereg"},
+    {"file": "src/mql5bots/shape/carry.py", "line": 914, "caller": "run_carry"}
+   ],
+   "in_my_ownership": false,
+   "status": "NOT FIXED. loop/ is U1's file and shape/carry.py, shape/spread_prereg.py are their own units'. Each fix is one keyword pair (units=SHARPE_UNITS_ANNUALISED, periods_per_year=<the factor that caller annualised by>) plus re-reading whatever its tests froze.",
+   "label": "INFERRED from reading each call site's Sharpe and variance arguments (all three compute the Sharpe annually and count sessions as T); the call sites themselves were not executed under a probe"
+  },
+  "no_bypass_remains_in_this_units_file": "cross_sectional.py contains no direct import of the statistic and no call that forwards an annualised Sharpe under the per-period default."
+ },
+ "labels": {
+  "FETCHED": [
+   "the before/after Phi and the before/after gate on this book, both executed by this unit",
+   "the RED pytest output and the green pytest output",
+   "the z values and their ratio, computed from the six recorded inputs",
+   "the canonical gate's counts",
+   "every line number and code snippet quoted, read from the file at the stated revision",
+   "the bar values in both bases"
+  ],
+  "INFERRED": [
+   "that controls.py:468 is the site that produced C2's 0.9995192509072118 -- read from the call and corroborated by C2's own recorded inputs matching this book's to the digit, not by instrumenting that call",
+   "the basis each under-declared sibling call site feeds (read from the argument expressions, not executed)"
+  ],
+  "UNVERIFIED": [
+   "the effect on C2, S1, S3, V1, V2 and the carry/spread readings once their call sites are declared -- those modules were not changed, so their recorded numbers stand as recorded"
+  ]
+ },
+ "not_measured": [
+  "the corrected Phi for any book other than this one",
+  "any out-of-sample or held-out reading under the corrected basis",
+  "the effect of the corrected bar on any other module's recorded gate"
+ ],
+ "none_is_not_measured": "every None in this change is a real absence. deflated_sharpe_from_series returns None for a missing/short/zero-variance series, the deflator returns None for a missing nuisance input, and neither was replaced by 0.0 anywhere in this unit's diff.",
+ "canonical_gate": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "result": "3152 passed, 11 skipped, 1 xfailed, 0 failed in 385.23s",
+  "exit_code": 0,
+  "delta_from_the_baseline": "+5 passed (this unit's pinning tests), 0 failed, skips and xfail unchanged",
+  "label": "FETCHED"
+ },
+ "reproduce": [
+  "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_gate_uses_the_deflator.py -ra",
+  "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -c \"from mql5bots.shape import cross_sectional as xs; r=xs.run_s2(); print(r['candidate']['deflated_sharpe_phi_z'], r['candidate']['deflated_sharpe_bar'], r['gate_evidence']['checks'])\"",
+  "env -u PYTHONPATH /usr/bin/python3 -m pytest"
+ ],
+ "iron_rules_upheld": {
+  "the_gate_itself_is_unchanged": true,
+  "no_candidate_is_promoted": true,
+  "a_false_pass_was_removed_and_none_created": true,
+  "the_14_bots_stay_withheld": true,
+  "none_is_not_measured_never_zero": true,
+  "delivered_records_under_out_were_read_not_written": true,
+  "both_the_old_and_the_new_Phi_are_reported": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true
+ },
+ "no_performance_claim": "this record makes no performance claim, no superlative and no promise of a positive result. It records a units defect, the measurement that exposed it, the routing that removes it, the fact that the corrected reading is BELOW the gate's threshold, and the bypasses that remain outside this unit's ownership.",
+ "withheld": {"bots_withheld": true, "count_withheld": 14, "no_candidate_promoted": true}
+}

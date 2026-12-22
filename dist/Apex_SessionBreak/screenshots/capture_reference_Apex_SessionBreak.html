@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reference: Apex_SessionBreak compliant screenshot — MT5 chart capture</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; font-size: 13px; color: #1a1a2e; margin: 0; background: #ffffff; }
+  .chart { width: 1280px; height: 720px; background: #e8eaed; border: 1px solid #b0b3b8; position: relative; overflow: hidden; }
+  .chart .candles { position: absolute; left: 60px; right: 220px; top: 30px; bottom: 40px; }
+  .candle { position: absolute; width: 6px; border: 1px solid #333; }
+  .candle.up { background: #ffffff; border-color: #008000; }
+  .candle.down { background: #000000; border-color: #ff0000; }
+  .ea-tag { position: absolute; top: 30px; right: 20px; background: #1a1a2e; color: #ffffff; padding: 4px 8px; font-family: "Courier New", monospace; font-size: 11px; border: 1px solid #000; }
+  .panel-info { position: absolute; right: 20px; top: 80px; width: 260px; background: #ffffff; border: 2px solid #1a1a2e; font-family: "Courier New", monospace; font-size: 10px; }
+  .panel-info .title { background: #1a1a2e; color: #ffffff; padding: 4px 6px; font-weight: bold; font-size: 10px; text-transform: uppercase; }
+  .panel-info .rows { padding: 4px 6px; }
+  .panel-info .row { padding: 2px 4px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; font-size: 10px; }
+  .panel-info .row:last-child { border-bottom: none; }
+  .panel-info .label { flex: 1; }
+  .panel-info .value { text-align: right; width: 90px; font-weight: bold; color: #666; font-style: italic; }
+  .watermark { position: absolute; top: 20px; left: 60px; font-size: 48px; color: rgba(26,26,46,0.08); font-weight: bold; transform: rotate(-15deg); pointer-events: none; white-space: nowrap; }
+  .footer { margin-top: 12px; font-size: 11px; color: #666; max-width: 1280px; }
+  .forbidden { color: #ff0000; font-weight: bold; font-size: 12px; margin-top: 8px; }
+  .warning { background: #fff3cd; border: 1px solid #ffeeba; padding: 8px; margin-top: 12px; font-size: 11px; color: #856404; }
+</style>
+</head>
+<body>
+<h2>Reference mockup — Apex_SessionBreak screenshot capture target</h2>
+<p><strong>NOT a compliant screenshot.</strong> Reference for the human capture on a real MT5 desktop.</p>
+
+<div class="chart">
+  <div class="watermark">REFERENCE ONLY</div>
+  <div class="candles">
+    <div class="candle down" style="left:10px;top:290px;height:60px;"></div>
+    <div class="candle up" style="left:20px;top:340px;height:10px;"></div>
+    <div class="candle down" style="left:30px;top:270px;height:80px;"></div>
+    <div class="candle up" style="left:40px;top:360px;height:0px;"></div>
+    <div class="candle down" style="left:50px;top:250px;height:100px;"></div>
+  </div>
+  <div class="ea-tag">Apex_SessionBreak (preset loaded)</div>
+  <div class="panel-info">
+    <div class="title">Mandatory preset values</div>
+    <div class="rows">
+      <div class="row"><span class="label">InpOpenHour</span><span class="value">6</span></div>
+      <div class="row"><span class="label">InpSessionHours</span><span class="value">16</span></div>
+      <div class="row"><span class="label">InpRangeBars</span><span class="value">3</span></div>
+      <div class="row"><span class="label">InpAtrMult</span><span class="value">15.0</span></div>
+      <div class="row"><span class="label">InpHoldBars</span><span class="value">480</span></div>
+      <div class="row"><span class="label">InpMirroredTarget</span><span class="value">false</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>What the real capture must show:</strong>
+  <ul>
+    <li>Live MT5 chart, 1280×720 PNG, under 2 MB, English text.</li>
+    <li>Apex_SessionBreak EA attached to the chart (EA name visible in top-right corner).</li>
+    <li>The mandatory preset loaded before attaching (Inputs tab → Load → Apex_SessionBreak_WAVE_PARAMS.set → confirm six frozen inputs → then attach).</li>
+    <li><strong>FORBIDDEN:</strong> no order ticket, no position-opening control, no profit figure, no backtest result, no "+" currency figure (§IV.3). Do not show open positions with profit.</li>
+  </ul>
+</div>
+
+<div class="warning">
+  <strong>IMPORTANT:</strong> The preset is MANDATORY. Without it, the EA runs its compiled defaults — the measured loser: 5,940 trades, 0.385 net bps, t 1.77. With the preset: 561 trades, 27.666 gross bps, t 3.71. The capture should show the EA attached after the preset is loaded.
+</div>
+
+<div class="forbidden">
+  DO NOT UPLOAD: demo renders with positive currency figures — §IV.3 exposure.
+</div>
+</body>
+</html>

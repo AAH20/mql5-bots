@@ -1,0 +1,990 @@
+{
+  "answer": {
+    "evidence": {
+      "both_windows_beat_buy_and_hold": {
+        "dev_gap_pp": 4.21,
+        "test_gap_pp": 9.24
+      },
+      "boundary_cuts_the_winning_run": "DEV takes the first winning year (2022, +190.52) and TEST the last two (2023 +539.63, 2024 +59.89); DEV also carries the whole losing run",
+      "dev_mean_sigmas_from_zero": -0.355,
+      "difference_not_significant": "permutation p = 0.110; per-trade means DEV t=-0.35, TEST t=1.35",
+      "gate_forces_the_disagreement": "3 of 15 boundaries pass TEST; ALL 3 fail DEV",
+      "negative_years": [
+        2019,
+        2020,
+        2021
+      ],
+      "one_year_is_dev_shortfall": "DEV net -232.73; DEV minus 2020 = 66.07",
+      "one_year_is_test_pass": "2023 is 90.0% of TEST's net",
+      "positive_years": [
+        2022,
+        2023,
+        2024
+      ],
+      "regime_does_not_separate": "no regime field separates the two groups with the right sign. The winning years are the HIGHER-volatility (sd_ret_bp 10.40 vs 8.03) and MORE trending by vr24 (0.917 vs 0.901) -- the wrong direction for a fade. The one field leaning the right way is the 48h reversion-favourable move (winning +2.91 vs losing -1.42 pips), but that gap is well inside the between-year spread of the same field (sd ~7.9 pips), so it is not a separation. The yearly P&L sign is not predicted by the regime -- consistent with a zero-edge book.",
+      "spread_is_not_the_driver": "the recorded spread is roughly flat (a fraction of a pip) and does NOT track the implied spread: 2019 has the HIGHEST recorded spread and the LOWEST implied spread, 2020 a lower recorded spread and the HIGHEST implied spread. The variation in the implied spread is therefore the SIGNAL's realised deviation from a fair bet, not a cost change -- the spread/volatility ratio is not the driver of the window disagreement.",
+      "test_mean_sigmas_from_zero": 1.348,
+      "window_underpowered": "the TEST window is ~3.3x too small to resolve the observed gap at 2 sigma; the two windows straddle break-even and neither can be resolved",
+      "yearly_signs": {
+        "2019": "-",
+        "2020": "-",
+        "2021": "-",
+        "2022": "+",
+        "2023": "+",
+        "2024": "+"
+      }
+    },
+    "is_a_coin_flip_near_break_even": true,
+    "is_a_fixable_structural_defect": false,
+    "is_a_persistent_regime_difference": false,
+    "is_a_window_artefact": true,
+    "not_tuned_away": "NO parameter and NO rule was changed: this unit modifies no .mq5 and tunes nothing. The G1 and K3 fixes are preserved verbatim.",
+    "one_sentence": "The book's three positive years are exactly the LAST THREE (2022-2024). The DEV/TEST boundary (2022/2023) cuts that winning run 1/3 vs 2/3 -- DEV takes 2022, TEST takes 2023-2024 -- and DEV ALSO carries the whole three-year losing run (2019-2021), so DEV is 1/4 while TEST is 2/2. Because only 3 of 6 years are positive and TEST requires 2/2, EVERY placement of the boundary that passes TEST leaves DEV at 1/4: the disagreement is forced by the gate's year-count clause, not by any difference between the windows. The window difference is not statistically significant (permutation p = 0.11) and neither window is large enough to resolve the bot's ~zero edge.",
+    "verdict": "window-artefact over a coin-flip book"
+  },
+  "bot_id": "Apex_FadeExtreme",
+  "compile": "NOT APPLICABLE to an EA edit -- this unit modifies no .mq5. The owned EA is unchanged, the frozen G1 and K3 fixes are still present (see frozen_fixes), and the file still compiles (mql5_compile_result).",
+  "controls_same_question_earlier_waves": {
+    "original_unmodified": {
+      "dev_fails_and_test_passes": false,
+      "dev_gate": {
+        "of": 4,
+        "passed": false,
+        "positive": 0,
+        "required": 3
+      },
+      "positive_years": [
+        2024
+      ],
+      "signs": {
+        "2019": "-",
+        "2020": "-",
+        "2021": "-",
+        "2022": "-",
+        "2023": "-",
+        "2024": "+"
+      },
+      "test_gate": {
+        "of": 2,
+        "passed": false,
+        "positive": 1,
+        "required": 2
+      },
+      "yearly_net": {
+        "2019": -297.59,
+        "2020": -673.71,
+        "2021": -171.47,
+        "2022": -332.49,
+        "2023": -93.83,
+        "2024": 284.99
+      }
+    },
+    "pre_k3_g1_fixed": {
+      "dev_fails_and_test_passes": true,
+      "dev_gate": {
+        "of": 4,
+        "passed": false,
+        "positive": 1,
+        "required": 3
+      },
+      "positive_years": [
+        2021,
+        2023,
+        2024
+      ],
+      "signs": {
+        "2019": "-",
+        "2020": "-",
+        "2021": "+",
+        "2022": "-",
+        "2023": "+",
+        "2024": "+"
+      },
+      "test_gate": {
+        "of": 2,
+        "passed": true,
+        "positive": 2,
+        "required": 2
+      },
+      "yearly_net": {
+        "2019": -110.75,
+        "2020": -745.75,
+        "2021": 45.31,
+        "2022": -213.74,
+        "2023": 213.79,
+        "2024": 389.93
+      }
+    },
+    "reading": "the SAME DEV-fail/TEST-pass disagreement is already present in the pre-K3 (G1-fixed) book, so it is a property of the book and the boundary, not something the K3 fix created; the unmodified book failed BOTH gates. 1 of the 2 control books show the disagreement, and the K3 book makes 3 of 3 -- the K3 fix moved the years (it turned 2022 and 2023 positive) but did not change the fact that the boundary splits the winning years."
+  },
+  "disclosure": "No window in this programme is virgin. DEV (2019-2022) and TEST (2023-2024) have both been read by earlier waves, and TEST is only TWO years -- which is exactly the small-sample problem this unit measures. The protocol is a DISCIPLINE, not a claim of uncontaminated out-of-sample data. The book under analysis is the K3-fixed realised book (the G1 and K3 fixes are NOT reverted); no parameter is tuned and no .mq5 is modified.",
+  "frozen_fixes": {
+    "reading": "the G1 same-hour block and the K3 cross-hour stop-out block are both still declared, armed and enforced in the source -- F1 reverts neither",
+    "source_check": {
+      "arms_stopout_bar_on_stop_loss": true,
+      "declares_stopout_bar": true,
+      "g1_block_preserved": true,
+      "k3_fix_present": true,
+      "mq5": "/Users/ahmedhassan/knowledge/mql5-bots/mql5/Apex_FadeExtreme.mq5",
+      "refuses_entry_on_stopout_signal_bar": true
+    },
+    "verified_by": "mql5bots.respec.k3_fade_extreme.verify_source_fix()"
+  },
+  "measurement_basis": {
+    "book": "the K3-fixed REALISED book: deals the strategy closed (profit + commission + swap); tester-boundary 'end of test' deals are CARRIED and never counted",
+    "cost_bps": 0.0,
+    "cost_rationale": "the Strategy Tester modelled the broker's spread in every fill and the reports carry commission + swap, so the realised net IS the net of cost",
+    "grid": "/Users/ahmedhassan/.hermes/cache/scratch/k3_reports/Apex_FadeExtreme_*.htm",
+    "join": {
+      "declared_trades": 2679,
+      "exit_deals": 2679,
+      "matched": 2674,
+      "unmatched": 5
+    },
+    "windows": {
+      "dev": [
+        "2019-01-01",
+        "2022-12-31"
+      ],
+      "test": [
+        "2023-01-01",
+        "2024-12-31"
+      ]
+    }
+  },
+  "mql5_compile_result": "Result: 0 errors, 0 warnings, 1107 ms elapsed, cpu='X64 Regular'",
+  "owner_files": [
+    "mql5/Apex_FadeExtreme.mq5 (UNCHANGED)",
+    "src/mql5bots/respec/f1_fade_extreme.py",
+    "docs/FIX_FadeExtreme_windows.md",
+    "tests/test_f1_fade_extreme.py",
+    "out/wave_system/F1.json"
+  ],
+  "per_year_diagnostics": {
+    "2019": {
+      "avg_per_trade_usd": -0.2994,
+      "break_even_hit_rate": 0.37,
+      "geometric_fair_hit_rate": 0.3701,
+      "hit_rate": 0.3512,
+      "implied_spread_pips": 0.651,
+      "mean_atr_pips": 10.01,
+      "net_usd": -122.74,
+      "positive": false,
+      "trades": 410
+    },
+    "2020": {
+      "avg_per_trade_usd": -0.7603,
+      "break_even_hit_rate": 0.3798,
+      "geometric_fair_hit_rate": 0.3974,
+      "hit_rate": 0.3486,
+      "implied_spread_pips": 2.465,
+      "mean_atr_pips": 15.8,
+      "net_usd": -298.8,
+      "positive": false,
+      "trades": 393
+    },
+    "2021": {
+      "avg_per_trade_usd": -0.0033,
+      "break_even_hit_rate": 0.3979,
+      "geometric_fair_hit_rate": 0.4272,
+      "hit_rate": 0.3977,
+      "implied_spread_pips": 1.193,
+      "mean_atr_pips": 11.69,
+      "net_usd": -1.71,
+      "positive": false,
+      "trades": 518
+    },
+    "2022": {
+      "avg_per_trade_usd": 0.4811,
+      "break_even_hit_rate": 0.3619,
+      "geometric_fair_hit_rate": 0.3826,
+      "hit_rate": 0.3763,
+      "implied_spread_pips": 0.431,
+      "mean_atr_pips": 18.97,
+      "net_usd": 190.52,
+      "positive": true,
+      "trades": 396
+    },
+    "2023": {
+      "avg_per_trade_usd": 1.056,
+      "break_even_hit_rate": 0.3592,
+      "geometric_fair_hit_rate": 0.3887,
+      "hit_rate": 0.407,
+      "implied_spread_pips": -0.896,
+      "mean_atr_pips": 13.77,
+      "net_usd": 539.63,
+      "positive": true,
+      "trades": 511
+    },
+    "2024": {
+      "avg_per_trade_usd": 0.1343,
+      "break_even_hit_rate": 0.3556,
+      "geometric_fair_hit_rate": 0.4093,
+      "hit_rate": 0.3632,
+      "implied_spread_pips": 1.716,
+      "mean_atr_pips": 10.99,
+      "net_usd": 59.89,
+      "positive": true,
+      "trades": 446
+    }
+  },
+  "permutation_test": {
+    "draws": 20000,
+    "observed_net_test_minus_dev_usd": 832.25,
+    "p_value": 0.1104,
+    "reading": "p = 0.110: the window difference is NOT significant. Under exchangeability a gap at least this large arises about one time in 9",
+    "significant_at_5pct": false
+  },
+  "power_calculation": {
+    "dev_window_trades": 1717,
+    "per_trade_gap_usd": 0.762,
+    "pooled_sd_usd": 15.123,
+    "reading": "the TEST window is ~3.3x too small to resolve the observed gap at 2 sigma; the two windows straddle break-even and neither can be resolved",
+    "test_window_trades": 957,
+    "trades_per_window_for_2_sigma": 3151,
+    "underpowered_by": 3.29
+  },
+  "question": "why do the DEV (2019-2022) and TEST (2023-2024) windows DISAGREE on Apex_FadeExtreme -- it beats buy-and-hold on TEST but fails DEV?",
+  "regime_indicators": {
+    "per_year": {
+      "2019": {
+        "fade_move_pips": {
+          "h1": 0.47,
+          "h12": -0.14,
+          "h24": 3.25,
+          "h4": 0.76,
+          "h48": 3.36
+        },
+        "lag1_ac": -0.024,
+        "n_extreme_bars": 352,
+        "n_h1": 6195,
+        "sd_ret_bp": 6.75,
+        "vr2": 0.952,
+        "vr24": 0.873,
+        "vr4": 0.859
+      },
+      "2020": {
+        "fade_move_pips": {
+          "h1": 0.04,
+          "h12": 2.71,
+          "h24": -5.6,
+          "h4": 1.77,
+          "h48": -10.39
+        },
+        "lag1_ac": -0.0134,
+        "n_extreme_bars": 343,
+        "n_h1": 6226,
+        "sd_ret_bp": 10.2,
+        "vr2": 1.011,
+        "vr24": 0.851,
+        "vr4": 1.022
+      },
+      "2021": {
+        "fade_move_pips": {
+          "h1": 0.43,
+          "h12": 0.16,
+          "h24": 4.79,
+          "h4": 0.52,
+          "h48": 2.76
+        },
+        "lag1_ac": -0.0171,
+        "n_extreme_bars": 368,
+        "n_h1": 6232,
+        "sd_ret_bp": 7.14,
+        "vr2": 0.97,
+        "vr24": 0.979,
+        "vr4": 0.939
+      },
+      "2022": {
+        "fade_move_pips": {
+          "h1": -0.06,
+          "h12": 3.64,
+          "h24": 0.66,
+          "h4": 2.96,
+          "h48": -9.39
+        },
+        "lag1_ac": -0.0334,
+        "n_extreme_bars": 341,
+        "n_h1": 6228,
+        "sd_ret_bp": 13.6,
+        "vr2": 1.008,
+        "vr24": 0.838,
+        "vr4": 0.937
+      },
+      "2023": {
+        "fade_move_pips": {
+          "h1": -0.8,
+          "h12": -2.08,
+          "h24": -0.58,
+          "h4": -2.86,
+          "h48": 8.41
+        },
+        "lag1_ac": 0.005,
+        "n_extreme_bars": 387,
+        "n_h1": 6207,
+        "sd_ret_bp": 9.62,
+        "vr2": 0.999,
+        "vr24": 1.045,
+        "vr4": 1.031
+      },
+      "2024": {
+        "fade_move_pips": {
+          "h1": 0.87,
+          "h12": 3.41,
+          "h24": 4.04,
+          "h4": -0.25,
+          "h48": 9.7
+        },
+        "lag1_ac": -0.0474,
+        "n_extreme_bars": 354,
+        "n_h1": 6226,
+        "sd_ret_bp": 7.97,
+        "vr2": 0.981,
+        "vr24": 0.867,
+        "vr4": 0.902
+      }
+    },
+    "reading": "the regime measures do NOT separate the winning years from the losing years with the right sign: the bot's BEST year (2023) is the most TRENDING by vr24 (1.045, the only year >1) and the only year with a non-negative lag-1 autocorrelation (0.005), both of which a fade should DISfavour -- and the winning years are the higher-volatility years. A regime that does not separate the years is the signature of a zero-edge book."
+  },
+  "regime_vs_pnl": {
+    "losing_years": [
+      2019,
+      2020,
+      2021
+    ],
+    "means": {
+      "fade_h1": {
+        "losing_years_mean": 0.31,
+        "winning_years_mean": 0.0
+      },
+      "fade_h12": {
+        "losing_years_mean": 0.91,
+        "winning_years_mean": 1.66
+      },
+      "fade_h24": {
+        "losing_years_mean": 0.81,
+        "winning_years_mean": 1.37
+      },
+      "fade_h4": {
+        "losing_years_mean": 1.02,
+        "winning_years_mean": -0.05
+      },
+      "fade_h48": {
+        "losing_years_mean": -1.42,
+        "winning_years_mean": 2.91
+      },
+      "lag1_ac": {
+        "losing_years_mean": -0.0182,
+        "winning_years_mean": -0.0253
+      },
+      "sd_ret_bp": {
+        "losing_years_mean": 8.03,
+        "winning_years_mean": 10.3967
+      },
+      "vr2": {
+        "losing_years_mean": 0.9777,
+        "winning_years_mean": 0.996
+      },
+      "vr24": {
+        "losing_years_mean": 0.901,
+        "winning_years_mean": 0.9167
+      },
+      "vr4": {
+        "losing_years_mean": 0.94,
+        "winning_years_mean": 0.9567
+      }
+    },
+    "reading": "no regime field separates the two groups with the right sign. The winning years are the HIGHER-volatility (sd_ret_bp 10.40 vs 8.03) and MORE trending by vr24 (0.917 vs 0.901) -- the wrong direction for a fade. The one field leaning the right way is the 48h reversion-favourable move (winning +2.91 vs losing -1.42 pips), but that gap is well inside the between-year spread of the same field (sd ~7.9 pips), so it is not a separation. The yearly P&L sign is not predicted by the regime -- consistent with a zero-edge book.",
+    "winning_years": [
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "sign_structure": {
+    "boundary_2022_2023": {
+      "2022_net_usd": 190.52,
+      "2023_net_usd": 539.63,
+      "boundary_falls_inside_the_winning_run": true,
+      "sign_flips_at_the_boundary": false
+    },
+    "dev_positive_years": [
+      2022
+    ],
+    "dev_window_composition": "the WHOLE three-year losing run (2019-2021) plus the FIRST year of the winning run (2022) -> 1 of 4 positive",
+    "dev_window_years": [
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "mean_yearly_net_usd": 61.13,
+    "mean_yearly_sigmas_from_zero": 0.233,
+    "n_negative": 3,
+    "n_positive": 3,
+    "n_runs": 2,
+    "negative_years": [
+      2019,
+      2020,
+      2021
+    ],
+    "positive_years": [
+      2022,
+      2023,
+      2024
+    ],
+    "reading": "the yearly sign is a coin flip (mean yearly net a fraction of a sigma from zero). The positive years are exactly the LAST THREE (2022-2024). The DEV/TEST boundary cuts that winning run 1/3 vs 2/3: DEV takes 2022 and TEST takes 2023-2024, while DEV also carries the entire losing run. DEV is therefore 1/4 and TEST 2/2 -- the boundary splits the winning run, it does not separate two regimes.",
+    "runs": [
+      {
+        "length": 3,
+        "sign": "-"
+      },
+      {
+        "length": 3,
+        "sign": "+"
+      }
+    ],
+    "sd_yearly_net_usd": 262.36,
+    "signs": {
+      "2019": "-",
+      "2020": "-",
+      "2021": "-",
+      "2022": "+",
+      "2023": "+",
+      "2024": "+"
+    },
+    "test_positive_years": [
+      2023,
+      2024
+    ],
+    "test_window_composition": "the LAST two years of the winning run (2023-2024) -> 2 of 2 positive",
+    "test_window_years": [
+      2023,
+      2024
+    ],
+    "yearly_net": {
+      "2019": -122.74,
+      "2020": -298.8,
+      "2021": -1.71,
+      "2022": 190.52,
+      "2023": 539.63,
+      "2024": 59.89
+    },
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "split_enumeration": {
+    "forcing": "with only 3 of 6 years positive and TEST requiring 2/2, EVERY TEST-passing split leaves DEV with exactly 1 of 4 -- the disagreement is forced by the year counts, not by a difference between the windows",
+    "n_splits": 15,
+    "reading": "of the 15 possible boundaries, the 3 that pass TEST are exactly the 3 that fail DEV: the gate converts '3 positive years of 6' into a guaranteed disagreement",
+    "splits": [
+      {
+        "dev": [
+          2019,
+          2020,
+          2021,
+          2022
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 1,
+          "required": 3
+        },
+        "test": [
+          2023,
+          2024
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": true,
+          "positive": 2,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2019,
+          2020,
+          2021,
+          2023
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 1,
+          "required": 3
+        },
+        "test": [
+          2022,
+          2024
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": true,
+          "positive": 2,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2019,
+          2020,
+          2021,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 1,
+          "required": 3
+        },
+        "test": [
+          2022,
+          2023
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": true,
+          "positive": 2,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2019,
+          2020,
+          2022,
+          2023
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 2,
+          "required": 3
+        },
+        "test": [
+          2021,
+          2024
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 1,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2019,
+          2020,
+          2022,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 2,
+          "required": 3
+        },
+        "test": [
+          2021,
+          2023
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 1,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2019,
+          2020,
+          2023,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 2,
+          "required": 3
+        },
+        "test": [
+          2021,
+          2022
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 1,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2019,
+          2021,
+          2022,
+          2023
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 2,
+          "required": 3
+        },
+        "test": [
+          2020,
+          2024
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 1,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2019,
+          2021,
+          2022,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 2,
+          "required": 3
+        },
+        "test": [
+          2020,
+          2023
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 1,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2019,
+          2021,
+          2023,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 2,
+          "required": 3
+        },
+        "test": [
+          2020,
+          2022
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 1,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2019,
+          2022,
+          2023,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": true,
+          "positive": 3,
+          "required": 3
+        },
+        "test": [
+          2020,
+          2021
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 0,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 2,
+          "required": 3
+        },
+        "test": [
+          2019,
+          2024
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 1,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2020,
+          2021,
+          2022,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 2,
+          "required": 3
+        },
+        "test": [
+          2019,
+          2023
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 1,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2020,
+          2021,
+          2023,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": false,
+          "positive": 2,
+          "required": 3
+        },
+        "test": [
+          2019,
+          2022
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 1,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2020,
+          2022,
+          2023,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": true,
+          "positive": 3,
+          "required": 3
+        },
+        "test": [
+          2019,
+          2021
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 0,
+          "required": 2
+        }
+      },
+      {
+        "dev": [
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "dev_gate": {
+          "of": 4,
+          "passed": true,
+          "positive": 3,
+          "required": 3
+        },
+        "test": [
+          2019,
+          2020
+        ],
+        "test_gate": {
+          "of": 2,
+          "passed": false,
+          "positive": 0,
+          "required": 2
+        }
+      }
+    ],
+    "splits_with_dev_fail_and_test_pass": 3,
+    "splits_with_test_pass": 3
+  },
+  "spread_vs_volatility": {
+    "implied_spread_range_pips": 3.361,
+    "per_year": {
+      "2019": {
+        "implied_minus_recorded_pips": 0.052,
+        "implied_spread_pips": 0.651,
+        "mean_atr_pips": 10.01,
+        "recorded_mean_spread_pips": 0.599,
+        "recorded_mean_spread_points": 5.986
+      },
+      "2020": {
+        "implied_minus_recorded_pips": 2.167,
+        "implied_spread_pips": 2.465,
+        "mean_atr_pips": 15.8,
+        "recorded_mean_spread_pips": 0.298,
+        "recorded_mean_spread_points": 2.984
+      },
+      "2021": {
+        "implied_minus_recorded_pips": 1.033,
+        "implied_spread_pips": 1.193,
+        "mean_atr_pips": 11.69,
+        "recorded_mean_spread_pips": 0.16,
+        "recorded_mean_spread_points": 1.6
+      },
+      "2022": {
+        "implied_minus_recorded_pips": 0.214,
+        "implied_spread_pips": 0.431,
+        "mean_atr_pips": 18.97,
+        "recorded_mean_spread_pips": 0.217,
+        "recorded_mean_spread_points": 2.17
+      },
+      "2023": {
+        "implied_minus_recorded_pips": -1.108,
+        "implied_spread_pips": -0.896,
+        "mean_atr_pips": 13.77,
+        "recorded_mean_spread_pips": 0.212,
+        "recorded_mean_spread_points": 2.124
+      },
+      "2024": {
+        "implied_minus_recorded_pips": 1.377,
+        "implied_spread_pips": 1.716,
+        "mean_atr_pips": 10.99,
+        "recorded_mean_spread_pips": 0.339,
+        "recorded_mean_spread_points": 3.385
+      }
+    },
+    "reading": "the recorded spread is roughly flat (a fraction of a pip) and does NOT track the implied spread: 2019 has the HIGHEST recorded spread and the LOWEST implied spread, 2020 a lower recorded spread and the HIGHEST implied spread. The variation in the implied spread is therefore the SIGNAL's realised deviation from a fair bet, not a cost change -- the spread/volatility ratio is not the driver of the window disagreement.",
+    "recorded_spread_range_pips": 0.439
+  },
+  "test_suite": {
+    "log": "~/.hermes/cache/scratch/f1_fx_suite.txt",
+    "reading": "the full FX suite is GREEN with 0 failures after this unit's tests were added; this unit weakened no assertion and removed no test",
+    "result": "2140 passed, 6 skipped, 1 xfailed, 0 failed (/usr/bin/python3 -m pytest, full suite)"
+  },
+  "unchanged": true,
+  "unit": "F1",
+  "window_summary": {
+    "dev": {
+      "avg_per_trade_usd": -0.1355,
+      "best_year": 2022,
+      "best_year_share_of_window_net": -0.8186,
+      "break_even_hit_rate": 0.3768,
+      "buy_and_hold_return": -0.06533629230957416,
+      "gap_vs_buy_and_hold_pp": 4.21,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": false,
+        "net_ok": false,
+        "years_ok": false
+      },
+      "gate_passed": false,
+      "geometric_fair_hit_rate": 0.3965,
+      "hit_rate": 0.3704,
+      "implied_spread_pips": 1.167,
+      "payoff_ratio": 1.6542,
+      "per_year_net": {
+        "2019": -122.74,
+        "2020": -298.8,
+        "2021": -1.71,
+        "2022": 190.52
+      },
+      "positive_years": 1,
+      "realised_net_usd": -232.73,
+      "sd_per_trade_usd": 15.839,
+      "se_per_trade_usd": 0.3823,
+      "t_stat_vs_zero": -0.355,
+      "total_return": -0.023273,
+      "trades": 1717,
+      "window": [
+        "2019-01-01",
+        "2022-12-31"
+      ],
+      "years": 4,
+      "years_required": 3
+    },
+    "test": {
+      "avg_per_trade_usd": 0.6265,
+      "best_year": 2023,
+      "best_year_share_of_window_net": 0.9001,
+      "break_even_hit_rate": 0.3554,
+      "buy_and_hold_return": -0.03247730608505428,
+      "gap_vs_buy_and_hold_pp": 9.24,
+      "gate": {
+        "concentration_ok": true,
+        "gate_passed": true,
+        "net_ok": true,
+        "years_ok": true
+      },
+      "gate_passed": true,
+      "geometric_fair_hit_rate": 0.3983,
+      "hit_rate": 0.3866,
+      "implied_spread_pips": 0.497,
+      "payoff_ratio": 1.8138,
+      "per_year_net": {
+        "2023": 539.63,
+        "2024": 59.89
+      },
+      "positive_years": 2,
+      "realised_net_usd": 599.52,
+      "sd_per_trade_usd": 14.372,
+      "se_per_trade_usd": 0.4646,
+      "t_stat_vs_zero": 1.348,
+      "total_return": 0.059952,
+      "trades": 957,
+      "window": [
+        "2023-01-01",
+        "2024-12-31"
+      ],
+      "years": 2,
+      "years_required": 2
+    }
+  },
+  "year_bootstrap": {
+    "draws": 20000,
+    "p_dev_fails_and_test_passes": 0.1759,
+    "p_dev_gate_passes": 0.3137,
+    "p_test_gate_passes": 0.2552,
+    "reading": "resampling the SAME six yearly nets, P(TEST 2/2) = 0.255 and P(DEV fail & TEST pass) = 0.176 -- the disagreement is a common outcome of one coin-flip book"
+  }
+}

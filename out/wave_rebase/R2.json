@@ -1,0 +1,1591 @@
+{
+  "unit": "R2",
+  "wave": "WAVE_REBASE",
+  "deliverable": "every recorded candidate carrying a deflated-Sharpe reading, re-measured under the corrected gate, old value and rank beside new, each move explained by the term that drove it",
+  "tool": "tools/rebased_ranking.py",
+  "document": "docs/REBASED_RANKING.md",
+  "disk_free_kb": 2140068,
+  "the_instrument": {
+    "old_basis": "an ANNUALISED Sharpe and an annualised trial-Sharpe variance forwarded with T = the SESSION count. `signalterm`'s docstring takes a PER-PERIOD Sharpe with T = the observation count, and the statistic is not scale-invariant in the Sharpe",
+    "new_basis": "`units=SHARPE_UNITS_ANNUALISED, periods_per_year=252`. The deflator divides the Sharpe by sqrt(252) and the variance by 252 and leaves T as the observation count",
+    "periods_per_year_source": "out/wave_units/remeasure_units.py:31 -- BARS_PER_YEAR = 252.0, 'DERIVED from the corpus' own session count / window'. Cross-checked here: 9569 sessions over 1988-10-13..2026-10-12 (38.0 years) is 251.8 a year",
+    "the_statistic_is_wired_not_rebuilt": "every Phi and every bar in this record comes from mql5bots.loop.deflator, which calls signalterm's own functions",
+    "control_for_the_reproduction": "each reading's recorded value is recomputed FIRST under the pairing that produced it, and a reading that does not reproduce is reported as NOT REPRODUCED rather than re-based",
+    "label": "FETCHED (the statistic's docstring, quoted in src/mql5bots/loop/deflator.py:33-44)"
+  },
+  "validation": {
+    "readings_attempted": 11,
+    "readings_that_reproduce_their_recorded_value": 11,
+    "readings_that_do_not_reproduce": [],
+    "reproduction_tolerance": "|recorded - recomputed| <= max(1e-12, recorded * 1e-9)",
+    "bars_checked_against_the_record": [
+      {
+        "reading_id": "S2-corrected",
+        "recorded_bar": 0.15501132292528974,
+        "recomputed_bar": 0.15501132292528974,
+        "reproduces": true
+      },
+      {
+        "reading_id": "C1",
+        "recorded_bar": 0.14393141383168861,
+        "recomputed_bar": 0.14393141383168861,
+        "reproduces": true
+      },
+      {
+        "reading_id": "V2",
+        "recorded_bar": 0.2529381991635644,
+        "recomputed_bar": 0.2529381991635644,
+        "reproduces": true
+      },
+      {
+        "reading_id": "V1",
+        "recorded_bar": 0.38896221454321733,
+        "recomputed_bar": 0.38896221454321733,
+        "reproduces": true
+      },
+      {
+        "reading_id": "S2-as-recorded",
+        "recorded_bar": 0.2598219681525721,
+        "recomputed_bar": 0.2598219681525721,
+        "reproduces": true
+      },
+      {
+        "reading_id": "S1",
+        "recorded_bar": 0.21057757757074363,
+        "recomputed_bar": 0.21057757757074363,
+        "reproduces": true
+      },
+      {
+        "reading_id": "C1-at-n25",
+        "recorded_bar": 0.1429027642872433,
+        "recomputed_bar": 0.1429027642872433,
+        "reproduces": true
+      },
+      {
+        "reading_id": "S2-corrected-at-n26",
+        "recorded_bar": 0.15629230347227885,
+        "recomputed_bar": 0.15629230347227885,
+        "reproduces": true
+      }
+    ],
+    "invariants_held_across_every_reading": {
+      "sample_length_factor_is_exactly_1": true,
+      "excess_scaled_by_exactly_one_over_sqrt_252": true,
+      "why_the_invariants_matter": "both invariants are what make the movement one instrument change rather than two: T untouched, and the trial variance rescaled in step with the Sharpe so the excess over the bar scales by exactly 1/sqrt(252)"
+    },
+    "label": "MEASURED (recomputed here from each record's own stored inputs); the recorded values are FETCHED from the records named",
+    "why_this_matters": "a re-basing computed on inputs that are not the record's own is a measurement of nothing. The reproduction is what establishes that these ARE the inputs the record was made from. Six of the nine records also carry the bare bar, and recomputing it is a second, independent check on the same inputs"
+  },
+  "readings": [
+    {
+      "reading_id": "A1",
+      "book": "yield_curve_regime -- the yield-curve macro state as a CASH DIAL",
+      "ranked": true,
+      "second_reading_of": null,
+      "why_a_second_reading": null,
+      "record": "out/wave_alpha/A1.json",
+      "record_sha256_16": "d1856e426e5a8314",
+      "restated_in": [
+        "out/wave_loop/results/yield_curve_regime.json :: gate_evidence (same Phi, n_trials 7)",
+        "out/wave_loop/L1.json :: runner.results[6]",
+        "out/wave_loop/L3.json :: log_state.last_tick.candidates[6]",
+        "out/wave_loop/loop_log.json :: entries[7]",
+        "out/wave_evolve/M1.json :: ledger[6]",
+        "out/wave_demo_final/D2.json :: F1_alpha_decay"
+      ],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.569204873758982,
+        "trial_sharpe_variance": 0.009900264662162655,
+        "n_trials": 8.0,
+        "sample_length_T": 5438.0,
+        "skew": -0.2729400310846381,
+        "raw_kurtosis": 12.25936299080604
+      },
+      "phi_z": {
+        "recorded_as_delivered": 1.0,
+        "old_basis_reproduced_here": 1.0,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.9747988180747342
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.17229346254086703,
+        "new_basis": 0.5526913341759414,
+        "recorded_bar_as_delivered": null,
+        "bar_reproduces_the_record": null,
+        "sharpe_over_bar_old": 3.3036939728573267,
+        "sharpe_over_bar_new": 1.029878412346852
+      },
+      "z_and_its_three_factors": {
+        "z_old": 21.7456349430713,
+        "z_new": 1.9565332982204937,
+        "excess_old": 0.42403286560396225,
+        "excess_new": 0.026711559764432343,
+        "moment_denominator_old": 1.4378285152317445,
+        "moment_denominator_new": 1.0066805353654713,
+        "t_factor_old": 73.7360156233031,
+        "t_factor_new": 73.7360156233031,
+        "factor_sharpe_plus_variance_on_the_excess": 0.0629940788348712,
+        "factor_moment_denominator": 1.4282867947871334,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.08997361094962618,
+        "z_ratio_measured": 0.08997361094962619,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 0.0,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 1.0,
+        "old_phi_from_reconstructed_z": 1.0,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.9747988180747342,
+        "new_phi_from_reconstructed_z": 0.9747988180747342,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "positive_net_at_measured_cost": true,
+          "positive_information_ratio": false,
+          "deflated_sharpe_ge_0.97": true,
+          "pbo_below_0.5": true
+        },
+        "checks_under_the_corrected_gate": {
+          "positive_net_at_measured_cost": true,
+          "positive_information_ratio": false,
+          "deflated_sharpe_ge_0.97": true,
+          "pbo_below_0.5": true
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": true,
+        "deflated_condition_new": true,
+        "all_other_conditions_pass_old": false,
+        "all_other_conditions_pass_new": false,
+        "gate_passed_old": false,
+        "gate_passed_new": false,
+        "verdict_changes": false
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 21.7456 to 1.95653 (a factor of 0.08997). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.438 -> 1.007), a factor of 1.428, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 12.25936299080604
+      }
+    },
+    {
+      "reading_id": "E1-a",
+      "book": "yield_curve_two_asset -- the same state as an ASSET ROTATOR (equity vs 10Y)",
+      "ranked": true,
+      "second_reading_of": null,
+      "why_a_second_reading": null,
+      "record": "out/wave_evolve2/E1.json",
+      "record_sha256_16": "cfa9398c99a59d08",
+      "restated_in": [
+        "out/wave_evolve2/E3.json :: derivations[0]"
+      ],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.566298820254817,
+        "trial_sharpe_variance": 0.0013084557214205167,
+        "n_trials": 13.0,
+        "sample_length_T": 5438.0,
+        "skew": -0.2654116531606347,
+        "raw_kurtosis": 11.782897016034278
+      },
+      "phi_z": {
+        "recorded_as_delivered": 1.0,
+        "old_basis_reproduced_here": 1.0,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.9900771646554444
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.0876761194380625,
+        "new_basis": 0.46858343475473646,
+        "recorded_bar_as_delivered": null,
+        "bar_reproduces_the_record": null,
+        "sharpe_over_bar_old": 6.458985911835097,
+        "sharpe_over_bar_new": 1.2085335892234992
+      },
+      "z_and_its_three_factors": {
+        "z_old": 26.21702027670687,
+        "z_new": 2.329252923949449,
+        "excess_old": 0.5046848470814376,
+        "excess_new": 0.031792157043812996,
+        "moment_denominator_old": 1.419438569924149,
+        "moment_denominator_new": 1.0064286983941024,
+        "t_factor_old": 73.7360156233031,
+        "t_factor_new": 73.7360156233031,
+        "factor_sharpe_plus_variance_on_the_excess": 0.06299407883487121,
+        "factor_moment_denominator": 1.4103717155413606,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.08884506703528502,
+        "z_ratio_measured": 0.08884506703528504,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 1.3877787807814457e-17,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 1.0,
+        "old_phi_from_reconstructed_z": 1.0,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.9900771646554444,
+        "new_phi_from_reconstructed_z": 0.9900771646554444,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": true,
+          "pbo_below_0.5": false,
+          "positive_information_ratio": false,
+          "positive_net_at_measured_cost": true
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": true,
+          "pbo_below_0.5": false,
+          "positive_information_ratio": false,
+          "positive_net_at_measured_cost": true
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": true,
+        "deflated_condition_new": true,
+        "all_other_conditions_pass_old": false,
+        "all_other_conditions_pass_new": false,
+        "gate_passed_old": false,
+        "gate_passed_new": false,
+        "verdict_changes": false
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 26.217 to 2.32925 (a factor of 0.08885). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.419 -> 1.006), a factor of 1.41, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 11.782897016034278
+      }
+    },
+    {
+      "reading_id": "S2-corrected",
+      "book": "xs_lk252_ns10_rb21 -- 48-name cross-sectional book, corpus as it stands, TURNOVER READ CORRECTED (this is the programme's one recorded pass)",
+      "ranked": true,
+      "second_reading_of": null,
+      "why_a_second_reading": null,
+      "record": "out/wave_control/C2.json",
+      "record_sha256_16": "af637a3bdc5dda9d",
+      "restated_in": [
+        "out/wave_integrity/W2.json :: both_readings.corrected (same numbers, same book)",
+        "out/wave_control/C3.json :: verdict.the_one_gate_pass_in_the_wave",
+        "out/wave_units/U1.json row 2 (treated there as the same measurement as C2 row 1)"
+      ],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.19312265646915852,
+        "trial_sharpe_variance": 0.0037977227980718047,
+        "n_trials": 25.0,
+        "sample_length_T": 9569.0,
+        "skew": 12.15664658312109,
+        "raw_kurtosis": 607.4504118791879
+      },
+      "phi_z": {
+        "recorded_as_delivered": 0.9995192509072118,
+        "old_basis_reproduced_here": 0.9995192509072118,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.6777939676688332
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.15501132292528974,
+        "new_basis": 0.39462784746761304,
+        "recorded_bar_as_delivered": 0.15501132292528974,
+        "bar_reproduces_the_record": true,
+        "sharpe_over_bar_old": 1.2458616107820535,
+        "sharpe_over_bar_new": 0.48937919031425686
+      },
+      "z_and_its_three_factors": {
+        "z_old": 3.3015569354309657,
+        "z_new": 0.4615388367204311,
+        "excess_old": 0.07004696315542143,
+        "excess_new": 0.004412543919155935,
+        "moment_denominator_old": 2.0753010398439886,
+        "moment_denominator_new": 0.9351717375950148,
+        "t_factor_old": 97.81615408509987,
+        "t_factor_new": 97.81615408509987,
+        "factor_sharpe_plus_variance_on_the_excess": 0.0629940788348712,
+        "factor_moment_denominator": 2.219165695897792,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.1397942987950273,
+        "z_ratio_measured": 0.1397942987950273,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 0.0,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 0.9995192509072118,
+        "old_phi_from_reconstructed_z": 0.9995192509072117,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.6777939676688332,
+        "new_phi_from_reconstructed_z": 0.6777939676688332,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": true,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "secondary_benchmark_checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": true,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": false,
+          "positive_net_at_measured_cost": true
+        },
+        "deflated_condition_old": true,
+        "deflated_condition_new": false,
+        "all_other_conditions_pass_old": true,
+        "all_other_conditions_pass_new": true,
+        "gate_passed_old": true,
+        "gate_passed_new": false,
+        "verdict_changes": true
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 3.30156 to 0.461539 (a factor of 0.1398). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (2.075 -> 0.9352), a factor of 2.219, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 607.4504118791879
+      }
+    },
+    {
+      "reading_id": "C1",
+      "book": "xs_spliced_lk252_ns10_rb21 -- the same book on the W1 SPLICE-REPAIRED corpus",
+      "ranked": true,
+      "second_reading_of": null,
+      "why_a_second_reading": null,
+      "record": "out/wave_control/C1.json",
+      "record_sha256_16": "8ff769046faf4fe3",
+      "restated_in": [
+        "out/wave_control/C3.json :: what_the_candidate_reached (FETCHED from C1)"
+      ],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.12963059890332906,
+        "trial_sharpe_variance": 0.0037977227980718047,
+        "n_trials": 26.0,
+        "sample_length_T": 9569.0,
+        "skew": -0.21583050972972398,
+        "raw_kurtosis": 7.357648027361522
+      },
+      "phi_z": {
+        "recorded_as_delivered": 0.7008927151713181,
+        "old_basis_reproduced_here": 0.7008927151713181,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.5135852604197528
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.14393141383168861,
+        "new_basis": 0.430399948038049,
+        "recorded_bar_as_delivered": 0.14393141383168861,
+        "bar_reproduces_the_record": true,
+        "sharpe_over_bar_old": 0.9006414614596733,
+        "sharpe_over_bar_new": 0.3011863721039976
+      },
+      "z_and_its_three_factors": {
+        "z_old": 0.5269697869542311,
+        "z_new": 0.034059782022096356,
+        "excess_old": 0.0055326971895468535,
+        "excess_new": 0.00034852716292778536,
+        "moment_denominator_old": 1.0269794857250854,
+        "moment_denominator_new": 1.0009337889969456,
+        "t_factor_old": 97.81615408509987,
+        "t_factor_new": 97.81615408509987,
+        "factor_sharpe_plus_variance_on_the_excess": 0.06299407883487129,
+        "factor_moment_denominator": 1.0260213982327848,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.06463327284654093,
+        "z_ratio_measured": 0.06463327284654091,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 9.71445146547012e-17,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 0.7008927151713181,
+        "old_phi_from_reconstructed_z": 0.7008927151713181,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.5135852604197528,
+        "new_phi_from_reconstructed_z": 0.5135852604197528,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": false,
+        "deflated_condition_new": false,
+        "all_other_conditions_pass_old": true,
+        "all_other_conditions_pass_new": true,
+        "gate_passed_old": false,
+        "gate_passed_new": false,
+        "verdict_changes": false
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 0.52697 to 0.0340598 (a factor of 0.06463). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.027 -> 1.001), a factor of 1.026, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 7.357648027361522
+      }
+    },
+    {
+      "reading_id": "V2",
+      "book": "xs_lk252_ns10_rb21_band10pct_of_position -- the same book with a no-trade band",
+      "ranked": true,
+      "second_reading_of": null,
+      "why_a_second_reading": null,
+      "record": "out/wave_sharpe/V2.json",
+      "record_sha256_16": "99e480d415b8b131",
+      "restated_in": [],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.1509774300458018,
+        "trial_sharpe_variance": 0.0097475548308597,
+        "n_trials": 26.0,
+        "sample_length_T": 9568.0,
+        "skew": 12.434531270946383,
+        "raw_kurtosis": 630.4335587084385
+      },
+      "phi_z": {
+        "recorded_as_delivered": 0.002237308691775548,
+        "old_basis_reproduced_here": 0.002237308691775548,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.37774909754802805
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.2529381991635644,
+        "new_basis": 0.46674529781398866,
+        "recorded_bar_as_delivered": 0.2529381991635644,
+        "bar_reproduces_the_record": true,
+        "sharpe_over_bar_old": 0.5968945400301957,
+        "sharpe_over_bar_new": 0.3234685614464843
+      },
+      "z_and_its_three_factors": {
+        "z_old": -2.8426072457527423,
+        "z_new": -0.311397840882036,
+        "excess_old": -0.04783825819702295,
+        "excess_new": -0.003013527008186188,
+        "moment_denominator_old": 1.6460627489367874,
+        "moment_denominator_new": 0.9465583219829099,
+        "t_factor_old": 97.81104232140663,
+        "t_factor_new": 97.81104232140663,
+        "factor_sharpe_plus_variance_on_the_excess": 0.06299407883487122,
+        "factor_moment_denominator": 1.7389977043237141,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.10954655847982812,
+        "z_ratio_measured": 0.10954655847982814,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 2.7755575615628914e-17,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 0.002237308691775548,
+        "old_phi_from_reconstructed_z": 0.002237308691775519,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.37774909754802805,
+        "new_phi_from_reconstructed_z": 0.37774909754802805,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": false,
+        "deflated_condition_new": false,
+        "all_other_conditions_pass_old": true,
+        "all_other_conditions_pass_new": true,
+        "gate_passed_old": false,
+        "gate_passed_new": false,
+        "verdict_changes": false
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 2.84261 to 0.311398 (a factor of 0.1095). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.646 -> 0.9466), a factor of 1.739, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 630.4335587084385
+      }
+    },
+    {
+      "reading_id": "V1",
+      "book": "xs_vol_lk252_ns10_rb21 -- the same ranking, INVERSE-VOLATILITY weighted",
+      "ranked": true,
+      "second_reading_of": null,
+      "why_a_second_reading": null,
+      "record": "out/wave_sharpe/V1.json",
+      "record_sha256_16": "ddabe60f1d94372f",
+      "restated_in": [],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.08518713483169148,
+        "trial_sharpe_variance": 0.006255326206482035,
+        "n_trials": 26.0,
+        "sample_length_T": 9569.0,
+        "skew": 53.59276167113557,
+        "raw_kurtosis": 4298.682835347784
+      },
+      "phi_z": {
+        "recorded_as_delivered": 0.0002136361672228827,
+        "old_basis_reproduced_here": 0.0002136361672228827,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.29824907240375464
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.38896221454321733,
+        "new_basis": 0.33871715289780235,
+        "recorded_bar_as_delivered": 0.38896221454321733,
+        "bar_reproduces_the_record": true,
+        "sharpe_over_bar_old": 0.21901133746817042,
+        "sharpe_over_bar_new": 0.25149932355918836
+      },
+      "z_and_its_three_factors": {
+        "z_old": -3.522639363165225,
+        "z_new": -0.5294430444281549,
+        "excess_old": -0.07408059463066456,
+        "excess_new": -0.00466663881829822,
+        "moment_denominator_old": 2.057059526126981,
+        "moment_denominator_new": 0.8621751980955716,
+        "t_factor_old": 97.81615408509987,
+        "t_factor_new": 97.81615408509987,
+        "factor_sharpe_plus_variance_on_the_excess": 0.06299407883487121,
+        "factor_moment_denominator": 2.385895036960872,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.15029726005004113,
+        "z_ratio_measured": 0.1502972600500411,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 1.3877787807814457e-17,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 0.0002136361672228827,
+        "old_phi_from_reconstructed_z": 0.00021363616722291923,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.29824907240375464,
+        "new_phi_from_reconstructed_z": 0.29824907240375464,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": false,
+        "deflated_condition_new": false,
+        "all_other_conditions_pass_old": true,
+        "all_other_conditions_pass_new": true,
+        "gate_passed_old": false,
+        "gate_passed_new": false,
+        "verdict_changes": false
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 3.52264 to 0.529443 (a factor of 0.1503). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (2.057 -> 0.8622), a factor of 2.386, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 4298.682835347784
+      }
+    },
+    {
+      "reading_id": "S2-as-recorded",
+      "book": "xs_lk252_ns10_rb21 -- corpus as it stands, AS DELIVERED (defective turnover read; superseded by W2 before the units fix, not by this unit)",
+      "ranked": true,
+      "second_reading_of": null,
+      "why_a_second_reading": null,
+      "record": "out/wave_shape/S2.json",
+      "record_sha256_16": "a5135f2261593942",
+      "restated_in": [
+        "out/wave_shape/S2_SUPERSEDED.json :: the_superseded_record_verbatim",
+        "out/wave_integrity/W2.json :: both_readings.recorded_defective"
+      ],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.0814780942001064,
+        "trial_sharpe_variance": 0.010562869681059992,
+        "n_trials": 25.0,
+        "sample_length_T": 9569.0,
+        "skew": 12.13308180402353,
+        "raw_kurtosis": 605.6798654955682
+      },
+      "phi_z": {
+        "recorded_as_delivered": 1.4287991156934089e-33,
+        "old_basis_reproduced_here": 1.4287991156934089e-33,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.21594308124893566
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.2598219681525721,
+        "new_basis": 0.4735481063767563,
+        "recorded_bar_as_delivered": 0.2598219681525721,
+        "bar_reproduces_the_record": true,
+        "sharpe_over_bar_old": 0.31359201371402523,
+        "sharpe_over_bar_new": 0.17205874778703514
+      },
+      "z_and_its_three_factors": {
+        "z_old": -12.018013221334103,
+        "z_new": -0.7859681230930077,
+        "excess_old": -0.12378062799574086,
+        "excess_new": -0.007797446638193565,
+        "moment_denominator_old": 1.0074664387361816,
+        "moment_denominator_new": 0.97041625407196,
+        "t_factor_old": 97.81615408509987,
+        "t_factor_new": 97.81615408509987,
+        "factor_sharpe_plus_variance_on_the_excess": 0.06299407883487121,
+        "factor_moment_denominator": 1.038179682696735,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.06539917277655971,
+        "z_ratio_measured": 0.06539917277655968,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 1.3877787807814457e-17,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 1.4287991156934089e-33,
+        "old_phi_from_reconstructed_z": 0.0,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.21594308124893566,
+        "new_phi_from_reconstructed_z": 0.2159430812489357,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": false,
+        "deflated_condition_new": false,
+        "all_other_conditions_pass_old": true,
+        "all_other_conditions_pass_new": true,
+        "gate_passed_old": false,
+        "gate_passed_new": false,
+        "verdict_changes": false
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 12.018 to 0.785968 (a factor of 0.0654). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.007 -> 0.9704), a factor of 1.038, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 605.6798654955682
+      }
+    },
+    {
+      "reading_id": "S3",
+      "book": "the pre-registered spread -- spread_prereg, the one reading frozen before its run",
+      "ranked": true,
+      "second_reading_of": null,
+      "why_a_second_reading": null,
+      "record": "out/wave_shape/S3.json",
+      "record_sha256_16": "0cd6fefe5437c740",
+      "restated_in": [],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.27702550550310834,
+        "trial_sharpe_variance": 0.19333160949808958,
+        "n_trials": 14.0,
+        "sample_length_T": 5438.0,
+        "skew": -0.2644349297049212,
+        "raw_kurtosis": 10.044417230043505
+      },
+      "phi_z": {
+        "recorded_as_delivered": 1.4918427957514815e-227,
+        "old_basis_reproduced_here": 1.4918427957514815e-227,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.01197962010642319
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.8061647584541276,
+        "new_basis": 1.1757252352203411,
+        "recorded_bar_as_delivered": null,
+        "bar_reproduces_the_record": null,
+        "sharpe_over_bar_old": 0.343633857220852,
+        "sharpe_over_bar_new": 0.23562095734994695
+      },
+      "z_and_its_three_factors": {
+        "z_old": -32.18370525721955,
+        "z_new": -2.2577822205405833,
+        "excess_old": -0.4873614708189039,
+        "excess_new": -0.030700886913844812,
+        "moment_denominator_old": 1.1165927831891693,
+        "moment_denominator_new": 1.0026481104038936,
+        "t_factor_old": 73.7360156233031,
+        "t_factor_new": 73.7360156233031,
+        "factor_sharpe_plus_variance_on_the_excess": 0.0629940788348712,
+        "factor_moment_denominator": 1.11364373163719,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.0701529610247133,
+        "z_ratio_measured": 0.07015296102471329,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 0.0,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 1.4918427957514815e-227,
+        "old_phi_from_reconstructed_z": 0.0,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.01197962010642319,
+        "new_phi_from_reconstructed_z": 0.011979620106423172,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": false,
+        "deflated_condition_new": false,
+        "all_other_conditions_pass_old": true,
+        "all_other_conditions_pass_new": true,
+        "gate_passed_old": false,
+        "gate_passed_new": false,
+        "verdict_changes": false
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 32.1837 to 2.25778 (a factor of 0.07015). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.117 -> 1.003), a factor of 1.114, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 10.044417230043505
+      }
+    },
+    {
+      "reading_id": "S1",
+      "book": "carry -- the carry book",
+      "ranked": true,
+      "second_reading_of": null,
+      "why_a_second_reading": null,
+      "record": "out/wave_shape/S1.json",
+      "record_sha256_16": "485729c3f5f4001a",
+      "restated_in": [],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": -0.5394239075428682,
+        "trial_sharpe_variance": 0.014652650260372527,
+        "n_trials": 8.0,
+        "sample_length_T": 3299.0,
+        "skew": -0.12922790363429704,
+        "raw_kurtosis": 5.369981107265956
+      },
+      "phi_z": {
+        "recorded_as_delivered": 7.363842472190241e-297,
+        "old_basis_reproduced_here": 7.363842472190241e-297,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.004737565457530154
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.21057757757074363,
+        "new_basis": 0.6985305909904422,
+        "recorded_bar_as_delivered": 0.21057757757074363,
+        "bar_reproduces_the_record": true,
+        "sharpe_over_bar_old": -2.5616398182833517,
+        "sharpe_over_bar_new": -0.7722266061075755
+      },
+      "z_and_its_three_factors": {
+        "z_old": -36.80613673848457,
+        "z_new": -2.5944176495384994,
+        "excess_old": -0.7160348361168896,
+        "excess_new": -0.045105954914861426,
+        "moment_denominator_old": 1.117221390775475,
+        "moment_denominator_new": 0.9984338970902519,
+        "t_factor_old": 57.42821606144492,
+        "t_factor_new": 57.42821606144492,
+        "factor_sharpe_plus_variance_on_the_excess": 0.06299407883487121,
+        "factor_moment_denominator": 1.1189738189292322,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.07048872496378496,
+        "z_ratio_measured": 0.07048872496378494,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 1.3877787807814457e-17,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 7.363842472190241e-297,
+        "old_phi_from_reconstructed_z": 0.0,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.004737565457530154,
+        "new_phi_from_reconstructed_z": 0.004737565457530124,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": false,
+          "positive_information_ratio": false,
+          "positive_net_at_measured_cost": false
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": false,
+          "positive_information_ratio": false,
+          "positive_net_at_measured_cost": false
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": false,
+        "deflated_condition_new": false,
+        "all_other_conditions_pass_old": false,
+        "all_other_conditions_pass_new": false,
+        "gate_passed_old": false,
+        "gate_passed_new": false,
+        "verdict_changes": false
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 36.8061 to 2.59442 (a factor of 0.07049). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.117 -> 0.9984), a factor of 1.119, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 5.369981107265956
+      }
+    },
+    {
+      "reading_id": "C1-at-n25",
+      "book": "xs_spliced_lk252_ns10_rb21 -- C2's own re-measurement of C1's book at n_trials 25 instead of C1's 26",
+      "ranked": false,
+      "second_reading_of": "C1",
+      "why_a_second_reading": "the SAME book and the same corpus as C1, at a declared family of 25 instead of 26. It is a recorded reading, so it is re-measured and reported; it is not ranked, because ranking it would give one book two places and would let the family size it happened to be measured at move every other reading down a row",
+      "record": "out/wave_control/C2.json",
+      "record_sha256_16": "af637a3bdc5dda9d",
+      "restated_in": [
+        "out/wave_control/C3.json :: controls.panel_B_splice_repaired_corpus, whose survival_verdict carries both the as-the-gate-reads-it value and the matched-units value"
+      ],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.12963059890332906,
+        "trial_sharpe_variance": 0.0037977227980718047,
+        "n_trials": 25.0,
+        "sample_length_T": 9569.0,
+        "skew": -0.21583050972972398,
+        "raw_kurtosis": 7.357648027361522
+      },
+      "phi_z": {
+        "recorded_as_delivered": 0.7337950534801172,
+        "old_basis_reproduced_here": 0.7337950534801172,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.5160939860193711
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.1429027642872433,
+        "new_basis": 0.4293747743657013,
+        "recorded_bar_as_delivered": 0.1429027642872433,
+        "bar_reproduces_the_record": true,
+        "sharpe_over_bar_old": 0.9071245021038475,
+        "sharpe_over_bar_new": 0.301905483606547
+      },
+      "z_and_its_three_factors": {
+        "z_old": 0.6243315120477964,
+        "z_new": 0.04035258896487855,
+        "excess_old": 0.006554905589591972,
+        "excess_new": 0.00041292023946589394,
+        "moment_denominator_old": 1.0269794857250854,
+        "moment_denominator_new": 1.0009337889969456,
+        "t_factor_old": 97.81615408509987,
+        "t_factor_new": 97.81615408509987,
+        "factor_sharpe_plus_variance_on_the_excess": 0.0629940788348711,
+        "factor_moment_denominator": 1.0260213982327848,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.06463327284654072,
+        "z_ratio_measured": 0.06463327284654072,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 9.71445146547012e-17,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 0.7337950534801172,
+        "old_phi_from_reconstructed_z": 0.7337950534801172,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.5160939860193711,
+        "new_phi_from_reconstructed_z": 0.5160939860193711,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": false,
+        "deflated_condition_new": false,
+        "all_other_conditions_pass_old": true,
+        "all_other_conditions_pass_new": true,
+        "gate_passed_old": false,
+        "gate_passed_new": false,
+        "verdict_changes": false
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 0.624332 to 0.0403526 (a factor of 0.06463). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.027 -> 1.001), a factor of 1.026, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 7.357648027361522
+      }
+    },
+    {
+      "reading_id": "S2-corrected-at-n26",
+      "book": "xs_lk252_ns10_rb21 -- the same corrected reading at n_trials 26 instead of 25, the alternative C2 recorded",
+      "ranked": false,
+      "second_reading_of": "S2-corrected",
+      "why_a_second_reading": "the same book at the family size that includes the wave's own candidate. C2 recorded both counts because 'a bar is never quoted at the count that happened to suit it', and the pair is reproduced here for that reason, not to take a second place in the ranking",
+      "record": "out/wave_control/C2.json",
+      "record_sha256_16": "af637a3bdc5dda9d",
+      "restated_in": [],
+      "inputs_as_stored_in_the_record": {
+        "annualized_sharpe": 0.19312265646915852,
+        "trial_sharpe_variance": 0.0037977227980718047,
+        "n_trials": 26.0,
+        "sample_length_T": 9569.0,
+        "skew": 12.15664658312109,
+        "raw_kurtosis": 607.4504118791879
+      },
+      "phi_z": {
+        "recorded_as_delivered": 0.9994297889717507,
+        "old_basis_reproduced_here": 0.9994297889717507,
+        "reproduces_the_record": true,
+        "new_basis_corrected_gate": 0.6753746991498285
+      },
+      "bar_raw_sharpe_needed": {
+        "old_basis": 0.15629230347227885,
+        "new_basis": 0.3956015506516882,
+        "recorded_bar_as_delivered": 0.15629230347227885,
+        "bar_reproduces_the_record": true,
+        "sharpe_over_bar_old": 1.2356504586511017,
+        "sharpe_over_bar_new": 0.48817467007149196
+      },
+      "z_and_its_three_factors": {
+        "z_old": 3.2533766991923656,
+        "z_new": 0.4548035143796773,
+        "excess_old": 0.06902475475537631,
+        "excess_new": 0.0043481508426178265,
+        "moment_denominator_old": 2.0753010398439886,
+        "moment_denominator_new": 0.9351717375950148,
+        "t_factor_old": 97.81615408509987,
+        "t_factor_new": 97.81615408509987,
+        "factor_sharpe_plus_variance_on_the_excess": 0.06299407883487121,
+        "factor_moment_denominator": 2.219165695897792,
+        "factor_sample_length": 1.0,
+        "factor_product_should_equal_z_ratio": 0.13979429879502733,
+        "z_ratio_measured": 0.13979429879502733,
+        "exact_excess_scale_expected": 0.0629940788348712,
+        "excess_scale_error_vs_exact": 1.3877787807814457e-17,
+        "invariant_the_sample_length_did_not_move": true,
+        "invariant_the_excess_scaled_by_exactly_one_over_sqrt_252": true
+      },
+      "reconstruction_validation": {
+        "old_phi_from_deflator": 0.9994297889717507,
+        "old_phi_from_reconstructed_z": 0.9994297889717507,
+        "old_agrees": true,
+        "new_phi_from_deflator": 0.6753746991498285,
+        "new_phi_from_reconstructed_z": 0.6753746991498285,
+        "new_agrees": true,
+        "note": "a Phi of exactly 0.0 or 1.0 is the statistic saturating, so the reconstructed z cannot be validated against it by subtraction; both numbers are reported and the saturation is named rather than smoothed"
+      },
+      "gate": {
+        "checks_as_recorded": {
+          "deflated_sharpe_ge_0.97": true,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "checks_under_the_corrected_gate": {
+          "deflated_sharpe_ge_0.97": false,
+          "pbo_below_0.5": true,
+          "positive_information_ratio": true,
+          "positive_net_at_measured_cost": true
+        },
+        "secondary_benchmark_checks_as_recorded": null,
+        "deflated_condition_old": true,
+        "deflated_condition_new": false,
+        "all_other_conditions_pass_old": true,
+        "all_other_conditions_pass_new": true,
+        "gate_passed_old": true,
+        "gate_passed_new": false,
+        "verdict_changes": true
+      },
+      "mechanism": {
+        "statement": "|z| shrank from 3.25338 to 0.454804 (a factor of 0.1398). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (2.075 -> 0.9352), a factor of 2.219, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading.",
+        "which_term_dominated": "the Sharpe scale (with the trial variance in step)",
+        "the_book_s_own_kurtosis": 607.4504118791879
+      }
+    }
+  ],
+  "ranking": {
+    "order_definition": "readings ranked by the deflated-Sharpe probability Phi(z), descending. This is a ranking of a VALIDATION STATISTIC, not of profitability and not of expected return: Phi answers only 'how much of this Sharpe survives the breadth of the search'. A reading of None is NOT MEASURED and sorts last without being scored 0",
+    "old_order": [
+      "A1",
+      "E1-a",
+      "S2-corrected",
+      "C1",
+      "V2",
+      "V1",
+      "S2-as-recorded",
+      "S3",
+      "S1"
+    ],
+    "new_order": [
+      "E1-a",
+      "A1",
+      "S2-corrected",
+      "C1",
+      "V2",
+      "V1",
+      "S2-as-recorded",
+      "S3",
+      "S1"
+    ],
+    "old_order_source": "INFERRED: no ranking document exists in this tree, so the old order is the order of the recorded values themselves. Every value behind it is FETCHED from the record named on its row",
+    "positions": [
+      {
+        "reading_id": "E1-a",
+        "book": "yield_curve_two_asset -- the same state as an ASSET ROTATOR (equity vs 10Y)",
+        "old_rank": 2,
+        "new_rank": 1,
+        "places_moved": 1,
+        "old_phi": 1.0,
+        "new_phi": 0.9900771646554444,
+        "multiplicative_change_in_phi": 0.9900771646554444,
+        "verdict_old": false,
+        "verdict_new": false,
+        "mechanism_one_line": "|z| shrank from 26.217 to 2.32925 (a factor of 0.08885). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.419 -> 1.006), a factor of 1.41, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading."
+      },
+      {
+        "reading_id": "A1",
+        "book": "yield_curve_regime -- the yield-curve macro state as a CASH DIAL",
+        "old_rank": 1,
+        "new_rank": 2,
+        "places_moved": -1,
+        "old_phi": 1.0,
+        "new_phi": 0.9747988180747342,
+        "multiplicative_change_in_phi": 0.9747988180747342,
+        "verdict_old": false,
+        "verdict_new": false,
+        "mechanism_one_line": "|z| shrank from 21.7456 to 1.95653 (a factor of 0.08997). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.438 -> 1.007), a factor of 1.428, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading."
+      },
+      {
+        "reading_id": "S2-corrected",
+        "book": "xs_lk252_ns10_rb21 -- 48-name cross-sectional book, corpus as it stands, TURNOVER READ CORRECTED (this is the programme's one recorded pass)",
+        "old_rank": 3,
+        "new_rank": 3,
+        "places_moved": 0,
+        "old_phi": 0.9995192509072118,
+        "new_phi": 0.6777939676688332,
+        "multiplicative_change_in_phi": 0.6781199732307653,
+        "verdict_old": true,
+        "verdict_new": false,
+        "mechanism_one_line": "|z| shrank from 3.30156 to 0.461539 (a factor of 0.1398). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (2.075 -> 0.9352), a factor of 2.219, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading."
+      },
+      {
+        "reading_id": "C1",
+        "book": "xs_spliced_lk252_ns10_rb21 -- the same book on the W1 SPLICE-REPAIRED corpus",
+        "old_rank": 4,
+        "new_rank": 4,
+        "places_moved": 0,
+        "old_phi": 0.7008927151713181,
+        "new_phi": 0.5135852604197528,
+        "multiplicative_change_in_phi": 0.7327587365410382,
+        "verdict_old": false,
+        "verdict_new": false,
+        "mechanism_one_line": "|z| shrank from 0.52697 to 0.0340598 (a factor of 0.06463). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.027 -> 1.001), a factor of 1.026, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is POSITIVE in both bases, so shrinking z moves Phi DOWN toward 0.5 -- the wrong ruler had inflated this reading."
+      },
+      {
+        "reading_id": "V2",
+        "book": "xs_lk252_ns10_rb21_band10pct_of_position -- the same book with a no-trade band",
+        "old_rank": 5,
+        "new_rank": 5,
+        "places_moved": 0,
+        "old_phi": 0.002237308691775548,
+        "new_phi": 0.37774909754802805,
+        "multiplicative_change_in_phi": 168.84084835349344,
+        "verdict_old": false,
+        "verdict_new": false,
+        "mechanism_one_line": "|z| shrank from 2.84261 to 0.311398 (a factor of 0.1095). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.646 -> 0.9466), a factor of 1.739, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated."
+      },
+      {
+        "reading_id": "V1",
+        "book": "xs_vol_lk252_ns10_rb21 -- the same ranking, INVERSE-VOLATILITY weighted",
+        "old_rank": 6,
+        "new_rank": 6,
+        "places_moved": 0,
+        "old_phi": 0.0002136361672228827,
+        "new_phi": 0.29824907240375464,
+        "multiplicative_change_in_phi": 1396.060771360857,
+        "verdict_old": false,
+        "verdict_new": false,
+        "mechanism_one_line": "|z| shrank from 3.52264 to 0.529443 (a factor of 0.1503). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (2.057 -> 0.8622), a factor of 2.386, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated."
+      },
+      {
+        "reading_id": "S2-as-recorded",
+        "book": "xs_lk252_ns10_rb21 -- corpus as it stands, AS DELIVERED (defective turnover read; superseded by W2 before the units fix, not by this unit)",
+        "old_rank": 7,
+        "new_rank": 7,
+        "places_moved": 0,
+        "old_phi": 1.4287991156934089e-33,
+        "new_phi": 0.21594308124893566,
+        "multiplicative_change_in_phi": 1.5113606865870474e+32,
+        "verdict_old": false,
+        "verdict_new": false,
+        "mechanism_one_line": "|z| shrank from 12.018 to 0.785968 (a factor of 0.0654). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.007 -> 0.9704), a factor of 1.038, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated."
+      },
+      {
+        "reading_id": "S3",
+        "book": "the pre-registered spread -- spread_prereg, the one reading frozen before its run",
+        "old_rank": 8,
+        "new_rank": 8,
+        "places_moved": 0,
+        "old_phi": 1.4918427957514815e-227,
+        "new_phi": 0.01197962010642319,
+        "multiplicative_change_in_phi": 8.030082084076917e+224,
+        "verdict_old": false,
+        "verdict_new": false,
+        "mechanism_one_line": "|z| shrank from 32.1837 to 2.25778 (a factor of 0.07015). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.117 -> 1.003), a factor of 1.114, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated."
+      },
+      {
+        "reading_id": "S1",
+        "book": "carry -- the carry book",
+        "old_rank": 9,
+        "new_rank": 9,
+        "places_moved": 0,
+        "old_phi": 7.363842472190241e-297,
+        "new_phi": 0.004737565457530154,
+        "multiplicative_change_in_phi": 6.43355079283907e+293,
+        "verdict_old": false,
+        "verdict_new": false,
+        "mechanism_one_line": "|z| shrank from 36.8061 to 2.59442 (a factor of 0.07049). The Sharpe scale and the trial-variance rescale act together on the excess over the search bar and account for a factor of 0.06299, which is exactly 1/sqrt(252); the moment denominator shrank toward 1 (1.117 -> 0.9984), a factor of 1.119, which PARTLY OFFSET the compression; sample length contributes exactly 1.0 because T is the observation count in BOTH bases. z is NEGATIVE in both bases, so shrinking |z| moves Phi UP toward 0.5 -- the reading was depressed by the wrong ruler, not merely miscalibrated."
+      }
+    ],
+    "positions_that_moved": [
+      {
+        "reading_id": "E1-a",
+        "from": 2,
+        "to": 1,
+        "places": 1,
+        "direction": "up"
+      },
+      {
+        "reading_id": "A1",
+        "from": 1,
+        "to": 2,
+        "places": 1,
+        "direction": "down"
+      }
+    ],
+    "position_count_moved": 2,
+    "second_readings_not_ranked": [
+      {
+        "reading_id": "C1-at-n25",
+        "second_reading_of": "C1",
+        "record": "out/wave_control/C2.json",
+        "old_phi": 0.7337950534801172,
+        "new_phi": 0.5160939860193711,
+        "parent_old_phi": 0.7008927151713181,
+        "parent_new_phi": 0.5135852604197528,
+        "n_trials": 25.0,
+        "why_not_ranked": "the SAME book and the same corpus as C1, at a declared family of 25 instead of 26. It is a recorded reading, so it is re-measured and reported; it is not ranked, because ranking it would give one book two places and would let the family size it happened to be measured at move every other reading down a row",
+        "what_the_pair_measures": "the same book and the same corpus at two declared family sizes, so the gap between the pair is the n_trials term alone"
+      },
+      {
+        "reading_id": "S2-corrected-at-n26",
+        "second_reading_of": "S2-corrected",
+        "record": "out/wave_control/C2.json",
+        "old_phi": 0.9994297889717507,
+        "new_phi": 0.6753746991498285,
+        "parent_old_phi": 0.9995192509072118,
+        "parent_new_phi": 0.6777939676688332,
+        "n_trials": 26.0,
+        "why_not_ranked": "the same book at the family size that includes the wave's own candidate. C2 recorded both counts because 'a bar is never quoted at the count that happened to suit it', and the pair is reproduced here for that reason, not to take a second place in the ranking",
+        "what_the_pair_measures": "the same book and the same corpus at two declared family sizes, so the gap between the pair is the n_trials term alone"
+      }
+    ],
+    "how_many_readings_in_total": 11,
+    "old_ties_the_wrong_ruler_could_not_break": [
+      [
+        "A1",
+        "E1-a",
+        1.0
+      ]
+    ],
+    "verdict_changes": [
+      {
+        "reading_id": "S2-corrected",
+        "old": true,
+        "new": false
+      }
+    ],
+    "spacing": {
+      "new_phi_min": 0.004737565457530154,
+      "new_phi_max": 0.9900771646554444,
+      "old_phi_min": 7.363842472190241e-297,
+      "old_phi_max": 1.0,
+      "how_many_measured": 9,
+      "old_span_ratio": 1.3579866812422024e+296,
+      "new_span_ratio": 208.9843767924641,
+      "old_span_orders_of_magnitude": 296.1328955105252,
+      "adjacent_gaps_in_the_new_order": [
+        {
+          "between": [
+            "E1-a",
+            "A1"
+          ],
+          "old_ratio": 1.0,
+          "new_ratio": 1.0156733330995267,
+          "old_orders_of_magnitude": 0.0
+        },
+        {
+          "between": [
+            "A1",
+            "S2-corrected"
+          ],
+          "old_ratio": 1.0004809803236423,
+          "new_ratio": 1.4381934106427696,
+          "old_orders_of_magnitude": 0.0002088368812716147
+        },
+        {
+          "between": [
+            "S2-corrected",
+            "C1"
+          ],
+          "old_ratio": 1.4260659716842696,
+          "new_ratio": 1.319730179006447,
+          "old_orders_of_magnitude": 0.15413961701353981
+        },
+        {
+          "between": [
+            "C1",
+            "V2"
+          ],
+          "old_ratio": 313.27492614132007,
+          "new_ratio": 1.35959361320368,
+          "old_orders_of_magnitude": 2.495925636266203
+        },
+        {
+          "between": [
+            "V2",
+            "V1"
+          ],
+          "old_ratio": 10.472518398260744,
+          "new_ratio": 1.2665558169336073,
+          "old_orders_of_magnitude": 1.0200511320082963
+        },
+        {
+          "between": [
+            "V1",
+            "S2-as-recorded"
+          ],
+          "old_ratio": 1.4952148617421502e+29,
+          "new_ratio": 1.3811466923542597,
+          "old_orders_of_magnitude": 29.174703605077926
+        },
+        {
+          "between": [
+            "S2-as-recorded",
+            "S3"
+          ],
+          "old_ratio": 9.577410701465258e+193,
+          "new_ratio": 18.02587054769392,
+          "old_orders_of_magnitude": 193.9812481113686
+        },
+        {
+          "between": [
+            "S3",
+            "S1"
+          ],
+          "old_ratio": 2.025902647137643e+69,
+          "new_ratio": 2.5286447678273456,
+          "old_orders_of_magnitude": 69.30661857190937
+        }
+      ],
+      "note": "the ORDER survived the correction almost intact; the SPACING did not. The old values span 296.1 orders of magnitude between the lowest and the highest; the corrected values span a factor of 209. A rank preserved with its gaps destroyed is a ranking whose order you may quote and whose margins you may not: see adjacent_gaps_in_the_new_order for the pair-by-pair comparison"
+    }
+  },
+  "controls_not_candidates": {
+    "why_here": "controls are not candidates and are not ranked. They appear because four of them recorded a Phi of exactly 0.0, which is the statistic SATURATING rather than a measured absence of evidence, and a saturating 0.0 must not be quoted as a zero",
+    "rows": [
+      {
+        "control": "panel_A_reversed",
+        "what": "corpus as it stands :: reversed series",
+        "record": "out/wave_control/C2.json",
+        "phi_old_basis_as_recorded": 0.0,
+        "phi_old_basis_reproduced_here": 0.0,
+        "phi_new_basis": 0.0006110423402795776,
+        "bar_old_basis": 0.37781269023138564,
+        "bar_new_basis": 0.6629967973316078,
+        "annualized_sharpe": -0.16893046364780556
+      },
+      {
+        "control": "panel_A_zero_drift",
+        "what": "corpus as it stands :: zero-drift random walk",
+        "record": "out/wave_control/C2.json",
+        "phi_old_basis_as_recorded": 0.0,
+        "phi_old_basis_reproduced_here": 0.0,
+        "phi_new_basis": 0.0037863942931781426,
+        "bar_old_basis": 0.17701477620527656,
+        "bar_new_basis": 0.4629378949896584,
+        "annualized_sharpe": -0.2757947858890378
+      },
+      {
+        "control": "panel_B_reversed",
+        "what": "splice-repaired corpus :: reversed series",
+        "record": "out/wave_control/C2.json",
+        "phi_old_basis_as_recorded": 0.0,
+        "phi_old_basis_reproduced_here": 0.0,
+        "phi_new_basis": 0.0005539703983635677,
+        "bar_old_basis": 0.3809408132550475,
+        "bar_new_basis": 0.6660975092476913,
+        "annualized_sharpe": -0.1703594200324576
+      },
+      {
+        "control": "panel_B_zero_drift",
+        "what": "splice-repaired corpus :: zero-drift random walk",
+        "record": "out/wave_control/C2.json",
+        "phi_old_basis_as_recorded": 0.0,
+        "phi_old_basis_reproduced_here": 0.0,
+        "phi_new_basis": 0.00028037265263098574,
+        "bar_old_basis": 0.2402688954437654,
+        "bar_new_basis": 0.526070656310301,
+        "annualized_sharpe": -0.3391996907921386
+      }
+    ],
+    "reading": "under the corrected gate none of the four controls clears 0.97, and each one rises off the saturation floor by a few thousandths. The control verdict is therefore NOT CHANGED -- but the number that supported it was a saturation, not a measurement, and it is the corrected figure that should be quoted"
+  },
+  "readings_not_rebasable": [
+    {
+      "reading_id": "V1-at-V3s-bar",
+      "book": "xs_vol_lk252_ns10_rb21, re-read by V3 at a bar of 0.5316324914560677 rather than the 0.38896221454321733 V1 itself records at the same n_trials",
+      "record": "out/wave_sharpe/V3.json",
+      "pointer": "what_each_construction_achieved.V1",
+      "recorded_phi": 7.967124449576053e-10,
+      "recorded_bar": 0.5316324914560677,
+      "why_not_rebased": "NOT RE-BASABLE, so NOT MEASURED. The record carries the bar and the Phi but not the trial-Sharpe variance or the sample length those two were inverted from, and the deflated Sharpe is not recoverable from its own output. Reconstructing a variance from the bar would be a SECOND inversion stacked on the first, so this unit does not do it",
+      "what_is_recorded_and_not_resolved_here": "V3's bar for V1 disagrees with V1's OWN bar at the same n_trials (0.5316 against 0.3890), and V3's no-outlier bar disagrees with V1's no-outlier bar in the same direction. Two units computed two bars for one book and neither record reconciles them. That is a finding about the bar, it belongs to whichever unit owns the bar estimator, and it is recorded here rather than smoothed",
+      "label": "FETCHED (both figures, from the two records named)"
+    }
+  ],
+  "candidates_with_no_reading": {
+    "count": 6,
+    "rows": [
+      {
+        "candidate": "Apex_ExecutionAC",
+        "record": "out/wave_loop/results/Apex_ExecutionAC.json",
+        "deflated_sharpe_phi_z": null,
+        "not_measured_listed_by_the_record": [
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      {
+        "candidate": "Apex_FadeExtreme",
+        "record": "out/wave_loop/results/Apex_FadeExtreme.json",
+        "deflated_sharpe_phi_z": null,
+        "not_measured_listed_by_the_record": [
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      {
+        "candidate": "Apex_GoldTrend",
+        "record": "out/wave_loop/results/Apex_GoldTrend.json",
+        "deflated_sharpe_phi_z": null,
+        "not_measured_listed_by_the_record": [
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      {
+        "candidate": "Apex_QuoteLadder",
+        "record": "out/wave_loop/results/Apex_QuoteLadder.json",
+        "deflated_sharpe_phi_z": null,
+        "not_measured_listed_by_the_record": [
+          "positive_net_at_measured_cost",
+          "positive_information_ratio",
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      {
+        "candidate": "Apex_SessionBreak",
+        "record": "out/wave_loop/results/Apex_SessionBreak.json",
+        "deflated_sharpe_phi_z": null,
+        "not_measured_listed_by_the_record": [
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      },
+      {
+        "candidate": "Apex_VolExpansion",
+        "record": "out/wave_loop/results/Apex_VolExpansion.json",
+        "deflated_sharpe_phi_z": null,
+        "not_measured_listed_by_the_record": [
+          "deflated_sharpe_ge_0.97",
+          "pbo_below_0.5"
+        ],
+        "gate_passed": false
+      }
+    ],
+    "statement": "six recorded candidates carry a deflated-Sharpe condition their own record lists as NOT MEASURED, with Phi absent rather than zero. They are not re-based here because there is no reading to re-base, and they are not scored 0. Their gate fails on other conditions as recorded and that has not changed. The eight DCC signals the wave brief names as undeflated belong to R3, are not touched by this unit, and are not counted in this unit's coverage"
+  },
+  "duplicates_that_look_like_breadth": {
+    "claim": "several records appear to carry independent deflated-Sharpe readings and carry one. Counting rows instead of readings overstates the breadth of the search evidence",
+    "A1": "one reading, restated in six further records and cited back to out/wave_alpha/A1.json by each. One of the restatements carries n_trials 7 where A1 carries 8, so the restatements do not even agree on the family size",
+    "E1-a": "one reading, restated in out/wave_evolve2/E3.json :: derivations[0]",
+    "S2-corrected": "one reading, recorded independently twice (out/wave_integrity/W2.json :: both_readings.corrected and out/wave_control/C2.json :: primary, to the last digit) and quoted as the wave's one pass in out/wave_control/C3.json",
+    "label": "FETCHED (the records and their own `record` / `source` fields)"
+  },
+  "what_the_corrected_ranking_means": {
+    "headline": "the ORDER was not an artefact; the SPACING was. Nine readings, eight distinct books: 2 of 9 rows moved, which is one swap at the top, and 1 verdict changed. Every other rank is the rank the old instrument gave, on numbers that were wrong by up to 296 orders of magnitude",
+    "the_order_was_robust_and_why": "the correction preserves the SIGN of z, and z splits the table into two groups that cannot interleave: four readings carried a positive z and stayed above Phi = 0.5, five carried a negative z and stayed below it. Inside a group a rank can only flip if the higher reading's correction factor is smaller than the lower one's by at least the old z gap. Two pairs had a factor running against them, E1-a over A1 (0.987 against a gap of 1.206) and A1 over S2-corrected (0.644 against 6.59), and both held. Every other pair's factor ran in the order's favour. A rank that survives a change of ruler is evidence the ordering was in the data rather than in the instrument",
+    "the_order_was_an_artefact_exactly_where_it_saturated": "the top two readings both recorded exactly 1.0. At 1.0 the old instrument held no information about which was larger, so the programme's rank 1 was a TIE it had no way to break -- and reporting one of them first was a choice, not a measurement. The corrected gate separates them (0.9901 against 0.9748) and reverses the order the dossier presents. That is the one place the old ordering was an artefact",
+    "the_spacing_was_the_artefact": "rows 4 and 5 kept their order and lost almost all of their separation: the old values stand in a 313-fold ratio to one another, the corrected ones in a 1.36-fold ratio. Quoting 'the fourth-best reading' as if it were meaningfully ahead of the fifth was not supported by either instrument, and is less supported by the corrected one. The overall span says the same thing: a factor of 1.36e296 between the lowest and the highest recorded value, against 209 under the corrected gate",
+    "the_one_pass": "the programme's only recorded gate pass, S2's book with the turnover read corrected, moves 0.9995192509072118 -> 0.6777939676688332 and FAILS the deflation condition it passed. It keeps rank 3. So the instrument did not change which book looked best by this statistic -- it removed the only reading that cleared the threshold, and the reading that cleared it by 0.0295 now misses by 0.2922",
+    "are_the_same_candidates_still_the_best": "yes, and that is the finding rather than a reassurance. The two books that clear 0.97 under the corrected gate are the two that read 1.0 under the wrong one: A1's cash dial and E1-a's asset rotation. No book below the bar is promoted by the correction, and no book above it is demoted except the one that was never above it on matched units. Their margins are 0.0048 and 0.0201 above the threshold, which is thin, and both already FAIL the gate on other conditions",
+    "what_it_does_not_mean": "a reading above 0.97 is one condition of four, and both survivors fail another. The programme's count of gate passes is ZERO before this unit and ZERO after it, on eight books and nine readings. Nothing here is a performance claim, nothing is promoted, and the 14 bots stay withheld"
+  },
+  "zero_substituted_for_anything": false,
+  "none_is_not_measured": "a Phi of None is NOT MEASURED and is never scored 0. A Phi of exactly 0.0 or 1.0 is the statistic SATURATING at the floating-point floor or ceiling, which is a measured value at the edge of the ruler and not an absence -- both are labelled where they occur, and the corrected gate is what turns a saturated 0.0 into a readable number",
+  "canonical_gate": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "observed": "3199 passed, 11 skipped, 1 xfailed in 445.60s (0:07:25) -- 0 failed; pytest omits a zero count, and a grep for FAILED/ERROR over the run's output returns 0 lines (this run started after the code was final)",
+    "label": "FETCHED (this unit's own background run, read off the summary line). The code was final before that run started. The record cannot be written while the run that judges it is in flight, so this field was written immediately afterwards, and three prose sentences of the document were tightened after it; the claim-audit guard was then run directly on the final document and passed, rather than running the whole suite again for a prose change. Earlier runs during this unit's work were red for reasons outside its code: one on a sibling unit's tool being written while the guard enumerated tools/, one on this unit rewriting its own record mid-run. Neither is recorded as a pass"
+  },
+  "record_immutability": {
+    "claim": "no record under out/ was written by this unit, and none changed while it worked",
+    "method": "sha256 (first 16 hex) of each reading's record, compared against the hashes out/wave_units/U4.json recorded before and after its own full-suite run",
+    "how_many_compared": 8,
+    "all_match": true,
+    "rows": [
+      {
+        "record": "out/wave_alpha/A1.json",
+        "recomputed_sha256_16": "d1856e426e5a8314",
+        "u4_recorded_sha256_16": "d1856e426e5a8314",
+        "match": true
+      },
+      {
+        "record": "out/wave_control/C1.json",
+        "recomputed_sha256_16": "8ff769046faf4fe3",
+        "u4_recorded_sha256_16": "8ff769046faf4fe3",
+        "match": true
+      },
+      {
+        "record": "out/wave_control/C2.json",
+        "recomputed_sha256_16": "af637a3bdc5dda9d",
+        "u4_recorded_sha256_16": "af637a3bdc5dda9d",
+        "match": true
+      },
+      {
+        "record": "out/wave_evolve2/E1.json",
+        "recomputed_sha256_16": "cfa9398c99a59d08",
+        "u4_recorded_sha256_16": "cfa9398c99a59d08",
+        "match": true
+      },
+      {
+        "record": "out/wave_shape/S1.json",
+        "recomputed_sha256_16": "485729c3f5f4001a",
+        "u4_recorded_sha256_16": "485729c3f5f4001a",
+        "match": true
+      },
+      {
+        "record": "out/wave_shape/S3.json",
+        "recomputed_sha256_16": "0cd6fefe5437c740",
+        "u4_recorded_sha256_16": "0cd6fefe5437c740",
+        "match": true
+      },
+      {
+        "record": "out/wave_sharpe/V1.json",
+        "recomputed_sha256_16": "ddabe60f1d94372f",
+        "u4_recorded_sha256_16": "ddabe60f1d94372f",
+        "match": true
+      },
+      {
+        "record": "out/wave_sharpe/V2.json",
+        "recomputed_sha256_16": "99e480d415b8b131",
+        "u4_recorded_sha256_16": "99e480d415b8b131",
+        "match": true
+      }
+    ],
+    "how_many_records_distinct": 9,
+    "not_covered": [
+      "out/wave_shape/S2.json"
+    ],
+    "label": "FETCHED (out/wave_units/U4.json :: record_integrity, against a hash taken here)"
+  },
+  "no_performance_claim": "no return, no Sharpe as a performance figure, no customer, revenue or capacity figure appears in this record. Phi(z) is a validation statistic about the search breadth",
+  "withheld": {
+    "bots_withheld": true,
+    "count_withheld": 14,
+    "promoted": false
+  },
+  "records_written_by_this_unit": [
+    "out/wave_rebase/R2.json"
+  ],
+  "records_read_only": [
+    "out/wave_alpha/A1.json",
+    "out/wave_control/C1.json",
+    "out/wave_control/C2.json",
+    "out/wave_evolve2/E1.json",
+    "out/wave_shape/S1.json",
+    "out/wave_shape/S2.json",
+    "out/wave_shape/S3.json",
+    "out/wave_sharpe/V1.json",
+    "out/wave_sharpe/V2.json",
+    "out/wave_sharpe/V3.json"
+  ],
+  "reproduce": {
+    "the_ranking": "env -u PYTHONPATH /usr/bin/python3 tools/rebased_ranking.py --print",
+    "one_reading": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -c \"from mql5bots.loop import deflator as d; print(d.deflated_sharpe_probability(0.19312265646915852, n_trials=25.0, trial_sharpe_variance=0.0037977227980718047, sample_length=9569.0, skew=12.15664658312109, kurtosis=607.4504118791879, units=d.SHARPE_UNITS_ANNUALISED, periods_per_year=252.0))\""
+  }
+}

@@ -1,0 +1,61 @@
+  REPORT                 Apex_FadeExtreme     2017  bars=0.0 trades=0.0 net=0.0
+  skip Apex_FadeExtreme 2018 (cached)
+  skip Apex_FadeExtreme 2019 (cached)
+  REPORT                 Apex_FadeExtreme     2020  bars=5880.0 trades=455.0 net=788.48
+  REPORT                 Apex_FadeExtreme     2021  bars=5897.0 trades=555.0 net=-1131.35
+  REPORT                 Apex_FadeExtreme     2022  bars=5878.0 trades=521.0 net=-1711.07
+  skip Apex_FadeExtreme 2023 (cached)
+  skip Apex_FadeExtreme 2024 (cached)
+  REPORT                 Apex_FadeExtreme     2025  bars=4939.0 trades=575.0 net=-462.99
+  skip Apex_FadeExtreme 2026 (cached)
+  REPORT                 Apex_GoldTrend       2017  bars=0.0 trades=0.0 net=0.0
+  skip Apex_GoldTrend 2018 (cached)
+  skip Apex_GoldTrend 2019 (cached)
+  skip Apex_GoldTrend 2020 (cached)
+  skip Apex_GoldTrend 2021 (cached)
+  skip Apex_GoldTrend 2022 (cached)
+  skip Apex_GoldTrend 2023 (cached)
+  skip Apex_GoldTrend 2024 (cached)
+  skip Apex_GoldTrend 2025 (cached)
+  skip Apex_GoldTrend 2026 (cached)
+  REPORT                 Apex_VolExpansion    2017  bars=0.0 trades=0.0 net=0.0
+  skip Apex_VolExpansion 2018 (cached)
+  skip Apex_VolExpansion 2019 (cached)
+  skip Apex_VolExpansion 2020 (cached)
+  skip Apex_VolExpansion 2021 (cached)
+  skip Apex_VolExpansion 2022 (cached)
+  REPORT                 Apex_VolExpansion    2023  bars=5829.0 trades=201.0 net=-321.55
+  skip Apex_VolExpansion 2024 (cached)
+  REPORT                 Apex_VolExpansion    2025  bars=4939.0 trades=277.0 net=-820.59
+  skip Apex_VolExpansion 2026 (cached)
+  REPORT                 Apex_SessionBreak    2017  bars=0.0 trades=0.0 net=0.0
+  skip Apex_SessionBreak 2018 (cached)
+  skip Apex_SessionBreak 2019 (cached)
+  skip Apex_SessionBreak 2020 (cached)
+  skip Apex_SessionBreak 2021 (cached)
+  skip Apex_SessionBreak 2022 (cached)
+  skip Apex_SessionBreak 2023 (cached)
+  skip Apex_SessionBreak 2024 (cached)
+  skip Apex_SessionBreak 2025 (cached)
+  skip Apex_SessionBreak 2026 (cached)
+  MISSING                Apex_ExecutionAC     2017  bars=None trades=None net=None
+  skip Apex_ExecutionAC 2018 (cached)
+  skip Apex_ExecutionAC 2019 (cached)
+  skip Apex_ExecutionAC 2020 (cached)
+  skip Apex_ExecutionAC 2021 (cached)
+  REPORT                 Apex_ExecutionAC     2022  bars=5878.0 trades=1.0 net=-2.0
+  skip Apex_ExecutionAC 2023 (cached)
+  REPORT                 Apex_ExecutionAC     2024  bars=5945.0 trades=1.0 net=-2.0
+  skip Apex_ExecutionAC 2025 (cached)
+  skip Apex_ExecutionAC 2026 (cached)
+  REPORT                 Apex_QuoteLadder     2017  bars=0.0 trades=0.0 net=0.0
+  skip Apex_QuoteLadder 2018 (cached)
+  REPORT                 Apex_QuoteLadder     2019  bars=5884.0 trades=2514.0 net=-500.73
+  skip Apex_QuoteLadder 2020 (cached)
+  MISSING                Apex_QuoteLadder     2021  bars=None trades=None net=None
+  skip Apex_QuoteLadder 2022 (cached)
+  skip Apex_QuoteLadder 2023 (cached)
+  skip Apex_QuoteLadder 2024 (cached)
+  REPORT                 Apex_QuoteLadder     2025  bars=4939.0 trades=6901.0 net=-388.09
+  skip Apex_QuoteLadder 2026 (cached)
+progress records: 60

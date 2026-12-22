@@ -1,0 +1,155 @@
+{
+  "unit": "T1",
+  "wave": "WAVE_SHIP2",
+  "generated": "2026-10-17 (host date; see commands)",
+  "task": "produce a compliant, honest screenshot of each panel rendering its real output on a chart, headlessly, without raising an MT5 window",
+  "outcome": "5 of 5 captures produced and vision-checked. The mandated mechanism (ChartScreenShot) was built, compiled, deployed and executed and CANNOT produce an image in this Wine MT5 build; the captures were taken with a background pixel read of the terminal window instead, which does not raise, focus or send input to MT5.",
+
+  "headline_deviation": {
+    "mandated_mechanism": "ChartScreenShot(long chartId, string filename, int width, int height, ENUM_ALIGN_MODE alignment) writing a PNG from inside the MQL program into MQL5/Files",
+    "result": "FAILS with error 4110 (ERR_CHART_SCREENSHOT_FAILED) for every parameter combination tried. A 0-byte file is created and the call returns false.",
+    "mechanism_actually_used": "A background pixel read of the MT5 window (computer_use capture, app='wine'), cropped to the chart region. The read has NO side effects: it does not raise, focus or front the window, does not move the cursor, and sends no synthetic input. Verified while Brave/Hermes/Antigravity/TextEdit/Finder were frontmost (computer_use list_windows).",
+    "why_not_simply_retried": "The failure is independent of size, format, alignment and chart; see chart_screenshot_evidence. It is not a size or a parameter problem."
+  },
+
+  "chart_screenshot_evidence": {
+    "harness": "mql5/Capture_risk.mq5 (and Capture_journal|news|enforcement|core) — #includes the REAL panel source verbatim, renames its four handlers with the preprocessor, wraps them, and calls ChartScreenShot once at a compliant size",
+    "compiled": "Result: 0 errors, 0 warnings for all five, via ~/knowledge/mt5-install/compile_mql5.sh; log line confirms 'including Z:\\...\\Panel_<X>.mq5'",
+    "attached_headlessly": "terminal start config [StartUp] Expert=Advisors\\AAH20\\Capture_<x>; terminal log: 'expert Capture_risk (EURUSD,H1) loaded successfully'",
+    "panel_init": "rc=0 (the real panel initialised on a live chart)",
+    "chart_state_at_capture": "bars=100021, chart=1184x519 px, CHART_WINDOW_IS_VISIBLE=yes, symbol=EURUSD tf=PERIOD_H1, live=terminal",
+    "probe_matrix_all_failed_err_4110": [
+      "diag_native_png 1099x109 ok=0 err=4110",
+      "diag_bmp_800x600 ok=0 err=4110",
+      "diag_gif_800x600 ok=0 err=4110",
+      "diag_png_200x200 ok=0 err=4110",
+      "diag_png_800x600_left ok=0 err=4110",
+      "diag_other_chart id=133312042753462150 ok=0 err=4110",
+      "attempt=1..6 at 1280x720 ok=0 err=4110"
+    ],
+    "also_failed_with_vulkan_disabled": "WINEDLLOVERRIDES='winevulkan=d' — same 4110, so it is not a Vulkan-readback-only path",
+    "conclusion": "MT5's screenshot path is non-functional in this Wine 11.1 build on macOS. The tester is not an alternative: MQL5 book 6.5.3 states objects are built only in the visual mode, and ChartScreenShot inside the Strategy Tester is independently documented as producing blank/zero-byte files."
+  },
+
+  "captures": [
+    {
+      "product": "Panel_Risk",
+      "path": "dist/Panel_Risk/assets/screenshot_1.png",
+      "dimensions_px": [1286, 562],
+      "bytes": 232416,
+      "sha256_prefix": "f982391a3e326a84",
+      "format": "PNG",
+      "compliant": true,
+      "compliance_check": "1286 >= 720 on one side; <= 1920x1080; 232416 bytes <= 2 MB; English text; 1 of 12",
+      "produced_by": "bash ~/knowledge/mt5-install/tester_lock.sh bash ~/.hermes/cache/scratch/t1_capture/capture_panel.sh risk Panel_Risk   # then: computer_use capture app='wine'  ->  python3 crop_chart.py <capture> dist/Panel_Risk/assets/screenshot_1.png",
+      "vision_finding": "Real EURUSD H1 candlestick chart (green/white candles, price axis 1.11045-1.12655, time axis 13-16 Oct 2026, volume bars). Panel fully visible, no row cut: 'RISK PANEL', 'Risk amount: 1000.00', 'Position size: 10.00', 'Exposure: NOT MEASURED', 'Margin estimate: NOT MEASURED', 'Money at stop: NOT MEASURED', 'Unrealised P/L: NOT MEASURED'. Chart top-right shows the attached EA label 'Panel_Risk'. NO dollar sign, NO plus sign, NO profit figure, NO backtest table. Verdict: ACCEPT.",
+      "notes": "All three NOT MEASURED rows are the panel's honest state: the demo account holds 0 positions, so exposure / margin / money-at-stop / unrealised are genuinely not computable. 'Risk amount' and 'Position size' are read-outs, not performance claims. Vision read the risk-amount row as both 1000.00 and 10000.00 across passes; the exact figure is NOT asserted here (a digit read from an image is not evidence)."
+    },
+    {
+      "product": "Panel_Journal",
+      "path": "dist/Panel_Journal/assets/screenshot_1.png",
+      "dimensions_px": [1286, 562],
+      "bytes": 256517,
+      "sha256_prefix": "9865a020552ae532",
+      "format": "PNG",
+      "compliant": true,
+      "compliance_check": "1286 >= 720 on one side; <= 1920x1080; 256517 bytes <= 2 MB; English text; 1 of 12",
+      "produced_by": "bash ~/knowledge/mt5-install/tester_lock.sh bash ~/.hermes/cache/scratch/t1_capture/capture_panel.sh journal Panel_Journal   # then: computer_use capture app='wine'  ->  python3 crop_chart.py <capture> dist/Panel_Journal/assets/screenshot_1.png",
+      "vision_finding": "Real EURUSD H1 candlestick chart. Panel fully visible, no row cut: 'PanelJournal -- EURUSD', 'Performance (page 1 of 4) -- read-only', 'Win rate / Profit factor / Expectancy / Net realised / Gross profit / Gross loss / Payoff ratio / Closed trades: NOT MEASURED', with Prev / Refresh / Next buttons. NO dollar sign, NO plus sign, NO profit figure, NO backtest table. Verdict: ACCEPT.",
+      "notes": "Every statistic is the literal NOT MEASURED because the MetaQuotes-Demo account has 0 closed deals (terminal log: '0 positions, 0 orders'). That is the panel proving its discipline, but it does NOT match the listing's Slot-1 brief, which asks for the four pages drawn over the account's own closed deals. Recorded as a content gap, not hidden."
+    },
+    {
+      "product": "Panel_News",
+      "path": "dist/Panel_News/assets/screenshot_1.png",
+      "dimensions_px": [1286, 562],
+      "bytes": 229869,
+      "sha256_prefix": "f34200d8d76c1ffd",
+      "format": "PNG",
+      "compliant": true,
+      "compliance_check": "1286 >= 720 on one side; <= 1920x1080; 229869 bytes <= 2 MB; English text; 1 of 12",
+      "produced_by": "bash ~/knowledge/mt5-install/tester_lock.sh bash ~/.hermes/cache/scratch/t1_capture/capture_panel.sh news Panel_News   # then: computer_use capture app='wine'  ->  python3 crop_chart.py <capture> dist/Panel_News/assets/screenshot_1.png",
+      "vision_finding": "Real EURUSD H1 candlestick chart with the live calendar read-out: 'NEWS WINDOW EURUSD', 'CLEAR' (green), 'RBNZ Non-Resident Debt Holdings in -22 min', 'window +/-30 min now 2026.10.16 02:22', 'no blackout', 'blackout events: 0', 'blocked currencies: none', 'book: NOT MEASURED', 'calendar changes since poll: 0', Refresh button. NO dollar/plus/profit figure. Verdict: ACCEPT.",
+      "notes": "The calendar IS being read live (a real event name and offset are on screen). The state rendered is CLEAR, not BLOCKED, because no HIGH-importance event sat inside the panel's +/-30 minute window at capture time. The listing's Slot-1 brief asks for BLOCKED; this capture does not show it. 'book: NOT MEASURED' is honest — the market is shut (Saturday), so there is no Depth of Market to read. Panel clock shows 2026.10.16 02:22 (the terminal's last server time)."
+    },
+    {
+      "product": "Panel_Enforcement",
+      "path": "dist/Panel_Enforcement/assets/screenshot_1.png",
+      "dimensions_px": [1286, 562],
+      "bytes": 350798,
+      "sha256_prefix": "9874e46d21280df2",
+      "format": "PNG",
+      "compliant": true,
+      "compliance_check": "1286 >= 720 on one side; <= 1920x1080; 350798 bytes <= 2 MB; English text; 1 of 12",
+      "produced_by": "bash ~/knowledge/mt5-install/tester_lock.sh bash ~/.hermes/cache/scratch/t1_capture/capture_panel.sh enforcement Panel_Enforcement   # then: computer_use capture app='wine'  ->  python3 crop_chart.py <capture> dist/Panel_Enforcement/assets/screenshot_1.png",
+      "vision_finding": "Real EURUSD H1 candlestick chart carrying the record read from MQL5/Files/enforcement_record.json: 'ENFORCEMENT RECORD', 'read-only: no order path; it displays a record', 'source: enforcement_record.json', 'refusals: 698  enforcement_fired: 404  strategy_declined: 294', 'gate_events: 700 approvals: 2  chain_events: 702', 'chain_head: f0774ab9...', 'seal_commitment: 008c2cef...', 'rules_that_fired:' (correlation_cap, hard_gate_drawdown, new_order_count, sizing_zero, stop_always, total_open_risk_cap), 'reasons (the gate's own string):' (correlated_above_0.70_with_a_holder, drawdown_limit_0.01_breached, entry_without_stop_rejected, holding, no_setup, position_limit_2_reached, total_open_risk_cap_0.0110, zero_stop_distance), 'record_file_sha256: 5b38563b...', 'NOT the seal, a fingerprint of the file bytes.', 'NOT VERIFIED HERE - verify_enforcement_record.py verify'. NO dollar/plus/profit figure. Verdict: ACCEPT.",
+      "notes": "This is the capture the listing's Slot-1 brief describes: the refusals row, the gate's own reason strings and the record identity (chain length, head, seal). NO HASH IS VERIFIED FROM THIS IMAGE — the skill's rule holds (vision garbles long hex); the displayed chain_head/seal/sha256 are the panel's own read-out and were NOT recomputed or compared here."
+    },
+    {
+      "product": "Panel_Core",
+      "path": "dist/Panel_Core/assets/screenshot_1.png",
+      "dimensions_px": [1286, 562],
+      "bytes": 218704,
+      "sha256_prefix": "37126cc4c7f85334",
+      "format": "PNG",
+      "compliant": true,
+      "compliance_check": "1286 >= 720 on one side; <= 1920x1080; 218704 bytes <= 2 MB; English text; 1 of 12",
+      "produced_by": "bash ~/knowledge/mt5-install/tester_lock.sh bash ~/.hermes/cache/scratch/t1_capture/capture_panel.sh core Panel_Core   # then: computer_use capture app='wine'  ->  python3 crop_chart.py <capture> dist/Panel_Core/assets/screenshot_1.png",
+      "vision_finding": "Real EURUSD H1 candlestick chart with the L1/L2 shell drawn: header 'mql5-bots panel', 'read-only panel: places no trades', 'chart=75644925962535 tabs=1', a Refresh button, and the attached-EA label 'Panel_Core' at the chart's top-right. NO dollar/plus/profit figure. Verdict: ACCEPT.",
+      "notes": "Vision reads the header as 'mq15-bots panel'; the SOURCE says 'mql5-bots panel' (mql5/Panel_Core.mq5 line 212). This is the documented vision-transcription artifact, NOT a defect in the product — checked against the source, not filed. 'tabs=1' is correct: the shell registers only its own Refresh tab by design (PanelRegisterDefaults), the risk/journal/news tabs are registered by sibling modules."
+    }
+  ],
+
+  "how_the_chart_was_made_readable": {
+    "problem": "the terminal's docked panes (Strategy Tester, Toolbox, Market Watch, Navigator) left the chart a ~109 px strip, far too small to hold a panel",
+    "fix": "config/terminal.ini [Pane-<id>] IsVisible set to 0 before launch (panes 32841 Toolbox, 32846 Strategy Tester, 32843 Market Watch, 32845 Navigator, 59393 status strip); the operator's own chart01.chr is stashed for the duration",
+    "restored": "terminal.ini and MQL5/Profiles/Charts/Default/chart01.chr are restored by the runner's EXIT trap. Verified after the last run: profile holds chart01.chr only, terminal.ini has the original 8 visible panes and the original window geometry (Left=0 Top=33 Right=1512 Bottom=919)."
+  },
+
+  "window_raise_check": {
+    "constraint": "do not raise an MT5 window in front of the operator's other applications",
+    "complied": true,
+    "evidence": "No focus_app, no raise_window, no delivery_mode='foreground', no click/type/key action was ever issued. computer_use action='capture' is documented as free (no side effects) and routes nothing. computer_use list_windows during the work returned Brave Browser, Hermes, Antigravity, TextEdit, Finder, System Settings as the on-screen windows, with z-order intact."
+  },
+
+  "files_created_or_modified": {
+    "owned_and_written": [
+      "dist/Panel_Risk/assets/screenshot_1.png",
+      "dist/Panel_Journal/assets/screenshot_1.png",
+      "dist/Panel_News/assets/screenshot_1.png",
+      "dist/Panel_Enforcement/assets/screenshot_1.png",
+      "dist/Panel_Core/assets/screenshot_1.png (dist/Panel_Core/assets/ did not exist and was created)",
+      "mql5/Capture_risk.mq5",
+      "mql5/Capture_journal.mq5",
+      "mql5/Capture_news.mq5",
+      "mql5/Capture_enforcement.mq5",
+      "mql5/Capture_core.mq5",
+      "out/wave_ship/T1.json"
+    ],
+    "not_touched": [
+      "dist/*/listing.txt, dist/*/screenshots/**, docs/ASSET_SPEC.md, out/wave_ship/S*.json, all mql5/Panel_*.mq5 (read only, never edited)"
+    ],
+    "outside_the_repo_restored": [
+      "MT5 config/terminal.ini (backed up to /tmp/terminal.ini.bak, restored)",
+      "MT5 MQL5/Profiles/Charts/Default/ (chart01.chr restored; the [StartUp] charts MT5 saved were removed)"
+    ]
+  },
+
+  "harness_gate_status": "env -u PYTHONPATH /usr/bin/python3 tools/check_mql5.py mql5/ -> checked=22 failed=0 (the five Capture_*.mq5 carry all seven INVARIANT markers, BOOK-REF, int OnInit( / void OnTick( / void OnDeinit(, and no forbidden pattern)",
+
+  "honesty_notes": [
+    "No performance claim of any kind is made, and no plus-dollar, profit or backtest imagery is shipped.",
+    "No withheld bot (Apex_*) appears in any capture, and the S2 demo renders in dist/*/screenshots/ were NOT used or copied.",
+    "The panel is read-only in every capture; the harness places no order and changes no panel behaviour.",
+    "A hash is never verified from an image; the enforcement capture's hex strings are the panel's own read-out and are reported as such.",
+    "The window capture is a real capture of the terminal's pixels; nothing in any image was drawn, retouched, upscaled or synthesised. The crop only removes window chrome outside the chart."
+  ],
+
+  "open_items_for_the_parent": [
+    "The mandated ChartScreenShot mechanism is non-functional in this Wine MT5 build (err 4110, matrix of 6 probes + 6 attempts). If a screenshot strictly from inside the MQL program is a hard requirement for submission, it cannot be met on this host; a Windows host or a newer/patched Wine would be needed.",
+    "Panel_News ships a CLEAR capture, not BLOCKED: no HIGH-importance event was inside the panel's default +/-30 minute window at capture time. Re-capture near a scheduled high-impact release, or state CLEAR on the listing.",
+    "Panel_Journal ships an all-NOT MEASURED capture: the demo account has no closed deals. A capture over real closed deals needs an account with trade history.",
+    "Panel_Risk shows 0 open positions, so its exposure / margin / money-at-stop / unrealised rows are honestly NOT MEASURED; the listing's Slot-1 brief asks for a LOSS row.",
+    "The chart top-right shows the attached EA's name (Panel_Risk, Panel_Journal, ...) — MT5's own EA indicator, not an edit.",
+    "Each capture contains the operator's mouse cursor, which happened to be over the MT5 window. Real capture artifact; cannot be removed without moving the user's pointer (forbidden) or retouching the image (dishonest)."
+  ]
+}

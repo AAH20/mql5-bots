@@ -1,0 +1,72 @@
+{
+ "wave": "WAVE_PARSER",
+ "unit": "F3 impact recheck",
+ "question": "Does the .hcc dedupe change any recorded result?",
+ "answer": "Not the tester-derived book. It DOES move the Python port, and it reverses the mirrored-target comparison in that port.",
+ "control": {
+  "method": "re-install the pre-dedupe scanner as session_break.parse_hcc_m1 and re-run the same port_simulate calls",
+  "target_off": {
+   "reproduced": -22.04,
+   "record": -22.04,
+   "match": true
+  },
+  "target_on": {
+   "reproduced": 160.42,
+   "record": 160.42,
+   "match": true
+  },
+  "meaning": "the invocation is equivalent to the one that built the record, so the delta below is a property of the parser change, not of a different code path"
+ },
+ "post_dedupe": {
+  "target_off": 115.67,
+  "target_on": -477.21
+ },
+ "delta": {
+  "target_off": 137.71,
+  "target_on": -637.63
+ },
+ "finding": "In the record, the mirrored target reads as +182.46 (-22.04 -> +160.42) and is credited with the improvement. On bars that reproduce the terminal's own H1 export exactly, the same target measures -592.88 (+115.67 -> -477.21). The port's conclusion about the mirrored target does not survive the corrected input.",
+ "what_is_UNAFFECTED": {
+  "windows_net": "built from the tester REPORT directories (PRE_SUBDIR/POST_SUBDIR), not from the .hcc parser - pre_k4 -720.54 / k4 -364.70 / delta +355.84 unchanged",
+  "path_analysis": "measured bit-identical after the fix; it uses only hours 08-21 and the corruption was entirely at hour 00",
+  "volatility_mechanism_and_matched_control": "take `pairs` only; no bars",
+  "tester_evidence": "read from the reports' own tick/bar counts"
+ },
+ "what_IS_affected": {
+  "bar_series_finding": "now reports 0 of 43,524 disagreeing (was 1,222 of 37,320) and ATR ratio 1.0757 (was 1.39) - the field in F3.json is STALE",
+  "port_simulate_variants": "defect_recheck.target_off/target_on, and the k4_reproduction figures derived from them"
+ },
+ "limit": "port_simulate is explicitly NOT a tester run: no spread, no swap, no commission, and it acts at each H1 bar's open. This finding is about the PYTHON PORT. The tester-derived book still records k4 -364.70 against pre_k4 -720.54, and nothing here overturns it. The honest statement is that the port and the tester now disagree about the mirrored target, which is a question for a re-run, not a verdict.",
+ "not_measured": [
+  "a tester re-run on corrected inputs - blocked on the MT5 login"
+ ],
+ "discriminator": {
+  "why": "the tiebreak rule is load-bearing (it alone swings the port by 637), so it must be justified against ground truth rather than chosen for a nicer number",
+  "ground_truth": "respec/data/eurusd_h1_bars.csv -- the terminal's OWN H1 export, compared bar for bar by bar_series_finding()",
+  "table": [
+   {
+    "variant": "raw (pre-dedupe)",
+    "bars": 43524,
+    "disagreeing": 1222,
+    "off": -22.04,
+    "on": 160.42
+   },
+   {
+    "variant": "dedupe, first-seen",
+    "bars": 43524,
+    "disagreeing": 1221,
+    "off": -22.04,
+    "on": 158.2
+   },
+   {
+    "variant": "dedupe, tightest (shipped)",
+    "bars": 43524,
+    "disagreeing": 0,
+    "off": 115.67,
+    "on": -477.21
+   }
+  ],
+  "conclusion": "first-seen keeps the corruption (1,221 disagreements remain); tightest removes it (0 of 43,524). The rule is not a heuristic picked to flatter a result -- it is the one that reproduces the terminal's own H1 series exactly, and the large move in the port's numbers is the CORRECTION working, not an artefact."
+ },
+ "mechanism": "the .hcc carries a DAY-AGGREGATE record beside the M1 records -- open, session high, session low, close at 00:00. The reader treated the day total as a one-minute bar, so every ATR window containing midnight ingested the whole session's range as a single true range: a 39% inflation."
+}

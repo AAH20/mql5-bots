@@ -1,0 +1,140 @@
+Panel_News - MQL5 MARKET SUBMISSION PAYLOAD (paste-only)
+============================================================
+Prepared 2026-12-19. Blocks are in form order. Everything between a
+[FIELD] header and the next [FIELD] header is exactly what goes in that
+field: ASCII only, no markdown. Text is copied verbatim from listing.txt.
+
+FILES TO UPLOAD
+---------------
+Product file : Panel_News.ex5
+               33,232 bytes | v1.02 | built 2026-12-19 13:53
+               sha256 a7c901144439949cb4acccf32f154722022e3a45fb952e953ddac598591f51a1
+               compile log: 0 errors, 0 warnings
+Logo         : assets/logo_200x200.png (also logo_140x140.png, logo_60x60.png)
+Screenshot   : screenshots/screenshot_1.png
+               230,243 bytes | sha256 2c29719546608bfd361d50f105fd15bbed42b77b1051198c876515bf4a45efdd
+               status: PASS - 1280x720 PNG, padded from assets/screenshot_1.png (1277x536, 2026-10-17 09:39); CLEAR state; no profit figure/ticket/backtest.
+
+============================================================
+[FIELD 1] NAME
+============================================================
+MT5 Read Only News Blackout Panel
+
+============================================================
+[FIELD 2] SHORT DESCRIPTION   (235 chars)
+============================================================
+A read-only MT5 panel whose one product is the BLOCKED state. It reads the terminal's economic calendar, holds the trader out of the window around a high-importance event, and shows when the blackout lifts and which currencies hold it.
+
+IF THE FORM CAPS THIS FIELD BELOW 235 CHARACTERS, paste this instead (155 chars):
+Read-only MT5 panel. It reads the economic calendar and holds the trader out of the window around a high-importance event, showing when the blackout lifts.
+
+============================================================
+[FIELD 3] FULL DESCRIPTION
+============================================================
+Panel_News is a read-only on-chart panel for MetaTrader 5. Its one product is the BLOCKED state. It reads the terminal's economic calendar, holds the trader out of the window around a high-importance event, and answers the three questions a blocked trader has.
+
+The three states
+
+BLOCKED - a high-importance event sits inside the window.
+
+CLEAR - the calendar is readable and no high-importance event is inside the window.
+
+NOT MEASURED - the calendar could not be read at all. A missing calendar is unknown, never nothing scheduled, and it is rendered NOT MEASURED rather than as a clear window or a fabricated event.
+
+The rows
+
+blackout lifts in N min - when the blackout ends. This is the headline row when the state is BLOCKED.
+
+blackout events: N - how many high-importance events are holding the block.
+
+blocked currencies: USD EUR - which currencies are holding the block, read from each event's own country record, never guessed from the chart's symbol.
+
+detail and window - the holding events and their currencies, the look-ahead in minutes, and the panel's current time.
+
+book - the live book from the DOM subscription, or NOT MEASURED.
+
+calendar changes since poll: N - calendar revisions seen since the last poll.
+
+The cooldown is declared, not implied
+
+The blackout window is an input, so the window opens ahead of the release and stays shut for a declared cooldown after it.
+
+Read-only
+
+The panel contains no order path. It opens nothing, modifies nothing and closes nothing. It only reads and draws. It places no orders, sizes no position and holds no risk budget.
+
+The honest inversion, stated plainly
+
+The category's proven product trades the news event: it takes a position into the release. This panel blocks around it. It holds the trader out of the window and shows when the block lifts. The two are not the same product, and this listing says so rather than pretending they are. This panel removes the trader from the window where spread widens and fills slip, and it makes no claim about the direction of the release. A trader who wants the release is not the buyer; a trader who has been stopped out by one is. This listing sells the veto, not a return.
+
+What this panel is not
+
+It is not a signal, not an Expert Advisor that trades and not a strategy. It makes no performance claim of any kind.
+
+Evidence boundary
+
+The panel was compiled with a bundled Wine and MetaEditor toolchain: 0 errors, 0 warnings. The panel has not been attached to a chart. The calendar path is not exercised: the calendar API is forbidden in the Strategy Tester, so the panel runs on a live chart only. No live or demo account was traded, and no order was ever sent, because the panel has no order path. The MT5 build is 6259, read from the terminal's own log.
+
+No performance claim is made for this panel.
+
+============================================================
+[FIELD 4] CATEGORY / TYPE
+============================================================
+Exact category path to submit under:
+
+Market > MetaTrader 5 > Utilities > Informers
+
+Product category radio: Auxiliary utility
+Type: Expert Advisor
+Closest alternative filter: Risk management
+
+The utility filter names are the published MetaTrader 5 Market utility types:
+Order management, Risk management, Chart management, Informers, Data export,
+Graphical objects, Analyzers, Panels, Games. The Type field offers only Expert
+Advisor, Indicator or Script; these panels are not indicators and not scripts.
+Confirm the filter and the Type at submit time.
+
+============================================================
+[FIELD 5] PRICE
+============================================================
+79 USD, for unlimited use.
+
+============================================================
+[FIELD 6] VERSION
+============================================================
+1.02
+
+============================================================
+[FIELD 7] ACCOUNT TYPE
+============================================================
+NOT RECORDED IN THE BUNDLE - choose from the options the live form shows.
+
+============================================================
+[FIELD 8] ACTIVATIONS
+============================================================
+Not fixed in the bundle - leave the form default.
+
+============================================================
+[FIELD 9] TAGS / KEYWORDS  (only if the form exposes such a field; none documented)
+============================================================
+news blackout, economic calendar, high impact news, news filter, calendar window, MT5 panel
+
+============================================================
+SCREENSHOT CHECK AGAINST MODERATION_PREFLIGHT.md sec.6
+============================================================
+screenshot check    PASS
+detail              PASS - 1280x720 PNG, padded from assets/screenshot_1.png (1277x536, 2026-10-17 09:39); CLEAR state; no profit figure/ticket/backtest.
+file                screenshots/screenshot_1.png, 1280x720 PNG, 230,243 bytes
+                     sha256 2c29719546608bfd361d50f105fd15bbed42b77b1051198c876515bf4a45efdd
+PNG, <=2 MB         PASS
+720 px min / 1920x1080 max  PASS (1280x720)
+English, readable   PASS
+no profit/currency/ticket/backtest  PASS
+not faked           PASS (assets/screenshot_1.png 1277x536 -> padded, centred)
+
+STILL PENDING BEFORE SUBMIT
+----------------------------
+- Seller account verification on mql5.com (user AAH20 has no Seller badge yet).
+- Confirm on the live form: the short-description character limit (UNVERIFIED,
+  main text is 235 chars) and whether the screenshot field enforces
+  640x480 or the 720-minimum rule.

@@ -1,0 +1,1195 @@
+{
+ "cause_classes": [
+  {
+   "candidates": [
+    "Apex_ExecutionAC",
+    "Apex_FadeExtreme",
+    "Apex_GoldTrend",
+    "Apex_QuoteLadder",
+    "Apex_SessionBreak",
+    "Apex_VolExpansion",
+    "yield_curve_regime"
+   ],
+   "cells": 4,
+   "class": "information ratio insufficient",
+   "derived_from": "out/wave_loop/results/<id>.json :: gate_evidence.checks.positive_information_ratio is false",
+   "regions": [
+    "direction=dial;threshold_sessions=20-29;scale=0.0",
+    "instrument=EURUSD;period=H1",
+    "instrument=GBPJPY;period=H1",
+    "instrument=XAUUSD;period=H4"
+   ]
+  },
+  {
+   "candidates": [
+    "Apex_ExecutionAC",
+    "Apex_FadeExtreme",
+    "Apex_GoldTrend",
+    "Apex_SessionBreak",
+    "Apex_VolExpansion"
+   ],
+   "cells": 3,
+   "class": "cost exceeds edge",
+   "derived_from": "out/wave_alpha/A2.json :: per_bot.<id>.gross_edge_bps_per_roundtrip < cost_model.measured_mean_bps_per_change",
+   "regions": [
+    "instrument=EURUSD;period=H1",
+    "instrument=GBPJPY;period=H1",
+    "instrument=XAUUSD;period=H4"
+   ]
+  },
+  {
+   "candidates": [
+    "Apex_ExecutionAC",
+    "Apex_GoldTrend",
+    "Apex_VolExpansion"
+   ],
+   "cells": 3,
+   "class": "turnover excessive",
+   "derived_from": "out/wave_alpha/A2.json :: per_bot.<id>.required_turnover_reduction_pct[<cost>] is not None",
+   "regions": [
+    "instrument=EURUSD;period=H1",
+    "instrument=GBPJPY;period=H1",
+    "instrument=XAUUSD;period=H4"
+   ]
+  },
+  {
+   "candidates": [
+    "Apex_ExecutionAC",
+    "Apex_FadeExtreme",
+    "Apex_GoldTrend",
+    "Apex_QuoteLadder",
+    "Apex_SessionBreak",
+    "Apex_VolExpansion"
+   ],
+   "cells": 3,
+   "class": "not measured",
+   "derived_from": "out/wave_loop/results/<id>.json :: gate_evidence.not_measured is non-empty",
+   "regions": [
+    "instrument=EURUSD;period=H1",
+    "instrument=GBPJPY;period=H1",
+    "instrument=XAUUSD;period=H4"
+   ]
+  },
+  {
+   "candidates": [
+    "Apex_GoldTrend"
+   ],
+   "cells": 1,
+   "class": "sample insufficient",
+   "derived_from": "out/wave_alpha/A2.json :: per_bot.<id>.missing_years is non-empty",
+   "regions": [
+    "instrument=XAUUSD;period=H4"
+   ]
+  },
+  {
+   "candidates": [
+    "Apex_QuoteLadder"
+   ],
+   "cells": 1,
+   "class": "no trade",
+   "derived_from": "out/wave_alpha/A2.json :: per_bot.<id>.trades_total == 0",
+   "regions": [
+    "instrument=EURUSD;period=H1"
+   ]
+  }
+ ],
+ "deliverable": "the evolution report: the lineage from failure to candidate, the cause classes the loop has recorded failures for, what the elimination has removed from the search space, and the honest statement of what this does not guarantee",
+ "doc": "docs/WAVE_EVOLVE_VERDICT.md",
+ "elimination": {
+  "cells": [
+   {
+    "cause_class": "cost exceeds edge",
+    "region": "instrument=EURUSD;period=H1"
+   },
+   {
+    "cause_class": "cost exceeds edge",
+    "region": "instrument=GBPJPY;period=H1"
+   },
+   {
+    "cause_class": "cost exceeds edge",
+    "region": "instrument=XAUUSD;period=H4"
+   },
+   {
+    "cause_class": "information ratio insufficient",
+    "region": "direction=dial;threshold_sessions=20-29;scale=0.0"
+   },
+   {
+    "cause_class": "information ratio insufficient",
+    "region": "instrument=EURUSD;period=H1"
+   },
+   {
+    "cause_class": "information ratio insufficient",
+    "region": "instrument=GBPJPY;period=H1"
+   },
+   {
+    "cause_class": "information ratio insufficient",
+    "region": "instrument=XAUUSD;period=H4"
+   },
+   {
+    "cause_class": "no trade",
+    "region": "instrument=EURUSD;period=H1"
+   },
+   {
+    "cause_class": "not measured",
+    "region": "instrument=EURUSD;period=H1"
+   },
+   {
+    "cause_class": "not measured",
+    "region": "instrument=GBPJPY;period=H1"
+   },
+   {
+    "cause_class": "not measured",
+    "region": "instrument=XAUUSD;period=H4"
+   },
+   {
+    "cause_class": "sample insufficient",
+    "region": "instrument=XAUUSD;period=H4"
+   },
+   {
+    "cause_class": "turnover excessive",
+    "region": "instrument=EURUSD;period=H1"
+   },
+   {
+    "cause_class": "turnover excessive",
+    "region": "instrument=GBPJPY;period=H1"
+   },
+   {
+    "cause_class": "turnover excessive",
+    "region": "instrument=XAUUSD;period=H4"
+   }
+  ],
+  "cells_eliminated": 15,
+  "declared_cause_classes": 4,
+  "distinct_cause_classes": 6,
+  "failures_recorded": 7,
+  "gate_passed": 0,
+  "live": 0,
+  "per_cause_class": {
+   "cost exceeds edge": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_GoldTrend",
+     "Apex_SessionBreak",
+     "Apex_VolExpansion"
+    ],
+    "cells": 3,
+    "regions": [
+     "instrument=EURUSD;period=H1",
+     "instrument=GBPJPY;period=H1",
+     "instrument=XAUUSD;period=H4"
+    ]
+   },
+   "information ratio insufficient": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_GoldTrend",
+     "Apex_QuoteLadder",
+     "Apex_SessionBreak",
+     "Apex_VolExpansion",
+     "yield_curve_regime"
+    ],
+    "cells": 4,
+    "regions": [
+     "direction=dial;threshold_sessions=20-29;scale=0.0",
+     "instrument=EURUSD;period=H1",
+     "instrument=GBPJPY;period=H1",
+     "instrument=XAUUSD;period=H4"
+    ]
+   },
+   "no trade": {
+    "candidates": [
+     "Apex_QuoteLadder"
+    ],
+    "cells": 1,
+    "regions": [
+     "instrument=EURUSD;period=H1"
+    ]
+   },
+   "not measured": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_GoldTrend",
+     "Apex_QuoteLadder",
+     "Apex_SessionBreak",
+     "Apex_VolExpansion"
+    ],
+    "cells": 3,
+    "regions": [
+     "instrument=EURUSD;period=H1",
+     "instrument=GBPJPY;period=H1",
+     "instrument=XAUUSD;period=H4"
+    ]
+   },
+   "sample insufficient": {
+    "candidates": [
+     "Apex_GoldTrend"
+    ],
+    "cells": 1,
+    "regions": [
+     "instrument=XAUUSD;period=H4"
+    ]
+   },
+   "turnover excessive": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_GoldTrend",
+     "Apex_VolExpansion"
+    ],
+    "cells": 3,
+    "regions": [
+     "instrument=EURUSD;period=H1",
+     "instrument=GBPJPY;period=H1",
+     "instrument=XAUUSD;period=H4"
+    ]
+   }
+  },
+  "promoted": 0,
+  "reading": "A cell is one (parameter region, cause class) pair with a recorded failure. The loop cannot re-enter a cell without declaring what changed, so the count of cells is the count of distinct ways this search has already been shown not to work in the regions it entered.",
+  "regions": [
+   {
+    "candidates": [
+     "yield_curve_regime"
+    ],
+    "cause_classes": [
+     "information ratio insufficient"
+    ],
+    "cells": 1,
+    "region": "direction=dial;threshold_sessions=20-29;scale=0.0"
+   },
+   {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_QuoteLadder",
+     "Apex_SessionBreak"
+    ],
+    "cause_classes": [
+     "information ratio insufficient",
+     "cost exceeds edge",
+     "turnover excessive",
+     "not measured",
+     "no trade"
+    ],
+    "cells": 5,
+    "region": "instrument=EURUSD;period=H1"
+   },
+   {
+    "candidates": [
+     "Apex_VolExpansion"
+    ],
+    "cause_classes": [
+     "information ratio insufficient",
+     "cost exceeds edge",
+     "turnover excessive",
+     "not measured"
+    ],
+    "cells": 4,
+    "region": "instrument=GBPJPY;period=H1"
+   },
+   {
+    "candidates": [
+     "Apex_GoldTrend"
+    ],
+    "cause_classes": [
+     "information ratio insufficient",
+     "cost exceeds edge",
+     "turnover excessive",
+     "not measured",
+     "sample insufficient"
+    ],
+    "cells": 5,
+    "region": "instrument=XAUUSD;period=H4"
+   }
+  ],
+  "regions_eliminated": 4,
+  "retired": 7
+ },
+ "evidence_boundary": "MEASURED HERE: the ledger read through unit M1's own API and independently re-derived from the records on disk, the taxonomy imported from unit M2's detector, the lineage read from the registry, and the refusals produced by the landed re-entry guard. NOT MEASURED HERE: no market data is fetched, no backtest is run, no bot is executed, no performance figure is computed, and no candidate is promoted. The 14 bots stay withheld.",
+ "generated_at": "2026-10-18T00:40:19.870144+00:00",
+ "independent_recheck": {
+  "cause_classes": [
+   "cost exceeds edge",
+   "information ratio insufficient",
+   "no trade",
+   "not measured",
+   "sample insufficient",
+   "turnover excessive"
+  ],
+  "cells_eliminated": 15,
+  "derivation": {
+   "cost exceeds edge": "out/wave_alpha/A2.json :: per_bot.<id>.gross_edge_bps_per_roundtrip < cost_model.measured_mean_bps_per_change",
+   "information ratio insufficient": "out/wave_loop/results/<id>.json :: gate_evidence.checks.positive_information_ratio is false",
+   "no trade": "out/wave_alpha/A2.json :: per_bot.<id>.trades_total == 0",
+   "not measured": "out/wave_loop/results/<id>.json :: gate_evidence.not_measured is non-empty",
+   "sample insufficient": "out/wave_alpha/A2.json :: per_bot.<id>.missing_years is non-empty",
+   "turnover excessive": "out/wave_alpha/A2.json :: per_bot.<id>.required_turnover_reduction_pct[<cost>] is not None"
+  },
+  "method": "re-derived from the records on disk, not from M1's ledger",
+  "n_failures": 7,
+  "per_cause_class": {
+   "cost exceeds edge": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_GoldTrend",
+     "Apex_SessionBreak",
+     "Apex_VolExpansion"
+    ],
+    "cells": 3
+   },
+   "information ratio insufficient": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_GoldTrend",
+     "Apex_QuoteLadder",
+     "Apex_SessionBreak",
+     "Apex_VolExpansion",
+     "yield_curve_regime"
+    ],
+    "cells": 4
+   },
+   "no trade": {
+    "candidates": [
+     "Apex_QuoteLadder"
+    ],
+    "cells": 1
+   },
+   "not measured": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_GoldTrend",
+     "Apex_QuoteLadder",
+     "Apex_SessionBreak",
+     "Apex_VolExpansion"
+    ],
+    "cells": 3
+   },
+   "sample insufficient": {
+    "candidates": [
+     "Apex_GoldTrend"
+    ],
+    "cells": 1
+   },
+   "turnover excessive": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_GoldTrend",
+     "Apex_VolExpansion"
+    ],
+    "cells": 3
+   }
+  },
+  "regions": [
+   "direction=dial;threshold_sessions=20-29;scale=0.0",
+   "instrument=EURUSD;period=H1",
+   "instrument=GBPJPY;period=H1",
+   "instrument=XAUUSD;period=H4"
+  ],
+  "regions_eliminated": 4
+ },
+ "ledger": [
+  {
+   "candidate": "Apex_ExecutionAC",
+   "cause_classes": [
+    "information ratio insufficient",
+    "cost exceeds edge",
+    "turnover excessive",
+    "not measured"
+   ],
+   "cause_sub_kind": "gross edge positive but below the measured cost",
+   "citations": [
+    {
+     "field": "gate_evidence.checks.positive_information_ratio",
+     "record": "out/wave_loop/results/Apex_ExecutionAC.json",
+     "sha256_12": "7210fa78d301"
+    },
+    {
+     "field": "per_bot.Apex_ExecutionAC.gross_edge_bps_per_roundtrip",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    },
+    {
+     "field": "per_bot.Apex_ExecutionAC.required_turnover_reduction_pct['22.185']",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    },
+    {
+     "field": "gate_evidence.not_measured",
+     "record": "out/wave_loop/results/Apex_ExecutionAC.json",
+     "sha256_12": "7210fa78d301"
+    }
+   ],
+   "command": "python tools/true_cost_retest.py",
+   "derivation_edge": {},
+   "diagnosis": "failed the gate: deflated_sharpe_ge_0.97, pbo_below_0.5, positive_information_ratio, positive_net_at_measured_cost; measured: information_ratio = -1.4059 against buy-and-hold on the identical window; net_total_return = -3.4381 at the measured 22.185 bps cost; gross edge 1.8074 bps per round trip against the measured 22.185 bps cost; a turnover reduction of 95.93% is required for the edge to survive the cost; NOT MEASURED (never a passing 0): deflated_sharpe_ge_0.97, pbo_below_0.5; cause classes: information ratio insufficient, cost exceeds edge, turnover excessive, not measured",
+   "gate_passed": false,
+   "hypothesis": "Bot #3 \u2014 Execution Scheduling (Almgren-Chriss style). -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+   "not_measured": [
+    "deflated_sharpe_ge_0.97",
+    "pbo_below_0.5"
+   ],
+   "parameters": {
+    "measured_cost_bps": 22.185,
+    "missing_years": [],
+    "period": "H1",
+    "symbol": "EURUSD",
+    "thesis_source": "src/mql5bots/execution_almgren_chriss.py",
+    "years_served": 28
+   },
+   "primary_cause_class": "information ratio insufficient",
+   "record": "out/wave_alpha/A2.json",
+   "region": "instrument=EURUSD;period=H1",
+   "result_record": "out/wave_loop/results/Apex_ExecutionAC.json",
+   "status": "retired",
+   "version": 1
+  },
+  {
+   "candidate": "Apex_FadeExtreme",
+   "cause_classes": [
+    "information ratio insufficient",
+    "cost exceeds edge",
+    "not measured"
+   ],
+   "cause_sub_kind": "gross edge already negative before cost",
+   "citations": [
+    {
+     "field": "gate_evidence.checks.positive_information_ratio",
+     "record": "out/wave_loop/results/Apex_FadeExtreme.json",
+     "sha256_12": "9292e7a6ea10"
+    },
+    {
+     "field": "per_bot.Apex_FadeExtreme.gross_edge_bps_per_roundtrip",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    },
+    {
+     "field": "gate_evidence.not_measured",
+     "record": "out/wave_loop/results/Apex_FadeExtreme.json",
+     "sha256_12": "9292e7a6ea10"
+    }
+   ],
+   "command": "python tools/true_cost_retest.py",
+   "derivation_edge": {},
+   "diagnosis": "failed the gate: deflated_sharpe_ge_0.97, pbo_below_0.5, positive_information_ratio, positive_net_at_measured_cost; measured: information_ratio = -6.1766 against buy-and-hold on the identical window; net_total_return = -42.3346 at the measured 22.185 bps cost; gross edge -1.5439 bps per round trip against the measured 22.185 bps cost; NOT MEASURED (never a passing 0): deflated_sharpe_ge_0.97, pbo_below_0.5; cause classes: information ratio insufficient, cost exceeds edge, not measured",
+   "gate_passed": false,
+   "hypothesis": "Bot #1 \u2014 FadeExtreme. The deliberate inverse of the measured loser. -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+   "not_measured": [
+    "deflated_sharpe_ge_0.97",
+    "pbo_below_0.5"
+   ],
+   "parameters": {
+    "measured_cost_bps": 22.185,
+    "missing_years": [],
+    "period": "H1",
+    "symbol": "EURUSD",
+    "thesis_source": "src/mql5bots/fade_extreme.py",
+    "years_served": 28
+   },
+   "primary_cause_class": "information ratio insufficient",
+   "record": "out/wave_alpha/A2.json",
+   "region": "instrument=EURUSD;period=H1",
+   "result_record": "out/wave_loop/results/Apex_FadeExtreme.json",
+   "status": "retired",
+   "version": 1
+  },
+  {
+   "candidate": "Apex_GoldTrend",
+   "cause_classes": [
+    "information ratio insufficient",
+    "cost exceeds edge",
+    "turnover excessive",
+    "not measured",
+    "sample insufficient"
+   ],
+   "cause_sub_kind": "gross edge positive but below the measured cost",
+   "citations": [
+    {
+     "field": "gate_evidence.checks.positive_information_ratio",
+     "record": "out/wave_loop/results/Apex_GoldTrend.json",
+     "sha256_12": "de2420cb55d1"
+    },
+    {
+     "field": "per_bot.Apex_GoldTrend.gross_edge_bps_per_roundtrip",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    },
+    {
+     "field": "per_bot.Apex_GoldTrend.required_turnover_reduction_pct['22.185']",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    },
+    {
+     "field": "gate_evidence.not_measured",
+     "record": "out/wave_loop/results/Apex_GoldTrend.json",
+     "sha256_12": "de2420cb55d1"
+    },
+    {
+     "field": "per_bot.Apex_GoldTrend.missing_years",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    }
+   ],
+   "command": "python tools/true_cost_retest.py",
+   "derivation_edge": {},
+   "diagnosis": "failed the gate: deflated_sharpe_ge_0.97, pbo_below_0.5, positive_information_ratio, positive_net_at_measured_cost; measured: information_ratio = -2.9617 against buy-and-hold on the identical window; net_total_return = -9.0547 at the measured 22.185 bps cost; gross edge 0.9642 bps per round trip against the measured 22.185 bps cost; a turnover reduction of 97.83% is required for the edge to survive the cost; MISSING years (a NO REPORT year is MISSING, never a loss): [1999, 2000, 2001, 2002, 2003]; NOT MEASURED (never a passing 0): deflated_sharpe_ge_0.97, pbo_below_0.5; cause classes: information ratio insufficient, cost exceeds edge, turnover excessive, not measured, sample insufficient",
+   "gate_passed": false,
+   "hypothesis": "Bot \u2014 GoldTrend. The Donchian breakout held FIXED across two different instruments. -- tested at the measured 22.185 bps cost against buy-and-hold on XAUUSD (2004-01-01..2026-12-31)",
+   "not_measured": [
+    "deflated_sharpe_ge_0.97",
+    "pbo_below_0.5"
+   ],
+   "parameters": {
+    "measured_cost_bps": 22.185,
+    "missing_years": [
+     1999,
+     2000,
+     2001,
+     2002,
+     2003
+    ],
+    "period": "H4",
+    "symbol": "XAUUSD",
+    "thesis_source": "src/mql5bots/gold_trend.py",
+    "years_served": 23
+   },
+   "primary_cause_class": "information ratio insufficient",
+   "record": "out/wave_alpha/A2.json",
+   "region": "instrument=XAUUSD;period=H4",
+   "result_record": "out/wave_loop/results/Apex_GoldTrend.json",
+   "status": "retired",
+   "version": 1
+  },
+  {
+   "candidate": "Apex_QuoteLadder",
+   "cause_classes": [
+    "information ratio insufficient",
+    "not measured",
+    "no trade"
+   ],
+   "cause_sub_kind": null,
+   "citations": [
+    {
+     "field": "gate_evidence.checks.positive_information_ratio",
+     "record": "out/wave_loop/results/Apex_QuoteLadder.json",
+     "sha256_12": "f69365c91157"
+    },
+    {
+     "field": "gate_evidence.not_measured",
+     "record": "out/wave_loop/results/Apex_QuoteLadder.json",
+     "sha256_12": "f69365c91157"
+    },
+    {
+     "field": "per_bot.Apex_QuoteLadder.trades_total",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    }
+   ],
+   "command": "python tools/true_cost_retest.py",
+   "derivation_edge": {},
+   "diagnosis": "failed the gate: deflated_sharpe_ge_0.97, pbo_below_0.5, positive_information_ratio, positive_net_at_measured_cost; 0 trades in every measured year: an EMPTY BOOK is not a P&L of zero; NOT MEASURED (never a passing 0): positive_net_at_measured_cost, positive_information_ratio, deflated_sharpe_ge_0.97, pbo_below_0.5; cause classes: information ratio insufficient, not measured, no trade",
+   "gate_passed": false,
+   "hypothesis": "Bot #5 \u2014 Inventory-Controlled Quote Ladder. -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+   "not_measured": [
+    "positive_net_at_measured_cost",
+    "positive_information_ratio",
+    "deflated_sharpe_ge_0.97",
+    "pbo_below_0.5"
+   ],
+   "parameters": {
+    "measured_cost_bps": 22.185,
+    "missing_years": [],
+    "period": "H1",
+    "symbol": "EURUSD",
+    "thesis_source": "src/mql5bots/quote_ladder.py",
+    "years_served": 28
+   },
+   "primary_cause_class": "information ratio insufficient",
+   "record": "out/wave_alpha/A2.json",
+   "region": "instrument=EURUSD;period=H1",
+   "result_record": "out/wave_loop/results/Apex_QuoteLadder.json",
+   "status": "retired",
+   "version": 1
+  },
+  {
+   "candidate": "Apex_SessionBreak",
+   "cause_classes": [
+    "information ratio insufficient",
+    "cost exceeds edge",
+    "not measured"
+   ],
+   "cause_sub_kind": "gross edge already negative before cost",
+   "citations": [
+    {
+     "field": "gate_evidence.checks.positive_information_ratio",
+     "record": "out/wave_loop/results/Apex_SessionBreak.json",
+     "sha256_12": "44c36dea3786"
+    },
+    {
+     "field": "per_bot.Apex_SessionBreak.gross_edge_bps_per_roundtrip",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    },
+    {
+     "field": "gate_evidence.not_measured",
+     "record": "out/wave_loop/results/Apex_SessionBreak.json",
+     "sha256_12": "44c36dea3786"
+    }
+   ],
+   "command": "python tools/true_cost_retest.py",
+   "derivation_edge": {},
+   "diagnosis": "failed the gate: deflated_sharpe_ge_0.97, pbo_below_0.5, positive_information_ratio, positive_net_at_measured_cost; measured: information_ratio = -7.6467 against buy-and-hold on the identical window; net_total_return = -21.6670 at the measured 22.185 bps cost; gross edge -1.3081 bps per round trip against the measured 22.185 bps cost; NOT MEASURED (never a passing 0): deflated_sharpe_ge_0.97, pbo_below_0.5; cause classes: information ratio insufficient, cost exceeds edge, not measured",
+   "gate_passed": false,
+   "hypothesis": "Bot \u2014 SessionBreak. The edge is in the SESSION OPEN, not in the candle. -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+   "not_measured": [
+    "deflated_sharpe_ge_0.97",
+    "pbo_below_0.5"
+   ],
+   "parameters": {
+    "measured_cost_bps": 22.185,
+    "missing_years": [],
+    "period": "H1",
+    "symbol": "EURUSD",
+    "thesis_source": "src/mql5bots/session_break.py",
+    "years_served": 28
+   },
+   "primary_cause_class": "information ratio insufficient",
+   "record": "out/wave_alpha/A2.json",
+   "region": "instrument=EURUSD;period=H1",
+   "result_record": "out/wave_loop/results/Apex_SessionBreak.json",
+   "status": "retired",
+   "version": 1
+  },
+  {
+   "candidate": "Apex_VolExpansion",
+   "cause_classes": [
+    "information ratio insufficient",
+    "cost exceeds edge",
+    "turnover excessive",
+    "not measured"
+   ],
+   "cause_sub_kind": "gross edge positive but below the measured cost",
+   "citations": [
+    {
+     "field": "gate_evidence.checks.positive_information_ratio",
+     "record": "out/wave_loop/results/Apex_VolExpansion.json",
+     "sha256_12": "4dee470ad36f"
+    },
+    {
+     "field": "per_bot.Apex_VolExpansion.gross_edge_bps_per_roundtrip",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    },
+    {
+     "field": "per_bot.Apex_VolExpansion.required_turnover_reduction_pct['22.185']",
+     "record": "out/wave_alpha/A2.json",
+     "sha256_12": "d8797378e501"
+    },
+    {
+     "field": "gate_evidence.not_measured",
+     "record": "out/wave_loop/results/Apex_VolExpansion.json",
+     "sha256_12": "4dee470ad36f"
+    }
+   ],
+   "command": "python tools/true_cost_retest.py",
+   "derivation_edge": {},
+   "diagnosis": "failed the gate: deflated_sharpe_ge_0.97, pbo_below_0.5, positive_information_ratio, positive_net_at_measured_cost; measured: information_ratio = -0.2901 against buy-and-hold on the identical window; net_total_return = -1.3287 at the measured 22.185 bps cost; gross edge 4.2796 bps per round trip against the measured 22.185 bps cost; a turnover reduction of 90.35% is required for the edge to survive the cost; NOT MEASURED (never a passing 0): deflated_sharpe_ge_0.97, pbo_below_0.5; cause classes: information ratio insufficient, cost exceeds edge, turnover excessive, not measured",
+   "gate_passed": false,
+   "hypothesis": "Bot \u2014 VolExpansion. Trade the VOLATILITY REGIME, not the price level. -- tested at the measured 22.185 bps cost against buy-and-hold on GBPJPY (1999-01-01..2026-12-31)",
+   "not_measured": [
+    "deflated_sharpe_ge_0.97",
+    "pbo_below_0.5"
+   ],
+   "parameters": {
+    "measured_cost_bps": 22.185,
+    "missing_years": [],
+    "period": "H1",
+    "symbol": "GBPJPY",
+    "thesis_source": "src/mql5bots/vol_expansion.py",
+    "years_served": 28
+   },
+   "primary_cause_class": "information ratio insufficient",
+   "record": "out/wave_alpha/A2.json",
+   "region": "instrument=GBPJPY;period=H1",
+   "result_record": "out/wave_loop/results/Apex_VolExpansion.json",
+   "status": "retired",
+   "version": 1
+  },
+  {
+   "candidate": "yield_curve_regime",
+   "cause_classes": [
+    "information ratio insufficient"
+   ],
+   "cause_sub_kind": null,
+   "citations": [
+    {
+     "field": "gate_evidence.checks.positive_information_ratio",
+     "record": "out/wave_loop/results/yield_curve_regime.json",
+     "sha256_12": "626a0fd1e9d3"
+    }
+   ],
+   "command": "python out/wave_alpha/measure_a1.py",
+   "derivation_edge": {},
+   "diagnosis": "failed the gate: positive_information_ratio; measured: information_ratio = -0.3540 against buy-and-hold on the identical window; net_total_return = 6.8826 at the measured 22.185 bps cost; cause classes: information ratio insufficient",
+   "gate_passed": false,
+   "hypothesis": "the yield-curve macro regime (FRED 10Y-2Y spread) as a risk dial",
+   "not_measured": [],
+   "parameters": {
+    "dev_window": [
+     "1976-06-01",
+     "2004-12-31"
+    ],
+    "direction": "dial",
+    "measured_cost_bps": 22.185,
+    "scale": 0.0,
+    "test_window": [
+     "2005-01-01",
+     "2026-10-16"
+    ],
+    "threshold_sessions": 20,
+    "trial_family_size": 8
+   },
+   "primary_cause_class": "information ratio insufficient",
+   "record": "out/wave_alpha/A1.json",
+   "region": "direction=dial;threshold_sessions=20-29;scale=0.0",
+   "result_record": "out/wave_loop/results/yield_curve_regime.json",
+   "status": "retired",
+   "version": 1
+  }
+ ],
+ "ledger_meta": {
+  "append_only": "the ledger exposes no prune/remove/delete method and record() only appends, so the eliminated set only accumulates.",
+  "cause_classes": [
+   "information ratio insufficient",
+   "cost exceeds edge",
+   "turnover excessive",
+   "not measured",
+   "sample insufficient",
+   "no trade"
+  ],
+  "cells": [
+   [
+    "cost exceeds edge",
+    "instrument=EURUSD;period=H1"
+   ],
+   [
+    "cost exceeds edge",
+    "instrument=GBPJPY;period=H1"
+   ],
+   [
+    "cost exceeds edge",
+    "instrument=XAUUSD;period=H4"
+   ],
+   [
+    "information ratio insufficient",
+    "direction=dial;threshold_sessions=20-29;scale=0.0"
+   ],
+   [
+    "information ratio insufficient",
+    "instrument=EURUSD;period=H1"
+   ],
+   [
+    "information ratio insufficient",
+    "instrument=GBPJPY;period=H1"
+   ],
+   [
+    "information ratio insufficient",
+    "instrument=XAUUSD;period=H4"
+   ],
+   [
+    "no trade",
+    "instrument=EURUSD;period=H1"
+   ],
+   [
+    "not measured",
+    "instrument=EURUSD;period=H1"
+   ],
+   [
+    "not measured",
+    "instrument=GBPJPY;period=H1"
+   ],
+   [
+    "not measured",
+    "instrument=XAUUSD;period=H4"
+   ],
+   [
+    "sample insufficient",
+    "instrument=XAUUSD;period=H4"
+   ],
+   [
+    "turnover excessive",
+    "instrument=EURUSD;period=H1"
+   ],
+   [
+    "turnover excessive",
+    "instrument=GBPJPY;period=H1"
+   ],
+   [
+    "turnover excessive",
+    "instrument=XAUUSD;period=H4"
+   ]
+  ],
+  "n_failures": 7,
+  "per_cause_class": {
+   "cost exceeds edge": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_GoldTrend",
+     "Apex_SessionBreak",
+     "Apex_VolExpansion"
+    ],
+    "cells": 3,
+    "regions": [
+     "instrument=EURUSD;period=H1",
+     "instrument=GBPJPY;period=H1",
+     "instrument=XAUUSD;period=H4"
+    ]
+   },
+   "information ratio insufficient": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_GoldTrend",
+     "Apex_QuoteLadder",
+     "Apex_SessionBreak",
+     "Apex_VolExpansion",
+     "yield_curve_regime"
+    ],
+    "cells": 4,
+    "regions": [
+     "direction=dial;threshold_sessions=20-29;scale=0.0",
+     "instrument=EURUSD;period=H1",
+     "instrument=GBPJPY;period=H1",
+     "instrument=XAUUSD;period=H4"
+    ]
+   },
+   "no trade": {
+    "candidates": [
+     "Apex_QuoteLadder"
+    ],
+    "cells": 1,
+    "regions": [
+     "instrument=EURUSD;period=H1"
+    ]
+   },
+   "not measured": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_FadeExtreme",
+     "Apex_GoldTrend",
+     "Apex_QuoteLadder",
+     "Apex_SessionBreak",
+     "Apex_VolExpansion"
+    ],
+    "cells": 3,
+    "regions": [
+     "instrument=EURUSD;period=H1",
+     "instrument=GBPJPY;period=H1",
+     "instrument=XAUUSD;period=H4"
+    ]
+   },
+   "sample insufficient": {
+    "candidates": [
+     "Apex_GoldTrend"
+    ],
+    "cells": 1,
+    "regions": [
+     "instrument=XAUUSD;period=H4"
+    ]
+   },
+   "turnover excessive": {
+    "candidates": [
+     "Apex_ExecutionAC",
+     "Apex_GoldTrend",
+     "Apex_VolExpansion"
+    ],
+    "cells": 3,
+    "regions": [
+     "instrument=EURUSD;period=H1",
+     "instrument=GBPJPY;period=H1",
+     "instrument=XAUUSD;period=H4"
+    ]
+   }
+  },
+  "regions": [
+   "direction=dial;threshold_sessions=20-29;scale=0.0",
+   "instrument=EURUSD;period=H1",
+   "instrument=GBPJPY;period=H1",
+   "instrument=XAUUSD;period=H4"
+  ],
+  "source": "src/mql5bots/loop/failure_ledger.py:default_failure_ledger (unit M1)"
+ },
+ "lineage": {
+  "admitted_edge_count": 0,
+  "candidate_shape": "Candidate carries id, hypothesis, params, registered_at, status, version, source, status_reason, evidence. It carries no citation field; a re-entry writes params.reentry_of, and the detector writes the matched failures onto its own record.",
+  "candidates_examined": 7,
+  "detector_edge_count": 2,
+  "detector_edges": [
+   {
+    "cause_class": "information_ratio_insufficient",
+    "from": "yield_curve_regime",
+    "kind": "repeat_refused",
+    "outcome": "REFUSED",
+    "region": "yield_curve_threshold_sessions_21",
+    "source": "out/wave_evolve/M2.json :: refusal_records",
+    "to": "repeat_attempt_1"
+   },
+   {
+    "cause_class": "information_ratio_insufficient",
+    "from": "yield_curve_regime",
+    "kind": "missing_derivation",
+    "outcome": "REFUSED",
+    "region": "yield_curve_threshold_sessions_21",
+    "source": "out/wave_evolve/M2.json :: refusal_records",
+    "to": "change_with_no_citation_2"
+   }
+  ],
+  "edge_count": 2,
+  "edge_keys": [
+   "params.reentry_of (written by src/mql5bots/loop/deflator.py:reenter)",
+   "refusal_records[*].matched_failures (written by mql5bots.loop.repeat_detector)",
+   "admission_records[*].addresses (written by mql5bots.loop.repeat_detector)"
+  ],
+  "finding": "0 citation edges from the registry and 2 edges from the detector. Every candidate in the ledger was seeded from a record that predates the ledger, so none of them could cite it, and the registry's live set is empty. The detector's edges are all refusals: the candidates it saw that matched a retired failure were stopped, and the one candidate it admitted cited no failure because it entered ground the ledger does not hold. So no candidate has yet been ADMITTED as a derivation of a failure, and that is the measured state rather than a gap in this report.",
+  "live": [],
+  "prose_references": [
+   {
+    "candidate": "Apex_FadeExtreme",
+    "phrase": "Bot #1 \u2014 FadeExtreme. The deliberate inverse of the measured loser. -- tested at the measured 22.185 bps cost against buy-and-hold on EURUSD (1999-01-01..2026-12-31)",
+    "reading": "names a failure in words and carries no failure id, so it is a prose reference and not a ledger edge"
+   }
+  ],
+  "refused_edge_count": 2,
+  "registry_edge_count": 0,
+  "registry_edges": [],
+  "registry_live_count": 0,
+  "registry_n_trials": 7,
+  "retired": [
+   "Apex_ExecutionAC",
+   "Apex_FadeExtreme",
+   "Apex_GoldTrend",
+   "Apex_QuoteLadder",
+   "Apex_SessionBreak",
+   "Apex_VolExpansion",
+   "yield_curve_regime"
+  ]
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It counts what has been removed from the search and what has been refused. It does not say the remainder is profitable.",
+ "performance_claim": false,
+ "recheck_agreement": {
+  "agrees": true,
+  "disagreements": [],
+  "ledger": {
+   "cells": 15,
+   "n_failures": 7,
+   "regions": 4
+  },
+  "reading": "M1's ledger is trusted only because the independent recheck reproduces its counts from the records on disk.",
+  "recheck": {
+   "cells": 15,
+   "n_failures": 7,
+   "regions": 4
+  }
+ },
+ "refusals": {
+  "landed_reentry_guard": {
+   "admitted": [
+    {
+     "case": "a declared change",
+     "n_trials_after": 8,
+     "new_candidate": "Apex_VolExpansion__v2",
+     "outcome": "ADMITTED",
+     "reentry_of": "Apex_VolExpansion",
+     "version": 2
+    }
+   ],
+   "attempted": true,
+   "error": null,
+   "guard": "src/mql5bots/loop/deflator.py:reenter -> ReentryRefused",
+   "refusal_count": 3,
+   "refusals": [
+    {
+     "case": "an empty declared change",
+     "outcome": "REFUSED",
+     "reason": "re-entry of 'Apex_VolExpansion' must state WHAT CHANGED and why"
+    },
+    {
+     "case": "the identical hypothesis",
+     "outcome": "REFUSED",
+     "reason": "re-entry of 'Apex_VolExpansion' carries the SAME hypothesis: that is re-parameterising a failure until it passes, which is the defect this programme exists to prevent"
+    },
+    {
+     "case": "an empty hypothesis",
+     "outcome": "REFUSED",
+     "reason": "re-entry of 'Apex_VolExpansion' requires a NEW hypothesis stated in words"
+    }
+   ]
+  },
+  "note": "The two counts are kept apart on purpose. The re-entry guard is landed and its refusals are measured here; the repeat detector is the unit that refuses a repeat by (cause class, parameter region), and its own record is the authority for its refusals.",
+  "refusals_recorded_total": 2,
+  "repeat_detector": {
+   "admission_records": [
+    {
+     "addresses": [],
+     "admitted": true,
+     "candidate_id": "genuinely_new_ground",
+     "cause_class": "information_ratio_insufficient",
+     "declared_change": "",
+     "evaluated_at": "2026-10-18T02:00:00+00:00",
+     "kind": "admission",
+     "matched_failures": [],
+     "parameter_region": "yield_curve_threshold_sessions_120",
+     "reason": "ADMITTED: cause class 'information_ratio_insufficient' in region 'yield_curve_threshold_sessions_120' shares no ground with any retired failure.",
+     "recorded_at": "2026-10-18T00:40:08.580342+00:00",
+     "region_declared_before_evaluation": true,
+     "region_digest": "625fc7e531462059d4351f4bd9c4acb4f8ed1193ae2a94d8a9c6e874da7150a9"
+    }
+   ],
+   "admissions_recorded": 1,
+   "module": "src/mql5bots/loop/repeat_detector.py",
+   "module_present": true,
+   "reason_when_zero": "no refusal has been recorded by the repeat detector: it has written no record yet. This is the measured state of the loop at this record's generated_at, not a claim that no repeat was attempted.",
+   "record": "out/wave_evolve/M2.json",
+   "record_present": true,
+   "refusal_records": [
+    {
+     "addresses": [],
+     "admitted": false,
+     "candidate_id": "repeat_attempt_1",
+     "cause_class": "information_ratio_insufficient",
+     "declared_change": "",
+     "evaluated_at": "2026-10-18T02:00:00+00:00",
+     "kind": "repeat_refused",
+     "matched_failures": [
+      "yield_curve_regime"
+     ],
+     "parameter_region": "yield_curve_threshold_sessions_21",
+     "reason": "REFUSED: cause class 'information_ratio_insufficient' and parameter region 'yield_curve_threshold_sessions_21' match retired failure(s) yield_curve_regime, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+     "recorded_at": "2026-10-18T00:40:08.580317+00:00",
+     "region_declared_before_evaluation": true,
+     "region_digest": "5701af8f2c66430d10592e10186cdbab761aeaab8308612869dbb0eeb4b00f75"
+    },
+    {
+     "addresses": [],
+     "admitted": false,
+     "candidate_id": "change_with_no_citation_2",
+     "cause_class": "information_ratio_insufficient",
+     "declared_change": "we changed some things",
+     "evaluated_at": "2026-10-18T02:00:00+00:00",
+     "kind": "missing_derivation",
+     "matched_failures": [
+      "yield_curve_regime"
+     ],
+     "parameter_region": "yield_curve_threshold_sessions_21",
+     "reason": "REFUSED: a declared change cites no failure. A change with no citation is a claim, not a derivation: the failure it came from must be named.",
+     "recorded_at": "2026-10-18T00:40:08.580329+00:00",
+     "region_declared_before_evaluation": true,
+     "region_digest": "5701af8f2c66430d10592e10186cdbab761aeaab8308612869dbb0eeb4b00f75"
+    }
+   ],
+   "refusals_recorded": 2
+  }
+ },
+ "sibling_artifacts": {
+  "out/wave_evolve/M1.json": "present",
+  "out/wave_evolve/M2.json": "present",
+  "src/mql5bots/loop/failure_ledger.py": "present",
+  "src/mql5bots/loop/repeat_detector.py": "present"
+ },
+ "sources": {
+  "out/wave_alpha/A1.json": {
+   "sha256_12": "d1856e426e5a"
+  },
+  "out/wave_alpha/A2.json": {
+   "sha256_12": "d8797378e501"
+  },
+  "out/wave_evolve/M1.json": {
+   "sha256_12": "1369b46df285"
+  },
+  "out/wave_loop/L1.json": {
+   "sha256_12": "c9f4d77928d1"
+  },
+  "out/wave_loop/L2.json": {
+   "sha256_12": "e8346155ef0d"
+  },
+  "out/wave_loop/L3.json": {
+   "sha256_12": "5506e528d034"
+  },
+  "out/wave_loop/results/Apex_ExecutionAC.json": {
+   "sha256_12": "7210fa78d301"
+  },
+  "out/wave_loop/results/Apex_FadeExtreme.json": {
+   "sha256_12": "9292e7a6ea10"
+  },
+  "out/wave_loop/results/Apex_GoldTrend.json": {
+   "sha256_12": "de2420cb55d1"
+  },
+  "out/wave_loop/results/Apex_QuoteLadder.json": {
+   "sha256_12": "f69365c91157"
+  },
+  "out/wave_loop/results/Apex_SessionBreak.json": {
+   "sha256_12": "44c36dea3786"
+  },
+  "out/wave_loop/results/Apex_VolExpansion.json": {
+   "sha256_12": "4dee470ad36f"
+  },
+  "out/wave_loop/results/yield_curve_regime.json": {
+   "sha256_12": "626a0fd1e9d3"
+  }
+ },
+ "taxonomy": {
+  "check_cause_class": {
+   "deflated_sharpe_ge_0.97": "deflated_sharpe_insufficient",
+   "pbo_below_0.5": "pbo_above_threshold",
+   "positive_information_ratio": "information_ratio_insufficient",
+   "positive_net_at_measured_cost": "cost_exceeds_edge"
+  },
+  "classes": [
+   "cost_exceeds_edge",
+   "deflated_sharpe_insufficient",
+   "information_ratio_insufficient",
+   "no_trade",
+   "not_measured",
+   "pbo_above_threshold",
+   "sample_insufficient",
+   "turnover_excessive"
+  ],
+  "detector_only": "The detector can also name deflated_sharpe_insufficient, pbo_above_threshold, which are gate checks the ledger's six recorded classes do not carry.",
+  "extra": [
+   "deflated_sharpe_insufficient",
+   "pbo_above_threshold"
+  ],
+  "mapping": {
+   "cost_exceeds_edge": "cost_exceeds_edge",
+   "information_ratio_insufficient": "information_ratio_insufficient",
+   "no_trade": "no_trade",
+   "not_measured": "not_measured",
+   "sample_insufficient": "sample_insufficient",
+   "turnover_excessive": "turnover_excessive"
+  },
+  "not_measured_class": "not_measured",
+  "reading": "The detector's classes are the ledger's recorded classes with spaces replaced by underscores, so a candidate refused by the detector is refused on a class the ledger already holds.",
+  "record_field_cause_class": {
+   "no_trade": "out/wave_alpha/A2.json :: per_bot.<id>.trades_total == 0",
+   "sample_insufficient": "out/wave_alpha/A2.json :: per_bot.<id>.missing_years is non-empty",
+   "turnover_excessive": "out/wave_alpha/A2.json :: per_bot.<id>.required_turnover_reduction_pct[<cost>] is not None"
+  },
+  "source": "src/mql5bots/loop/repeat_detector.py:CAUSE_CLASSES (unit M2, imported)",
+  "unmapped": [],
+  "wired": true
+ },
+ "tool": "tools/evolution_report.py",
+ "unit": "M3",
+ "wave": "WAVE_EVOLVE",
+ "what_this_does_not_guarantee": "The eliminated space grows monotonically. Each recorded failure removes one cell, a cause class inside a parameter region, and no failure is deleted, so the removed set only accumulates: 4 regions entered, 15 cells eliminated, 7 failures retained. A loop that remembers its failures stops paying twice for the same information, and it cannot re-buy a retired cell without declaring what changed. What that buys is convergence, not alpha. Convergence describes the shape of what is left; it is silent on whether an edge is in it. A search can converge on a region that holds no edge, and the measured evidence here is consistent with exactly that: 0 of 7 candidates passed the gate, the six FX bots are retired at the measured 22.185 bps cost, and the yield-curve regime is retired on an information ratio of -0.354. Nothing in this report says the remaining search space contains a winner, and no candidate here was promoted.",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

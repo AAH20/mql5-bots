@@ -1,0 +1,1041 @@
+{
+ "alignment": {
+  "dropped": {
+   "A1": 231,
+   "C1": 4362,
+   "E1a": 231,
+   "S1": 1482,
+   "S2": 4362,
+   "S3": 231,
+   "V1": 4362,
+   "V2": 4361
+  },
+  "first": "2005-01-03",
+  "last": "2026-10-09",
+  "n_sessions": 5207,
+  "per_member_sessions": {
+   "A1": 5438,
+   "C1": 9569,
+   "E1a": 5438,
+   "S1": 6689,
+   "S2": 9569,
+   "S3": 5438,
+   "V1": 9569,
+   "V2": 9568
+  },
+  "rule": "a session enters only when EVERY member measured it; a member's absent session is NOT MEASURED and is dropped, never filled with a zero"
+ },
+ "attribution": {
+  "equal_weight": {
+   "beats_best_member_at_measured_cost": false,
+   "beats_best_member_with_cost_removed": false,
+   "best_member": "S3",
+   "diluting_member": "S1",
+   "gap_to_best_member": -0.6195545867018893,
+   "gap_with_cost_removed": -0.46392750557709583,
+   "improvement_kind": "NEITHER -- the combination did not improve on its best part",
+   "information_ratio_best_member": 0.3234280637078656,
+   "information_ratio_best_member_with_cost_removed": 0.3331209019691984,
+   "information_ratio_book": -0.29612652299402376,
+   "information_ratio_book_with_cost_removed": -0.1308066036078974,
+   "label": "DILUTED",
+   "rule": "the label is derived: a book that loses to its best part DILUTED; one that beats it with cost removed DIVERSIFIED; one that beats it only at the measured cost bought a COST saving"
+  },
+  "inverse_volatility": {
+   "beats_best_member_at_measured_cost": false,
+   "beats_best_member_with_cost_removed": false,
+   "best_member": "S3",
+   "diluting_member": "S1",
+   "gap_to_best_member": -0.787694277694514,
+   "gap_with_cost_removed": -0.5914526604897172,
+   "improvement_kind": "NEITHER -- the combination did not improve on its best part",
+   "information_ratio_best_member": 0.3234280637078656,
+   "information_ratio_best_member_with_cost_removed": 0.3331209019691984,
+   "information_ratio_book": -0.46426621398664836,
+   "information_ratio_book_with_cost_removed": -0.2583317585205188,
+   "label": "DILUTED",
+   "rule": "the label is derived: a book that loses to its best part DILUTED; one that beats it with cost removed DIVERSIFIED; one that beats it only at the measured cost bought a COST saving"
+  }
+ },
+ "benchmark_book": {
+  "annualized_sharpe": 0.32151482891243444,
+  "average_weight": {
+   "S3": 1.0
+  },
+  "benchmark": "exposure-matched, per member: CASH where the member is market-neutral, buy-and-hold where it is directional",
+  "benchmark_kind": "cash",
+  "best_member": "S3",
+  "cost_convention": "union_of_trades",
+  "cost_drag": 0.053244,
+  "cost_drag_note": "compounded totals are not additive: gross_total_return minus net_total_return is NOT cost_drag, because the cost is deducted session by session inside the compounding. cost_drag is the summed cost series",
+  "cost_drag_per_sleeve": 0.04437,
+  "first": "2006-01-23",
+  "gross_total_return": 1.6409220698775822,
+  "information_ratio": 0.3215148289124344,
+  "information_ratio_of_best_member": 0.3234280637078656,
+  "information_ratio_vs_cash": 0.3215148289124344,
+  "information_ratio_vs_the_other_benchmark": -0.4531154733293587,
+  "information_ratio_with_cost_removed": 0.3331209019691984,
+  "last": "2026-10-09",
+  "mean_per_session": 0.00031763054834857125,
+  "n_sessions": 4724,
+  "net_total_return": 1.5022726348567264,
+  "note": "the benchmark to beat: one member, fully funded, at the same cost",
+  "raw_kurtosis": 9.87016919005413,
+  "sd_per_session": 0.01568272497856592,
+  "skew": -0.31238348049287606,
+  "turnover_total": 24.0
+ },
+ "benchmark_sensitivity": {
+  "A1": {
+   "benchmark_kind": "buy_and_hold",
+   "information_ratio_against_its_declared_benchmark": -0.27921380525031325,
+   "information_ratio_against_that_benchmark_scaled_by_its_exposure": 0.0032045987433298073,
+   "mean_net_exposure": 0.8804707613093049,
+   "note": "the declared buy-and-hold holds the instrument at FULL size; this member is only partly invested, so the declared benchmark is the stricter of the two"
+  },
+  "C1": {
+   "benchmark_kind": "cash",
+   "information_ratio_against_its_declared_benchmark": -0.33707163265792645,
+   "information_ratio_against_that_benchmark_scaled_by_its_exposure": null,
+   "mean_net_exposure": -1.0862642980513145e-18,
+   "note": "its declared benchmark is already exposure-matched (cash for a market-neutral book), so no exposure scaling applies"
+  },
+  "E1a": {
+   "benchmark_kind": "buy_and_hold",
+   "information_ratio_against_its_declared_benchmark": -0.30383201423624734,
+   "information_ratio_against_that_benchmark_scaled_by_its_exposure": -0.30383201423624734,
+   "mean_net_exposure": 1.0,
+   "note": "the declared buy-and-hold holds the instrument at FULL size; this member is only partly invested, so the declared benchmark is the stricter of the two"
+  },
+  "S1": {
+   "benchmark_kind": "buy_and_hold",
+   "information_ratio_against_its_declared_benchmark": -0.35731354559870676,
+   "information_ratio_against_that_benchmark_scaled_by_its_exposure": -0.37083590503257663,
+   "mean_net_exposure": -0.14934967857676784,
+   "note": "the declared buy-and-hold holds the instrument at FULL size; this member is only partly invested, so the declared benchmark is the stricter of the two"
+  },
+  "S2": {
+   "benchmark_kind": "cash",
+   "information_ratio_against_its_declared_benchmark": -0.33707163265792645,
+   "information_ratio_against_that_benchmark_scaled_by_its_exposure": null,
+   "mean_net_exposure": -1.0862642980513145e-18,
+   "note": "its declared benchmark is already exposure-matched (cash for a market-neutral book), so no exposure scaling applies"
+  },
+  "S3": {
+   "benchmark_kind": "cash",
+   "information_ratio_against_its_declared_benchmark": 0.3234280637078656,
+   "information_ratio_against_that_benchmark_scaled_by_its_exposure": null,
+   "mean_net_exposure": 0.0,
+   "note": "its declared benchmark is already exposure-matched (cash for a market-neutral book), so no exposure scaling applies"
+  },
+  "V1": {
+   "benchmark_kind": "cash",
+   "information_ratio_against_its_declared_benchmark": -0.47171229913836366,
+   "information_ratio_against_that_benchmark_scaled_by_its_exposure": null,
+   "mean_net_exposure": 7.030261928976966e-18,
+   "note": "its declared benchmark is already exposure-matched (cash for a market-neutral book), so no exposure scaling applies"
+  },
+  "V2": {
+   "benchmark_kind": "cash",
+   "information_ratio_against_its_declared_benchmark": -0.3785736148760746,
+   "information_ratio_against_that_benchmark_scaled_by_its_exposure": null,
+   "mean_net_exposure": 0.003920881132632128,
+   "note": "its declared benchmark is already exposure-matched (cash for a market-neutral book), so no exposure scaling applies"
+  }
+ },
+ "best_member_robust_to_the_benchmark_choice": {
+  "declared": "S3",
+  "highest_reading_under_the_exposure_scaled_alternative": "A1",
+  "note": "the comparison to the best part is drawn against each member's DECLARED exposure-matched benchmark. The one member whose shortfall is mostly the benchmark's sizing is A1, and scaling its benchmark by its own mean exposure moves it from negative to about zero -- still below the best member, so the ranking does not turn on the benchmark convention"
+ },
+ "best_single_member": {
+  "criterion": "highest information ratio against the member's own benchmark",
+  "information_ratio": 0.3234280637078656,
+  "member": "S3",
+  "n_measured": 8,
+  "note": "the best member is selected ON the measurement window, which favours the benchmark: beating an in-window maximum is a stronger claim than beating a member fixed in advance",
+  "ranking": [
+   {
+    "information_ratio": -0.33707163265792645,
+    "member": "S2",
+    "net_total_return": -0.5749867075511972
+   },
+   {
+    "information_ratio": -0.47171229913836366,
+    "member": "V1",
+    "net_total_return": -0.6797870752813466
+   },
+   {
+    "information_ratio": -0.3785736148760746,
+    "member": "V2",
+    "net_total_return": -0.6213225414699639
+   },
+   {
+    "information_ratio": -0.33707163265792645,
+    "member": "C1",
+    "net_total_return": -0.5749867075511972
+   },
+   {
+    "information_ratio": -0.27921380525031325,
+    "member": "A1",
+    "net_total_return": 5.830645436488235
+   },
+   {
+    "information_ratio": -0.30383201423624734,
+    "member": "E1a",
+    "net_total_return": 5.5614282401319795
+   },
+   {
+    "information_ratio": 0.3234280637078656,
+    "member": "S3",
+    "net_total_return": 1.5246767963436225
+   },
+   {
+    "information_ratio": -0.35731354559870676,
+    "member": "S1",
+    "net_total_return": -0.5155729992193698
+   }
+  ]
+ },
+ "books": {
+  "equal_weight": {
+   "annualized_sharpe": 0.13950709324466587,
+   "average_weight": {
+    "A1": 0.125,
+    "C1": 0.125,
+    "E1a": 0.125,
+    "S1": 0.125,
+    "S2": 0.125,
+    "S3": 0.125,
+    "V1": 0.125,
+    "V2": 0.125
+   },
+   "benchmark": "exposure-matched, per member: CASH where the member is market-neutral, buy-and-hold where it is directional",
+   "benchmark_kind": "mixed",
+   "best_member": "S3",
+   "contributions": [
+    {
+     "average_weight": 0.125,
+     "information_ratio_without_it": -0.2720497089234322,
+     "ir_change_from_adding_it": -0.024076814070591535,
+     "mean_contribution": -1.931936648856173e-05,
+     "member": "S2",
+     "share_of_book_net_before_netting": -0.33229049375202246,
+     "total_contribution": -0.09126468729196562
+    },
+    {
+     "average_weight": 0.125,
+     "information_ratio_without_it": -0.2393342931632813,
+     "ir_change_from_adding_it": -0.05679222983074245,
+     "mean_contribution": -2.6853024480776894e-05,
+     "member": "V1",
+     "share_of_book_net_before_netting": -0.46186839349703707,
+     "total_contribution": -0.12685368764719004
+    },
+    {
+     "average_weight": 0.125,
+     "information_ratio_without_it": -0.2607302929916471,
+     "ir_change_from_adding_it": -0.03539623000237668,
+     "mean_contribution": -2.2213083425964432e-05,
+     "member": "V2",
+     "share_of_book_net_before_netting": -0.3820620341634244,
+     "total_contribution": -0.10493460610425598
+    },
+    {
+     "average_weight": 0.125,
+     "information_ratio_without_it": -0.27204970892343205,
+     "ir_change_from_adding_it": -0.0240768140705917,
+     "mean_contribution": -1.931936648856173e-05,
+     "member": "C1",
+     "share_of_book_net_before_netting": -0.33229049375202246,
+     "total_contribution": -0.09126468729196562
+    },
+    {
+     "average_weight": 0.125,
+     "information_ratio_without_it": -0.2766104701473928,
+     "ir_change_from_adding_it": -0.019516052846630938,
+     "mean_contribution": 6.203321429800075e-05,
+     "member": "A1",
+     "share_of_book_net_before_netting": 1.06696290586505,
+     "total_contribution": 0.2930449043437556
+    },
+    {
+     "average_weight": 0.125,
+     "information_ratio_without_it": -0.273013336444028,
+     "ir_change_from_adding_it": -0.02311318654999578,
+     "mean_contribution": 6.111996462224837e-05,
+     "member": "E1a",
+     "share_of_book_net_before_netting": 1.051255134812914,
+     "total_contribution": 0.2887307128755013
+    },
+    {
+     "average_weight": 0.125,
+     "information_ratio_without_it": -0.506688758559933,
+     "ir_change_from_adding_it": 0.21056223556590925,
+     "mean_contribution": 3.9938630143910104e-05,
+     "member": "S3",
+     "share_of_book_net_before_netting": 0.6869390431698001,
+     "total_contribution": 0.18867008879983133
+    },
+    {
+     "average_weight": 0.125,
+     "information_ratio_without_it": -0.23210154840110767,
+     "ir_change_from_adding_it": -0.06402497459291609,
+     "mean_contribution": -1.724697666137023e-05,
+     "member": "S1",
+     "share_of_book_net_before_netting": -0.2966456686832581,
+     "total_contribution": -0.08147471774831297
+    }
+   ],
+   "cost_convention": "per_sleeve_sum",
+   "cost_drag": 0.22546083698317076,
+   "cost_drag_note": "compounded totals are not additive: gross_total_return minus net_total_return is NOT cost_drag, because the cost is deducted session by session inside the compounding. cost_drag is the summed cost series",
+   "cost_drag_per_sleeve": 0.22546083698317076,
+   "first": "2006-01-23",
+   "gross_total_return": 0.48672527889396466,
+   "information_ratio": -0.29612652299402376,
+   "information_ratio_of_best_member": 0.3234280637078656,
+   "information_ratio_vs_cash": 0.13950709324466584,
+   "information_ratio_vs_the_other_benchmark": -1.2182893346162296,
+   "information_ratio_with_cost_removed": -0.1308066036078974,
+   "last": "2026-10-09",
+   "mean_per_session": 5.813999151892422e-05,
+   "n_sessions": 4724,
+   "net_total_return": 0.18660979465627792,
+   "raw_kurtosis": 7.5469128956952805,
+   "sd_per_session": 0.00661574785376841,
+   "skew": -0.39787716601726675,
+   "turnover_total": null
+  },
+  "inverse_volatility": {
+   "annualized_sharpe": -0.10145564036625024,
+   "average_weight": {
+    "A1": 0.08531019080925781,
+    "C1": 0.14487371212765976,
+    "E1a": 0.08079078009242804,
+    "S1": 0.18501254193656744,
+    "S2": 0.14487371212765976,
+    "S3": 0.06774708306956517,
+    "V1": 0.14890844377821638,
+    "V2": 0.1424835360586449
+   },
+   "benchmark": "exposure-matched, per member: CASH where the member is market-neutral, buy-and-hold where it is directional",
+   "benchmark_kind": "mixed",
+   "best_member": "S3",
+   "contributions": [
+    {
+     "average_weight": 0.14487371212765976,
+     "information_ratio_without_it": -0.4758072656624504,
+     "ir_change_from_adding_it": 0.01154105167580205,
+     "mean_contribution": -2.5707493972488544e-05,
+     "member": "S2",
+     "share_of_book_net_before_netting": 0.7563780691122124,
+     "total_contribution": -0.12144220152603588
+    },
+    {
+     "average_weight": 0.14890844377821638,
+     "information_ratio_without_it": -0.42829041660806916,
+     "ir_change_from_adding_it": -0.0359757973785792,
+     "mean_contribution": -3.620032168666694e-05,
+     "member": "V1",
+     "share_of_book_net_before_netting": 1.06510301812789,
+     "total_contribution": -0.17101031964781463
+    },
+    {
+     "average_weight": 0.1424835360586449,
+     "information_ratio_without_it": -0.46178996218514273,
+     "ir_change_from_adding_it": -0.0024762518015056245,
+     "mean_contribution": -2.8981731735199413e-05,
+     "member": "V2",
+     "share_of_book_net_before_netting": 0.8527142440588596,
+     "total_contribution": -0.13690970071708203
+    },
+    {
+     "average_weight": 0.14487371212765976,
+     "information_ratio_without_it": -0.4758072656624503,
+     "ir_change_from_adding_it": 0.011541051675801939,
+     "mean_contribution": -2.5707493972488544e-05,
+     "member": "C1",
+     "share_of_book_net_before_netting": 0.7563780691122124,
+     "total_contribution": -0.12144220152603588
+    },
+    {
+     "average_weight": 0.08531019080925781,
+     "information_ratio_without_it": -0.4286615212260842,
+     "ir_change_from_adding_it": -0.03560469276056416,
+     "mean_contribution": 4.589303557261121e-05,
+     "member": "A1",
+     "share_of_book_net_before_netting": -1.3502866389566441,
+     "total_contribution": 0.21679870004501536
+    },
+    {
+     "average_weight": 0.08079078009242804,
+     "information_ratio_without_it": -0.44243017154742387,
+     "ir_change_from_adding_it": -0.02183604243922449,
+     "mean_contribution": 3.769531792356657e-05,
+     "member": "E1a",
+     "share_of_book_net_before_netting": -1.1090895058114543,
+     "total_contribution": 0.1780726818709285
+    },
+    {
+     "average_weight": 0.06774708306956517,
+     "information_ratio_without_it": -0.5662619164687958,
+     "ir_change_from_adding_it": 0.1019957024821474,
+     "mean_contribution": 2.3089135667549395e-05,
+     "member": "S3",
+     "share_of_book_net_before_netting": -0.6793394903595249,
+     "total_contribution": 0.10907307689350335
+    },
+    {
+     "average_weight": 0.18501254193656744,
+     "information_ratio_without_it": -0.37107126632746323,
+     "ir_change_from_adding_it": -0.09319494765918512,
+     "mean_contribution": -2.4068072534156074e-05,
+     "member": "S1",
+     "share_of_book_net_before_netting": 0.7081422347164477,
+     "total_contribution": -0.1136975746513533
+    }
+   ],
+   "cost_convention": "per_sleeve_sum",
+   "cost_drag": 0.27822468143221674,
+   "cost_drag_note": "compounded totals are not additive: gross_total_return minus net_total_return is NOT cost_drag, because the cost is deducted session by session inside the compounding. cost_drag is the summed cost series",
+   "cost_drag_per_sleeve": 0.27822468143221674,
+   "first": "2006-01-23",
+   "gross_total_return": 0.05212871857300061,
+   "information_ratio": -0.46426621398664836,
+   "information_ratio_of_best_member": 0.3234280637078656,
+   "information_ratio_vs_cash": -0.10145564036625022,
+   "information_ratio_vs_the_other_benchmark": -1.0723345924889873,
+   "information_ratio_with_cost_removed": -0.2583317585205188,
+   "last": "2026-10-09",
+   "mean_per_session": -3.398762473727238e-05,
+   "n_sessions": 4724,
+   "net_total_return": -0.20342094806387756,
+   "raw_kurtosis": 5.987656039332012,
+   "sd_per_session": 0.005317957821802267,
+   "skew": -0.3107974674939487,
+   "turnover_total": null
+  }
+ },
+ "candidates_not_in_the_combination": [
+  {
+   "candidates": "the 14 Apex bots",
+   "reason": "their per-session path is a REALISED balance path from a bar-modelled tester feed, with no measured cost figure of the 22.185 bps kind that the books carry, so a common cost convention cannot be imposed on them without inventing one. They also stay WITHHELD. P1 correlates the six families that have such a path; this unit does not combine them.",
+   "status": "NOT MEASURED here"
+  },
+  {
+   "candidates": "the 8 DCC signals",
+   "reason": "withheld, and no measured cost figure comparable to the books'. Their correlation is P1's measurement, not one this unit may convert into a book without a cost basis it does not have.",
+   "status": "NOT MEASURED here"
+  },
+  {
+   "candidates": "Apex_QuoteLadder_EURUSD",
+   "reason": "no realised session exists: P1 records 0 closing deals, 0 of them boundary-closed",
+   "status": "NOT MEASURED"
+  }
+ ],
+ "cross_reference_to_P1": {
+  "caveat": "P1's candidate set (21, including the bots and the DCC signals) is NOT this unit's member set (8 books). The two numbers are not the same measurement and do not substitute for each other.",
+  "its_finding": "median pairwise correlation 0.01645068192795378; 200 of the 210 pairs below the 0.8 floor",
+  "its_window": "2013-01-01..2026-08-31 over 21 candidates",
+  "label": "FETCHED",
+  "source": "out/wave_portfolio/P1.json :: matrix.verdict",
+  "why_this_unit_still_dilutes": "a low pairwise correlation is NECESSARY for a hedge and not sufficient. A blend of books whose own excess returns are near zero or negative is a smoother way to earn the same nothing, and it cannot reach a member that carries a positive information ratio on its own. That is measured here rather than argued: the combinations' variance falls and their information ratio still sits below the best member's."
+ },
+ "declared_before_the_run": {
+  "best_member_criterion": "highest information ratio against the member's own benchmark",
+  "books": [
+   "equal_weight",
+   "inverse_volatility",
+   "best_single_member"
+  ],
+  "cost_bps": 22.185,
+  "deflation_units": "declared annualised basis, periods_per_year=252, via the deflator",
+  "held_out_fraction": 0.5,
+  "inverse_volatility": {
+   "lookback_sessions": 252,
+   "rebalance_sessions": 21
+  },
+  "periods_per_year": 252.0
+ },
+ "deliverable": "the three books -- equal weight, inverse volatility, best single member",
+ "disk_free_kb": 810892,
+ "does_the_whole_beat_its_best_part": {
+  "best_member": "S3",
+  "equal_weight": false,
+  "inverse_volatility": false,
+  "note": "None means the comparison could not be measured. False is a result: the combination DILUTED, and the member responsible is named in the attribution"
+ },
+ "evidence_labels": {
+  "FETCHED": [
+   "every member's recorded net total return, from the record named against it",
+   "every member's cost basis (22.185 bps, the programme's measured figure)",
+   "the 25-trial registry the deflated Sharpe is fed, plus the two combinations"
+  ],
+  "INFERRED": [
+   "the alignment of members whose own calendars differ: the common window is the intersection of their measured sessions",
+   "the member-level attribution of the book's shortfall, by leave-one-out"
+  ],
+  "MEASURED": [
+   "every member's re-measured net series, and its reproduction of its own record",
+   "the three books, their contributions, the union and per-sleeve cost, the gate",
+   "the held-out half of the window, on the identical dates"
+  ],
+  "UNVERIFIED": [
+   "that 252 is the right period factor for every member's own book; it is the programme's declared constant, cross-checked on one corpus only"
+  ]
+ },
+ "gate": {
+  "equal_weight": {
+   "conditions": {
+    "deflated_sharpe_ge_0.97": false,
+    "pbo_below_0.5": true,
+    "positive_information_ratio": false,
+    "positive_net_at_measured_cost": true
+   },
+   "gate_passed": false,
+   "inputs": {
+    "deflated_sharpe_bar_annualised": 0.4968905050837928,
+    "deflated_sharpe_phi_z": 0.0002580016023789182,
+    "n_trials": 27,
+    "n_trials_source": "cross_sectional.s2_registry() (25 declared) plus the two combinations",
+    "raw_kurtosis": 7.5469128956952805,
+    "sample_length": 4724.0,
+    "sharpe_annualised": 0.13950709324466587,
+    "skew": -0.39787716601726675,
+    "trial_sharpe_variance_per_period": 0.0008566897067855917,
+    "units": "per_period_in, annualised basis declared"
+   },
+   "not_measured": [],
+   "pbo": 0.0,
+   "portfolio_condition": {
+    "beats_its_best_part_on_the_held_out_half": false
+   },
+   "verdict": "fails positive_information_ratio, deflated_sharpe_ge_0.97, beats_its_best_part_on_the_held_out_half"
+  },
+  "inverse_volatility": {
+   "conditions": {
+    "deflated_sharpe_ge_0.97": false,
+    "pbo_below_0.5": true,
+    "positive_information_ratio": false,
+    "positive_net_at_measured_cost": false
+   },
+   "gate_passed": false,
+   "inputs": {
+    "deflated_sharpe_bar_annualised": 0.4962160758312001,
+    "deflated_sharpe_phi_z": 3.00335094312353e-06,
+    "n_trials": 27,
+    "n_trials_source": "cross_sectional.s2_registry() (25 declared) plus the two combinations",
+    "raw_kurtosis": 5.987656039332012,
+    "sample_length": 4724.0,
+    "sharpe_annualised": -0.10145564036625024,
+    "skew": -0.3107974674939487,
+    "trial_sharpe_variance_per_period": 0.0008566897067855917,
+    "units": "per_period_in, annualised basis declared"
+   },
+   "not_measured": [],
+   "pbo": 0.0,
+   "portfolio_condition": {
+    "beats_its_best_part_on_the_held_out_half": false
+   },
+   "verdict": "fails positive_net_at_measured_cost, positive_information_ratio, deflated_sharpe_ge_0.97, beats_its_best_part_on_the_held_out_half"
+  }
+ },
+ "generated_at": "2026-10-20T06:07:18.446042+00:00",
+ "held_out": {
+  "equal_weight": {
+   "beats_best_member_on_held_out": false,
+   "first": "2015-11-17",
+   "information_ratio_best_member": 0.5289436575385291,
+   "information_ratio_book": -0.09364251039172808,
+   "last": "2026-10-09",
+   "n_sessions": 2362,
+   "net_total_return": 0.35847477836327646,
+   "note": "the held-out half is a DISCIPLINE, not virgin data: every window in this programme has been read by an earlier wave"
+  },
+  "inverse_volatility": {
+   "beats_best_member_on_held_out": false,
+   "first": "2015-11-17",
+   "information_ratio_best_member": 0.5289436575385291,
+   "information_ratio_book": -0.23474988464102312,
+   "last": "2026-10-09",
+   "n_sessions": 2362,
+   "net_total_return": 0.11183064318866531,
+   "note": "the held-out half is a DISCIPLINE, not virgin data: every window in this programme has been read by an earlier wave"
+  }
+ },
+ "limits": [
+  "Four of the eight members (S2, V1, V2, C1) are VARIANTS OF ONE cross-sectional signal, so this is not a portfolio of eight independent ideas. The correlation measurement says how much of the book is one bet.",
+  "Every member is re-measured on the data it was recorded on. The windows differ before alignment; the common window is stated, and the sessions each member lost to it are reported rather than truncated silently.",
+  "The inverse-volatility book needs a 252-session lookback inside the window, so all three books are measured on the post-warmup dates. The sessions lost are reported; they are not filled.",
+  "Every member is compared with its DECLARED exposure-matched benchmark. Where that benchmark is buy-and-hold it holds the instrument at FULL size, while several members are only partly invested, so the declared benchmark is the STRICTER of the two. The exposure-scaled reading is reported beside it for every directional member, and the only member whose verdict changes under it is A1, which moves from negative to about zero and stays below the best member.",
+  "The best member is selected ON the measurement window. That favours the benchmark, so beating it is a stronger claim than beating a member fixed in advance -- and losing to it is a weaker one.",
+  "The union of trades is NOT MEASURED for the whole book. Five members' positions reproduce their own recorded cost to the digit (S2, C1, A1, E1a, S3); the other three do not (V1 at 2.04x, V2 at 0.53x, S1 at 3.47x -- a band book's held weights and a vol-weighted book's targets are not what their engines charged), and the book therefore charges the PER-SLEEVE SUM, which is an upper bound on the union cost. On the five that do reconcile, netting saves 0.00% of turnover to the digit, so the cost convention cannot change anything here; and the combinations lose to the best member on GROSS as well as net (-0.46 and -0.59 of information ratio), so what decides the result is not a cost saving in either convention.",
+  "No member is promoted, and no combination is promoted by this record. The 14 bots stay withheld: a combination would need to clear the full gate on held-out data first.",
+  "Every window in this programme has been read before, by an earlier wave. The held-out half is a discipline -- a rule fixed before the reading -- not a claim of virgin data."
+ ],
+ "measurement_window": {
+  "first": "2006-01-23",
+  "last": "2026-10-09",
+  "n_sessions": 4724,
+  "rule": "all three books and the benchmark are measured on the SAME dates; the window is the one the inverse-volatility book can be measured on",
+  "sessions_lost_to_the_inverse_volatility_warmup": 483
+ },
+ "members": [
+  {
+   "cost_bps": 22.185,
+   "family": "cross_sectional",
+   "first_session": "1988-10-13",
+   "has_positions_for_the_union_cost": true,
+   "id": "S2",
+   "label": "cross-sectional, equal weights, 252/10/21",
+   "last_session": "2026-10-12",
+   "measured_net_total_return": 0.9869750082061213,
+   "measured_net_total_return_on_the_records_own_window": 0.9869750082061213,
+   "n_sessions": 9569,
+   "note": "the base cross-sectional book; four of the eight members are variants of it",
+   "recorded_net_total_return": 0.9869750082061213,
+   "reproduces_its_record": true,
+   "reproduction_window": null,
+   "source_record": "out/wave_control/C2.json"
+  },
+  {
+   "cost_bps": 22.185,
+   "family": "cross_sectional",
+   "first_session": "1988-10-13",
+   "has_positions_for_the_union_cost": true,
+   "id": "V1",
+   "label": "cross-sectional, inverse-volatility weights",
+   "last_session": "2026-10-12",
+   "measured_net_total_return": 0.07620192273486581,
+   "measured_net_total_return_on_the_records_own_window": 0.07620192273486581,
+   "n_sessions": 9569,
+   "note": "",
+   "recorded_net_total_return": 0.07620192273486581,
+   "reproduces_its_record": true,
+   "reproduction_window": null,
+   "source_record": "out/wave_sharpe/V1.json"
+  },
+  {
+   "cost_bps": 22.185,
+   "family": "cross_sectional",
+   "first_session": "1988-10-14",
+   "has_positions_for_the_union_cost": true,
+   "id": "V2",
+   "label": "cross-sectional, no-trade band",
+   "last_session": "2026-10-12",
+   "measured_net_total_return": 0.5789218564915655,
+   "measured_net_total_return_on_the_records_own_window": 0.5789218564915655,
+   "n_sessions": 9568,
+   "note": "",
+   "recorded_net_total_return": 0.5789218564915655,
+   "reproduces_its_record": true,
+   "reproduction_window": null,
+   "source_record": "out/wave_sharpe/V2.json"
+  },
+  {
+   "cost_bps": 22.185,
+   "family": "cross_sectional",
+   "first_session": "1988-10-13",
+   "has_positions_for_the_union_cost": true,
+   "id": "C1",
+   "label": "cross-sectional on the splice-repaired corpus",
+   "last_session": "2026-10-12",
+   "measured_net_total_return": 0.37490203622891993,
+   "measured_net_total_return_on_the_records_own_window": 0.37490203622891993,
+   "n_sessions": 9569,
+   "note": "",
+   "recorded_net_total_return": 0.37490203622891993,
+   "reproduces_its_record": true,
+   "reproduction_window": null,
+   "source_record": "out/wave_control/C1.json"
+  },
+  {
+   "cost_bps": 22.185,
+   "family": "macro",
+   "first_session": "2005-01-03",
+   "has_positions_for_the_union_cost": true,
+   "id": "A1",
+   "label": "yield-curve cash dial on the NASDAQ Composite",
+   "last_session": "2026-10-09",
+   "measured_net_total_return": 6.882602356608736,
+   "measured_net_total_return_on_the_records_own_window": 6.882602356608736,
+   "n_sessions": 5438,
+   "note": "",
+   "recorded_net_total_return": 6.882602356608736,
+   "reproduces_its_record": true,
+   "reproduction_window": [
+    "2005-01-01",
+    "2026-10-16"
+   ],
+   "source_record": "out/wave_alpha/A1.json"
+  },
+  {
+   "cost_bps": 22.185,
+   "family": "macro",
+   "first_session": "2005-01-03",
+   "has_positions_for_the_union_cost": true,
+   "id": "E1a",
+   "label": "yield-curve two-asset rotation",
+   "last_session": "2026-10-09",
+   "measured_net_total_return": 6.909964584274704,
+   "measured_net_total_return_on_the_records_own_window": 6.909964584274704,
+   "n_sessions": 5438,
+   "note": "the cost path is reconstructed from the reading's own exposures and reconciles to its cost_drag (0.026622)",
+   "recorded_net_total_return": 6.909964584274704,
+   "reproduces_its_record": true,
+   "reproduction_window": null,
+   "source_record": "out/wave_evolve2/E1.json"
+  },
+  {
+   "cost_bps": 22.185,
+   "family": "macro",
+   "first_session": "2005-01-03",
+   "has_positions_for_the_union_cost": true,
+   "id": "S3",
+   "label": "the pre-registered term-spread book",
+   "last_session": "2026-10-09",
+   "measured_net_total_return": 1.2564617095445811,
+   "measured_net_total_return_on_the_records_own_window": 1.2564617095445811,
+   "n_sessions": 5438,
+   "note": "the cost path is reconstructed from the reading's own exposures and reconciles to its cost_drag (0.053244)",
+   "recorded_net_total_return": 1.2564617095445811,
+   "reproduces_its_record": true,
+   "reproduction_window": null,
+   "source_record": "out/wave_shape/S3.json"
+  },
+  {
+   "cost_bps": 22.185,
+   "family": "fx",
+   "first_session": "1999-01-04",
+   "has_positions_for_the_union_cost": true,
+   "id": "S1",
+   "label": "the FX carry book",
+   "last_session": "2026-10-09",
+   "measured_net_total_return": -0.24525906444621892,
+   "measured_net_total_return_on_the_records_own_window": -0.4352835700391008,
+   "n_sessions": 6689,
+   "note": "the series runs from the instrument's own first session; the record's own figure is on its TEST window, so reproduction is checked there",
+   "recorded_net_total_return": -0.4352835700391008,
+   "reproduces_its_record": true,
+   "reproduction_window": [
+    "2013-01-01",
+    "2026-10-09"
+   ],
+   "source_record": "out/wave_shape/S1.json"
+  }
+ ],
+ "members_that_help_and_dilute": {
+  "equal_weight": {
+   "dilute": [
+    "A1",
+    "C1",
+    "E1a",
+    "S1",
+    "S2",
+    "V1",
+    "V2"
+   ],
+   "help": [
+    "S3"
+   ],
+   "not_measured": [],
+   "rule": "a member HELPS when the book reads a higher information ratio with it than without it (leave-one-out, weights renormalised)"
+  },
+  "inverse_volatility": {
+   "dilute": [
+    "A1",
+    "E1a",
+    "S1",
+    "V1",
+    "V2"
+   ],
+   "help": [
+    "C1",
+    "S2",
+    "S3"
+   ],
+   "not_measured": [],
+   "rule": "a member HELPS when the book reads a higher information ratio with it than without it (leave-one-out, weights renormalised)"
+  }
+ },
+ "schema": {
+  "alignment": "the common window, its session count and what each member lost to it",
+  "attribution": "whether the whole beats its best part, and which claim that supports",
+  "benchmark_sensitivity": "each member against its own benchmark scaled by its exposure",
+  "books": "equal_weight, inverse_volatility and best_single_member, with their readings",
+  "candidates_not_in_the_combination": "who was left out, and why",
+  "contributions": "per member: its share, and what the book reads WITHOUT it",
+  "cross_reference_to_P1": "what the correlation measurement says, and what it cannot",
+  "gate": "every condition, with unmeasured inputs named",
+  "limits": "what this measurement does not cover",
+  "members": "each member: its record, its re-measured total, whether it reproduces",
+  "union_cost": "the merged-position cost beside the per-sleeve sum",
+  "unit": "P2 -- the combinations"
+ },
+ "union_cost": {
+  "equal_weight": {
+   "cost_convention": "per_sleeve_sum",
+   "cost_drag_merged": 0.22546083698317076,
+   "cost_drag_per_sleeve": 0.22546083698317076,
+   "cost_reconciliation": [
+    {
+     "entry_charged": true,
+     "implied_cost": 0.39666780000000074,
+     "measured": true,
+     "member": "S2",
+     "ratio": 0.9999999999999977,
+     "reconciles": true,
+     "recorded_cost": 0.3966677999999998,
+     "turnover": 178.80000000000032
+    },
+    {
+     "entry_charged": true,
+     "implied_cost": 0.4968852392321827,
+     "measured": true,
+     "member": "V1",
+     "ratio": 2.0359550256780534,
+     "reconciles": false,
+     "recorded_cost": 1.0116360000000042,
+     "turnover": 223.9735132892417
+    },
+    {
+     "entry_charged": false,
+     "implied_cost": 0.8671312534392591,
+     "measured": true,
+     "member": "V2",
+     "ratio": 0.5345453021614622,
+     "reconciles": false,
+     "recorded_cost": 0.46352093788333626,
+     "turnover": 390.8637608470855
+    },
+    {
+     "entry_charged": true,
+     "implied_cost": 0.3964459500000007,
+     "measured": true,
+     "member": "C1",
+     "ratio": 0.9999999999999978,
+     "reconciles": true,
+     "recorded_cost": 0.3964459499999998,
+     "turnover": 178.70000000000033
+    },
+    {
+     "entry_charged": false,
+     "implied_cost": 0.013310999999999998,
+     "measured": true,
+     "member": "A1",
+     "ratio": 1.0000000000000002,
+     "reconciles": true,
+     "recorded_cost": 0.013311,
+     "turnover": 6.0
+    },
+    {
+     "entry_charged": false,
+     "implied_cost": 0.026621999999999996,
+     "measured": true,
+     "member": "E1a",
+     "ratio": 1.0000000000000002,
+     "reconciles": true,
+     "recorded_cost": 0.026622,
+     "turnover": 12.0
+    },
+    {
+     "entry_charged": false,
+     "implied_cost": 0.05324399999999999,
+     "measured": true,
+     "member": "S3",
+     "ratio": 1.0000000000000002,
+     "reconciles": true,
+     "recorded_cost": 0.053244,
+     "turnover": 24.0
+    },
+    {
+     "entry_charged": true,
+     "implied_cost": 0.23072399999999998,
+     "measured": true,
+     "member": "S1",
+     "ratio": 3.4711538461538614,
+     "reconciles": false,
+     "recorded_cost": 0.8008785000000035,
+     "turnover": 104.0
+    }
+   ],
+   "cost_saving": 0.0,
+   "members_whose_positions_reconcile_to_their_recorded_cost": [
+    "S2",
+    "C1",
+    "A1",
+    "E1a",
+    "S3"
+   ],
+   "members_without_positions": [],
+   "netted_spaces": [
+    "EQ",
+    "NASDAQ",
+    "UST10Y_DURATION"
+   ],
+   "not_measured_reason": "the union of trades needs every member's positions to reproduce its own recorded cost; these do not: V1, V2, S1",
+   "note": "the merged turnover is what ONE account holding the union of the positions would trade; the per-sleeve figure is what the members trade separately",
+   "turnover_saving": null,
+   "turnover_total_merged": null,
+   "turnover_total_per_sleeve": 76.6672226836624,
+   "union_measured_for_the_whole_book": false,
+   "union_sensitivity_on_the_reconciling_part": {
+    "members": [
+     "S2",
+     "C1",
+     "A1",
+     "E1a",
+     "S3"
+    ],
+    "merged_cost": 0.11491830000000004,
+    "merged_turnover": 51.79999999999993,
+    "netted_spaces": [
+     "EQ",
+     "NASDAQ",
+     "UST10Y_DURATION"
+    ],
+    "saving_share_of_turnover": 0.0,
+    "sleeve_cost": 0.11491829999999983,
+    "sleeve_turnover": 51.79999999999993,
+    "weights": "equal within the subset (NOT the book's weights)"
+   }
+  },
+  "inverse_volatility": {
+   "cost_convention": "per_sleeve_sum",
+   "cost_drag_merged": 0.27822468143221674,
+   "cost_drag_per_sleeve": 0.27822468143221674,
+   "cost_reconciliation": [
+    {
+     "entry_charged": true,
+     "implied_cost": 0.39666780000000074,
+     "measured": true,
+     "member": "S2",
+     "ratio": 0.9999999999999977,
+     "reconciles": true,
+     "recorded_cost": 0.3966677999999998,
+     "turnover": 178.80000000000032
+    },
+    {
+     "entry_charged": true,
+     "implied_cost": 0.4968852392321827,
+     "measured": true,
+     "member": "V1",
+     "ratio": 2.0359550256780534,
+     "reconciles": false,
+     "recorded_cost": 1.0116360000000042,
+     "turnover": 223.9735132892417
+    },
+    {
+     "entry_charged": false,
+     "implied_cost": 0.8671312534392591,
+     "measured": true,
+     "member": "V2",
+     "ratio": 0.5345453021614622,
+     "reconciles": false,
+     "recorded_cost": 0.46352093788333626,
+     "turnover": 390.8637608470855
+    },
+    {
+     "entry_charged": true,
+     "implied_cost": 0.3964459500000007,
+     "measured": true,
+     "member": "C1",
+     "ratio": 0.9999999999999978,
+     "reconciles": true,
+     "recorded_cost": 0.3964459499999998,
+     "turnover": 178.70000000000033
+    },
+    {
+     "entry_charged": false,
+     "implied_cost": 0.013310999999999998,
+     "measured": true,
+     "member": "A1",
+     "ratio": 1.0000000000000002,
+     "reconciles": true,
+     "recorded_cost": 0.013311,
+     "turnover": 6.0
+    },
+    {
+     "entry_charged": false,
+     "implied_cost": 0.026621999999999996,
+     "measured": true,
+     "member": "E1a",
+     "ratio": 1.0000000000000002,
+     "reconciles": true,
+     "recorded_cost": 0.026622,
+     "turnover": 12.0
+    },
+    {
+     "entry_charged": false,
+     "implied_cost": 0.05324399999999999,
+     "measured": true,
+     "member": "S3",
+     "ratio": 1.0000000000000002,
+     "reconciles": true,
+     "recorded_cost": 0.053244,
+     "turnover": 24.0
+    },
+    {
+     "entry_charged": true,
+     "implied_cost": 0.23072399999999998,
+     "measured": true,
+     "member": "S1",
+     "ratio": 3.4711538461538614,
+     "reconciles": false,
+     "recorded_cost": 0.8008785000000035,
+     "turnover": 104.0
+    }
+   ],
+   "cost_saving": 0.0,
+   "members_whose_positions_reconcile_to_their_recorded_cost": [
+    "S2",
+    "C1",
+    "A1",
+    "E1a",
+    "S3"
+   ],
+   "members_without_positions": [],
+   "netted_spaces": [
+    "EQ",
+    "NASDAQ",
+    "UST10Y_DURATION"
+   ],
+   "not_measured_reason": "the union of trades needs every member's positions to reproduce its own recorded cost; these do not: V1, V2, S1",
+   "note": "the merged turnover is what ONE account holding the union of the positions would trade; the per-sleeve figure is what the members trade separately",
+   "turnover_saving": null,
+   "turnover_total_merged": null,
+   "turnover_total_per_sleeve": 88.93265987127207,
+   "union_measured_for_the_whole_book": false,
+   "union_sensitivity_on_the_reconciling_part": {
+    "members": [
+     "S2",
+     "C1",
+     "A1",
+     "E1a",
+     "S3"
+    ],
+    "merged_cost": 0.11491830000000004,
+    "merged_turnover": 51.79999999999993,
+    "netted_spaces": [
+     "EQ",
+     "NASDAQ",
+     "UST10Y_DURATION"
+    ],
+    "saving_share_of_turnover": 0.0,
+    "sleeve_cost": 0.11491829999999983,
+    "sleeve_turnover": 51.79999999999993,
+    "weights": "equal within the subset (NOT the book's weights)"
+   }
+  }
+ },
+ "unit": "P2",
+ "wave": "WAVE_PORTFOLIO",
+ "withheld": {
+  "bots_withheld": 14,
+  "dcc_signals_withheld": 8,
+  "promoted_by_this_record": [],
+  "rule": "nothing is promoted here. The 14 bots and the 8 DCC signals stay withheld unless a combination clears the full gate on held-out data, and neither combination does"
+ }
+}

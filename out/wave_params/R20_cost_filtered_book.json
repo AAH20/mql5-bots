@@ -1,0 +1,142 @@
+{
+  "best_single_by_sharpe": "EURUSD",
+  "book_equal_weight": {
+    "cagr_pct": 3.3604807160103167,
+    "calmar": 1.6938478443509544,
+    "max_drawdown_pct": 1.9839330475978967,
+    "sharpe": 1.0257631459408159,
+    "total_return_pct": 152.30541649944612,
+    "vol_pct": 3.325648432732202,
+    "wiped_out": false,
+    "wiped_out_at_series_index": null,
+    "years": 28
+  },
+  "caveat": "every cell was selected in-sample; this measures DIVERSIFICATION, not validity",
+  "common_window": [
+    1999,
+    2026
+  ],
+  "correlation_summary": {
+    "max": 0.14316283381698017,
+    "median": -0.06596689206111667,
+    "min": -0.1851903240112357,
+    "n_pairs": 3
+  },
+  "correlations_yearly_returns": {
+    "EURUSD/GBPUSD": 0.14316283381698017,
+    "EURUSD/USDCHF": -0.06596689206111667,
+    "GBPUSD/USDCHF": -0.1851903240112357
+  },
+  "instruments_in_book": [
+    "EURUSD",
+    "GBPUSD",
+    "USDCHF"
+  ],
+  "min_gross_bps_filter": 0.178,
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "own_window_stats": {
+    "EURUSD": {
+      "cagr_pct": 2.3078813868268044,
+      "calmar": 0.4528659222577782,
+      "max_drawdown_pct": 5.096169248771876,
+      "sharpe": 0.8029884217543167,
+      "total_return_pct": 89.43252857142888,
+      "vol_pct": 2.92398919204326,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    },
+    "GBPUSD": {
+      "cagr_pct": 1.0923619261089756,
+      "calmar": 0.1822401905017961,
+      "max_drawdown_pct": 5.994078052163854,
+      "sharpe": 0.44503427331644835,
+      "total_return_pct": 35.55440000000021,
+      "vol_pct": 2.522491189772089,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    },
+    "USDCHF": {
+      "cagr_pct": 6.356867964171342,
+      "calmar": 1.3048617732624368,
+      "max_drawdown_pct": 4.871679203443746,
+      "sharpe": 0.6924277450051822,
+      "total_return_pct": 461.61035714285657,
+      "vol_pct": 9.767745941165455,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    }
+  },
+  "per_instrument_parameters": {
+    "EURUSD": {
+      "atr_mult": 15.0,
+      "gross_bps": 27.666073437672043,
+      "hold_bars": 480,
+      "open_hour": 6,
+      "t_stat": 3.7066157197900895
+    },
+    "GBPUSD": {
+      "atr_mult": 15.0,
+      "gross_bps": 14.279216003840581,
+      "hold_bars": 480,
+      "open_hour": 8,
+      "t_stat": 1.8326588473142578
+    },
+    "USDCHF": {
+      "atr_mult": 2.0,
+      "gross_bps": 11.476450009900928,
+      "hold_bars": 480,
+      "open_hour": 8,
+      "t_stat": 3.7187349434483497
+    }
+  },
+  "question": "do seven calibrated instruments make a book that beats the best single one?",
+  "record_path": "R20_cost_filtered_book.json",
+  "singles_on_the_same_window": {
+    "EURUSD": {
+      "cagr_pct": 2.3078813868268044,
+      "calmar": 0.4528659222577782,
+      "max_drawdown_pct": 5.096169248771876,
+      "sharpe": 0.8029884217543167,
+      "total_return_pct": 89.43252857142888,
+      "vol_pct": 2.92398919204326,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    },
+    "GBPUSD": {
+      "cagr_pct": 1.0923619261089756,
+      "calmar": 0.1822401905017961,
+      "max_drawdown_pct": 5.994078052163854,
+      "sharpe": 0.44503427331644835,
+      "total_return_pct": 35.55440000000021,
+      "vol_pct": 2.522491189772089,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    },
+    "USDCHF": {
+      "cagr_pct": 6.356867964171342,
+      "calmar": 1.3048617732624368,
+      "max_drawdown_pct": 4.871679203443746,
+      "sharpe": 0.6924277450051822,
+      "total_return_pct": 461.61035714285657,
+      "vol_pct": 9.767745941165455,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    }
+  },
+  "sizing_model": "compounding: every trade is sized on current equity, and the yearly return is that year's P&L over the equity at its start (NOT flat-stake P&L / 10,000)",
+  "unit": "R18",
+  "verdict": "the book earns Sharpe 1.03 against 0.80 for the best single (EURUSD) on the identical 28-year window, with mean pairwise correlation -0.07",
+  "wave": "WAVE_PARAMS",
+  "wiped_out_instruments": [],
+  "years_measured_per_instrument": {
+    "EURUSD": 28,
+    "GBPUSD": 28,
+    "USDCHF": 28
+  }
+}

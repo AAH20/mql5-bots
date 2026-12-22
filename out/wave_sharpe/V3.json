@@ -1,0 +1,298 @@
+{
+ "unit": "V3",
+ "wave": "WAVE_SHARPE",
+ "deliverable": "the verdict and the Sharpe arithmetic: what each construction reached against the bar it faced, the explicit statement of what would have been needed to clear it, the cost sweep at 0 / 5 / 22.185 bps so the reader sees where each construction dies, and the structural finding about search breadth",
+ "declared_at": "2026-10-18T04:00:00+00:00",
+ "generated_at": "2026-10-18T05:05:00+00:00",
+ "the_verdict": {
+  "gap_closed": false,
+  "candidates_that_cleared_the_gate": 0,
+  "candidates_retired": 2,
+  "the_single_failing_condition_on_both": "deflated_sharpe_ge_0.97",
+  "statement": "V1 (inverse-volatility weighting) reached a raw Sharpe of 0.08518713483169148 against a bar of 0.5316324914560677 at its own n_trials. V2 (a no-trade band) reached 0.1509774300458018 against 0.2529381991635644. Both passed three of the gate's four checks and failed the fourth. A gate's conditions are conjunctive, so three of four is a fail. The gap did not close under any reading, and this record does not say the system is closer to alpha, because no candidate cleared the gate.",
+  "the_14_bots": "WITHHELD",
+  "no_performance_claim": true
+ },
+ "what_each_construction_achieved": {
+  "reference_s2": {
+   "candidate_id": "xs_lk252_ns10_rb21",
+   "source": "out/wave_shape/S2.json",
+   "n_trials": 25,
+   "gross_total_return": 1.9544404257284218,
+   "cost_drag_as_recorded": 1.0116360000000042,
+   "cost_drag_as_fraction_of_gross": 0.5176090233719794,
+   "net_total_return_at_22.185bps": 0.0735420482901501,
+   "raw_annualized_sharpe": 0.0814780942001064,
+   "deflated_sharpe_bar": 0.2598219681525721,
+   "information_ratio_vs_cash": 0.08147809420010639,
+   "information_ratio_vs_buyhold": -0.9846751748325162,
+   "rebalances": 670,
+   "turnover_total": 456.0,
+   "n_observations": 9569,
+   "window": "1988-10-13..2026-10-12",
+   "label": "FETCHED"
+  },
+  "V1": {
+   "candidate_id": "xs_vol_lk252_ns10_rb21",
+   "source": "out/wave_sharpe/V1.json",
+   "n_trials_before": 25,
+   "n_trials_after": 26,
+   "gross_total_return": 1.9620795696772575,
+   "cost_drag": 1.0116360000000042,
+   "net_total_return_at_22.185bps": 0.07620192273486581,
+   "raw_annualized_sharpe": 0.08518713483169148,
+   "bar_at_its_own_n_trials": 0.5316324914560677,
+   "shortfall_to_the_bar": 0.44644535662437623,
+   "bar_over_raw": 6.240760327324553,
+   "bar_at_the_same_n_trials_with_normal_moments": 0.2315781317411597,
+   "bar_at_the_same_n_trials_without_the_outlier_session": 0.23308635269738082,
+   "information_ratio_vs_cash": 0.08518713483169148,
+   "information_ratio_vs_buyhold": -0.8988842862573299,
+   "deflated_sharpe_phi_z": 7.967124449576053e-10,
+   "pbo_declared": 0.11771561771561771,
+   "pbo_first_rows_truncation": 0.7951631701631702,
+   "held_out_in_sample_annualized": 0.04255464403597542,
+   "held_out_out_of_sample_annualized": -0.03709237274313437,
+   "the_sharpe_moved_by": 0.045522,
+   "the_cost_drag_moved_by": 0.0,
+   "the_finding": "inverse-volatility weighting raised the raw Sharpe by 4.55% and left the cost drag unchanged at the full 16 digits, because turnover is identical at 456.0. At zero cost the construction is WORSE than the book it modified (0.21460541292719035 against 0.26511061711816286), so it changed the book's risk distribution without raising its risk-adjusted return. It fails under all three moment conventions the record reports.",
+   "label": "FETCHED"
+  },
+  "V2": {
+   "candidate_id": "xs_lk252_ns10_rb21_band10pct_of_position",
+   "source": "out/wave_sharpe/V2.json",
+   "n_trials_before": 25,
+   "n_trials_after": 26,
+   "gross_total_return": 1.510272990480403,
+   "cost_drag": 0.46573943788333616,
+   "cost_drag_no_band_control": 0.48215089137913253,
+   "cost_drag_s2_as_recorded": 1.0116360000000042,
+   "net_total_return_at_22.185bps": 0.5789218564915655,
+   "raw_annualized_sharpe": 0.1509774300458018,
+   "bar_at_its_own_n_trials": 0.2529381991635644,
+   "bar_the_brief_states": 0.2598219681525721,
+   "raw_sharpe_over_bar": 0.5968945400301957,
+   "turnover_before": 456.0,
+   "turnover_control_no_band": 217.33193210688898,
+   "turnover_after": 209.9343871459708,
+   "information_ratio_vs_cash": 0.15097743004580177,
+   "information_ratio_vs_buyhold": -0.9394096484643437,
+   "deflated_sharpe_phi_z": 0.002237308691775548,
+   "pbo_declared": 0.0,
+   "pbo_first_rows_truncation": 0.95,
+   "held_out_in_sample_annualized": 0.05088510153093284,
+   "held_out_out_of_sample_annualized": -0.02524936322828719,
+   "drag_cut_vs_like_for_like_control": 0.034038,
+   "the_finding": "the band cut the drag by 3.40% against the same engine at band = 0, and by 53.96% against S2's recorded figure, most of which is the accounting difference this unit measured rather than the band. The raw Sharpe reached 59.69% of the bar at its own n_trials, so the gap did not close.",
+   "label": "FETCHED"
+  }
+ },
+ "the_sharpe_arithmetic": {
+  "what_was_needed": 0.2598219681525721,
+  "what_was_needed_note": "the raw Sharpe the gate's Phi(z) >= 0.97 condition requires at n_trials = 25 with S2's own nuisance parameters: trial Sharpe variance 0.010562869681059992, 9569 observations, skew 12.13308180402353, raw kurtosis 605.6798654955682. Recomputed by this unit with mql5bots.loop.deflator.deflation_bar and reproduced exactly.",
+  "what_the_book_reached": {
+   "s2_as_recorded": {"sharpe": 0.0814780942001064, "factor_short": 3.1888567191380472, "n_trials_at_which_this_sharpe_would_clear": 2.1971677636251283},
+   "s2_with_the_turnover_read_corrected": {"sharpe": 0.19312265646915852, "factor_short": 1.3453727952114483, "n_trials_at_which_this_sharpe_would_clear": 8.505266062905568},
+   "v1_inverse_volatility": {"sharpe": 0.08518713483169148, "factor_short_at_the_n25_bar": 3.050014167819066, "factor_short_at_its_own_bar": 6.240760327324553},
+   "v2_no_trade_band": {"sharpe": 0.1509774300458018, "factor_short_at_the_n25_bar": 1.7209325133813065, "factor_short_at_its_own_bar": 1.6753378242485046}
+  },
+  "the_only_reading_that_clears_the_bar": {
+   "what": "S2's gross series at exactly zero cost",
+   "sharpe": 0.26511061711816286,
+   "clears_the_n25_bar_by": 0.005288648965590781,
+   "clears_the_n27_bar_by": 0.0009839317656880064,
+   "statement": "zero cost is the floor of the sweep and is not an assumption anyone can trade, so this reading does not clear the gate at any realisable cost level",
+   "label": "FETCHED"
+  },
+  "label": "the Sharpes and bars are FETCHED; every ratio, factor and n_trials-crossing is INFERRED from them by inverting the bar"
+ },
+ "the_structural_finding_about_search_breadth": {
+  "the_bar_ladder": {
+   "nuisance": "S2's own: trial Sharpe variance 0.010562869681059992, 9569 observations, skew 12.13308180402353, raw kurtosis 605.6798654955682",
+   "rungs_measured_moments": {"2": 0.071736, "3": 0.111385, "5": 0.154327, "7": 0.179470, "13": 0.220968, "25": 0.259822, "26": 0.262022, "27": 0.264127},
+   "rungs_normal_moments": {"3": 0.106930, "7": 0.161880, "13": 0.194470, "25": 0.224728, "26": 0.226436, "27": 0.228070},
+   "source": "recomputed by this unit with mql5bots.loop.deflator.deflation_bar; the n=7 and n=8 rungs with the loop's own nuisance are recorded in out/wave_loop/L2.json :: bar_movement",
+   "label": "FETCHED"
+  },
+  "the_statement": "the bar is a function of the SEARCH SIZE, so a book found by a 25-trial search faces a bar that a book found by a 3-trial search does not: a 3-trial search faces 0.111385 and a 25-trial search faces 0.259822, which is 2.33 times the requirement. S2's book as recorded reaches a Sharpe that would clear a bar of its own size only at n_trials of about 2.20, and the search that produced it was 25 trials wide. Nothing about the signal changed between those two numbers; only the size of the family did. This is a finding about search breadth, and it is worth more than either failed candidate because it says what to do next: raise the Sharpe of the construction, or declare a smaller family, and do not add another variant.",
+  "one_candidate_moves_the_bar_by": 0.0022,
+  "twelve_candidates_moved_the_bar_by": 0.038854,
+  "label": "INFERRED from the FETCHED rungs"
+ },
+ "the_qualification_the_numbers_force": {
+  "the_claim": "the brief attributes the 3.2x gap to search breadth alone. The records show the bar has a second and larger input on this corpus, and it is not breadth.",
+  "v1_bar_at_n26": 0.5316324914560677,
+  "s2_bar_at_n25": 0.2598219681525721,
+  "v1_bar_over_s2_bar": 2.046141,
+  "v1_bar_at_n26_with_normal_moments": 0.2315781317411597,
+  "v1_skew_and_raw_kurtosis": [53.59276167113557, 4298.682835347784],
+  "s2_skew_and_raw_kurtosis": [12.13308180402353, 605.6798654955682],
+  "the_breadth_term_per_trial_on_this_corpus": 0.0022,
+  "the_moments_term_on_this_corpus": 0.30,
+  "the_narrower_statement": "the bar is a function of the search's breadth AND of the candidate's own higher moments, and here the moments term is the larger of the two.",
+  "the_second_consequence": "the brief says every new candidate raises the bar further. Holding the nuisance parameters fixed that is true. Across candidates whose moment inputs differ it is not: V2's bar at n_trials = 26 is 0.2529381991635644, LOWER than S2's bar at n_trials = 25, because V2's book has quieter higher moments. The ordering of the bar is not monotone in n_trials across books.",
+  "label": "FETCHED for every figure; INFERRED for the comparison"
+ },
+ "the_data_quality_behind_v1s_bar": {
+  "the_session": "1994-10-31",
+  "symbol": "HUBB",
+  "close_before": 1.1621681451797485,
+  "close_after": 11.458181381225586,
+  "single_session_return": 8.859314617037096,
+  "verified_by_this_unit": true,
+  "the_bars_v1_faces": {
+   "measured_moments": 0.5316324914560677,
+   "without_the_outlier_session": 0.23308635269738082,
+   "with_normal_moments": 0.2315781317411597
+  },
+  "v1_raw_sharpe": 0.08518713483169148,
+  "the_reading": "V1 fails under all three bars. The corpus is measured as it is and nothing was dropped, which is the correct treatment; the three bars are reported so a reader can see how much of V1's bar is the search and how much is one implausible price. This unit's independent recomputation of the no-outlier bar gives 0.23308524300698874, agreeing with V1's recorded figure to about 1e-6.",
+  "the_same_session_carries_the_reference_books_measured_sharpe": {
+   "equal_weight_book_annualized_sharpe_as_measured": 0.0814780942001064,
+   "equal_weight_book_annualized_sharpe_without_the_outlier_session": 0.00024371820220757021,
+   "source": "out/wave_sharpe/V1.json :: data_quality.construction_comparison",
+   "the_reading": "the 0.0815 the brief quotes as the raw Sharpe is carried almost entirely by one session of the corpus. That does not change the verdict, which is a failure either way, and it is recorded because a reader comparing 0.0815 against a bar of 0.2598 should know what the 0.0815 is made of.",
+   "label": "FETCHED"
+  },
+  "label": "FETCHED"
+ },
+ "the_cost_sweep": {
+  "levels_bps": [0.0, 5.0, 22.185],
+  "annualized_sharpe_by_level": {
+   "s2_as_recorded": {"0.0": 0.26511061711816286, "5.0": 0.22374563443585252, "22.185": 0.0814780942001064},
+   "v1_inverse_volatility": {"0.0": 0.21460541292719035, "5.0": 0.18544631775360762, "22.185": 0.08518713483169148},
+   "v2_control_no_band": {"0.0": 0.22620157893775478, "5.0": 0.20674687926296728, "22.185": 0.13983890226009862},
+   "v2_band_0.005": {"0.0": 0.2331589721913418, "5.0": 0.21464635441491403, "22.185": 0.1509774300458018}
+  },
+  "cost_drag_at_22.185": {
+   "s2_as_recorded": 1.0116360000000042,
+   "v1_inverse_volatility": 1.0116360000000042,
+   "v2_control_no_band": 0.48215089137913253,
+   "v2_band_0.005": 0.46573943788333616
+  },
+  "where_each_dies": {
+   "s2_as_recorded": "clears the n_trials = 25 bar only at 0 bps, by 0.005288648965590781. At 5 bps it is already short. It dies between 0 and 5 bps.",
+   "v1_inverse_volatility": "dies at EVERY level in the sweep, including zero cost: its best rung is 0.21460541292719035, below both its own bar and the bar at S2's n_trials with normal moments. A construction that does not clear the bar at zero cost cannot be rescued by any cost assumption.",
+   "v2_band_0.005": "dies at EVERY level in the sweep, including zero cost: its best rung is 0.2331589721913418 against its own bar of 0.2529381991635644.",
+   "s2_with_the_turnover_read_corrected": "carries 0.19312265646915852 at the measured cost, still below 0.2598219681525721, so the corrected baseline also dies at the measured cost."
+  },
+  "the_shape_of_the_answer": "for all four books the answer is the same: at or below the first non-zero cost level. The one reading anywhere in this wave that clears the bar is S2's gross series at exactly zero cost.",
+  "label": "FETCHED for every rung; INFERRED for the crossing points between rungs"
+ },
+ "a_measured_defect_in_the_figure_this_wave_was_aimed_at": {
+  "what_was_measured": "S2's recorded turnover is not the traded notional S2's own docstring declares. S2's book loop reads weights[i - 1] while it writes weights only at the rebalance indices, and it fills the held book in a second pass that runs after the first. At a rebalance whose predecessor is not itself a rebalance, that predecessor slot has not been written yet, so the weight the turnover is measured against is ZERO and what is charged is a full gross-1.0 rebuild.",
+  "source": "src/mql5bots/shape/cross_sectional.py :: _book_from_matrix",
+  "measured_by": "V2, and reproduced INDEPENDENTLY by this unit",
+  "the_minimal_demonstration": {
+   "fixture": "a panel whose ranking never changes, 2-session cadence, 3 rebalances",
+   "turnover_total_as_recorded": 3.0,
+   "turnover_total_with_the_previous_weights_held": 1.0,
+   "the_traded_notional_after_the_build_is": 0.0,
+   "reproduced_by_this_unit": true
+  },
+  "this_units_independent_reproduction": {
+   "turnover_total_as_recorded": 456.0,
+   "turnover_total_with_the_predecessor_read_as_the_weight_held": 178.8,
+   "turnover_overstatement_factor": 2.5503355704697985,
+   "cost_drag_as_recorded": 1.0116360000000042,
+   "cost_drag_corrected": 0.3966677999999998,
+   "cost_drag_as_fraction_of_gross_corrected": 0.202957,
+   "net_total_return_corrected": 0.9869750082061213,
+   "raw_annualized_sharpe_corrected": 0.19312265646915852,
+   "information_ratio_vs_buyhold_corrected": -0.9212490942015856,
+   "matches_v2s_recorded_reading": true
+  },
+  "what_this_does_and_does_not_mean": "it means the brief's Fact 1, that 52% of the gross went to cost, is a statement about the accounting rather than about the traded notional the docstring declares; the traded notional costs 20.30% of gross. It does NOT mean S2's book has an edge: with the corrected read its Sharpe is 0.19312265646915852 against a bar of 0.2598219681525721, still short, and its information ratio against equal-weight buy-and-hold is still -0.9212490942015856. Removing a measurement defect is not adding skill, and this record reports the two as separate claims. out/wave_shape/S2.json was NOT modified.",
+  "the_scope_of_the_claim": "the claim is that the turnover READ does not compute the quantity the record's docstring names. It is not a claim that S2's Sharpe is false, and it is not a claim about any other record. It was measured on S2's own engine, its own schedule and its own targets, which is same-layer evidence.",
+  "label": "FETCHED, independently reproduced by this unit"
+ },
+ "the_briefs_own_figures_checked": {
+  "gross_return_1.9544": "FETCHED, matches out/wave_shape/S2.json exactly",
+  "cost_drag_1.0116_52pct_of_gross": "FETCHED as recorded (1.0116360000000042, 0.5176090233719794). The read behind it is defective; see a_measured_defect_in_the_figure_this_wave_was_aimed_at",
+  "net_at_22.185bps_0.0735": "FETCHED, matches exactly",
+  "raw_sharpe_0.0815": "FETCHED, matches exactly",
+  "bar_0.2598_at_n_trials_25": "FETCHED and independently reproduced with the repo's own deflator",
+  "the_gap_is_3.2x": "FETCHED as recorded (3.1888567191380472). On the corrected turnover read it is 1.3453727952114483",
+  "670_rebalances_21_session_cadence_charged_on_sum_abs_delta_w": "FETCHED for the rebalance count and the cadence. The sum|w_new - w_old| charge is NOT what the engine computes",
+  "n_trials_is_already_25": "FETCHED, out/wave_shape/S2.json :: registry.n_trials = 25, derived from registry.n_trials()"
+ },
+ "the_honest_paragraph": {
+  "the_gap_did_not_close": true,
+  "no_candidate_cleared_the_gate_on_the_whole_window": true,
+  "no_candidate_cleared_the_gate_on_the_held_out_half": true,
+  "the_system_is_not_closer_to_alpha": "no candidate cleared the gate, so this record does not say the system is closer to alpha",
+  "the_three_measured_facts": [
+   "the bar is a function of the search's breadth and of the candidate's own higher moments, and on this corpus the moments term is the larger; a 25-trial search faces 0.259822 where a 3-trial search faces 0.111385, so the right response is a higher-Sharpe construction or a smaller declared family, not another variant",
+   "the cost drag this wave was aimed at is partly an accounting read: S2's recorded turnover is a full gross rebuild per rebalance, the corrected drag is 20.30% of gross rather than 51.76%, and the corrected baseline Sharpe is 0.19312265646915852 rather than 0.0814780942001064; the corrected book still fails, so this is a correction to the size of the problem and not a solution to it",
+   "neither construction change of the kind the brief allowed reaches the bar: volatility scaling moved the raw Sharpe by 4.55% and left the cost drag unchanged, and the no-trade band cut the drag by 3.40% against its own like-for-like control and left the Sharpe at 59.69% of its bar"
+  ],
+  "the_convergence_statement": "the failure ledger, the refusals and the eliminated regions all grew during this wave and that growth is real and measurable. ELIMINATING FAILURES PRODUCES CONVERGENCE ON WHAT IS LEFT. It does not produce alpha. The eliminated space growing monotonically is the improvement this programme can actually point at, and it is a different claim from the one a reader might want.",
+  "words_refused": ["ensure", "guarantee"],
+  "label": "INFERRED from the FETCHED measurements"
+ },
+ "both_benchmarks_on_every_reading": {
+  "primary_benchmark": "cash, the exposure-matched benchmark for a market-neutral book, declared before every run",
+  "secondary_benchmark": "equal-weight buy-and-hold of the same 48-symbol universe on the identical axis",
+  "the_book_clears_the_friendlier_one_and_does_not_clear_buyhold": true,
+  "v1": {"ir_vs_cash": 0.08518713483169148, "ir_vs_buyhold": -0.8988842862573299},
+  "v2": {"ir_vs_cash": 0.15097743004580177, "ir_vs_buyhold": -0.9394096484643437},
+  "s2_as_recorded": {"ir_vs_cash": 0.08147809420010639, "ir_vs_buyhold": -0.9846751748325162},
+  "s2_with_the_turnover_read_corrected": {"ir_vs_cash": 0.1931226564691585, "ir_vs_buyhold": -0.9212490942015856},
+  "statement": "reported exactly that way on every reading: the book clears cash and loses to holding its own basket",
+  "label": "FETCHED"
+ },
+ "labels": {
+  "fetched": [
+   "every Sharpe, bar, cost drag, turnover total, gross and net return, benchmark ratio, gate check and held-out figure quoted in this record, each from the record named beside it",
+   "the S2 cost sweep at 0 / 5 / 22.185 bps, recomputed by this unit with mql5bots.shape.cross_sectional.run_book and reproducing S2's recorded series exactly",
+   "V1's cost sweep, recomputed by this unit through mql5bots.shape.vol_scaled.cost_sweep",
+   "V2's candidate rung at 22.185 bps, recomputed by this unit through mql5bots.shape.no_trade_band.cost_sweep",
+   "the corrected turnover read (178.8), its cost drag (0.3966677999999998) and its Sharpe (0.19312265646915852), reproduced by this unit on S2's own engine",
+   "the HUBB session of 1994-10-31, verified against the corpus the repository loads",
+   "the bar ladder at every n_trials rung, recomputed with mql5bots.loop.deflator.deflation_bar"
+  ],
+  "inferred": [
+   "every ratio, factor, percentage and n_trials-crossing in this record, each derived by inverting or dividing the FETCHED figures named beside it",
+   "that the breadth term and the moments term of the bar can be separated on this corpus by holding one and varying the other",
+   "that the right response to the structural finding is a higher-Sharpe construction or a smaller declared family"
+  ],
+  "unverified": []
+ },
+ "evidence_boundary": "MEASURED HERE: the verdict over the two declared constructions and the reference book on the 48-symbol DCC long-history corpus, the S2 window 1988-10-13..2026-10-12; the cost sweep at 0 / 5 / 22.185 bps; the Sharpe arithmetic; the bar ladder; and one measured defect in S2's turnover read, independently reproduced. NOT MEASURED HERE: no fleet bot was re-run, no MQL5 was compiled, no live or paper trading was performed, and no candidate is promoted.",
+ "not_done": [
+  "the sweep has three levels, so the cost at which each book crosses its bar is bracketed rather than located; no cost level between 0 and 5 bps was run",
+  "V1's bar is reported at three moment conventions and not at every convention a reader might prefer",
+  "the corrected turnover read was measured on S2's engine and is not applied to any other record",
+  "the held-out halves are the fixed rules' own chronological second halves, and every window in this programme has been read before by earlier waves, so the protocol here is a discipline and not a claim of uncontaminated out-of-sample data"
+ ],
+ "iron_rules_upheld": {
+  "a_failed_candidate_is_retired_with_its_reason": true,
+  "both_benchmarks_reported_on_every_reading": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true,
+  "no_raw_return_promotion": true,
+  "none_is_not_measured_never_zero": true,
+  "the_14_bots_stay_withheld": true,
+  "the_gate_is_unchanged": true,
+  "the_words_ensure_and_guarantee_are_refused": true
+ },
+ "the_canonical_gate": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "result": "3004 passed, 11 skipped, 1 xfailed, 0 failed, exit 0, 269.04s",
+  "measured_at": "2026-10-18T08:12:00+00:00",
+  "note": "the count moved from the brief's 2903 because V1's and V2's own test files landed in this wave; 0 failed is the requirement and it holds",
+  "label": "FETCHED"
+ },
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ },
+ "reproduce": {
+  "s2": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.cross_sectional",
+  "v1": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.vol_scaled",
+  "v2": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.no_trade_band",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_cross_sectional.py tests/test_vol_scaled.py tests/test_no_trade_band.py -ra",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest"
+ }
+}

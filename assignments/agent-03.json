@@ -1,0 +1,67 @@
+{
+ "agent_id": "agent-03",
+ "bot": "bot #3 execution algo (Almgren-Chriss)",
+ "goal": "Implement the execution-scheduling EA: minimise market impact for a large order over a horizon.",
+ "owns": [
+  "src/mql5bots/execution_almgren_chriss.py",
+  "mql5/Execution_AC.mq5",
+  "tests/test_execution_ac.py"
+ ],
+ "must_not_touch": [
+  "src/mql5bots/core.py",
+  "src/mql5bots/registry.py",
+  "src/mql5bots/risk_governor.py",
+  "harness/market.py",
+  "harness/evaluate.py",
+  "pytest.ini",
+  "conftest.py",
+  "mql5/_TEMPLATE.mq5",
+  "src/mql5bots/onnx_bridge.py",
+  "mql5/ONNX_Bridge.mq5",
+  "tests/test_onnx_bridge.py",
+  "harness/onnx_export.py",
+  "tests/test_onnx_export.py",
+  "src/mql5bots/quote_ladder.py",
+  "mql5/Quote_Ladder.mq5",
+  "tests/test_quote_ladder.py",
+  "src/mql5bots/audit_trail.py",
+  "mql5/Audit_Trail.mq5",
+  "tests/test_audit_trail.py",
+  "src/mql5bots/news_guard.py",
+  "mql5/News_Guard.mq5",
+  "tests/test_news_guard.py",
+  "harness/parity.py",
+  "tests/test_parity.py",
+  "harness/evolution_bench.py",
+  "tests/test_evolution_bench.py",
+  "tools/report_benchmarks.py",
+  "tests/test_report_benchmarks.py",
+  "docs/BOTS.md",
+  "mql5/README.md"
+ ],
+ "context_rules": [
+  "TDD IRON LAW: write the failing test FIRST, run it, watch it fail for the RIGHT reason, then write the minimum code to pass. Never production code without a failing test first.",
+  "Run tests as: python -m pytest tests/<file> -ra   (NEVER -q: quiet mode deletes the summary line). Redirect to a file and read it back; never read a pipe's exit code as pytest's.",
+  "Import shared types ONLY from mql5bots.core. Do NOT redefine Tick/Bar/RiskLimits/Position/AccountState/Decision/BotStrategy.",
+  "Register every strategy with @register from mql5bots.registry so tests/test_conformance.py picks it up automatically. Do not edit the registry.",
+  "Python 3.9-compatible annotations: typing.Optional/Tuple/List/Dict, never `X | None` or bare `tuple[...]`.",
+  "NEVER hardcode a performance constant (latency, win-rate, Sharpe, return) and present it as measured. That defect was confirmed at source in apex-firmware and tool-foundry; the fleet bans it.",
+  "Any signal bot must be runnable behind RiskGovernor as its overlay. Emit NO naked entry: every entry Decision carries a stop.",
+  "STATIC ANALYSIS / no clones / no network. No pip installs. Do not run project-kernel imports under execute_code (API rate wall).",
+  "Bounded output. Write files incrementally. Do not repeat boilerplate. Mark anything unverified as 'unverified'."
+ ],
+ "acceptance_criteria": [
+  "Schedule respects the horizon and never exceeds the total order size.",
+  "Participation cap per bar is never exceeded (no more than X% of bar tick_volume).",
+  "Higher volatility -> faster execution; monotonicity asserted, not assumed.",
+  "Zero-size or zero-horizon order raises ConfigError rather than dividing by zero.",
+  "BOOK-REF cites the Almgren-Chriss material and the MQL5 DOM section."
+ ],
+ "test_command": "python -m pytest tests/ -ra",
+ "deliverables": [
+  "src/mql5bots/execution_almgren_chriss.py",
+  "mql5/Execution_AC.mq5",
+  "tests/test_execution_ac.py",
+  "a short report stating what was verified and what remains unverified"
+ ]
+}

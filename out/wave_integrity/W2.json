@@ -1,0 +1,345 @@
+{
+ "both_readings": {
+  "corrected": {
+   "annualized_sharpe": 0.19312265646915852,
+   "buyhold_total_return": 7936.195022926422,
+   "cost_drag": 0.3966677999999998,
+   "cost_drag_as_fraction_of_gross": 0.20295722232216995,
+   "deflated_sharpe_bar": 0.15501132292528974,
+   "deflated_sharpe_phi_z": 0.9995192509072118,
+   "gross_total_return": 1.9544404257284218,
+   "held_out_in_sample_annualized": 0.060140301498972315,
+   "held_out_out_of_sample_annualized": -0.02198361040228547,
+   "held_out_walk_forward_efficiency": -0.36553874613783116,
+   "information_ratio_vs_buyhold_secondary": -0.9212490942015856,
+   "information_ratio_vs_cash_primary": 0.1931226564691585,
+   "label": "MEASURED here: S2's own engine with the one turnover read corrected",
+   "n_observations": 9569.0,
+   "net_total_return": 0.9869750082061213,
+   "pbo_declared_alignment_intersection": 0.3006993006993007,
+   "pbo_first_rows_truncation": 0.8784965034965035,
+   "raw_kurtosis": 607.4504118791879,
+   "rebalances": 670.0,
+   "skew": 12.15664658312109,
+   "trial_sharpe_variance": 0.0037977227980718047,
+   "turnover_total": 178.8
+  },
+  "recorded_defective": {
+   "annualized_sharpe": 0.0814780942001064,
+   "buyhold_total_return": 7936.195022926422,
+   "cost_drag": 1.0116360000000042,
+   "cost_drag_as_fraction_of_gross": 0.5176090233719794,
+   "deflated_sharpe_bar": 0.2598219681525721,
+   "deflated_sharpe_phi_z": 1.4287991156934089e-33,
+   "gross_total_return": 1.9544404257284218,
+   "held_out_in_sample_annualized": 0.041503495133900614,
+   "held_out_out_of_sample_annualized": -0.036246358859845174,
+   "held_out_walk_forward_efficiency": -0.873332685425779,
+   "information_ratio_vs_buyhold_secondary": -0.9846751748325162,
+   "information_ratio_vs_cash_primary": 0.08147809420010639,
+   "label": "FETCHED from out/wave_shape/S2.json and REPRODUCED here by S2's own engine",
+   "n_observations": 9569.0,
+   "net_total_return": 0.0735420482901501,
+   "pbo_declared_alignment_intersection": 0.11771561771561771,
+   "pbo_first_rows_truncation": 0.7482517482517482,
+   "raw_kurtosis": 605.6798654955682,
+   "rebalances": 670.0,
+   "skew": 12.13308180402353,
+   "trial_sharpe_variance": 0.010562869681059992,
+   "turnover_total": 456.0
+  }
+ },
+ "cost_sweep": {
+  "corrected": {
+   "0.0": {
+    "annualized_sharpe": 0.26511061711816286,
+    "cost_drag": 0.0,
+    "information_ratio_vs_buyhold": -0.8801850525654475,
+    "information_ratio_vs_cash": 0.2651106171181628,
+    "net_total_return": 1.9544404257284218,
+    "turnover_total": 178.8
+   },
+   "22.185": {
+    "annualized_sharpe": 0.19312265646915852,
+    "cost_drag": 0.3966677999999998,
+    "information_ratio_vs_buyhold": -0.9212490942015856,
+    "information_ratio_vs_cash": 0.1931226564691585,
+    "net_total_return": 0.9869750082061213,
+    "turnover_total": 178.8
+   },
+   "5.0": {
+    "annualized_sharpe": 0.24889616551444116,
+    "cost_drag": 0.0894,
+    "information_ratio_vs_buyhold": -0.8894525893263033,
+    "information_ratio_vs_cash": 0.24889616551444116,
+    "net_total_return": 1.7018580939541206,
+    "turnover_total": 178.8
+   }
+  },
+  "levels_bps": [
+   0.0,
+   5.0,
+   22.185
+  ],
+  "note": "cost scales with turnover, so the whole curve is reported rather than one level. The recorded column carries the defective read at every level, so its drag is inflated by the same factor as the headline; the corrected column is the traded notional.",
+  "recorded_defective": {
+   "0.0": {
+    "annualized_sharpe": 0.26511061711816286,
+    "cost_drag": 0.0,
+    "information_ratio_vs_buyhold": -0.8801850525654475,
+    "information_ratio_vs_cash": 0.2651106171181628,
+    "net_total_return": 1.9544404257284218,
+    "turnover_total": 456.0
+   },
+   "22.185": {
+    "annualized_sharpe": 0.0814780942001064,
+    "cost_drag": 1.0116360000000042,
+    "information_ratio_vs_buyhold": -0.9846751748325162,
+    "information_ratio_vs_cash": 0.08147809420010639,
+    "net_total_return": 0.0735420482901501,
+    "turnover_total": 456.0
+   },
+   "5.0": {
+    "annualized_sharpe": 0.22374563443585252,
+    "cost_drag": 0.22800000000000017,
+    "information_ratio_vs_buyhold": -0.9038067777573282,
+    "information_ratio_vs_cash": 0.2237456344358525,
+    "net_total_return": 1.3521867260309461,
+    "turnover_total": 456.0
+   }
+  }
+ },
+ "declared_at": "2026-10-18T13:05:00+00:00",
+ "deliverable": "the turnover read defect: a test that PINS the correct convention, ONE read fixed in the engine, and BOTH readings reported side by side",
+ "evidence_boundary": "MEASURED HERE: S2's own engine (mql5bots.shape.cross_sectional) on the 48-symbol DCC long-history corpus, window 1988-10-13..2026-10-12, at 0 / 5 / 22.185 bps; the fixture proof; and the corrected trial-Sharpe variance, bar, Phi(z), PBO and held-out readings. NOT MEASURED HERE: no fleet bot was re-run, no MQL5 was compiled, no live or paper trading was performed, no control was run, no other record was re-measured, and no candidate is promoted.",
+ "gate_after_the_fix": {
+  "attribution_measured_by_reverting_the_read": "every claim below was tested by reverting the one read to its defective form and re-running the tests, so 'caused by the fix' is a measurement and not an inference.",
+  "caused_by_this_units_one_read_fix": [
+   {
+    "test": "test_no_trade_band.py::test_the_defect_is_demonstrated_on_a_panel_whose_ranking_never_changes",
+    "why": "nt.defect_demonstration() takes turnover_total_as_recorded from the LIVE engine (xs.run_book), which this unit corrected, so it now reads 1.0 instead of 3.0 and the test's 'the defect is present' assertion is false."
+   },
+   {
+    "test": "test_no_trade_band.py::test_the_traded_notional_is_below_the_recorded_turnover",
+    "why": "nt.s2_corrected_reading() takes cost_drag_as_recorded from the LIVE engine too, so it now equals the corrected drag and the strict '<' is false."
+   },
+   {
+    "count": 2,
+    "remedy": "V2's no_trade_band.py should take its 'as_recorded' slots from the RECORD (or from its own independent reimplementation, s2_turnover_readings, which still models the defective read) instead of from a live engine that has since been corrected. That is a change to a RECORD-GENERATING module whose delivered record out/wave_shape/V2.json is at stake, so it is stated here for the wave owner rather than applied."
+   }
+  ],
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "label": "MEASURED here (the suite was run and each attribution was tested by reverting the read)",
+  "not_caused_by_this_unit": [
+   {
+    "cause": "W1's record out/wave_integrity/W1.json is INCOMPLETE -- the tests raise KeyError: 'scan' and KeyError: 'promoted' on it. W1 is a concurrent unit mid-flight.",
+    "count": 16,
+    "file": "tests/test_corpus_integrity.py",
+    "remedy": "W1 completes its record"
+   },
+   {
+    "cause": "it fails with the DEFECTIVE engine reverted too, so it is independent of the turnover read (the repeat is admitted against the band region while the seeded failure carries S2's region)",
+    "count": 1,
+    "remedy": "the owner of V2's test file / module",
+    "test": "test_no_trade_band.py::test_a_repeat_of_the_candidates_own_ground_is_refused"
+   },
+   {
+    "cause": "NOT the read fix: this is V2's GUARD working. It compares V2's independent reimplementation of S2's defective read (still 456.0) against nt.s2_baseline(), which is FETCHED from out/wave_shape/S2.json -- and that file was REWRITTEN to 178.8 by tests/test_cross_sectional.py :: test_the_record_is_written_to_the_mandatory_path earlier in the same suite run. It passed before only because the rewrite then wrote the same numbers back.",
+    "count": 1,
+    "remedy": "stop tests/test_cross_sectional.py overwriting out/wave_shape/S2.json -- the file it writes should be a temp path, not the delivered record",
+    "test": "test_no_trade_band.py::test_the_recorded_turnover_is_reproduced_from_s2s_own_schedule_and_targets"
+   }
+  ],
+  "result": "20 failed, 3013 passed, 11 skipped, 1 xfailed (278.27s, exit 1)",
+  "the_briefs_premise_is_stale": "the brief states 3005 passed / 11 skipped / 1 xfailed / 0 failed as the current state. W1's tests/test_corpus_integrity.py landed in this same wave and W1's record is not yet complete, so 'keep it at 0 failed' is not reachable from W2 alone.",
+  "what_this_unit_did_not_do": "It edited NO file outside its declared ownership -- tests/test_turnover_convention.py, the ONE read in src/mql5bots/shape/cross_sectional.py, out/wave_integrity/W2.json and the labelled supersession record -- because the brief names exactly those as the files this unit owns ('OWN ONLY'). Both failures this unit caused sit in a COMPLETED unit's test file and their correct remedy touches that unit's record-generating module, so the remedy is recorded here for the wave owner rather than applied."
+ },
+ "gate_unchanged": {
+  "corrected_checks": {
+   "deflated_sharpe_ge_0.97": true,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": true,
+   "positive_net_at_measured_cost": true
+  },
+  "corrected_gate_passed_full_window": true,
+  "corrected_gate_passed_secondary_benchmark": false,
+  "corrected_held_out_out_of_sample_annualized": -0.02198361040228547,
+  "definition": "positive net at the MEASURED cost; positive information ratio against the declared primary benchmark on the identical window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "label": "FETCHED for every check; the adjudication of the flip is NOT MEASURED here and belongs to W3",
+  "promoted": [],
+  "recorded_defective_checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": true,
+   "positive_net_at_measured_cost": true
+  },
+  "recorded_defective_gate_passed": false,
+  "statement": "the gate is UNCHANGED and no raw-return promotion is made. On the corrected measurement its four conditions read true on the full window; that is reported, not promoted -- the held-out half is negative, the secondary-benchmark gate still fails, and nothing is promoted."
+ },
+ "generated_at": "2026-10-18T13:05:00+00:00",
+ "information_ratio_against_both_benchmarks": {
+  "corrected": {
+   "ir_vs_buyhold": -0.9212490942015856,
+   "ir_vs_cash": 0.1931226564691585
+  },
+  "label": "FETCHED for every ratio",
+  "primary_benchmark": "cash (the exposure-matched benchmark for a market-neutral book)",
+  "recorded_defective": {
+   "ir_vs_buyhold": -0.9846751748325162,
+   "ir_vs_cash": 0.08147809420010639
+  },
+  "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+  "statement": "reported exactly that way on both readings: the book clears the friendlier benchmark (cash) and does NOT clear buy-and-hold, under either read."
+ },
+ "iron_rules_upheld": {
+  "both_readings_reported_labelled": true,
+  "no_edit_to_a_record_that_delivered_results": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true,
+  "none_is_not_measured_never_zero": true,
+  "one_read_do_not_rewrite_the_module": true,
+  "superseded_in_place_with_a_labelled_record": true,
+  "the_14_bots_stay_withheld": true,
+  "the_failing_test_came_first_and_failed_on_the_convention": true,
+  "the_gate_is_unchanged_no_raw_return_promotion": true
+ },
+ "labels": {
+  "FETCHED": [
+   "every recorded figure, from out/wave_shape/S2.json, reproduced by S2's own engine",
+   "the corrected figures, measured here by S2's own engine with the one read corrected",
+   "the cost sweep at 0 / 5 / 22.185 bps, both readings",
+   "the deflated-Sharpe bar, Phi(z), PBO, trial-Sharpe variance and held-out readings, both readings",
+   "the fixture readings (3.0 recorded, 1.0 true)",
+   "the sha256 of S2.json before and after a suite run"
+  ],
+  "INFERRED": [
+   "that the bar moved BECAUSE the trial-Sharpe variance moved is read from the two measured variances and the bar's own scaling; the mechanism (the defect charged a variant-dependent cost) is read from the per-variant turnover counts",
+   "that the corrected bar is the honest one follows from the variance being an estimate of the null dispersion that the defect inflated"
+  ],
+  "NOT_MEASURED": [
+   "whether the deflated-Sharpe flip survives a control (zero-drift walk, reversed series)",
+   "any other record's turnover read -- the fix is applied to the engine, but only S2's book is re-measured here"
+  ],
+  "UNVERIFIED": []
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It records the convention the engine is now pinned to, the one read that was corrected, and BOTH readings of S2's book -- the recorded defective one and the corrected one. Nothing is promoted and no bot is named as passing.",
+ "not_done": [
+  "the cost sweep has three levels, so a crossing point is bracketed rather than located",
+  "no control (zero-drift walk, reversed series) was run on the corrected gate reading",
+  "the fix is in the engine, but only S2's book was re-measured; every other record that consumed this engine's turnover is NOT MEASURED here",
+  "the held-out halves are the fixed rule's own chronological second halves, and every window in this programme has been read before by earlier waves, so the protocol is a discipline and not a claim of uncontaminated out-of-sample data",
+  "the file at out/wave_shape/S2.json is rewritten by the existing test suite on every full-run; this unit restored its recorded bytes but does not own that test"
+ ],
+ "reproduce": {
+  "fixture_and_convention_test": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_turnover_convention.py -ra",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "s2_engine": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.cross_sectional",
+  "s2_regression": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_cross_sectional.py -ra"
+ },
+ "source_files": {
+  "engine": "src/mql5bots/shape/cross_sectional.py",
+  "engine_function": "_book_from_matrix",
+  "record_measured": "out/wave_shape/S2.json",
+  "record_measured_sha256_12": "a5135f226159",
+  "supersession_record": "out/wave_shape/S2_SUPERSEDED.json",
+  "test": "tests/test_turnover_convention.py"
+ },
+ "tdd": {
+  "green": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_turnover_convention.py -ra",
+  "green_result": "10 passed",
+  "iron_law": "the test file was written FIRST and run against the UNMODIFIED engine, so the first failures were ASSERTIONS about the convention, never an ImportError.",
+  "red": "tests/test_turnover_convention.py against the defective engine -> 4 failed, 6 passed, 0 collection errors. The failures read 'assert 3.0 == 1.0' and 'assert 0.0066555 == 0.0022185' -- the convention, not an import.",
+  "regression": "tests/test_cross_sectional.py -> 58 passed with the fix in place, so the fix moved nothing it should not have."
+ },
+ "the_briefs_own_figures_checked": {
+  "456_rebalances_x_gross_1.0": "CORRECTION to the brief's phrasing: the record counts 670 rebalances; 456 of them HOLD A BOOK, and those are the ones the defective read charges a full gross-1.0 rebuild. 1.0 x 456 = 456.0.",
+  "cost_drag_1.0116_51.76pct": "FETCHED as recorded: 1.0116360000000042 = 51.7609% of gross. The read behind it is defective.",
+  "cost_drag_corrected_0.3966678_20.30pct": "FETCHED, reproduced: 0.3966677999999998 = 20.2957% of gross",
+  "disk_about_2069_mb": "CORRECTION: measured available on /System/Volumes/Data was 214400 KB (~209 MB) at the first probe and 2341612 KB (~2.29 GB) minutes later; the figure moves and the brief's is one reading of it.",
+  "n_trials_is_25": "FETCHED: registry.n_trials() = 25, unchanged by this unit",
+  "net_corrected_0.9870": "FETCHED, reproduced: 0.9869750082061213",
+  "sharpe_corrected_0.1931": "FETCHED, reproduced: 0.19312265646915852",
+  "the_gap_is_1.35x_not_3.19x": "FETCHED: 0.2598219681525721 / 0.19312265646915852 = 1.3453727952114483. CORRECTION: this is the corrected Sharpe against the RECORDED bar. Against the CORRECTED bar (0.15501132292528974) there is no gap -- the corrected Sharpe is 1.2459x the bar. See the_second_finding.",
+  "true_notional_178.8": "FETCHED, reproduced exactly (2.5503355704697985x lower)",
+  "turnover_total_456.0": "FETCHED, reproduced exactly by S2's own engine"
+ },
+ "the_convention": {
+  "declared_by": "the module's own docstring: the measured cost 'is charged at each rebalance on the traded notional, the sum of the absolute weight changes sum |w_new - w_old|'",
+  "statement": "the turnover at a rebalance is the TRADED NOTIONAL sum(abs(target - held)), where ``held`` is the weight the book actually HELD at that instant -- the book carried into the session -- and NOT the value of the un-filled predecessor slot.",
+  "when_the_two_readings_coincide": "only when the predecessor session is itself a rebalance (a one-session cadence); they differ by the whole gross exposure at every cadence above one, including the declared 21."
+ },
+ "the_fixture_proof": {
+  "label": "MEASURED here with mql5bots.shape.cross_sectional.run_book on the fixture panel",
+  "measured_by_the_engine": {
+   "turnover_total_fixed_engine": 1.0,
+   "turnover_total_recorded_engine": 3.0
+  },
+  "rebalances": 3,
+  "recorded_reading_arithmetic": "gross exposure 1.0 x 3 rebalances holding a book = 3.0",
+  "recorded_reading_turnover_total": 3.0,
+  "target_book_at_every_rebalance": {
+   "AAA": 0.25,
+   "BBB": 0.25,
+   "CCC": -0.25,
+   "DDD": -0.25
+  },
+  "true_reading_arithmetic": "one build of gross 1.0, then two zero-change rebalances = 1.0",
+  "true_reading_turnover_total": 1.0,
+  "what_it_is": "a FIXTURE panel whose ranking NEVER changes: AAA > BBB > CCC > DDD on every session, so the target book is byte-identical at every rebalance. lookback=2, n_side=2, two-session cadence, eight sessions -> rebalances at i = 3, 5, 7.",
+  "why_it_is_minimal": "the first rebalance is a genuine BUILD from flat, so its traded notional IS 1.0 and belongs in the total; the second and third change NOTHING (the weight held already equals the target), so their traded notional is 0.0. The two readings differ by the whole demonstration and nothing else."
+ },
+ "the_one_read_fix": {
+  "diff_lines": 5,
+  "file": "src/mql5bots/shape/cross_sectional.py",
+  "function": "_book_from_matrix",
+  "read_after": "turnover[i] = float(np.abs(target - held).sum())",
+  "read_before": "turnover[i] = float(np.abs(target - weights[i - 1]).sum())",
+  "supporting_lines": [
+   "held = np.zeros(k)   # declared before the rebalance loop",
+   "held = target        # set after weights[i] = target"
+  ],
+  "what_changed": "the quantity read as w_old. It was the predecessor slot weights[i - 1], which the hold pass below has not yet written; it is now the weight actually HELD, tracked across rebalances.",
+  "what_did_not_change": "no other convention: the ranking, the book, the one-session execution lag, the hold pass, the cost rate, the benchmarks, the gate, the registry and the trial family are untouched. The cadence-one behaviour is bit-identical."
+ },
+ "the_records_own_immutability_hazard": {
+  "label": "MEASURED here: the hash was read before and after a suite run",
+  "measured": {
+   "sha256_12_after_this_units_first_suite_run": "4ad774a13f634ed1",
+   "sha256_12_of_the_bytes_this_unit_snapshotted_and_restored": "a5135f226159",
+   "sha256_12_on_disk_at_this_units_start": "a5135f226159",
+   "sha256_12_recorded_by_V2_and_V3": "9a5ef89ae416"
+  },
+  "observed_live_during_this_unit": "S2.json was rewritten TWICE while this unit worked, by pytest runs belonging to other units: its mtime moved and its candidate.turnover_total became 178.8 (the corrected number) with a fresh generated_at. This unit restored the recorded bytes each time. The rewrite is therefore happening CONCURRENTLY, not hypothetically, and every suite run by any unit silently replaces the recorded figures with corrected ones.",
+  "what": "out/wave_shape/S2.json is NOT immutable: tests/test_cross_sectional.py :: test_the_record_is_written_to_the_mandatory_path calls xs.write_record(record), which re-runs run_s2() and OVERWRITES the file. run_s2() embeds a wall-clock generated_at, so the file's sha256 changes on EVERY full-suite run.",
+  "why_it_matters": "after the one-read fix, that rewrite writes the CORRECTED numbers into S2.json with no label -- an unmarked edit of a delivered record, which is the exact thing the brief forbids. This unit restored S2.json's recorded bytes and did not edit it. The rewrite is PRE-EXISTING suite behaviour in a file this unit does not own; a follow-up must either freeze the record or re-point that test at a temp path."
+ },
+ "the_second_finding": {
+  "also_note": "V2 and V3 compared the CORRECTED Sharpe (0.19312) against the RECORDED bar (0.25982) and concluded 'the corrected baseline also dies at the measured cost'. That comparison mixes the corrected measurement with the defective nuisance: the bar is a function of the trial Sharpe variance, which the defect inflated. Both figures are correct as measurements; the COMPARISON is the thing that is not like-for-like. Under its own corrected bar the corrected Sharpe is 1.2459x the bar, not 0.7433x of it.",
+  "corrected": {
+   "bar": 0.15501132292528974,
+   "n_trials": 25,
+   "phi_z": 0.9995192509072118,
+   "trial_sharpe_spread_max_minus_min": 0.225385,
+   "trial_sharpe_variance": 0.0037977227980718047
+  },
+  "recorded_defective": {
+   "bar": 0.2598219681525721,
+   "n_trials": 25,
+   "phi_z": 1.4287991156934089e-33,
+   "trial_sharpe_spread_max_minus_min": 0.3284,
+   "trial_sharpe_variance": 0.010562869681059992
+  },
+  "the_consequence_on_the_unchanged_gate": "on the corrected measurement the UNCHANGED gate's four conditions read TRUE on the full window: positive net at the measured cost (0.98698), positive information ratio against the declared primary benchmark cash (0.19312), deflated Sharpe Phi(z) 0.99952 >= 0.97, and PBO 0.30070 < 0.5. The deflated-Sharpe condition is the ONE that flips; it was FALSE under the recorded read. The gate itself is unchanged and nothing is promoted on a raw return.",
+  "the_mechanism": "the defective read charged a variant-dependent cost: the wrong drag is 1.0 x (rebalances holding a book) x 22.185 bps, and the rebalance count varies from ~224 (63-session cadence) to ~670 (21-session cadence), so the defect depressed the high-cadence variants roughly three times as much as the low-cadence ones. That spread the 12 trial Sharpes apart. Removing it raises every variant's Sharpe and NARROWS the distribution (spread 0.3284 -> 0.2254; variance 0.01056 -> 0.00380), so the deflated-Sharpe bar falls 0.2598 -> 0.1550.",
+  "the_qualification": "This is a consequence of REMOVING A MEASUREMENT DEFECT, not of adding skill. It is reported and NOT promoted: the held-out chronological second half is still NEGATIVE (-0.02198), the whole gate re-applied with the harder secondary benchmark (equal-weight buy-and-hold of the same universe) still FAILS on the information ratio (-0.92125), nothing is promoted and the 14 bots stay withheld. Whether the flip survives a control (a zero-drift walk, or the same series reversed) is NOT MEASURED here -- that adjudication belongs to W3, and a gate pass is a HYPOTHESIS until a control falsifies it.",
+  "what": "the defect ALSO inflated the trial-Sharpe VARIANCE, and the deflated-Sharpe bar is a function of that variance, so the bar moved when the read was corrected.",
+  "why_a_control_is_needed": "the deflated Sharpe's null model treats the trial Sharpes as draws whose variance estimates the dispersion of the Sharpe estimator. Here the 12 trials are the SAME book at different parameters, so they are correlated and their observed variance is the module's existing estimator, not a fresh derivation. That property is pre-existing and this fix does not introduce it -- but the fix DOES move the observed variance, so the flip is only as sound as the estimator, and a control is what would test it. NOT MEASURED here."
+ },
+ "unit": "W2",
+ "wave": "WAVE_INTEGRITY",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

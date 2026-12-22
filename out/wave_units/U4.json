@@ -1,0 +1,459 @@
+{
+  "unit": "U4",
+  "wave": "WAVE_UNITS",
+  "generated_at": "2026-10-20T02:40:00+00:00",
+  "deliverable": "one test that enumerates every deflated-Sharpe call site in src/mql5bots/ and fails on any that does not declare its basis, the 25 sites it named in this unit's ownership fixed, the two tests that asserted the old convention re-pointed, and every affected reading re-measured both ways",
+  "disk_free_kb": 3012356,
+  "the_class_of_defect": {
+    "statement": "signalterm's deflated Sharpe takes a PER-PERIOD Sharpe with sample_length = T, the number of return OBSERVATIONS, and it is not scale-invariant in the Sharpe: z = (SR - SR0)*sqrt(T-1)/sqrt(1 - skew*SR + ((kurt-1)/4)*SR^2). A caller that holds an ANNUALISED Sharpe (and an annualised trial-Sharpe variance) and forwards it under the default is inflating z by roughly sqrt(periods_per_year), and the moment term disagrees as well because it is a function of the Sharpe. The defect is INVISIBLE: the result comes back between 0 and 1 and looks like a probability.",
+    "why_one_more_pinned_site_was_not_enough": "U3 fixed the gate path and NAMED nine more sites. Nine individual fixes would have made the same class of defect nine times fixed and never detected: the next module to add a call site would reintroduce it with nothing to catch it.",
+    "what_is_structural_now": "the class is detected by ENUMERATION, not by memory -- tests/test_deflator_call_sites.py walks the AST of every module under src/mql5bots/ and refuses (1) a direct import of the statistic outside mql5bots/loop/deflator.py, (2) a call to a basis-taking entry point with no units= keyword, (3) units=ANNUALISED with no periods_per_year=. deflated_sharpe_from_series is exempt by construction: it derives the per-period Sharpe and T from ONE array, so the two cannot disagree.",
+    "label": "FETCHED (the statistic's own docstring, read in ~/knowledge/signal-terminal/src/signalterm/backtest/metrics/deflated.py via mql5bots/loop/deflator.py's quoting of it; the z formula is quoted from that docstring in deflator.py:38-44)"
+  },
+  "the_test": {
+    "file": "tests/test_deflator_call_sites.py",
+    "tests": 11,
+    "what_each_pins": {
+      "test_the_repository_root_was_located": "the root is found by walking up to a marker that EXISTS (conftest.py beside src/), asserted as its own test so a mislocation fails loudly instead of silently scanning nothing",
+      "test_the_scan_finds_deflated_sharpe_call_sites_at_all": "a FLOOR of 8 basis-taking call sites, so a scan that sees nothing cannot certify everything",
+      "test_no_module_imports_the_deflated_statistic_past_the_deflator": "class A: a direct signalterm import outside mql5bots/loop/deflator.py",
+      "test_every_deflated_sharpe_call_site_declares_its_basis": "classes B and C: any call with no units=, and any units=ANNUALISED without periods_per_year=",
+      "test_the_scanner_flags_an_undeclared_call": "the detector has teeth -- fed one undeclared call, it reports exactly one offender at the right line",
+      "test_the_scanner_accepts_a_declared_call_in_each_basis": "no false positives on per-period, annualised+factor, and from_series forms",
+      "test_the_scanner_flags_an_annualised_basis_with_no_period_factor": "the third refusal",
+      "test_the_scanner_flags_a_direct_import_past_the_deflator": "class A's detector, self-tested",
+      "test_the_scanner_flags_an_undeclared_bar_call_too": "the BAR is the other half of one contract: a bar inverted in one basis and compared against a Sharpe in another is a third number",
+      "test_the_two_honest_bases_agree_on_a_synthetic_series": "the invariant every re-pointed test rests on: from_series == the declared-annualised path, to 1e-12, computed live and never frozen",
+      "test_an_undeclared_basis_is_refused_at_runtime_as_well": "the static scan is not load-bearing alone -- the deflator still raises on an undeclared or unknown basis"
+    },
+    "red_run": {
+      "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_deflator_call_sites.py -q",
+      "result_at_first_run": "3 failed, 8 passed",
+      "failures_were_assertion_failures_naming_offenders": true,
+      "offenders_named_first_run": 27,
+      "files_with_offenders_first_run": 10,
+      "offender_list_as_the_scan_printed_it": [
+        "src/mql5bots/alpha/yield_curve_regime.py:343 direct_import",
+        "src/mql5bots/loop/deflator.py:568 undeclared_bar",
+        "src/mql5bots/loop/derivations.py:800 undeclared_basis",
+        "src/mql5bots/shape/carry.py:914 undeclared_basis",
+        "src/mql5bots/shape/carry.py:917 undeclared_bar",
+        "src/mql5bots/shape/controls.py:424 undeclared_basis",
+        "src/mql5bots/shape/controls.py:427 undeclared_bar",
+        "src/mql5bots/shape/controls.py:468 undeclared_basis",
+        "src/mql5bots/shape/controls.py:472 undeclared_bar",
+        "src/mql5bots/shape/controls.py:722 undeclared_basis",
+        "src/mql5bots/shape/controls.py:725 undeclared_bar",
+        "src/mql5bots/shape/cross_sectional.py:966 undeclared_bar",
+        "src/mql5bots/shape/no_trade_band.py:1092 undeclared_basis",
+        "src/mql5bots/shape/no_trade_band.py:1095 undeclared_bar",
+        "src/mql5bots/shape/no_trade_band.py:1100 undeclared_bar",
+        "src/mql5bots/shape/spliced_book.py:397 undeclared_bar",
+        "src/mql5bots/shape/spliced_book.py:635 undeclared_basis",
+        "src/mql5bots/shape/spread_prereg.py:565 undeclared_basis",
+        "src/mql5bots/shape/vol_scaled.py:289 undeclared_bar",
+        "src/mql5bots/shape/vol_scaled.py:293 undeclared_bar",
+        "src/mql5bots/shape/vol_scaled.py:693 undeclared_basis (only **kwargs)",
+        "src/mql5bots/shape/vol_scaled.py:698 undeclared_bar (only **kwargs)",
+        "src/mql5bots/shape/vol_scaled.py:818 undeclared_basis",
+        "src/mql5bots/shape/vol_scaled.py:821 undeclared_bar",
+        "src/mql5bots/shape/vol_scaled.py:824 undeclared_bar",
+        "src/mql5bots/shape/vol_scaled.py:831 undeclared_bar",
+        "src/mql5bots/shape/vol_scaled.py:970 undeclared_bar"
+      ],
+      "label": "FETCHED (this unit's own first run of the new test, output captured before any source edit)"
+    },
+    "green_run": "11 passed",
+    "correction_to_the_brief": "the brief names NINE bypasses across 8 files. The scan found 27 undeclared sites across 10 files: the nine it named, PLUS every adjacent BAR call in the same functions (a bar inverted in an undeclared basis is the same defect from the other end), PLUS controls.py:424 (the matched-units sensitivity helper, which was already in the statistic's basis but never said so), PLUS both **kwargs passthrough wrappers in vol_scaled.py, PLUS two sites in files this unit does not own (see residual_sites_out_of_scope). The class was 3x the count the brief named, which is the argument for the scan over the per-site fix."
+  },
+  "sites_fixed": [
+    {
+      "file": "src/mql5bots/alpha/yield_curve_regime.py",
+      "site": "line 343 (pre-fix), deflated_sharpe_probability()",
+      "class": "A -- direct import, no basis parameter at all",
+      "fed_before": "signalterm's deflated_sharpe_probability called DIRECTLY with whatever the caller held; its one live caller (out/wave_alpha/measure_a1.py:206) passes net_annualized_sharpe and n_observations, i.e. an annualised Sharpe against a session count",
+      "feeds_now": "mql5bots.loop.deflator.deflated_sharpe_probability, with units= and periods_per_year= as REQUIRED keyword-only arguments (units has no default here). An undeclared call now raises TypeError instead of forwarding",
+      "consequence": "out/wave_alpha/measure_a1.py:206 is now REFUSED at runtime until it declares its basis. That file is outside this unit's ownership, so it was NOT edited -- the refusal is the intended outcome (an undeclared basis must be refused, not forwarded), and the one-line follow-up is recorded below"
+    },
+    {
+      "file": "src/mql5bots/shape/controls.py",
+      "site": "line 468 (pre-fix), measure_through_the_gate() -- THE SITE THAT PRODUCED C2's 0.9995192509072118",
+      "class": "B -- under-declared via xs.deflated_sharpe_for (annualised Sharpe + annualised variance + session T)",
+      "fed_before": "xs.deflated_sharpe_for(primary['annualized_sharpe'], trial_sharpe_variance=<annualised variance>, sample_length=9569 sessions)",
+      "feeds_now": "deflator.deflated_sharpe_from_series on primary['net_series'] (the book's own net return series) with the trial variance rescaled to the period -- Sharpe and T from one array"
+    },
+    {
+      "file": "src/mql5bots/shape/controls.py",
+      "site": "line 472 (pre-fix), the bar beside the gate",
+      "class": "B (bar)",
+      "fed_before": "xs.deflation_bar_for(...) with the annualised variance and no basis",
+      "feeds_now": "xs.deflation_bar_for(..., units=SHARPE_UNITS_ANNUALISED, periods_per_year=252) -- inverted in the basis the Sharpe it is compared against is quoted in"
+    },
+    {
+      "file": "src/mql5bots/shape/controls.py",
+      "site": "line 424 (pre-fix), matched_units_deflation()",
+      "class": "B (already in the statistic's basis, never declared)",
+      "fed_before": "xs.deflated_sharpe_for(per_session, trial_sharpe_variance=per_session_variance, sample_length=sessions) -- CORRECT units by construction, silent about them",
+      "feeds_now": "same inputs, units=SHARPE_UNITS_PER_PERIOD declared. No value changes"
+    },
+    {
+      "file": "src/mql5bots/shape/controls.py",
+      "site": "line 427 (pre-fix), the per-session bar",
+      "class": "B (bar)",
+      "fed_before": "xs.deflation_bar_for(... per-session variance ..., target=0.97) with no basis",
+      "feeds_now": "same inputs, units=SHARPE_UNITS_PER_PERIOD declared. No value changes"
+    },
+    {
+      "file": "src/mql5bots/shape/controls.py",
+      "site": "line 722 (pre-fix), _n_trials_sensitivity()",
+      "class": "B -- annualised Sharpe + annualised variance + session T, no declaration",
+      "fed_before": "xs.deflated_sharpe_for(reading['annualized_sharpe'], trial_sharpe_variance=<annualised>)",
+      "feeds_now": "units=SHARPE_UNITS_ANNUALISED, periods_per_year=252. The reading's public measurement has had its net series dropped, so the series route is not available here and the basis has to be stated"
+    },
+    {
+      "file": "src/mql5bots/shape/controls.py",
+      "site": "line 725 (pre-fix), the bar at the alternative n_trials",
+      "class": "B (bar)",
+      "fed_before": "xs.deflation_bar_for(...) with no basis",
+      "feeds_now": "units=SHARPE_UNITS_ANNUALISED, periods_per_year=252"
+    },
+    {
+      "file": "src/mql5bots/shape/no_trade_band.py",
+      "site": "line 1092 (pre-fix), the candidate's gate phi",
+      "class": "B",
+      "fed_before": "xs.deflated_sharpe_for(candidate['annualized_sharpe'], annualised variance, T = sessions)",
+      "feeds_now": "deflator.deflated_sharpe_from_series on candidate['net_series'], trial variance rescaled to the period"
+    },
+    {
+      "file": "src/mql5bots/shape/no_trade_band.py",
+      "site": "line 1095 (pre-fix), bar_derived",
+      "class": "B (bar)",
+      "fed_before": "xs.deflation_bar_for(... no basis)",
+      "feeds_now": "units=SHARPE_UNITS_ANNUALISED, periods_per_year=252"
+    },
+    {
+      "file": "src/mql5bots/shape/no_trade_band.py",
+      "site": "line 1100 (pre-fix), bar_recomputed -- the reproduction of S2's recorded bar",
+      "class": "B (bar)",
+      "fed_before": "xs.deflation_bar_for(baseline nuisance parameters, no basis). This reproduced S2's recorded bar only because it used the SAME undeclared pairing",
+      "feeds_now": "TWO readings, both declared: bar_recomputed_as_recorded (units=PER_PERIOD -- the pairing that produced S2's record, kept so the reproduction stays a reproduction of a RECORD and is labelled as such in the record) and bar_recomputed_declared (units=ANNUALISED, the honest bar). The record now carries both plus the_bar_reproduction_note"
+    },
+    {
+      "file": "src/mql5bots/shape/spliced_book.py",
+      "site": "line 635 (pre-fix), run_c1()'s gate phi",
+      "class": "B",
+      "fed_before": "xs.deflated_sharpe_for(book['annualized_sharpe'], annualised variance, T = sessions)",
+      "feeds_now": "deflator.deflated_sharpe_from_series on book['net_series'], trial variance rescaled to the period"
+    },
+    {
+      "file": "src/mql5bots/shape/spliced_book.py",
+      "site": "line 397 (pre-fix), bar_for() -- the module's bar helper",
+      "class": "B (bar)",
+      "fed_before": "xs.deflation_bar_for(...) with no basis; every caller inherited the statistic's per-period default over an annualised variance",
+      "feeds_now": "units= and periods_per_year= are explicit parameters and are forwarded. The DEFAULT is SHARPE_UNITS_PER_PERIOD and the docstring states exactly what that means: the basis the statistic RECEIVES, i.e. the pairing the brief's ladder and out/wave_integrity/W2.json's bars were inverted in -- a reproduction of a RECORD, not a certified basis. bar_own and bar_normal in run_c1() pass units=ANNUALISED explicitly so the gate's comparison is in the Sharpe's own basis"
+    },
+    {
+      "file": "src/mql5bots/shape/vol_scaled.py",
+      "site": "line 818 (pre-fix), the candidate's gate phi",
+      "class": "B",
+      "fed_before": "xs.deflated_sharpe_for(primary['annualized_sharpe'], annualised variance, T = sessions)",
+      "feeds_now": "deflator.deflated_sharpe_from_series on primary['net_series'], trial variance rescaled to the period"
+    },
+    {
+      "file": "src/mql5bots/shape/vol_scaled.py",
+      "site": "lines 821, 824, 831, 970 and 289, 293 (pre-fix) -- six bar calls",
+      "class": "B (bar)",
+      "fed_before": "xs.deflation_bar_for(... no basis) at every one, including the outlier-sweep bars and the normal-moments sensitivity",
+      "feeds_now": "units=SHARPE_UNITS_ANNUALISED, periods_per_year=252 on all six"
+    },
+    {
+      "file": "src/mql5bots/shape/vol_scaled.py",
+      "site": "lines 693 and 698 (pre-fix) -- the two **kwargs passthrough wrappers",
+      "class": "B the wrapper shaped like a hole: a caller who omitted units got the statistic's default and the wrapper could not tell",
+      "fed_before": "return xs.deflated_sharpe_for(sharpe, **kwargs) / return xs.deflation_bar_for(**kwargs)",
+      "feeds_now": "deflated_sharpe_for requires units= (keyword-only, no default) and forwards it; deflation_bar_for names the statistic's documented default in its own signature and forwards it. Neither can drop the basis any more"
+    },
+    {
+      "file": "src/mql5bots/loop/derivations.py",
+      "site": "line 800 (pre-fix), the E1-a derivation's phi",
+      "class": "C -- under-declared straight into the deflator (df.deflated_sharpe_probability with no units=)",
+      "fed_before": "df.deflated_sharpe_probability(primary['annualized_sharpe'], reg, annualised ts_var, T = 5438)",
+      "feeds_now": "df.deflated_sharpe_from_series on primary['net_series'], trial variance rescaled to the period"
+    },
+    {
+      "file": "src/mql5bots/shape/spread_prereg.py",
+      "site": "line 565 (pre-fix), the pre-registered spread's phi",
+      "class": "C",
+      "fed_before": "df.deflated_sharpe_probability(primary['annualized_sharpe'], reg, annualised ts_var, T = 5438)",
+      "feeds_now": "df.deflated_sharpe_from_series on primary['net_series'], trial variance rescaled to the period; TRADING_DAYS is imported from derivations rather than re-typed"
+    },
+    {
+      "file": "src/mql5bots/shape/carry.py",
+      "site": "line 914 (pre-fix), the carry book's phi",
+      "class": "C",
+      "fed_before": "df.deflated_sharpe_probability(sharpe, registry, annualised variance, T = measured_sessions) with no units=",
+      "feeds_now": "df.deflated_sharpe_from_series on primary_res['net_series'], trial variance rescaled to the period"
+    },
+    {
+      "file": "src/mql5bots/shape/carry.py",
+      "site": "line 917 (pre-fix), the carry bar",
+      "class": "C (bar)",
+      "fed_before": "df.deflation_bar(registry, ...) with no units=",
+      "feeds_now": "units=SHARPE_UNITS_ANNUALISED, periods_per_year=252"
+    }
+  ],
+  "sites_deliberately_not_changed_in_basis": [
+    {
+      "site": "src/mql5bots/shape/spliced_book.py bar_for() default, and no_trade_band.py bar_recomputed_as_recorded",
+      "why": "both exist to REPRODUCE a delivered record inverted under the pairing that produced it. Declaring the honest basis there would break the reproduction and leave the record's own reproduction claim false. They are declared as PER_PERIOD -- the basis the numbers are actually received in -- and are labelled in the docstring/record as a reproduction of a record rather than a certified basis, with the declared-basis value reported beside each",
+      "label": "FETCHED (the two call sites, read in this tree)"
+    }
+  ],
+  "tests_repointed": [
+    {
+      "file": "tests/test_yield_curve_regime.py",
+      "was": "test_deflated_sharpe_adapter_is_signalterms_function -- asserted m.deflated_sharpe_probability(*args) == reference(*args), i.e. it PINNED the passthrough that made the units defect invisible",
+      "now": "test_deflated_sharpe_adapter_is_the_deflators_function_and_requires_a_basis -- asserts (1) an undeclared call raises TypeError, (2) declared per-period the adapter IS the deflator's function (and signalterm's), (3) the annualised image of the same reading agrees with the per-period one to 1e-12, (4) the annualised pair forwarded under the per-period default is a DIFFERENT number, reconstructed and labelled",
+      "deleted_or_relaxed": false,
+      "note": "the old assertion could only have been kept by keeping the bypass"
+    },
+    {
+      "file": "tests/test_controls.py",
+      "was": "test_the_units_convention_moves_the_deflated_sharpe -- asserted the gate's Phi and the matched-units Phi must DIFFER ('or the sensitivity is vacuous')",
+      "now": "test_the_gate_and_the_matched_units_sensitivity_are_now_the_SAME_reading -- asserts they are the SAME number to 1e-12 (the invariant the fix creates), and states in the docstring which claim the old test made and why it became false. The fixture's Phi is at the floor in both bases (1.43e-130 vs 0.0), so a 'they differ' assertion on THIS panel would measure floating-point dust; that is stated in the test rather than faked, and the difference is pinned on non-degenerate inputs in tests/test_deflator_units.py and tests/test_yield_curve_regime.py",
+      "deleted_or_relaxed": false
+    }
+  ],
+  "the_re_measurement": {
+    "method": "for each affected reading, the OLD value is FETCHED from the delivered record; the NEW value is the same reading computed from the record's own stored inputs under the declared-annualised basis, which is the algebraic identity of deflated_sharpe_from_series on the same series (pinned to 1e-12 by tests/test_deflator_call_sites.py::test_the_two_honest_bases_agree_on_a_synthetic_series and, on a real book, by tests/test_controls.py's gate==matched assertion). VALIDATION: the same recomputation under the per-period default reproduces every recorded value EXACTLY, which is how the inputs were confirmed to be the ones the record was made from",
+    "labels": {
+      "old": "FETCHED (read out of the delivered record named on each row)",
+      "new": "MEASURED (recomputed here from that record's own inputs under the fixed convention)",
+      "recomputed_old_check": "FETCHED/MEASURED cross-check: the per-period recomputation equals the recorded value to the last digit on all 8 rows"
+    },
+    "rows": [
+      {
+        "reading": "A1 yield_curve_regime -- the gate's Phi(z)",
+        "record": "out/wave_alpha/A1.json gate_evidence.deflated_sharpe_phi_z",
+        "inputs": {"annualized_sharpe": 0.569204873758982, "n_trials": 8.0, "trial_sharpe_variance": 0.009900264662162655, "sample_length": 5438.0, "skew": -0.2729400310846381, "raw_kurtosis": 12.25936299080604},
+        "old": 1.0,
+        "new": 0.9747988180747342,
+        "gate_condition_old": true,
+        "gate_condition_new": true,
+        "verdict_flip": false,
+        "note": "the deflated condition stays TRUE at 0.9748, which is 0.0048 above the 0.97 threshold -- a margin thin enough that it should not be quoted as a clearance. A1's OVERALL verdict was already FAIL on positive_information_ratio and is unchanged"
+      },
+      {
+        "reading": "C1 spliced_book -- the gate's Phi(z)",
+        "record": "out/wave_control/C1.json evaluation.deflated_sharpe_phi_z",
+        "inputs": {"annualized_sharpe": 0.12963059890332906, "n_trials": 26.0, "trial_sharpe_variance": 0.0037977227980718047, "sample_length": 9569.0, "skew": -0.21583050972972398, "raw_kurtosis": 7.357648027361522},
+        "old": 0.7008927151713181,
+        "new": 0.5135852604197528,
+        "gate_condition_old": false,
+        "gate_condition_new": false,
+        "verdict_flip": false
+      },
+      {
+        "reading": "C2 controls -- the primary reading's Phi(z) AS THE GATE READS IT",
+        "record": "out/wave_control/C2.json primary.deflated_sharpe_phi_z (= survival_verdict.primary_deflated_sharpe_phi_z_as_the_gate_reads_it)",
+        "inputs": {"annualized_sharpe": 0.19312265646915852, "n_trials": 25.0, "trial_sharpe_variance": 0.0037977227980718047, "sample_length": 9569.0, "skew": 12.15664658312109, "raw_kurtosis": 607.4504118791879},
+        "old": 0.9995192509072118,
+        "new": 0.6777939676688332,
+        "gate_condition_old": true,
+        "gate_condition_new": false,
+        "verdict_flip": true,
+        "flip": "PASS -> FAIL on deflated_sharpe_ge_0.97, and the whole gate with it: 0.9995192509072118 >= 0.97 becomes 0.6777939676688332 < 0.97",
+        "note": "this is the same pairing U3 closed on the product's gate path. It reappears here because C2 is the RECORD THAT PRODUCED the reading, and the module that writes it had its own undeclared call site"
+      },
+      {
+        "reading": "C2 controls -- Phi(z) at the alternative n_trials including the wave's own candidate (n=26)",
+        "record": "out/wave_control/C2.json n_trials_sensitivity.phi_z_including_the_wave_candidate",
+        "inputs": {"annualized_sharpe": 0.19312265646915852, "n_trials": 26.0, "trial_sharpe_variance": 0.0037977227980718047, "sample_length": 9569.0, "skew": 12.15664658312109, "raw_kurtosis": 607.4504118791879},
+        "old": 0.9994297889717507,
+        "new": 0.6753746991498285,
+        "gate_condition_old": true,
+        "gate_condition_new": false,
+        "verdict_flip": true
+      },
+      {
+        "reading": "C2 controls on the splice-repaired corpus -- the primary's Phi(z)",
+        "record": "out/wave_control/C2.json splice_repaired_corpus.primary.deflated_sharpe_phi_z",
+        "inputs": {"annualized_sharpe": 0.12963059890332906, "n_trials": 25.0, "trial_sharpe_variance": 0.0037977227980718047, "sample_length": 9569.0, "skew": -0.21583050972972398, "raw_kurtosis": 7.357648027361522},
+        "old": 0.7337950534801172,
+        "new": 0.5160939860193711,
+        "gate_condition_old": false,
+        "gate_condition_new": false,
+        "verdict_flip": false,
+        "note": "the new value is the one C2's own matched_units_deflation block already recorded (0.5160939860193711), i.e. two independent paths now agree"
+      },
+      {
+        "reading": "S1 carry -- the gate's Phi(z)",
+        "record": "out/wave_shape/S1.json gate_evidence.primary.deflated_sharpe_phi_z",
+        "inputs": {"annualized_sharpe": -0.5394239075428682, "n_trials": 8.0, "trial_sharpe_variance": 0.014652650260372527, "sample_length": 3299.0, "skew": -0.12922790363429704, "raw_kurtosis": 5.369981107265956},
+        "old": 7.363842472190241e-297,
+        "new": 0.004737565457530154,
+        "gate_condition_old": false,
+        "gate_condition_new": false,
+        "verdict_flip": false
+      },
+      {
+        "reading": "S3 spread_prereg -- the pre-registered reading's Phi(z)",
+        "record": "out/wave_shape/S3.json the_result.measurement.deflated_sharpe_phi_z",
+        "inputs": {"annualized_sharpe": 0.27702550550310834, "n_trials": 14, "trial_sharpe_variance": 0.19333160949808958, "sample_length": 5438, "skew": -0.2644349297049212, "raw_kurtosis": 10.044417230043505},
+        "old": 1.4918427957514815e-227,
+        "new": 0.01197962010642319,
+        "gate_condition_old": false,
+        "gate_condition_new": false,
+        "verdict_flip": false
+      },
+      {
+        "reading": "V1 vol_scaled -- the candidate's Phi(z)",
+        "record": "out/wave_sharpe/V1.json candidate.deflated_sharpe_phi_z",
+        "inputs": {"annualized_sharpe": 0.08518713483169148, "n_trials": 26, "trial_sharpe_variance": 0.006255326206482035, "sample_length": 9569, "skew": 53.59276167113557, "raw_kurtosis": 4298.682835347784},
+        "old": 0.0002136361672228827,
+        "new": 0.29824907240375464,
+        "gate_condition_old": false,
+        "gate_condition_new": false,
+        "verdict_flip": false
+      },
+      {
+        "reading": "V2 no_trade_band -- the candidate's Phi(z)",
+        "record": "out/wave_sharpe/V2.json candidate.deflated_sharpe_phi_z",
+        "inputs": {"annualized_sharpe": 0.1509774300458018, "n_trials": 26, "trial_sharpe_variance": 0.0097475548308597, "sample_length": 9568, "skew": 12.434531270946383, "raw_kurtosis": 630.4335587084385},
+        "old": 0.002237308691775548,
+        "new": 0.37774909754802805,
+        "gate_condition_old": false,
+        "gate_condition_new": false,
+        "verdict_flip": false
+      },
+      {
+        "reading": "E1-a derivations -- the derivation's Phi(z)",
+        "record": "out/wave_evolve2/E1.json derivations[0].measurement.deflated_sharpe_phi_z",
+        "inputs": {"annualized_sharpe": 0.566298820254817, "n_trials": 13, "trial_sharpe_variance": 0.0013084557214205167, "sample_length": 5438, "skew": -0.2654116531606347, "raw_kurtosis": 11.782897016034278},
+        "old": 1.0,
+        "new": 0.9900771646554444,
+        "gate_condition_old": true,
+        "gate_condition_new": true,
+        "verdict_flip": false,
+        "note": "E1-a's overall verdict was already FAIL on pbo_below_0.5 AND positive_information_ratio; the deflated condition stays TRUE at 0.9901"
+      },
+      {
+        "reading": "C2 controls -- the BAR the primary is compared against",
+        "record": "out/wave_control/C2.json primary.deflated_sharpe_bar",
+        "old": 0.15501132292528974,
+        "new": 0.39462784746761304,
+        "clears_the_bar_old": true,
+        "clears_the_bar_new": false,
+        "note": "the bar rises with the declared basis, and the comparison flips with the Phi -- the two halves now agree instead of contradicting each other"
+      },
+      {
+        "reading": "C1 spliced_book -- the bar at its own n_trials and own moments",
+        "record": "out/wave_control/C1.json bar.at_own_n_trials_own_moments",
+        "old": 0.14393141383168861,
+        "new": 0.430399948038049,
+        "clears_the_bar_old": false,
+        "clears_the_bar_new": false
+      },
+      {
+        "reading": "S1 carry -- the bar",
+        "record": "not recorded as a bare number in S1.json (recorded inside the gate block)",
+        "old": 0.21057757757074363,
+        "new": 0.6985305909904422,
+        "note": "the OLD value is the per-period recomputation from S1's own stored inputs, labelled MEASURED-not-FETCHED because the record does not carry the bare bar"
+      },
+      {
+        "reading": "V1 vol_scaled -- the bar after the candidate",
+        "record": "out/wave_sharpe/V1.json candidate.deflated_sharpe_bar",
+        "old": 0.38896221454321733,
+        "new": 0.33871715289780235,
+        "note": "the bar DROPS for this book. The declared basis divides the trial variance by the period factor, which raises z, and this book's raw kurtosis of 4298.7 makes the moment term dominate -- so 'declaring the basis raises the bar' is FALSE in general. The movement is book-dependent and is reported rather than generalised"
+      },
+      {
+        "reading": "V2 no_trade_band -- the bar at the registry's n_trials",
+        "record": "out/wave_sharpe/V2.json candidate.deflated_sharpe_bar",
+        "old": 0.2529381991635644,
+        "new": 0.46674529781398866
+      }
+    ],
+    "verdicts_that_flip": [
+      "C2 controls, primary reading: deflated_sharpe_ge_0.97 PASS -> FAIL (0.9995192509072118 -> 0.6777939676688332), and with it the gate's PASS -> FAIL",
+      "C2 controls, Phi at the alternative n_trials (26): PASS -> FAIL (0.9994297889717507 -> 0.6753746991498285)",
+      "no OTHER verdict flips. A1 and E1-a keep a TRUE deflated condition (1.0 -> 0.9748 and 1.0 -> 0.9901) and fail on other conditions exactly as before; C1, C2-splice-repaired, S1, S3, V1 and V2 were already below the threshold and stay there"
+    ],
+    "direction": "the correction RAISED every failing reading (S1 7.4e-297 -> 0.0047, S3 1.5e-227 -> 0.0120, V1 2.1e-4 -> 0.2982, V2 2.2e-3 -> 0.3777) and LOWERED the two that read 1.0 (A1 -> 0.9748, E1-a -> 0.9901) plus the one that passed (C2 0.9995 -> 0.6778). So the units error did not inflate everything: it depressed the failures and inflated the clearance. The only movement that matters for a gate is the clearance, and it is gone"
+  },
+  "residual_sites_out_of_scope": {
+    "count": 2,
+    "statement": "two undeclared call sites remain in the tree and are NOT fixed here, because both files belong to other units. They are recorded in tests/test_deflator_call_sites.py as an exact, asserted set (OUT_OF_SCOPE) so the exemption cannot grow silently, and the test FAILS if one is fixed without the entry being deleted -- a dead exemption would be a hole nobody is watching",
+    "sites": [
+      {
+        "site": "src/mql5bots/loop/deflator.py:568",
+        "kind": "undeclared_bar",
+        "what_it_does": "apply_kill_rule inverts a bar from nuisance parameters its CALLER supplies and records it on a Retirement with no basis stated",
+        "fix": "add units= / periods_per_year= to apply_kill_rule and forward them to deflation_bar",
+        "owner": "the unit owning mql5bots/loop/deflator.py",
+        "affects_any_verdict": false
+      },
+      {
+        "site": "src/mql5bots/shape/cross_sectional.py:966",
+        "kind": "undeclared_bar",
+        "what_it_does": "bar_per_session is inverted from a PER-SESSION trial variance, i.e. already in the statistic's documented basis -- only the declaration is missing, so no value is currently wrong",
+        "fix": "add units=df.SHARPE_UNITS_PER_PERIOD to the deflation_bar_for call",
+        "owner": "unit U3 (mql5bots/shape/cross_sectional.py)",
+        "affects_any_verdict": false
+      }
+    ]
+  },
+  "follow_ups_for_other_owners": [
+    {
+      "site": "out/wave_alpha/measure_a1.py:206",
+      "what": "now raises TypeError, by design: it calls yield_curve_regime.deflated_sharpe_probability with no basis after passing net_annualized_sharpe and n_observations (an annualised Sharpe with a session count). The refusal is the contract working",
+      "one_line_fix": "either pass units=deflator.SHARPE_UNITS_ANNUALISED, periods_per_year=252, or -- better -- call mql5bots.loop.deflator.deflated_sharpe_from_series(primary['_net_series'], n_trials=n_trials, trial_sharpe_variance=ts_var/252, skew=skew, kurtosis=kurt)",
+      "owner": "the unit owning out/wave_alpha/ (not WAVE_UNITS U4)"
+    }
+  ],
+  "none_is_not_measured": {
+    "rule": "every unmeasurable reading above is None or absent, never 0. Where a Phi came back as 1.0 or 0.0 that is the statistic saturating, not a substitute for an absent measurement, and both saturating readings are labelled as such",
+    "zero_substituted_anywhere": false
+  },
+  "canonical_gate": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "expected": "3152 passed, 11 skipped, 1 xfailed, 0 failed",
+    "observed": "3163 passed, 11 skipped, 1 xfailed, 0 failed in 387.71s",
+    "why_the_pass_count_rose": "3152 + the 11 tests in tests/test_deflator_call_sites.py. No test was deleted and no test was relaxed to reach it",
+    "label": "FETCHED (this unit ran it in the background and read the summary line)"
+  },
+  "record_integrity": {
+    "claim": "no delivered record was written by this unit or by the suite while this unit worked",
+    "method": "sha256 of every delivered record named in the_re_measurement, taken before the full-suite run and again after it",
+    "result": "identical",
+    "hashes_before_and_after": {
+      "out/wave_alpha/A1.json": "d1856e426e5a8314",
+      "out/wave_control/C1.json": "8ff769046faf4fe3",
+      "out/wave_control/C2.json": "af637a3bdc5dda9d",
+      "out/wave_shape/S1.json": "485729c3f5f4001a",
+      "out/wave_shape/S3.json": "0cd6fefe5437c740",
+      "out/wave_sharpe/V1.json": "ddabe60f1d94372f",
+      "out/wave_sharpe/V2.json": "99e480d415b8b131",
+      "out/wave_evolve2/E1.json": "cfa9398c99a59d08"
+    },
+    "label": "FETCHED (the two hash runs are in this unit's scratch directory)"
+  },
+  "reproduce": {
+    "the_new_test": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_deflator_call_sites.py -ra",
+    "the_repointed_tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_yield_curve_regime.py tests/test_controls.py -ra",
+    "a_single_reading": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -c \"from mql5bots.loop import deflator as d; print(d.deflated_sharpe_probability(0.19312265646915852, n_trials=25.0, trial_sharpe_variance=0.0037977227980718047, sample_length=9569.0, skew=12.15664658312109, kurtosis=607.4504118791879, units=d.SHARPE_UNITS_ANNUALISED, periods_per_year=252.0))\""
+  },
+  "iron_rules_upheld": {
+    "signalterm_statistic_not_rebuilt": "no arithmetic of the statistic was written or changed. The fixes declare the basis at the input and, where a return series is in hand, route through the deflator's deflated_sharpe_from_series -- which itself calls signalterm",
+    "no_candidate_claimed_to_pass": true,
+    "records_written": false,
+    "records_read_only": ["out/wave_alpha/A1.json", "out/wave_control/C1.json", "out/wave_control/C2.json", "out/wave_shape/S1.json", "out/wave_shape/S3.json", "out/wave_sharpe/V1.json", "out/wave_sharpe/V2.json", "out/wave_evolve2/E1.json"],
+    "no_test_deleted": true,
+    "no_test_relaxed": true,
+    "no_promise_words": "no 'ensure', 'guarantee', 'absolute alpha', or any other promise of a positive result appears in this record or in the code comments added by this unit",
+    "old_and_new_reported_side_by_side": true
+  },
+  "no_performance_claim": "nothing here is a performance claim. Every number is a probability returned by a validation statistic, reported beside the value it replaced and the basis it was read in",
+  "withheld": {"bots_withheld": true, "count_withheld": 14, "no_candidate_promoted": true}
+}

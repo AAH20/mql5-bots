@@ -1,0 +1,626 @@
+{
+ "alternative_gap_pp": -0.059200000000000225,
+ "attribution": {
+  "motivated_by": "exit_census",
+  "separation": {
+   "exit_census": {
+    "break_even_win_rate": 0.3632,
+    "clock_exits": 583,
+    "clock_hold_h": {
+     "max": 5.0,
+     "median": 5.0,
+     "min": 5.0
+    },
+    "clock_hold_is_exactly_signal_offset": true,
+    "clock_mean_pips": 19.839,
+    "clock_winners": 485,
+    "payoff_ratio": 1.7532,
+    "stop_exits": 818,
+    "stop_mean_pips": -15.282,
+    "stop_winners": 0,
+    "target_exits": 0,
+    "target_mean_pips": null,
+    "trades": 1401,
+    "win_rate": 0.3462,
+    "win_rate_shortfall_pp": 1.7
+   },
+   "reading": "the stop leg is 58.4% of the exits at a full -15.28 pips and holds ZERO winners; the clock leg is the only source of profit and is stamped at exactly 5.00 h. A profit that can only arrive at the clock is not a profit exit \u2014 the market is never asked for it.",
+   "window": "the pre-K4 realised book, EURUSD H1, 2019-2024 (all six years)"
+  },
+  "window": "the pre-K4 realised book, EURUSD H1, 2019-2024 (all six years)"
+ },
+ "baseline_test_result": {
+  "gate_passed": false,
+  "realised_net": -78.4,
+  "total_return": -0.00784
+ },
+ "baseline_unmodified": {
+  "all_years_realised_net": -221.12,
+  "census": {
+   "boundary_carried": 6,
+   "carried_net": 796.6400000000001,
+   "realised_net": -221.12,
+   "reported_net": 575.5200000000004,
+   "stop_exits": 15,
+   "stop_net": -221.12,
+   "time_stop_exits": 0,
+   "time_stop_net": 0,
+   "trades": 21
+  },
+  "per_year": [
+   {
+    "boundary_carried": 1,
+    "concentration": null,
+    "realised_net": -22.47,
+    "realised_winners": 0,
+    "reported_net": -136.54,
+    "stop_exits": 1,
+    "time_stop_exits": 0,
+    "trades": 2,
+    "year": 2019
+   },
+   {
+    "boundary_carried": 1,
+    "concentration": null,
+    "realised_net": -16.16,
+    "realised_winners": 0,
+    "reported_net": 860.37,
+    "stop_exits": 1,
+    "time_stop_exits": 0,
+    "trades": 2,
+    "year": 2020
+   },
+   {
+    "boundary_carried": 1,
+    "concentration": null,
+    "realised_net": -14.77,
+    "realised_winners": 0,
+    "reported_net": 633.92,
+    "stop_exits": 1,
+    "time_stop_exits": 0,
+    "trades": 2,
+    "year": 2021
+   },
+   {
+    "boundary_carried": 1,
+    "concentration": null,
+    "realised_net": -89.32,
+    "realised_winners": 0,
+    "reported_net": -628.32,
+    "stop_exits": 9,
+    "time_stop_exits": 0,
+    "trades": 10,
+    "year": 2022
+   },
+   {
+    "boundary_carried": 1,
+    "concentration": null,
+    "realised_net": -44.88,
+    "realised_winners": 0,
+    "reported_net": 333.59,
+    "stop_exits": 2,
+    "time_stop_exits": 0,
+    "trades": 3,
+    "year": 2023
+   },
+   {
+    "boundary_carried": 1,
+    "concentration": null,
+    "realised_net": -33.52,
+    "realised_winners": 0,
+    "reported_net": -487.5,
+    "stop_exits": 1,
+    "time_stop_exits": 0,
+    "trades": 2,
+    "year": 2024
+   }
+  ],
+  "source": "WAVE_FIX2 unit G4's grid of the UNMODIFIED .ex5 on the SAME window and config; it reproduces the archived real-tick reports exactly (21 trades, 15 stop exits, 0 time stops, 6 carried, realised -221.12)",
+  "test_realised_net": -78.4
+ },
+ "beats_alternative": false,
+ "bot_id": "Apex_SessionBreak",
+ "buy_and_hold": {
+  "all": -0.087661,
+  "dev": -0.056957,
+  "test": -0.029738
+ },
+ "comparison": {
+  "all_years_realised": {
+   "k4_modified": -364.7,
+   "pre_k4": -720.54,
+   "unmodified_baseline": -221.12
+  },
+  "delta_vs_pre_k4_all_years": 355.84,
+  "delta_vs_unmodified_baseline_all_years": -143.58,
+  "dev_realised": {
+   "k4_modified": -61.4,
+   "pre_k4": -607.26
+  },
+  "exit_mix": {
+   "k4_modified": {
+    "clock": 88,
+    "stop": 667,
+    "target": 646
+   },
+   "pre_k4": {
+    "clock": 583,
+    "stop": 818,
+    "target": 0
+   }
+  },
+  "information_ratio": {
+   "definition": "pooled per-trade Sharpe, annualised at the book's own trade rate \u2014 the tester's .htm Sharpe Ratio is per-year and is disclosed in the reports",
+   "k4_modified_pooled_per_trade_sharpe": -0.3146,
+   "pre_k4_pooled_per_trade_sharpe": -0.4378
+  },
+  "reading": "reported TOGETHER, as the brief requires: return, the information ratio and the gap to the alternative. A change that improves the raw return while worsening the net or the IR is not an improvement.",
+  "test_realised": {
+   "k4_modified": -303.3,
+   "pre_k4": -113.28,
+   "unmodified_baseline": -78.4
+  },
+  "tester_sharpe_ratio_per_year": "in each report's header (Sharpe Ratio field)"
+ },
+ "cost": {
+  "buy_entry_gap_pips": 0.2935,
+  "gross_pips_total_ex_spread": -519.1,
+  "measured_spread_pips": 0.2965,
+  "n": 1401,
+  "reading": "the tester fills a stop EXACTLY at the stop level (measured: 0.00 pips on every stop exit), so the spread is read off the two entry gaps",
+  "realised_pips_per_trade": -0.667,
+  "realised_pips_total": -934.4,
+  "sell_entry_gap_pips": -0.0029,
+  "spread_cost_pips_total": 415.3,
+  "spread_share_of_the_loss": 0.4445
+ },
+ "dev_result": {
+  "concentration": 0.029587672599735902,
+  "gate_passed": false,
+  "realised_net": -61.4,
+  "years": [
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "years_positive": 2,
+  "years_required": 3
+ },
+ "dev_window": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "disclosure": "No window in this programme is virgin. DEV (2019-2022) and TEST (2023-2024) were both read by earlier waves, and the WAVE_FIX2 baseline grid was already read by unit G4. The protocol is a DISCIPLINE, not a claim of uncontaminated out-of-sample data.",
+ "evidence_commands": [
+  "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_SessionBreak.mq5   # Result: 0 errors",
+  "bash ~/knowledge/mt5-install/tester_lock.sh bash k4_run_grid.sh Apex_SessionBreak k4_reports/modified",
+  "PYTHONPATH=src:. /usr/bin/python3 -m mql5bots.respec.k4_session_break --json",
+  "/usr/bin/python3 -m pytest tests/test_fix3_session_break.py"
+ ],
+ "gate_definition": "the wave's gate on a REALISED book: >= ceil(4/6 * years) positive years AND concentration < 100% AND a positive realised net; and M1's DECISIVE addition \u2014 the rule must BEAT the alternative (a tie is not beating it).",
+ "kind": "bot",
+ "measured_timeframe": "H1",
+ "measurement_basis": "the Strategy Tester's own fills: EURUSD, H1, real-tick model, 1:1 leverage, 10 000 USD, one pass per calendar year. The broker spread is IN the fills, so the realised net IS net of cost and no overlay is charged. The spread is read off the entry fills (a BUY fills at the ASK against a BID reference, a SELL at the BID) rather than assumed.",
+ "modified": {
+  "available": true,
+  "census": {
+   "boundary_carried": 0,
+   "carried_net": 0,
+   "realised_net": -364.7,
+   "reported_net": -364.7,
+   "stop_exits": 667,
+   "stop_net": -7930.789999999991,
+   "time_stop_exits": 734,
+   "time_stop_net": 7566.089999999998,
+   "trades": 1401
+  },
+  "geometry": {
+   "boundary_exits": 0,
+   "boundary_hold_h": null,
+   "boundary_mean_pips": null,
+   "boundary_net": 0,
+   "boundary_winners": 0,
+   "break_even_win_rate": 0.5025,
+   "clock_exits": 88,
+   "clock_hold_h": {
+    "max": 5.0,
+    "median": 5.0,
+    "min": 5.0
+   },
+   "clock_hold_h_value": 5.0,
+   "clock_hold_is_exactly_signal_offset": true,
+   "clock_mean_pips": -0.322,
+   "clock_net": -22.38,
+   "clock_winners": 42,
+   "losers": 713,
+   "mean_loss_usd": -11.473,
+   "mean_win_usd": 11.36,
+   "payoff_ratio": 0.9901,
+   "realised_net": -364.7,
+   "stop_exits": 667,
+   "stop_hold_h": {
+    "max": 4.99,
+    "median": 1.48,
+    "min": 0.03
+   },
+   "stop_mean_pips": -15.45,
+   "stop_net": -7930.79,
+   "stop_winners": 0,
+   "target_exits": 646,
+   "target_hold_h": {
+    "max": 4.98,
+    "median": 1.42,
+    "min": 0.04
+   },
+   "target_mean_pips": 15.333,
+   "target_net": 7588.47,
+   "target_winners": 646,
+   "trades": 1401,
+   "win_rate": 0.4911,
+   "win_rate_shortfall_pp": 1.14,
+   "winners": 688
+  },
+  "per_year": [
+   {
+    "boundary_carried": 0,
+    "concentration": 0.02584171351176422,
+    "realised_net": -143.29,
+    "realised_winners": 107,
+    "reported_net": -143.29,
+    "stop_exits": 112,
+    "time_stop_exits": 117,
+    "trades": 229,
+    "year": 2019
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.029587672599735902,
+    "realised_net": 371.13,
+    "realised_winners": 132,
+    "reported_net": 371.13,
+    "stop_exits": 88,
+    "time_stop_exits": 139,
+    "trades": 227,
+    "year": 2020
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.017836937249975496,
+    "realised_net": 3.09,
+    "realised_winners": 119,
+    "reported_net": 3.09,
+    "stop_exits": 116,
+    "time_stop_exits": 130,
+    "trades": 246,
+    "year": 2021
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.018536243725925074,
+    "realised_net": -292.33,
+    "realised_winners": 103,
+    "reported_net": -292.33,
+    "stop_exits": 111,
+    "time_stop_exits": 110,
+    "trades": 221,
+    "year": 2022
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.015572180659462453,
+    "realised_net": -53.84,
+    "realised_winners": 115,
+    "reported_net": -53.84,
+    "stop_exits": 118,
+    "time_stop_exits": 119,
+    "trades": 237,
+    "year": 2023
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.022013067828251406,
+    "realised_net": -249.46,
+    "realised_winners": 112,
+    "reported_net": -249.46,
+    "stop_exits": 122,
+    "time_stop_exits": 119,
+    "trades": 241,
+    "year": 2024
+   }
+  ],
+  "sharpe_per_trade_pooled": -0.3146,
+  "years_missing": []
+ },
+ "mql5_compile": "Result: 0 errors, 0 warnings, 1239 ms elapsed, cpu='X64 Regular' (bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_SessionBreak.mq5)",
+ "not_measured": "any year absent from a grid's reports (years_missing) is NOT MEASURED, never a losing year: the tester is a shared, OOM-prone resource (tester_lock.sh), and a NO REPORT is a crashed process, not a result. M15 is NOT MEASURED anywhere in this unit.",
+ "owner_files": [
+  "mql5/Apex_SessionBreak.mq5",
+  "src/mql5bots/respec/k4_session_break.py",
+  "docs/FIX3_Apex_SessionBreak.md",
+  "tests/test_fix3_session_break.py",
+  "out/wave_fix3/K4.json"
+ ],
+ "params": {
+  "atr_mult": 1.5,
+  "hold_bars": 6,
+  "new_parameter": false,
+  "take_profit_distance": "the SAME InpAtrMult x ATR as the stop",
+  "tuned": false
+ },
+ "port_effect": {
+  "reading": "the mirrored target is an ORDER FIELD on the SAME entry, so it cannot add a round trip: the entry count is fixed by the one-per-session-direction rule. It only converts CLOCK exits into price exits, which is why the churn cost that killed the VolExpansion take-profit does not apply here \u2014 measured, not asserted.",
+  "round_trips_delta": 0,
+  "with_the_target": {
+   "boundary_carried": 0,
+   "clock_exits": 293,
+   "mirrored_target": true,
+   "per_year": {
+    "2019": -185.34,
+    "2020": 241.66,
+    "2021": 9.24,
+    "2022": -42.41,
+    "2023": 199.07,
+    "2024": -61.81
+   },
+   "realised_net": 160.42,
+   "stop_exits": 576,
+   "target_exits": 536,
+   "trades": 1405,
+   "winners": 687
+  },
+  "without_the_target": {
+   "boundary_carried": 0,
+   "clock_exits": 791,
+   "mirrored_target": false,
+   "per_year": {
+    "2019": -207.32,
+    "2020": 145.72,
+    "2021": -155.98,
+    "2022": -228.16,
+    "2023": 490.22,
+    "2024": -66.54
+   },
+   "realised_net": -22.04,
+   "stop_exits": 614,
+   "target_exits": 0,
+   "trades": 1405,
+   "winners": 606
+  }
+ },
+ "pre_k4": {
+  "available": true,
+  "census": {
+   "boundary_carried": 0,
+   "carried_net": 0,
+   "realised_net": -720.5400000000001,
+   "reported_net": -720.5400000000001,
+   "stop_exits": 818,
+   "stop_net": -9600.950000000013,
+   "time_stop_exits": 583,
+   "time_stop_net": 8880.410000000009,
+   "trades": 1401
+  },
+  "geometry": {
+   "boundary_exits": 0,
+   "boundary_hold_h": null,
+   "boundary_mean_pips": null,
+   "boundary_net": 0,
+   "boundary_winners": 0,
+   "break_even_win_rate": 0.3632,
+   "clock_exits": 583,
+   "clock_hold_h": {
+    "max": 5.0,
+    "median": 5.0,
+    "min": 5.0
+   },
+   "clock_hold_h_value": 5.0,
+   "clock_hold_is_exactly_signal_offset": true,
+   "clock_mean_pips": 19.839,
+   "clock_net": 8880.41,
+   "clock_winners": 485,
+   "losers": 916,
+   "mean_loss_usd": -10.967,
+   "mean_win_usd": 19.227,
+   "payoff_ratio": 1.7532,
+   "realised_net": -720.54,
+   "stop_exits": 818,
+   "stop_hold_h": {
+    "max": 4.99,
+    "median": 1.68,
+    "min": 0.03
+   },
+   "stop_mean_pips": -15.282,
+   "stop_net": -9600.95,
+   "stop_winners": 0,
+   "target_exits": 0,
+   "target_hold_h": null,
+   "target_mean_pips": null,
+   "target_net": 0,
+   "target_winners": 0,
+   "trades": 1401,
+   "win_rate": 0.3462,
+   "win_rate_shortfall_pp": 1.7,
+   "winners": 485
+  },
+  "per_year": [
+   {
+    "boundary_carried": 0,
+    "concentration": 0.04597250635718791,
+    "realised_net": -134.2,
+    "realised_winners": 75,
+    "reported_net": -134.2,
+    "stop_exits": 136,
+    "time_stop_exits": 93,
+    "trades": 229,
+    "year": 2019
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.054494344717678556,
+    "realised_net": 126.07,
+    "realised_winners": 95,
+    "reported_net": 126.07,
+    "stop_exits": 113,
+    "time_stop_exits": 114,
+    "trades": 227,
+    "year": 2020
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.034894398530762157,
+    "realised_net": -208.04,
+    "realised_winners": 84,
+    "reported_net": -208.04,
+    "stop_exits": 139,
+    "time_stop_exits": 107,
+    "trades": 246,
+    "year": 2021
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.03898176930185668,
+    "realised_net": -391.09,
+    "realised_winners": 74,
+    "reported_net": -391.09,
+    "stop_exits": 135,
+    "time_stop_exits": 86,
+    "trades": 221,
+    "year": 2022
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.04890691908947485,
+    "realised_net": 259.12,
+    "realised_winners": 82,
+    "reported_net": 259.12,
+    "stop_exits": 147,
+    "time_stop_exits": 90,
+    "trades": 237,
+    "year": 2023
+   },
+   {
+    "boundary_carried": 0,
+    "concentration": 0.06474232418816804,
+    "realised_net": -372.4,
+    "realised_winners": 75,
+    "reported_net": -372.4,
+    "stop_exits": 148,
+    "time_stop_exits": 93,
+    "trades": 241,
+    "year": 2024
+   }
+  ],
+  "sharpe_per_trade_pooled": -0.4378
+ },
+ "pre_k4_dev_result": {
+  "concentration": 0.054494344717678556,
+  "gate_passed": false,
+  "realised_net": -607.26,
+  "years": [
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "years_positive": 1,
+  "years_required": 3
+ },
+ "pre_k4_test_result": {
+  "concentration": 0.06474232418816804,
+  "gate_passed": false,
+  "realised_net": -113.28,
+  "years": [
+   2023,
+   2024
+  ],
+  "years_positive": 1,
+  "years_required": 2
+ },
+ "pre_registered": true,
+ "rule": "the entry carries the fleet's MIRRORED take-profit \u2014 req.tp = the signal bar's close mirrored by the SAME InpAtrMult x ATR distance the stop already uses \u2014 so the bot asks the market for its profit instead of waiting for the clock. No new input, no parameter searched, the stop's own geometry untouched, the one-per-session-direction entry rule and the G4 close-naming fix both kept.",
+ "separation": {
+  "dev": {
+   "auc": {
+    "atr_at_entry_bps": 0.5676,
+    "entry_price": 0.4999,
+    "hour_of_entry": 0.4902,
+    "is_long": 0.4835,
+    "opening_range_width_bps": 0.5241,
+    "penetration_pips": 0.4869,
+    "range_width_pips": 0.5249,
+    "session_offset": 0.4902,
+    "trend_alignment": 0.503,
+    "weekday": 0.5214
+   },
+   "n": 923,
+   "n_win": 328
+  },
+  "test": {
+   "auc": {
+    "atr_at_entry_bps": 0.5865,
+    "entry_price": 0.4778,
+    "hour_of_entry": 0.4833,
+    "is_long": 0.5195,
+    "opening_range_width_bps": 0.5475,
+    "penetration_pips": 0.4704,
+    "range_width_pips": 0.5478,
+    "session_offset": 0.4833,
+    "trend_alignment": 0.5271,
+    "weekday": 0.4676
+   },
+   "n": 478,
+   "n_win": 157
+  }
+ },
+ "spec_timeframe": "M15",
+ "strict_verdict": "still-losing",
+ "substantive_verdict": "still-losing",
+ "test_result": {
+  "concentration": 0.022013067828251406,
+  "gate_passed": false,
+  "realised_net": -303.3,
+  "years": [
+   2023,
+   2024
+  ],
+  "years_positive": 0,
+  "years_required": 2
+ },
+ "test_window": [
+  "2023-01-01",
+  "2024-12-31"
+ ],
+ "timeframe_deviation": "The spec timeframe is M15 and M15 history is UNAVAILABLE on this host, so every number in this unit is EURUSD H1. LABELLED DEVIATION \u2014 not the designed experiment.",
+ "turnover": {
+  "days_more_than_two": 0,
+  "days_one_trade": 1191,
+  "days_two_trades": 105,
+  "days_with_a_trade": 1296,
+  "entries_outside_the_declared_session": 198,
+  "entries_while_a_position_was_open": 0,
+  "entry_hours": {
+   "12": 551,
+   "13": 278,
+   "14": 194,
+   "15": 180,
+   "16": 198
+  },
+  "reading": "the contract allows ONE breakout per session DIRECTION, so two trades a day is the ceiling; the measured churn is compared against that ceiling, not against a taste for fewer trades",
+  "same_day_same_direction_duplicates": 0,
+  "trades": 1401,
+  "trades_per_trading_day": 1.081
+ },
+ "unit": "K4",
+ "verdict": "still-losing",
+ "windows": {
+  "dev": [
+   "2019-01-01",
+   "2022-12-31"
+  ],
+  "test": [
+   "2023-01-01",
+   "2024-12-31"
+  ]
+ }
+}

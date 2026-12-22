@@ -1,0 +1,703 @@
+{
+  "id": "M3",
+  "kind": "listing",
+  "wave": "WAVE_MARKET",
+  "unit": "M3",
+  "title": "The SYSTEM + VERIFICATION listings, and the evidence-boundary differentiator",
+  "owns": [
+    "docs/LISTING_SYSTEM_AND_VERIFICATION.md",
+    "out/wave_market/M3.json"
+  ],
+  "classification": {
+    "system_a": {
+      "artifact": "the governance chassis (docs/SYSTEM_A_CHASSIS.md)",
+      "class": "TOOL / PLUMBING",
+      "is_a_signal": false,
+      "is_a_strategy": false,
+      "described_as_ai": false,
+      "value_depends_on_an_edge": false,
+      "one_line": "a runnable system: a portfolio of strategies under one gate that cannot be bypassed, one hash-chained audit log"
+    },
+    "system_b": {
+      "artifact": "the verification report (docs/SYSTEM_B_VERIFICATION.md)",
+      "class": "TOOL / PLUMBING",
+      "is_a_signal": false,
+      "is_a_strategy": false,
+      "described_as_ai": false,
+      "value_depends_on_an_edge": false,
+      "one_line": "one command, any bot, an honest report including strict_verdict(); it reads a bot definition and prints"
+    },
+    "why_listable": "their numbers do not depend on any strategy having an edge - which is exactly why they are listable while the 14 strategy bots are not"
+  },
+  "listings_written": [
+    {
+      "product": "System A - Verifiable Risk Governance for MT5",
+      "title": "one gate your portfolio cannot walk around, and one audit chain that records every verdict and every refusal",
+      "register": [
+        "it never opens a trade",
+        "no strategy, no opinion on direction",
+        "one rule. No exceptions."
+      ],
+      "features": [
+        "one chokepoint: an order reaches the broker only as a GateReceipt minted by the gate",
+        "receipt is the order (strategy, action, lots, stop, take, price, seq) - not reusable at a different size",
+        "HMAC-SHA256 tag over those fields, per-chassis secret, one-time seq",
+        "six bypass vectors attempted and refused, each with a recorded reason",
+        "structural proof: exactly one broker call in the module, inside the routing method",
+        "positive proof: orders == approvals, no orphan orders",
+        "five portfolio-level caps + latched kill-switch",
+        "one hash chain over every verdict (approved AND blocked) and every fill",
+        "suite teeth demonstrated by mutation: 6 tests fail when the tag check is disabled",
+        "Python - no MQL5 source touched, so no compile result exists to quote"
+      ],
+      "evidence_boundary_quotes": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07"
+      ],
+      "may_use": "the refused bypass vectors; the single-chokepoint assertion; orders==approvals; the 6-test mutation result; the five caps; 34 green tests; the three register lines; P01-P07",
+      "may_not_use": "any return/Sharpe/drawdown/win-rate figure; the banned vocabulary; any claim the chassis improves a strategy; any latency figure; customers/revenue/AUM"
+    },
+    {
+      "product": "System B - The Verification Report",
+      "title": "one command, any bot, an honest report - including when the answer is no",
+      "register": "the same register: it does not say what to trade and does not sell a return; it answers whether the bot beats the alternative it could have been spent on, and prints the reasons either way",
+      "features": [
+        "one command, any bot: /usr/bin/python3 tools/verification_report.py BOT.json; the bot is DATA, not a hard-coded id",
+        "five sections in a fixed order, pinned by REQUIRED_SECTIONS",
+        "the realised/carried split; reported = realised + carried asserted exactly",
+        "the attribution table; None means NOT MEASURED, never 0 or 0.5",
+        "the cost model charged PER BASKET; a missing cost_bps is a REFUSED definition, no silent default",
+        "the decisive gate strict_verdict(): loses-to-alternative and alternative-not-measured",
+        "exit 0 only when certified, 3 otherwise",
+        "--fleet re-derives the fleet's realised/carried split; the 5.00x decomposition is the one that tool prints",
+        "the book arithmetic is asserted to agree with the wave's frozen window_economics / gate_result"
+      ],
+      "evidence_boundary_quotes": [
+        "P08",
+        "P09",
+        "P10",
+        "P11"
+      ],
+      "may_use": "the five sections and their order; the realised/carried split; the +16,405.81/-19,684.62/-3,278.81 decomposition at 5.00x from tools/verification_report.py --fleet; None=NOT MEASURED; the two refusal verdicts; exit 0/3; 24 green tests; P08-P11",
+      "may_not_use": "any reading of its output as a performance claim; the refutation case's figures as a positive result; the banned vocabulary; any claim it makes a bot profitable; customers/revenue/AUM"
+    }
+  ],
+  "differentiator": {
+    "thesis": "where the category discloses nothing, a DECLARED EVIDENCE BOUNDARY is the differentiator, and the proof is the author's own artifacts",
+    "category_silence": {
+      "measured": "0 of 4 of the category's top listings disclose a risk metric (no maximum drawdown, no stop drawn, no account balance, no calendar dates, no modelled cost)",
+      "verbatim_quote_id": "C01",
+      "verbatim": "**The market-leading demonstrations do not disclose drawdown.**",
+      "per_listing_record_quote_id": "C02",
+      "source": "docs/RETAIL_CEILING_AND_BRIDGE.md (listings fetched 2026-10-13); docs/THE_BRIDGE.md",
+      "not_re_fetched": "this unit did not re-fetch any listing; the figures are quoted from the reading artifact on disk"
+    },
+    "author_artifacts_declare": {
+      "measured": "4 of 4 institutional READMEs carry an explicit evidence boundary; docs/THE_BRIDGE.md transcribes 14 verbatim quotes (5+3+3+3); this unit re-verified 15 distinct boundary lines in the same four READMEs",
+      "repos_read_only": [
+        "Apex_ULL",
+        "Apex_Tick",
+        "Apex_QuantFabric",
+        "swarm-substrate"
+      ],
+      "quote_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15"
+      ],
+      "read_only_note": "none was built, run or tested; no benchmark in any of them was reproduced; their numbers are their declared numbers"
+    },
+    "correlation": "retail/programme artifacts and institutional repositories are quoted side by side, each quoting what it declares about itself: the withheld list (P16 vs I12), the stub (P13 vs I02), what is not exercised (P09 vs I07), the withdrawn claim (P05 vs I05), the refused commercial claim (P15 vs I06), the simulation named as one (P14 vs I08). Same author, two audiences, the same convention on both sides of the retail line.",
+    "no_capability_invented": [
+      "Apex_ULL's host foundation does not make any MT5 bot low-latency",
+      "Apex_Tick's RTL core is a simulation, not a shipped board (I09)",
+      "Apex_QuantFabric is a synthetic workstation release gate, not a live trading engine (I10, I11)",
+      "swarm-substrate's transport is simulated in-process (I15)",
+      "none of the four repos makes a profitability claim either - the bridge carries discipline, not alpha",
+      "System A and System B are deterministic plumbing; there is no model. Apex_ONNXBridge is a deterministic UNTRAINED placeholder and is withheld as plumbing, not sold as AI"
+    ]
+  },
+  "withheld_is_a_deliverable": {
+    "statement": "all 14 bots are withheld, at any price",
+    "measured_reasons": [
+      "a 1-minute-OHLC feed that understates cost (MT5 Model=1 for every fleet backtest)",
+      "a NEGATIVE information ratio on all 8 DCC signals (-0.574 to -0.978) on a frozen, provably disjoint 10-year window; PBO 0.657/0.699; MinBTL 33.1 y against 6-10 available",
+      "the fleet's reported profit is carried boundary-closed deals: reported -3,278.81 USD decomposes into +16,405.81 carried on a realised loss of -19,684.62 USD, with 28 of 50 report cells flagged"
+    ],
+    "gate_that_would_change_the_answer": "a held-out test that is positive AND carries a positive information ratio, on a feed that does not understate cost - a condition, not a verdict",
+    "quote_ids": [
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P12",
+      "P13",
+      "P14",
+      "P15"
+    ]
+  },
+  "quote_ledger": {
+    "rule": "a quote may only enter the listing if it is found byte-for-byte in the file it is attributed to; whitespace-collapsed where the source hard-wraps its prose; a quote that does not verify must not be relied on",
+    "total": 39,
+    "verified_in_source": 39,
+    "verified_in_document": 39,
+    "failed": [],
+    "whitespace_collapsed_ids": [
+      "I13",
+      "I14",
+      "I15",
+      "P04",
+      "P07",
+      "P09",
+      "P11",
+      "P13",
+      "P18",
+      "C02"
+    ],
+    "groups": {
+      "I": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15"
+      ],
+      "P": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "C": [
+        "C01",
+        "C02"
+      ],
+      "R": [
+        "R01",
+        "R02",
+        "R03"
+      ]
+    },
+    "quotes": [
+      {
+        "id": "I01",
+        "source": "Apex_ULL/README.md",
+        "source_readonly": true,
+        "source_lines": "3-3",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "each implementation keeps its own evidence boundary.",
+        "declares_about_itself": "the repository states, as policy, that every implementation carries its own boundary"
+      },
+      {
+        "id": "I02",
+        "source": "Apex_ULL/README.md",
+        "source_readonly": true,
+        "source_lines": "11-11",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "Component tests; feed DPDK port is explicitly a stub",
+        "declares_about_itself": "names the component that is a stub, in a table column headed Boundary"
+      },
+      {
+        "id": "I03",
+        "source": "Apex_ULL/README.md",
+        "source_readonly": true,
+        "source_lines": "41-41",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "A pass is component correctness evidence under the executed conditions, not a production-readiness certificate.",
+        "declares_about_itself": "withdraws the reading of its own green CI as production readiness"
+      },
+      {
+        "id": "I04",
+        "source": "Apex_ULL/README.md",
+        "source_readonly": true,
+        "source_lines": "58-58",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "Synthetic network sends, risk examples and Python timings do not establish licensed benchmark compliance.",
+        "declares_about_itself": "declines to treat its own synthetic runs as a benchmark"
+      },
+      {
+        "id": "I05",
+        "source": "Apex_ULL/README.md",
+        "source_readonly": true,
+        "source_lines": "58-58",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "Cross-family rankings, the overall STAC score and the mismatched competitive superiority comparison are withdrawn.",
+        "declares_about_itself": "withdraws its own overstated comparison"
+      },
+      {
+        "id": "I06",
+        "source": "Apex_ULL/README.md",
+        "source_readonly": true,
+        "source_lines": "64-64",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "Example revenue and costs are assumptions, not observed customer outcomes.",
+        "declares_about_itself": "states that its economics are assumptions, not observed outcomes"
+      },
+      {
+        "id": "I07",
+        "source": "Apex_Tick/README.md",
+        "source_readonly": true,
+        "source_lines": "5-5",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "No FPGA board, exchange session or STAC benchmark is exercised by this release.",
+        "declares_about_itself": "names what the release does not exercise"
+      },
+      {
+        "id": "I08",
+        "source": "Apex_Tick/README.md",
+        "source_readonly": true,
+        "source_lines": "20-20",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "This is finite simulation coverage, not a proof of all interleavings or a production safety claim.",
+        "declares_about_itself": "bounds its own simulation coverage"
+      },
+      {
+        "id": "I09",
+        "source": "Apex_Tick/README.md",
+        "source_readonly": true,
+        "source_lines": "44-44",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "No physical timing, placement-and-route, formal proof, line-rate Ethernet or live trading result is claimed.",
+        "declares_about_itself": "names the results it does not claim"
+      },
+      {
+        "id": "I10",
+        "source": "Apex_QuantFabric/README.md",
+        "source_readonly": true,
+        "source_lines": "5-5",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "It is not a live trading engine, an official STAC implementation, a profitability claim or an NVIDIA partnership.",
+        "declares_about_itself": "names four things it is not, including a profitability claim"
+      },
+      {
+        "id": "I11",
+        "source": "Apex_QuantFabric/README.md",
+        "source_readonly": true,
+        "source_lines": "35-35",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "it is not a trained model or trading strategy",
+        "declares_about_itself": "states its toy predictor is not a trained model or strategy"
+      },
+      {
+        "id": "I12",
+        "source": "Apex_QuantFabric/README.md",
+        "source_readonly": true,
+        "source_lines": "89-89",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "No enterprise product or incorporated company is asserted by this release.",
+        "declares_about_itself": "declines to assert an enterprise product or a company"
+      },
+      {
+        "id": "I13",
+        "source": "swarm-substrate/README.md",
+        "source_readonly": true,
+        "source_lines": "3-4",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "A reference implementation of the trust substrate underneath multi-agent swarm orchestration — proof that it composes, not a diagram of how it might.",
+        "declares_about_itself": "states what it is: proof that it composes"
+      },
+      {
+        "id": "I14",
+        "source": "swarm-substrate/README.md",
+        "source_readonly": true,
+        "source_lines": "136-138",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "Consensus (both the flat quorum and the hierarchical committee version) is single-round, no network, no view changes — not a production BFT protocol like PBFT, Tendermint, or HotStuff.",
+        "declares_about_itself": "names its consensus as not a production BFT protocol"
+      },
+      {
+        "id": "I15",
+        "source": "swarm-substrate/README.md",
+        "source_readonly": true,
+        "source_lines": "144-146",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "The Raft network transport is simulated in-process, not real sockets — the protocol logic is real and a real transport would plug in unchanged, but this repo doesn't ship one.",
+        "declares_about_itself": "states the transport is simulated and the repo ships no real one"
+      },
+      {
+        "id": "P01",
+        "source": "docs/SYSTEM_A_CHASSIS.md",
+        "source_readonly": false,
+        "source_lines": "16-16",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**Every strategy this chassis runs is a measured loser.**",
+        "declares_about_itself": "the chassis document states the measured status of every strategy it governs"
+      },
+      {
+        "id": "P02",
+        "source": "docs/SYSTEM_A_CHASSIS.md",
+        "source_readonly": false,
+        "source_lines": "146-146",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**No `.mq5` was touched by this unit.**",
+        "declares_about_itself": "states no MQL5 source was touched, so no compile result exists to quote"
+      },
+      {
+        "id": "P03",
+        "source": "docs/SYSTEM_A_CHASSIS.md",
+        "source_readonly": false,
+        "source_lines": "148-148",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**No live or demo account was traded.**",
+        "declares_about_itself": "states no account, live or demo, was traded"
+      },
+      {
+        "id": "P04",
+        "source": "docs/SYSTEM_A_CHASSIS.md",
+        "source_readonly": false,
+        "source_lines": "148-149",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "The broker here is an **in-process record**, not a broker connection",
+        "declares_about_itself": "states the broker is an in-process record, not a connection"
+      },
+      {
+        "id": "P05",
+        "source": "docs/SYSTEM_A_CHASSIS.md",
+        "source_readonly": false,
+        "source_lines": "150-150",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**No performance figure is claimed.**",
+        "declares_about_itself": "states that no performance figure is claimed"
+      },
+      {
+        "id": "P06",
+        "source": "docs/SYSTEM_A_CHASSIS.md",
+        "source_readonly": false,
+        "source_lines": "54-54",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "An order reaches the broker **only** as a `GateReceipt` minted by the gate.",
+        "declares_about_itself": "states the single chokepoint the system is built on"
+      },
+      {
+        "id": "P07",
+        "source": "docs/SYSTEM_A_CHASSIS.md",
+        "source_readonly": false,
+        "source_lines": "75-76",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "There is no public path from a strategy to the market that does not pass through `GovernanceGate.evaluate`.",
+        "declares_about_itself": "states the absence of a bypass path"
+      },
+      {
+        "id": "P08",
+        "source": "docs/SYSTEM_B_VERIFICATION.md",
+        "source_readonly": false,
+        "source_lines": "245-245",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**MEASURED HERE:** the realised/carried split of a bot's own book",
+        "declares_about_itself": "names what the instrument measures"
+      },
+      {
+        "id": "P09",
+        "source": "docs/SYSTEM_B_VERIFICATION.md",
+        "source_readonly": false,
+        "source_lines": "247-248",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "**NOT MEASURED HERE:** no EA is run, no Strategy Tester grid is started, no market data is fetched and no trade is placed; the book is read from the bot definition.",
+        "declares_about_itself": "names what the instrument does not measure"
+      },
+      {
+        "id": "P10",
+        "source": "docs/SYSTEM_B_VERIFICATION.md",
+        "source_readonly": false,
+        "source_lines": "236-236",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**No window in this programme is virgin.**",
+        "declares_about_itself": "discloses that no window is uncontaminated"
+      },
+      {
+        "id": "P11",
+        "source": "docs/SYSTEM_B_VERIFICATION.md",
+        "source_readonly": false,
+        "source_lines": "24-25",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "The report's value is that it tells the truth about a bot — **including one that fails**, which is the usual outcome.",
+        "declares_about_itself": "states that the report's value is telling the truth about a failing bot"
+      },
+      {
+        "id": "P12",
+        "source": "docs/WITHHELD_AND_WHY.md",
+        "source_readonly": false,
+        "source_lines": "3-3",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "This list is a **deliverable, not an omission.**",
+        "declares_about_itself": "declares the withheld list itself to be the deliverable"
+      },
+      {
+        "id": "P13",
+        "source": "docs/WITHHELD_AND_WHY.md",
+        "source_readonly": false,
+        "source_lines": "50-51",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "**NOT PRODUCED** — the OS-level pixel-capture path is approval-gated on this host and synthetic input does not reach Wine.",
+        "declares_about_itself": "states the demo capture was not produced, and why"
+      },
+      {
+        "id": "P14",
+        "source": "docs/WITHHELD_AND_WHY.md",
+        "source_readonly": false,
+        "source_lines": "51-51",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "A rendering is not a capture and is not substituted for one.",
+        "declares_about_itself": "forbids substituting a rendering for a capture"
+      },
+      {
+        "id": "P15",
+        "source": "docs/SYSTEM_C_BRIDGE.md",
+        "source_readonly": false,
+        "source_lines": "22-22",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**No performance claim for any bot.** The 14 strategies are **measured losers** and stay withheld.",
+        "declares_about_itself": "states the withheld list and the reason in one line"
+      },
+      {
+        "id": "P16",
+        "source": "docs/WAVE_MARKET_BRIEF.md",
+        "source_readonly": false,
+        "source_lines": "5-5",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**The 14 bots stay withheld.**",
+        "declares_about_itself": "the wave brief states the withheld count"
+      },
+      {
+        "id": "P17",
+        "source": "docs/WAVE_MARKET_BRIEF.md",
+        "source_readonly": false,
+        "source_lines": "8-8",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**No unit in this wave may write a performance claim for any bot.**",
+        "declares_about_itself": "the wave brief's hard constraint on every unit in this wave"
+      },
+      {
+        "id": "P18",
+        "source": "docs/WAVE_MARKET_BRIEF.md",
+        "source_readonly": false,
+        "source_lines": "6-8",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "Polishing a refuted strategy toward listability does not make it listable — it makes the collapse worse, because the one thing a buyer does is re-run the grid.",
+        "declares_about_itself": "states why a refuted strategy cannot be polished into listability"
+      },
+      {
+        "id": "P19",
+        "source": "docs/WAVE_MARKET_BRIEF.md",
+        "source_readonly": false,
+        "source_lines": "6-6",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "on a 1-minute-OHLC feed that *understates* cost",
+        "declares_about_itself": "names the feed model and its direction of error"
+      },
+      {
+        "id": "C01",
+        "source": "docs/RETAIL_CEILING_AND_BRIDGE.md",
+        "source_readonly": false,
+        "source_lines": "33-33",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "**The market-leading demonstrations do not disclose drawdown.**",
+        "declares_about_itself": "the reading artifact's verbatim conclusion about the top listings"
+      },
+      {
+        "id": "C02",
+        "source": "docs/THE_BRIDGE.md",
+        "source_readonly": false,
+        "source_lines": "41-42",
+        "verified_in_source": true,
+        "match_mode": "whitespace-collapsed",
+        "verified_in_document": true,
+        "quote": "Risk metrics shown: **none**",
+        "declares_about_itself": "the reading artifact's per-listing record: no risk metric shown"
+      },
+      {
+        "id": "R01",
+        "source": "docs/WAVE_MARKET_MANIFEST.tsv",
+        "source_readonly": false,
+        "source_lines": "2-2",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "it never opens a trade",
+        "declares_about_itself": "the register line the enforcement tier sells with"
+      },
+      {
+        "id": "R02",
+        "source": "docs/WAVE_MARKET_MANIFEST.tsv",
+        "source_readonly": false,
+        "source_lines": "2-2",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "no strategy, no opinion on direction",
+        "declares_about_itself": "the register line that disclaims a direction view"
+      },
+      {
+        "id": "R03",
+        "source": "docs/WAVE_MARKET_MANIFEST.tsv",
+        "source_readonly": false,
+        "source_lines": "2-2",
+        "verified_in_source": true,
+        "match_mode": "exact",
+        "verified_in_document": true,
+        "quote": "one rule. No exceptions.",
+        "declares_about_itself": "the register line that states the gate is absolute"
+      }
+    ]
+  },
+  "discrepancies_found": [
+    {
+      "id": "D1",
+      "finding": "3 of docs/THE_BRIDGE.md's swarm-substrate quotes are continuous prose spanning hard-wrapped README lines (lines 3-4, 136-138, 144-146)",
+      "resolution": "they are verbatim after whitespace collapse; quoted here in that form and flagged, not silently presented as single lines. The other 12 of the 14 verify as exact single-line substrings."
+    },
+    {
+      "id": "D2",
+      "finding": "quote count is 14 in docs/THE_BRIDGE.md (5+3+3+3) but 15 distinct boundary lines verify in the same four files",
+      "resolution": "the difference is a counting convention: THE_BRIDGE prints the withdrawn-comparison sentence (I05) in prose rather than as a blockquote. Both numbers are stated in the document."
+    },
+    {
+      "id": "D3",
+      "finding": "carried/reported ratio conflict: 4.80x (docs/WITHHELD_AND_WHY.md, an earlier run) vs 5.00x (docs/MQL5_CONCENTRATION_FIX.md, docs/SYSTEM_A_PACKAGING_SPEC.md, tools/verification_report.py --fleet)",
+      "resolution": "the document quotes 5.00x and names the tool that produced it, per docs/SYSTEM_B_VERIFICATION.md's own instruction, and records 4.80x so a reader is not misled"
+    },
+    {
+      "id": "D4",
+      "finding": "Apex_FadeExtreme's six-year realised figure conflicts across sources (+366.79 current brief vs -1,236.28 earlier wave)",
+      "resolution": "neither figure is quoted: neither is needed for the differentiator, and quoting a bot's figure would invite a performance reading. Recorded as the sources record it."
+    }
+  ],
+  "constraints_respected": {
+    "performance_claim_for_any_bot": 0,
+    "commercial_claim": 0,
+    "banned_vocabulary_asserted_as_measured_fact": 0,
+    "latency_figure_measured_on_this_host": 0,
+    "bots_re_run": 0,
+    "windows_re_measured": 0,
+    "mql5_sources_compiled": 0,
+    "listings_fetched_by_this_unit": 0,
+    "institutional_repos_built_run_or_tested": 0,
+    "guards_weakened": 0,
+    "note": "no test, guard or existing document was reworded or weakened; this unit added one new document and this record"
+  },
+  "evidence_commands": [
+    "/usr/bin/python3 <m3_quotes probe>   # 39 quotes, 39 verified in source, 0 failed",
+    "/usr/bin/python3 <m3_record probe>  # regenerates this record; asserts every quote verifies in source AND appears in the document",
+    "/usr/bin/python3 -m pytest -q        # 2186 passed, 6 skipped, 1 xfailed, 0 failed (baseline measured at the start of this unit)",
+    "/usr/bin/python3 -m pytest tests/test_grounding_guard.py tests/test_claim_audit.py tests/test_feed_model_fact.py -ra"
+  ],
+  "suites": {
+    "interpreter": "/usr/bin/python3",
+    "baseline_before_this_unit": "2186 passed, 6 skipped, 1 xfailed, 0 failed",
+    "after_this_unit": "2186 passed, 6 skipped, 1 xfailed, 0 failed (no tests added, none removed, none weakened)"
+  },
+  "evidence_boundary": "IMPLEMENTED: two listings and one differentiator, with 39 boundary quotes machine-verified against their sources (and against this document). NOT exercised: no bot run, no window re-measured, no MQL5 compiled, no listing fetched, no institutional repository built/run/tested and no benchmark in one reproduced. NOT claimed: no performance figure for any bot; no customers, subscribers, revenue or AUM; no latency figure measured on this host.",
+  "not_weakened": "tests/test_feed_model_fact.py, tests/test_grounding_guard.py and tests/test_listings_panel_suite.py's traceability guard are untouched. This unit wrote a NEW document; it did not edit docs/LISTINGS_PANEL_SUITE.md or any other unit's file."
+}

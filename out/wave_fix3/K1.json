@@ -1,0 +1,982 @@
+{
+  "attribution": {
+    "defect": "the EA re-entered after every stop-out inside the SAME H4 signal bar, at a price already sitting on the stop; because the signal is read from the last CLOSED H4 bar it never changed within the forming bar, so the EA farmed near-certain tiny losses at a payoff of ~1.08",
+    "realised_net": -959.1399999999988,
+    "separation": {
+      "entries_after_a_stop_out_in_the_same_signal_bar": 444,
+      "max_entries_in_one_clock_hour": 18,
+      "max_entries_in_one_signal_bar": 42,
+      "median_holding_minutes": 3.0,
+      "payoff_ratio": 1.0815089028535008,
+      "realised_trades": 1629,
+      "realised_winners": 762
+    },
+    "window": "the unmodified-by-K1 bot (G2's grid), realised book, 2020-2024"
+  },
+  "baseline_test_result": {
+    "gate_passed": false,
+    "total_return": -129.58999999999915
+  },
+  "baseline_unmodified": {
+    "churn_all": {
+      "clock_hours_with_more_than_one_entry": 181,
+      "distinct_entry_signal_bars": 599,
+      "entries_after_a_stop_out_in_the_same_signal_bar": 444,
+      "extra_entries_in_multi_entry_signal_bars": 1030,
+      "max_entries_in_one_clock_hour": 18,
+      "max_entries_in_one_signal_bar": 42,
+      "mean_holding_minutes": 599.7968692449331,
+      "mean_loss": -22.36267589388697,
+      "mean_win": 24.185433070866125,
+      "median_holding_minutes": 3.0,
+      "payoff_ratio": 1.0815089028535008,
+      "realised_net": -959.1399999999988,
+      "realised_trades": 1629,
+      "realised_winners": 762,
+      "signal_bars_with_more_than_one_entry": 122
+    },
+    "churn_test": {
+      "clock_hours_with_more_than_one_entry": 86,
+      "distinct_entry_signal_bars": 242,
+      "entries_after_a_stop_out_in_the_same_signal_bar": 213,
+      "extra_entries_in_multi_entry_signal_bars": 518,
+      "max_entries_in_one_clock_hour": 18,
+      "max_entries_in_one_signal_bar": 42,
+      "mean_holding_minutes": 558.0512938596497,
+      "mean_loss": -16.831865671641793,
+      "mean_win": 18.538603351955302,
+      "median_holding_minutes": 1.0,
+      "payoff_ratio": 1.1013991980217028,
+      "realised_net": -129.58999999999915,
+      "realised_trades": 760,
+      "realised_winners": 358,
+      "signal_bars_with_more_than_one_entry": 53
+    },
+    "dev": {
+      "by_reason": {
+        "maxhold": 1,
+        "sl": 400,
+        "tp": 468
+      },
+      "carried": 0,
+      "carried_net": 0,
+      "concentration": 0.014534686512082293,
+      "declared": 869,
+      "n_years": 3,
+      "net_ok": false,
+      "per_year": {
+        "2020": {
+          "by_reason": {
+            "maxhold": 1,
+            "sl": 107,
+            "tp": 186
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 294,
+          "profitable": true,
+          "realised": 294,
+          "realised_losers": 143,
+          "realised_net": 57.219999999999885,
+          "realised_winners": 151,
+          "reported_net": 57.219999999999885,
+          "take_profit_exits": 186,
+          "take_profit_wins": 151,
+          "win_rate": 0.5136054421768708,
+          "winners_by_reason": {
+            "tp": 151
+          }
+        },
+        "2021": {
+          "by_reason": {
+            "sl": 172,
+            "tp": 131
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 303,
+          "profitable": false,
+          "realised": 303,
+          "realised_losers": 185,
+          "realised_net": -927.1400000000004,
+          "realised_winners": 118,
+          "reported_net": -927.1400000000004,
+          "take_profit_exits": 131,
+          "take_profit_wins": 118,
+          "win_rate": 0.38943894389438943,
+          "winners_by_reason": {
+            "tp": 118
+          }
+        },
+        "2022": {
+          "by_reason": {
+            "sl": 121,
+            "tp": 151
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 272,
+          "profitable": true,
+          "realised": 272,
+          "realised_losers": 137,
+          "realised_net": 40.37000000000003,
+          "realised_winners": 135,
+          "reported_net": 40.37000000000003,
+          "take_profit_exits": 151,
+          "take_profit_wins": 135,
+          "win_rate": 0.4963235294117647,
+          "winners_by_reason": {
+            "tp": 135
+          }
+        }
+      },
+      "positive_years": 2,
+      "realised": 869,
+      "realised_losers": 465,
+      "realised_net": -829.5500000000009,
+      "realised_winners": 404,
+      "reported_net": -829.5500000000009,
+      "take_profit_exits": 468,
+      "take_profit_wins": 404,
+      "win_rate": 0.46490218642117376,
+      "winners_by_reason": {
+        "tp": 404
+      },
+      "years": [
+        2020,
+        2021,
+        2022
+      ]
+    },
+    "grid": "g2_tp_fix",
+    "test": {
+      "by_reason": {
+        "maxhold": 1,
+        "sl": 322,
+        "tp": 437
+      },
+      "carried": 1,
+      "carried_net": 2.4,
+      "concentration": 0.01838531103751496,
+      "declared": 761,
+      "n_years": 2,
+      "net_ok": false,
+      "per_year": {
+        "2023": {
+          "by_reason": {
+            "sl": 134,
+            "tp": 222
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 356,
+          "profitable": false,
+          "realised": 356,
+          "realised_losers": 170,
+          "realised_net": -360.8999999999995,
+          "realised_winners": 186,
+          "reported_net": -360.8999999999995,
+          "take_profit_exits": 222,
+          "take_profit_wins": 186,
+          "win_rate": 0.5224719101123596,
+          "winners_by_reason": {
+            "tp": 186
+          }
+        },
+        "2024": {
+          "by_reason": {
+            "maxhold": 1,
+            "sl": 188,
+            "tp": 215
+          },
+          "carried": 1,
+          "carried_net": 2.4,
+          "declared": 405,
+          "profitable": true,
+          "realised": 404,
+          "realised_losers": 232,
+          "realised_net": 231.3099999999996,
+          "realised_winners": 172,
+          "reported_net": 233.7099999999996,
+          "take_profit_exits": 215,
+          "take_profit_wins": 172,
+          "win_rate": 0.42574257425742573,
+          "winners_by_reason": {
+            "tp": 172
+          }
+        }
+      },
+      "positive_years": 1,
+      "realised": 760,
+      "realised_losers": 402,
+      "realised_net": -129.58999999999915,
+      "realised_winners": 358,
+      "reported_net": -127.18999999999915,
+      "take_profit_exits": 437,
+      "take_profit_wins": 358,
+      "win_rate": 0.4710526315789474,
+      "winners_by_reason": {
+        "tp": 358
+      },
+      "years": [
+        2023,
+        2024
+      ]
+    },
+    "totals": {
+      "by_reason": {
+        "maxhold": 2,
+        "sl": 722,
+        "tp": 905
+      },
+      "carried": 1,
+      "carried_net": 2.4,
+      "concentration": 0.009300407503269256,
+      "declared": 1630,
+      "n_years": 5,
+      "net_ok": false,
+      "per_year": {
+        "2020": {
+          "by_reason": {
+            "maxhold": 1,
+            "sl": 107,
+            "tp": 186
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 294,
+          "profitable": true,
+          "realised": 294,
+          "realised_losers": 143,
+          "realised_net": 57.219999999999885,
+          "realised_winners": 151,
+          "reported_net": 57.219999999999885,
+          "take_profit_exits": 186,
+          "take_profit_wins": 151,
+          "win_rate": 0.5136054421768708,
+          "winners_by_reason": {
+            "tp": 151
+          }
+        },
+        "2021": {
+          "by_reason": {
+            "sl": 172,
+            "tp": 131
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 303,
+          "profitable": false,
+          "realised": 303,
+          "realised_losers": 185,
+          "realised_net": -927.1400000000004,
+          "realised_winners": 118,
+          "reported_net": -927.1400000000004,
+          "take_profit_exits": 131,
+          "take_profit_wins": 118,
+          "win_rate": 0.38943894389438943,
+          "winners_by_reason": {
+            "tp": 118
+          }
+        },
+        "2022": {
+          "by_reason": {
+            "sl": 121,
+            "tp": 151
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 272,
+          "profitable": true,
+          "realised": 272,
+          "realised_losers": 137,
+          "realised_net": 40.37000000000003,
+          "realised_winners": 135,
+          "reported_net": 40.37000000000003,
+          "take_profit_exits": 151,
+          "take_profit_wins": 135,
+          "win_rate": 0.4963235294117647,
+          "winners_by_reason": {
+            "tp": 135
+          }
+        },
+        "2023": {
+          "by_reason": {
+            "sl": 134,
+            "tp": 222
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 356,
+          "profitable": false,
+          "realised": 356,
+          "realised_losers": 170,
+          "realised_net": -360.8999999999995,
+          "realised_winners": 186,
+          "reported_net": -360.8999999999995,
+          "take_profit_exits": 222,
+          "take_profit_wins": 186,
+          "win_rate": 0.5224719101123596,
+          "winners_by_reason": {
+            "tp": 186
+          }
+        },
+        "2024": {
+          "by_reason": {
+            "maxhold": 1,
+            "sl": 188,
+            "tp": 215
+          },
+          "carried": 1,
+          "carried_net": 2.4,
+          "declared": 405,
+          "profitable": true,
+          "realised": 404,
+          "realised_losers": 232,
+          "realised_net": 231.3099999999996,
+          "realised_winners": 172,
+          "reported_net": 233.7099999999996,
+          "take_profit_exits": 215,
+          "take_profit_wins": 172,
+          "win_rate": 0.42574257425742573,
+          "winners_by_reason": {
+            "tp": 172
+          }
+        }
+      },
+      "positive_years": 3,
+      "realised": 1629,
+      "realised_losers": 867,
+      "realised_net": -959.1399999999988,
+      "realised_winners": 762,
+      "reported_net": -956.7399999999989,
+      "take_profit_exits": 905,
+      "take_profit_wins": 762,
+      "win_rate": 0.4677716390423573,
+      "winners_by_reason": {
+        "tp": 762
+      },
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "what": "the unmodified-by-K1 bot (G2 take-profit state, churn guard ABSENT)"
+  },
+  "bot_id": "Apex_GoldTrend",
+  "context_original_archive": {
+    "churn_all": {
+      "clock_hours_with_more_than_one_entry": 16,
+      "distinct_entry_signal_bars": 56,
+      "entries_after_a_stop_out_in_the_same_signal_bar": 82,
+      "extra_entries_in_multi_entry_signal_bars": 82,
+      "max_entries_in_one_clock_hour": 11,
+      "max_entries_in_one_signal_bar": 19,
+      "mean_holding_minutes": 9933.617149758455,
+      "mean_loss": -26.92159420289854,
+      "mean_win": null,
+      "median_holding_minutes": 9.833333333333332,
+      "payoff_ratio": null,
+      "realised_net": -3715.1799999999985,
+      "realised_trades": 138,
+      "realised_winners": 0,
+      "signal_bars_with_more_than_one_entry": 10
+    },
+    "grid": "multi_year_goldtrend",
+    "totals": {
+      "by_reason": {
+        "sl": 138
+      },
+      "carried": 4,
+      "carried_net": 4551.54,
+      "concentration": null,
+      "declared": 142,
+      "n_years": 5,
+      "net_ok": false,
+      "per_year": {
+        "2020": {
+          "by_reason": {
+            "sl": 16
+          },
+          "carried": 1,
+          "carried_net": 1492.09,
+          "declared": 17,
+          "profitable": false,
+          "realised": 16,
+          "realised_losers": 16,
+          "realised_net": -545.86,
+          "realised_winners": 0,
+          "reported_net": 946.2299999999999,
+          "take_profit_exits": 0,
+          "take_profit_wins": 0,
+          "win_rate": 0.0,
+          "winners_by_reason": {}
+        },
+        "2021": {
+          "by_reason": {
+            "sl": 6
+          },
+          "carried": 1,
+          "carried_net": 119.72,
+          "declared": 7,
+          "profitable": false,
+          "realised": 6,
+          "realised_losers": 6,
+          "realised_net": -374.05,
+          "realised_winners": 0,
+          "reported_net": -254.33,
+          "take_profit_exits": 0,
+          "take_profit_wins": 0,
+          "win_rate": 0.0,
+          "winners_by_reason": {}
+        },
+        "2022": {
+          "by_reason": {
+            "sl": 65
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 65,
+          "profitable": false,
+          "realised": 65,
+          "realised_losers": 65,
+          "realised_net": -1792.9399999999996,
+          "realised_winners": 0,
+          "reported_net": -1792.9399999999996,
+          "take_profit_exits": 0,
+          "take_profit_wins": 0,
+          "win_rate": 0.0,
+          "winners_by_reason": {}
+        },
+        "2023": {
+          "by_reason": {
+            "sl": 6
+          },
+          "carried": 1,
+          "carried_net": 754.08,
+          "declared": 7,
+          "profitable": false,
+          "realised": 6,
+          "realised_losers": 6,
+          "realised_net": -441.55,
+          "realised_winners": 0,
+          "reported_net": 312.53000000000003,
+          "take_profit_exits": 0,
+          "take_profit_wins": 0,
+          "win_rate": 0.0,
+          "winners_by_reason": {}
+        },
+        "2024": {
+          "by_reason": {
+            "sl": 45
+          },
+          "carried": 1,
+          "carried_net": 2185.65,
+          "declared": 46,
+          "profitable": false,
+          "realised": 45,
+          "realised_losers": 45,
+          "realised_net": -560.7800000000002,
+          "realised_winners": 0,
+          "reported_net": 1624.87,
+          "take_profit_exits": 0,
+          "take_profit_wins": 0,
+          "win_rate": 0.0,
+          "winners_by_reason": {}
+        }
+      },
+      "positive_years": 0,
+      "realised": 138,
+      "realised_losers": 138,
+      "realised_net": -3715.1799999999985,
+      "realised_winners": 0,
+      "reported_net": 836.3600000000008,
+      "take_profit_exits": 0,
+      "take_profit_wins": 0,
+      "win_rate": 0.0,
+      "winners_by_reason": {},
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "what": "the ORIGINAL pre-G2 archive (no take-profit at all) \u2014 context only, never the gate"
+  },
+  "defect": "the EA re-entered after every stop-out INSIDE THE SAME H4 signal bar, at a price already sitting on the stop; the signal is read from the last CLOSED H4 bar so it never changed within the forming bar \u2014 the same churn class unit G1 fixed in Apex_FadeExtreme",
+  "dev_result": {
+    "gate_passed": false,
+    "sharpe": null,
+    "total_return": -378.9200000000002
+  },
+  "disclosure": "No window in this programme is virgin. Both DEV (2020-2022) and TEST (2023-2024) have been read by earlier waves \u2014 the BASELINE here IS G2's own fixed-bot grid on them, so the protocol is a DISCIPLINE (the rule is frozen before the fixed book is read) and NOT a claim of uncontaminated out-of-sample data. The BASELINE is the UNMODIFIED-by-K1 bot (G2's take-profit state, churn guard absent) on the SAME window, SAME symbol/period (XAUUSD H4), SAME history (MetaQuotes-Demo, EURUSD-quality real ticks), SAME leverage (1:1) and deposit (10 000 USD), recorded through ReSpec.record_baseline_test; its reports are READ from disk, not re-derived.",
+  "evidence_commands": [
+    "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_GoldTrend.mq5",
+    "bash ~/knowledge/mt5-install/tester_lock.sh bash ~/knowledge/mt5-install/run_spec_grid.sh Apex_GoldTrend XAUUSD 240 k1_churn_fix 2020 2024",
+    "PYTHONPATH=$PWD:$PWD/src /usr/bin/python3 -m mql5bots.respec.k1_gold_trend",
+    "/usr/bin/python3 -m pytest tests/test_fix3_gold_trend.py"
+  ],
+  "fix": "OnTradeTransaction arms g_blockSignalBar = the current H4 signal bar on a DEAL_REASON_SL close; OnTick refuses a new entry while closedBar == g_blockSignalBar. Take-profit / F4 maxhold exits arm nothing and the block lifts when the next H4 bar closes. Nothing is tuned.",
+  "fix_verification": {
+    "baseline_entries_after_a_stop_out_in_the_same_signal_bar": 444,
+    "baseline_max_entries_in_one_clock_hour": 18,
+    "baseline_median_holding_minutes": 3.0,
+    "baseline_payoff_ratio": 1.0815089028535008,
+    "check": "count realised entries that fall in the SAME H4 signal bar where an EARLIER trade exited at its stop \u2014 the exact pattern the rule forbids",
+    "every_realised_win_is_a_take_profit_exit": true,
+    "fixed_entries_after_a_stop_out_in_the_same_signal_bar": 0,
+    "fixed_max_entries_in_one_clock_hour": 18,
+    "fixed_median_holding_minutes": 51.16666666666667,
+    "fixed_payoff_ratio": 0.5592628187496756,
+    "fixed_test_churn": {
+      "clock_hours_with_more_than_one_entry": 54,
+      "distinct_entry_signal_bars": 244,
+      "entries_after_a_stop_out_in_the_same_signal_bar": 0,
+      "extra_entries_in_multi_entry_signal_bars": 305,
+      "max_entries_in_one_clock_hour": 18,
+      "max_entries_in_one_signal_bar": 33,
+      "mean_holding_minutes": 750.3178506375241,
+      "mean_loss": -32.496288659793805,
+      "mean_win": 17.912028169014075,
+      "median_holding_minutes": 6.666666666666667,
+      "payoff_ratio": 0.5512022728668035,
+      "realised_net": 54.49000000000032,
+      "realised_trades": 549,
+      "realised_winners": 355,
+      "signal_bars_with_more_than_one_entry": 30
+    },
+    "take_profit_and_f4_maxhold_kept": true,
+    "the_forbidden_pattern_is_eliminated": true
+  },
+  "fixed": {
+    "churn_all": {
+      "clock_hours_with_more_than_one_entry": 108,
+      "distinct_entry_signal_bars": 599,
+      "entries_after_a_stop_out_in_the_same_signal_bar": 0,
+      "extra_entries_in_multi_entry_signal_bars": 589,
+      "max_entries_in_one_clock_hour": 18,
+      "max_entries_in_one_signal_bar": 33,
+      "mean_holding_minutes": 808.5128367003327,
+      "mean_loss": -42.47552204176334,
+      "mean_win": 23.754980184940546,
+      "median_holding_minutes": 51.16666666666667,
+      "payoff_ratio": 0.5592628187496756,
+      "realised_net": -324.43000000000114,
+      "realised_trades": 1188,
+      "realised_winners": 757,
+      "signal_bars_with_more_than_one_entry": 73
+    },
+    "churn_test": {
+      "clock_hours_with_more_than_one_entry": 54,
+      "distinct_entry_signal_bars": 244,
+      "entries_after_a_stop_out_in_the_same_signal_bar": 0,
+      "extra_entries_in_multi_entry_signal_bars": 305,
+      "max_entries_in_one_clock_hour": 18,
+      "max_entries_in_one_signal_bar": 33,
+      "mean_holding_minutes": 750.3178506375241,
+      "mean_loss": -32.496288659793805,
+      "mean_win": 17.912028169014075,
+      "median_holding_minutes": 6.666666666666667,
+      "payoff_ratio": 0.5512022728668035,
+      "realised_net": 54.49000000000032,
+      "realised_trades": 549,
+      "realised_winners": 355,
+      "signal_bars_with_more_than_one_entry": 30
+    },
+    "dev": {
+      "by_reason": {
+        "maxhold": 1,
+        "sl": 172,
+        "tp": 466
+      },
+      "carried": 0,
+      "carried_net": 0,
+      "concentration": 0.014745671577589003,
+      "declared": 639,
+      "n_years": 3,
+      "net_ok": false,
+      "per_year": {
+        "2020": {
+          "by_reason": {
+            "maxhold": 1,
+            "sl": 53,
+            "tp": 186
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 240,
+          "profitable": true,
+          "realised": 240,
+          "realised_losers": 89,
+          "realised_net": 333.28000000000014,
+          "realised_winners": 151,
+          "reported_net": 333.28000000000014,
+          "take_profit_exits": 186,
+          "take_profit_wins": 151,
+          "win_rate": 0.6291666666666667,
+          "winners_by_reason": {
+            "tp": 151
+          }
+        },
+        "2021": {
+          "by_reason": {
+            "sl": 57,
+            "tp": 130
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 187,
+          "profitable": false,
+          "realised": 187,
+          "realised_losers": 70,
+          "realised_net": -760.2799999999997,
+          "realised_winners": 117,
+          "reported_net": -760.2799999999997,
+          "take_profit_exits": 130,
+          "take_profit_wins": 117,
+          "win_rate": 0.6256684491978609,
+          "winners_by_reason": {
+            "tp": 117
+          }
+        },
+        "2022": {
+          "by_reason": {
+            "sl": 62,
+            "tp": 150
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 212,
+          "profitable": true,
+          "realised": 212,
+          "realised_losers": 78,
+          "realised_net": 48.079999999999956,
+          "realised_winners": 134,
+          "reported_net": 48.079999999999956,
+          "take_profit_exits": 150,
+          "take_profit_wins": 134,
+          "win_rate": 0.6320754716981132,
+          "winners_by_reason": {
+            "tp": 134
+          }
+        }
+      },
+      "positive_years": 2,
+      "realised": 639,
+      "realised_losers": 237,
+      "realised_net": -378.9200000000002,
+      "realised_winners": 402,
+      "reported_net": -378.9200000000002,
+      "take_profit_exits": 466,
+      "take_profit_wins": 402,
+      "win_rate": 0.6291079812206573,
+      "winners_by_reason": {
+        "tp": 402
+      },
+      "years": [
+        2020,
+        2021,
+        2022
+      ]
+    },
+    "grid": "k1_churn_fix",
+    "test": {
+      "by_reason": {
+        "maxhold": 1,
+        "sl": 114,
+        "tp": 434
+      },
+      "carried": 1,
+      "carried_net": 2.4,
+      "concentration": 0.013692899727463022,
+      "declared": 550,
+      "n_years": 2,
+      "net_ok": true,
+      "per_year": {
+        "2023": {
+          "by_reason": {
+            "sl": 59,
+            "tp": 222
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 281,
+          "profitable": false,
+          "realised": 281,
+          "realised_losers": 95,
+          "realised_net": -237.17999999999984,
+          "realised_winners": 186,
+          "reported_net": -237.17999999999984,
+          "take_profit_exits": 222,
+          "take_profit_wins": 186,
+          "win_rate": 0.6619217081850534,
+          "winners_by_reason": {
+            "tp": 186
+          }
+        },
+        "2024": {
+          "by_reason": {
+            "maxhold": 1,
+            "sl": 55,
+            "tp": 212
+          },
+          "carried": 1,
+          "carried_net": 2.4,
+          "declared": 269,
+          "profitable": true,
+          "realised": 268,
+          "realised_losers": 99,
+          "realised_net": 291.6699999999997,
+          "realised_winners": 169,
+          "reported_net": 294.06999999999965,
+          "take_profit_exits": 212,
+          "take_profit_wins": 169,
+          "win_rate": 0.6305970149253731,
+          "winners_by_reason": {
+            "tp": 169
+          }
+        }
+      },
+      "positive_years": 1,
+      "realised": 549,
+      "realised_losers": 194,
+      "realised_net": 54.49000000000032,
+      "realised_winners": 355,
+      "reported_net": 56.89000000000032,
+      "take_profit_exits": 434,
+      "take_profit_wins": 355,
+      "win_rate": 0.6466302367941712,
+      "winners_by_reason": {
+        "tp": 355
+      },
+      "years": [
+        2023,
+        2024
+      ]
+    },
+    "totals": {
+      "by_reason": {
+        "maxhold": 2,
+        "sl": 286,
+        "tp": 900
+      },
+      "carried": 1,
+      "carried_net": 2.4,
+      "concentration": 0.00953147834675007,
+      "declared": 1189,
+      "n_years": 5,
+      "net_ok": false,
+      "per_year": {
+        "2020": {
+          "by_reason": {
+            "maxhold": 1,
+            "sl": 53,
+            "tp": 186
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 240,
+          "profitable": true,
+          "realised": 240,
+          "realised_losers": 89,
+          "realised_net": 333.28000000000014,
+          "realised_winners": 151,
+          "reported_net": 333.28000000000014,
+          "take_profit_exits": 186,
+          "take_profit_wins": 151,
+          "win_rate": 0.6291666666666667,
+          "winners_by_reason": {
+            "tp": 151
+          }
+        },
+        "2021": {
+          "by_reason": {
+            "sl": 57,
+            "tp": 130
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 187,
+          "profitable": false,
+          "realised": 187,
+          "realised_losers": 70,
+          "realised_net": -760.2799999999997,
+          "realised_winners": 117,
+          "reported_net": -760.2799999999997,
+          "take_profit_exits": 130,
+          "take_profit_wins": 117,
+          "win_rate": 0.6256684491978609,
+          "winners_by_reason": {
+            "tp": 117
+          }
+        },
+        "2022": {
+          "by_reason": {
+            "sl": 62,
+            "tp": 150
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 212,
+          "profitable": true,
+          "realised": 212,
+          "realised_losers": 78,
+          "realised_net": 48.079999999999956,
+          "realised_winners": 134,
+          "reported_net": 48.079999999999956,
+          "take_profit_exits": 150,
+          "take_profit_wins": 134,
+          "win_rate": 0.6320754716981132,
+          "winners_by_reason": {
+            "tp": 134
+          }
+        },
+        "2023": {
+          "by_reason": {
+            "sl": 59,
+            "tp": 222
+          },
+          "carried": 0,
+          "carried_net": 0,
+          "declared": 281,
+          "profitable": false,
+          "realised": 281,
+          "realised_losers": 95,
+          "realised_net": -237.17999999999984,
+          "realised_winners": 186,
+          "reported_net": -237.17999999999984,
+          "take_profit_exits": 222,
+          "take_profit_wins": 186,
+          "win_rate": 0.6619217081850534,
+          "winners_by_reason": {
+            "tp": 186
+          }
+        },
+        "2024": {
+          "by_reason": {
+            "maxhold": 1,
+            "sl": 55,
+            "tp": 212
+          },
+          "carried": 1,
+          "carried_net": 2.4,
+          "declared": 269,
+          "profitable": true,
+          "realised": 268,
+          "realised_losers": 99,
+          "realised_net": 291.6699999999997,
+          "realised_winners": 169,
+          "reported_net": 294.06999999999965,
+          "take_profit_exits": 212,
+          "take_profit_wins": 169,
+          "win_rate": 0.6305970149253731,
+          "winners_by_reason": {
+            "tp": 169
+          }
+        }
+      },
+      "positive_years": 3,
+      "realised": 1188,
+      "realised_losers": 431,
+      "realised_net": -324.43000000000114,
+      "realised_winners": 757,
+      "reported_net": -322.03000000000117,
+      "take_profit_exits": 900,
+      "take_profit_wins": 757,
+      "win_rate": 0.6372053872053872,
+      "winners_by_reason": {
+        "tp": 757
+      },
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    }
+  },
+  "gate_definition": "FIXED, on the TEST realised book: (a) the churn is ELIMINATED \u2014 0 entries after a stop-out in the same H4 signal bar (the exact pattern the rule forbids); (b) the fixed realised net BEATS the unmodified-by-K1 bot on the SAME window; (c) no single winner makes the book (concentration < 1.0); (d) the fixed book still realises trades.",
+  "gate_passed": true,
+  "improvement_usd": 184.07999999999947,
+  "kind": "fx-logic",
+  "measurement_basis": {
+    "cost_bps": 0.0,
+    "cost_rationale": "the Strategy Tester modelled the broker's spread in every fill and the reports carry commission + swap, so the realised net IS the net of cost",
+    "realised_book": "deals the strategy closed (profit + commission + swap); TESTER boundary 'end of test' deals are CARRIED and never counted as profit"
+  },
+  "mql5_compile": {
+    "command": "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_GoldTrend.mq5",
+    "log_line": "Result: 0 errors, 0 warnings, 1249 ms elapsed, cpu='X64 Regular'",
+    "source": "mql5/Apex_GoldTrend.mq5"
+  },
+  "not_delivered": [
+    "a re-measured BASELINE on the tester: the unmodified-by-K1 bot's own G2 grid is used as the recorded baseline (read from disk); it was not re-run, so the comparison assumes the same history and tester build",
+    "any claim beyond XAUUSD H4 2020-2024; nothing here transfers to other years or instruments"
+  ],
+  "owner_files": [
+    "mql5/Apex_GoldTrend.mq5",
+    "src/mql5bots/respec/k1_gold_trend.py",
+    "docs/FIX3_Apex_GoldTrend.md",
+    "tests/test_fix3_gold_trend.py",
+    "out/wave_fix3/K1.json"
+  ],
+  "params": {
+    "atr_mult": 1.5,
+    "cost_basis": "the tester's own spreads/commission/swap; no overlay charged",
+    "lookback": 20,
+    "max_holding_bars": 24,
+    "same_signal_bar_reentry_after_stop": "refused",
+    "take_profit_atr_mult": 1.5
+  },
+  "pre_registered": true,
+  "reading_note": "`fixed` is the CONTRACT verdict: the pre-registered IMPROVEMENT gate passed AND the realised net beat the unmodified-by-K1 bot on the SAME TEST window. It does NOT mean the bot is profitable \u2014 read the substantive_verdict. Fixing a defect removes a reason the bot could not win; it does not supply an edge.",
+  "rule": "Apex_GoldTrend with ONE structural change and NOTHING tuned: after a STOP-OUT (DEAL_REASON_SL) the EA refuses any NEW ENTRY while the H4 signal bar it happened on is still the last closed bar. A take-profit or the F4 maxhold exit arms nothing, and the block lifts by itself when the next H4 bar closes, so at most one signal bar is ever skipped. The G2 mirrored take-profit and the F4 boundary exit are KEPT; the entry signal (the unfiltered Donchian breakout) is untouched. Every parameter keeps its reference value (lookback=20, atr_mult=1.5, max_holding_bars=24); no threshold is searched.",
+  "source_fix_verification": {
+    "applied_fix_matches_brief": true,
+    "arms_only_on_stop_loss": true,
+    "declares_block_var": true,
+    "guard_precedes_entry_send": true,
+    "has_on_trade_transaction": true,
+    "mq5": "/Users/ahmedhassan/knowledge/mql5-bots/mql5/Apex_GoldTrend.mq5",
+    "refuses_entry_on_blocked_signal_bar": true
+  },
+  "substantive_verdict": "improved-not-passing",
+  "test_result": {
+    "gate_passed": true,
+    "sharpe": null,
+    "total_return": 54.49000000000032
+  },
+  "unit": "K1",
+  "verdict": "fixed",
+  "verdict_basis": {
+    "baseline_test_realised_net": -129.58999999999915,
+    "dev_window": [
+      "2020-01-01",
+      "2022-12-31"
+    ],
+    "fixed_test_positive_years": "1/2",
+    "fixed_test_realised_net": 54.49000000000032,
+    "fixed_test_realised_winners": 355,
+    "needed_positive_years": 2,
+    "test_window": [
+      "2023-01-01",
+      "2024-12-31"
+    ]
+  },
+  "windows": {
+    "dev": [
+      "2020-01-01",
+      "2022-12-31"
+    ],
+    "test": [
+      "2023-01-01",
+      "2024-12-31"
+    ]
+  }
+}

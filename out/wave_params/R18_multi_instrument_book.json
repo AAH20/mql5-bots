@@ -1,0 +1,284 @@
+{
+  "best_single_by_sharpe": "EURUSD",
+  "book_equal_weight": {
+    "cagr_pct": 3.0906997603219466,
+    "calmar": null,
+    "max_drawdown_pct": 0.0,
+    "sharpe": 1.8042168224324693,
+    "total_return_pct": 35.579764571075415,
+    "vol_pct": 1.7201747964707474,
+    "wiped_out": false,
+    "wiped_out_at_series_index": null,
+    "years": 10
+  },
+  "caveat": "every cell was selected in-sample; this measures DIVERSIFICATION, not validity",
+  "common_window": [
+    2016,
+    2025
+  ],
+  "correlation_summary": {
+    "max": 0.5663354970612616,
+    "median": -0.03280204105233881,
+    "min": -0.6302166526130811,
+    "n_pairs": 21
+  },
+  "correlations_yearly_returns": {
+    "EURUSD/GBPJPY": 0.5663354970612616,
+    "EURUSD/GBPUSD": 0.14316283381698017,
+    "EURUSD/US500": -0.5318337064182436,
+    "EURUSD/USDCHF": -0.06596689206111667,
+    "EURUSD/USDJPY": -0.13535651438409274,
+    "EURUSD/XAUUSD": -0.49609263371994095,
+    "GBPJPY/US500": -0.6302166526130811,
+    "GBPJPY/XAUUSD": -0.09322542790749215,
+    "GBPUSD/GBPJPY": 0.04629968387001379,
+    "GBPUSD/US500": 0.3414435271525066,
+    "GBPUSD/USDCHF": -0.1851903240112357,
+    "GBPUSD/USDJPY": -0.3284505560240856,
+    "GBPUSD/XAUUSD": 0.20501073836740025,
+    "USDCHF/GBPJPY": -0.39083623395386385,
+    "USDCHF/US500": 0.22098338352073008,
+    "USDCHF/USDJPY": 0.030840038957169764,
+    "USDCHF/XAUUSD": -0.4548471262828783,
+    "USDJPY/GBPJPY": 0.21175737236551678,
+    "USDJPY/US500": -0.03280204105233881,
+    "USDJPY/XAUUSD": 0.06438422295853007,
+    "XAUUSD/US500": 0.2628761625137268
+  },
+  "instruments_in_book": [
+    "EURUSD",
+    "GBPUSD",
+    "USDCHF",
+    "USDJPY",
+    "GBPJPY",
+    "XAUUSD",
+    "US500"
+  ],
+  "min_gross_bps_filter": null,
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "own_window_stats": {
+    "EURUSD": {
+      "cagr_pct": 2.3078813868268044,
+      "calmar": 0.4528659222577782,
+      "max_drawdown_pct": 5.096169248771876,
+      "sharpe": 0.8029884217543167,
+      "total_return_pct": 89.43252857142888,
+      "vol_pct": 2.92398919204326,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    },
+    "GBPJPY": {
+      "cagr_pct": 3.324032600399196,
+      "calmar": 0.20153625663089333,
+      "max_drawdown_pct": 16.493471973566752,
+      "sharpe": 0.4903253583868211,
+      "total_return_pct": 149.82605932464895,
+      "vol_pct": 7.2828244294093905,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    },
+    "GBPUSD": {
+      "cagr_pct": 1.0923619261089756,
+      "calmar": 0.1822401905017961,
+      "max_drawdown_pct": 5.994078052163854,
+      "sharpe": 0.44503427331644835,
+      "total_return_pct": 35.55440000000021,
+      "vol_pct": 2.522491189772089,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    },
+    "US500": {
+      "cagr_pct": 1.6482770131665436,
+      "calmar": 2.1321935749572107,
+      "max_drawdown_pct": 0.7730428571428472,
+      "sharpe": 0.8554028800519698,
+      "total_return_pct": 19.701677571428533,
+      "vol_pct": 1.9465156362956444,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 11
+    },
+    "USDCHF": {
+      "cagr_pct": 6.356867964171342,
+      "calmar": 1.3048617732624368,
+      "max_drawdown_pct": 4.871679203443746,
+      "sharpe": 0.6924277450051822,
+      "total_return_pct": 461.61035714285657,
+      "vol_pct": 9.767745941165455,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    },
+    "USDJPY": {
+      "cagr_pct": 4.627920387905937,
+      "calmar": 0.6969550827339,
+      "max_drawdown_pct": 6.640198920355522,
+      "sharpe": 0.7424336481443382,
+      "total_return_pct": 254.92174745847208,
+      "vol_pct": 6.4881484737287805,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 28
+    },
+    "XAUUSD": {
+      "cagr_pct": 0.6897393731680967,
+      "calmar": 0.06120518726848509,
+      "max_drawdown_pct": 11.269296018039432,
+      "sharpe": 0.2552675393118561,
+      "total_return_pct": 16.32545714285738,
+      "vol_pct": 2.854461991848903,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 22
+    }
+  },
+  "per_instrument_parameters": {
+    "EURUSD": {
+      "atr_mult": 15.0,
+      "gross_bps": 27.666073437672043,
+      "hold_bars": 480,
+      "open_hour": 6,
+      "t_stat": 3.7066157197900895
+    },
+    "GBPJPY": {
+      "atr_mult": 5.0,
+      "gross_bps": 0.1242063664004545,
+      "hold_bars": 480,
+      "open_hour": 8,
+      "t_stat": 2.28053200029347
+    },
+    "GBPUSD": {
+      "atr_mult": 15.0,
+      "gross_bps": 14.279216003840581,
+      "hold_bars": 480,
+      "open_hour": 8,
+      "t_stat": 1.8326588473142578
+    },
+    "US500": {
+      "atr_mult": 15.0,
+      "gross_bps": 0.0003167426967597431,
+      "hold_bars": 480,
+      "open_hour": 8,
+      "t_stat": 1.650100188149028
+    },
+    "USDCHF": {
+      "atr_mult": 2.0,
+      "gross_bps": 11.476450009900928,
+      "hold_bars": 480,
+      "open_hour": 8,
+      "t_stat": 3.7187349434483497
+    },
+    "USDJPY": {
+      "atr_mult": 5.0,
+      "gross_bps": 0.16388606523503602,
+      "hold_bars": 480,
+      "open_hour": 8,
+      "t_stat": 3.4329917427017844
+    },
+    "XAUUSD": {
+      "atr_mult": 15.0,
+      "gross_bps": 0.03438464978120179,
+      "hold_bars": 480,
+      "open_hour": 8,
+      "t_stat": 2.1339990818478283
+    }
+  },
+  "question": "do seven calibrated instruments make a book that beats the best single one?",
+  "record_path": "R18_multi_instrument_book.json",
+  "singles_on_the_same_window": {
+    "EURUSD": {
+      "cagr_pct": 2.6945903801466553,
+      "calmar": 1.8412558772708871,
+      "max_drawdown_pct": 1.4634524258195891,
+      "sharpe": 1.1478471121883709,
+      "total_return_pct": 30.45948797236906,
+      "vol_pct": 2.3690124184964096,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 10
+    },
+    "GBPJPY": {
+      "cagr_pct": 5.221727930516784,
+      "calmar": 0.6222995486374332,
+      "max_drawdown_pct": 8.391019954859535,
+      "sharpe": 0.6625767794474055,
+      "total_return_pct": 66.36206181877114,
+      "vol_pct": 8.334448817541665,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 10
+    },
+    "GBPUSD": {
+      "cagr_pct": 1.7403696608231378,
+      "calmar": 0.6399827226814735,
+      "max_drawdown_pct": 2.719401007469602,
+      "sharpe": 0.6602530188600775,
+      "total_return_pct": 18.831919542842424,
+      "vol_pct": 2.6844939045612244,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 10
+    },
+    "US500": {
+      "cagr_pct": 1.732502585596829,
+      "calmar": 2.241146877677815,
+      "max_drawdown_pct": 0.7730428571428472,
+      "sharpe": 0.862392042091031,
+      "total_return_pct": 18.740064714285666,
+      "vol_pct": 2.0299072853241715,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 10
+    },
+    "USDCHF": {
+      "cagr_pct": 3.857208843678439,
+      "calmar": 1.3059379590965232,
+      "max_drawdown_pct": 2.953592716109532,
+      "sharpe": 0.9920383193148593,
+      "total_return_pct": 46.004576115480766,
+      "vol_pct": 3.9568237449757113,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 10
+    },
+    "USDJPY": {
+      "cagr_pct": 4.986294516467726,
+      "calmar": 0.7509254732086798,
+      "max_drawdown_pct": 6.640198920355511,
+      "sharpe": 0.6224940408870063,
+      "total_return_pct": 62.67697048765082,
+      "vol_pct": 8.486219934347556,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 10
+    },
+    "XAUUSD": {
+      "cagr_pct": 0.7312237787957976,
+      "calmar": 0.18898910294142524,
+      "max_drawdown_pct": 3.8691319627165544,
+      "sharpe": 0.343478241277709,
+      "total_return_pct": 7.557599772647627,
+      "vol_pct": 2.190935311914752,
+      "wiped_out": false,
+      "wiped_out_at_series_index": null,
+      "years": 10
+    }
+  },
+  "sizing_model": "compounding: every trade is sized on current equity, and the yearly return is that year's P&L over the equity at its start (NOT flat-stake P&L / 10,000)",
+  "unit": "R18",
+  "verdict": "the book earns Sharpe 1.80 against 1.15 for the best single (EURUSD) on the identical 10-year window, with mean pairwise correlation -0.03",
+  "wave": "WAVE_PARAMS",
+  "wiped_out_instruments": [],
+  "years_measured_per_instrument": {
+    "EURUSD": 28,
+    "GBPJPY": 28,
+    "GBPUSD": 28,
+    "US500": 11,
+    "USDCHF": 28,
+    "USDJPY": 28,
+    "XAUUSD": 22
+  }
+}

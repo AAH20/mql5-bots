@@ -1,0 +1,10 @@
+bars: 43524  dedupe active: True
+target_off shipped_clock5_signal_gate     all=  +115.67 trades=1405
+target_off clock6_declared                all=  +121.26 trades=1405
+target_off entry_bar_session_gate         all=  -257.90 trades=1213
+target_off both_corrected                 all=  -293.26 trades=1213
+target_on  shipped_clock5_signal_gate     all=  -477.21 trades=1405
+target_on  clock6_declared                all=  -471.72 trades=1405
+target_on  entry_bar_session_gate         all=  -551.25 trades=1213
+target_on  both_corrected                 all=  -486.24 trades=1213
+WROTE out/wave_portfolio/variants_recheck.json

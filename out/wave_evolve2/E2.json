@@ -1,0 +1,430 @@
+{
+ "artifacts": {
+  "doc": "docs/EVOLUTION_SURFACE.md",
+  "module": "tools/evolution_surface.py",
+  "record": "out/wave_evolve2/E2.json",
+  "tests": "tests/test_evolution_surface.py (50 tests)",
+  "wired_into": "tools/verification_report.py :: evolution_section() + --evolution [ROOT]"
+ },
+ "cross_check": {
+  "agrees": true,
+  "checks": [
+   {
+    "check": "failure_count",
+    "derived": 7,
+    "ok": true,
+    "published": 7,
+    "source": "out/wave_evolve/M1.json :: ledger_meta.failure_count"
+   },
+   {
+    "check": "cells_eliminated",
+    "derived": 15,
+    "ok": true,
+    "published": 15,
+    "source": "out/wave_evolve/M1.json :: ledger_meta.cells_eliminated"
+   },
+   {
+    "check": "regions_eliminated",
+    "derived": 4,
+    "ok": true,
+    "published": 4,
+    "source": "out/wave_evolve/M1.json :: ledger_meta.regions_eliminated"
+   },
+   {
+    "check": "detector_edge_count",
+    "derived": 2,
+    "ok": true,
+    "published": 2,
+    "source": "out/wave_evolve/M3.json :: lineage.detector_edge_count"
+   },
+   {
+    "check": "registry_edge_count",
+    "derived": 0,
+    "ok": true,
+    "published": 0,
+    "source": "out/wave_evolve/M3.json :: lineage.registry_edge_count"
+   },
+   {
+    "check": "repeat_detector_refusals",
+    "derived": 2,
+    "ok": true,
+    "published": 2,
+    "source": "out/wave_evolve/M3.json :: refusals.repeat_detector.refusals_recorded"
+   },
+   {
+    "check": "bar_at_recorded_n_trials",
+    "derived": 0.16499844737783087,
+    "ok": true,
+    "published": 0.16499844737783087,
+    "source": "out/wave_loop/L2.json :: bar_movement.deflated_sharpe_bar_before"
+   }
+  ],
+  "disagreements": [],
+  "note": "the surface derives from the primary records; where the loop published its own count, the two must agree, and a disagreement is reported rather than smoothed over"
+ },
+ "deliverable": "the packaged systems carry the evolution: tools/evolution_surface.py reads the loop's own artifacts and produces the evolution state \u2014 the failure ledger BY CAUSE CLASS, the refusals WITH THEIR REASONS, the lineage EDGES, the eliminated REGIONS and CELLS, and the current n_trials with the deflated-Sharpe bar it implies \u2014 wired into tools/verification_report.py as the --evolution section/flag in the same pattern as --long-horizon and --dcc",
+ "evidence_boundary": "MEASURED HERE: the surface reads the loop's own records and re-derives the ledger's counts, the refusals, the lineage edges, the eliminated regions and cells, and the deflated-Sharpe bar at the registry-derived n_trials \u2014 each cross-checked against the counts the loop published. NOT MEASURED HERE: no candidate is evaluated, no backtest is run, no market data is fetched and nothing is promoted. The 14 bots stay WITHHELD.",
+ "generated_at": "2026-10-18T01:30:15.608466+00:00",
+ "hash_chain_reuse": {
+  "digest_reuse_check": {
+   "agrees": true,
+   "digest_via_reused_sha256_hex": "d8797378e501",
+   "file": "out/wave_alpha/A2.json",
+   "published_by_unit_M1": "d8797378e501"
+  },
+  "note": "this unit defines no hashing, no linking and no seal of its own; its source digests are the repo's one canonical digest, and the reused function reproduces a digest a sibling record already published",
+  "primitives": [
+   "_canon",
+   "_sha256_hex",
+   "seal_commitment",
+   "AuditChain"
+  ],
+  "reused_from": "tools/enforcement_record.py",
+  "second_audit_mechanism_built": false
+ },
+ "iron_rules_upheld": {
+  "a_missing_year_is_MISSING_never_a_loss": true,
+  "an_empty_lineage_is_reported_as_empty_never_omitted": true,
+  "n_trials_is_derived_never_hand_entered": true,
+  "no_performance_claim": true,
+  "no_promotion_on_a_raw_return": true,
+  "no_superlative": true,
+  "none_is_not_measured_never_zero": true,
+  "one_report_no_second_reporting_mechanism": true,
+  "the_14_bots_stay_withheld": true,
+  "the_bar_is_recomputed_and_must_equal_the_recorded_one": true,
+  "the_hash_chain_is_reused_never_rebuilt": true
+ },
+ "no_performance_claim": "This surface makes no performance claim and no superlative. It counts what the loop has tried, what it refused and why, and what it has eliminated.",
+ "reproduce": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_evolution_surface.py -ra",
+  "full_suite_all_failures_are_unit_E1s_in_flight_file": "the only failing file in the full-suite run was tests/test_derivations.py (unit E1, mid-flight in this wave); every failure is E1's own red state",
+  "full_suite_at_write_time": "====== 45 failed, 2690 passed, 11 skipped, 1 xfailed in 118.26s (0:01:58) ======",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "gate_excluding_that_file": "=========== 2682 passed, 11 skipped, 1 xfailed in 134.26s (0:02:14) ============",
+  "surface": "env -u PYTHONPATH /usr/bin/python3 tools/verification_report.py --evolution"
+ },
+ "sources": {
+  "out/wave_alpha/A1.json": {
+   "sha256_12": "d1856e426e5a"
+  },
+  "out/wave_evolve/M1.json": {
+   "sha256_12": "1369b46df285"
+  },
+  "out/wave_evolve/M2.json": {
+   "sha256_12": "9d280806823d"
+  },
+  "out/wave_evolve/M3.json": {
+   "sha256_12": "332e348a35cc"
+  },
+  "out/wave_loop/L1.json": {
+   "sha256_12": "c9f4d77928d1"
+  },
+  "out/wave_loop/L2.json": {
+   "sha256_12": "e8346155ef0d"
+  },
+  "out/wave_loop/L3.json": {
+   "sha256_12": "5506e528d034"
+  },
+  "src/mql5bots/loop/deflator.py": {
+   "sha256_12": "2d2d6cf3a184"
+  },
+  "src/mql5bots/loop/failure_ledger.py": {
+   "sha256_12": "1ac70c7713c4"
+  },
+  "src/mql5bots/loop/registry.py": {
+   "sha256_12": "9892260e2120"
+  },
+  "src/mql5bots/loop/repeat_detector.py": {
+   "sha256_12": "8acbe4e41e70"
+  },
+  "tools/enforcement_record.py": {
+   "sha256_12": "c99fe6317937"
+  },
+  "tools/verification_report.py": {
+   "sha256_12": "0b59993f3e5d"
+  }
+ },
+ "tdd": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_evolution_surface.py",
+  "green": "50 passed",
+  "iron_law": "the test file was written FIRST; the module was created as a STUB so the first run failed with ASSERTIONS about the missing behaviour, never an import error",
+  "note": "the module was implemented after the red run and the file grew by one test (the partial-lineage case); the green run is the final 50-test file",
+  "red": "the stub run against the then-current test file (49 tests) -> 41 failed, 8 passed, 0 collection errors (the failures are assertion/KeyError failures, not ImportError); the stub exposed the public API names with placeholder bodies"
+ },
+ "the_surface": {
+  "deflation": {
+   "bar": 0.16499844737783087,
+   "expected_max_sharpe": 0.13798416102845287,
+   "ladder": [
+    {
+     "deflated_sharpe_bar": 0.16499844737783087,
+     "expected_max_sharpe": 0.13798416102845287,
+     "label": "L1.json :: registry.candidate_count; L2.json :: before; registry.n_trials() (the live registry)",
+     "measured": true,
+     "n_trials": 7,
+     "reason": null
+    },
+    {
+     "deflated_sharpe_bar": 0.17229346254086703,
+     "expected_max_sharpe": 0.14517200815501977,
+     "label": "L2.json :: after; M3.json :: re-entry admitted",
+     "measured": true,
+     "n_trials": 8,
+     "reason": null
+    }
+   ],
+   "n_trials": 7,
+   "n_trials_source": "registry.n_trials()",
+   "note": "the bar moves WITHOUT anyone remembering to update it, because n_trials is read from the registry: a family that grows cannot test a new candidate against an un-deflated bar",
+   "nuisance": {
+    "n_trials": 8.0,
+    "raw_kurtosis": 12.25936299080604,
+    "sample_length": 5438.0,
+    "skew": -0.2729400310846381,
+    "source": "out/wave_alpha/A1.json :: gate_evidence.deflated_sharpe_inputs",
+    "trial_sharpe_variance": 0.009900264662162655
+   },
+   "recorded_movement": {
+    "deflated_sharpe_bar_after": 0.17229346254086703,
+    "deflated_sharpe_bar_before": 0.16499844737783087,
+    "delta_bar": 0.007295015163036156,
+    "expected_max_sharpe_after": 0.14517200815501977,
+    "expected_max_sharpe_before": 0.13798416102845287,
+    "n_trials_after": 8,
+    "n_trials_before": 7,
+    "reading": "adding ONE candidate to the family raised the raw Sharpe needed to clear the gate. The bar moves WITHOUT anyone remembering to update it, which is the property the brief requires."
+   },
+   "rising": true,
+   "threshold": 0.97
+  },
+  "eliminated": {
+   "cell_count": 15,
+   "reading": "a cell is one (cause class, parameter region) pair with a recorded failure; the loop cannot re-enter a cell without declaring what changed",
+   "region_count": 4,
+   "regions": [
+    {
+     "candidates": [
+      "yield_curve_regime"
+     ],
+     "cause_classes": [
+      "information ratio insufficient"
+     ],
+     "cells": 1,
+     "region": "direction=dial;threshold_sessions=20-29;scale=0.0"
+    },
+    {
+     "candidates": [
+      "Apex_ExecutionAC",
+      "Apex_FadeExtreme",
+      "Apex_QuoteLadder",
+      "Apex_SessionBreak"
+     ],
+     "cause_classes": [
+      "cost exceeds edge",
+      "information ratio insufficient",
+      "no trade",
+      "not measured",
+      "turnover excessive"
+     ],
+     "cells": 5,
+     "region": "instrument=EURUSD;period=H1"
+    },
+    {
+     "candidates": [
+      "Apex_VolExpansion"
+     ],
+     "cause_classes": [
+      "cost exceeds edge",
+      "information ratio insufficient",
+      "not measured",
+      "turnover excessive"
+     ],
+     "cells": 4,
+     "region": "instrument=GBPJPY;period=H1"
+    },
+    {
+     "candidates": [
+      "Apex_GoldTrend"
+     ],
+     "cause_classes": [
+      "cost exceeds edge",
+      "information ratio insufficient",
+      "not measured",
+      "sample insufficient",
+      "turnover excessive"
+     ],
+     "cells": 5,
+     "region": "instrument=XAUUSD;period=H4"
+    }
+   ]
+  },
+  "failure_ledger_by_cause_class": {
+   "class_count": 6,
+   "failure_count": 7,
+   "missing_marker": "MISSING",
+   "missing_years": {
+    "Apex_GoldTrend": [
+     1999,
+     2000,
+     2001,
+     2002,
+     2003
+    ]
+   },
+   "not_measured_candidates": [
+    "Apex_ExecutionAC",
+    "Apex_FadeExtreme",
+    "Apex_GoldTrend",
+    "Apex_QuoteLadder",
+    "Apex_SessionBreak",
+    "Apex_VolExpansion"
+   ],
+   "per_cause_class": {
+    "cost exceeds edge": {
+     "candidates": 5,
+     "cells": 3,
+     "failing_check": "out/wave_alpha/A2.json :: per_bot.<id>.gross_edge_bps_per_roundtrip < cost_model.measured_mean_bps_per_change (the measured cost per round trip is larger than the gross edge per round trip)",
+     "regions": 3
+    },
+    "information ratio insufficient": {
+     "candidates": 7,
+     "cells": 4,
+     "failing_check": "out/wave_loop/results/<id>.json :: gate_evidence.checks.positive_information_ratio is false (the information ratio against buy-and-hold on the identical window does not clear zero)",
+     "regions": 4
+    },
+    "no trade": {
+     "candidates": 1,
+     "cells": 1,
+     "failing_check": "out/wave_alpha/A2.json :: per_bot.<id>.trades_total == 0 (0 trades in every measured year: an EMPTY BOOK is not a P&L of zero)",
+     "regions": 1
+    },
+    "not measured": {
+     "candidates": 6,
+     "cells": 3,
+     "failing_check": "out/wave_loop/results/<id>.json :: gate_evidence.not_measured is non-empty (a condition whose input is None fails and is named -- NOT MEASURED, never a passing 0)",
+     "regions": 3
+    },
+    "sample insufficient": {
+     "candidates": 1,
+     "cells": 1,
+     "failing_check": "out/wave_alpha/A2.json :: per_bot.<id>.missing_years is non-empty (the sample does not cover the declared horizon; a NO REPORT year is MISSING, never a loss)",
+     "regions": 1
+    },
+    "turnover excessive": {
+     "candidates": 3,
+     "cells": 3,
+     "failing_check": "out/wave_alpha/A2.json :: per_bot.<id>.required_turnover_reduction_pct[<cost>] is not None (a stated turnover cut is required for the edge to survive the measured cost)",
+     "regions": 3
+    }
+   },
+   "source": "out/wave_evolve/M1.json :: ledger"
+  },
+  "lineage": {
+   "admission_edge_count": 0,
+   "candidates_examined": 7,
+   "detector_edge_count": 2,
+   "edge_count": 3,
+   "edges": [
+    {
+     "cause_class": "information_ratio_insufficient",
+     "from": "yield_curve_regime",
+     "kind": "missing_derivation",
+     "outcome": "REFUSED",
+     "region": "yield_curve_threshold_sessions_21",
+     "source": "out/wave_evolve/M2.json :: refusal_records",
+     "to": "change_with_no_citation_2"
+    },
+    {
+     "cause_class": null,
+     "from": "Apex_VolExpansion",
+     "kind": "reentry",
+     "n_trials_after": 8,
+     "outcome": "ADMITTED",
+     "region": null,
+     "source": "out/wave_evolve/M3.json :: refusals.landed_reentry_guard.admitted",
+     "to": "Apex_VolExpansion__v2",
+     "version": 2
+    },
+    {
+     "cause_class": "information_ratio_insufficient",
+     "from": "yield_curve_regime",
+     "kind": "repeat_refused",
+     "outcome": "REFUSED",
+     "region": "yield_curve_threshold_sessions_21",
+     "source": "out/wave_evolve/M2.json :: refusal_records",
+     "to": "repeat_attempt_1"
+    }
+   ],
+   "empty_categories": [
+    "admission_edges",
+    "registry_citation_edges"
+   ],
+   "note": "an EMPTY edge set is reported as EMPTY, never omitted: no candidate has yet been ADMITTED as a derivation of a failure, and that is the measured state of the loop rather than a gap in this surface",
+   "reentry_edge_count": 1,
+   "registry_citation_edge_count": 0
+  },
+  "refusals": {
+   "not_measured_sources": [],
+   "sources": [
+    {
+     "count": 2,
+     "guard": "src/mql5bots/loop/repeat_detector.py (the repeat detector's own refusal)",
+     "name": "repeat detector",
+     "reasons": [
+      "REFUSED: cause class 'information_ratio_insufficient' and parameter region 'yield_curve_threshold_sessions_21' match retired failure(s) yield_curve_regime, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+      "REFUSED: a declared change cites no failure. A change with no citation is a claim, not a derivation: the failure it came from must be named."
+     ],
+     "record": "out/wave_evolve/M2.json :: refusal_records"
+    },
+    {
+     "count": 3,
+     "guard": "src/mql5bots/loop/deflator.py:reenter -> ReentryRefused",
+     "name": "re-entry guard",
+     "reasons": [
+      "re-entry of 'Apex_VolExpansion' must state WHAT CHANGED and why",
+      "re-entry of 'Apex_VolExpansion' carries the SAME hypothesis: that is re-parameterising a failure until it passes, which is the defect this programme exists to prevent",
+      "re-entry of 'Apex_VolExpansion' requires a NEW hypothesis stated in words"
+     ],
+     "record": "out/wave_evolve/M3.json :: refusals.landed_reentry_guard.refusals"
+    },
+    {
+     "count": 4,
+     "guard": "tools/loop_schedule.py:disposition_for -> RawReturnPromotionRefused",
+     "name": "raw-return promotion guard",
+     "reasons": [
+      "REFUSED: a bare number (0.42) is a raw return; a candidate is evaluated under the gate or not at all",
+      "REFUSED: the verdict offers ['net_return'] and no applied gate; a raw return promotes nothing",
+      "REFUSED: the verdict offers ['return'] and no applied gate; a raw return promotes nothing",
+      "REFUSED: the verdict claims promoted=True but carries no gate evidence; a claim of promotion is not a gate verdict"
+     ],
+     "record": "out/wave_loop/L3.json :: never_promotes_on_raw_return.cases"
+    }
+   ],
+   "total": 9
+  }
+ },
+ "unit": "E2",
+ "wave": "WAVE_EVOLVE2",
+ "what_this_does_not_guarantee": "The surface shows what has been TRIED and ELIMINATED. A larger eliminated region is the loop working, and it is not a result: nothing here says the remainder is profitable, and a reader must not read the eliminated set as evidence for what is left.",
+ "what_this_is_not": "The surface reports what has been TRIED and ELIMINATED \u2014 not a result. A larger eliminated region is the loop working, and it is not a performance claim: nothing here says the remainder is profitable, and no candidate is promoted. The 14 bots stay WITHHELD.",
+ "wired_into_the_instrument": {
+  "flag": "--evolution [ROOT]  (ROOT defaults to the repo)",
+  "one_report": "no second reporting mechanism: the reader is tools/evolution_surface.py and the ONE report is tools/verification_report.py; the surface adds a section to it rather than a rival",
+  "panel_carrier": "tools/evolution_surface.py:panel_rows() returns label/value rows a READ-ONLY panel can render, obeying the console's rule that a value which cannot be computed is NOT MEASURED, never a fabricated 0.00",
+  "pattern": "the same pattern as --long-horizon and --dcc (load -> render -> --json -> exit 2 on a bad root)",
+  "required_sections_unchanged": [
+   "realised_carried_split",
+   "attribution",
+   "cost_model",
+   "out_of_sample_result",
+   "decisive_gate"
+  ],
+  "section_function": "tools/verification_report.py :: evolution_section()"
+ },
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

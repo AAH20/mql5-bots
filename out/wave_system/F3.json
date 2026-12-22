@@ -1,0 +1,1172 @@
+{
+ "answer": "The two windows reward the SAME two exits with different WEIGHTS, not different exits. The books are the same 1,401 entries (100% paired, identical entry prices), so the disagreement is exit geometry only. On BOTH windows the mirrored target does two jobs: it RESCUES stops (+2,165.26 DEV / +1,180.80 TEST) and it CAPS clock winners (-1,602.54 DEV / -1,372.24 TEST). The rescue fires at least as often on TEST (0.186 of stops vs 0.184; 0.337 rescues per cap vs 0.289). What differs is what the CAP COSTS: -4.83 USD/trade on DEV against -8.42 on TEST (6.76 vs 10.75 pips). The target is a FIXED multiple of volatility (1.5 x ATR) while the profit a breakout offers is a 5-bar market move: on TEST the winners ran further past it (clock payoff / target distance 1.77 vs DEV's 1.42; capped MFE 40.79 vs 40.52 pips), so the same rule clipped a bigger share. This is NOT a volatility-mix artefact: inside EVERY tercile of the EA's own volatility measure TEST loses where DEV wins and the cap costs more. The window verdict is carried by ONE year - 2023 (clock/target 1.954, cap -11.76/trade, delta -312.96) - while 2024, also TEST, improved +122.94; 4 of 6 annual deltas are positive and the descriptive sign test is p = 0.6875, so the disagreement is within what six annual observations can produce. The bot fails its gate on BOTH windows: still-losing, unchanged.",
+ "available": true,
+ "bar_series_finding": {
+  "atr_crosscheck": {
+   "available": true,
+   "ea_atr_implied_by_the_fills_mean_pips": 10.464,
+   "n": 1401,
+   "port_atr_full_window_mean_pips": 14.532,
+   "port_atr_trimmed_window_mean_pips": 10.432,
+   "ratio_full_over_implied": 1.3888,
+   "ratio_trimmed_over_implied": 0.9969,
+   "reading": "the port's 14-bar ATR is inflated because its window contains the corrupt 00:00 bar; dropping the largest true range reproduces the EA's own ATR to within a few tenths of a pip."
+  },
+  "available": true,
+  "bars_disagreeing_over_5_pips": 1222,
+  "compared_bars": 37320,
+  "hours_of_the_disagreeing_bars": {
+   "0": 1222
+  },
+  "reading": "the resampled M1->H1 series and the terminal's own H1 chart agree everywhere except the 00:00 bucket, where the resample carries a bar whose high/low span the whole day. Every port in this fleet reads its ATR from that series, so every port ATR is inflated; the tester grids are unaffected. NOT FIXED: session_break.py belongs to another unit.",
+  "worst_disagreement_at": "2020-03-19T00:00:00+00:00",
+  "worst_disagreement_in_the_trading_window_08_21_pips": 0.0,
+  "worst_disagreement_pips": 248.1
+ },
+ "baseline_unmodified": {
+  "all": -221.12,
+  "dev": -142.72,
+  "source": "WAVE_FIX2 unit G4's grid of the UNMODIFIED .ex5 on the same window/config; it reproduces the archived real-tick reports exactly",
+  "test": -78.4
+ },
+ "books_read": {
+  "baseline_unmodified": "out/wave_fix2/g4_reports/baseline",
+  "k4": "out/wave_fix3/k4_reports/modified",
+  "note": "read from disk, never rewritten: the pre-K4 and baseline grids are WAVE_FIX2 unit G4's reports and the K4 grid is WAVE_FIX3 unit K4's. This unit ran no tester grid of its own; every fill it quotes comes from those files.",
+  "pre_k4": "out/wave_fix2/g4_reports/fixed"
+ },
+ "bot_id": "Apex_SessionBreak",
+ "cross_module_finding": "session_break.load_h1_bars resamples the terminal's M1 .hcc into H1 bars, and every Python port in this programme reads its ATR from that series. Compared bar-for-bar against the terminal's OWN H1 export (respec/data/eurusd_h1_bars.csv): 1,222 of 37,320 bars disagree by more than 5 pips and EVERY ONE of them is stamped at hour 00 (worst 248.1 pips). The port's 14-bar ATR is 14.532 pips against the EA's own 10.464 recovered from the recorded fills (ratio 1.3888); dropping the largest true range reproduces the EA's ATR at ratio 0.9969. NOT FIXED \u2014 another unit's file, and every port number in the programme depends on it. Unaffected: the tester grids, and any analysis restricted to hours 08-21 (measured disagreement there: 0.000 pips).",
+ "decomposition": {
+  "all": {
+   "capped_clock_winners": {
+    "delta": -2974.78,
+    "n": 495,
+    "post_mean_pips": 15.652,
+    "post_net": 5927.88,
+    "post_winners": 495,
+    "pre_mean_pips": 23.423,
+    "pre_net": 8902.66,
+    "pre_winners": 443
+   },
+   "clock_stayed_clock": {
+    "delta": -0.13,
+    "n": 88,
+    "post_mean_pips": -0.322,
+    "post_net": -22.38,
+    "post_winners": 42,
+    "pre_mean_pips": -0.322,
+    "pre_net": -22.25,
+    "pre_winners": 42
+   },
+   "clock_to_stop": null,
+   "rates": {
+    "cap_cost_per_trade": -6.01,
+    "cap_rate_of_clocks": 0.8491,
+    "clocks": 583,
+    "rescue_gain_per_trade": 22.159,
+    "rescue_rate_of_stops": 0.1846,
+    "rescues_per_cap": 0.3051,
+    "stops": 818
+   },
+   "reading": "the rule does two jobs at once. It RESCUES trades that would have stopped out (each worth the stop distance plus the target distance) and it CAPS trades that would have run to the clock (each worth the target distance minus whatever the clock would have paid). The window's sign is the sum of the two, and the two are measured separately here.",
+   "rescued_minus_capped_delta": 6320.84,
+   "rescued_stops": {
+    "delta": 3346.06,
+    "n": 151,
+    "post_mean_pips": 14.287,
+    "post_net": 1660.59,
+    "post_winners": 151,
+    "pre_mean_pips": -14.539,
+    "pre_net": -1685.47,
+    "pre_winners": 0
+   },
+   "stop_stayed_stop": {
+    "delta": -15.31,
+    "n": 667,
+    "post_mean_pips": -15.45,
+    "post_net": -7930.79,
+    "post_winners": 0,
+    "pre_mean_pips": -15.45,
+    "pre_net": -7915.48,
+    "pre_winners": 0
+   },
+   "stop_to_clock": null
+  },
+  "dev": {
+   "capped_clock_winners": {
+    "delta": -1602.54,
+    "n": 332,
+    "post_mean_pips": 16.362,
+    "post_net": 4075.48,
+    "post_winners": 332,
+    "pre_mean_pips": 22.783,
+    "pre_net": 5678.02,
+    "pre_winners": 295
+   },
+   "clock_stayed_clock": {
+    "delta": -0.13,
+    "n": 68,
+    "post_mean_pips": 0.549,
+    "post_net": 30.1,
+    "post_winners": 33,
+    "pre_mean_pips": 0.549,
+    "pre_net": 30.23,
+    "pre_winners": 33
+   },
+   "clock_to_stop": null,
+   "rates": {
+    "cap_cost_per_trade": -4.827,
+    "cap_rate_of_clocks": 0.83,
+    "clocks": 400,
+    "rescue_gain_per_trade": 22.555,
+    "rescue_rate_of_stops": 0.1836,
+    "rescues_per_cap": 0.2892,
+    "stops": 523
+   },
+   "reading": "the rule does two jobs at once. It RESCUES trades that would have stopped out (each worth the stop distance plus the target distance) and it CAPS trades that would have run to the clock (each worth the target distance minus whatever the clock would have paid). The window's sign is the sum of the two, and the two are measured separately here.",
+   "rescued_minus_capped_delta": 3767.8,
+   "rescued_stops": {
+    "delta": 2165.26,
+    "n": 96,
+    "post_mean_pips": 14.849,
+    "post_net": 1075.15,
+    "post_winners": 96,
+    "pre_mean_pips": -15.117,
+    "pre_net": -1090.11,
+    "pre_winners": 0
+   },
+   "stop_stayed_stop": {
+    "delta": -16.73,
+    "n": 427,
+    "post_mean_pips": -16.259,
+    "post_net": -5242.13,
+    "post_winners": 0,
+    "pre_mean_pips": -16.259,
+    "pre_net": -5225.4,
+    "pre_winners": 0
+   },
+   "stop_to_clock": null
+  },
+  "test": {
+   "capped_clock_winners": {
+    "delta": -1372.24,
+    "n": 163,
+    "post_mean_pips": 14.206,
+    "post_net": 1852.4,
+    "post_winners": 163,
+    "pre_mean_pips": 24.729,
+    "pre_net": 3224.64,
+    "pre_winners": 148
+   },
+   "clock_stayed_clock": {
+    "delta": 0.0,
+    "n": 20,
+    "post_mean_pips": -3.28,
+    "post_net": -52.48,
+    "post_winners": 9,
+    "pre_mean_pips": -3.28,
+    "pre_net": -52.48,
+    "pre_winners": 9
+   },
+   "clock_to_stop": null,
+   "rates": {
+    "cap_cost_per_trade": -8.419,
+    "cap_rate_of_clocks": 0.8907,
+    "clocks": 183,
+    "rescue_gain_per_trade": 21.469,
+    "rescue_rate_of_stops": 0.1864,
+    "rescues_per_cap": 0.3374,
+    "stops": 295
+   },
+   "reading": "the rule does two jobs at once. It RESCUES trades that would have stopped out (each worth the stop distance plus the target distance) and it CAPS trades that would have run to the clock (each worth the target distance minus whatever the clock would have paid). The window's sign is the sum of the two, and the two are measured separately here.",
+   "rescued_minus_capped_delta": 2553.04,
+   "rescued_stops": {
+    "delta": 1180.8,
+    "n": 55,
+    "post_mean_pips": 13.305,
+    "post_net": 585.44,
+    "post_winners": 55,
+    "pre_mean_pips": -13.531,
+    "pre_net": -595.36,
+    "pre_winners": 0
+   },
+   "stop_stayed_stop": {
+    "delta": 1.42,
+    "n": 240,
+    "post_mean_pips": -14.011,
+    "post_net": -2688.66,
+    "post_winners": 0,
+    "pre_mean_pips": -14.011,
+    "pre_net": -2690.08,
+    "pre_winners": 0
+   },
+   "stop_to_clock": null
+  }
+ },
+ "defect_recheck": {
+  "k4_recorded": {
+   "clock6_declared_without_target_all": -79.2,
+   "entry_bar_session_gate_without_target_all": -392.96,
+   "source": "WAVE_FIX3 unit K4's own port (out/wave_fix3/K4.json, port_effect). The shipped variant of THIS port must reproduce it, or the switches below are not the same defects K4 measured.",
+   "with_the_target_all": 160.42,
+   "without_the_target_all": -22.04
+  },
+  "k4_reproduction": {
+   "abs_gap_with_target": 0.0,
+   "abs_gap_without_target": 0.0,
+   "k4_shipped_with_target": 160.42,
+   "k4_shipped_without_target": -22.04,
+   "reproduced": true,
+   "shipped_with_target": 160.42,
+   "shipped_without_target": -22.04
+  },
+  "reading": "each defect is switched on ALONE and then together, with the mirrored target ON (the shipped rule) and OFF (the pre-K4 rule), and reported per window. The port omits the risk governor and the spread, and its ATR is inflated by the day-boundary bar defect that ``bar_series_finding`` measures, so its levels are STRUCTURE; the tester grid is the measurement.",
+  "target_off": {
+   "both_corrected": {
+    "all": -510.44,
+    "dev": -862.16,
+    "per_year": {
+     "2019": -182.78,
+     "2020": 19.18,
+     "2021": -361.36,
+     "2022": -337.2,
+     "2023": 478.89,
+     "2024": -127.18
+    },
+    "test": 351.71,
+    "trades": 1213
+   },
+   "clock6_declared": {
+    "all": -79.2,
+    "dev": -502.58,
+    "per_year": {
+     "2019": -194.71,
+     "2020": 49.81,
+     "2021": -159.23,
+     "2022": -198.45,
+     "2023": 598.52,
+     "2024": -175.14
+    },
+    "test": 423.38,
+    "trades": 1405
+   },
+   "entry_bar_session_gate": {
+    "all": -392.96,
+    "dev": -788.02,
+    "per_year": {
+     "2019": -200.48,
+     "2020": 102.4,
+     "2021": -350.9,
+     "2022": -339.04,
+     "2023": 373.87,
+     "2024": 21.18
+    },
+    "test": 395.05,
+    "trades": 1213
+   },
+   "shipped_clock5_signal_gate": {
+    "all": -22.04,
+    "dev": -445.74,
+    "per_year": {
+     "2019": -207.32,
+     "2020": 145.72,
+     "2021": -155.98,
+     "2022": -228.16,
+     "2023": 490.22,
+     "2024": -66.54
+    },
+    "test": 423.68,
+    "trades": 1405
+   }
+  },
+  "target_on": {
+   "both_corrected": {
+    "all": 161.07,
+    "dev": -110.98,
+    "per_year": {
+     "2019": -146.07,
+     "2020": 345.48,
+     "2021": -214.55,
+     "2022": -95.84,
+     "2023": 245.07,
+     "2024": 26.98
+    },
+    "test": 272.05,
+    "trades": 1213
+   },
+   "clock6_declared": {
+    "all": 191.83,
+    "dev": 20.1,
+    "per_year": {
+     "2019": -174.14,
+     "2020": 293.01,
+     "2021": -74.11,
+     "2022": -24.66,
+     "2023": 281.06,
+     "2024": -109.33
+    },
+    "test": 171.73,
+    "trades": 1405
+   },
+   "entry_bar_session_gate": {
+    "all": 49.92,
+    "dev": -187.54,
+    "per_year": {
+     "2019": -163.85,
+     "2020": 284.28,
+     "2021": -139.16,
+     "2022": -168.81,
+     "2023": 158.15,
+     "2024": 79.3
+    },
+    "test": 237.45,
+    "trades": 1213
+   },
+   "shipped_clock5_signal_gate": {
+    "all": 160.42,
+    "dev": 23.15,
+    "per_year": {
+     "2019": -185.34,
+     "2020": 241.66,
+     "2021": 9.24,
+     "2022": -42.41,
+     "2023": 199.07,
+     "2024": -61.81
+    },
+    "test": 137.26,
+    "trades": 1405
+   }
+  },
+  "variants": {
+   "both_corrected": {
+    "delta_all": 0.65,
+    "delta_dev": -134.13,
+    "delta_test": 134.79
+   },
+   "clock6_declared": {
+    "delta_all": 31.41,
+    "delta_dev": -3.05,
+    "delta_test": 34.47
+   },
+   "entry_bar_session_gate": {
+    "delta_all": -110.5,
+    "delta_dev": -210.69,
+    "delta_test": 100.19
+   }
+  }
+ },
+ "dev_window": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "disclosure": "No window in this programme is virgin. DEV (2019-2022) and TEST (2023-2024) were both read by earlier waves and the baseline grid by WAVE_FIX2 unit G4. The protocol is a DISCIPLINE, not a claim of uncontaminated out-of-sample data.",
+ "ea_modified_by_this_unit": false,
+ "entry_hour": {
+  "declared_session": [
+   8,
+   16
+  ],
+  "hours": {
+   "12": {
+    "delta": -500.2,
+    "dev": -116.42,
+    "in_declared_session": true,
+    "n": 551,
+    "post_legs": {
+     "clock": 40,
+     "stop": 269,
+     "target": 242
+    },
+    "post_net": -352.06,
+    "pre_legs": {
+     "clock": 239,
+     "stop": 312
+    },
+    "pre_net": 148.14,
+    "test": -383.78
+   },
+   "13": {
+    "delta": 153.46,
+    "dev": 102.18,
+    "in_declared_session": true,
+    "n": 278,
+    "post_legs": {
+     "clock": 12,
+     "stop": 128,
+     "target": 138
+    },
+    "post_net": 59.47,
+    "pre_legs": {
+     "clock": 115,
+     "stop": 163
+    },
+    "pre_net": -93.99,
+    "test": 51.28
+   },
+   "14": {
+    "delta": 356.47,
+    "dev": 210.39,
+    "in_declared_session": true,
+    "n": 194,
+    "post_legs": {
+     "clock": 10,
+     "stop": 96,
+     "target": 88
+    },
+    "post_net": -107.36,
+    "pre_legs": {
+     "clock": 71,
+     "stop": 123
+    },
+    "pre_net": -463.83,
+    "test": 146.08
+   },
+   "15": {
+    "delta": 299.55,
+    "dev": 314.67,
+    "in_declared_session": true,
+    "n": 180,
+    "post_legs": {
+     "clock": 12,
+     "stop": 88,
+     "target": 80
+    },
+    "post_net": -114.33,
+    "pre_legs": {
+     "clock": 70,
+     "stop": 110
+    },
+    "pre_net": -413.88,
+    "test": -15.12
+   },
+   "16": {
+    "delta": 46.56,
+    "dev": 35.04,
+    "in_declared_session": false,
+    "n": 198,
+    "post_legs": {
+     "clock": 14,
+     "stop": 86,
+     "target": 98
+    },
+    "post_net": 149.58,
+    "pre_legs": {
+     "clock": 88,
+     "stop": 110
+    },
+    "pre_net": 103.02,
+    "test": 11.52
+   }
+  },
+  "outside_session_delta": 46.56,
+  "outside_session_n": 198,
+  "outside_session_pre_net": 103.02,
+  "reading": "the session gate is tested on the SIGNAL bar, so a signal stamped at hour 15 enters at hour 16 \u2014 outside the declared [8,16). The count and the P&L of those entries are read off the REALISED book here; whether gating the entry bar would improve it is a PORT question and is answered in the defect re-check, per window."
+ },
+ "evidence_commands": [
+  "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_SessionBreak.mq5   # Result: 0 errors, 0 warnings",
+  "PYTHONPATH=src:. /usr/bin/python3 -m mql5bots.respec.f3_session_break",
+  "PYTHONPATH=src:. /usr/bin/python3 -m mql5bots.respec.f3_session_break --json",
+  "/usr/bin/python3 -m pytest tests/test_f3_session_break.py",
+  "/usr/bin/python3 -m pytest    # the FX suite"
+ ],
+ "fx_suite": {
+  "after_this_unit": "============ 2181 passed, 6 skipped, 1 xfailed in 108.68s (0:01:48) ============",
+  "baseline_before_this_unit": "1994 passed, 6 skipped, 1 xfailed, 0 failed",
+  "log": "out/wave_system/F3_fx_suite.txt",
+  "note": "the whole repo's pytest run, /usr/bin/python3 -m pytest. The count rises above 1994 because sibling units add tests to the same repo concurrently; this unit's own delta is its 41 tests in tests/test_f3_session_break.py. 0 FAILED either way."
+ },
+ "gates": {
+  "k4": {
+   "dev": {
+    "gate_passed": false,
+    "realised_net": -61.4,
+    "years": [
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "years_positive": 2,
+    "years_required": 3
+   },
+   "test": {
+    "gate_passed": false,
+    "realised_net": -303.3,
+    "years": [
+     2023,
+     2024
+    ],
+    "years_positive": 0,
+    "years_required": 2
+   }
+  },
+  "pre_k4": {
+   "dev": {
+    "gate_passed": false,
+    "realised_net": -607.26,
+    "years": [
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "years_positive": 1,
+    "years_required": 3
+   },
+   "test": {
+    "gate_passed": false,
+    "realised_net": -113.28,
+    "years": [
+     2023,
+     2024
+    ],
+    "years_positive": 1,
+    "years_required": 2
+   }
+  }
+ },
+ "kind": "bot",
+ "matched_volatility_control": {
+  "available": true,
+  "cap_costs_more_on_test_inside_every_tercile": true,
+  "cells": {
+   "high_vol/dev": {
+    "cap_cost_per_trade": -5.2,
+    "cap_rate_of_clocks": 0.771,
+    "delta": 306.0,
+    "delta_per_pair": 0.8669,
+    "n": 353,
+    "rescue_gain_per_trade": 33.056,
+    "rescue_rate_of_stops": 0.164,
+    "vol_pips_mean": 23.696
+   },
+   "high_vol/test": {
+    "cap_cost_per_trade": -8.494,
+    "cap_rate_of_clocks": 0.816,
+    "delta": -40.88,
+    "delta_per_pair": -0.3586,
+    "n": 114,
+    "rescue_gain_per_trade": 29.888,
+    "rescue_rate_of_stops": 0.154,
+    "vol_pips_mean": 20.783
+   },
+   "low_vol/dev": {
+    "cap_cost_per_trade": -4.821,
+    "cap_rate_of_clocks": 0.923,
+    "delta": -8.44,
+    "delta_per_pair": -0.0299,
+    "n": 282,
+    "rescue_gain_per_trade": 14.497,
+    "rescue_rate_of_stops": 0.18,
+    "vol_pips_mean": 10.035
+   },
+   "low_vol/test": {
+    "cap_cost_per_trade": -9.397,
+    "cap_rate_of_clocks": 0.923,
+    "delta": -97.44,
+    "delta_per_pair": -0.5267,
+    "n": 185,
+    "rescue_gain_per_trade": 17.274,
+    "rescue_rate_of_stops": 0.225,
+    "vol_pips_mean": 10.336
+   },
+   "mid_vol/dev": {
+    "cap_cost_per_trade": -4.366,
+    "cap_rate_of_clocks": 0.833,
+    "delta": 248.3,
+    "delta_per_pair": 0.8622,
+    "n": 288,
+    "rescue_gain_per_trade": 20.873,
+    "rescue_rate_of_stops": 0.21,
+    "vol_pips_mean": 14.415
+   },
+   "mid_vol/test": {
+    "cap_cost_per_trade": -7.439,
+    "cap_rate_of_clocks": 0.913,
+    "delta": -51.7,
+    "delta_per_pair": -0.2888,
+    "n": 179,
+    "rescue_gain_per_trade": 23.084,
+    "rescue_rate_of_stops": 0.164,
+    "vol_pips_mean": 14.301
+   }
+  },
+  "n": 1401,
+  "reading": "the volatility-mix explanation is REFUTED: inside every tercile of the EA's own volatility measure the TEST window loses where DEV wins, and the CAP costs more per capped trade on TEST in every tercile. What differs between the windows is not how volatile they were but how far a winner ran past a target that is a FIXED multiple of that volatility.",
+  "tercile_ranges": {
+   "high_vol": [
+    16.700000000000603,
+    67.20000000000059
+   ],
+   "low_vol": [
+    5.60000000000116,
+    12.300000000000644
+   ],
+   "mid_vol": [
+    12.300000000000644,
+    16.700000000000603
+   ]
+  },
+  "window_loses_inside_every_tercile": true
+ },
+ "measured_timeframe": "H1",
+ "mql5_compile": "Result: 0 errors, 0 warnings, 882 ms elapsed, cpu='X64 Regular' (bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_SessionBreak.mq5). The source is UNCHANGED by this unit \u2014 md5 ab6fa6f95a53bd0cf67ded20302f03aa, mtime 2026-10-14 20:09, i.e. the WAVE_FIX3 K4 build.",
+ "no_tester_run": "This unit ran NO tester grid of its own. Both books it reads were produced by earlier units on the same host and are on disk (out/wave_fix3/k4_reports/modified/ = the mirrored-target bot; out/wave_fix2/g4_reports/fixed/ = the pre-K4 bot). tester_lock.sh therefore had nothing to serialize here. Every fill quoted is from those files; the defect re-check of \u00a76 is a LABELLED PORT, and its ATR is inflated by the day-boundary bar defect this unit measures (bar_series_finding), so its levels are STRUCTURE and never a P&L claim.",
+ "not_measured": "M15 is NOT MEASURED anywhere in this unit (history unavailable). Any year absent from a grid is NOT MEASURED, never a losing year: the tester is a shared, OOM-prone resource (tester_lock.sh) and a NO REPORT is a crashed process, not a result.",
+ "owner_files": [
+  "mql5/Apex_SessionBreak.mq5",
+  "src/mql5bots/respec/f3_session_break.py",
+  "docs/FIX_SessionBreak_windows.md",
+  "tests/test_f3_session_break.py",
+  "out/wave_system/F3.json"
+ ],
+ "pairing": {
+  "entry_prices_identical": 1401,
+  "match_rate_of_post": 1.0,
+  "match_rate_of_pre": 1.0,
+  "max_abs_volume_delta_lots": 0.01,
+  "mean_abs_volume_delta_lots": 0.00034,
+  "n_paired": 1401,
+  "n_post": 1401,
+  "n_pre": 1401,
+  "reading": "the two books are paired on (year, entry bar, direction): the K4 target is an order field on the SAME entry, so the entry set should be identical. Any unmatched trade is reported, never averaged away.",
+  "unmatched_post": 0,
+  "unmatched_post_sample": [],
+  "unmatched_pre": 0,
+  "unmatched_pre_sample": [],
+  "volumes_identical": 1354,
+  "volumes_identical_fraction": 0.9665
+ },
+ "path": {
+  "all": {
+   "all_mfe_mean_pips": 20.465,
+   "all_pre_mean_pips": -0.667,
+   "capped": 495,
+   "capped_gave_back_to_clock_mean_pips": 15.679,
+   "capped_mfe_mean_pips": 40.606,
+   "capped_pre_mean_pips": 23.423,
+   "capped_that_were_winners": 443,
+   "capped_upside_forgone_mean_pips": 24.954,
+   "capped_upside_forgone_total_pips": 12352.0,
+   "converted_to_target": 646,
+   "pairs": 1401,
+   "rescued": 151,
+   "rescued_mae_mean_pips": -26.291,
+   "rescued_mfe_before_stop_mean_pips": 21.94,
+   "target_distance_mean_pips": 15.333
+  },
+  "available": true,
+  "dev": {
+   "all_mfe_mean_pips": 20.837,
+   "all_pre_mean_pips": -0.859,
+   "capped": 332,
+   "capped_gave_back_to_clock_mean_pips": 16.081,
+   "capped_mfe_mean_pips": 40.515,
+   "capped_pre_mean_pips": 22.783,
+   "capped_that_were_winners": 295,
+   "capped_upside_forgone_mean_pips": 24.153,
+   "capped_upside_forgone_total_pips": 8018.8,
+   "converted_to_target": 428,
+   "pairs": 923,
+   "rescued": 96,
+   "rescued_mae_mean_pips": -27.579,
+   "rescued_mfe_before_stop_mean_pips": 22.981,
+   "target_distance_mean_pips": 16.023
+  },
+  "reading": "MFE is read off the real H1 bars over the PRE-K4 holding window. For a CAPPED trade, ``mfe - target`` is the upside the mirrored target forfeits; for a RESCUED trade, the MAE is how far it went against before the target caught it. DEV and TEST are reported side by side \u2014 the comparison IS the answer to the unit's question.",
+  "test": {
+   "all_mfe_mean_pips": 19.747,
+   "all_pre_mean_pips": -0.296,
+   "capped": 163,
+   "capped_gave_back_to_clock_mean_pips": 14.877,
+   "capped_mfe_mean_pips": 40.79,
+   "capped_pre_mean_pips": 24.729,
+   "capped_that_were_winners": 148,
+   "capped_upside_forgone_mean_pips": 26.584,
+   "capped_upside_forgone_total_pips": 4333.2,
+   "converted_to_target": 218,
+   "pairs": 478,
+   "rescued": 55,
+   "rescued_mae_mean_pips": -24.044,
+   "rescued_mfe_before_stop_mean_pips": 20.122,
+   "target_distance_mean_pips": 13.978
+  }
+ },
+ "per_year": {
+  "2019": {
+   "delta": -9.09,
+   "k4": -143.29,
+   "pre_k4": -134.2
+  },
+  "2020": {
+   "delta": 245.06,
+   "k4": 371.13,
+   "pre_k4": 126.07
+  },
+  "2021": {
+   "delta": 211.13,
+   "k4": 3.09,
+   "pre_k4": -208.04
+  },
+  "2022": {
+   "delta": 98.76,
+   "k4": -292.33,
+   "pre_k4": -391.09
+  },
+  "2023": {
+   "delta": -312.96,
+   "k4": -53.84,
+   "pre_k4": 259.12
+  },
+  "2024": {
+   "delta": 122.94,
+   "k4": -249.46,
+   "pre_k4": -372.4
+  }
+ },
+ "per_year_decomposition": {
+  "2019": {
+   "available": true,
+   "cap_cost_per_trade": -4.9,
+   "capped": 78,
+   "capped_delta": -382.18,
+   "capped_pre_clock_mean_pips": 17.977,
+   "clock_over_target": 1.65,
+   "clock_stayed_clock": 15,
+   "delta": -9.09,
+   "pairs": 229,
+   "rescue_gain_per_trade": 15.939,
+   "rescue_to_cap_ratio": 0.308,
+   "rescued": 24,
+   "rescued_delta": 382.53,
+   "stop_stayed_stop": 112,
+   "target_distance_mean_pips": 10.894,
+   "window": "dev"
+  },
+  "2020": {
+   "available": true,
+   "cap_cost_per_trade": -3.896,
+   "capped": 97,
+   "capped_delta": -377.9,
+   "capped_pre_clock_mean_pips": 23.337,
+   "clock_over_target": 1.307,
+   "clock_stayed_clock": 17,
+   "delta": 245.06,
+   "pairs": 227,
+   "rescue_gain_per_trade": 25.215,
+   "rescue_to_cap_ratio": 0.258,
+   "rescued": 25,
+   "rescued_delta": 630.38,
+   "stop_stayed_stop": 88,
+   "target_distance_mean_pips": 17.857,
+   "window": "dev"
+  },
+  "2021": {
+   "available": true,
+   "cap_cost_per_trade": -2.18,
+   "capped": 86,
+   "capped_delta": -187.52,
+   "capped_pre_clock_mean_pips": 17.519,
+   "clock_over_target": 1.258,
+   "clock_stayed_clock": 21,
+   "delta": 211.13,
+   "pairs": 246,
+   "rescue_gain_per_trade": 17.333,
+   "rescue_to_cap_ratio": 0.267,
+   "rescued": 23,
+   "rescued_delta": 398.65,
+   "stop_stayed_stop": 116,
+   "target_distance_mean_pips": 13.928,
+   "window": "dev"
+  },
+  "2022": {
+   "available": true,
+   "cap_cost_per_trade": -9.225,
+   "capped": 71,
+   "capped_delta": -654.94,
+   "capped_pre_clock_mean_pips": 33.68,
+   "clock_over_target": 1.561,
+   "clock_stayed_clock": 15,
+   "delta": 98.76,
+   "pairs": 221,
+   "rescue_gain_per_trade": 31.404,
+   "rescue_to_cap_ratio": 0.338,
+   "rescued": 24,
+   "rescued_delta": 753.7,
+   "stop_stayed_stop": 111,
+   "target_distance_mean_pips": 21.578,
+   "window": "dev"
+  },
+  "2023": {
+   "available": true,
+   "cap_cost_per_trade": -11.762,
+   "capped": 86,
+   "capped_delta": -1011.52,
+   "capped_pre_clock_mean_pips": 30.653,
+   "clock_over_target": 1.954,
+   "clock_stayed_clock": 4,
+   "delta": -312.96,
+   "pairs": 237,
+   "rescue_gain_per_trade": 24.088,
+   "rescue_to_cap_ratio": 0.337,
+   "rescued": 29,
+   "rescued_delta": 698.56,
+   "stop_stayed_stop": 118,
+   "target_distance_mean_pips": 15.691,
+   "window": "test"
+  },
+  "2024": {
+   "available": true,
+   "cap_cost_per_trade": -4.685,
+   "capped": 77,
+   "capped_delta": -360.72,
+   "capped_pre_clock_mean_pips": 18.112,
+   "clock_over_target": 1.501,
+   "clock_stayed_clock": 16,
+   "delta": 122.94,
+   "pairs": 241,
+   "rescue_gain_per_trade": 18.548,
+   "rescue_to_cap_ratio": 0.338,
+   "rescued": 26,
+   "rescued_delta": 482.24,
+   "stop_stayed_stop": 122,
+   "target_distance_mean_pips": 12.066,
+   "window": "test"
+  }
+ },
+ "pinned_and_not_reverted": "The G4 close-order fix (the close NAMES its position; an unnamed opposite deal on this hedging account OPENS a hedge instead of closing) is kept verbatim and re-asserted as a test. The K4 mirrored take-profit (req.tp = the signal close mirrored by the SAME stop distance, one OrderSend call site, no new input) is kept verbatim. Neither defect K4 reported is changed: measured per window, the clock correction IMPROVES the six years (+31.41) and TEST (+34.47) while nudging DEV down (-3.05), and the entry-bar session gate WORSENS the six years (-110.50) and DEV (-210.69) while improving TEST (+100.19). Neither is uniformly worse, so neither is clearly right to change.",
+ "question": "why did the mirrored take-profit improve six years and DEV but WORSEN TEST?",
+ "sign_test_annual_deltas": {
+  "available": true,
+  "n": 6,
+  "reading": "a descriptive sign test over the ANNUAL deltas. With 6 observations the split is not significant at 5%, so 'the windows disagree' is within what this many annual observations can produce \u2014 reported as such, never as a regime law.",
+  "two_sided_p": 0.6875,
+  "years_negative": 2,
+  "years_positive": 4
+ },
+ "spec_timeframe": "M15",
+ "test_window": [
+  "2023-01-01",
+  "2024-12-31"
+ ],
+ "tester_evidence": {
+  "available": true,
+  "bars_total": 37221.0,
+  "per_year": {
+   "2019": {
+    "bars": 6173.0,
+    "ticks": 1442793.0,
+    "ticks_per_bar": 233.7
+   },
+   "2020": {
+    "bars": 6203.0,
+    "ticks": 1468583.0,
+    "ticks_per_bar": 236.8
+   },
+   "2021": {
+    "bars": 6208.0,
+    "ticks": 1469622.0,
+    "ticks_per_bar": 236.7
+   },
+   "2022": {
+    "bars": 6228.0,
+    "ticks": 1478812.0,
+    "ticks_per_bar": 237.4
+   },
+   "2023": {
+    "bars": 6207.0,
+    "ticks": 1465458.0,
+    "ticks_per_bar": 236.1
+   },
+   "2024": {
+    "bars": 6202.0,
+    "ticks": 1458338.0,
+    "ticks_per_bar": 235.1
+   }
+  },
+  "reading": "the run scripts set ``Model=1`` and the reports carry ~4 ticks per M1 bar: on this evidence the book is a BAR-BASED tester pass, and the phrase 'real-tick model' in the sibling K4 write-up is not supported by the report. The report does not name the model, so this is an INFERENCE from tick density, labelled as such. It changes no number here: every fill quoted in this unit is the tester's own.",
+  "ticks_per_h1_bar": 236.0,
+  "ticks_per_minute_implied": 3.93,
+  "ticks_total": 8783606.0
+ },
+ "timeframe_deviation": "The bot's spec timeframe is M15 and M15 history is UNAVAILABLE on this host, so every number in this unit is EURUSD H1. LABELLED DEVIATION \u2014 not the designed experiment.",
+ "transition": {
+  "all": {
+   "cells": {
+    "clock->clock": {
+     "delta": -0.13,
+     "n": 88,
+     "post_leg": "clock",
+     "post_mean_pips": -0.322,
+     "post_net": -22.38,
+     "post_winners": 42,
+     "pre_leg": "clock",
+     "pre_mean_pips": -0.322,
+     "pre_net": -22.25,
+     "pre_winners": 42
+    },
+    "clock->target": {
+     "delta": -2974.78,
+     "n": 495,
+     "post_leg": "target",
+     "post_mean_pips": 15.652,
+     "post_net": 5927.88,
+     "post_winners": 495,
+     "pre_leg": "clock",
+     "pre_mean_pips": 23.423,
+     "pre_net": 8902.66,
+     "pre_winners": 443
+    },
+    "stop->stop": {
+     "delta": -15.31,
+     "n": 667,
+     "post_leg": "stop",
+     "post_mean_pips": -15.45,
+     "post_net": -7930.79,
+     "post_winners": 0,
+     "pre_leg": "stop",
+     "pre_mean_pips": -15.45,
+     "pre_net": -7915.48,
+     "pre_winners": 0
+    },
+    "stop->target": {
+     "delta": 3346.06,
+     "n": 151,
+     "post_leg": "target",
+     "post_mean_pips": 14.287,
+     "post_net": 1660.59,
+     "post_winners": 151,
+     "pre_leg": "stop",
+     "pre_mean_pips": -14.539,
+     "pre_net": -1685.47,
+     "pre_winners": 0
+    }
+   },
+   "delta_total": 355.84
+  },
+  "dev": {
+   "cells": {
+    "clock->clock": {
+     "delta": -0.13,
+     "n": 68,
+     "post_leg": "clock",
+     "post_mean_pips": 0.549,
+     "post_net": 30.1,
+     "post_winners": 33,
+     "pre_leg": "clock",
+     "pre_mean_pips": 0.549,
+     "pre_net": 30.23,
+     "pre_winners": 33
+    },
+    "clock->target": {
+     "delta": -1602.54,
+     "n": 332,
+     "post_leg": "target",
+     "post_mean_pips": 16.362,
+     "post_net": 4075.48,
+     "post_winners": 332,
+     "pre_leg": "clock",
+     "pre_mean_pips": 22.783,
+     "pre_net": 5678.02,
+     "pre_winners": 295
+    },
+    "stop->stop": {
+     "delta": -16.73,
+     "n": 427,
+     "post_leg": "stop",
+     "post_mean_pips": -16.259,
+     "post_net": -5242.13,
+     "post_winners": 0,
+     "pre_leg": "stop",
+     "pre_mean_pips": -16.259,
+     "pre_net": -5225.4,
+     "pre_winners": 0
+    },
+    "stop->target": {
+     "delta": 2165.26,
+     "n": 96,
+     "post_leg": "target",
+     "post_mean_pips": 14.849,
+     "post_net": 1075.15,
+     "post_winners": 96,
+     "pre_leg": "stop",
+     "pre_mean_pips": -15.117,
+     "pre_net": -1090.11,
+     "pre_winners": 0
+    }
+   },
+   "delta_total": 545.86
+  },
+  "test": {
+   "cells": {
+    "clock->clock": {
+     "delta": 0.0,
+     "n": 20,
+     "post_leg": "clock",
+     "post_mean_pips": -3.28,
+     "post_net": -52.48,
+     "post_winners": 9,
+     "pre_leg": "clock",
+     "pre_mean_pips": -3.28,
+     "pre_net": -52.48,
+     "pre_winners": 9
+    },
+    "clock->target": {
+     "delta": -1372.24,
+     "n": 163,
+     "post_leg": "target",
+     "post_mean_pips": 14.206,
+     "post_net": 1852.4,
+     "post_winners": 163,
+     "pre_leg": "clock",
+     "pre_mean_pips": 24.729,
+     "pre_net": 3224.64,
+     "pre_winners": 148
+    },
+    "stop->stop": {
+     "delta": 1.42,
+     "n": 240,
+     "post_leg": "stop",
+     "post_mean_pips": -14.011,
+     "post_net": -2688.66,
+     "post_winners": 0,
+     "pre_leg": "stop",
+     "pre_mean_pips": -14.011,
+     "pre_net": -2690.08,
+     "pre_winners": 0
+    },
+    "stop->target": {
+     "delta": 1180.8,
+     "n": 55,
+     "post_leg": "target",
+     "post_mean_pips": 13.305,
+     "post_net": 585.44,
+     "post_winners": 55,
+     "pre_leg": "stop",
+     "pre_mean_pips": -13.531,
+     "pre_net": -595.36,
+     "pre_winners": 0
+    }
+   },
+   "delta_total": -190.02
+  }
+ },
+ "unit": "F3",
+ "verdict": "still-losing (unchanged by this unit \u2014 it explains the disagreement, it does not make the bot launchable: DEV -61.40 gate False, TEST -303.30 gate False)",
+ "volatility_mechanism": {
+  "available": true,
+  "by_window": {
+   "all": {
+    "delta": 355.84,
+    "n": 1401,
+    "vol_pips_mean": 15.837
+   },
+   "dev": {
+    "delta": 545.86,
+    "n": 923,
+    "vol_pips_mean": 16.626
+   },
+   "test": {
+    "delta": -190.02,
+    "n": 478,
+    "vol_pips_mean": 14.312
+   }
+  },
+  "correlations_over_capped": {
+   "n": 495,
+   "vol_vs_cap_delta_pearson": -0.0067,
+   "vol_vs_cap_delta_spearman": 0.0105,
+   "vol_vs_clock_payoff_pearson": 0.285,
+   "vol_vs_clock_payoff_spearman": 0.246,
+   "vol_vs_target_distance_pearson": 0.9958
+  },
+  "correlations_over_rescued": {
+   "n": 151,
+   "vol_vs_rescue_delta_pearson": 0.9765,
+   "vol_vs_rescue_delta_spearman": 0.9714
+  },
+  "n": 1401,
+  "reading": "the target is ``1.5 x ATR`` so it is denominated in VOLATILITY; the payoff available at the clock is a 5-bar market move. The correlations say how far the second is scaled by the first: at 1.0 the cap would be volatility-neutral, at 0.0 it would clip a fixed pip amount regardless of the regime. The terciles price the rule inside each regime.",
+  "terciles": {
+   "high_vol": {
+    "cap_cost_per_trade": -5.934,
+    "cap_delta": -1020.61,
+    "capped": 172,
+    "capped_clock_payoff_mean_pips": 29.744,
+    "delta_total": 265.52,
+    "n": 467,
+    "rescue_delta": 1290.56,
+    "rescue_gain_per_trade": 32.264,
+    "rescue_rate_of_stops": 0.161,
+    "rescued": 40,
+    "target_distance_mean_pips": 22.319,
+    "vol_pips_max": 67.2,
+    "vol_pips_mean": 22.985,
+    "vol_pips_min": 16.7
+   },
+   "low_vol": {
+    "cap_cost_per_trade": -6.581,
+    "cap_delta": -1026.68,
+    "capped": 156,
+    "capped_clock_payoff_mean_pips": 18.588,
+    "delta_total": -105.88,
+    "n": 467,
+    "rescue_delta": 930.31,
+    "rescue_gain_per_trade": 15.768,
+    "rescue_rate_of_stops": 0.198,
+    "rescued": 59,
+    "target_distance_mean_pips": 9.885,
+    "vol_pips_max": 12.3,
+    "vol_pips_mean": 10.154,
+    "vol_pips_min": 5.6
+   },
+   "mid_vol": {
+    "cap_cost_per_trade": -5.554,
+    "cap_delta": -927.49,
+    "capped": 167,
+    "capped_clock_payoff_mean_pips": 21.43,
+    "delta_total": 196.2,
+    "n": 467,
+    "rescue_delta": 1125.19,
+    "rescue_gain_per_trade": 21.638,
+    "rescue_rate_of_stops": 0.191,
+    "rescued": 52,
+    "target_distance_mean_pips": 14.173,
+    "vol_pips_max": 16.7,
+    "vol_pips_mean": 14.371,
+    "vol_pips_min": 12.3
+   }
+  },
+  "vol_measure": "|stop - entry fill| in pips, read from the Orders table of the pre-K4 book: the EA's own 1.5 x ATR geometry",
+  "vol_pips_mean": 15.837
+ },
+ "windows": {
+  "dev": [
+   "2019-01-01",
+   "2022-12-31"
+  ],
+  "test": [
+   "2023-01-01",
+   "2024-12-31"
+  ]
+ },
+ "windows_net": {
+  "all": {
+   "delta": 355.84,
+   "k4": -364.7,
+   "pre_k4": -720.54
+  },
+  "dev": {
+   "delta": 545.86,
+   "k4": -61.4,
+   "pre_k4": -607.26
+  },
+  "test": {
+   "delta": -190.02,
+   "k4": -303.3,
+   "pre_k4": -113.28
+  }
+ }
+}

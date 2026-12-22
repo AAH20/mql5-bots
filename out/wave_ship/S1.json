@@ -1,0 +1,548 @@
+{
+  "unit": "S1",
+  "wave": "WAVE_SHIP",
+  "deliverable": "the upload bundle, one directory per product, with the exact submission text per field",
+  "command": "env -u PYTHONPATH /usr/bin/python3 dist/_generator/build_ship_bundles.py",
+  "cwd": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "products_and_prices_usd": {
+    "Panel_Risk": 49,
+    "Panel_Journal": 39,
+    "Panel_News": 79,
+    "Panel_Enforcement": 59,
+    "System_A_B": 39
+  },
+  "upload_sequence": {
+    "order": [
+      "Panel_Journal",
+      "Panel_Risk",
+      "Panel_Enforcement",
+      "Panel_News"
+    ],
+    "excluded": "System_A_B",
+    "rule": "the acquisition surface, the lowest-priced listing, goes first: the lowest price carries the least purchase friction, so it is the fastest path to a first sale, and a paid listing accrues the reviews every later price step depends on.",
+    "why_each": {
+      "Panel_Journal": "39 USD, the acquisition surface and the lowest price of the four.",
+      "Panel_Risk": "49 USD, the flagship, in the highest-volume category measured; goes second so it does not open on a zero-review account profile.",
+      "Panel_Enforcement": "59 USD, carries the enforcement-record differentiator; shares the risk-management category with Panel_Risk, which by then has reviews.",
+      "Panel_News": "79 USD, the hardest sell (blocks where the category leader trades); its category anchors highest, so it waits for the review base."
+    }
+  },
+  "seller_account": {
+    "state": "CONFIRMED READY by the owner this turn: a verified MQL5 seller account exists and is ready to submit.",
+    "note": "Seller registration, identity check and KYC are therefore no longer blockers. They were the asked-not-assumed item in the wave brief. Moderation is still the operator's and is not claimed."
+  },
+  "field_limits_verified": {
+    "product_name": {
+      "limit": 50,
+      "verified": true,
+      "source": "MetaTrader 5 Help, How to Become a Seller, Name field",
+      "quote": "A product name should start with a capital letter and be clear for non-professionals. Only Latin characters and numbers are allowed. The length should not exceed 50 characters. Do not insert the version number.",
+      "action": "every PRODUCT NAME block is within 50 characters and states its count. The names carried by the generator are unit S6's (WAVE_SHIP), read from the bundle listing.txt: MT5 Read Only Risk Panel with Live Loss; MT5 Read Only Trade Journal Panel; MT5 Read Only News Blackout Panel; MT5 Read Only Enforcement Record Panel; Verifiable Risk Governance for MT5."
+    },
+    "short_description": {
+      "limit": null,
+      "verified": false,
+      "finding": "No short-description character limit is published in MetaTrader 5 Help or on mql5.com that I could reach. Third-party submission drafts on live product pages cite 100, 150, 160, 250, 255 and 300, so the limit is UNVERIFIED.",
+      "action": "every SHORT DESCRIPTION block states its exact character count, says the limit is unverified, and supplies a fallback of at most 160 characters."
+    },
+    "screenshots": {
+      "verified": true,
+      "source": "MetaTrader 5 Help, How to Become a Seller",
+      "quote": "The required screenshot size is 640 * 480 pixels. You can upload up to 12 images. Text in the screenshots should be in English.",
+      "gap": "the settled requirement is at least 720 pixels on one side (MQL5 articles 385 and 999); the MetaTrader 5 Help page still says 640 x 480 and the two disagree. No compliant capture exists yet, so a capture is a human step. The only image assets on disk are the three demo renders, which are the wrong subject and are not used."
+    },
+    "logo": {
+      "verified": true,
+      "source": "MetaTrader 5 Help, How to Become a Seller",
+      "quote": "You will need images with three different sizes: 200x200, 140x140 and 60x60.",
+      "gap": "unit S6 (WAVE_SHIP) produced 15 logo PNGs at 200x200, 140x140 and 60x60 under dist/<Product>/assets/, one set per bundle (see docs/ASSET_SPEC.md). The generator deletes nothing under dist/, so that set survives a rebuild."
+    },
+    "tags": {
+      "verified": true,
+      "finding": "the documented submission form lists Name, Product category, Account type, Type, Utility type, Price, activations, Logo, Description, Screenshots and Version. It documents no tags or keywords field.",
+      "action": "a TAGS / KEYWORDS block is supplied for description text and search, and says it is not a dedicated field."
+    },
+    "category_tree": {
+      "verified": true,
+      "source": "MQL5 Market utility browse filter (mql5.com/en/market/mt5/utility)",
+      "utility_types": [
+        "Order management",
+        "Risk management",
+        "Chart management",
+        "Informers",
+        "Data export",
+        "Graphical objects",
+        "Analyzers",
+        "Panels",
+        "Games"
+      ],
+      "chosen": {
+        "Panel_Risk": "Market > MetaTrader 5 > Utilities > Risk management",
+        "Panel_Journal": "Market > MetaTrader 5 > Utilities > Analyzers",
+        "Panel_News": "Market > MetaTrader 5 > Utilities > Informers",
+        "Panel_Enforcement": "Market > MetaTrader 5 > Utilities > Risk management",
+        "System_A_B": "Market > MetaTrader 5 > Libraries"
+      }
+    }
+  },
+  "source_requirement_verification": {
+    "question": "does any marketplace category require the .mq5 source in the bundle",
+    "answer": "no",
+    "citation_rule": "Rules of Using the Market Service, IV.1: The Product offered through the Market service can be provided only as a compiled file with the EX5/EX4 extension.",
+    "citation_publish_guide": "MQL5 article How to publish a product on the Market, Versions section: upload the compiled product file, EX4 or EX5. You can upload only one compiled EX5 file. A product can only be presented as one EX4 or EX5 file.",
+    "citation_compiler": "MetaEditor Help, Compilation: Only files compiled under X64 Regular can be uploaded to the Market.",
+    "conclusion": "The marketplace accepts a compiled EX5 only and accepts no source for any category. No .mq5 is included in any bundle. Including it would not make a bundle more uploadable."
+  },
+  "panel_core": {
+    "sold_separately": false,
+    "bundled_into": "System_A_B",
+    "why": "Panel_Core is the shared panel shell. docs/LAUNCH_PLAN.md: it is plumbing and is not a product alone. docs/SYSTEM_A_CONSOLE.md: the console integrates Panel_Core with Panel_Journal, Panel_News and Panel_Risk. It is therefore bundled into the System A+B bundle and has no bundle of its own."
+  },
+  "commission": {
+    "rule": "Rules of Using the Market Service, VII.4: the 20% commission fee is charged automatically.",
+    "basis": "flat 20 percent",
+    "worked": {
+      "49": 39.2,
+      "39": 31.2,
+      "79": 63.2,
+      "59": 47.2
+    },
+    "note": "49 USD nets 39.20 USD; 39 nets 31.20; 79 nets 63.20; 59 nets 47.20. These net figures are recorded here only. They are deliberately NOT in any listing.txt or any other buyer-facing file in any bundle."
+  },
+  "removal_risk_rules_applied": {
+    "IV.3": "No superlative, no guarantee, no promise or hint of profits in the name, the description or the screenshot copy. Words such as ultimate, dominating, best, guaranteed, profitable and any win-rate claim as a claim are absent from every listing.txt. Metric NAMES the panels display (Win rate, Profit factor, Gross profit) are labels, not claims, and are kept.",
+    "no_competitor_figures": "Competitor prices and review counts are structural context for the seller and are NOT in buyer-facing copy. No comparison with another seller's product is claimed.",
+    "read_only_stated": "Every listing.txt states plainly that the product places no order and has no order path. Verified true: 0 real order-path lines across the five panels.",
+    "demo_shows_a_loss": "The demo renders show a real position in the red, not a winner, and are labelled a render from measured data, not a live capture. They remain the wrong subject for a read-only panel listing and are not used.",
+    "no_economics": "No revenue, CAC, LTV, retention or unit-economics figure anywhere.",
+    "no_moderation_claim": "No file claims a moderation pass. Every README and listing.txt states that only the marketplace operator can pass moderation.",
+    "no_net_figure_in_buyer_copy": "The net-of-commission figures live only in this record, not in any bundle file.",
+    "ascii_only": "listing.txt files are ASCII only, to avoid the rule against special characters, icons and emojis."
+  },
+  "known_gaps_stated_not_hidden": [
+    "No compliant screenshot exists for any of the five bundles. Each carries an honest notice and a per-product capture brief (the [SCREENSHOTS] block of its listing.txt) instead of a substituted image. A screenshot is a human step before upload.",
+    "The only image assets on disk are the three demo renders (1650 x 990 and 768 x 768 pixels). They show a withheld bot's recorded trade and are the wrong subject for a read-only panel listing; they are not used and must not be uploaded. The settled screenshot spec is at least 720 pixels on one side (MQL5 articles 385 and 999); the MetaTrader 5 Help page's 640 x 480 is the older, conflicting form, flagged for the operator to confirm at submit time.",
+    "CLOSED (unit S6, WAVE_SHIP): 15 logo PNGs now exist at the published sizes (200x200, 140x140 and 60x60) under dist/<Product>/assets/, one set per bundle. The generator deletes nothing under dist/, so they survive a rebuild.",
+    "System_A_B has no compiled EX5 or EX4: its payload is Python plus an MQL5 include header, and the MQL5 panel shape has never been compiled. Rules I.1 and IV.1 admit only compiled MQL5/MQL4 programs, so this bundle cannot be uploaded to the MQL5 Market service as assembled. It needs another channel or a compiled MQL5 wrapper.",
+    "CLOSED (unit S5, WAVE_SHIP): every mql5/Panel_*.mq5 carried a #property link to an external site (https://a2zsoc.com), and Panel_Core.mq5, Panel_Journal.mq5 and Panel_News.mq5 each carried two #property copyright lines. Rule IV.10 forbids links to third-party resources and names the exact pattern (custom panels with links to third-party resources); two copyright lines in one property block is a defect. S5 removed the external link and the duplicate copyright from all five panels, recompiled them (MetaEditor: 0 errors, 0 warnings each) and re-ran this generator. The .ex5 shipped in these bundles now contain neither the external link nor a duplicate copyright: the strings a2zsoc and Ahmed Hassan are absent from every .ex5, and Apex Growth Systems LLC appears once per .ex5.",
+    "The short-description character limit is UNVERIFIED: no authoritative published value was found, so each SHORT DESCRIPTION block states its count and supplies a 160-character fallback.",
+    "The Type field (Expert Advisor, Indicator or Script) has no panel option. Expert Advisor was chosen for the four panels because they are continuously loaded .mq5 programs; confirm it at submit time.",
+    "The .ex5 files are not byte-reproducible, so the recorded SHA-256 values identify these exact builds only, not the sources.",
+    "No panel was attached to a chart, no Strategy Tester pass was made, and no account was traded. Every listing.txt states this in its evidence boundary."
+  ],
+  "test_gate": {
+    "canonical": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "baseline": "2307 passed, 6 skipped, 1 xfailed",
+    "run_by_this_unit": false,
+    "why": "This unit writes only files under dist/ and out/wave_ship/. It changes no Python, MQL5 or test source, so the suite result is unaffected. The gate was not re-run in the foreground because a full-suite run exceeds the tool timeout and must be backgrounded."
+  },
+  "non_destructive_contract": {
+    "remedy": "(b) PRESERVE every file the generator did not itself generate.",
+    "what_changed": "build() no longer rmtree's the bundle directory. It creates the directory if absent, writes only its own files in place, and deletes nothing under dist/. The old fresh(d) helper is gone.",
+    "why_b_not_a_or_c": "(a) generating the QUICKSTARTs from embedded text fixes one file type only; the next unrecognised file type would still be deleted. (c) failing loudly on an unexpected file would refuse to run in the normal case, because the screenshots and the QUICKSTARTs are legitimately extra files. (b) fixes the class for every file type and keeps the generator usable.",
+    "loud_not_silent": "every file present before a run and not regenerated by it is listed under PRESERVED at the end of the run and recorded in the preserved_not_generated field below, so an unrecognised file is neither destroyed nor silently kept.",
+    "defect_history": "a rebuild had silently deleted unit S6's 15 logo PNGs, unit T1's five screenshots and unit T2's five QUICKSTART.txt across three separate units. S7 had special-cased dist/*/assets/ only; this unit replaced that special case with the general rule."
+  },
+  "preserved_not_generated": {
+    "count": 25,
+    "paths": [
+      "dist/Panel_Core/assets/screenshot_1.png",
+      "dist/Panel_Enforcement/QUICKSTART.txt",
+      "dist/Panel_Enforcement/assets/logo_140x140.png",
+      "dist/Panel_Enforcement/assets/logo_200x200.png",
+      "dist/Panel_Enforcement/assets/logo_60x60.png",
+      "dist/Panel_Enforcement/assets/screenshot_1.png",
+      "dist/Panel_Journal/QUICKSTART.txt",
+      "dist/Panel_Journal/assets/logo_140x140.png",
+      "dist/Panel_Journal/assets/logo_200x200.png",
+      "dist/Panel_Journal/assets/logo_60x60.png",
+      "dist/Panel_Journal/assets/screenshot_1.png",
+      "dist/Panel_News/QUICKSTART.txt",
+      "dist/Panel_News/assets/logo_140x140.png",
+      "dist/Panel_News/assets/logo_200x200.png",
+      "dist/Panel_News/assets/logo_60x60.png",
+      "dist/Panel_News/assets/screenshot_1.png",
+      "dist/Panel_Risk/QUICKSTART.txt",
+      "dist/Panel_Risk/assets/logo_140x140.png",
+      "dist/Panel_Risk/assets/logo_200x200.png",
+      "dist/Panel_Risk/assets/logo_60x60.png",
+      "dist/Panel_Risk/assets/screenshot_1.png",
+      "dist/System_A_B/QUICKSTART.txt",
+      "dist/System_A_B/assets/logo_140x140.png",
+      "dist/System_A_B/assets/logo_200x200.png",
+      "dist/System_A_B/assets/logo_60x60.png"
+    ]
+  },
+  "bundles": [
+    {
+      "bundle": "dist/Panel_Risk",
+      "file_count": 14,
+      "files": [
+        {
+          "path": "dist/Panel_Risk/Panel_Risk.ex5",
+          "bytes": 18140,
+          "sha256": "f89acab37e35ae469995580a275b0b2a96bf0a17304a14fd6bd0f3cfeb36a971"
+        },
+        {
+          "path": "dist/Panel_Risk/QUICKSTART.txt",
+          "bytes": 3863,
+          "sha256": "3f4ad65782087daf87893ad1410004c12699b07396b4da53a9e146ef3d25936a"
+        },
+        {
+          "path": "dist/Panel_Risk/README.txt",
+          "bytes": 2616,
+          "sha256": "ed40a53f5fcd2b745336ffe9422460b43e1b1e8ddb218c022aaa2314cc382436"
+        },
+        {
+          "path": "dist/Panel_Risk/changelog.md",
+          "bytes": 405,
+          "sha256": "9bef425bca04e31afc8921d9b1092cefa1f3802a9ff81c581ccc2d4f63fb4f6f"
+        },
+        {
+          "path": "dist/Panel_Risk/listing.txt",
+          "bytes": 12065,
+          "sha256": "544affcc903e95992b5906b57a9980ad4a42175fbe4cf52c847e8e7a9f8eef31"
+        },
+        {
+          "path": "dist/Panel_Risk/version.txt",
+          "bytes": 31,
+          "sha256": "d87d649be56c644ea20dfca696aa3bc8cb92c5eb6610122479124ea089c8a6a9"
+        },
+        {
+          "path": "dist/Panel_Risk/screenshots/README.txt",
+          "bytes": 1960,
+          "sha256": "88d1894757a25266916989d129cae708be2acd748ec5f45798a25f53ffc04f5a"
+        },
+        {
+          "path": "dist/Panel_Risk/screenshots/levels_and_money_card.png",
+          "bytes": 98953,
+          "sha256": "03974eefd9b6c73ba6dfee0f518b7315b4ed2c4b2848ceb1cde146a39c75372e"
+        },
+        {
+          "path": "dist/Panel_Risk/screenshots/position_render_buy.png",
+          "bytes": 210759,
+          "sha256": "d07edb9f24657b820d9ba97a4bb519af82269378f9a75dfe096c012111f2fb1d"
+        },
+        {
+          "path": "dist/Panel_Risk/screenshots/position_render_sell.png",
+          "bytes": 209851,
+          "sha256": "9187e335824dca58b2812ff974490e1c6bfa126a743fe5ea8727f9d61bfa375c"
+        },
+        {
+          "path": "dist/Panel_Risk/assets/logo_140x140.png",
+          "bytes": 1920,
+          "sha256": "c93402dd459a5931c11d7272a8d921dbae2e9388fefe3eada5df4d63df799a21"
+        },
+        {
+          "path": "dist/Panel_Risk/assets/logo_200x200.png",
+          "bytes": 2900,
+          "sha256": "65fb7e74f2d8a4d1f6f66cb66237f3457dd1b29bf770c34ef2033b658e50a3c3"
+        },
+        {
+          "path": "dist/Panel_Risk/assets/logo_60x60.png",
+          "bytes": 390,
+          "sha256": "8a24f5fb1290d50aefcc9dfb89ec44efed0cd996057a2e7d146e1bdb0367757d"
+        },
+        {
+          "path": "dist/Panel_Risk/assets/screenshot_1.png",
+          "bytes": 232416,
+          "sha256": "f982391a3e326a8405d6d0f7066c641caf1cde349c96ac48c2fa79ed50af24f4"
+        }
+      ]
+    },
+    {
+      "bundle": "dist/Panel_Journal",
+      "file_count": 11,
+      "files": [
+        {
+          "path": "dist/Panel_Journal/Panel_Journal.ex5",
+          "bytes": 27774,
+          "sha256": "469bcf17876594f7d96d9247d42e4104abb25fe8bdbd79647fc2dff74409c87c"
+        },
+        {
+          "path": "dist/Panel_Journal/QUICKSTART.txt",
+          "bytes": 4490,
+          "sha256": "c12e3d76874b5469ce8459b714cccfdc49f4094a75f67c646374e0fa65ccb20f"
+        },
+        {
+          "path": "dist/Panel_Journal/README.txt",
+          "bytes": 2497,
+          "sha256": "d518b568baa241650358848dcba0eca09e835a3a3443f27456edceed3e504060"
+        },
+        {
+          "path": "dist/Panel_Journal/changelog.md",
+          "bytes": 411,
+          "sha256": "2d1bbdadfc9d01d2b231287a5ebaffc47db32852799c02cd95300012a2ed2c3c"
+        },
+        {
+          "path": "dist/Panel_Journal/listing.txt",
+          "bytes": 11522,
+          "sha256": "c9da66b211da6f92ba2b15b01e894d377f1efe464a5362f523209f89543bc6bd"
+        },
+        {
+          "path": "dist/Panel_Journal/version.txt",
+          "bytes": 34,
+          "sha256": "a8889d42e19a51be176139ec74db4071d6ca7ac213741b9cf047745faa8966fa"
+        },
+        {
+          "path": "dist/Panel_Journal/screenshots/README.txt",
+          "bytes": 343,
+          "sha256": "49eac49f5cd79e2f810712746baaf23e420e08d4f2b14f797d68d7acde49b61a"
+        },
+        {
+          "path": "dist/Panel_Journal/assets/logo_140x140.png",
+          "bytes": 2429,
+          "sha256": "d9c163f4c1f6babed09e9d166fc5bad290e2f0abc055ef5ff58e60c045322cba"
+        },
+        {
+          "path": "dist/Panel_Journal/assets/logo_200x200.png",
+          "bytes": 3522,
+          "sha256": "cb76db1b5338d8078b0c816c6a5586741fa7c5a0750451e50b38b913ac2a8b7f"
+        },
+        {
+          "path": "dist/Panel_Journal/assets/logo_60x60.png",
+          "bytes": 394,
+          "sha256": "bf9ff6d0b5f215f49c81d9712d49f9b58f35d67a6bb7e3a423fdf85a3c46c33e"
+        },
+        {
+          "path": "dist/Panel_Journal/assets/screenshot_1.png",
+          "bytes": 256517,
+          "sha256": "9865a020552ae532d5d231280cb0861ee37597ceda3019b8bc604702e5ff0298"
+        }
+      ]
+    },
+    {
+      "bundle": "dist/Panel_Enforcement",
+      "file_count": 11,
+      "files": [
+        {
+          "path": "dist/Panel_Enforcement/Panel_Enforcement.ex5",
+          "bytes": 32982,
+          "sha256": "9e5cba417b55d3efe2b6521461fece0f40e530d19c54e0cffa398684e3feed61"
+        },
+        {
+          "path": "dist/Panel_Enforcement/QUICKSTART.txt",
+          "bytes": 4586,
+          "sha256": "69d5c6781a465aa34dccbb495d512be44706494d5bca51ade5ac8531613723ec"
+        },
+        {
+          "path": "dist/Panel_Enforcement/README.txt",
+          "bytes": 2584,
+          "sha256": "3921d7b2040dd0976bba243b06f914149f681d9cb0f24e281b55933352341271"
+        },
+        {
+          "path": "dist/Panel_Enforcement/changelog.md",
+          "bytes": 419,
+          "sha256": "aacbd6a7bc0440aa342000d927ed320ad44d509b99a7cf88ac09cd930312ecae"
+        },
+        {
+          "path": "dist/Panel_Enforcement/listing.txt",
+          "bytes": 11972,
+          "sha256": "9a73ae18c7440b1843898a4c6aeadb12208c52454f26bd4f320696cc8521fb01"
+        },
+        {
+          "path": "dist/Panel_Enforcement/version.txt",
+          "bytes": 38,
+          "sha256": "be5c785ac07a555ba26bb29da88e15f84045457f80fcc300618245d8a176adc0"
+        },
+        {
+          "path": "dist/Panel_Enforcement/screenshots/README.txt",
+          "bytes": 343,
+          "sha256": "49eac49f5cd79e2f810712746baaf23e420e08d4f2b14f797d68d7acde49b61a"
+        },
+        {
+          "path": "dist/Panel_Enforcement/assets/logo_140x140.png",
+          "bytes": 2291,
+          "sha256": "9e525538a5d3cfb98e0c396df999ef42f8913e652f37dbc610a92b28626c2e96"
+        },
+        {
+          "path": "dist/Panel_Enforcement/assets/logo_200x200.png",
+          "bytes": 3379,
+          "sha256": "16e3448181f76062027be6938b5fdcd29f67a0048b5ebf84e87e116f2cfdccac"
+        },
+        {
+          "path": "dist/Panel_Enforcement/assets/logo_60x60.png",
+          "bytes": 390,
+          "sha256": "3a48cc0f0b88f5eef66e74c79a60d6e4a9e560ad3094ad5b5b465cd2a06bb0b6"
+        },
+        {
+          "path": "dist/Panel_Enforcement/assets/screenshot_1.png",
+          "bytes": 350798,
+          "sha256": "9874e46d21280df2d937a2fdd20370dd542cab699921b386fdc47ccbca42e4d7"
+        }
+      ]
+    },
+    {
+      "bundle": "dist/Panel_News",
+      "file_count": 11,
+      "files": [
+        {
+          "path": "dist/Panel_News/Panel_News.ex5",
+          "bytes": 25016,
+          "sha256": "047f312dad2ac0774cc79cf8ce7998fc9cf4ff7b9c2bbcd8d038fc93f0f59482"
+        },
+        {
+          "path": "dist/Panel_News/QUICKSTART.txt",
+          "bytes": 4369,
+          "sha256": "5e93fdba2629b35d5e5c71f2d54e5c58d22fa491d13e32d2f0e824a1e5a9c195"
+        },
+        {
+          "path": "dist/Panel_News/README.txt",
+          "bytes": 2602,
+          "sha256": "1f80a64eecb7c5dab6952a6c8eb358446e4bbd0aa6e585c37ea7b8a2fd5473a7"
+        },
+        {
+          "path": "dist/Panel_News/changelog.md",
+          "bytes": 405,
+          "sha256": "07b2502ebbcfd24301a09244e6296ab54b3c3197a2e67e29baf573aea2d09826"
+        },
+        {
+          "path": "dist/Panel_News/listing.txt",
+          "bytes": 11687,
+          "sha256": "0ebbb7ac41839b9e330f8e417e8583cc5314344aaa969479e9ab30f0bcef35e2"
+        },
+        {
+          "path": "dist/Panel_News/version.txt",
+          "bytes": 31,
+          "sha256": "dea24cc848ef3fb7dfe7b2e8d6218fc560381bb763f15948d98943884b1d3cef"
+        },
+        {
+          "path": "dist/Panel_News/screenshots/README.txt",
+          "bytes": 343,
+          "sha256": "49eac49f5cd79e2f810712746baaf23e420e08d4f2b14f797d68d7acde49b61a"
+        },
+        {
+          "path": "dist/Panel_News/assets/logo_140x140.png",
+          "bytes": 2056,
+          "sha256": "9a31e19850e8e94e9849727a785f8a57ca18938a9c775be3a9012a942378eea8"
+        },
+        {
+          "path": "dist/Panel_News/assets/logo_200x200.png",
+          "bytes": 3009,
+          "sha256": "9b8341f4af783dd944a9c32864d02d37ebe0a80c7801f26fce60677b5968b8db"
+        },
+        {
+          "path": "dist/Panel_News/assets/logo_60x60.png",
+          "bytes": 394,
+          "sha256": "bc34e26dfe803261cee0752b841e631ee7181b8451071b35a7ce1170ecce3e7d"
+        },
+        {
+          "path": "dist/Panel_News/assets/screenshot_1.png",
+          "bytes": 229869,
+          "sha256": "f34200d8d76c1ffdcc46b3f0ff8fd8f1acdd058929cace1ab6fc94af96b2ecea"
+        }
+      ]
+    },
+    {
+      "bundle": "dist/System_A_B",
+      "file_count": 21,
+      "files": [
+        {
+          "path": "dist/System_A_B/Panel_Core.ex5",
+          "bytes": 16158,
+          "sha256": "5a75581643330f125e5dcda00ef6229f81baa32d140b09b2a0861a1bdeb0b919"
+        },
+        {
+          "path": "dist/System_A_B/Panel_Journal.ex5",
+          "bytes": 27774,
+          "sha256": "469bcf17876594f7d96d9247d42e4104abb25fe8bdbd79647fc2dff74409c87c"
+        },
+        {
+          "path": "dist/System_A_B/Panel_News.ex5",
+          "bytes": 25016,
+          "sha256": "047f312dad2ac0774cc79cf8ce7998fc9cf4ff7b9c2bbcd8d038fc93f0f59482"
+        },
+        {
+          "path": "dist/System_A_B/Panel_Risk.ex5",
+          "bytes": 18140,
+          "sha256": "f89acab37e35ae469995580a275b0b2a96bf0a17304a14fd6bd0f3cfeb36a971"
+        },
+        {
+          "path": "dist/System_A_B/QUICKSTART.txt",
+          "bytes": 3755,
+          "sha256": "bc180c4addf4f37156db95f537f3b677effdce8a256a48551ac61931881851fc"
+        },
+        {
+          "path": "dist/System_A_B/README.txt",
+          "bytes": 5284,
+          "sha256": "4a5303596a6e70f2d2f0fc5ab59f2e59436722a58fcd09c7b9e629b9ecd8fc9a"
+        },
+        {
+          "path": "dist/System_A_B/changelog.md",
+          "bytes": 452,
+          "sha256": "1266cdf06041390114d90b30dddb8e03cb445a023f8975fe395e9937141572e8"
+        },
+        {
+          "path": "dist/System_A_B/listing.txt",
+          "bytes": 13389,
+          "sha256": "2d7bb073e35dc33de77b7720557b36fc2ed95f9ddfee2317b18bccaf1a5bf891"
+        },
+        {
+          "path": "dist/System_A_B/version.txt",
+          "bytes": 31,
+          "sha256": "b97abb2490ec923169cc19dd9e8bc85ca3d5d707545ce63789485587d8cdd390"
+        },
+        {
+          "path": "dist/System_A_B/tools/verification_report.py",
+          "bytes": 57349,
+          "sha256": "27dd24a4ed6ae7a1982ee75e2416156ca1e2493998e1bd1e13ec37fd19115a47"
+        },
+        {
+          "path": "dist/System_A_B/screenshots/README.txt",
+          "bytes": 1960,
+          "sha256": "88d1894757a25266916989d129cae708be2acd748ec5f45798a25f53ffc04f5a"
+        },
+        {
+          "path": "dist/System_A_B/screenshots/levels_and_money_card.png",
+          "bytes": 98953,
+          "sha256": "03974eefd9b6c73ba6dfee0f518b7315b4ed2c4b2848ceb1cde146a39c75372e"
+        },
+        {
+          "path": "dist/System_A_B/screenshots/position_render_buy.png",
+          "bytes": 210759,
+          "sha256": "d07edb9f24657b820d9ba97a4bb519af82269378f9a75dfe096c012111f2fb1d"
+        },
+        {
+          "path": "dist/System_A_B/screenshots/position_render_sell.png",
+          "bytes": 209851,
+          "sha256": "9187e335824dca58b2812ff974490e1c6bfa126a743fe5ea8727f9d61bfa375c"
+        },
+        {
+          "path": "dist/System_A_B/mql5/panel/RiskGovernancePanel.mq5",
+          "bytes": 14097,
+          "sha256": "c9d1bf988cdce9852e3a40462b2c3cbc1c9029b684341f5be27d84087e1a6282"
+        },
+        {
+          "path": "dist/System_A_B/mql5/include/RiskGovernance.mqh",
+          "bytes": 12406,
+          "sha256": "5c8645005bc15c11a02de5a142edbd02f2ec094b0722f37819c0b81ebbc0e988"
+        },
+        {
+          "path": "dist/System_A_B/assets/logo_140x140.png",
+          "bytes": 2968,
+          "sha256": "61369884fca1115b5722c834b0bc94cde6fbf691c25af07687ba19347389852b"
+        },
+        {
+          "path": "dist/System_A_B/assets/logo_200x200.png",
+          "bytes": 4230,
+          "sha256": "dc2acf3b55bd8a67035f35e23d05cf49cb700ebed30dc473f7f53853059e93f5"
+        },
+        {
+          "path": "dist/System_A_B/assets/logo_60x60.png",
+          "bytes": 391,
+          "sha256": "17be6843d3932ce5a8558ccd344982e2c12105e35df863e76d553973cf591912"
+        },
+        {
+          "path": "dist/System_A_B/src/mql5bots/system/chassis.py",
+          "bytes": 37849,
+          "sha256": "47d85a937710072c993f37c4c8b9d7efef98de096b705400573639d058ce3d37"
+        },
+        {
+          "path": "dist/System_A_B/src/mql5bots/system/console.py",
+          "bytes": 20877,
+          "sha256": "75873b78a5dda51e7126d8a7ac705f28e69bb3e407ff5d69338a9a51412dacfa"
+        }
+      ]
+    }
+  ]
+}

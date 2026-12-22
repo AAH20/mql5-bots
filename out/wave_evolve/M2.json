@@ -1,0 +1,521 @@
+{
+ "admission_records": [
+  {
+   "addresses": [],
+   "admitted": true,
+   "candidate_id": "genuinely_new_ground",
+   "cause_class": "information_ratio_insufficient",
+   "declared_change": "",
+   "evaluated_at": "2026-10-18T02:00:00+00:00",
+   "kind": "admission",
+   "matched_failures": [],
+   "parameter_region": "yield_curve_threshold_sessions_120",
+   "reason": "ADMITTED: cause class 'information_ratio_insufficient' in region 'yield_curve_threshold_sessions_120' shares no ground with any retired failure.",
+   "recorded_at": "2026-10-18T00:43:00.325823+00:00",
+   "region_declared_before_evaluation": true,
+   "region_digest": "625fc7e531462059d4351f4bd9c4acb4f8ed1193ae2a94d8a9c6e874da7150a9"
+  }
+ ],
+ "artifacts": {
+  "depends_on": "src/mql5bots/loop/registry.py (its MissingHypothesis rule, wired not rebuilt); tools/eval_runner.py's gate, read not rebuilt",
+  "module": "src/mql5bots/loop/repeat_detector.py",
+  "record": "out/wave_evolve/M2.json",
+  "tests": "tests/test_repeat_detector.py (52 tests)"
+ },
+ "canonical_gate_measured": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "note": "the gate result is the whole suite measured AFTER this unit landed, on the interpreter the Makefile pins. This unit added 52 tests and changed no existing one; 0 failed is the binding condition.",
+  "own_file": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_repeat_detector.py -ra -> 52 passed",
+  "result": "2632 passed, 11 skipped, 1 xfailed in 128.37s (0:02:08)"
+ },
+ "cause_class_taxonomy": {
+  "an_unknown_gate_condition_is_refused": "UnknownGateCheck: a condition silently skipped would be a failure the loop cannot name, which is exactly the repeat it would then be unable to catch.",
+  "derived_from_the_gates_own_failing_checks": [
+   {
+    "cause_class": "deflated_sharpe_insufficient",
+    "derived_from": "out/wave_loop/results/<id>.json :: gate_evidence.checks.deflated_sharpe_ge_0.97 is false",
+    "gate_condition": "deflated_sharpe_ge_0.97"
+   },
+   {
+    "cause_class": "pbo_above_threshold",
+    "derived_from": "out/wave_loop/results/<id>.json :: gate_evidence.checks.pbo_below_0.5 is false",
+    "gate_condition": "pbo_below_0.5"
+   },
+   {
+    "cause_class": "information_ratio_insufficient",
+    "derived_from": "out/wave_loop/results/<id>.json :: gate_evidence.checks.positive_information_ratio is false",
+    "gate_condition": "positive_information_ratio"
+   },
+   {
+    "cause_class": "cost_exceeds_edge",
+    "derived_from": "out/wave_loop/results/<id>.json :: gate_evidence.checks.positive_net_at_measured_cost is false",
+    "gate_condition": "positive_net_at_measured_cost"
+   },
+   {
+    "cause_class": "not_measured",
+    "derived_from": "out/wave_loop/results/<id>.json :: gate_evidence.not_measured is non-empty, or a check value is None (NOT MEASURED, never a failing 0)",
+    "gate_condition": "not_measured"
+   }
+  ],
+  "derived_from_the_records_own_measured_fields": [
+   {
+    "cause_class": "no_trade",
+    "derived_from": "out/wave_alpha/A2.json :: per_bot.<id>.trades_total == 0"
+   },
+   {
+    "cause_class": "sample_insufficient",
+    "derived_from": "out/wave_alpha/A2.json :: per_bot.<id>.missing_years is non-empty"
+   },
+   {
+    "cause_class": "turnover_excessive",
+    "derived_from": "out/wave_alpha/A2.json :: per_bot.<id>.required_turnover_reduction_pct[<cost>] is not None"
+   }
+  ],
+  "per_real_failure": [
+   {
+    "candidate_id": "Apex_ExecutionAC",
+    "gate_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold"
+    ],
+    "record": "Apex_ExecutionAC.json",
+    "record_field_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold",
+     "turnover_excessive"
+    ]
+   },
+   {
+    "candidate_id": "Apex_FadeExtreme",
+    "gate_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold"
+    ],
+    "record": "Apex_FadeExtreme.json",
+    "record_field_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold"
+    ]
+   },
+   {
+    "candidate_id": "Apex_GoldTrend",
+    "gate_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold"
+    ],
+    "record": "Apex_GoldTrend.json",
+    "record_field_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold",
+     "sample_insufficient",
+     "turnover_excessive"
+    ]
+   },
+   {
+    "candidate_id": "Apex_QuoteLadder",
+    "gate_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold"
+    ],
+    "record": "Apex_QuoteLadder.json",
+    "record_field_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "no_trade",
+     "not_measured",
+     "pbo_above_threshold"
+    ]
+   },
+   {
+    "candidate_id": "Apex_SessionBreak",
+    "gate_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold"
+    ],
+    "record": "Apex_SessionBreak.json",
+    "record_field_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold"
+    ]
+   },
+   {
+    "candidate_id": "Apex_VolExpansion",
+    "gate_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold"
+    ],
+    "record": "Apex_VolExpansion.json",
+    "record_field_derived_cause_classes": [
+     "cost_exceeds_edge",
+     "deflated_sharpe_insufficient",
+     "information_ratio_insufficient",
+     "not_measured",
+     "pbo_above_threshold",
+     "turnover_excessive"
+    ]
+   },
+   {
+    "candidate_id": "yield_curve_regime",
+    "gate_derived_cause_classes": [
+     "information_ratio_insufficient"
+    ],
+    "record": "yield_curve_regime.json",
+    "record_field_derived_cause_classes": [
+     "information_ratio_insufficient"
+    ]
+   }
+  ],
+  "vocabulary": [
+   "cost_exceeds_edge",
+   "deflated_sharpe_insufficient",
+   "information_ratio_insufficient",
+   "no_trade",
+   "not_measured",
+   "pbo_above_threshold",
+   "sample_insufficient",
+   "turnover_excessive"
+  ]
+ },
+ "deliverable": "the repeat detector and the derivation requirement: a candidate is REFUSED when its cause class and parameter region match a retired failure unless it carries a declared change, and a candidate that addresses a failure must cite it",
+ "demonstration_1_the_repeat_is_refused": {
+  "admitted": false,
+  "candidate": {
+   "addresses": [],
+   "candidate_id": "yield_curve_regime__v2_repeat",
+   "cause_class": "information_ratio_insufficient",
+   "declared_change": "",
+   "parameter_region": {
+    "centre": {
+     "threshold_sessions": 21.0
+    },
+    "declared_at": "2026-10-18T01:00:00+00:00",
+    "declared_before_evaluation": true,
+    "digest": "5701af8f2c66430d10592e10186cdbab761aeaab8308612869dbb0eeb4b00f75",
+    "half_width": {
+     "threshold_sessions": 5.0
+    },
+    "name": "yield_curve_threshold_sessions_21"
+   }
+  },
+  "kind": "repeat_refused",
+  "matched_failures": [
+   "yield_curve_regime"
+  ],
+  "nothing_was_deleted": {
+   "failures_after_the_refusal": 1,
+   "failures_before_the_refusal": 1,
+   "rule": "the detector refuses and records; it never deletes. A failure is an asset."
+  },
+  "outcome": "REFUSED",
+  "raised": "RepeatRefused",
+  "reason": "REFUSED: cause class 'information_ratio_insufficient' and parameter region 'yield_curve_threshold_sessions_21' match retired failure(s) yield_curve_regime, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+  "the_refusal_is_recorded": {
+   "admission_count": 0,
+   "decision_log_digest": "08ffdcf508b6e281f0a822a85d2e03460a59b30952478f43b27c5e549d99754b",
+   "decisions": 1,
+   "recorded_kind": "repeat_refused",
+   "recorded_matched_failures": [
+    "yield_curve_regime"
+   ],
+   "refusal_count": 1
+  },
+  "the_retired_failure_it_matched": {
+   "candidate_id": "yield_curve_regime",
+   "cause_classes": [
+    "information_ratio_insufficient"
+   ],
+   "diagnosis": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+   "parameter_region": {
+    "centre": {
+     "threshold_sessions": 20.0
+    },
+    "declared_at": "2026-10-17T20:00:00+00:00",
+    "declared_before_evaluation": true,
+    "digest": "06b3905588a906c7106f9cc5f36ef2950821127968f2ce52264cecec8680de25",
+    "half_width": {
+     "threshold_sessions": 5.0
+    },
+    "name": "yield_curve_threshold_sessions_20"
+   },
+   "record": "out/wave_alpha/A1.json",
+   "retired_at": "2026-10-17T20:57:03+00:00"
+  },
+  "what_was_attempted": "a repeat: the SAME cause class and a region a declared neighbourhood away from the retired failure, with NO declared change",
+  "why_this_is_a_NEAR_duplicate_and_not_an_exact_one": "the region centres differ (20 vs 21): the exact parameters are NOT identical, which is the point. The declared neighbourhoods overlap, so this is the SAME parameter region -- the near-duplicate is the threat, and it is the one caught."
+ },
+ "demonstration_2_the_declared_derivation_is_admitted": {
+  "admitted": true,
+  "candidate": {
+   "addresses": [
+    "yield_curve_regime"
+   ],
+   "candidate_id": "yield_curve_regime__v2_derived",
+   "cause_class": "information_ratio_insufficient",
+   "declared_change": "the yield-curve input is kept; the risk-on trigger is replaced by a separately measured series. The threshold neighbourhood is unchanged because the recorded failure was the information ratio, not the threshold.",
+   "parameter_region": {
+    "centre": {
+     "threshold_sessions": 21.0
+    },
+    "declared_at": "2026-10-18T01:00:00+00:00",
+    "declared_before_evaluation": true,
+    "digest": "5701af8f2c66430d10592e10186cdbab761aeaab8308612869dbb0eeb4b00f75",
+    "half_width": {
+     "threshold_sessions": 5.0
+    },
+    "name": "yield_curve_threshold_sessions_21"
+   }
+  },
+  "kind": "admission",
+  "matched_failures": [
+   "yield_curve_regime"
+  ],
+  "outcome": "ADMITTED",
+  "reason": "ADMITTED: cause class 'information_ratio_insufficient' in region 'yield_curve_threshold_sessions_21' carries a declared change anchored to yield_curve_regime.",
+  "the_admission_is_recorded_with_its_derivation": {
+   "admission_count": 1,
+   "decision_log_digest": "1cf653258aeb1eb4a739853aab6709eae0dcb9bc5efe384a91786ca0d3fdd658",
+   "recorded_addresses": [
+    "yield_curve_regime"
+   ],
+   "recorded_declared_change": "the yield-curve input is kept; the risk-on trigger is replaced by a separately measured series. The threshold neighbourhood is unchanged because the recorded failure was the information ratio, not the threshold.",
+   "refusal_count": 0
+  },
+  "what_was_attempted": "a declared derivation: the SAME cause class and the SAME parameter region, but citing the failure and stating what changed and why",
+  "why_this_is_the_derivation_requirement": "the failure GENERATES the next generation: the candidate had to cite the failure it came from and state what differs, so the failure is an input to the next candidate rather than an entry in a list that only accumulates."
+ },
+ "evidence_boundary": "MEASURED HERE: the refusal of a repeat (cause class + declared parameter region) and the admission of a declared derivation, both on the programme's REAL failure records (out/wave_loop/results/); the derived cause-class taxonomy per record; and every further refusal in the list above. NOT MEASURED HERE: no candidate is evaluated, no market data is fetched, no backtest is run, and no bot is executed. The gate is untouched and the 14 bots stay withheld.",
+ "further_refusals_all_hold": true,
+ "further_refusals_measured": [
+  {
+   "case": "a region declared AFTER the candidate's own evaluation",
+   "expected": "PostHocRegion",
+   "ok": true,
+   "outcome": "PostHocRegion"
+  },
+  {
+   "case": "the same candidate re-declaring the region with different bounds",
+   "expected": "RegionRedeclared",
+   "ok": true,
+   "outcome": "RegionRedeclared"
+  },
+  {
+   "case": "a candidate with no declared parameter region",
+   "expected": "MissingRegion",
+   "ok": true,
+   "outcome": "MissingRegion"
+  },
+  {
+   "case": "a cause class the gate's own checks do not support",
+   "expected": "UnknownCauseClass",
+   "ok": true,
+   "outcome": "UnknownCauseClass"
+  },
+  {
+   "case": "a gate carrying a condition the taxonomy does not know",
+   "expected": "UnknownGateCheck",
+   "ok": true,
+   "outcome": "UnknownGateCheck"
+  },
+  {
+   "case": "a failed gate with no failing check recorded",
+   "expected": "UnattributableFailure",
+   "ok": true,
+   "outcome": "UnattributableFailure"
+  },
+  {
+   "case": "a failure carrying a class outside the vocabulary",
+   "expected": "UnknownCauseClass",
+   "ok": true,
+   "outcome": "UnknownCauseClass"
+  },
+  {
+   "case": "citing a failure the ledger does not hold",
+   "expected": "UnknownFailureCited",
+   "ok": true,
+   "outcome": "UnknownFailureCited"
+  },
+  {
+   "case": "an exact duplicate of the retired parameters",
+   "expected": "RepeatRefused",
+   "ok": true,
+   "outcome": "RepeatRefused"
+  },
+  {
+   "case": "a DIFFERENT cause class in the SAME region is not a repeat",
+   "expected": "ADMITTED",
+   "ok": true,
+   "outcome": "ADMITTED"
+  },
+  {
+   "case": "the SAME cause class in a DISJOINT region is not a repeat",
+   "expected": "ADMITTED",
+   "ok": true,
+   "outcome": "ADMITTED"
+  }
+ ],
+ "generated_at": "2026-10-18T00:43:00.327058+00:00",
+ "iron_rules_upheld": {
+  "a_refused_repeat_is_recorded_as_a_refusal": true,
+  "no_claim_that_eliminating_failures_produces_alpha": true,
+  "no_performance_claim": true,
+  "no_promotion_on_a_raw_return_the_gate_is_unchanged": true,
+  "no_superlative": true,
+  "none_is_not_measured_never_zero": true,
+  "the_14_bots_stay_withheld": true,
+  "the_cause_class_comes_from_the_gates_own_failing_checks": true,
+  "the_detector_refuses_and_records_it_never_deletes": true,
+  "the_parameter_region_is_declared_in_advance_never_fitted": true
+ },
+ "refusal_records": [
+  {
+   "addresses": [],
+   "admitted": false,
+   "candidate_id": "repeat_attempt_1",
+   "cause_class": "information_ratio_insufficient",
+   "declared_change": "",
+   "evaluated_at": "2026-10-18T02:00:00+00:00",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "yield_curve_regime"
+   ],
+   "parameter_region": "yield_curve_threshold_sessions_21",
+   "reason": "REFUSED: cause class 'information_ratio_insufficient' and parameter region 'yield_curve_threshold_sessions_21' match retired failure(s) yield_curve_regime, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "recorded_at": "2026-10-18T00:43:00.325799+00:00",
+   "region_declared_before_evaluation": true,
+   "region_digest": "5701af8f2c66430d10592e10186cdbab761aeaab8308612869dbb0eeb4b00f75"
+  },
+  {
+   "addresses": [],
+   "admitted": false,
+   "candidate_id": "change_with_no_citation_2",
+   "cause_class": "information_ratio_insufficient",
+   "declared_change": "we changed some things",
+   "evaluated_at": "2026-10-18T02:00:00+00:00",
+   "kind": "missing_derivation",
+   "matched_failures": [
+    "yield_curve_regime"
+   ],
+   "parameter_region": "yield_curve_threshold_sessions_21",
+   "reason": "REFUSED: a declared change cites no failure. A change with no citation is a claim, not a derivation: the failure it came from must be named.",
+   "recorded_at": "2026-10-18T00:43:00.325811+00:00",
+   "region_declared_before_evaluation": true,
+   "region_digest": "5701af8f2c66430d10592e10186cdbab761aeaab8308612869dbb0eeb4b00f75"
+  }
+ ],
+ "reproduce": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_repeat_detector.py -ra",
+  "demonstrations_are_pinned_as_tests": [
+   "tests/test_repeat_detector.py::test_demonstration_one_the_repeat_is_refused_and_recorded",
+   "tests/test_repeat_detector.py::test_demonstration_two_the_declared_derivation_is_admitted"
+  ],
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest"
+ },
+ "siblings_at_write_time": {
+  "note": "unit M1 (the failure ledger) ran in parallel and had NOT written its file when this unit began, so this unit coded against the interface the brief describes: a failure entry carrying the candidate id, the cause class derived from the gate's failing checks, the parameters, the diagnosis and the record it came from. M1 has since landed and supplies exactly those fields, and this unit joins to it WITHOUT importing it.",
+  "out/wave_evolve/M1.json": "present at write time",
+  "out/wave_evolve/M3.json": "present at write time -- M3 read this detector as not landed and recorded refusals_recorded = 0 with an honest reason; this record supplies the refusals it was missing",
+  "src/mql5bots/loop/failure_ledger.py": "present at write time"
+ },
+ "the_definition": {
+  "a_repeat_is": "(cause class, parameter region) -- NOT the exact parameters. An exact duplicate is trivial to catch; a NEAR-duplicate is the real threat, so the region is a declared neighbourhood and not a point.",
+  "cause_class": "DERIVED, never declared: it comes from the gate's own failing checks and from the record's own measured fields. A class with no check and no field behind it is not created.",
+  "parameter_region": "a DECLARED neighbourhood over named parameter axes, so k=20 and k=21 are ONE region rather than two independent trials. Two regions are the same region when they share at least one axis and overlap on every shared axis.",
+  "the_region_is_declared_in_advance_and_that_is_structural": [
+   "the region is a frozen declaration carrying its own declared_at",
+   "a region declared AFTER the candidate's own evaluation is REFUSED (PostHocRegion) -- a region fitted after seeing the result is how a repeat gets smuggled through",
+   "a region bound to a candidate cannot be re-declared with different bounds (RegionRedeclared), so a match cannot be dodged by widening or narrowing afterwards"
+  ]
+ },
+ "the_derivation_requirements_teeth": {
+  "a_change_citing_a_failure_it_does_not_share_ground_with": {
+   "kind": "missing_derivation",
+   "outcome": "REFUSED",
+   "reason": "REFUSED: the declared change is not anchored to the failure(s) this candidate shares ground with (yield_curve_regime). Citing an unrelated failure while re-occupying the retired region is the repeat with paperwork."
+  },
+  "a_declared_change_that_cites_no_failure": {
+   "kind": "missing_derivation",
+   "outcome": "REFUSED",
+   "reason": "REFUSED: a declared change cites no failure. A change with no citation is a claim, not a derivation: the failure it came from must be named."
+  },
+  "citing_a_failure_without_stating_what_changed": {
+   "kind": "repeat_refused",
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'information_ratio_insufficient' and parameter region 'yield_curve_threshold_sessions_21' match retired failure(s) yield_curve_regime, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name."
+  }
+ },
+ "the_ledger_interface": {
+  "M1_failure_record": "failure_ledger.FailureRecord(candidate_id, cause_classes, parameters, diagnosis, record, region, ...) -- cause_classes is DERIVED from the gate's own failing checks and region is the DECLARED neighbourhood as a string",
+  "M2_entry": "repeat_detector.RetiredFailure(candidate_id, cause_classes, parameter_region, diagnosis, record, retired_at)",
+  "a_non_numeric_axis_is_not_silently_dropped": "a categorical axis such as 'direction=dial' must be named in categorical_axes or the conversion is REFUSED (InvalidRegion): a region the detector cannot check is a hole in the detector.",
+  "the_declared_region": "M1's declared region string for the yield-curve candidate is 'direction=dial;threshold_sessions=20-29;scale=0.0' with a declared region width of 10. region_from_declared_buckets turns the bucket '20-29' into its exact declared neighbourhood (centre 24.5, half-width 4.5) -- nothing is fitted, and a candidate at threshold_sessions=21 shares ground with it, which is the near-duplicate the detector must catch.",
+  "the_join": "failures_from_ledger(records, declared_at=..., categorical_axes=...) converts M1's records into RetiredFailure entries by reading those attributes and NOT importing M1's module. The join is duck-typed so a sibling's in-flight module cannot break this unit."
+ },
+ "the_ledger_join_measured": {
+  "a_candidate_at_threshold_sessions_21_shares_ground": true,
+  "a_non_numeric_axis_is_refused": "a categorical axis must be named in categorical_axes, otherwise the conversion raises InvalidRegion -- nothing is silently dropped",
+  "declared_neighbourhood": {
+   "centre": {
+    "scale": 0.0,
+    "threshold_sessions": 24.5
+   },
+   "declared_at": "2026-10-17T20:00:00+00:00",
+   "declared_before_evaluation": true,
+   "digest": "26ab16f665ef48e8e47625165d2ad58681616310cb4bfcca14724c92d4a3bfbf",
+   "half_width": {
+    "scale": 0.0,
+    "threshold_sessions": 4.5
+   },
+   "name": "declared:yield_curve_regime"
+  },
+  "declared_region_string": "direction=dial;threshold_sessions=20-29;scale=0.0",
+  "matched_failures": [
+   "yield_curve_regime"
+  ],
+  "nothing_was_fitted": "the bucket '20-29' and its declared width of 10 are the DECLARATION; the centre (24.5) and half-width (4.5) are that declaration read back, not a neighbourhood chosen after seeing a result",
+  "outcome": "repeat_refused",
+  "what_it_shows": "the detector can be joined to the sibling failure ledger WITHOUT importing it: a record's DECLARED region string becomes the same declared neighbourhood in numeric form, and a candidate a step away is then refused as a repeat"
+ },
+ "the_refusals_are_recorded": {
+  "admissions_recorded": 1,
+  "decision_log_digest": "55b8567cf34afe59f356857716c70f39fe2ed963f487c2f9468753cbfb4cde08",
+  "digest_note": "the digest covers each verdict's recorded_at, so it identifies THIS run's log rather than being a fixed constant; the append-only property itself is pinned by tests/test_repeat_detector.py::test_the_decision_log_only_grows_and_is_digestible",
+  "refusals_recorded": 2,
+  "rule": "a refusal is recorded as a refusal -- the refusal is EVIDENCE THE LOOP LEARNED, so it must not be silently dropped",
+  "the_log_only_grows": "decisions() is append-only; refusals() and admissions() partition it. There is no removal path and the digest changes when it grows."
+ },
+ "unit": "M2",
+ "verdict_one_line": "A repeat -- the SAME cause class and a parameter region a declared neighbourhood away from a retired failure, with no declared change -- is REFUSED and the refusal is recorded; the same cause class and the same region carrying a citation of the failure and a statement of what changed is ADMITTED. The near-duplicate is caught, not just the exact duplicate, and the refusal is kept as evidence the loop learned.",
+ "wave": "WAVE_EVOLVE",
+ "what_this_does_NOT_claim": "Eliminating failures does NOT produce alpha. It produces CONVERGENCE on what is left, which is a different thing and is all this claims: the search stops paying twice for the same information. No strategy, no backtest and no market data is touched here, no performance figure is computed, and nothing is promoted. A refusal removes ground from the search; it certifies nothing about the ground that remains."
+}

@@ -1,0 +1,232 @@
+{
+ "cross_module_findings": [
+  {
+   "detail": "tests/test_vol_scaled.py :: test_the_record_is_written_to_the_mandatory_path rewrote out/wave_sharpe/V1.json on every full-suite run. FIXED here (the write is redirected at tmp_path). Reported because it was outside this unit's declared ownership.",
+   "finding": "a second writer, in a file the brief did not name",
+   "label": "FETCHED"
+  },
+  {
+   "current_sha256": "ddabe60f1d94372fdc1d1a776b902468b2933b7c5bbac9d57fa1fb5d9fcab2f5",
+   "detail": "no record in the tree preserves V1.json verbatim: a search of out/ for a verbatim embedding finds only out/wave_shape/S2_SUPERSEDED.json (for S2) and out/wave_integrity/W3.json. There is no V1_SUPERSEDED.json and no archived copy. The bytes on disk when this unit started were already the output of an earlier suite run, so the delivered bytes are UNRECOVERABLE and this unit did NOT fabricate a restore. What is true and verifiable is stated instead: the write site is fixed, so whatever bytes stand there now are no longer rewritten by the suite.",
+   "finding": "V1.json's DELIVERED BYTES could not be established, so no restore was attempted",
+   "label": "FETCHED (the absence of a verbatim copy and the current hash); the delivered bytes themselves are UNVERIFIED and unrecoverable",
+   "recommended_action": "the unit that owns out/wave_sharpe/V1.json should re-deliver it through its own writer as a DECLARED re-delivery, or write a labelled note beside it. This unit did NOT rewrite it: a further silent write is the defect being fixed."
+  },
+  {
+   "consequence": "the record-to-record inheritance V1 declares is now dangling and cannot be repaired by this unit without writing V1.json, which would itself be an unmarked overwrite. It is reported for the owning unit.",
+   "detail": "out/wave_sharpe/V1.json :: sources.inherited.sha256_12 == 16b5b9781d7c. That is the hash out/wave_shape/S2.json held AFTER an earlier suite run rewrote it (measured: 16b5b9781d7cf510abf6b628366cf160d9b96e749ad26a8b7e3cd973afaaf707). S2.json's hash is now a5135f2261593942... , so V1's inherited reference names a hash that belongs to no delivered record -- it names the hash of a rewrite. One test's write corrupted TWO delivered records, the second by reference rather than by overwrite.",
+   "finding": "the S2 rewrite PROPAGATED into V1.json, leaving a dangling inherited reference",
+   "label": "FETCHED"
+  },
+  {
+   "detail": "src/mql5bots/shape/no_trade_band.py was modified at 17:02:11 and 17:04:19, during this unit's run, by the unit that owns it -- re-pointing the '*_as_recorded' slots at the reconstruction and adding '*_of_the_live_engine' keys. Two assertions in tests/test_no_trade_band.py that pinned the OLD meaning of those slots went red as a consequence and were re-pointed here (this unit owns that test file). No source file was edited by this unit.",
+   "finding": "a sibling unit was editing a source file while this unit worked",
+   "label": "FETCHED",
+   "note": "the final gate below was run AFTER that edit settled, at 17:11, so the count is of the tree as it then stood"
+  }
+ ],
+ "deliverable": "Make the suite structurally unable to write a DELIVERED RECORD: pin the immutability with a failing test first, re-point every offending write at a temp path, and restore out/wave_shape/S2.json to the bytes unit S2 delivered -- the bytes were established beyond doubt and the restore is hash-verified.",
+ "final_gate": {
+  "baseline_before_this_unit": "3033 passed, 11 skipped, 1 xfailed, 0 failed in 257.73s, taken on the tree as this unit found it",
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest   (run from /Users/ahmedhassan/knowledge/mql5-bots, in the background)",
+  "count_delta_explained": "+17 tests: +4 from this unit (2 guards and 2 record pins) and +13 from sibling units that added tests while this unit worked; the skips and the strict xfail are pre-existing and unrelated",
+  "failed": 0,
+  "log": "written outside the repository, to the scratch directory (gate_final.txt)",
+  "result": "3050 passed, 11 skipped, 1 xfailed in 259.63s (0:04:19)",
+  "target": "0 failed -- MET"
+ },
+ "full_suite_immutability_proof": {
+  "changed_by_the_suite_run": [],
+  "files_under_out_compared": 96,
+  "method": "sha256 of every *.json under out/ taken immediately BEFORE the final gate run and immediately after it, then diffed -- an independent check of the rule, stronger than any single test because it sees every record and every write mechanism",
+  "records_confirmed_unchanged_by_the_run": [
+   "out/wave_shape/S2.json -- sha256 a5135f2261593942eca90f8183fc2d2919a3e7683ef1d82e2fc5a6c4b38eb8c4, identical before and after",
+   "out/wave_sharpe/V1.json -- sha256 ddabe60f1d94372fdc1d1a776b902468b2933b7c5bbac9d57fa1fb5d9fcab2f5, identical before and after"
+  ],
+  "the_one_file_that_did_change": {
+   "changed_by": "unit F3, writing its OWN record while this unit's gate ran",
+   "label": "FETCHED",
+   "path": "out/wave_integrity/F3.json",
+   "why_that_is_not_the_defect": "the rule is that a TEST must never write a delivered record; the unit that OWNS a record is entitled to write it. This change is a sibling unit's own record, not a test write, and it is the reason the runtime snapshot's failure message NAMES the changed file: a sibling-caused change is legible rather than mysterious."
+  }
+ },
+ "generated_at": "2026-10-18T14:18:12+00:00",
+ "iron_rules_upheld": [
+  "a failing test was written FIRST and proved RED for the right reason: four assertion failures naming the offending sites and the changed record, no import errors",
+  "no test was deleted; the tests that touched S2.json still test real behaviour and their writes now go to a temp path",
+  "no unit writes a promise of a positive result, and this record contains none",
+  "None equals NOT MEASURED, never 0",
+  "the 14 bots stay withheld",
+  "no performance claim and no superlative",
+  "disk checked before writing: df -k /System/Volumes/Data reported 3051376 KB available before this record was written"
+ ],
+ "labels": {
+  "FETCHED": [
+   "the delivered bytes and their sha256, from out/wave_shape/S2_SUPERSEDED.json :: the_superseded_record_verbatim",
+   "every hash quoted, computed on the file it names at the time stated",
+   "the before/after record-hash diffs, from two full-suite runs",
+   "the gate counts, from the gate logs",
+   "the write sites and their verdicts, from the source of the test files"
+  ],
+  "INFERRED": [
+   "that the delivered record's reading is the one the defective turnover read produces -- the supersession states it and the reconstruction reproduces its total, but the delivered run itself was not re-executed by this unit"
+  ],
+  "UNVERIFIED": [
+   "out/wave_sharpe/V1.json's delivered bytes: unrecoverable, and stated as such rather than guessed. No figure in this record depends on them."
+  ]
+ },
+ "no_performance_claim": "This record makes no claim about any strategy's return, edge or merit, and no promise of a positive result anywhere. Nothing is promoted. The one reading this unit restored is a FAILED one.",
+ "not_done": [
+  "out/wave_sharpe/V1.json's delivered bytes are NOT restored and CANNOT be: no verbatim copy exists in the tree. A labelled note beside it is recommended for the owning unit and was not written by this unit, which does not own that record.",
+  "V1.json's dangling sources.inherited.sha256_12 is REPORTED and NOT repaired -- repairing it means writing V1.json, which is the defect class this unit exists to stop.",
+  "the runtime snapshot's coverage of modules that run AFTER test_cross_sectional.py is delegated to the write-site scan; it is stated in the test's own docstring rather than left implied.",
+  "whether a delivered record is rewritten by a mechanism OTHER than write_record(...) anywhere in the suite is NOT proven in general: the static half checks the write_record construct, the dynamic half checks the bytes. A write through a different helper in a module that runs after test_cross_sectional.py would be caught only by the next full-suite before/after hash diff."
+ ],
+ "not_measured_is_null_never_zero": "every unavailable value in this record is null with the reason stated beside it, never 0",
+ "offending_write_sites": {
+  "as_stated_in_the_brief": {
+   "tests/test_cross_sectional.py": "lines 345, 552 and 555",
+   "tests/test_no_trade_band.py": "lines 431 and 468 read the same path"
+  },
+  "correction_to_the_brief": "The brief's line numbers do not hold writes. The write in tests/test_cross_sectional.py is the xs.write_record(record) CALL in the test that begins at line 549 (line 556 before the guard's hashlib import shifted it, 557 at the time of the RED proof), not lines 345/552/555; the two sites in tests/test_no_trade_band.py are READS, exactly as the brief suspected. The brief MISSED a second writer in a file it did not name: tests/test_vol_scaled.py rewrote out/wave_sharpe/V1.json on every run. Both writers are fixed.",
+  "how_they_were_found": "A sha256 snapshot of every *.json under out/ taken before and after a full suite run, diffed. That is a MEASUREMENT, not a reading of the source: it found the second site the source-scan narrative had missed. The write-site scan added by this unit then named both call sites explicitly in its failure message.",
+  "what_was_MEASURED": [
+   {
+    "call": "xs.write_record(record)",
+    "line_before_the_fix": 557,
+    "site": "tests/test_cross_sectional.py :: test_the_record_is_written_to_the_mandatory_path",
+    "target": "out/wave_shape/S2.json",
+    "verdict": "WRITES",
+    "why": "xs.write_record's signature is write_record(record=None, *, path=None) and it resolves an absent path to xs.RECORD_PATH == out/wave_shape/S2.json, so the call rewrote the delivered record on every run"
+   },
+   {
+    "call": "vs.write_record(record)",
+    "line_before_the_fix": 430,
+    "site": "tests/test_vol_scaled.py :: test_the_record_is_written_to_the_mandatory_path",
+    "target": "out/wave_sharpe/V1.json",
+    "verdict": "WRITES",
+    "why": "the SAME defect in a second file, and NOT named in the brief. Found by measurement: the before/after hash comparison of the suite run showed exactly two delivered records changing, S2.json and V1.json"
+   },
+   {
+    "call": "open(os.path.join(ROOT, \"out\", \"wave_shape\", \"S2.json\"), encoding=\"utf-8\")",
+    "site": "tests/test_no_trade_band.py line 431",
+    "target": "out/wave_shape/S2.json",
+    "verdict": "READS",
+    "why": "no write mode; the call is a read of the delivered record, which the rule PERMITS and which was left in place"
+   },
+   {
+    "call": "open(os.path.join(ROOT, \"out\", \"wave_shape\", \"S2.json\"), encoding=\"utf-8\")",
+    "site": "tests/test_no_trade_band.py line 468",
+    "target": "out/wave_shape/S2.json",
+    "verdict": "READS",
+    "why": "no write mode; a read of the delivered record, left in place"
+   },
+   {
+    "call": "record=\"out/wave_shape/S2.json\"",
+    "site": "tests/test_cross_sectional.py line 345",
+    "verdict": "NEITHER",
+    "why": "a path STRING on a RetiredFailure dataclass -- a citation of the record, not a write and not a read"
+   },
+   {
+    "call": "assert resolved.endswith(...) / assert resolved == os.path.join(ROOT, ...)",
+    "site": "tests/test_cross_sectional.py lines 552 and 555",
+    "verdict": "NEITHER",
+    "why": "assertions about the PATH RESOLUTION, not a write; they were kept, and the resolution they pin is still true"
+   }
+  ]
+ },
+ "tests_re_pointed_not_deleted": {
+  "changes": [
+   {
+    "file": "tests/test_cross_sectional.py",
+    "what": "the record write in test_the_record_is_written_to_the_mandatory_path now takes tmp_path and passes path=target; the path RESOLUTION assertions were kept unchanged, and two assertions were added (the written path equals the temp target, and it is NOT the delivered path)"
+   },
+   {
+    "file": "tests/test_vol_scaled.py",
+    "what": "the same change for the V1 write: tmp_path and path=target, resolution assertions kept. OUTSIDE THIS UNIT'S DECLARED OWNERSHIP -- edited because the mandated immutability test is suite-wide and cannot be green while a delivered record is destroyed on every run. No other unit had touched this file (mtime 08:08 before the edit)"
+   },
+   {
+    "file": "tests/test_no_trade_band.py",
+    "what": "test_the_recorded_turnover_is_reproduced_from_s2s_own_schedule_and_targets re-pointed at the DELIVERED record for the delivered reading and at the LABELLED supersession for the corrected one (coverage widened: the record's own cost drag, gross, net, Sharpe and ratio are now pinned too); test_the_defect_is_demonstrated_on_a_panel_whose_ranking_never_changes re-pointed at the CONVENTION per reading; test_the_traded_notional_is_below_the_recorded_turnover's engine assertion re-pointed at cost_drag_of_the_live_engine; two stale docstrings corrected"
+   },
+   {
+    "file": "tests/test_no_trade_band.py :: added",
+    "what": "the delivered-bytes pin and the supersession-content test (half 3 above)"
+   },
+   {
+    "file": "tests/test_cross_sectional.py :: added",
+    "what": "the write-site scan and the runtime snapshot (halves 1 and 2 above)"
+   }
+  ],
+  "no_test_was_deleted_and_no_assertion_was_relaxed": true,
+  "why_the_old_assertions_were_stale_not_wrong": "They pinned the record to the CORRECTED reading, which was only true because the test's own rewrite supplied it during each run: the offending write was LOAD-BEARING for the assertions that appeared to confirm the correction. With the write redirected and the delivered bytes restored, two assertions failed -- class (a), a test asserting a value the fix changed -- and they were re-pointed at the construct, never at a replacement frozen number."
+ },
+ "the_defect_confirmed": {
+  "evidence": [
+   "the delivered bytes, reproduced from out/wave_shape/S2_SUPERSEDED.json :: the_superseded_record_verbatim, hash a5135f2261593942eca90f8183fc2d2919a3e7683ef1d82e2fc5a6c4b38eb8c4",
+   "the bytes found on disk at the start of this unit, hash b2860438572eaab07705f81a16d70ddbefec6a93402f44b3c2027cf6e026fa38 (gate_passed true, candidate.turnover_total 178.8, deflated_sharpe_bar 0.15501132292528974)",
+   "a full suite run observed at 16:50 changed out/wave_shape/S2.json (085f25b5... -> 16b5b978...) and out/wave_sharpe/V1.json (af6b3086... -> ddabe60f...), measured by a sha256 snapshot of all 95 *.json files under out/ taken before and after the run"
+  ],
+  "label": "FETCHED",
+  "what_it_is": "A test in the suite REWROTE a delivered record. out/wave_shape/S2.json was delivered with sha256 a5135f2261593942..., and every full-suite run replaced its bytes with a fresh run of the CORRECTED engine -- a PASSING reading -- carrying no note that it is the corrected engine's output and no supersession label. The delivered record's own reading is a FAILED one (gate_passed false, retired on deflated_sharpe_ge_0.97), so the rewrite destroyed the evidence a reader would check AND replaced a failure with a pass."
+ },
+ "the_immutability_rule_made_structural": {
+  "half_1_write_site_scan": {
+   "red_proof": "it failed with 'AssertionError: ... tests/test_cross_sectional.py:557 xs.write_record(record); tests/test_vol_scaled.py:430 vs.write_record(record)' -- an assertion failure naming BOTH sites, not an import error",
+   "self_check": "it asserts the scan SAW the suite's write calls, so a scan that silently matches nothing cannot pass",
+   "test": "tests/test_cross_sectional.py :: test_no_test_in_the_suite_writes_a_delivered_record",
+   "what_it_checks": "Every <module>.write_record(...) call in tests/ must pass an explicit path=. A call with no path= resolves to that module's own RECORD_PATH, which is a delivered record under out/. The scan covers the WHOLE suite, including files that run after this one."
+  },
+  "half_2_runtime_snapshot": {
+   "coverage_stated_rather_than_implied": "it catches every module that has ALREADY run; a module that runs after it is covered by the write-site scan, which is suite-wide",
+   "red_proof": "it failed with 'this suite run CHANGED the bytes of 1 delivered record(s): out/wave_shape/S2.json' -- an assertion failure, not an import error",
+   "test": "tests/test_cross_sectional.py :: test_the_suite_run_has_not_changed_the_bytes_of_any_delivered_record",
+   "what_it_checks": "sha256 of every *.json under out/ is taken at COLLECTION time (pytest imports every test module before running the first test body) and re-checked at the end of the module, so a record whose bytes differ was written by something in this suite run."
+  },
+  "half_3_delivered_bytes_pin": {
+   "red_proof": "it failed with 'out/wave_shape/S2.json no longer holds its delivered bytes: sha256 b2860438572e... != delivered a5135f226159...'",
+   "tests": [
+    "tests/test_no_trade_band.py :: test_the_delivered_record_holds_its_delivered_bytes",
+    "tests/test_no_trade_band.py :: test_the_supersession_beside_the_record_carries_the_corrected_reading"
+   ],
+   "what_it_checks": "the sha256 of out/wave_shape/S2.json is pinned to the delivered hash, and the labelled supersession beside it is asserted to carry the corrected reading. test_no_trade_band.py runs AFTER test_cross_sectional.py in the suite, so this pin catches the S2 rewrite at runtime within the same run.",
+   "what_the_pin_is_and_is_not": "it is the record's IDENTITY, not a frozen value a correction invalidates: it moves only when a unit DELIVERS new bytes for the record, never when a test rewrites them"
+  },
+  "rule": "A test may READ a delivered record. It must NEVER write one. A delivered record is corrected by a LABELLED supersession beside it, never by a rewrite.",
+  "why_two_halves": "Each half sees something the other cannot. A write-SITE scan is order-independent and covers modules that run after the file it lives in; a runtime snapshot catches a write made through ANY mechanism by any module that has already run. Neither alone pins the rule."
+ },
+ "the_restore": {
+  "bytes_as_found_before_the_restore": {
+   "candidate_turnover_total": 178.8,
+   "gate_passed": true,
+   "note": "the scratch copy is outside the repository and is prunable; the figures it carried survive in out/wave_shape/S2_SUPERSEDED.json",
+   "sha256": "b2860438572eaab07705f81a16d70ddbefec6a93402f44b3c2027cf6e026fa38",
+   "what_it_was": "the CORRECTED engine's output, written by the suite's own test -- an unmarked overwrite. Its readings are recorded in the supersession's both_readings.corrected block, so nothing was lost by replacing it; a scratch copy was taken before the restore at $BH scratch f2/S2_as_found_before_restore.json (22103 bytes) purely as a record of what was replaced"
+  },
+  "delivered_sha256": "a5135f2261593942eca90f8183fc2d2919a3e7683ef1d82e2fc5a6c4b38eb8c4",
+  "method": "the verbatim embedding re-serialised with the WRITER'S OWN convention -- json.dump(payload, handle, indent=1, sort_keys=True, default=str) plus a trailing newline, which is what mql5bots.shape.cross_sectional.write_record does",
+  "outcome": "RESTORED -- the delivered bytes WERE established beyond doubt, so no label-only correction was needed and none was written in place of the restore",
+  "source_of_the_bytes": "out/wave_shape/S2_SUPERSEDED.json :: the_superseded_record_verbatim -- the labelled supersession unit W2 wrote, which states in its own words that it does not modify out/wave_shape/S2.json and that the record is preserved VERBATIM in it",
+  "what_the_restored_record_says": {
+   "candidate_annualized_sharpe": 0.0814780942001064,
+   "candidate_turnover_total": 456.0,
+   "failing_condition": "deflated_sharpe_ge_0.97",
+   "gate_passed": false,
+   "label": "FETCHED from the restored record",
+   "the_corrected_reading_lives_beside_it": "out/wave_shape/S2_SUPERSEDED.json :: both_readings -- status SUPERSEDED, superseded_by_unit W2, with the mechanism that made the old reading wrong, the delivered reading and the corrected reading side by side. Restoring the delivered bytes does NOT revert the ENGINE fix, which is in src/mql5bots/shape/cross_sectional.py :: _book_from_matrix and is unchanged by this unit; it restores the RECORD to what was delivered and leaves the correction labelled beside it",
+   "verdict_status": "retired"
+  },
+  "why_this_is_verified_rather_than_guessed": [
+   "the reconstruction hashes to a5135f2261593942eca90f8183fc2d2919a3e7683ef1d82e2fc5a6c4b38eb8c4, which matches the supersession's independently recorded prefix a5135f226159 (48 bits) AND the delivered hash the brief states",
+   "the script ASSERTED the prefix match before writing and would have refused to write on a mismatch",
+   "the record's content after the restore is the FAILED reading (gate_passed false, candidate.turnover_total 456.0, annualized_sharpe 0.0814780942001064), which is what the supersession says the delivered record carried"
+  ]
+ },
+ "unit": "F2",
+ "wave": "WAVE_INTEGRITY",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "why": "the 14 bots stay withheld. Restoring a delivered record and making it immutable changes what a reader can check; it changes no measurement and supports no claim about a bot."
+ }
+}

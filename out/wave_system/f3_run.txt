@@ -1,0 +1,157 @@
+====================================================================================================
+F3 — Apex_SessionBreak: WHY THE WINDOWS DISAGREE (WAVE_SYSTEM)
+====================================================================================================
+DEVIATION: spec = M15 (UNAVAILABLE here). Every number below is EURUSD H1.
+
+----------------------------------------------------------------------------------------------------
+1. THE TWO BOOKS — same window, same config, one rule apart
+----------------------------------------------------------------------------------------------------
+  pre-K4 (G4-fixed)      trades 1401 | stop 818 | clock 583 | realised -720.54 | missing []
+  K4 (mirrored target)   trades 1401 | stop 667 | clock 734 | realised -364.70 | missing []
+
+  year | pre-K4   | K4       | delta
+  2019 |  -134.20 |  -143.29 | -9.09
+  2020 |  +126.07 |  +371.13 | +245.06
+  2021 |  -208.04 |    +3.09 | +211.13
+  2022 |  -391.09 |  -292.33 | +98.76
+  2023 |  +259.12 |   -53.84 | -312.96
+  2024 |  -372.40 |  -249.46 | +122.94
+  DEV  |  -607.26 |   -61.40 | +545.86
+  TEST |  -113.28 |  -303.30 | -190.02
+  ALL  |  -720.54 |  -364.70 | +355.84
+
+  WHAT THE REPORTS SAY THE BOOK WAS RUN ON (inferred from the report's own counts):
+   bars 37221 | ticks 8783606 | 236.0 ticks per H1 bar = 3.93 ticks per M1 bar -> a BAR-BASED pass, not 'every tick based on real ticks'
+   (the report does not name the model; this is inferred and labelled as such — no number in this unit changes)
+
+----------------------------------------------------------------------------------------------------
+2. PAIRING THE BOOKS — is it the same set of entries? (measured, not assumed)
+----------------------------------------------------------------------------------------------------
+  pre 1401 trades, post 1401 trades, paired 1401 (100.0% of post, 100.0% of pre)
+  unmatched: pre 0, post 0
+
+----------------------------------------------------------------------------------------------------
+3. THE TRANSITION MATRIX — which exits the rule converted, and what each class paid
+----------------------------------------------------------------------------------------------------
+  [DEV] paired 923 | delta +545.86
+     clock->target    n=332  pre  +5678.02 -> post  +4075.48  delta -1602.54  (mean +22.78 -> +16.36 pips; winners 295 -> 332)
+     stop->stop       n=427  pre  -5225.40 -> post  -5242.13  delta   -16.73  (mean -16.26 -> -16.26 pips; winners 0 -> 0)
+     clock->clock     n=68   pre    +30.23 -> post    +30.10  delta    -0.13  (mean +0.55 -> +0.55 pips; winners 33 -> 33)
+     stop->target     n=96   pre  -1090.11 -> post  +1075.15  delta +2165.26  (mean -15.12 -> +14.85 pips; winners 0 -> 96)
+  [TEST] paired 478 | delta -190.02
+     clock->target    n=163  pre  +3224.64 -> post  +1852.40  delta -1372.24  (mean +24.73 -> +14.21 pips; winners 148 -> 163)
+     clock->clock     n=20   pre    -52.48 -> post    -52.48  delta    +0.00  (mean -3.28 -> -3.28 pips; winners 9 -> 9)
+     stop->stop       n=240  pre  -2690.08 -> post  -2688.66  delta    +1.42  (mean -14.01 -> -14.01 pips; winners 0 -> 0)
+     stop->target     n=55   pre   -595.36 -> post   +585.44  delta +1180.80  (mean -13.53 -> +13.30 pips; winners 0 -> 55)
+  [ALL] paired 1401 | delta +355.84
+     clock->target    n=495  pre  +8902.66 -> post  +5927.88  delta -2974.78  (mean +23.42 -> +15.65 pips; winners 443 -> 495)
+     stop->stop       n=667  pre  -7915.48 -> post  -7930.79  delta   -15.31  (mean -15.45 -> -15.45 pips; winners 0 -> 0)
+     clock->clock     n=88   pre    -22.25 -> post    -22.38  delta    -0.13  (mean -0.32 -> -0.32 pips; winners 42 -> 42)
+     stop->target     n=151  pre  -1685.47 -> post  +1660.59  delta +3346.06  (mean -14.54 -> +14.29 pips; winners 0 -> 151)
+
+----------------------------------------------------------------------------------------------------
+4. THE TWO JOBS OF THE RULE — RESCUE the stops vs CAP the runners
+----------------------------------------------------------------------------------------------------
+  [DEV] rescued stop->target: n=96 delta 2165.26 | capped clock->target: n=332 delta -1602.54
+       rescue  mean -15.12 -> +14.85 pips (0 -> 96 winners)
+       cap     mean +22.78 -> +16.36 pips (295 -> 332 winners)
+  [TEST] rescued stop->target: n=55 delta 1180.8 | capped clock->target: n=163 delta -1372.24
+       rescue  mean -13.53 -> +13.30 pips (0 -> 55 winners)
+       cap     mean +24.73 -> +14.21 pips (148 -> 163 winners)
+  [ALL] rescued stop->target: n=151 delta 3346.06 | capped clock->target: n=495 delta -2974.78
+       rescue  mean -14.54 -> +14.29 pips (0 -> 151 winners)
+       cap     mean +23.42 -> +15.65 pips (443 -> 495 winners)
+
+  PER YEAR — the window's sign is the sum of its years, so the years are named:
+   year  win   pairs | rescued (gain/tr)  | capped (cost/tr)   | rescue/cap | delta
+   2019  DEV     229 |   24 ( +15.94)   |   78 (  -4.90)    |      0.308 |     -9.09
+   2020  DEV     227 |   25 ( +25.21)   |   97 (  -3.90)    |      0.258 |   +245.06
+   2021  DEV     246 |   23 ( +17.33)   |   86 (  -2.18)    |      0.267 |   +211.13
+   2022  DEV     221 |   24 ( +31.40)   |   71 (  -9.22)    |      0.338 |    +98.76
+   2023  TEST    237 |   29 ( +24.09)   |   86 ( -11.76)    |      0.337 |   -312.96
+   2024  TEST    241 |   26 ( +18.55)   |   77 (  -4.68)    |      0.338 |   +122.94
+  and the ratio that prices the cap: what the clock paid / the target distance
+   2019  target 10.894 pips | capped clock payoff 17.977 pips | clock/target 1.65
+   2020  target 17.857 pips | capped clock payoff 23.337 pips | clock/target 1.307
+   2021  target 13.928 pips | capped clock payoff 17.519 pips | clock/target 1.258
+   2022  target 21.578 pips | capped clock payoff 33.680 pips | clock/target 1.561
+   2023  target 15.691 pips | capped clock payoff 30.653 pips | clock/target 1.954
+   2024  target 12.066 pips | capped clock payoff 18.112 pips | clock/target 1.501
+  SAMPLE SIZE: 4 of 6 annual deltas positive; two-sided sign test p = 0.6875 (descriptive only)
+
+----------------------------------------------------------------------------------------------------
+5. THE PATH — how far the capped winners were still running (real H1 bars)
+----------------------------------------------------------------------------------------------------
+  bars loaded: 43524 H1 bars
+  [DEV ] pairs 923 | converted to target 428 (rescued 96, capped 332) | target distance 16.023 pips
+         capped: pre clock 22.783 pips, MFE 40.515 pips -> target 16.023 pips | upside forgone mean 24.153 pips, total 8018.8 pips
+         rescued: MAE before the target -27.579 pips (they were going the WRONG way)
+  [TEST] pairs 478 | converted to target 218 (rescued 55, capped 163) | target distance 13.978 pips
+         capped: pre clock 24.729 pips, MFE 40.79 pips -> target 13.978 pips | upside forgone mean 26.584 pips, total 4333.2 pips
+         rescued: MAE before the target -24.044 pips (they were going the WRONG way)
+  [ALL ] pairs 1401 | converted to target 646 (rescued 151, capped 495) | target distance 15.333 pips
+         capped: pre clock 23.423 pips, MFE 40.606 pips -> target 15.333 pips | upside forgone mean 24.954 pips, total 12352.0 pips
+         rescued: MAE before the target -26.291 pips (they were going the WRONG way)
+
+  WHY — the TARGET is priced in volatility (1.5 x ATR), the CLOCK payoff is a 5-bar
+        market move. The volatility measure is the EA's own geometry off the fills.
+   vol tercile | stop dist range | n    | rescued (rate)  | capped | cap cost/tr | delta
+   low_vol     |  5.60 -  12.30 |  467 |   59 (0.198)  |   156  |     -6.581 |   -105.88
+   mid_vol     | 12.30 -  16.70 |  467 |   52 (0.191)  |   167  |     -5.554 |   +196.20
+   high_vol    | 16.70 -  67.20 |  467 |   40 (0.161)  |   172  |     -5.934 |   +265.52
+   over the 495 CAPPED trades: corr(vol, target distance) 0.9958 | corr(vol, clock payoff) 0.285 (spearman 0.246) | corr(vol, cap delta) -0.0067 (spearman 0.0105)
+   over the 151 RESCUED trades: corr(vol, rescue delta) 0.9765 (spearman 0.9714)
+   [DEV ] mean stop distance 16.626 pips (= 1.5 x the EA's ATR) over 923 trades | delta +545.86
+   [TEST] mean stop distance 14.312 pips (= 1.5 x the EA's ATR) over 478 trades | delta -190.02
+   [ALL ] mean stop distance 15.837 pips (= 1.5 x the EA's ATR) over 1401 trades | delta +355.84
+
+  THE CONTROL — the same comparison at MATCHED volatility (terciles of 1.5 x ATR):
+   tercile  | window | n   | delta/tr | cap cost/tr | cap rate | rescue rate
+   low_vol  | dev    | 282 |  -0.0299 |      -4.821 |    0.923 |       0.180
+   low_vol  | test   | 185 |  -0.5267 |      -9.397 |    0.923 |       0.225
+   mid_vol  | dev    | 288 |  +0.8622 |      -4.366 |    0.833 |       0.210
+   mid_vol  | test   | 179 |  -0.2888 |      -7.439 |    0.913 |       0.164
+   high_vol | dev    | 353 |  +0.8669 |      -5.200 |    0.771 |       0.164
+   high_vol | test   | 114 |  -0.3586 |      -8.494 |    0.816 |       0.154
+   => TEST loses inside every tercile: True | the cap costs more on TEST inside every tercile: True
+
+  CROSS-MODULE FINDING — the H1 series the ports resample vs the terminal's own H1 chart:
+   compared 37320 bars | disagreeing > 5 pips: 1222 | at hours {0: 1222} | worst 248.1 pips (2020-03-19T00:00:00+00:00)
+   worst disagreement inside the trading window 08-21: 0.000 pips
+   ATR: the port's 14-bar window 14.532 pips | trimmed 10.432 | the EA's own 10.464 (from the fills) | ratios 1.3888 / 0.9969
+
+----------------------------------------------------------------------------------------------------
+6. K4's TWO DEFECTS, RE-CHECKED PER WINDOW (the clock's off-by-one; the hour-16 entries)
+----------------------------------------------------------------------------------------------------
+  shipped_clock5_signal_gate   target ON  all   +160.42 dev    +23.15 test   +137.26 | target OFF all    -22.04 dev   -445.74 test   +423.68
+  clock6_declared              target ON  all   +191.83 dev    +20.10 test   +171.73 | target OFF all    -79.20 dev   -502.58 test   +423.38
+  entry_bar_session_gate       target ON  all    +49.92 dev   -187.54 test   +237.45 | target OFF all   -392.96 dev   -788.02 test   +395.05
+  both_corrected               target ON  all   +161.07 dev   -110.98 test   +272.05 | target OFF all   -510.44 dev   -862.16 test   +351.71
+  clock6_declared              delta vs shipped: all +31.41 | dev -3.05 | test 34.47
+  entry_bar_session_gate       delta vs shipped: all -110.50 | dev -210.69 | test 100.19
+  both_corrected               delta vs shipped: all +0.65 | dev -134.13 | test 134.79
+  PORT VALIDATION vs K4's own port: shipped target-off -22.04 (K4 -22.04, gap 0.00) | target-on +160.42 (K4 +160.42, gap 0.00) -> reproduced True
+  NOTE: the port omits the spread and the risk governor, so its levels are STRUCTURE.
+
+  THE HOUR-16 ENTRIES IN THE REALISED BOOK (tester fills, not the port):
+   hour | n   | in session | pre net   | post net  | delta    | dev      | test
+   12   | 551 | True       |   +148.14 |   -352.06 |  -500.20 |  -116.42 |  -383.78
+   13   | 278 | True       |    -93.99 |    +59.47 |  +153.46 |  +102.18 |   +51.28
+   14   | 194 | True       |   -463.83 |   -107.36 |  +356.47 |  +210.39 |  +146.08
+   15   | 180 | True       |   -413.88 |   -114.33 |  +299.55 |  +314.67 |   -15.12
+   16   | 198 | False      |   +103.02 |   +149.58 |   +46.56 |   +35.04 |   +11.52
+  outside the declared session [8,16): 198 entries, pre-K4 net +103.02, delta +46.56
+
+----------------------------------------------------------------------------------------------------
+7. THE WINDOW GATES — the fix does not make the bot launchable on either window
+----------------------------------------------------------------------------------------------------
+  pre_k4  DEV  realised  -607.26 | 1 of 3 years positive | gate False
+  pre_k4  TEST realised  -113.28 | 1 of 2 years positive | gate False
+  k4      DEV  realised   -61.40 | 2 of 3 years positive | gate False
+  k4      TEST realised  -303.30 | 0 of 2 years positive | gate False
+  UNMODIFIED baseline: all -221.12 dev -142.72 test -78.40
+RC=0
+wrote /Users/ahmedhassan/knowledge/mql5-bots/out/wave_system/F3.json
+RC2=0
+SUITE_EXIT=0
+============ 2181 passed, 6 skipped, 1 xfailed in 108.68s (0:01:48) ============

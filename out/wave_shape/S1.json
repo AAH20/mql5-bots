@@ -1,0 +1,795 @@
+{
+ "both_benchmarks_reported": true,
+ "candidate_id": "fx_carry_rate_differential",
+ "cause_classes": [
+  "cost_exceeds_edge",
+  "deflated_sharpe_insufficient",
+  "information_ratio_insufficient",
+  "not_measured",
+  "pbo_above_threshold"
+ ],
+ "declared_at": "2026-10-18T00:00:00+00:00",
+ "declared_benchmark": {
+  "both_reported": [
+   "buy_and_hold",
+   "cash"
+  ],
+  "declared_before_the_run": true,
+  "exposure": "directional",
+  "primary": "buy_and_hold",
+  "primary_rationale": "the position takes BOTH long and short EUR exposure, so the strategy is directional and is measured against holding the identical instrument on the identical window and axis \u2014 not against cash, which would flatter a book that is short half the time",
+  "secondary": "cash",
+  "secondary_rationale": "cash is reported on every candidate as the second benchmark, whichever is primary, so a candidate that only looks good against the friendlier one is reported that way"
+ },
+ "detector": {
+  "addresses": [
+   "yield_curve_regime"
+  ],
+  "admitted": true,
+  "candidate_id": "fx_carry_rate_differential",
+  "cause_class": "information_ratio_insufficient",
+  "declared_change": "the recorded cause is the information ratio: the strategy does not beat holding the instrument on the identical window. What differs is WHAT IS HELD AND WHY IT IS HELD. Every falsified candidate decided from the PRICE of the instrument it then held. This one decides from the EUR-USD RATE DIFFERENTIAL and never reads the traded price for the decision, so the return source is the differential accrued while the position is held rather than the price path. The change follows from the cause because a signal that does not read the price cannot be the same bet as the price: the differential is a documented, durable source that the seven falsified price patterns did not touch.",
+  "evaluated_at": "2026-10-18T04:25:04.214990+00:00",
+  "kind": "admission",
+  "matched_failures": [],
+  "parameter_region": "carry_band_bps_0_50_lag_months_4",
+  "reason": "ADMITTED: cause class 'information_ratio_insufficient' in region 'carry_band_bps_0_50_lag_months_4' carries a declared change anchored to yield_curve_regime.",
+  "recorded_at": "2026-10-18T04:25:04.215020+00:00",
+  "region_declared_before_evaluation": true,
+  "region_digest": "395b4ae01e75ce8545e87256361ac5748232dfc009cf71d30947e93180bc6de9"
+ },
+ "evaluated_at": "2026-10-18T04:25:04.214990+00:00",
+ "evidence_boundary": "IMPLEMENTED: the rate-differential signal, its declared benchmark, its declared parameter region, its declared trial family, the measurement under the unchanged gate, and the look-ahead disposition. NOT IMPLEMENTED HERE: any promotion. The candidate failed the gate on the held-out window and is retired with its reason and its region.",
+ "family": "carry",
+ "gate_evidence": {
+  "benchmarks": {
+   "buy_and_hold": {
+    "measured": true,
+    "total_return": -0.049463333387541164
+   },
+   "buy_and_hold_series_length": 3594,
+   "cash": {
+    "measured": true,
+    "total_return": 0.0
+   },
+   "identical_window_and_axis": true,
+   "primary": "buy_and_hold",
+   "secondary": "cash"
+  },
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": false,
+   "positive_information_ratio": false,
+   "positive_net_at_measured_cost": false
+  },
+  "definition": "positive net at the MEASURED 22.185 bps cost; positive information ratio against buy-and-hold on the IDENTICAL window and axis; deflated Sharpe Phi(z) >= 0.97 at the registry's n_trials; PBO < 0.5",
+  "dev_window": [
+   "1999-01-04",
+   "2012-12-31"
+  ],
+  "family_readings": [
+   {
+    "annualized_sharpe": -0.5394239075428682,
+    "band_bps": 0.0,
+    "cost_total": 0.35274150000000115,
+    "direction": "carry",
+    "gross_carry_total": 0.1515847182472979,
+    "gross_spot_total": -0.33279125214496896,
+    "name": "carry_band_bps_0",
+    "net_total_return": -0.4352835700391008,
+    "switches": 156
+   },
+   {
+    "annualized_sharpe": -0.17372434877331172,
+    "band_bps": 0.0,
+    "cost_total": 0.35274150000000115,
+    "direction": "flipped",
+    "gross_carry_total": -0.1515847182472979,
+    "gross_spot_total": 0.33279125214496896,
+    "name": "flipped_band_bps_0",
+    "net_total_return": -0.18840359170404175,
+    "switches": 156
+   },
+   {
+    "annualized_sharpe": -0.4934301903614544,
+    "band_bps": 5.0,
+    "cost_total": 0.38823750000000135,
+    "direction": "carry",
+    "gross_carry_total": 0.15149740459017877,
+    "gross_spot_total": -0.2308785781275795,
+    "name": "carry_band_bps_5",
+    "net_total_return": -0.3946628515113746,
+    "switches": 175
+   },
+   {
+    "annualized_sharpe": -0.3246128472974399,
+    "band_bps": 5.0,
+    "cost_total": 0.38823750000000135,
+    "direction": "flipped",
+    "gross_carry_total": -0.15149740459017877,
+    "gross_spot_total": 0.2308785781275795,
+    "name": "flipped_band_bps_5",
+    "net_total_return": -0.29066402134947833,
+    "switches": 175
+   },
+   {
+    "annualized_sharpe": -0.457107619234092,
+    "band_bps": 10.0,
+    "cost_total": 0.3416490000000011,
+    "direction": "carry",
+    "gross_carry_total": 0.15115168169236354,
+    "gross_spot_total": -0.22121392299731568,
+    "name": "carry_band_bps_10",
+    "net_total_return": -0.35772318552709126,
+    "switches": 154
+   },
+   {
+    "annualized_sharpe": -0.3008267066558997,
+    "band_bps": 10.0,
+    "cost_total": 0.3416490000000011,
+    "direction": "flipped",
+    "gross_carry_total": -0.15115168169236354,
+    "gross_spot_total": 0.22121392299731568,
+    "name": "flipped_band_bps_10",
+    "net_total_return": -0.26118475475944314,
+    "switches": 154
+   },
+   {
+    "annualized_sharpe": -0.503941592913191,
+    "band_bps": 25.0,
+    "cost_total": 0.321682500000001,
+    "direction": "carry",
+    "gross_carry_total": 0.1485533570532575,
+    "gross_spot_total": -0.24516731935160851,
+    "name": "carry_band_bps_25",
+    "net_total_return": -0.3589463998255731,
+    "switches": 145
+   },
+   {
+    "annualized_sharpe": -0.27097348608320276,
+    "band_bps": 25.0,
+    "cost_total": 0.321682500000001,
+    "direction": "flipped",
+    "gross_carry_total": -0.1485533570532575,
+    "gross_spot_total": 0.24516731935160851,
+    "name": "flipped_band_bps_25",
+    "net_total_return": -0.22230056800567688,
+    "switches": 145
+   },
+   {
+    "annualized_sharpe": -0.30162277325795767,
+    "band_bps": 50.0,
+    "cost_total": 0.27953100000000075,
+    "direction": "carry",
+    "gross_carry_total": 0.14452568711908226,
+    "gross_spot_total": -0.09602877247560937,
+    "name": "carry_band_bps_50",
+    "net_total_return": -0.223881377152496,
+    "switches": 126
+   },
+   {
+    "annualized_sharpe": -0.42870288082567554,
+    "band_bps": 50.0,
+    "cost_total": 0.27953100000000075,
+    "direction": "flipped",
+    "gross_carry_total": -0.14452568711908226,
+    "gross_spot_total": 0.09602877247560937,
+    "name": "flipped_band_bps_50",
+    "net_total_return": -0.2955955543186084,
+    "switches": 126
+   }
+  ],
+  "gate_passed": false,
+  "measured_cost_bps": 22.185,
+  "not_measured": [
+   "pbo_below_0.5"
+  ],
+  "primary": {
+   "annualized_sharpe": -0.5394239075428682,
+   "band_bps": 0.0,
+   "cost_total": 0.35274150000000115,
+   "declared_family_size": 10,
+   "deflated_sharpe_bar_raw_sharpe_at_n_trials": 0.21057757757074363,
+   "deflated_sharpe_phi_z": 7.363842472190241e-297,
+   "gross_carry_total": 0.1515847182472979,
+   "gross_spot_total": -0.33279125214496896,
+   "information_ratio": -0.2998977550759488,
+   "information_ratio_vs_cash": -0.5394239075428682,
+   "n_carry_sessions_not_measured": 98,
+   "n_observations": 3299,
+   "n_sessions_not_measured": 295,
+   "n_trials": 8.0,
+   "n_trials_source": "registry.n_trials()",
+   "name": "carry_band_bps_0",
+   "net_total_return": -0.4352835700391008,
+   "pbo": null,
+   "pbo_not_measured_reason": "NOT MEASURED: the paired sample holds 3299 measurable periods and CSCV needs an even number of blocks dividing the period axis; 3299 admits none. It is not a passing zero.",
+   "pbo_periods": 3299,
+   "pbo_periods_excluded_not_measured": 295,
+   "pbo_trials": 10,
+   "raw_kurtosis": 5.369981107265956,
+   "sample_length": 3299.0,
+   "skew": -0.12922790363429704,
+   "switches": 156,
+   "trial_sharpe_variance": 0.014652650260372527
+  },
+  "window": "2013-01-01..2026-10-09"
+ },
+ "gate_unchanged": true,
+ "hypothesis": "FX carry as a rate differential: hold the higher-yielding leg of EURUSD, decided from the EUR-USD 3-month rate differential alone -- long EURUSD while the EUR leg pays more, short EURUSD while the USD leg pays more, flat inside a declared dead band -- executed one session late at the measured 22.185 bps cost charged per unit of exposure change. The return source is the differential accrued while the position is held; the traded price is read for the P&L of the position and for the benchmark only, never for the decision.",
+ "iron_rules_upheld": {
+  "benchmark_declared_before_the_run": true,
+  "both_benchmarks_reported": true,
+  "gate_unchanged": true,
+  "look_ahead_stated_plainly": "CONTAMINATED_INADMISSIBLE",
+  "no_performance_claim": true,
+  "no_raw_return_promotion": true,
+  "no_superlative": true,
+  "none_is_not_measured_never_zero": true,
+  "parameter_region_declared_in_advance": true,
+  "the_14_bots_stay_withheld": true
+ },
+ "look_ahead_disposition": {
+  "admissible": false,
+  "archive_covers": [
+   "2014-01-01",
+   "2026-10-09"
+  ],
+  "comparisons": {
+   "DEXUSEU_vintage_2010-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2010-01-01.csv",
+    "common": 6965,
+    "differences": 0,
+    "examples": [],
+    "max_abs_diff": 0.0,
+    "sha256_12": "9ed3f9223c53",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2010-01-01",
+    "vintage": "2010-01-01",
+    "vintage_last_observation": "2026-10-09"
+   },
+   "DEXUSEU_vintage_2014-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2014-01-01.csv",
+    "common": 6965,
+    "differences": 0,
+    "examples": [],
+    "max_abs_diff": 0.0,
+    "sha256_12": "9ed3f9223c53",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2014-01-01",
+    "vintage": "2014-01-01",
+    "vintage_last_observation": "2026-10-09"
+   },
+   "DEXUSEU_vintage_2016-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2016-01-01.csv",
+    "common": 4269,
+    "differences": 0,
+    "examples": [],
+    "max_abs_diff": 0.0,
+    "sha256_12": "a541893ef4d6",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2016-01-01",
+    "vintage": "2016-01-01",
+    "vintage_last_observation": "2015-12-24"
+   },
+   "DEXUSEU_vintage_2020-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2020-01-01.csv",
+    "common": 5269,
+    "differences": 0,
+    "examples": [],
+    "max_abs_diff": 0.0,
+    "sha256_12": "9e8212c1a379",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2020-01-01",
+    "vintage": "2020-01-01",
+    "vintage_last_observation": "2019-12-27"
+   },
+   "DEXUSEU_vintage_2025-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2025-01-01.csv",
+    "common": 6518,
+    "differences": 0,
+    "examples": [],
+    "max_abs_diff": 0.0,
+    "sha256_12": "d5c478be6284",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2025-01-01",
+    "vintage": "2025-01-01",
+    "vintage_last_observation": "2024-12-27"
+   },
+   "DGS3MO_vintage_2010-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2010-01-01.csv",
+    "common": 6998,
+    "differences": 1,
+    "examples": [
+     [
+      "1999-10-01",
+      4.88,
+      4.98
+     ]
+    ],
+    "max_abs_diff": 0.10000000000000053,
+    "sha256_12": "a9ddbcf6f3bd",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2010-01-01",
+    "vintage": "2010-01-01",
+    "vintage_last_observation": "2009-12-29"
+   },
+   "DGS3MO_vintage_2014-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2014-01-01.csv",
+    "common": 8000,
+    "differences": 1,
+    "examples": [
+     [
+      "1999-10-01",
+      4.88,
+      4.98
+     ]
+    ],
+    "max_abs_diff": 0.10000000000000053,
+    "sha256_12": "e6d1feabffdc",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2014-01-01",
+    "vintage": "2014-01-01",
+    "vintage_last_observation": "2013-12-30"
+   },
+   "DGS3MO_vintage_2016-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2016-01-01.csv",
+    "common": 8501,
+    "differences": 1,
+    "examples": [
+     [
+      "1999-10-01",
+      4.88,
+      4.98
+     ]
+    ],
+    "max_abs_diff": 0.10000000000000053,
+    "sha256_12": "182cd9372a2e",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2016-01-01",
+    "vintage": "2016-01-01",
+    "vintage_last_observation": "2015-12-30"
+   },
+   "DGS3MO_vintage_2020-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2020-01-01.csv",
+    "common": 9500,
+    "differences": 1,
+    "examples": [
+     [
+      "1999-10-01",
+      4.88,
+      4.98
+     ]
+    ],
+    "max_abs_diff": 0.10000000000000053,
+    "sha256_12": "a2927758d681",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2020-01-01",
+    "vintage": "2020-01-01",
+    "vintage_last_observation": "2019-12-30"
+   },
+   "DGS3MO_vintage_2025-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2025-01-01.csv",
+    "common": 10832,
+    "differences": 0,
+    "examples": [],
+    "max_abs_diff": 0.0,
+    "sha256_12": "4032bbbfd356",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2025-01-01",
+    "vintage": "2025-01-01",
+    "vintage_last_observation": "2024-12-30"
+   },
+   "IR3TIB01EZM156N_vintage_2010-01-01": {
+    "NOT_MEASURED": "no cached ALFRED vintage at this date on disk; this module does not fetch, so this vintage is NOT MEASURED",
+    "common": 0,
+    "differences": 0,
+    "examples": [],
+    "max_abs_diff": 0.0,
+    "vintage": "2010-01-01"
+   },
+   "IR3TIB01EZM156N_vintage_2014-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2014-01-01.csv",
+    "common": 238,
+    "differences": 154,
+    "examples": [
+     [
+      "1999-03-01",
+      3.04669565217391,
+      3.0467
+     ],
+     [
+      "1999-04-01",
+      2.69645454545455,
+      2.6965
+     ],
+     [
+      "1999-05-01",
+      2.57895238095238,
+      2.579
+     ],
+     [
+      "1999-06-01",
+      2.62668181818182,
+      2.6267
+     ],
+     [
+      "1999-07-01",
+      2.67645454545455,
+      2.6765
+     ]
+    ],
+    "max_abs_diff": 0.00022608695652201471,
+    "sha256_12": "9c75c571c006",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2014-01-01",
+    "vintage": "2014-01-01",
+    "vintage_last_observation": "2013-10-01"
+   },
+   "IR3TIB01EZM156N_vintage_2016-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2016-01-01.csv",
+    "common": 240,
+    "differences": 155,
+    "examples": [
+     [
+      "1999-03-01",
+      3.04669565217391,
+      3.0467
+     ],
+     [
+      "1999-04-01",
+      2.69645454545455,
+      2.6965
+     ],
+     [
+      "1999-05-01",
+      2.57895238095238,
+      2.579
+     ],
+     [
+      "1999-06-01",
+      2.62668181818182,
+      2.6267
+     ],
+     [
+      "1999-07-01",
+      2.67645454545455,
+      2.6765
+     ]
+    ],
+    "max_abs_diff": 7.368421052600382e-05,
+    "sha256_12": "acfd66926efb",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2016-01-01",
+    "vintage": "2016-01-01",
+    "vintage_last_observation": "2013-12-01"
+   },
+   "IR3TIB01EZM156N_vintage_2020-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2020-01-01.csv",
+    "common": 309,
+    "differences": 212,
+    "examples": [
+     [
+      "1999-03-01",
+      3.04669565217391,
+      3.0467
+     ],
+     [
+      "1999-04-01",
+      2.69645454545455,
+      2.6965
+     ],
+     [
+      "1999-05-01",
+      2.57895238095238,
+      2.579
+     ],
+     [
+      "1999-06-01",
+      2.62668181818182,
+      2.6267
+     ],
+     [
+      "1999-07-01",
+      2.67645454545455,
+      2.6765
+     ]
+    ],
+    "max_abs_diff": 5.000000000032756e-05,
+    "sha256_12": "8fdbab95c0bd",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2020-01-01",
+    "vintage": "2020-01-01",
+    "vintage_last_observation": "2019-09-01"
+   },
+   "IR3TIB01EZM156N_vintage_2025-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2025-01-01.csv",
+    "common": 371,
+    "differences": 0,
+    "examples": [],
+    "max_abs_diff": 0.0,
+    "sha256_12": "2a0491cec51e",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2025-01-01",
+    "vintage": "2025-01-01",
+    "vintage_last_observation": "2024-11-01"
+   }
+  },
+  "difference_summary": {
+   "by_series": {
+    "DEXUSEU": {
+     "differences": 0,
+     "max_abs_diff": 0.0,
+     "vintages_with_data": 5
+    },
+    "DGS3MO": {
+     "differences": 4,
+     "max_abs_diff": 0.10000000000000053,
+     "vintages_with_data": 5
+    },
+    "IR3TIB01EZM156N": {
+     "differences": 521,
+     "max_abs_diff": 0.00022608695652201471,
+     "vintages_with_data": 4
+    }
+   },
+   "note": "the differences are REPORTED, not excused: the disposition above is derived from the difference count alone and this summary does not change it",
+   "status_not_softened": true
+  },
+  "differences_found": 525,
+  "earliest_vintage_with_data": "2014-01-01",
+  "residual_limit_STATED": "525 observation(s) differ between the final series and the archived vintages, so the held values are FINAL REVISED numbers on the dates compared. Any result computed from them is CONTAMINATED by revision and is INADMISSIBLE as evidence.",
+  "status": "CONTAMINATED_INADMISSIBLE",
+  "vintage_probes": [
+   "2010-01-01",
+   "2014-01-01",
+   "2016-01-01",
+   "2020-01-01",
+   "2025-01-01"
+  ],
+  "window": [
+   "2013-01-01",
+   "2026-10-09"
+  ]
+ },
+ "network_hermeticity": {
+  "allowlist_untouched": true,
+  "detected_by": "tests/test_no_network.py::test_real_tree_contains_no_network_access",
+  "noqa_used_to_defeat_the_scan": false,
+  "offending_sites": [
+   "src/mql5bots/shape/carry.py: import urllib.request",
+   "src/mql5bots/shape/carry.py: urlopen(...)"
+  ],
+  "the_fetch_did_return_real_evidence": true,
+  "the_fix": "the runtime fetch was REMOVED from the module, exactly as the guard's own message directs. The vintages are fetched ONCE, outside the testable tree, and cached in out/wave_shape/data/; the module READS those files from disk and records NOT MEASURED for any vintage date it holds no cached file for. Nothing is fetched on demand.",
+  "the_guard_was_not_weakened": true,
+  "verified_clean_by": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_no_network.py",
+  "violation": "an earlier revision of src/mql5bots/shape/carry.py FETCHED ALFRED vintages at runtime (import urllib.request, urlopen(...)), which this repo's hermeticity guard refuses",
+  "what_the_fetch_returned": "real ALFRED CSVs, not fabricated: 17 vintage files cached under out/wave_shape/data/, each carrying thousands of observations (for example the 2025-01-01 vintage of DGS3MO carries 10,832 common observations against the final series). Every comparison built from them is in look_ahead_disposition.comparisons with its source_url and sha256"
+ },
+ "no_performance_claim": "This record states what was measured under the unchanged gate. It makes no performance claim, no superlative and no promise of a positive result.",
+ "promoted": false,
+ "record_path": "out/wave_shape/S1.json",
+ "regions_the_detector_cannot_hold": [
+  {
+   "candidate_id": "Apex_FadeExtreme",
+   "declared_region": "instrument=EURUSD;period=H1",
+   "reason": "no numeric axis in the declared region"
+  },
+  {
+   "candidate_id": "Apex_VolExpansion",
+   "declared_region": "instrument=GBPJPY;period=H1",
+   "reason": "no numeric axis in the declared region"
+  },
+  {
+   "candidate_id": "Apex_GoldTrend",
+   "declared_region": "instrument=XAUUSD;period=H4",
+   "reason": "no numeric axis in the declared region"
+  }
+ ],
+ "registry_n_trials_after": 8,
+ "registry_n_trials_before": 7,
+ "reproduce": {
+  "data": "out/wave_shape/data/*.csv, fetched ONCE from FRED fredgraph.csv and ALFRED alfredgraph.csv and cached so the record reproduces; the module reads these files and never fetches (tests/test_no_network.py pins the tree as hermetic)",
+  "fetch_vintages_once": "for s in IR3TIB01EZM156N DGS3MO DEXUSEU; do for v in 2010-01-01 2014-01-01 2016-01-01 2020-01-01 2025-01-01; do curl -sS -o out/wave_shape/data/vintage_${s}_${v}.csv \"https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=${s}&vintage_date=${v}\"; done; done",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "measurement": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.carry",
+  "signal_tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_carry.py -ra"
+ },
+ "retired": true,
+ "series_sha256_12": {
+  "DEXUSEU": "50bcb5bfe81b",
+  "DGS3MO": "4cd6865f17a3",
+  "IR3TIB01EZM156N": "bda18d6a61bc"
+ },
+ "signal_definition": {
+  "decision_semantics": {
+   "accrual": "carry_t = e_t * d_{t-1}/100 * calendar_days/365 \u2014 the RATE DIFFERENTIAL is the return source",
+   "band_units": "basis points per annum; the primary band is 0 (the plain sign rule)",
+   "cost": "22.185 bps per unit of exposure change, charged on |e_t - e_{t-1}|",
+   "execution": "the exposure held over session t is the target decided through session t-1; the book starts FLAT",
+   "not_measured": "a missing FRED print, an absent reference month or a session with no price is NOT MEASURED: the book is FLAT and the fact is COUNTED \u2014 never read as a signal of zero, never a 0.0 return",
+   "primary_band_bps": 0.0,
+   "publication_lag_basis": "the monthly EUR print for reference month M is applied from the first session of month M+4, the widest lag observed in the ALFRED vintages measured before the run",
+   "publication_lag_months": 4,
+   "rule": "hold the HIGHER-YIELDING leg: d > band -> +1 (long EURUSD); d < -band -> -1 (short EURUSD); |d| <= band -> 0 (flat)"
+  },
+  "differential": "d = r_EUR - r_USD, in percentage points per annum",
+  "series_read": {
+   "eur_leg": "IR3TIB01EZM156N (Euro-area 3-month interbank rate, MONTHLY, percent per annum)",
+   "traded_price": "DEXUSEU (US Dollars per Euro, DAILY) \u2014 read for the P&L of the position and for the benchmark ONLY, never for the decision",
+   "usd_leg": "DGS3MO (3-month Treasury bill secondary-market rate, DAILY, percent per annum)"
+  }
+ },
+ "tdd": {
+  "canonical_gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest -> 0 failed. 2901 passed, 11 skipped, 1 xfailed at the first green run, and 2902 passed, 11 skipped, 1 xfailed on the final re-run (a sibling unit added one test in between).",
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_carry.py",
+  "green": "59 passed",
+  "iron_law": "the test file was written FIRST and the module was created as a STUB, so the first run failed with ASSERTIONS about missing behaviour, never an import error",
+  "red": "tests/test_carry.py against the stub -> 49 failed, 4 passed, 0 collection errors"
+ },
+ "the_reading": "On the held-out window 2013-01-01..2026-10-09 the differential ACCRUED a positive carry of 0.1516 in summed per-session terms, the traded spot path contributed -0.3328, and the measured cost took 0.3527 over 156 exposure changes, leaving a net of -0.4353. The information ratio against buy-and-hold on the identical window is -0.2999 and against cash it is -0.5394 \u2014 NEGATIVE against BOTH benchmarks, so the primary benchmark is not the reason for the result. The carry edge is real in the accrual line and is still not enough: this is a cost-exceeds-edge reading as well as an information-ratio reading.",
+ "unit": "S1",
+ "verdict": "FAILED the gate on the held-out window: deflated_sharpe_ge_0.97, pbo_below_0.5, positive_information_ratio, positive_net_at_measured_cost (not measured: pbo_below_0.5)",
+ "vintage_evidence": {
+  "final_series": {
+   "DEXUSEU": {
+    "path": "out/wave_shape/data/DEXUSEU.csv",
+    "sha256_12": "50bcb5bfe81b",
+    "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU"
+   },
+   "DGS3MO": {
+    "path": "out/wave_shape/data/DGS3MO.csv",
+    "sha256_12": "4cd6865f17a3",
+    "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO"
+   },
+   "IR3TIB01EZM156N": {
+    "path": "out/wave_shape/data/IR3TIB01EZM156N.csv",
+    "sha256_12": "bda18d6a61bc",
+    "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01EZM156N"
+   }
+  },
+  "vintages": {
+   "DEXUSEU_vintage_2010-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2010-01-01.csv",
+    "common": 6965,
+    "differences": 0,
+    "max_abs_diff": 0.0,
+    "sha256_12": "9ed3f9223c53",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2010-01-01",
+    "vintage": "2010-01-01",
+    "vintage_last_observation": "2026-10-09"
+   },
+   "DEXUSEU_vintage_2014-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2014-01-01.csv",
+    "common": 6965,
+    "differences": 0,
+    "max_abs_diff": 0.0,
+    "sha256_12": "9ed3f9223c53",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2014-01-01",
+    "vintage": "2014-01-01",
+    "vintage_last_observation": "2026-10-09"
+   },
+   "DEXUSEU_vintage_2016-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2016-01-01.csv",
+    "common": 4269,
+    "differences": 0,
+    "max_abs_diff": 0.0,
+    "sha256_12": "a541893ef4d6",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2016-01-01",
+    "vintage": "2016-01-01",
+    "vintage_last_observation": "2015-12-24"
+   },
+   "DEXUSEU_vintage_2020-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2020-01-01.csv",
+    "common": 5269,
+    "differences": 0,
+    "max_abs_diff": 0.0,
+    "sha256_12": "9e8212c1a379",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2020-01-01",
+    "vintage": "2020-01-01",
+    "vintage_last_observation": "2019-12-27"
+   },
+   "DEXUSEU_vintage_2025-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DEXUSEU_2025-01-01.csv",
+    "common": 6518,
+    "differences": 0,
+    "max_abs_diff": 0.0,
+    "sha256_12": "d5c478be6284",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXUSEU&vintage_date=2025-01-01",
+    "vintage": "2025-01-01",
+    "vintage_last_observation": "2024-12-27"
+   },
+   "DGS3MO_vintage_2010-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2010-01-01.csv",
+    "common": 6998,
+    "differences": 1,
+    "max_abs_diff": 0.10000000000000053,
+    "sha256_12": "a9ddbcf6f3bd",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2010-01-01",
+    "vintage": "2010-01-01",
+    "vintage_last_observation": "2009-12-29"
+   },
+   "DGS3MO_vintage_2014-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2014-01-01.csv",
+    "common": 8000,
+    "differences": 1,
+    "max_abs_diff": 0.10000000000000053,
+    "sha256_12": "e6d1feabffdc",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2014-01-01",
+    "vintage": "2014-01-01",
+    "vintage_last_observation": "2013-12-30"
+   },
+   "DGS3MO_vintage_2016-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2016-01-01.csv",
+    "common": 8501,
+    "differences": 1,
+    "max_abs_diff": 0.10000000000000053,
+    "sha256_12": "182cd9372a2e",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2016-01-01",
+    "vintage": "2016-01-01",
+    "vintage_last_observation": "2015-12-30"
+   },
+   "DGS3MO_vintage_2020-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2020-01-01.csv",
+    "common": 9500,
+    "differences": 1,
+    "max_abs_diff": 0.10000000000000053,
+    "sha256_12": "a2927758d681",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2020-01-01",
+    "vintage": "2020-01-01",
+    "vintage_last_observation": "2019-12-30"
+   },
+   "DGS3MO_vintage_2025-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_DGS3MO_2025-01-01.csv",
+    "common": 10832,
+    "differences": 0,
+    "max_abs_diff": 0.0,
+    "sha256_12": "4032bbbfd356",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS3MO&vintage_date=2025-01-01",
+    "vintage": "2025-01-01",
+    "vintage_last_observation": "2024-12-30"
+   },
+   "IR3TIB01EZM156N_vintage_2010-01-01": {
+    "NOT_MEASURED": "no cached ALFRED vintage at this date on disk; this module does not fetch, so this vintage is NOT MEASURED",
+    "common": 0,
+    "differences": 0,
+    "max_abs_diff": 0.0,
+    "vintage": "2010-01-01"
+   },
+   "IR3TIB01EZM156N_vintage_2014-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2014-01-01.csv",
+    "common": 238,
+    "differences": 154,
+    "max_abs_diff": 0.00022608695652201471,
+    "sha256_12": "9c75c571c006",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2014-01-01",
+    "vintage": "2014-01-01",
+    "vintage_last_observation": "2013-10-01"
+   },
+   "IR3TIB01EZM156N_vintage_2016-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2016-01-01.csv",
+    "common": 240,
+    "differences": 155,
+    "max_abs_diff": 7.368421052600382e-05,
+    "sha256_12": "acfd66926efb",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2016-01-01",
+    "vintage": "2016-01-01",
+    "vintage_last_observation": "2013-12-01"
+   },
+   "IR3TIB01EZM156N_vintage_2020-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2020-01-01.csv",
+    "common": 309,
+    "differences": 212,
+    "max_abs_diff": 5.000000000032756e-05,
+    "sha256_12": "8fdbab95c0bd",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2020-01-01",
+    "vintage": "2020-01-01",
+    "vintage_last_observation": "2019-09-01"
+   },
+   "IR3TIB01EZM156N_vintage_2025-01-01": {
+    "cache_path": "out/wave_shape/data/vintage_IR3TIB01EZM156N_2025-01-01.csv",
+    "common": 371,
+    "differences": 0,
+    "max_abs_diff": 0.0,
+    "sha256_12": "2a0491cec51e",
+    "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=IR3TIB01EZM156N&vintage_date=2025-01-01",
+    "vintage": "2025-01-01",
+    "vintage_last_observation": "2024-11-01"
+   }
+  },
+  "why": "the ALFRED vintages were fetched ONCE, outside the testable tree, and cached here so the module and the suite stay HERMETIC; the module reads these files and never fetches, because tests/test_no_network.py pins tests/, src/ and harness/ as network-free"
+ },
+ "wave": "WAVE_SHAPE",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "promoted": false
+ }
+}

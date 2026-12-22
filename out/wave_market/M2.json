@@ -1,0 +1,121 @@
+{
+  "id": "M2",
+  "kind": "listing",
+  "wave": "WAVE_MARKET",
+  "unit": "M2",
+  "title": "The Panel_Journal and Panel_News listings, including the honest news inversion (ours blocks; the category leader trades)",
+  "owns": [
+    "docs/LISTING_PANEL_JOURNAL_NEWS.md",
+    "out/wave_market/M2.json"
+  ],
+  "deliverable": {
+    "file": "docs/LISTING_PANEL_JOURNAL_NEWS.md",
+    "statement": "Two listings in one file, one per panel product. Each carries its own title, short description, feature bullets and its own may-use number list (plus category, comparator, price band and evidence boundary in the house style). No performance claim and no commercial claim anywhere. Both listings state READ-ONLY / no order path, quoted from the product docs.",
+    "listing_1": {
+      "product": "Panel_Journal",
+      "title": "Panel_Journal - the trade journal that is a record, not a dashboard.",
+      "category": "journal / dashboard",
+      "comparator": "Trade Journal & Dashboard ~$50-100; review count NOT MEASURED (no brief publishes one)",
+      "price_band": "~$50-100 (edges: Local Trade Copier $50 / 149 rev; Trade Assistant $100 / 216 rev)",
+      "record_angle": "Centres the record: every row recomputed at runtime from the account's own closed deals, never a stored figure; an unmeasurable statistic renders NOT MEASURED rather than a fabricated zero. States PLAINLY that the panel itself writes no hash chain, and that the SHA-256 audit chain is separate plumbing (mql5/include/AuditTrail.mqh, MQL5 7.4 Cryptography) - the panel's own claim is narrower and true."
+    },
+    "listing_2": {
+      "product": "Panel_News",
+      "title": "Panel_News - the news blackout window. It blocks the release; it does not trade it.",
+      "category": "news / calendar",
+      "comparator": "News Trade EA $347 / 272 rev (the leader, which TRADES the release)",
+      "price_band": "entry band is the cleared $49-99; the comparator sits at $347",
+      "honest_inversion": "Stated in the listing in plain words: theirs TRADES the news event; ours BLOCKS around it. Ours is the SAFER product and the HARDER sell. 'A buyer who discovers the difference later is a refund; a buyer who reads it now is qualified.' The inversion is a named section, not small print."
+    }
+  },
+  "honest_inversion": {
+    "statement": "The category's proven listing - News Trade EA ($347, 272 reviews) - TRADES the release: it takes a position into the news event. Panel_News BLOCKS around it: it holds the trader out of the window and shows when the block lifts. The listing says this rather than hiding it, because a buyer who discovers it later is a refund and a buyer who reads it now is qualified.",
+    "why": "Safer product, harder sell. A trader who wants the release is not the buyer; a trader who has been stopped out by one is. The listing sells the veto, not a return.",
+    "quoted_from": "docs/PRODUCT_PANEL_NEWS.md (verbatim source of the tradeoff paragraph)"
+  },
+  "claims_verified_against_source": [
+    {
+      "claim": "Panel_Journal is read-only, places no orders, sizes no position, holds no risk budget, and has no order path",
+      "source": "docs/PRODUCT_PANEL_JOURNAL.md ('It places no orders, sizes no position and holds no risk budget.' / 'The panel has no order path.') and mql5/Panel_Journal.mq5 INVARIANT block",
+      "verified": "grep over mql5/Panel_Journal.mq5 found NO OrderSend/OrderClose/OrderModify/OrderDelete/PositionOpen/PositionClose/PositionModify/CTrade"
+    },
+    {
+      "claim": "Panel_Journal computes every row at runtime from the account's own deal history (HistorySelect), never a stored figure; unmeasurable statistics render NOT MEASURED",
+      "source": "docs/PRODUCT_PANEL_JOURNAL.md; src/mql5bots/panel/journal_view.py; mql5/Panel_Journal.mq5 INVARIANT: no-fabricated-metrics",
+      "verified": "read directly; mql5/Panel_Journal.mq5 uses HistorySelect(0, TimeCurrent()) only"
+    },
+    {
+      "claim": "Panel_Journal is four pages of eight rows",
+      "source": "docs/PRODUCT_PANEL_JOURNAL.md (Performance / Distribution / Streaks and drawdown / Timing); src/mql5bots/panel/journal_view.py JOURNAL_PAGES (4 pages x 8 keys = 32 rows)",
+      "verified": "read directly from JOURNAL_PAGES"
+    },
+    {
+      "claim": "The panel itself writes NO hash chain; the SHA-256 audit chain is separate plumbing",
+      "source": "grep over mql5/Panel_Journal.mq5 for sha/crypt/hash/audit returned none; docs/WITHHELD_AND_WHY.md line 17-18 names AuditTrail.mqh (hash chain) as a supporting library; src/mql5bots/audit_trail.py is Bot #4 'Tamper-Evident Audit Trail' (a withheld signal, not the panel)",
+      "verified": "grep; the panel source contains no SHA/crypt/audit file reference"
+    },
+    {
+      "claim": "Panel_News is read-only, places no orders, and has no order path; its one product is the BLOCKED state",
+      "source": "docs/PRODUCT_PANEL_NEWS.md ('The panel places no orders, sizes no position, and holds no risk budget. It has no order path.')",
+      "verified": "quoted verbatim from the product doc"
+    },
+    {
+      "claim": "Panel_News has three states (BLOCKED / CLEAR / NOT MEASURED), a headline 'blackout lifts in N min' row, a measured 'blackout events: N' count, and blocked currencies from each event's own country record",
+      "source": "docs/PRODUCT_PANEL_NEWS.md",
+      "verified": "quoted from the product doc's row table"
+    }
+  ],
+  "figures_used": [
+    {"figure": "Trade Journal & Dashboard ~$50-100", "source": "docs/PRODUCT_PANEL_JOURNAL.md", "new_to_this_doc": true},
+    {"figure": "Local Trade Copier $50 / 149 rev", "source": "docs/WAVE_LAUNCH_BRIEF.md", "new_to_this_doc": false},
+    {"figure": "Trade Assistant $100 / 216 rev", "source": "docs/WAVE_LAUNCH_BRIEF.md", "new_to_this_doc": false},
+    {"figure": "News Trade EA $347 / 272 rev", "source": "docs/WAVE_LAUNCH_BRIEF.md; docs/PRODUCT_PANEL_NEWS.md", "new_to_this_doc": false},
+    {"figure": "cleared band $49-99", "source": "docs/WAVE_LAUNCH_BRIEF.md; docs/WAVE_MARKET_BRIEF.md", "new_to_this_doc": false},
+    {"figure": "MT5 build 6259", "source": "terminal's own log (as recorded in the product docs)", "new_to_this_doc": false},
+    {"figure": "four pages of eight rows = 32 rows", "source": "docs/PRODUCT_PANEL_JOURNAL.md; src/mql5bots/panel/journal_view.py JOURNAL_PAGES (structural, derived)", "new_to_this_doc": true},
+    {"figure": "three states (BLOCKED / CLEAR / NOT MEASURED)", "source": "docs/PRODUCT_PANEL_NEWS.md (structural)", "new_to_this_doc": true},
+    {"figure": "Journal comparator review count = NOT MEASURED", "source": "docs/PRODUCT_PANEL_JOURNAL.md / docs/WAVE_LAUNCH_BRIEF.md (no count published)", "new_to_this_doc": true}
+  ],
+  "new_figure_provenance": {
+    "note": "The only figures NEW to this doc (not already in the wave briefs' measured may-use list) are structural facts about the panels, each read from the panel's own product document and/or Python mirror. No NEW measured market figure was introduced, so nothing was added to any shared may-use list.",
+    "entries": [
+      {"figure": "four pages of eight rows (32 rows)", "why_new": "a structural fact about Panel_Journal, not a market figure", "source": "docs/PRODUCT_PANEL_JOURNAL.md lists the four pages and eight rows each; src/mql5bots/panel/journal_view.py JOURNAL_PAGES confirms 4 pages x 8 keys"},
+      {"figure": "three states BLOCKED / CLEAR / NOT MEASURED", "why_new": "a structural fact about Panel_News", "source": "docs/PRODUCT_PANEL_NEWS.md row table"},
+      {"figure": "Journal comparator review count NOT MEASURED", "why_new": "states an ABSENCE the briefs record rather than inventing a number", "source": "docs/PRODUCT_PANEL_JOURNAL.md: the brief publishes no review count for the journal comparator"}
+    ]
+  },
+  "no_performance_claim": {
+    "statement": "No performance claim for any bot appears in the document. The 14 strategy bots are measured losers and are withheld; what launches is the panels. No commercial figure (customers / revenue / subscribers / AUM) is stated.",
+    "verified": "harness.claim_audit.audit_file('docs/LISTING_PANEL_JOURNAL_NEWS.md') -> [] (clean); tests/test_grounding_guard.py scan over the whole tree -> 0 violations"
+  },
+  "boundary": {
+    "read_only": "Both listings state READ-ONLY and 'no order path', quoted from their product docs. Neither panel places an order.",
+    "no_hash_chain_claim_for_the_panel": "The Journal listing explicitly says the panel writes no hash chain and that the SHA-256 chain is separate plumbing; it does not blur the two.",
+    "no_live_trading": "No live or demo account was traded by either panel; no order was ever sent (neither has an order path).",
+    "no_capture": "No screenshot or session capture was produced; the demo capture is a separate deliverable and is not substituted here.",
+    "mt5_build": "6259, read from the terminal's own log"
+  },
+  "tests": {
+    "interpreters": "/usr/bin/python3 (Python 3.9.6)",
+    "my_doc_is_governed_by": [
+      "tests/test_grounding_guard.py (whole-tree scan of .md/.py)",
+      "harness.claim_audit (audit_file)"
+    ],
+    "grounding_guard": {
+      "command": "/usr/bin/python3 -c \"from tests.test_grounding_guard import scan, ROOT, SELF; res=scan(ROOT, exclude=(SELF,)); print(len(res.violations), res.files_scanned)\"",
+      "result": "0 violations, 331 files scanned; 0 violations in docs/LISTING_PANEL_JOURNAL_NEWS.md"
+    },
+    "claim_audit": {
+      "command": "/usr/bin/python3 -c \"import harness.claim_audit as c; print(c.audit_file('docs/LISTING_PANEL_JOURNAL_NEWS.md'))\"",
+      "result": "[] (clean)"
+    }
+  },
+  "suite": {
+    "command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest -q -p no:cacheprovider",
+    "baseline_before_this_unit": "2186 passed, 6 skipped, 1 xfailed, 0 FAILED (measured at the start of this unit)",
+    "after_this_unit": "2186 passed, 6 skipped, 1 xfailed, 0 FAILED - unchanged; this unit adds one .md file and one .json record, and adds no test, so the count is expected to stay at the baseline and it did",
+    "green": true
+  },
+  "guard_not_weakened": "docs/LISTINGS_PANEL_SUITE.md was NOT edited (strict traceability guard untouched). No test, guard, or may-use list was reworded or weakened. tests/test_feed_model_fact.py, tests/test_grounding_guard.py and the traceability guard in tests/test_listings_panel_suite.py are untouched.",
+  "evidence_boundary": "IMPLEMENTED: docs/LISTING_PANEL_JOURNAL_NEWS.md (two listings) and this record. VERIFIED: both listings quote their product docs; the read-only / no-order-path boundary and the runtime-derived / NOT-MEASURED contract were confirmed against the panel sources and product docs. NOT COMPILED here: this unit wrote no .mq5 (the Journal compile is quoted from docs/PRODUCT_PANEL_JOURNAL.md; the News compile is reported by the wave's compile unit). NOT TRADED: no live or demo account, no order sent. NOT A PERFORMANCE CLAIM: no return, edge, drawdown improvement, commercial figure or latency figure appears anywhere."
+}

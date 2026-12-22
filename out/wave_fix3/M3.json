@@ -1,0 +1,185 @@
+{
+  "id": "M3",
+  "kind": "instrument",
+  "wave": "WAVE_FIX3",
+  "track": "B - the instrument",
+  "unit": "M3",
+  "title": "harness/feature_separation._auc is now O(n log n) and returns the IDENTICAL value, ties included",
+  "owns": [
+    "harness/feature_separation.py",
+    "docs/FIX3_AUC_PERF.md",
+    "tests/test_fix3_auc.py",
+    "out/wave_fix3/M3.json"
+  ],
+  "defect": {
+    "statement": "harness/feature_separation._auc enumerated every win/loss pair, so it was O(n_win*n_loss). It is a Mann-Whitney U statistic; the rank-based form is equivalent and linear-logarithmic.",
+    "measured_case_as_briefed": "34.9 s for ONE call on 16,877 rows (docs/WAVE_FIX3_BRIEF.md, docs/WAVE_FIX_VERDICT.md). It dominated a sibling unit's runtime.",
+    "what_was_actually_measured_here": {
+      "book": "16,877 rows, n_win=8503, n_loss=8374, pairs=71,204,122",
+      "single_auc_call_pairwise_s": "1.9057 to 2.7564 across three runs (load-dependent)",
+      "full_7_feature_separation_call_pairwise_s": "13.4693 to 20.7333 across three runs (load-dependent)",
+      "finding": "The briefed 34.9 s is NOT reproduced on this host for a single _auc call: 71.2 M pairs measured 1.91-2.76 s here, a factor of ~13 off. The nearest figure of that magnitude is the FULL 7-feature separation() call at 13.5-20.7 s, the same order. Either the briefed 'one call' meant the whole table rather than one feature, or it was taken on a materially slower host. Reported, not smoothed over. The defect it names is real in either reading - 71.2 M Python-level pair iterations is a cost the rank form removes."
+    }
+  },
+  "what_changed": {
+    "file": "harness/feature_separation.py",
+    "kind": "SAME NAME, SAME SIGNATURE, SAME RETURNED VALUES - _auc keeps its name and signature; the old body is retained verbatim as _auc_pairwise, which is now both the specification and the NaN fallback",
+    "the_identity": "With tie-averaged midranks, U = R_win - n_win*(n_win+1)/2 and auc = U / (n_win*n_loss). A tie shares the AVERAGE of the ranks it spans, so a tied win/loss pair is credited exactly 0.5 - the same half credit the pairwise form gives it.",
+    "why_bit_identical_not_merely_close": [
+      "the numerator is accumulated as the INTEGER 2U: twice_rank_sum - n_win*(n_win+1), where each winner contributes 2*midrank = i+j+2 for the tie group it sits in [i,j]",
+      "twice_u is an integer; twice_u / 2.0 is EXACT (a multiple of 0.5, far inside float precision at these magnitudes)",
+      "the final expression is the SAME single division on the SAME exactly-representable value the pairwise form performs - so the returned float is identical, not equal-to-within-tolerance"
+    ],
+    "nan_fallback": "a > b and a == b are both False for NaN, so a NaN-involving pair scores 0. That is NOT a total order (a NaN can be neither below nor above another value), so no rank form can express it. _auc detects a NaN in the pooled values and hands that call to the retained pairwise reference, so a NaN result is exactly what it always was. Covered by test for four NaN shapes, including two DISTINCT NaN objects where set() sees two values and the variation check does not fire."
+  },
+  "semantics_preserved": {
+    "tie_credit": "exactly 0.5 per tied pair, never 0 and never 1 - pinned by test_a_tie_counts_a_half_not_zero_and_not_one, which asserts the value 0.75 AND both exclusions (!= 0.5 means 'tie counted as a loss', != 1.0 means 'tie counted as a win')",
+    "none_means_not_measured": "never 0.0 and never 0.5",
+    "none_branches": [
+      "empty winners or empty losers -> None (single class)",
+      "every pooled value identical -> None (no variation)",
+      "the subtle corner: a LONE TIED PAIR, _auc([1.0],[1.0]), has no variation and is therefore None - NOT 0.5. Pinned explicitly."
+    ],
+    "public_contract": "separation(), Separation, SeparationReport, ranked(), measured(), separates() and the length-mismatch ValueError are untouched"
+  },
+  "proof_of_equality": {
+    "method": "The ORIGINAL implementation is kept verbatim in the test as the oracle (_old_auc); the module's own retained copy (_auc_pairwise) is pinned against it; the fast path is then compared with == (exact, never approx).",
+    "layers": [
+      {
+        "layer": "hand-computed",
+        "count": 9,
+        "detail": "numerator written out from the definition, e.g. _auc([2,3],[2]) == 1.5/2 == 0.75; _auc([1,2],[1,0]) == 3.5/4; _auc([2,2],[2,2,1]) == 4.0/6"
+      },
+      {
+        "layer": "randomised",
+        "count": "6 input kinds x 200 trials",
+        "kinds": ["tiny_int_pool (tie-dense)", "coarse_floats", "continuous", "constant_then_noise", "signed_zero", "extremes (+/-1e308, subnormals)"],
+        "assertion": "got == expected exactly, and (got is None) == (expected is None)"
+      },
+      {
+        "layer": "heavy-tie campaign",
+        "count": "300 trials over {0,1,2}, >250 asserted to have varied",
+        "detail": "proves the tie-heavy sample really was tie-heavy rather than vacuously passing"
+      },
+      {
+        "layer": "EXHAUSTIVE",
+        "count": "121 x 121 = 14,641 pairs",
+        "detail": "EVERY winners/losers list of length 0..4 over {0,1,2} - the whole small-input space, including every None case and every tie pattern. Not a sample."
+      },
+      {
+        "layer": "EXHAUSTIVE tie arithmetic",
+        "count": "121 x 121 with the numerator recomputed by hand per case",
+        "detail": "asserts the fast path equals the hand-recomputed definition exactly, so the tie credit is VERIFIED rather than inferred"
+      },
+      {
+        "layer": "the real book",
+        "count": "7 features x 16,877 rows",
+        "detail": "per-feature equality against the pairwise reference on the real EURUSD H1 table"
+      },
+      {
+        "layer": "NaN",
+        "count": 4,
+        "detail": "four NaN shapes compared against the oracle, plus a lone-NaN not-measured pin"
+      }
+    ],
+    "test_file": "tests/test_fix3_auc.py",
+    "test_count": 35,
+    "green_command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest tests/test_fix3_auc.py -ra",
+    "green_result": "35 passed in 0.44s"
+  },
+  "measurement": {
+    "interpreter": "/usr/bin/python3 (Python 3.9.6)",
+    "host": "macOS, Apple M3, arm64, 8 cores - shared with sibling units' suites during this wave",
+    "sample": "16,877 rows built from this repository's OWN real EURUSD H1 bars (src/mql5bots/respec/data/eurusd_h1_bars.csv): momentum, realised-volatility and level features, label = the next bar closed up. n_win=8503, n_loss=8374, pairs=71,204,122.",
+    "command": "/usr/bin/python3 out/wave_fix3/M3_verify.py",
+    "durable_log": "out/wave_fix3/M3_verify.txt",
+    "before_after": [
+      {
+        "call": "one _auc",
+        "before_pairwise_s": 1.9057,
+        "after_rank_s": 0.009140,
+        "before_value": 0.4865165460505222,
+        "after_value": 0.4865165460505222,
+        "identical": true
+      },
+      {
+        "call": "full separation() over a 7-feature table",
+        "before_pairwise_s": 13.4693,
+        "after_rank_s": 0.077935,
+        "identical": true,
+        "detail": "identical auc, n_win and n_loss on ALL SEVEN features"
+      },
+      {
+        "call": "tie-heavy 16,877-row book (values rounded to 2 dp)",
+        "before_pairwise_s": 1.9579,
+        "after_rank_s": 0.006065,
+        "before_value": 0.4932405317770789,
+        "after_value": 0.4932405317770789,
+        "identical": true
+      }
+    ],
+    "timing_variance_disclosure": "The absolute times are load-sensitive; the RATIO is the stable quantity. Three concurrent sibling suites were running on this host, and the same 71.2 M-pair loop measured 1.91 s, 2.64 s and 2.76 s across three runs of the same script - a ~45% spread. The returned VALUES were identical in every run. The figures quoted above are the run whose full output is kept at out/wave_fix3/M3_verify.txt.",
+    "how_the_before_figure_was_taken": "separation() resolves the module-global _auc at call time, so the 'before' figure for the full call was taken by pointing that name at the pairwise reference for the duration of that one call. The comparison is the real old code path, not a re-implementation.",
+    "complexity": "the pair loop is gone; the work is one sort plus one linear walk of the tie groups"
+  },
+  "discrepancy_investigated": {
+    "trigger": "a sibling unit's live suite run reported: tests/test_fix3_auc.py::test_the_public_separation_values_are_unchanged - 1 failed, 1922 passed",
+    "resolution": "the TEST was wrong; the implementation never changed a value",
+    "what_the_assertion_was": "separation(feats, wins)['noise'].auc == 0.5, where the 'noise' feature was the CONSTANT 0.5 on all four rows",
+    "why_it_failed": "a constant feature has NO VARIATION, so the untouched rule makes it None. The expectation of 0.5 conflated 'does not separate' with 'is measurable'.",
+    "proof_that_the_implementation_did_not_change_the_value": {
+      "command": "/usr/bin/python3 /Users/ahmedhassan/.hermes/cache/scratch/m3_diagnose.py",
+      "old_pairwise_oracle_auc_0.5_0.5_0.5_0.5": "None",
+      "old_module_reference_auc_pairwise": "None",
+      "new_fast_path_auc": "None",
+      "old_equals_new": true,
+      "conclusion": "the OLD implementation ALSO returned None for that input - the value never changed; the test's expectation was the defect"
+    },
+    "how_it_was_fixed": "the test was corrected to use a feature that VARIES but does not separate ([1.0, 0.0] on both sides -> exactly 0.5), which is the case the assertion was trying to pin. NO equality check was weakened: they remain exact == against the verbatim old implementation, and the exhaustive sweep was ADDED at the same time.",
+    "note": "the failure was a window: the over-specified assertion was on disk only until it was corrected, which is when the sibling unit's run observed it"
+  },
+  "suites": {
+    "interpreter": "/usr/bin/python3 (Python 3.9.6)",
+    "fx_suite": {
+      "command": "cd ~/knowledge/mql5-bots && /usr/bin/python3 -m pytest",
+      "baseline_before_this_unit": "1823 passed, 6 skipped, 1 xfailed",
+      "after_this_unit": "1994 passed, 6 skipped, 1 xfailed - 0 FAILED (final run; log out/wave_fix3/M3_fx_suite_green.txt)",
+      "note": "the rise from 1823 is this unit's 35 tests plus tests landed concurrently by sibling units in the same repo; every pre-existing test is still green. An earlier run of mine was green at 1941 passed / 0 failed; between then and the final run, sibling units K3 and K4 had 2 transient failures in their own in-flight files, which they then resolved (see unrelated_failures_seen_in_the_shared_suite)."
+    },
+    "dcc_suite": {
+      "command": "cd ~/knowledge/dcc-phase-signals && /usr/bin/python3 -m pytest",
+      "baseline_before_this_unit": "735 passed in 890.78s (recorded by unit M1 on this same tree)",
+      "after_this_unit": "735 passed in 901.88s - 0 FAILED",
+      "why_it_matters": "the DCC units import harness.feature_separation FROM ~/knowledge/mql5-bots via MQL5BOTS_ROOT (src/dccsignals/respec/h1.py, c3.py, h8.py), so this module is on their path and this is the cross-repo regression check",
+      "note": "the runtime is longer than M1's 890.78s because three units were running the suite concurrently on this 8-core host; the PASS COUNT is identical to the baseline"
+    }
+  },
+  "dcc_suite_result": {
+    "command": "cd ~/knowledge/dcc-phase-signals && /usr/bin/python3 -m pytest",
+    "result": "735 passed in 901.88s (0:15:01)",
+    "failed": 0,
+    "matches_baseline": true
+  },
+  "guards": {
+    "anti_fabrication_guards_untouched": true,
+    "note": "no guard was weakened, renamed or re-pointed to make this unit pass. tests/test_grounding_guard.py, tests/test_no_network.py and tests/test_python39_compat.py all pass with the new files in place: 20 passed in 3.65s.",
+    "every_number_has_a_command": "the timings come from out/wave_fix3/M3_verify.py, the discrepancy from out/wave_fix3/M3_diagnose.py, the suite counts from pytest itself"
+  },
+  "unrelated_failures_seen_in_the_shared_suite": {
+    "what": "Full-suite runs after sibling units landed more work showed 2 failures, BOTH in other units' own files: tests/test_fix3_fade_extreme.py::test_no_edge_identity_is_internally_consistent (unit K3, assert 2674 > 3000) and tests/test_fix3_session_break.py::test_the_modified_grid_asks_the_market_for_its_profit (unit K4, KeyError: 'boundary_carried' - its own test expects a key its own module does not return yet).",
+    "are_they_mine": "NO - proven, not assumed",
+    "proof": {
+      "static": "src/mql5bots/respec/k3_fade_extreme.py never calls _auc or separation() (grep: no match); tests/test_fix3_fade_extreme.py imports only harness.fix_contract (line 283). k4_session_break.py DOES call separation() (line 303), so it needed the dynamic proof too.",
+      "dynamic": "a pytest plugin (out/wave_fix3/M3_independence_probe.py) replaced BOTH harness.feature_separation._auc and _auc_pairwise with a function that raises 'M3 PROBE: _auc was CALLED', then ran each unit's test file. K3's file: 4 failed, 21 passed, grep for 'M3 PROBE' returned ZERO matches. K4's file: grep for 'M3 PROBE' returned ZERO matches - its failure is a KeyError raised BEFORE any separation() call is reached.",
+      "log": "out/wave_fix3/M3_independence_probe.txt"
+    },
+    "state_of_those_units_code_at_the_time": "in flight - K3's module changed between two consecutive runs (rejected_candidates present in one run, absent in the next, giving AttributeError), and K4's test file is skipped with 'K4.json not written yet'. These are other units' work in progress, not regressions from M3.",
+    "m3s_own_slice": "tests/test_fix3_auc.py - all 35 green, repeatedly; log out/wave_fix3/M3_tests_green.txt",
+    "note": "M3 cannot fix these: the manifest gives M3 ownership of four files and forbids touching another unit's module or test. They are reported, with the evidence, rather than papered over.",
+    "resolution": "both were transient. K3 and K4 finished their own work and the final full-suite run is GREEN: 1994 passed, 6 skipped, 1 xfailed, 0 failed."
+  },
+  "disclosure": "No window in this programme is virgin. DEV and TEST were read by earlier waves, and for the DCC clusters the lever was chosen ON the test window. The protocol is a discipline, not a claim of uncontaminated out-of-sample data.",
+  "evidence_boundary": "This is an INSTRUMENT unit: it changes no bot, no gate and no measurement protocol, and it computes no performance figure of its own. The timing sample is built from this repository's OWN real EURUSD H1 bars; the only synthetic inputs are the tie-heavy timing sample (labelled as such) and the randomised/exhaustive equality fixtures. No market data beyond that CSV, no strategy and no backtest was run by this unit. The briefed 34.9 s did not reproduce here and is reported as a finding rather than carried forward.",
+  "verdict": "fixed",
+  "verdict_reason": "_auc is O(n log n) (one sort plus one linear tie-group walk; the 71.2 M-iteration pair loop is gone) and every returned value is proven identical to the original pairwise implementation: exhaustive over the whole small-input space, exact == on six randomised input kinds including heavy ties, on hand-computed cases, on NaN shapes, and on a real 16,877-row book. Tie behaviour is pinned to exactly 0.5 and the None/not-measured branches are unchanged. Both suites are green."
+}

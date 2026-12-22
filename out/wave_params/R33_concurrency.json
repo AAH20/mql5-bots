@@ -1,0 +1,63 @@
+{
+  "concurrency": {
+    "any_open_share_pct_corrected": 99.3576324754751,
+    "max_concurrent": 3,
+    "mean_concurrent": 2.872942576858351,
+    "share_of_time_by_open_positions_pct": {
+      "0": 0.6423675245248943,
+      "1": 0.8040881664819604,
+      "2": 9.170463407626318,
+      "3": 89.38308090136682
+    }
+  },
+  "median_hourly_corr_all_hours": 0.03147650404835661,
+  "median_hourly_corr_common_hours": 0.3560170747979409,
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "pairwise": {
+    "EURUSD/GBPUSD": {
+      "common_hours": 110,
+      "hourly_corr_all_hours": 0.049972369027582966,
+      "hourly_corr_common_hours": 0.37663947042909973,
+      "share_of_active_hours": 4.180919802356518
+    },
+    "EURUSD/USDCHF": {
+      "common_hours": 70,
+      "hourly_corr_all_hours": 0.03147650404835661,
+      "hourly_corr_common_hours": 0.3560170747979409,
+      "share_of_active_hours": 2.66058532877233
+    },
+    "GBPUSD/USDCHF": {
+      "common_hours": 57,
+      "hourly_corr_all_hours": 0.024247409021760306,
+      "hourly_corr_common_hours": 0.2338949462962839,
+      "share_of_active_hours": 2.1664766248574687
+    }
+  },
+  "question": "do the three sleeves genuinely diversify, or are they one bet in three wrappers?",
+  "reading": "a book whose sleeves are exposed at the same time and whose hourly P&L is positively correlated is NOT diversified, whatever the yearly correlation says",
+  "reproduction_check": {
+    "EURUSD": {
+      "gross_bps": 27.666073437668327,
+      "ok": true,
+      "r17": 27.666073437672043,
+      "trades": 561
+    },
+    "GBPUSD": {
+      "gross_bps": 14.279216003824192,
+      "ok": true,
+      "r17": 14.279216003840581,
+      "trades": 543
+    },
+    "USDCHF": {
+      "gross_bps": 11.476450009892865,
+      "ok": true,
+      "r17": 11.476450009900928,
+      "trades": 1731
+    }
+  },
+  "unit": "R33",
+  "verdict": "the book is NOT diversified the way R20's yearly -0.07 implied: the sleeves are open at the SAME TIME 99.4% of the time (all three open 89.4%, mean 2.87 concurrent), and in the hours when two of them actually close trades their P&L correlates at a median of 0.356 (range 0.234 to 0.377) -- POSITIVE, not negative. The all-hours figure of 0.031 is a sparse-sampling artefact of a series that is mostly zeros. The book's Sharpe is therefore carried by one bet in three wrappers, not by diversification.",
+  "verdict_correction": "the first verdict read 'the diversification is REAL' from the all-hours correlation of 0.031, which is diluted by hours with no realised P&L. The common-hours correlation -- the honest co-movement measure -- is 0.234 to 0.377. Numbers unchanged; the reading is reversed.",
+  "wave": "WAVE_PARAMS",
+  "why_common_hours_is_primary": "the all-hours series is mostly ZEROS -- P&L is only realised at an exit, so most hours carry no mark. Its low correlation measures sparse sampling, not independence. Co-movement is the correlation of the hours in which both sleeves actually closed a trade."
+}

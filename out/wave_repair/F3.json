@@ -1,0 +1,189 @@
+{
+  "unit": "F3",
+  "wave": "WAVE_REPAIR",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "verdict": "FIXED. The two pruned grids were REGENERATED with the MT5 Strategy Tester, archived IN-REPO under docs/k3_reports/ and docs/g1_reports/, and the three glob constants were repointed at them with __file__-relative resolution. Every pinned value reproduces EXACTLY (pre-K3 3314 / -421.21; K3 realised +366.79). The F3 defect (13 failed + 32 errors) is now 0 failed + 0 errors; the 4 fade test files are 85 passed. TWO OTHER failures remain in tests/test_verification_30y.py; they are PRE-EXISTING and NOT an F3 artifact (see residual_failures). No test was deleted, weakened, skipped or xfailed. No pinned constant was re-baselined.",
+
+  "the_defect": {
+    "claim": "Three respec modules resolved their K3 and pre-K3 (G1-fixed) grids from ~/.hermes/cache/scratch/, which Hermes prunes after 24h. Both grid dirs were GONE.",
+    "verified_before": "ls ~/.hermes/cache/scratch/g1_reports -> No such file or directory (F1, 2026-10-16)",
+    "constants_before": [
+      "src/mql5bots/respec/f1_fade_extreme.py:114 K3_GLOB     = ~/.hermes/cache/scratch/k3_reports/Apex_FadeExtreme_*.htm",
+      "src/mql5bots/respec/f1_fade_extreme.py:116 PRE_K3_GLOB = ~/.hermes/cache/scratch/g1_reports/Apex_FadeExtreme_*.htm",
+      "src/mql5bots/respec/k3_fade_extreme.py:110 PRE_K3_GLOB = ~/.hermes/cache/scratch/g1_reports/Apex_FadeExtreme_*.htm",
+      "src/mql5bots/respec/k3_fade_extreme.py:113 K3_GLOB     = ~/.hermes/cache/scratch/k3_reports/Apex_FadeExtreme_*.htm",
+      "src/mql5bots/respec/g1_fade_extreme.py:82  FIXED_GLOB  = ~/.hermes/cache/scratch/g1_reports/Apex_FadeExtreme_*.htm"
+    ]
+  },
+
+  "what_each_missing_grid_IS": {
+    "feed": "MT5 Strategy Tester Model=1 (1-minute OHLC, bar-modelled) -- NOT a tick feed",
+    "symbol": "EURUSD",
+    "timeframe": "H1 (tester config Period=60 MINUTES; the ENUM value is silently rejected)",
+    "window": "one tester pass per calendar year 2019..2024 (six passes per grid)",
+    "deposit": 10000, "currency": "USD", "leverage": "1:1", "optimization": 0, "visual": 0,
+    "ea_parameters": "InpMaxRiskPerTrade=0.01 InpMaxDrawdown=0.2 InpMaxDailyLoss=0.05 InpMaxPositions=3 InpMaxLot=1.0 InpLookback=20 InpSigma=2.5 InpAtrMult=1.5 InpExitAtMean=true InpMagic=20261011 InpSlippagePoints=20 (EA defaults; read out of the archived reports' Inputs: line, unchanged)",
+    "g1_reports_IS": "the G1-FIXED (pre-K3) book -- the current EA with ONLY the G1 same-hour churn fix (g_blockSignalBar), WITHOUT the K3 stopout-bar clause",
+    "k3_reports_IS": "the K3 book -- the current frozen mql5/Apex_FadeExtreme.mq5 (G1 fix + K3 g_stopoutBar clause), unchanged"
+  },
+
+  "how_the_two_EA_builds_were_obtained": {
+    "K3_build": "mql5/Apex_FadeExtreme.mq5 as it stands (UNCHANGED -- the frozen G1+K3 fixes). Compiled: `bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_FadeExtreme.mq5` -> 'Result: 0 errors, 0 warnings'. Deployed to MQL5/Experts/Advisors/AAH20/Apex_FadeExtreme.ex5.",
+    "G1_build": "Reconstructed EXACTLY as 'the current EA minus the K3 change': copied mql5/Apex_FadeExtreme.mq5 to a scratch variant and removed (a) the K3 declaration block + `datetime g_stopoutBar = 0;`, (b) the K3 arming lines in OnTradeTransaction (`datetime stopBar = iTime(_Symbol, PERIOD_H1, 0); if(stopBar>0) g_stopoutBar = stopBar;`), (c) the K3 clause in OnTick (`|| closedBar == g_stopoutBar`). The G1 source check survives verbatim (`DEAL_REASON_SL`, `closedBar == g_blockSignalBar`). Script: ~/.hermes/cache/scratch/f3_work/make_g1_variant.py (asserts each removed block occurs exactly once). Compiled -> 'Result: 0 errors, 0 warnings'. Deployed as Apex_FadeExtreme_G1.ex5.",
+    "derivation_is_verifiable": "the regenerated G1 grid reproduces G1.json's pre-K3 book EXACTLY (3314 / -421.21 / 3-of-6 / sl 2051 / tp 1263 / hour-after-stopout 1070), which is only possible if the reconstruction is the build that produced the original g1_reports."
+  },
+
+  "regenerated_results_match_the_pinned_values": {
+    "pre_k3_g1_fixed": {
+      "realised": 3314, "realised_net": -421.21, "carried": 5, "carried_net": 38.43,
+      "positive_years": 3, "years": 6,
+      "join": {"declared_trades": 3319, "matched": 3314, "unmatched": 5},
+      "same_hour_churn_after_stop": 0,
+      "entries_in_the_hour_after_a_stopout_hour": 1070,
+      "exit_reasons": {"sl": 2051, "tp": 1263},
+      "per_year_realised": {"2019": 526, "2020": 437, "2021": 619, "2022": 505, "2023": 631, "2024": 596},
+      "per_year_realised_net": {"2019": -110.75, "2020": -745.75, "2021": 45.31, "2022": -213.74, "2023": 213.79, "2024": 389.93},
+      "pinned_source": "out/wave_fix2/G1.json + tests/test_fix2_fade_extreme.py + tests/test_fix3_fade_extreme.py::test_pre_k3_totals_are_the_g1_record",
+      "match": "EXACT"
+    },
+    "k3_fixed": {
+      "realised": 2674, "realised_net": 366.79, "carried": 5, "carried_net": 38.38,
+      "positive_years": 3, "years": 6,
+      "join": {"declared_trades": 2679, "matched": 2674, "unmatched": 5},
+      "same_hour_churn_after_stop": 0,
+      "entries_in_the_hour_after_a_stopout_hour": 0,
+      "exit_reasons": {"sl": 1614, "tp": 1060},
+      "per_year_realised": {"2019": 410, "2020": 393, "2021": 518, "2022": 396, "2023": 511, "2024": 446},
+      "per_year_realised_net": {"2019": -122.74, "2020": -298.80, "2021": -1.71, "2022": 190.52, "2023": 539.63, "2024": 59.89},
+      "pinned_source": "out/wave_fix3/K3.json + tests/test_fix3_fade_extreme.py + tests/test_f1_fade_extreme.py",
+      "match": "EXACT"
+    },
+    "note": "EVERY pinned number reproduces. Nothing was re-baselined."
+  },
+
+  "discrepancy_resolution__5822_vs_5827_and_-1284.10_vs_-1173.25": {
+    "question": "F1 reported the in-repo ORIGINAL grid (docs/multi_year_fade) as 5822 trades / -1284.10; the wave owner's independent re-parse gave 5827 / -1173.25. Which is right, and what does the pinned test expect?",
+    "answer": "BOTH describe the same six reports under two different measurement conventions. Neither is a data difference.",
+    "f1_and_pinned": {
+      "measure": "the REALISED book: deals the strategy closed, net = profit + commission + swap, the 5 tester-boundary 'end of test' deals EXCLUDED (they are CARRIED, never profit)",
+      "trades": 5822, "net": -1284.10,
+      "pinned_by": "tests/test_fix3_fade_extreme.py::test_original_unmodified_totals (asserts realised==5822, realised_net==-1284.10, positive_years==1)"
+    },
+    "wave_owner_reparse": {
+      "measure": "the Profit column summed over ALL declared deals (5822 realised + 5 carried = 5827), SWAP EXCLUDED",
+      "trades": 5827, "net": -1173.25,
+      "reproduced": "sum(t.profit for t in all_trades) == -1173.25 exactly"
+    },
+    "third_variant": {
+      "measure": "all declared deals (5827), net = profit + commission + swap (the reports' own 'reported net')",
+      "net": -1236.28
+    },
+    "verification": {
+      "command": "PYTHONPATH=src:. /usr/bin/python3 - (load_all_trades over docs/multi_year_fade/Apex_FadeExtreme_*.htm)",
+      "realised": 5822, "realised_net": -1284.1,
+      "carried": 5, "carried_net": 47.82,
+      "all_deals_pnl": -1236.28, "all_deals_profit_only": -1173.25,
+      "join": {"declared_trades": 5827, "matched": 5822, "unmatched": 5}
+    },
+    "conclusion": "The pinned test expects the REALISED book: 5822 / -1284.10 (and the carried test expects 5822 + 5 == 5827). F1's number is the one the suite pins; the wave owner's -1173.25 is the same corpus measured as Profit-only over all deals. The 5 carried deals are worth +47.82 net (profit+comm+swap) and +110.85 as profit-only, which is exactly the gap. No data mismatch, no join difference.",
+    "corollary_f1_error": "F1's grid inventory listed out/wave_30y/reports/ as 'a THIRD distinct grid' with 2679 trades / 455.93. That 2679 / 455.93 is the SAME profit-only-over-all-deals convention applied to the K3 grid -- and it is in fact the K3 grid (see in_repo_k3_already_existed)."
+  },
+
+  "in_repo_k3_already_existed": {
+    "finding": "out/wave_30y/reports/Apex_FadeExtreme_EURUSD_2019..2024.htm ARE the K3 book, byte-for-byte equivalent to the pruned scratch k3_reports (same per-year realised counts, nets, carried counts, exit reasons).",
+    "evidence": "PYTHONPATH=src:. python3 -> k3.parse_book('out/wave_30y/reports/Apex_FadeExtreme_EURUSD_*.htm', YEARS) gives realised 2674, realised_net 366.79, carried 5, per-year identical to out/wave_fix3/K3.json.",
+    "why_it_matters": "The K3 grid was never actually lost -- it survives under a different filename scheme (Apex_FadeExtreme_EURUSD_YYYY.htm) that the K3_GLOB pattern (Apex_FadeExtreme_*.htm) does not match, and F1 mis-classified it as a third grid because of the profit-only measurement convention. F3 nevertheless REGENERATED it fresh (6 passes) so the archived docs/k3_reports/ has a clean, single-provenance provenance and is not merely a copy of a wave_30y artefact."
+  },
+
+  "changes_made": {
+    "new_in_repo_grid_dirs": {
+      "docs/k3_reports/Apex_FadeExtreme_YYYY.htm": "6 files, regenerated 2026-10-16 with the current (K3) EA build",
+      "docs/g1_reports/Apex_FadeExtreme_YYYY.htm": "6 files, regenerated 2026-10-16 with the G1-only EA build (raw tester names Apex_FadeExtreme_G1_YYYY.htm were normalised to Apex_FadeExtreme_YYYY.htm so the Apex_FadeExtreme_*.htm glob matches)"
+    },
+    "glob_constants_repointed": {
+      "src/mql5bots/respec/f1_fade_extreme.py": {
+        "K3_GLOB": "os.path.join(_REPO_ROOT, 'docs', 'k3_reports', 'Apex_FadeExtreme_*.htm')",
+        "PRE_K3_GLOB": "os.path.join(_REPO_ROOT, 'docs', 'g1_reports', 'Apex_FadeExtreme_*.htm')",
+        "docstring": "the EVIDENCE BOUNDARY now names docs/k3_reports/ and docs/g1_reports/ instead of the scratch dirs"
+      },
+      "src/mql5bots/respec/k3_fade_extreme.py": {
+        "PRE_K3_GLOB": "os.path.join(_REPO_ROOT, 'docs', 'g1_reports', 'Apex_FadeExtreme_*.htm')",
+        "K3_GLOB": "os.path.join(_REPO_ROOT, 'docs', 'k3_reports', 'Apex_FadeExtreme_*.htm')",
+        "docstring": "the EVIDENCE BOUNDARY now names the in-repo dirs"
+      },
+      "src/mql5bots/respec/g1_fade_extreme.py": {
+        "FIXED_GLOB": "os.path.join(_REPO_ROOT, 'docs', 'g1_reports', 'Apex_FadeExtreme_*.htm')"
+      },
+      "resolution": "__file__-relative via the modules' existing _REPO_ROOT (no absolute home path)"
+    },
+    "NOT_changed": [
+      "mql5/Apex_FadeExtreme.mq5 (the frozen EA -- the G1 and K3 source checks still pass)",
+      "out/wave_system/F1.json, out/wave_fix2/G1.json, out/wave_fix3/K3.json (frozen records)",
+      "any test file (none deleted, weakened, skipped or xfailed)",
+      "docs/multi_year_fade/ (the ORIGINAL pre-G1 grid -- untouched)",
+      "out/wave_30y/ (untouched)"
+    ]
+  },
+
+  "verification": {
+    "targeted_tests": {
+      "command": "/usr/bin/python3 -m pytest tests/test_fix3_fade_extreme.py tests/test_f1_fade_extreme.py tests/test_fix2_fade_extreme.py tests/test_fade_extreme.py -p no:cacheprovider",
+      "before": "13 failed, 40 passed, 32 errors",
+      "after": "85 passed"
+    },
+    "full_suite": {
+      "command": "/usr/bin/python3 -m pytest -p no:cacheprovider  (backgrounded; log ~/.hermes/cache/scratch/f3_work/full_suite.log)",
+      "result": "2 failed, 2286 passed, 6 skipped, 1 xfailed in 111.99s"
+    },
+    "f3_defect_resolved": "0 failed + 0 errors across the four fade files; every pinned value reproduced",
+    "residual_failures": {
+      "count": 2,
+      "tests": [
+        "tests/test_verification_30y.py::test_the_corpus_is_short_of_the_record_and_says_so",
+        "tests/test_verification_30y.py::test_cli_reconciles_the_corpus"
+      ],
+      "cause": "out/wave_30y/reports/Apex_SessionBreak_EURUSD_2024.htm and Apex_ExecutionAC_EURUSD_2024.htm were created 2026-10-16 01:54 (BEFORE F3 started at ~02:05). The test pins 27 reports per bot (2024 absent); the corpus now holds 28 (168 total vs the pinned 166).",
+      "is_it_F3": "NO. F3 touched only docs/k3_reports, docs/g1_reports and the 3 respec glob constants. These tests read out/wave_30y/ and tools/verification_report.py -- zero overlap. The failing assertion (reports_present == 27, got 28) is a pure function of out/wave_30y/reports contents.",
+      "why_not_fixed_here": "Fixing it needs either deleting another unit's 2024 reports (destructive, outside F3's ownership) or re-baselining the pinned test 27 -> 28 (weakening a pinned test, forbidden). It is reported to the wave owner, not papered over."
+    }
+  },
+
+  "commands": [
+    "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_FadeExtreme.mq5",
+    "/usr/bin/python3 ~/.hermes/cache/scratch/f3_work/make_g1_variant.py   # -> Apex_FadeExtreme_G1.mq5",
+    "bash ~/knowledge/mt5-install/compile_mql5.sh ~/.hermes/cache/scratch/f3_work/Apex_FadeExtreme_G1.mq5",
+    "cp mql5/Apex_FadeExtreme.ex5 \"$MP/MQL5/Experts/Advisors/AAH20/Apex_FadeExtreme.ex5\"",
+    "cp ~/.hermes/cache/scratch/f3_work/Apex_FadeExtreme_G1.ex5 \"$MP/MQL5/Experts/Advisors/AAH20/Apex_FadeExtreme_G1.ex5\"",
+    "bash ~/knowledge/mt5-install/tester_lock.sh bash ~/.hermes/cache/scratch/f3_work/run_f3_pass.sh <EA> <OUT> <RPT> <YEAR>   # one locked pass",
+    "bash ~/.hermes/cache/scratch/f3_work/run_f3_grid.sh Apex_FadeExtreme    ~/.hermes/cache/scratch/f3_work/k3_raw F3K3 2019 2024",
+    "bash ~/.hermes/cache/scratch/f3_work/run_f3_grid.sh Apex_FadeExtreme_G1 ~/.hermes/cache/scratch/f3_work/g1_raw F3G1 2019 2024",
+    "bash ~/.hermes/cache/scratch/f3_work/run_retry.sh   # re-run the years a Wine mmdevapi assertion left as NO REPORT",
+    "PYTHONPATH=src:. /usr/bin/python3 -  # k3.parse_book over the regenerated + archived grids; asserts the pinned totals",
+    "/usr/bin/python3 -m pytest tests/test_fix3_fade_extreme.py tests/test_f1_fade_extreme.py tests/test_fix2_fade_extreme.py tests/test_fade_extreme.py -p no:cacheprovider",
+    "/usr/bin/python3 -m pytest -p no:cacheprovider"
+  ],
+
+  "tester_invocation_facts_learned": [
+    "Expert path in the tester ini MUST use SINGLE backslashes: 'Expert=Advisors\\AAH20\\Apex_FadeExtreme.ex5'. DOUBLE backslashes ('\\\\\\\\' in the printf format, i.e. '\\\\' in the file) silently fall back to the built-in example EA -- a run so produced is a report for 'Moving Average', NOT the bot. This cost one wasted smoke run and is a real trap (run_pass30y.sh carries the double-backslash form).",
+    "Period must be the MINUTES value 60 for H1 (the ENUM value is silently rejected).",
+    "Model=1 is 1-minute OHLC -- never call it real ticks.",
+    "A Wine 'Assertion failed: ... mmdevapi_private.h' crash makes the tester return NO REPORT for that year; it is NOT a bot result. Re-run under tester_lock.sh. Observed on 2020 (K3) and 2019/2020/2022/2023 (G1) and all recovered on retry.",
+    "A ~15-20s per H1-year pass once the tester cache is warm."
+  ],
+
+  "artifacts": [
+    "out/wave_repair/F3.json",
+    "docs/k3_reports/Apex_FadeExtreme_{2019,2020,2021,2022,2023,2024}.htm",
+    "docs/g1_reports/Apex_FadeExtreme_{2019,2020,2021,2022,2023,2024}.htm",
+    "src/mql5bots/respec/f1_fade_extreme.py (K3_GLOB, PRE_K3_GLOB + docstring)",
+    "src/mql5bots/respec/k3_fade_extreme.py (PRE_K3_GLOB, K3_GLOB + docstring)",
+    "src/mql5bots/respec/g1_fade_extreme.py (FIXED_GLOB)",
+    "~/.hermes/cache/scratch/f3_work/ (ephemeral: make_g1_variant.py, run_f3_pass.sh, run_f3_grid.sh, run_retry.sh, run_both.sh, k3_raw/, g1_raw/, full_suite.log, Apex_FadeExtreme_G1.{mq5,ex5})"
+  ],
+
+  "recommendation_to_parent": [
+    "F3's defect is closed and durable: the grids live in-repo and the constants resolve relative to the repo, so a scratch prune can no longer break them.",
+    "Two failures remain in tests/test_verification_30y.py and are NOT F3's: two 2024 reports were added to out/wave_30y/reports at 01:54 by another unit, invalidating that test's pinned 'corpus is short' count. The wave owner should decide between (a) re-baselining that test's 27 -> 28 with the corpus change documented, or (b) removing the two reports if they were added in error. F3 does neither (own-file + no-weakening rules).",
+    "The G1-only EA build is a scratch artifact. If the wave wants it durable, add it under mql5/ (e.g. mql5/Apex_FadeExtreme_G1.mq5) -- but that is outside F3's ownership, so it is left to the owner's call."
+  ]
+}

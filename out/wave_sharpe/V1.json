@@ -1,0 +1,510 @@
+{
+ "benchmark_declaration": {
+  "both_reported": true,
+  "declared_at": "2026-10-18T04:00:00+00:00",
+  "declared_before_the_run": true,
+  "primary_benchmark": "cash",
+  "rule": "Rule 1 -- the benchmark must match the exposure, and BOTH are reported on every candidate",
+  "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+  "secondary_benchmark_definition": "the equal-weight buy-and-hold of the SAME 48-symbol universe on the IDENTICAL date axis -- the market this book is neutral to, and the harder of the two",
+  "why_the_primary_is_cash": "the book is MARKET-NEUTRAL: the weights sum to zero, so it holds no net market exposure. Measuring it against buy-and-hold of one leg would be a category error, so the exposure-matched benchmark is cash"
+ },
+ "both_benchmarks_reported": true,
+ "candidate": {
+  "annualized_sharpe": 0.08518713483169148,
+  "benchmarks_declared_at": "2026-10-18T04:00:00+00:00",
+  "buyhold_total_return": 7936.195022926422,
+  "cash_total_return": 0.0,
+  "cost_drag": 1.0116360000000042,
+  "deflated_sharpe_bar": 0.38896221454321733,
+  "deflated_sharpe_bar_before_the_candidate": 0.38542114429361674,
+  "deflated_sharpe_bar_if_the_family_were_declared": 0.41987190504800176,
+  "deflated_sharpe_phi_z": 0.0002136361672228827,
+  "execution_lag_sessions": 1,
+  "family": "cross_sectional_vol_scaled",
+  "gross_total_return": 1.9620795696772575,
+  "how_the_book_is_formed": "the top 10 long and the bottom 10 short, each side weighted by 1/sigma over the same trailing window and rescaled to a half of the gross, dollar-neutral, gross 1.0, rebalanced every 21 sessions, executed one session late",
+  "hypothesis": "rank the 48 instruments of the corpus by their trailing 252-session return exactly as the S2 cross-sectional book does, but build the book by INVERSE VOLATILITY within each side -- each selected instrument weighted 1/sigma over the same trailing window, each side rescaled to a half of the gross -- so the book stays dollar-neutral with gross 1.0 and no single name dominates its risk, rebalanced every 21 sessions and executed one session late, at the measured 22.185 bps cost charged on the traded notional; the exposure is market-neutral, so the primary benchmark is cash and the equal-weight buy-and-hold of the same universe is reported beside it",
+  "id": "xs_vol_lk252_ns10_rb21",
+  "information_ratio": 0.08518713483169148,
+  "information_ratio_vs_buyhold": -0.8988842862573299,
+  "measured_cost_bps": 22.185,
+  "n_observations": 9569,
+  "n_trials": 26,
+  "n_trials_after": 26,
+  "n_trials_before": 25,
+  "n_trials_source": "registry.n_trials()",
+  "net_total_return": 0.07620192273486581,
+  "over_what_window": "the trailing 252 sessions ending on the rebalance session",
+  "params": {
+   "lookback_sessions": 252,
+   "measured_cost_bps": 22.185,
+   "n_side": 10,
+   "rebalance_sessions": 21,
+   "universe_declared_symbols": 48,
+   "universe_symbols": 48,
+   "weighting": "inverse_volatility"
+  },
+  "pbo": 0.3006993006993007,
+  "primary_benchmark": "cash",
+  "promoted": false,
+  "rebalances": 670,
+  "registered_at": "2026-10-18T04:00:00+00:00",
+  "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+  "source": "out/wave_sharpe/V1.json",
+  "status": "retired",
+  "trial_matrix": {
+   "axis": "the intersection of every variant's measured sessions",
+   "axis_first": "1997-03-05",
+   "axis_last": "2026-10-12",
+   "common_sessions": 7448,
+   "note": "every trial is read on the IDENTICAL sessions -- the intersection of the variants' own measured windows -- so no trial is compared on a different calendar period and none is padded. A variant whose book starts later SHORTENS the common span rather than being dropped, and the span each variant gave up is recorded.",
+   "pbo_shape_note": "CSCV needs a period count with an even divisor; the aligned axis is truncated to an EVEN width when it is odd, so the statistic is NOT MEASURED only when it genuinely cannot be formed",
+   "trials_in_the_matrix": 13,
+   "variant_spans": {
+    "primary": {
+     "first": "1988-10-13",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns10_rb21": {
+     "first": "1988-04-15",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns10_rb63": {
+     "first": "1988-06-15",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns12_rb21": {
+     "first": "1996-08-05",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns12_rb63": {
+     "first": "1996-09-04",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns8_rb21": {
+     "first": "1982-07-23",
+     "last": "2026-10-12"
+    },
+    "xs_lk126_ns8_rb63": {
+     "first": "1982-09-22",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns10_rb63": {
+     "first": "1988-12-13",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns12_rb21": {
+     "first": "1997-02-03",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns12_rb63": {
+     "first": "1997-03-05",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns8_rb21": {
+     "first": "1983-01-20",
+     "last": "2026-10-12"
+    },
+    "xs_lk252_ns8_rb63": {
+     "first": "1983-03-22",
+     "last": "2026-10-12"
+    },
+    "xs_vol_lk252_ns10_rb21": {
+     "first": "1988-10-13",
+     "last": "2026-10-12"
+    }
+   },
+   "width_used_by_pbo": 7448
+  },
+  "trial_sharpe_variance": 0.006255326206482035,
+  "turnover_total": 456.0,
+  "version": 1,
+  "weighting_rule_in_words": "Within each side of the market-neutral book the position size is set by INVERSE VOLATILITY: a selected instrument's raw weight is 1/sigma, where sigma is the sample standard deviation of its daily close-to-close returns over the SAME declared trailing lookback the ranking uses. Each side is then rescaled so the long side sums to +0.5 and the short side to -0.5, which leaves the book DOLLAR-NEUTRAL (the weights sum to zero) and GROSS 1.0 -- so the exposure is unchanged and only the DISTRIBUTION OF RISK across the names changes. A name with twice the volatility of another receives half the weight, so no single name dominates the book's risk. The ranking, the lookback, n_side, the rebalance cadence, the execution lag and the measured cost are the S2 book's own, unchanged: this is a rule about how the book is BUILT.",
+  "what_changed": "HOW THE BOOK IS BUILT: each side weighted by INVERSE VOLATILITY over the same declared trailing window, instead of equally. The ranking, the lookback, n_side, the cadence, the lag and the cost are unchanged.",
+  "what_is_ranked": "the 48 instruments of the corpus, by their own trailing return"
+ },
+ "candidate_id": "xs_vol_lk252_ns10_rb21",
+ "cost_decomposition": {
+  "cost_drag": 1.0116360000000042,
+  "gross_total_return": 1.9620795696772575,
+  "measured_cost_bps": 22.185,
+  "net_total_return": 0.07620192273486581,
+  "note": "gross is the book's return before cost; cost drag is the measured 22.185 bps charged on the traded notional sum|w_new - w_old|, SUMMED over the rebalances; net is the compounded return of the per-session (gross - cost) series. The three do not satisfy net = gross - cost_drag arithmetically, because the totals compound while the drag is a sum -- the same convention S2's own decomposition uses.",
+  "rebalances": 670,
+  "turnover_total": 456.0
+ },
+ "cost_sweep": {
+  "0.0": {
+   "annualized_sharpe": 0.21460541292719035,
+   "cost_bps_per_change": 0.0,
+   "cost_drag": 0.0,
+   "gross_total_return": 1.9620795696772575,
+   "information_ratio": 0.21460541292719032,
+   "information_ratio_vs_buyhold": -0.8012880793970633,
+   "n_observations": 9569,
+   "net_total_return": 1.9620795696772575,
+   "rebalances": 670,
+   "turnover_total": 456.0
+  },
+  "22.185": {
+   "annualized_sharpe": 0.08518713483169148,
+   "cost_bps_per_change": 22.185,
+   "cost_drag": 1.0116360000000042,
+   "gross_total_return": 1.9620795696772575,
+   "information_ratio": 0.08518713483169148,
+   "information_ratio_vs_buyhold": -0.8988842862573299,
+   "n_observations": 9569,
+   "net_total_return": 0.07620192273486581,
+   "rebalances": 670,
+   "turnover_total": 456.0
+  },
+  "5.0": {
+   "annualized_sharpe": 0.18544631775360762,
+   "cost_bps_per_change": 5.0,
+   "cost_drag": 0.22800000000000017,
+   "gross_total_return": 1.9620795696772575,
+   "information_ratio": 0.18544631775360762,
+   "information_ratio_vs_buyhold": -0.8233422094476612,
+   "n_observations": 9569,
+   "net_total_return": 1.3582114999089714,
+   "rebalances": 670,
+   "turnover_total": 456.0
+  }
+ },
+ "data_quality": {
+  "annualized_sharpe_without_the_outlier_session": -0.08302780138860263,
+  "bar_at_n_trials_after_as_measured": 0.38896221454321733,
+  "bar_at_n_trials_after_with_normal_moments": 0.17864838011700673,
+  "bar_at_n_trials_after_without_the_outlier_session": 0.17969383260710314,
+  "construction_comparison": {
+   "equal_weight_book_annualized_sharpe_as_measured": 0.19312265646915852,
+   "equal_weight_book_annualized_sharpe_without_the_outlier_session": 0.1291832990311743,
+   "equal_weight_book_net_total_return_as_measured": 0.9869750082061213,
+   "inverse_volatility_book_annualized_sharpe_as_measured": 0.08518713483169148,
+   "inverse_volatility_book_annualized_sharpe_without_the_outlier_session": -0.08302780138860263,
+   "inverse_volatility_book_net_total_return_as_measured": 0.07620192273486581,
+   "note": "the SAME single session removed from both books, so the two constructions are read on the identical artefact-free series. Whatever the construction change achieved is what survives here."
+  },
+  "culprit": {
+   "close_after": 11.458181381225586,
+   "close_before": 1.1621681451797485,
+   "contribution_to_the_session": 1.034538137892506,
+   "single_session_return": 8.859314617037096,
+   "symbol": "HUBB"
+  },
+  "information_ratio_vs_cash_without_the_outlier_session": -0.08302780138860263,
+  "net_return_that_session": 1.039486045199954,
+  "note": "the book is measured on the corpus AS IT IS and nothing is dropped. The most extreme session is NAMED here because it inflates the book's higher moments and the deflated-Sharpe bar is sensitive to them: the bar under the measured moments is reported beside the bar with that one session removed and the bar with normal moments at the same n_trials and the same trial variance, so the reader can see how much of the bar is the search's breadth and how much is one implausible price. The construction comparison reads BOTH books on the identical artefact-free series.",
+  "outlier_session": "1994-10-31",
+  "raw_kurtosis_as_measured": 4298.682835347784,
+  "raw_kurtosis_without_the_outlier_session": 9.116998040068689,
+  "skew_as_measured": 53.59276167113557,
+  "skew_without_the_outlier_session": -0.34992618119296887
+ },
+ "declared_at": "2026-10-18T04:00:00+00:00",
+ "deliverable": "the volatility-scaled / risk-parity cross-sectional book: the S2 ranking with each side weighted by inverse volatility over the same declared window, ONE candidate pre-registered, BOTH benchmarks reported, the measured cost charged, and the cost sweep reported so the reader sees where the construction dies",
+ "detector": {
+  "addresses": [
+   "Apex_FadeExtreme",
+   "yield_curve_regime"
+  ],
+  "admitted": true,
+  "kind": "admission",
+  "matched_failures": [],
+  "reason": "ADMITTED: cause class 'information_ratio_insufficient' in region 'cross_sectional_vol_scaled_lookback_sessions_252' carries a declared change anchored to Apex_FadeExtreme, yield_curve_regime.",
+  "region_declared_before_evaluation": true
+ },
+ "eliminated_regions": [
+  "cross_sectional_vol_scaled_lookback_sessions_252"
+ ],
+ "evaluated_at": "2026-10-18T13:47:24.052284+00:00",
+ "evidence_boundary": "MEASURED HERE: the inverse-volatility book on the 48-symbol DCC long-history corpus, the measured-cost net, the cost sweep at 0 / 5 / 22.185 bps, the information ratio against BOTH the declared primary benchmark (cash) and the equal-weight buy-and-hold of the same universe, and the deflated Sharpe and PBO wired from signalterm. NOT MEASURED HERE: no fleet bot was re-run, no MQL5 was compiled, no live or paper trading was performed, and no candidate is promoted.",
+ "family": "cross_sectional_vol_scaled",
+ "gate_evidence": {
+  "buyhold_total_return": 7936.195022926422,
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": true,
+   "positive_net_at_measured_cost": true
+  },
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.vol_scaled",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": 0.0002136361672228827,
+  "gate_passed": false,
+  "information_ratio": 0.08518713483169148,
+  "measured_cost_bps": 22.185,
+  "net_total_return": 0.07620192273486581,
+  "not_measured": [],
+  "pbo": 0.3006993006993007,
+  "record": "out/wave_sharpe/V1.json",
+  "window": "1988-10-13..2026-10-12"
+ },
+ "gate_evidence_secondary_benchmark": {
+  "buyhold_total_return": 7936.195022926422,
+  "checks": {
+   "deflated_sharpe_ge_0.97": false,
+   "pbo_below_0.5": true,
+   "positive_information_ratio": false,
+   "positive_net_at_measured_cost": true
+  },
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.vol_scaled",
+  "definition": "positive net at the MEASURED cost; positive information ratio against buy-and-hold on the IDENTICAL window; deflated Sharpe Phi(z) >= 0.97; PBO < 0.5",
+  "deflated_sharpe_phi_z": 0.0002136361672228827,
+  "gate_passed": false,
+  "information_ratio": -0.8988842862573299,
+  "measured_cost_bps": 22.185,
+  "net_total_return": 0.07620192273486581,
+  "not_measured": [],
+  "pbo": 0.3006993006993007,
+  "record": "out/wave_sharpe/V1.json",
+  "window": "1988-10-13..2026-10-12"
+ },
+ "generated_at": "2026-10-18T13:47:24.063146+00:00",
+ "held_out": {
+  "cpcv_note": null,
+  "cpcv_paths": 28,
+  "definition": "the FIXED rule's chronological holdout: the second half of the measured series, which chose nothing; plus the information ratio inside each purged fold. The rule is pre-registered, so there is no parameter to re-fit.",
+  "embargo_sessions": 1,
+  "in_sample_annualized": 0.04255464403597542,
+  "n_observations": 9569,
+  "n_splits": 6,
+  "out_of_sample_annualized": -0.03709237274313437,
+  "purge_sessions": 21,
+  "purged_folds": [
+   {
+    "annualized_return": 0.1476663776010554,
+    "fold": 0,
+    "information_ratio": 0.4578609749544944,
+    "n_test": 1595
+   },
+   {
+    "annualized_return": 0.04106248549820668,
+    "fold": 1,
+    "information_ratio": 0.3537835018307082,
+    "n_test": 1595
+   },
+   {
+    "annualized_return": -0.051470254422703254,
+    "fold": 2,
+    "information_ratio": -0.35649658865232897,
+    "n_test": 1595
+   },
+   {
+    "annualized_return": -0.09545516632851647,
+    "fold": 3,
+    "information_ratio": -0.9626154420837933,
+    "n_test": 1595
+   },
+   {
+    "annualized_return": -0.06746099280558049,
+    "fold": 4,
+    "information_ratio": -0.6762977603516515,
+    "n_test": 1595
+   },
+   {
+    "annualized_return": 0.058312514710323615,
+    "fold": 5,
+    "information_ratio": 0.43956221643030186,
+    "n_test": 1594
+   }
+  ],
+  "walk_forward_efficiency": -0.8716410061326496
+ },
+ "iron_rules_upheld": {
+  "a_failed_candidate_is_retired_with_its_reason": true,
+  "both_benchmarks_reported_on_every_candidate": true,
+  "no_performance_claim_no_superlative": true,
+  "no_promise_of_a_positive_result": true,
+  "none_is_not_measured_never_zero": true,
+  "one_candidate_no_variants": true,
+  "the_14_bots_stay_withheld": true,
+  "the_benchmark_is_declared_before_the_run": true,
+  "the_construction_change_is_declared_before_the_run": true,
+  "the_cost_sweep_is_reported": true,
+  "the_gate_is_unchanged_no_raw_return_promotion": true,
+  "the_retired_region_is_eliminated_and_a_repeat_is_refused": true
+ },
+ "labels": {
+  "fetched": [
+   "the measured cost 22.185 bps (out/wave_alpha/A2.json :: cost_model.measured_mean_bps_per_change)",
+   "the corpus shape: 48 symbols, the DCC long-history panel",
+   "the inherited registry size (25 trials) and S2's own reported numbers"
+  ],
+  "inferred": [
+   "that inverse-volatility weighting is a CONSTRUCTION rule rather than a parameter re-selection: it changes how the book is built, and no parameter of it is fitted",
+   "that a bar set by search breadth is the reason the gap is 3.2x rather than a construction defect -- an inference from the arithmetic, stated as such"
+  ],
+  "unverified": [
+   "that volatility scaling raises a Sharpe by tens of percent in general -- a prior, not a measurement of this book",
+   "the effect of the construction on any window other than the one measured here"
+  ]
+ },
+ "measurement": {
+  "annualized_sharpe": 0.08518713483169148,
+  "axis_first": "1970-01-02",
+  "axis_last": "2026-10-12",
+  "book_formed": true,
+  "buyhold_total_return": 7936.195022926422,
+  "cash_total_return": 0.0,
+  "cost_bps_per_change": 22.185,
+  "cost_drag": 1.0116360000000042,
+  "first_book_date": "1988-10-13",
+  "gross_total_return": 1.9620795696772575,
+  "information_ratio": 0.08518713483169148,
+  "information_ratio_vs_buyhold": -0.8988842862573299,
+  "lookback_sessions": 252,
+  "n_axis": 14316,
+  "n_observations": 9569,
+  "n_ranked_max": 48,
+  "n_ranked_min": 2,
+  "n_side": 10,
+  "n_unmeasured_sessions": 0,
+  "net_total_return": 0.07620192273486581,
+  "primary_benchmark": "cash",
+  "raw_kurtosis": 4298.682835347784,
+  "rebalance_sessions": 21,
+  "rebalances": 670,
+  "secondary_benchmark": "equal_weight_buyhold_of_the_same_universe",
+  "skew": 53.59276167113557,
+  "turnover_total": 456.0,
+  "unmeasured_sessions": [],
+  "weighting": "inverse_volatility",
+  "window": "1988-10-13..2026-10-12"
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative. It records the weighting rule, the two benchmarks declared before the run, what the measured cost left, the cost sweep, and what the unchanged gate said. Nothing is promoted and no bot is named as passing.",
+ "parameter_region": {
+  "centre": {
+   "lookback_sessions": 252.0,
+   "n_side": 10.0,
+   "rebalance_sessions": 21.0
+  },
+  "declared_at": "2026-10-18T04:00:00+00:00",
+  "declared_before_evaluation": true,
+  "digest": "b40a808916810360a92719913dae0d4b0774b362821ac914e1458e539889b15e",
+  "half_width": {
+   "lookback_sessions": 63.0,
+   "n_side": 2.0,
+   "rebalance_sessions": 0.0
+  },
+  "name": "cross_sectional_vol_scaled_lookback_sessions_252"
+ },
+ "pbo_sensitivity": {
+  "alternative_first_rows_truncation": 0.9015151515151515,
+  "declared_alignment_intersection": 0.3006993006993007,
+  "note": "the PBO is a property of the TRIAL MATRIX and its alignment changes the reading, so both are reported and neither is hidden. The gate is fed the declared one.",
+  "which_one_the_gate_reads": "declared_alignment_intersection"
+ },
+ "promoted": [],
+ "refusals_measured": [
+  {
+   "candidate_id": "control_repeat_of_the_retired_ground",
+   "kind": "repeat_refused",
+   "matched_failures": [
+    "xs_vol_lk252_ns10_rb21"
+   ],
+   "outcome": "REFUSED",
+   "reason": "REFUSED: cause class 'information_ratio_insufficient' and parameter region 'cross_sectional_vol_scaled_lookback_sessions_252' match retired failure(s) xs_vol_lk252_ns10_rb21, and no declared change states what differs and why. A repeat is (cause class, parameter region) \u2014 not the exact parameters \u2014 so this is the same failure re-purchased under a new name.",
+   "refused": true,
+   "what_was_attempted": "a repeat of the ground this candidate occupied, with no declared change"
+  }
+ ],
+ "registry": {
+  "candidates_registered_by_this_unit": 1,
+  "n_trials_after": 26,
+  "n_trials_before": 25,
+  "n_trials_source": "registry.n_trials()",
+  "note": "ONE candidate is registered, so n_trials rises by exactly one (25 -> 26). The wave raises the Sharpe of the CONSTRUCTION, not the size of the family -- but the candidate still raises the bar for whoever comes next."
+ },
+ "reproduce": {
+  "command": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -m mql5bots.shape.vol_scaled",
+  "gate": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "tests": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_vol_scaled.py -ra"
+ },
+ "sharpe_vs_bar": {
+  "bar_at_n_trials_after": 0.38896221454321733,
+  "bar_at_n_trials_before": 0.38542114429361674,
+  "bar_if_the_declared_family_were_counted_as_trials": 0.41987190504800176,
+  "bar_over_raw": 4.565973668579295,
+  "bar_with_normal_moments_at_the_same_n_trials_and_variance": 0.17864838011700673,
+  "clears_the_bar": false,
+  "deflated_sharpe_phi_z": 0.0002136361672228827,
+  "n_trials_after": 26,
+  "n_trials_before": 25,
+  "raw_sharpe": 0.08518713483169148,
+  "shortfall_to_the_bar": 0.30377507971152584
+ },
+ "sources": {
+  "corpus": {
+   "bars": 392321,
+   "dir": "~/knowledge/dcc-phase-signals/data/long_history",
+   "manifest": "coverage_manifest.json",
+   "sessions": 14316,
+   "symbols": 48
+  },
+  "cost": {
+   "field": "cost_model.measured_mean_bps_per_change",
+   "record": "out/wave_alpha/A2.json",
+   "value": 22.185
+  },
+  "inherited": {
+   "n_trials_before": 25,
+   "record": "out/wave_shape/S2.json",
+   "reproduction": {
+    "measured_annualized_sharpe": 0.19312265646915852,
+    "measured_net_total_return": 0.9869750082061213,
+    "s2_reported_annualized_sharpe": 0.19312265646915852,
+    "s2_reported_net_total_return": 0.9869750082061213,
+    "what": "the equal-weight book re-measured here, at S2's own parameters and the measured cost, is the control that shows this harness measures what S2's did"
+   },
+   "s2_deflated_sharpe_bar": 0.15501132292528974,
+   "s2_raw_sharpe": 0.19312265646915852,
+   "sha256_12": "16b5b9781d7c"
+  },
+  "statistics": {
+   "cpcv": "signalterm.backtest.validate.cpcv",
+   "deflated_sharpe": "signalterm.backtest.metrics.deflated",
+   "information_ratio": "signalterm.backtest.metrics.benchmark",
+   "note": "wired, not rebuilt -- reached through the adapter mql5bots.shape.cross_sectional",
+   "pbo": "signalterm.backtest.metrics.pbo",
+   "purged_kfold": "signalterm.backtest.validate.purged_kfold"
+  }
+ },
+ "tdd": {
+  "green": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_vol_scaled.py -ra",
+  "green_result": "50 passed",
+  "iron_law": "the test file was written FIRST; the module was created as a STUB so the first run failed with ASSERTIONS about the missing behaviour, never an import error",
+  "red": "tests/test_vol_scaled.py against the stub -> 37 failed, 10 passed, 0 collection errors (assertion failures, not ImportError)"
+ },
+ "the_artefact_finding": {
+  "labels": {
+   "the_effect_on_the_sharpe_and_the_bar": "FETCHED (recomputed here)",
+   "the_session_and_the_move": "FETCHED (the corpus itself)"
+  },
+  "no_silent_exclusion": "the primary measurement is the corpus AS IT IS; this block names the session and reads both books again with it removed, so the reader sees both readings and neither is hidden.",
+  "statement": "The book's measured positive net and its positive information ratio against the declared primary benchmark (cash) are carried by ONE implausible corpus price. On the session 1994-10-31 the held name HUBB moves 1.1621681451797485 -> 11.458181381225586 (a single-session return of 8.859314617037096) and contributes 1.034538137892506 to that session's book return of 1.039486045199954. Removing that ONE session, the inverse-volatility book's annualized Sharpe is -0.0830 and its information ratio against cash is -0.0830, while the equal-weight book S2 measured -- read on the IDENTICAL artefact-free series -- is 0.1292. The construction change therefore did NOT improve the book once the artefact is out; it AMPLIFIED it, because inverse-volatility weighting gives the LARGEST weight to the LOWEST-volatility names and the affected name was one of them.",
+  "the_two_conditions_it_carries": [
+   "positive_net_at_measured_cost",
+   "positive_information_ratio (against the declared primary benchmark, cash)"
+  ]
+ },
+ "unit": "V1",
+ "verdict": {
+  "failed_conditions": [
+   "deflated_sharpe_ge_0.97"
+  ],
+  "gate_passed": false,
+  "not_measured": [],
+  "reason": "failed the gate: deflated_sharpe_ge_0.97",
+  "status": "retired",
+  "the_answer_to_the_brief": "the book is market-neutral, so the declared primary benchmark is cash and the ratio the gate reads is the one against cash (0.0852); against the HARDER benchmark, equal-weight buy-and-hold of the same universe, it is -0.8989; the book clears the friendlier benchmark and does NOT clear buy-and-hold -- it is reported exactly that way; the inverse-volatility construction moved the raw Sharpe from S2's 0.1931 to 0.0852 (-55.9%), and the bar at the current n_trials is 0.3890: the shortfall is 0.3038 and the bar is 4.57 times the raw Sharpe. Volatility scaling moves a Sharpe by tens of percent, not by the factor the bar requires, so the honest finding is NOT that the construction failed but that the bar this book must clear is set by the SIZE OF THE SEARCH that found it -- a structural finding about search breadth, not about the signal; the PBO is 0.3007, and the PBO reading moves with the trial matrix's alignment (0.3007 under the declared intersection alignment, 0.9015 under a first-rows truncation), so the PBO condition is reported as alignment-sensitive; the unchanged gate says gate_passed = False, and under the second benchmark gate_passed = False; DATA QUALITY: the corpus carries at least one implausible single-session move, and the deflated-Sharpe bar is sensitive to the book's higher moments, so the bar under the measured moments is reported beside the bar with that one session removed and the bar with normal moments at the same n_trials and the same trial variance; the candidate fails under all of them. The book's positive net and its positive ratio against cash are carried by that one session: see the_artefact_finding"
+ },
+ "wave": "WAVE_SHARPE",
+ "weighting_rule_in_words": "Within each side of the market-neutral book the position size is set by INVERSE VOLATILITY: a selected instrument's raw weight is 1/sigma, where sigma is the sample standard deviation of its daily close-to-close returns over the SAME declared trailing lookback the ranking uses. Each side is then rescaled so the long side sums to +0.5 and the short side to -0.5, which leaves the book DOLLAR-NEUTRAL (the weights sum to zero) and GROSS 1.0 -- so the exposure is unchanged and only the DISTRIBUTION OF RISK across the names changes. A name with twice the volatility of another receives half the weight, so no single name dominates the book's risk. The ranking, the lookback, n_side, the rebalance cadence, the execution lag and the measured cost are the S2 book's own, unchanged: this is a rule about how the book is BUILT.",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

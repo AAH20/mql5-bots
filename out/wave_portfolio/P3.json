@@ -1,0 +1,4224 @@
+{
+ "unit": "P3",
+ "wave": "WAVE_PORTFOLIO",
+ "deliverable": "the verdict: whether diversification rescues anything, which combination (if any) beats its best member, whether the improvement is a cost result or a diversification result, and what the answer closes",
+ "document": "docs/WAVE_PORTFOLIO_VERDICT.md",
+ "generated_at": "2026-10-20T05:19:11.021795+00:00",
+ "disk_free_kb_at_write": "811304",
+ "labels": {
+  "FETCHED": "read out of a named record, or produced by the command named beside it",
+  "INFERRED": "arithmetic or a causal reading of fetched values, operands named",
+  "UNVERIFIED": "a claim this unit could not confirm, with the reason stated",
+  "convention": "the three labels are the brief's; MEASURED appears beside FETCHED where the figure is this unit's own computation, so a record's number and this unit's number are distinguishable"
+ },
+ "sibling_state": {
+  "P1_json": {
+   "present": true,
+   "read_by_this_unit": true,
+   "hash_note": "regenerated several times during the wave; its figures were re-read after each regeneration and did not change. No hash is quoted, because it moves without the values moving.",
+   "fields_read": [
+    "common_window",
+    "matrix.verdict",
+    "matrix.pairs",
+    "structure_by_family",
+    "losers_only.verdict",
+    "zero_filled_sensitivity.verdict",
+    "candidates_not_measured"
+   ]
+  },
+  "P2_json": {
+   "present": true,
+   "read_by_this_unit": true,
+   "generated_at": "2026-10-20T05:25:43.527049+00:00",
+   "hash_note": "also regenerable by its own tool; no hash quoted for the same reason",
+   "fields_read": [
+    "measurement_window",
+    "alignment",
+    "books",
+    "benchmark_book",
+    "attribution",
+    "members_that_help_and_dilute",
+    "gate",
+    "held_out",
+    "union_cost",
+    "candidates_not_in_the_combination",
+    "limits"
+   ]
+  },
+  "note": "P1 supplies section 1. P2 supplies section 3.1. Section 3.2 is this unit's own measurement of the eight DCC clusters plus the cross-sectional primary, which P2 declined to combine for want of a shared cost basis."
+ },
+ "the_answer": {
+  "label": "INFERRED over FETCHED values",
+  "diversification_exists": true,
+  "rescues_anything": false,
+  "statement": "the candidates are not correlated and the correlation question is closed in their favour; on four windows and two weighting schemes, across two member sets measured by two units, no combination beats its best single member, and on the books it does not beat it even with cost removed",
+  "prediction_of_the_brief": {
+   "premise": "\"six losers with correlated exposure stay losers\" -- the exposure is not correlated",
+   "conclusion": "\"they stay losers\" -- the conclusion holds",
+   "note": "the premise is refuted and the conclusion is not; the mechanism is that a portfolio's mean is the weighted mean of its members' means, and no weighting changes it"
+  },
+  "two_member_sets": "the eight books by P2 (label DILUTED, gap -0.5898 and -0.7484) and the eight DCC clusters plus the cross-sectional primary by this unit (net -0.0240, -0.3080, -0.2035). P2 declined to combine the clusters for want of a shared cost basis; this unit used the DCC records' own declared 22.185 bps."
+ },
+ "correlation_structure": {
+  "source": "out/wave_portfolio/P1.json",
+  "label": "FETCHED",
+  "window": {
+   "start": "2013-01-01",
+   "end": "2026-08-31",
+   "binding_start": "book_carry_rate_differential",
+   "binding_end": "Apex_VolExpansion_GBPJPY",
+   "rule": "the INTERSECTION of every candidate's own span; a pair is correlated only on sessions inside it that BOTH series measure"
+  },
+  "n_candidates": 21,
+  "n_pairs_expected": 210,
+  "n_pairs_recorded": 210,
+  "n_pairs_measured": 209,
+  "n_pairs_not_measured": 1,
+  "n_pairs_below_floor": 200,
+  "min": -0.4814932219731969,
+  "median": 0.01645068192795378,
+  "max": 1.0,
+  "lowest_pair": {
+   "a": "C2_design_engineering",
+   "b": "C6_capacity_maintain",
+   "correlation": -0.4814932219731969
+  },
+  "identical_pairs": [
+   {
+    "a": "book_xs_lk252_ns10_rb21",
+    "b": "book_xs_spliced_lk252_ns10_rb21",
+    "correlation": 1.0,
+    "overlap_n": 3436,
+    "max_absolute_difference": 0.0,
+    "differing_sessions": 0
+   }
+  ],
+  "attenuation_suspected_pairs": 56,
+  "attenuation_by_family": {
+   "book_book": {
+    "below_floor": 19,
+    "attenuated": 0
+   },
+   "book_dcc": {
+    "below_floor": 64,
+    "attenuated": 0
+   },
+   "dcc_dcc": {
+    "below_floor": 28,
+    "attenuated": 0
+   },
+   "book_bot": {
+    "below_floor": 40,
+    "attenuated": 24
+   },
+   "dcc_bot": {
+    "below_floor": 40,
+    "attenuated": 24
+   },
+   "bot_bot": {
+    "below_floor": 9,
+    "attenuated": 8
+   },
+   "derivation": "counted by this unit from matrix.verdict.pairs_below_floor_detail, joined to matrix.candidates[].family"
+  },
+  "by_family": [
+   {
+    "families": [
+     "book",
+     "book"
+    ],
+    "within_family": true,
+    "n_pairs": 28,
+    "n_measured": 28,
+    "median_correlation": 0.15455363805744368,
+    "min_correlation": -0.041769635373023646,
+    "max_correlation": 1.0,
+    "n_below_floor": 19
+   },
+   {
+    "families": [
+     "book",
+     "bot"
+    ],
+    "within_family": false,
+    "n_pairs": 40,
+    "n_measured": 40,
+    "median_correlation": 0.0037008678378373304,
+    "min_correlation": -0.13398975973889482,
+    "max_correlation": 0.15948909396938651,
+    "n_below_floor": 40
+   },
+   {
+    "families": [
+     "book",
+     "dcc"
+    ],
+    "within_family": false,
+    "n_pairs": 64,
+    "n_measured": 64,
+    "median_correlation": 0.06894363364285377,
+    "min_correlation": -0.21813886546001238,
+    "max_correlation": 0.6153661591935228,
+    "n_below_floor": 64
+   },
+   {
+    "families": [
+     "bot",
+     "bot"
+    ],
+    "within_family": true,
+    "n_pairs": 10,
+    "n_measured": 9,
+    "median_correlation": -0.1419603716682076,
+    "min_correlation": -0.1807536746955143,
+    "max_correlation": 0.3102296630256522,
+    "n_below_floor": 9
+   },
+   {
+    "families": [
+     "bot",
+     "dcc"
+    ],
+    "within_family": false,
+    "n_pairs": 40,
+    "n_measured": 40,
+    "median_correlation": 0.0029774341935657036,
+    "min_correlation": -0.3067306191862054,
+    "max_correlation": 0.13742203279280352,
+    "n_below_floor": 40
+   },
+   {
+    "families": [
+     "dcc",
+     "dcc"
+    ],
+    "within_family": true,
+    "n_pairs": 28,
+    "n_measured": 28,
+    "median_correlation": 0.006225353622032815,
+    "min_correlation": -0.4814932219731969,
+    "max_correlation": 0.5060225611222627,
+    "n_below_floor": 28
+   }
+  ],
+  "losers_only": {
+   "floor": 0.8,
+   "min_overlap": 60,
+   "attenuation_share": 0.5,
+   "n_pairs": 55,
+   "pairs_measured": 54,
+   "pairs_not_measured": 1,
+   "pairs_below_floor": 54,
+   "share_above_floor": 0.0,
+   "min_correlation": -0.4814932219731969,
+   "median_correlation": 0.0021290956408333587,
+   "max_correlation": 0.412220380794234,
+   "lowest_pair": {
+    "a": "C2_design_engineering",
+    "b": "C6_capacity_maintain",
+    "correlation": -0.4814932219731969
+   },
+   "highest_pair": {
+    "a": "C2_design_engineering",
+    "b": "C8_refresh_decommission",
+    "correlation": 0.412220380794234
+   },
+   "below_floor_pairs": [
+    [
+     "C2_design_engineering",
+     "C6_capacity_maintain"
+    ],
+    [
+     "C6_capacity_maintain",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C2_design_engineering",
+     "C7_incident_optimize"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C1_demand_site"
+    ],
+    [
+     "C7_incident_optimize",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C1_demand_site",
+     "C2_design_engineering"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C7_incident_optimize"
+    ],
+    [
+     "C1_demand_site",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C4_build_commission",
+     "C6_capacity_maintain"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "Apex_SessionBreak_EURUSD"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "Apex_VolExpansion_GBPJPY"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C6_capacity_maintain"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "Apex_VolExpansion_GBPJPY"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "Apex_SessionBreak_EURUSD"
+    ],
+    [
+     "C4_build_commission",
+     "C7_incident_optimize"
+    ],
+    [
+     "C1_demand_site",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C8_refresh_decommission"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C6_capacity_maintain"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C7_incident_optimize"
+    ],
+    [
+     "C7_incident_optimize",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C6_capacity_maintain"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C4_build_commission"
+    ],
+    [
+     "C4_build_commission",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C1_demand_site"
+    ],
+    [
+     "C8_refresh_decommission",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C1_demand_site"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C2_design_engineering"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C2_design_engineering"
+    ],
+    [
+     "C1_demand_site",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C4_build_commission"
+    ],
+    [
+     "C6_capacity_maintain",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C7_incident_optimize"
+    ],
+    [
+     "C2_design_engineering",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C8_refresh_decommission"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C2_design_engineering"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C6_capacity_maintain"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C8_refresh_decommission"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C1_demand_site"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C8_refresh_decommission"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C7_incident_optimize"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C2_design_engineering"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "book_carry_rate_differential"
+    ],
+    [
+     "C4_build_commission",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C1_demand_site",
+     "C7_incident_optimize"
+    ],
+    [
+     "C6_capacity_maintain",
+     "C7_incident_optimize"
+    ],
+    [
+     "C2_design_engineering",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "Apex_FadeExtreme_EURUSD"
+    ],
+    [
+     "C1_demand_site",
+     "C6_capacity_maintain"
+    ],
+    [
+     "C2_design_engineering",
+     "C8_refresh_decommission"
+    ]
+   ],
+   "pairs_below_floor_detail": [
+    {
+     "a": "C2_design_engineering",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.4814932219731969,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C6_capacity_maintain",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.3657486028134125,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C2_design_engineering",
+     "b": "C7_incident_optimize",
+     "correlation": -0.3485207177473674,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C1_demand_site",
+     "correlation": -0.3067306191862054,
+     "overlap_n": 198,
+     "overlap_share_of_shorter": 0.9801980198019802,
+     "overlap_share_of_longer": 0.057625145518044235,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "C7_incident_optimize",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.24873863711189537,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C2_design_engineering",
+     "correlation": -0.22370666222904495,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C7_incident_optimize",
+     "correlation": -0.20062283770289996,
+     "overlap_n": 198,
+     "overlap_share_of_shorter": 0.9801980198019802,
+     "overlap_share_of_longer": 0.057625145518044235,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.19631435749637638,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C4_build_commission",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.1899257263805905,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.1807536746955143,
+     "overlap_n": 1871,
+     "overlap_share_of_shorter": 0.8489110707803993,
+     "overlap_share_of_longer": 0.6514623955431755,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": -0.15739556821862016,
+     "overlap_n": 128,
+     "overlap_share_of_shorter": 0.6336633663366337,
+     "overlap_share_of_longer": 0.05807622504537205,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.1548480120841206,
+     "overlap_n": 198,
+     "overlap_share_of_shorter": 0.9801980198019802,
+     "overlap_share_of_longer": 0.057625145518044235,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": -0.1540252300556428,
+     "overlap_n": 159,
+     "overlap_share_of_shorter": 0.7871287128712872,
+     "overlap_share_of_longer": 0.05536211699164345,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.1419603716682076,
+     "overlap_n": 248,
+     "overlap_share_of_shorter": 0.8025889967637541,
+     "overlap_share_of_longer": 0.08635097493036212,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "C4_build_commission",
+     "b": "C7_incident_optimize",
+     "correlation": -0.09783861004946687,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C4_build_commission",
+     "correlation": -0.0662654115491289,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "Apex_ExecutionAC_EURUSD",
+     "correlation": -0.044067687973250655,
+     "overlap_n": 272,
+     "overlap_share_of_shorter": 0.8802588996763754,
+     "overlap_share_of_longer": 0.08312958435207823,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.042965503452943976,
+     "overlap_n": 298,
+     "overlap_share_of_shorter": 0.9644012944983819,
+     "overlap_share_of_longer": 0.08672875436554132,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.024633233623714272,
+     "overlap_n": 298,
+     "overlap_share_of_shorter": 0.9644012944983819,
+     "overlap_share_of_longer": 0.08672875436554132,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C7_incident_optimize",
+     "correlation": -0.01889328253590552,
+     "overlap_n": 2174,
+     "overlap_share_of_shorter": 0.9863883847549909,
+     "overlap_share_of_longer": 0.6327124563445867,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C7_incident_optimize",
+     "correlation": -0.018316869412977884,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.010091712764228825,
+     "overlap_n": 2802,
+     "overlap_share_of_shorter": 0.9756267409470752,
+     "overlap_share_of_longer": 0.8154831199068685,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C4_build_commission",
+     "correlation": -0.007230486478341762,
+     "overlap_n": 198,
+     "overlap_share_of_shorter": 0.9801980198019802,
+     "overlap_share_of_longer": 0.057625145518044235,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C4_build_commission",
+     "correlation": -0.006574397219507699,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C1_demand_site",
+     "correlation": -0.0065332566650751255,
+     "overlap_n": 2802,
+     "overlap_share_of_shorter": 0.9756267409470752,
+     "overlap_share_of_longer": 0.8154831199068685,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.00031633234404815136,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C4_build_commission",
+     "correlation": 0.0013123891745306488,
+     "overlap_n": 2174,
+     "overlap_share_of_shorter": 0.9863883847549909,
+     "overlap_share_of_longer": 0.6327124563445867,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C4_build_commission",
+     "correlation": 0.002945802107136068,
+     "overlap_n": 298,
+     "overlap_share_of_shorter": 0.9644012944983819,
+     "overlap_share_of_longer": 0.08672875436554132,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C1_demand_site",
+     "correlation": 0.003009066279995339,
+     "overlap_n": 2174,
+     "overlap_share_of_shorter": 0.9863883847549909,
+     "overlap_share_of_longer": 0.6327124563445867,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C2_design_engineering",
+     "correlation": 0.0035005716262820796,
+     "overlap_n": 2802,
+     "overlap_share_of_shorter": 0.9756267409470752,
+     "overlap_share_of_longer": 0.8154831199068685,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": 0.004357564449576336,
+     "overlap_n": 2670,
+     "overlap_share_of_shorter": 0.9296657381615598,
+     "overlap_share_of_longer": 0.8160146699266504,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C2_design_engineering",
+     "correlation": 0.006365010679771904,
+     "overlap_n": 298,
+     "overlap_share_of_shorter": 0.9644012944983819,
+     "overlap_share_of_longer": 0.08672875436554132,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C1_demand_site",
+     "correlation": 0.007252862495563441,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": 0.007447487305840213,
+     "overlap_n": 2061,
+     "overlap_share_of_shorter": 0.9351179673321234,
+     "overlap_share_of_longer": 0.6298899755501223,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C4_build_commission",
+     "correlation": 0.011675308175001644,
+     "overlap_n": 2802,
+     "overlap_share_of_shorter": 0.9756267409470752,
+     "overlap_share_of_longer": 0.8154831199068685,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.01317078561466242,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C7_incident_optimize",
+     "correlation": 0.015104897745458212,
+     "overlap_n": 2802,
+     "overlap_share_of_shorter": 0.9756267409470752,
+     "overlap_share_of_longer": 0.8154831199068685,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C2_design_engineering",
+     "correlation": 0.01645322605461111,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.018852302590901645,
+     "overlap_n": 2174,
+     "overlap_share_of_shorter": 0.9863883847549909,
+     "overlap_share_of_longer": 0.6327124563445867,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C2_design_engineering",
+     "correlation": 0.02099758782747072,
+     "overlap_n": 2174,
+     "overlap_share_of_shorter": 0.9863883847549909,
+     "overlap_share_of_longer": 0.6327124563445867,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.02204391434224126,
+     "overlap_n": 2174,
+     "overlap_share_of_shorter": 0.9863883847549909,
+     "overlap_share_of_longer": 0.6327124563445867,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.026661626869285457,
+     "overlap_n": 2802,
+     "overlap_share_of_shorter": 0.9756267409470752,
+     "overlap_share_of_longer": 0.8154831199068685,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C1_demand_site",
+     "correlation": 0.04079541807996099,
+     "overlap_n": 298,
+     "overlap_share_of_shorter": 0.9644012944983819,
+     "overlap_share_of_longer": 0.08672875436554132,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.05109258400830331,
+     "overlap_n": 198,
+     "overlap_share_of_shorter": 0.9801980198019802,
+     "overlap_share_of_longer": 0.057625145518044235,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C7_incident_optimize",
+     "correlation": 0.10361556657964538,
+     "overlap_n": 298,
+     "overlap_share_of_shorter": 0.9644012944983819,
+     "overlap_share_of_longer": 0.08672875436554132,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C2_design_engineering",
+     "correlation": 0.13742203279280352,
+     "overlap_n": 198,
+     "overlap_share_of_shorter": 0.9801980198019802,
+     "overlap_share_of_longer": 0.057625145518044235,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.15948909396938651,
+     "overlap_n": 188,
+     "overlap_share_of_shorter": 0.9306930693069307,
+     "overlap_share_of_longer": 0.05745721271393643,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "C4_build_commission",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.18004686547863596,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C7_incident_optimize",
+     "correlation": 0.2615095308970746,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C6_capacity_maintain",
+     "b": "C7_incident_optimize",
+     "correlation": 0.26385917767796657,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C2_design_engineering",
+     "b": "C4_build_commission",
+     "correlation": 0.2889594167014936,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": 0.3102296630256522,
+     "overlap_n": 233,
+     "overlap_share_of_shorter": 0.7540453074433657,
+     "overlap_share_of_longer": 0.10571687840290381,
+     "attenuation_suspected": true
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.3440309872015719,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C2_design_engineering",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.412220380794234,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    }
+   ],
+   "attenuation_suspected_pairs": 18,
+   "identical_pairs": [],
+   "identical_pair_threshold": 0.9999,
+   "diversification_exists": true,
+   "statement": "DIVERSIFICATION PRESENT IN 54 OF 54 MEASURED PAIRS: 54 pair(s) fall below the 0.80 floor (lowest -0.4815 between C2_design_engineering and C6_capacity_maintain). 18 of those are measured on less than 50% of the shorter series, where a low correlation is ATTENUATION from a sparse overlap rather than established hedging. A low pairwise correlation is NECESSARY for a hedge and NOT sufficient: whether a combination's expectancy improves on its best member is a portfolio measurement, and this unit does not make one.",
+   "label": "INFERRED (arithmetic over the measured pairs in this record)"
+  },
+  "zero_filled_sensitivity": {
+   "floor": 0.8,
+   "min_overlap": 60,
+   "attenuation_share": 0.5,
+   "n_pairs": 210,
+   "pairs_measured": 210,
+   "pairs_not_measured": 0,
+   "pairs_below_floor": 201,
+   "share_above_floor": 0.04285714285714286,
+   "min_correlation": -0.4814932219731969,
+   "median_correlation": 0.012174193995809691,
+   "max_correlation": 1.0,
+   "lowest_pair": {
+    "a": "C2_design_engineering",
+    "b": "C6_capacity_maintain",
+    "correlation": -0.4814932219731969
+   },
+   "highest_pair": {
+    "a": "book_xs_lk252_ns10_rb21",
+    "b": "book_xs_spliced_lk252_ns10_rb21",
+    "correlation": 1.0
+   },
+   "below_floor_pairs": [
+    [
+     "C2_design_engineering",
+     "C6_capacity_maintain"
+    ],
+    [
+     "C6_capacity_maintain",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C2_design_engineering",
+     "C7_incident_optimize"
+    ],
+    [
+     "C3_supply_procurement",
+     "C6_capacity_maintain"
+    ],
+    [
+     "C7_incident_optimize",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C1_demand_site",
+     "C2_design_engineering"
+    ],
+    [
+     "C2_design_engineering",
+     "book_spread_prereg"
+    ],
+    [
+     "C2_design_engineering",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "C3_supply_procurement",
+     "C7_incident_optimize"
+    ],
+    [
+     "C2_design_engineering",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "C1_demand_site",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C4_build_commission",
+     "C6_capacity_maintain"
+    ],
+    [
+     "C1_demand_site",
+     "C3_supply_procurement"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "Apex_SessionBreak_EURUSD"
+    ],
+    [
+     "C8_refresh_decommission",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "C8_refresh_decommission",
+     "book_spread_prereg"
+    ],
+    [
+     "C8_refresh_decommission",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "C4_build_commission",
+     "C7_incident_optimize"
+    ],
+    [
+     "C3_supply_procurement",
+     "book_spread_prereg"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "C3_supply_procurement"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "Apex_SessionBreak_EURUSD"
+    ],
+    [
+     "C1_demand_site",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "Apex_GoldTrend_XAUUSD"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "C8_refresh_decommission"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "book_carry_rate_differential"
+    ],
+    [
+     "C7_incident_optimize",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "C7_incident_optimize",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "Apex_GoldTrend_XAUUSD"
+    ],
+    [
+     "book_carry_rate_differential",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "C7_incident_optimize",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "C7_incident_optimize",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C3_supply_procurement",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "C2_design_engineering"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "Apex_VolExpansion_GBPJPY"
+    ],
+    [
+     "C3_supply_procurement",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C1_demand_site"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C6_capacity_maintain"
+    ],
+    [
+     "C7_incident_optimize",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C5_onboard_operate"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "book_carry_rate_differential",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C7_incident_optimize"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C7_incident_optimize"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C6_capacity_maintain"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "Apex_SessionBreak_EURUSD"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "C5_onboard_operate"
+    ],
+    [
+     "C4_build_commission",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C1_demand_site"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "Apex_VolExpansion_GBPJPY"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C3_supply_procurement"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C8_refresh_decommission"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "C1_demand_site"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "C1_demand_site",
+     "C5_onboard_operate"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "book_spread_prereg"
+    ],
+    [
+     "book_carry_rate_differential",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "book_carry_rate_differential",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "book_carry_rate_differential",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "book_carry_rate_differential",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C8_refresh_decommission",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C2_design_engineering"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C6_capacity_maintain",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C2_design_engineering"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C5_onboard_operate"
+    ],
+    [
+     "C5_onboard_operate",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C1_demand_site"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "book_spread_prereg"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C6_capacity_maintain"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C2_design_engineering"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "Apex_VolExpansion_GBPJPY"
+    ],
+    [
+     "C2_design_engineering",
+     "C5_onboard_operate"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "book_carry_rate_differential"
+    ],
+    [
+     "C1_demand_site",
+     "book_carry_rate_differential"
+    ],
+    [
+     "C3_supply_procurement",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "C5_onboard_operate",
+     "C7_incident_optimize"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C1_demand_site"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C5_onboard_operate"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C3_supply_procurement"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "book_spread_prereg"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C4_build_commission"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "book_spread_prereg"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "C6_capacity_maintain",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "C6_capacity_maintain",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C6_capacity_maintain",
+     "book_carry_rate_differential"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C7_incident_optimize"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C1_demand_site",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C7_incident_optimize"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C2_design_engineering"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "book_carry_rate_differential"
+    ],
+    [
+     "C1_demand_site",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "C1_demand_site",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C2_design_engineering",
+     "book_carry_rate_differential"
+    ],
+    [
+     "book_carry_rate_differential",
+     "book_spread_prereg"
+    ],
+    [
+     "Apex_FadeExtreme_EURUSD",
+     "C6_capacity_maintain"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "C7_incident_optimize"
+    ],
+    [
+     "C1_demand_site",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "C6_capacity_maintain",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C3_supply_procurement"
+    ],
+    [
+     "Apex_SessionBreak_EURUSD",
+     "C8_refresh_decommission"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "book_spread_prereg"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "Apex_VolExpansion_GBPJPY"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "Apex_GoldTrend_XAUUSD",
+     "C6_capacity_maintain"
+    ],
+    [
+     "Apex_VolExpansion_GBPJPY",
+     "C3_supply_procurement"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "C5_onboard_operate"
+    ],
+    [
+     "C4_build_commission",
+     "book_spread_prereg"
+    ],
+    [
+     "C4_build_commission",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "C4_build_commission",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C4_build_commission",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "C4_build_commission",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "C4_build_commission",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "C4_build_commission",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "C2_design_engineering",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "C2_design_engineering",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C5_onboard_operate",
+     "C6_capacity_maintain"
+    ],
+    [
+     "C2_design_engineering",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "C4_build_commission",
+     "C5_onboard_operate"
+    ],
+    [
+     "C2_design_engineering",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "book_spread_prereg",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "book_spread_prereg",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "Apex_ExecutionAC_EURUSD",
+     "Apex_FadeExtreme_EURUSD"
+    ],
+    [
+     "book_spread_prereg",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "book_spread_prereg",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C5_onboard_operate",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C1_demand_site",
+     "book_spread_prereg"
+    ],
+    [
+     "C1_demand_site",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "C1_demand_site",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "book_xs_vol_lk252_ns10_rb21",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "book_xs_lk252_ns10_rb21_band10pct",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "book_xs_lk252_ns10_rb21",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "book_xs_spliced_lk252_ns10_rb21",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "book_xs_vol_lk252_ns10_rb21",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "book_xs_lk252_ns10_rb21_band10pct",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "book_xs_lk252_ns10_rb21",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "book_xs_spliced_lk252_ns10_rb21",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "C3_supply_procurement",
+     "C4_build_commission"
+    ],
+    [
+     "C4_build_commission",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C7_incident_optimize",
+     "book_spread_prereg"
+    ],
+    [
+     "C7_incident_optimize",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "C7_incident_optimize",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "C5_onboard_operate",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "C5_onboard_operate",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "C5_onboard_operate",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C3_supply_procurement",
+     "C5_onboard_operate"
+    ],
+    [
+     "C6_capacity_maintain",
+     "book_spread_prereg"
+    ],
+    [
+     "C1_demand_site",
+     "C7_incident_optimize"
+    ],
+    [
+     "C5_onboard_operate",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "C6_capacity_maintain",
+     "C7_incident_optimize"
+    ],
+    [
+     "C6_capacity_maintain",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "C6_capacity_maintain",
+     "book_yield_curve_cash_dial"
+    ],
+    [
+     "C2_design_engineering",
+     "C4_build_commission"
+    ],
+    [
+     "C8_refresh_decommission",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "C8_refresh_decommission",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C8_refresh_decommission",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "C8_refresh_decommission",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "C1_demand_site",
+     "C6_capacity_maintain"
+    ],
+    [
+     "C2_design_engineering",
+     "C3_supply_procurement"
+    ],
+    [
+     "C3_supply_procurement",
+     "book_xs_lk252_ns10_rb21"
+    ],
+    [
+     "C3_supply_procurement",
+     "book_xs_spliced_lk252_ns10_rb21"
+    ],
+    [
+     "C3_supply_procurement",
+     "book_xs_lk252_ns10_rb21_band10pct"
+    ],
+    [
+     "C3_supply_procurement",
+     "book_xs_vol_lk252_ns10_rb21"
+    ],
+    [
+     "C2_design_engineering",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C5_onboard_operate",
+     "book_spread_prereg"
+    ],
+    [
+     "C3_supply_procurement",
+     "C8_refresh_decommission"
+    ],
+    [
+     "C5_onboard_operate",
+     "book_yield_curve_two_asset"
+    ],
+    [
+     "C5_onboard_operate",
+     "book_yield_curve_cash_dial"
+    ]
+   ],
+   "pairs_below_floor_detail": [
+    {
+     "a": "C2_design_engineering",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.4814932219731969,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C6_capacity_maintain",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.3657486028134125,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C2_design_engineering",
+     "b": "C7_incident_optimize",
+     "correlation": -0.3485207177473674,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C3_supply_procurement",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.2739988668626738,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C7_incident_optimize",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.24873863711189537,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C2_design_engineering",
+     "correlation": -0.22370666222904495,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "C2_design_engineering",
+     "correlation": -0.21813886546001238,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "C2_design_engineering",
+     "correlation": -0.21744720107762744,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C3_supply_procurement",
+     "b": "C7_incident_optimize",
+     "correlation": -0.21413357766664146,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "C2_design_engineering",
+     "correlation": -0.2122280411343548,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.19631435749637638,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C4_build_commission",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.1899257263805905,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C3_supply_procurement",
+     "correlation": -0.14062283699234246,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.13306594280317058,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.126708267389635,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.12419075044438609,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.12403542501178554,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C4_build_commission",
+     "b": "C7_incident_optimize",
+     "correlation": -0.09783861004946687,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "C3_supply_procurement",
+     "correlation": -0.08823471522206092,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "C3_supply_procurement",
+     "correlation": -0.08499848230997689,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.07081813605835882,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C4_build_commission",
+     "correlation": -0.0662654115491289,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": -0.06529667909787339,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.06503790596090751,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "Apex_ExecutionAC_EURUSD",
+     "correlation": -0.058010022333288246,
+     "overlap_n": 3272,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9287539029236446,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "C7_incident_optimize",
+     "correlation": -0.04765011042008169,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "C7_incident_optimize",
+     "correlation": -0.045428301540807806,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": -0.043725816041881006,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "book_yield_curve_two_asset",
+     "correlation": -0.041769635373023646,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9542790152403282,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "C7_incident_optimize",
+     "correlation": -0.04067998711324001,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "C7_incident_optimize",
+     "correlation": -0.04067998711324001,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "C3_supply_procurement",
+     "correlation": -0.03649398023605651,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": -0.03521689945623769,
+     "overlap_n": 3272,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9287539029236446,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "C2_design_engineering",
+     "correlation": -0.03442829508667533,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": -0.03423305781259079,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "C3_supply_procurement",
+     "correlation": -0.03264740732966564,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C1_demand_site",
+     "correlation": -0.02594533607697567,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": -0.02247472750234873,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.021979442368735263,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C7_incident_optimize",
+     "correlation": -0.018316869412977884,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.015841195801137964,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.015841195801137964,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C5_onboard_operate",
+     "correlation": -0.015503340180234202,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": -0.014804930471799625,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.014589207060644725,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "book_yield_curve_cash_dial",
+     "correlation": -0.014247989675304957,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9542790152403282,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C7_incident_optimize",
+     "correlation": -0.013972030206874519,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.013047068917515553,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C7_incident_optimize",
+     "correlation": -0.012878426378936875,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": -0.009268151062635187,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": -0.009268151062635187,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C6_capacity_maintain",
+     "correlation": -0.009238443544334802,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.008105611784832085,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C4_build_commission",
+     "correlation": -0.007909836175561886,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "C5_onboard_operate",
+     "correlation": -0.007561036209673033,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C4_build_commission",
+     "correlation": -0.006574397219507699,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C1_demand_site",
+     "correlation": -0.005809022430930243,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": -0.00553172628665173,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C3_supply_procurement",
+     "correlation": -0.005296196871542316,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C8_refresh_decommission",
+     "correlation": -0.005210550612058023,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "C1_demand_site",
+     "correlation": -0.004732667520380913,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "C4_build_commission",
+     "correlation": -0.00456584912414962,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": -0.004404052716141762,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C5_onboard_operate",
+     "correlation": -0.004170986872142092,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C4_build_commission",
+     "correlation": -0.004004263190723357,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": -0.0036065153701988015,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": -0.0032534126969271555,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": -0.002050166131264523,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "book_xs_lk252_ns10_rb21_band10pct",
+     "correlation": -0.001305460404031547,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "book_xs_vol_lk252_ns10_rb21",
+     "correlation": -0.0013041576438213305,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": -0.0001352500485437522,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": -0.0001352500485437522,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "book_xs_lk252_ns10_rb21",
+     "correlation": -5.292267181904535e-06,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "book_xs_spliced_lk252_ns10_rb21",
+     "correlation": -5.292267181904535e-06,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.00031633234404815136,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C4_build_commission",
+     "correlation": 0.0009073364077698075,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C2_design_engineering",
+     "correlation": 0.0018752132457855542,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.00194906720991954,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.0020625483440651314,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C2_design_engineering",
+     "correlation": 0.002063983800446067,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C5_onboard_operate",
+     "correlation": 0.0020760409766489366,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C5_onboard_operate",
+     "correlation": 0.0022549386834703647,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C1_demand_site",
+     "correlation": 0.002339964147606734,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": 0.0026384484204798903,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.0027087074609561494,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C2_design_engineering",
+     "correlation": 0.0034624276497023636,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": 0.00393992925769273,
+     "overlap_n": 3272,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9287539029236446,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": 0.003942699856982327,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.003997587726632662,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C2_design_engineering",
+     "b": "C5_onboard_operate",
+     "correlation": 0.004273502290649711,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.004522098423316695,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": 0.005275503891018931,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": 0.006571182334896044,
+     "overlap_n": 3272,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9287539029236446,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C1_demand_site",
+     "correlation": 0.007252862495563441,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C3_supply_procurement",
+     "correlation": 0.007339571280880772,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "Apex_SessionBreak_EURUSD",
+     "correlation": 0.007433248144312016,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C5_onboard_operate",
+     "b": "C7_incident_optimize",
+     "correlation": 0.00817720495341592,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C1_demand_site",
+     "correlation": 0.008474992597242902,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C5_onboard_operate",
+     "correlation": 0.008842549000252619,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C3_supply_procurement",
+     "correlation": 0.010037773962325521,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.010269515627748497,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.010423196983333041,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C4_build_commission",
+     "correlation": 0.010641741692452782,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "Apex_ExecutionAC_EURUSD",
+     "correlation": 0.011285458337893078,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.01199737144504541,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.012351016546573971,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.012351016546573971,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.01282236792913703,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.01282236792913703,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.01317078561466242,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C7_incident_optimize",
+     "correlation": 0.013698542287447006,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.01428855585445557,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.014639779310377249,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "C1_demand_site",
+     "correlation": 0.014750332552961305,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C7_incident_optimize",
+     "correlation": 0.015175930821596796,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C2_design_engineering",
+     "correlation": 0.0161450657556211,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.016375033083368535,
+     "overlap_n": 3272,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9287539029236446,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "C1_demand_site",
+     "correlation": 0.01645068192795378,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "C1_demand_site",
+     "correlation": 0.01645068192795378,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "C2_design_engineering",
+     "correlation": 0.01645322605461111,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9476135040745053,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_carry_rate_differential",
+     "b": "book_spread_prereg",
+     "correlation": 0.017496965219034318,
+     "overlap_n": 3256,
+     "overlap_share_of_shorter": 0.9951100244498777,
+     "overlap_share_of_longer": 0.9542790152403282,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_FadeExtreme_EURUSD",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.017872884733234343,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "C7_incident_optimize",
+     "correlation": 0.019496666796245978,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "C1_demand_site",
+     "correlation": 0.02157427136955226,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": 0.02191880155470639,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.02259394914597501,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C3_supply_procurement",
+     "correlation": 0.023591201093576996,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_SessionBreak_EURUSD",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.023923886978710392,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "Apex_ExecutionAC_EURUSD",
+     "correlation": 0.023996544007271647,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": 0.024353168774543948,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "Apex_GoldTrend_XAUUSD",
+     "correlation": 0.024749386130026325,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "Apex_ExecutionAC_EURUSD",
+     "correlation": 0.026273717756094404,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "Apex_ExecutionAC_EURUSD",
+     "correlation": 0.026273717756094404,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "Apex_ExecutionAC_EURUSD",
+     "correlation": 0.026420522789132497,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "Apex_VolExpansion_GBPJPY",
+     "correlation": 0.027460758297944098,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "Apex_ExecutionAC_EURUSD",
+     "correlation": 0.027973252944428248,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9684927618506954,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "Apex_ExecutionAC_EURUSD",
+     "correlation": 0.028614988099186264,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_GoldTrend_XAUUSD",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.030690550032856097,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_VolExpansion_GBPJPY",
+     "b": "C3_supply_procurement",
+     "correlation": 0.030755729642551,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "C5_onboard_operate",
+     "correlation": 0.03088039054112809,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9753051376667613,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "C4_build_commission",
+     "correlation": 0.05247453687011138,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "C4_build_commission",
+     "correlation": 0.06787545563739596,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "C4_build_commission",
+     "correlation": 0.06787545563739596,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "C4_build_commission",
+     "correlation": 0.07001181164831159,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "C4_build_commission",
+     "correlation": 0.07177517742177232,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "C4_build_commission",
+     "correlation": 0.07279596073107839,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "C4_build_commission",
+     "correlation": 0.07328625714070806,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "C2_design_engineering",
+     "correlation": 0.08077710278055884,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "C2_design_engineering",
+     "correlation": 0.08077710278055884,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C5_onboard_operate",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.0850412693584893,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "C2_design_engineering",
+     "correlation": 0.0867156152078997,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C4_build_commission",
+     "b": "C5_onboard_operate",
+     "correlation": 0.08977786418565921,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "C2_design_engineering",
+     "correlation": 0.0927663994171462,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "book_xs_vol_lk252_ns10_rb21",
+     "correlation": 0.11322718087944664,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "book_xs_lk252_ns10_rb21_band10pct",
+     "correlation": 0.11591246531231429,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "Apex_ExecutionAC_EURUSD",
+     "b": "Apex_FadeExtreme_EURUSD",
+     "correlation": 0.11802486805416103,
+     "overlap_n": 3523,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "book_xs_lk252_ns10_rb21",
+     "correlation": 0.11899074101568698,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "book_xs_spliced_lk252_ns10_rb21",
+     "correlation": 0.11899074101568698,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C5_onboard_operate",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.13860895323656594,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "C1_demand_site",
+     "correlation": 0.1393529528073133,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "C1_demand_site",
+     "correlation": 0.14610320110393288,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "C1_demand_site",
+     "correlation": 0.15043859277024318,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "book_yield_curve_two_asset",
+     "correlation": 0.1505262503591253,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "book_yield_curve_two_asset",
+     "correlation": 0.1533636720262415,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "book_yield_curve_two_asset",
+     "correlation": 0.15455363805744368,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "book_yield_curve_two_asset",
+     "correlation": 0.15455363805744368,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "book_yield_curve_cash_dial",
+     "correlation": 0.16390714322269995,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "book_yield_curve_cash_dial",
+     "correlation": 0.16612470638363386,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "book_yield_curve_cash_dial",
+     "correlation": 0.16796188463215914,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "book_yield_curve_cash_dial",
+     "correlation": 0.16796188463215914,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C3_supply_procurement",
+     "b": "C4_build_commission",
+     "correlation": 0.17625114739676406,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C4_build_commission",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.18004686547863596,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "C7_incident_optimize",
+     "correlation": 0.20301862096740791,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "C7_incident_optimize",
+     "correlation": 0.22698789490777457,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "C7_incident_optimize",
+     "correlation": 0.230970850904597,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "C5_onboard_operate",
+     "correlation": 0.24894066072324889,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "C5_onboard_operate",
+     "correlation": 0.25222067743651816,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "C5_onboard_operate",
+     "correlation": 0.25222067743651816,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C3_supply_procurement",
+     "b": "C5_onboard_operate",
+     "correlation": 0.25594710615958466,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.2589067866480565,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C7_incident_optimize",
+     "correlation": 0.2615095308970746,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "C5_onboard_operate",
+     "correlation": 0.2635307808596299,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C6_capacity_maintain",
+     "b": "C7_incident_optimize",
+     "correlation": 0.26385917767796657,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.2731482194314596,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.2842329549288165,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C2_design_engineering",
+     "b": "C4_build_commission",
+     "correlation": 0.2889594167014936,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.30180048958885153,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.30180048958885153,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.3028590393355371,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.3337916818507428,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C1_demand_site",
+     "b": "C6_capacity_maintain",
+     "correlation": 0.3440309872015719,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C2_design_engineering",
+     "b": "C3_supply_procurement",
+     "correlation": 0.3604223457986583,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "C3_supply_procurement",
+     "correlation": 0.37730468896223246,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_spliced_lk252_ns10_rb21",
+     "b": "C3_supply_procurement",
+     "correlation": 0.37730468896223246,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_lk252_ns10_rb21_band10pct",
+     "b": "C3_supply_procurement",
+     "correlation": 0.38394500208826443,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_xs_vol_lk252_ns10_rb21",
+     "b": "C3_supply_procurement",
+     "correlation": 0.39018205114549653,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C2_design_engineering",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.412220380794234,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_spread_prereg",
+     "b": "C5_onboard_operate",
+     "correlation": 0.46747848917677126,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "C3_supply_procurement",
+     "b": "C8_refresh_decommission",
+     "correlation": 0.5060225611222627,
+     "overlap_n": 3436,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 1.0,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_two_asset",
+     "b": "C5_onboard_operate",
+     "correlation": 0.6109645995895945,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    },
+    {
+     "a": "book_yield_curve_cash_dial",
+     "b": "C5_onboard_operate",
+     "correlation": 0.6153661591935228,
+     "overlap_n": 3412,
+     "overlap_share_of_shorter": 1.0,
+     "overlap_share_of_longer": 0.9930151338766007,
+     "attenuation_suspected": false
+    }
+   ],
+   "attenuation_suspected_pairs": 0,
+   "identical_pairs": [
+    {
+     "a": "book_xs_lk252_ns10_rb21",
+     "b": "book_xs_spliced_lk252_ns10_rb21",
+     "correlation": 1.0,
+     "overlap_n": 3436,
+     "max_absolute_difference": 0.0,
+     "differing_sessions": 0
+    }
+   ],
+   "identical_pair_threshold": 0.9999,
+   "diversification_exists": true,
+   "statement": "DIVERSIFICATION PRESENT IN 201 OF 210 MEASURED PAIRS: 201 pair(s) fall below the 0.80 floor (lowest -0.4815 between C2_design_engineering and C6_capacity_maintain). 0 of those are measured on less than 50% of the shorter series, where a low correlation is ATTENUATION from a sparse overlap rather than established hedging. 1 pair(s) at or above 0.9999 are the SAME series on this window: they are one book behind two registrations and add no diversification relative to each other. A low pairwise correlation is NECESSARY for a hedge and NOT sufficient: whether a combination's expectancy improves on its best member is a portfolio measurement, and this unit does not make one.",
+   "label": "INFERRED (arithmetic over the measured pairs in this record)"
+  },
+  "second_window_this_unit": {
+   "window": [
+    "1996-02-02",
+    "2026-10-12"
+   ],
+   "n": 7722,
+   "n_series": 9,
+   "pairs": 36,
+   "median": 0.024256851122268722,
+   "min": -0.3942522917261345,
+   "max": 0.4739529981391694,
+   "above_0_8": 0,
+   "xs_vs_clusters": {
+    "C1_demand_site": -0.004092745483739081,
+    "C2_design_engineering": 0.07280816730594211,
+    "C3_supply_procurement": 0.30195425721539615,
+    "C4_build_commission": 0.019170153730031385,
+    "C5_onboard_operate": 0.20395897750835196,
+    "C6_capacity_maintain": 0.008778001743713524,
+    "C7_incident_optimize": -0.06928083433339433,
+    "C8_refresh_decommission": 0.28193093579851547
+   },
+   "label": "FETCHED (this unit's run)"
+  }
+ },
+ "the_combinations": {
+  "label": "FETCHED (this unit's run)",
+  "members": "nine series this unit could rebuild: the eight DCC clusters and the cross-sectional primary. The five bot series come from archived MT5 reports and are NOT members here; P2 owns that book.",
+  "cost_bps_per_position_change": 22.185,
+  "cost_provenance": "out/wave_rebase/R3.json :: basis_declaration.cost_bps, the programme's measured mean",
+  "cost_convention": "each sleeve charged its own cost and the mean taken, i.e. the per-sleeve upper bound. P2's module declares a union convention that can only lower it.",
+  "windows": {
+   "test_1505": {
+    "window": [
+     "2020-10-15",
+     "2026-10-13"
+    ],
+    "n": 1505,
+    "members": 8,
+    "equal_weight": {
+     "gross_sharpe": 0.942507,
+     "net_sharpe": -0.023985,
+     "gross_mean_bp": 2.8468,
+     "net_mean_bp": -0.0725,
+     "cost_bp_per_day": 2.9193,
+     "cost_pct_of_gross": 102.55
+    },
+    "best_member": {
+     "id": "C5_onboard_operate",
+     "gross_sharpe": 0.658549,
+     "net_sharpe": 0.563089,
+     "gross_mean_bp": 4.1511,
+     "net_mean_bp": 3.5505,
+     "cost_bp_per_day": 0.6007,
+     "cost_pct_of_gross": 14.47
+    },
+    "inverse_variance_net_sharpe": -0.09891
+   },
+   "correlation_window": {
+    "window": [
+     "2013-01-02",
+     "2026-10-09"
+    ],
+    "n": 3464,
+    "members": 9,
+    "equal_weight": {
+     "gross_sharpe": 0.7487869113910259,
+     "net_sharpe": -0.3079753367248963,
+     "gross_mean_bp": 1.9720539696031105,
+     "net_mean_bp": -0.811634792772564,
+     "cost_pct_of_gross": 141.2
+    },
+    "best_member": {
+     "id": "C5_onboard_operate",
+     "gross_sharpe": 0.8539279170056047,
+     "net_sharpe": 0.7457761658981836
+    }
+   },
+   "long_window": {
+    "window": [
+     "1996-02-02",
+     "2026-10-12"
+    ],
+    "n": 7722,
+    "members": 9,
+    "equal_weight": {
+     "gross_sharpe": 0.7136342449793558,
+     "net_sharpe": -0.20350230879892806,
+     "gross_mean_bp": 2.207057415887869,
+     "net_mean_bp": -0.6295475978745564,
+     "cost_bp_per_day": 2.8366050137624255,
+     "cost_pct_of_gross": 128.52429634782737
+    },
+    "best_member": {
+     "id": "C5_onboard_operate",
+     "gross_sharpe": 0.7631615988872764,
+     "net_sharpe": 0.6803267609432193,
+     "cost_bp_per_day": 0.6852010489510185,
+     "cost_pct_of_gross": 10.831724631842974
+    },
+    "inverse_variance_net_sharpe": -0.2620866125608799
+   }
+  },
+  "beats_best_member_net": false,
+  "beats_best_member_gross": "one of three windows only",
+  "n_windows_the_gross_advantage_survives": 1,
+  "n_windows_measured": 3,
+  "member_sets": {
+   "books_combined_by_P2": {
+    "members": [
+     "A1",
+     "C1",
+     "E1a",
+     "S1",
+     "S2",
+     "S3",
+     "V1",
+     "V2"
+    ],
+    "window": {
+     "first": "2006-01-23",
+     "last": "2026-10-09",
+     "n_sessions": 4724,
+     "rule": "all three books and the benchmark are measured on the SAME dates; the window is the one the inverse-volatility book can be measured on",
+     "sessions_lost_to_the_inverse_volatility_warmup": 483
+    },
+    "cost_convention": "union_of_trades at 22.185 bps",
+    "equal_weight": {
+     "annualised_sharpe": 0.1600770156392272,
+     "information_ratio": -0.26641768641161284,
+     "information_ratio_vs_cash": 0.16007701563922713,
+     "information_ratio_with_cost_removed": -0.1308066036078974,
+     "net_total_return": 0.23563809254369295,
+     "gross_total_return": 0.48672527889396466,
+     "turnover": 83.38460460690453
+    },
+    "inverse_volatility": {
+     "annualised_sharpe": -0.06789911169775581,
+     "information_ratio": -0.4249582516204862,
+     "net_total_return": -0.1599524563837026
+    },
+    "best_single_member": {
+     "id": "S3",
+     "information_ratio": 0.3205602193638709,
+     "net_total_return": 1.4911630427975693,
+     "turnover": 26.0
+    },
+    "gap_to_best_member": {
+     "equal_weight": -0.5898457501194785,
+     "inverse_volatility": -0.7483863153283519
+    },
+    "gap_with_cost_removed": {
+     "equal_weight": -0.46392750557709583,
+     "inverse_volatility": -0.5914526604897172
+    },
+    "label": {
+     "equal_weight": "DILUTED",
+     "inverse_volatility": "DILUTED"
+    },
+    "diluting_member_named": {
+     "equal_weight": "V2",
+     "inverse_volatility": "S1"
+    },
+    "help_and_dilute": {
+     "equal_weight": {
+      "dilute": [
+       "A1",
+       "C1",
+       "E1a",
+       "S1",
+       "S2",
+       "V1",
+       "V2"
+      ],
+      "help": [
+       "S3"
+      ],
+      "not_measured": [],
+      "rule": "a member HELPS when the book reads a higher information ratio with it than without it (leave-one-out, weights renormalised)"
+     },
+     "inverse_volatility": {
+      "dilute": [
+       "A1",
+       "C1",
+       "E1a",
+       "S1",
+       "S2",
+       "V1",
+       "V2"
+      ],
+      "help": [
+       "S3"
+      ],
+      "not_measured": [],
+      "rule": "a member HELPS when the book reads a higher information ratio with it than without it (leave-one-out, weights renormalised)"
+     }
+    },
+    "held_out": {
+     "equal_weight": {
+      "beats_best_member_on_held_out": false,
+      "first": "2015-11-17",
+      "information_ratio_best_member": 0.5289436575385291,
+      "information_ratio_book": -0.06976238983125786,
+      "last": "2026-10-09",
+      "n_sessions": 2362,
+      "net_total_return": 0.3851055873638549,
+      "note": "the held-out half is a DISCIPLINE, not virgin data: every window in this programme has been read by an earlier wave"
+     },
+     "inverse_volatility": {
+      "beats_best_member_on_held_out": false,
+      "first": "2015-11-17",
+      "information_ratio_best_member": 0.5289436575385291,
+      "information_ratio_book": -0.19476763171290185,
+      "last": "2026-10-09",
+      "n_sessions": 2362,
+      "net_total_return": 0.14621053564733866,
+      "note": "the held-out half is a DISCIPLINE, not virgin data: every window in this programme has been read by an earlier wave"
+     }
+    },
+    "gate": {
+     "equal_weight": {
+      "conditions": {
+       "deflated_sharpe_ge_0.97": false,
+       "pbo_below_0.5": true,
+       "positive_information_ratio": false,
+       "positive_net_at_measured_cost": true
+      },
+      "gate_passed": false,
+      "inputs": {
+       "deflated_sharpe_bar_annualised": 0.4968971737614387,
+       "deflated_sharpe_phi_z": 0.00035919176909345973,
+       "n_trials": 27,
+       "n_trials_source": "cross_sectional.s2_registry() (25 declared) plus the two combinations",
+       "raw_kurtosis": 7.550416992718006,
+       "sample_length": 4724.0,
+       "sharpe_annualised": 0.1600770156392272,
+       "skew": -0.39883068605953903,
+       "trial_sharpe_variance_per_period": 0.0008566897067855917,
+       "units": "per_period_in, annualised basis declared"
+      },
+      "not_measured": [],
+      "pbo": 0.0,
+      "portfolio_condition": {
+       "beats_its_best_part_on_the_held_out_half": false
+      },
+      "verdict": "fails positive_information_ratio, deflated_sharpe_ge_0.97, beats_its_best_part_on_the_held_out_half"
+     },
+     "inverse_volatility": {
+      "conditions": {
+       "deflated_sharpe_ge_0.97": false,
+       "pbo_below_0.5": true,
+       "positive_information_ratio": false,
+       "positive_net_at_measured_cost": false
+      },
+      "gate_passed": false,
+      "inputs": {
+       "deflated_sharpe_bar_annualised": 0.4962329160662642,
+       "deflated_sharpe_phi_z": 5.950800131390826e-06,
+       "n_trials": 27,
+       "n_trials_source": "cross_sectional.s2_registry() (25 declared) plus the two combinations",
+       "raw_kurtosis": 5.992377211610204,
+       "sample_length": 4724.0,
+       "sharpe_annualised": -0.06789911169775581,
+       "skew": -0.3132409979227179,
+       "trial_sharpe_variance_per_period": 0.0008566897067855917,
+       "units": "per_period_in, annualised basis declared"
+      },
+      "not_measured": [],
+      "pbo": 0.0,
+      "portfolio_condition": {
+       "beats_its_best_part_on_the_held_out_half": false
+      },
+      "verdict": "fails positive_net_at_measured_cost, positive_information_ratio, deflated_sharpe_ge_0.97, beats_its_best_part_on_the_held_out_half"
+     }
+    },
+    "union_cost": {
+     "equal_weight": {
+      "cost_convention": "union_of_trades",
+      "cost_drag_merged": 0.18498874532041712,
+      "cost_drag_per_sleeve": 0.22546083698317076,
+      "cost_saving": 0.040472091662753645,
+      "members_without_positions": [],
+      "netted_spaces": [
+       "EQ",
+       "NASDAQ",
+       "UST10Y_DURATION"
+      ],
+      "not_measured_reason": null,
+      "note": "the merged turnover is what ONE account holding the union of the positions would trade; the per-sleeve figure is what the members trade separately",
+      "turnover_saving": 0.6900618534860428,
+      "turnover_total_merged": 83.38460460690453,
+      "turnover_total_per_sleeve": 84.07466646039057
+     },
+     "inverse_volatility": {
+      "cost_convention": "union_of_trades",
+      "cost_drag_merged": 0.22510894909726892,
+      "cost_drag_per_sleeve": 0.27822468143221674,
+      "cost_saving": 0.05311573233494782,
+      "members_without_positions": [],
+      "netted_spaces": [
+       "EQ",
+       "NASDAQ",
+       "UST10Y_DURATION"
+      ],
+      "not_measured_reason": null,
+      "note": "the merged turnover is what ONE account holding the union of the positions would trade; the per-sleeve figure is what the members trade separately",
+      "turnover_saving": 1.345457855197182,
+      "turnover_total_merged": 101.46898764808127,
+      "turnover_total_per_sleeve": 102.81444550327845
+     }
+    },
+    "source": "out/wave_portfolio/P2.json"
+   },
+   "clusters_combined_by_this_unit": {
+    "members": [
+     "C1_demand_site",
+     "C2_design_engineering",
+     "C3_supply_procurement",
+     "C4_build_commission",
+     "C5_onboard_operate",
+     "C6_capacity_maintain",
+     "C7_incident_optimize",
+     "C8_refresh_decommission",
+     "XS_primary"
+    ],
+    "windows": {
+     "test_1505": {
+      "window": [
+       "2020-10-15",
+       "2026-10-13"
+      ],
+      "n": 1505,
+      "members": 8,
+      "equal_weight": {
+       "gross_sharpe": 0.942507,
+       "net_sharpe": -0.023985,
+       "gross_mean_bp": 2.8468,
+       "net_mean_bp": -0.0725,
+       "cost_bp_per_day": 2.9193,
+       "cost_pct_of_gross": 102.55
+      },
+      "best_member": {
+       "id": "C5_onboard_operate",
+       "gross_sharpe": 0.658549,
+       "net_sharpe": 0.563089,
+       "gross_mean_bp": 4.1511,
+       "net_mean_bp": 3.5505,
+       "cost_bp_per_day": 0.6007,
+       "cost_pct_of_gross": 14.47
+      },
+      "inverse_variance_net_sharpe": -0.09891
+     },
+     "correlation_window": {
+      "window": [
+       "2013-01-02",
+       "2026-10-09"
+      ],
+      "n": 3464,
+      "members": 9,
+      "equal_weight": {
+       "gross_sharpe": 0.7487869113910259,
+       "net_sharpe": -0.3079753367248963,
+       "gross_mean_bp": 1.9720539696031105,
+       "net_mean_bp": -0.811634792772564,
+       "cost_pct_of_gross": 141.2
+      },
+      "best_member": {
+       "id": "C5_onboard_operate",
+       "gross_sharpe": 0.8539279170056047,
+       "net_sharpe": 0.7457761658981836
+      }
+     },
+     "long_window": {
+      "window": [
+       "1996-02-02",
+       "2026-10-12"
+      ],
+      "n": 7722,
+      "members": 9,
+      "equal_weight": {
+       "gross_sharpe": 0.7136342449793558,
+       "net_sharpe": -0.20350230879892806,
+       "gross_mean_bp": 2.207057415887869,
+       "net_mean_bp": -0.6295475978745564,
+       "cost_bp_per_day": 2.8366050137624255,
+       "cost_pct_of_gross": 128.52429634782737
+      },
+      "best_member": {
+       "id": "C5_onboard_operate",
+       "gross_sharpe": 0.7631615988872764,
+       "net_sharpe": 0.6803267609432193,
+       "cost_bp_per_day": 0.6852010489510185,
+       "cost_pct_of_gross": 10.831724631842974
+      },
+      "inverse_variance_net_sharpe": -0.2620866125608799
+     }
+    },
+    "source": "this unit's probe, source carried in reproduce.script"
+   }
+  },
+  "coverage": {
+   "series_with_a_per_session_path_and_a_cost_basis": 16,
+   "series_combined_by_the_two_units": 16,
+   "note": "the eight books by P2, the eight clusters by this unit; between them every series with a per-session path and a cost basis was combined. The bots by neither."
+  }
+ },
+ "contributions": {
+  "label": "FETCHED (this unit's run)",
+  "long_window_bp_per_day": {
+   "C1_demand_site": -0.30454166635004115,
+   "C2_design_engineering": -0.4378547245554674,
+   "C3_supply_procurement": 0.22556864340883084,
+   "C4_build_commission": -0.15479819732532973,
+   "C5_onboard_operate": 0.6267412304756748,
+   "C6_capacity_maintain": -0.4045129576529108,
+   "C7_incident_optimize": -0.1498485918441576,
+   "C8_refresh_decommission": -0.042607513949053245,
+   "XS_primary": 0.012306179917902334
+  },
+  "long_window_sharpe_without": {
+   "C1_demand_site": -0.1129708560415953,
+   "C2_design_engineering": -0.0667772691736276,
+   "C3_supply_procurement": -0.3276900228070085,
+   "C4_build_commission": -0.1620074498591686,
+   "C5_onboard_operate": -0.44831630349769674,
+   "C6_capacity_maintain": -0.07187073918275634,
+   "C7_incident_optimize": -0.15383533822849255,
+   "C8_refresh_decommission": -0.21429404425846277,
+   "XS_primary": -0.22350824792125312
+  },
+  "correlation_window_bp_per_day": {
+   "C1_demand_site": -0.3746565726124995,
+   "C2_design_engineering": -0.2886101791813307,
+   "C3_supply_procurement": 0.19782601045612333,
+   "C4_build_commission": -0.11604809562189036,
+   "C5_onboard_operate": 0.5464943244604632,
+   "C6_capacity_maintain": -0.5511747587229318,
+   "C7_incident_optimize": -0.13174519578135718,
+   "C8_refresh_decommission": -0.20754849334960135,
+   "XS_primary": 0.11382816758045917
+  },
+  "named_diluter": {
+   "long_window": {
+    "id": "C2_design_engineering",
+    "adds_bp_per_day": -0.438
+   },
+   "correlation_window": {
+    "id": "C6_capacity_maintain",
+    "adds_bp_per_day": -0.551
+   },
+   "test_window": {
+    "id": "C1_demand_site",
+    "adds_bp_per_day": -0.524
+   },
+   "finding": "the identity of the largest diluter changes with the window, which is the finding: the problem is not one member"
+  },
+  "best_leave_one_out": {
+   "long_window": {
+    "removed": "C2_design_engineering",
+    "sharpe": -0.0668
+   },
+   "correlation_window": {
+    "removed": "C6_capacity_maintain",
+    "sharpe": -0.0966
+   },
+   "best_member_sharpe": {
+    "long_window": 0.6803,
+    "correlation_window": 0.7458
+   },
+   "finding": "no eight-member subset comes within 0.55 Sharpe of the best member"
+  }
+ },
+ "cost_versus_diversification": {
+  "label": "INFERRED over FETCHED values from both units",
+  "verdict": "COST",
+  "in_the_direction_the_brief_did_not_name": true,
+  "statement": "neither set produced a cost result in the brief's sense and neither produced a diversification result that survives. The books diluted with cost and without it. The clusters diluted net on all three windows, beat their best member gross on one window, and cost consumed more than that gross mean",
+  "is_a_diversification_result": false,
+  "is_a_cost_result": false,
+  "labelled_costs": {
+   "equal_weight_cost_over_best_member_cost": 4.86,
+   "equal_weight_cost_pct_of_gross": 102.55,
+   "best_member_cost_pct_of_gross": 14.47
+  },
+  "why_cost_is_differential": "the equal-weight book inherits the two highest-turnover members, C1_demand_site at 1705 units and C6_capacity_maintain at 2961 over the long window, against C5's 298",
+  "the_gross_advantage_also_fails_the_long_window": {
+   "correlation_window": "0.7488 against 0.8539",
+   "long_window": "0.7136 against 0.7632",
+   "finding": "the one favourable reading is a short-window reading and does not replicate"
+  },
+  "verdict_by_set": {
+   "books": "NEITHER: the book is below its best member by 0.5898 with cost and by 0.4639 with cost removed, so it never improved. The union cost saving is 0.0405 on a turnover of 84.07, under 2%, which cannot move a gap that size.",
+   "clusters": "COST, in the direction the brief did not name: on 1,505 sessions the gross Sharpe rises from 0.6585 to 0.9425 on a 52% volatility cut, and the measured cost is 102.55% of the book's entire gross mean. The improvement exists only before cost, and the book trades more than its best member rather than less"
+  }
+ },
+ "benchmark": {
+  "label": "FETCHED (this unit's run)",
+  "declared_secondary": "equal-weight buy-and-hold of the same 48-name corpus, daily, no cost. The composite mixes a dollar-neutral book with directional books, so it has no single exposure-matched benchmark; this is the directional one, reported as secondary as the programme's rule requires",
+  "window": [
+   "1996-02-02",
+   "2026-10-12"
+  ],
+  "buyhold": {
+   "sharpe": 1.0430285626715874,
+   "total": 758.1508468650198,
+   "mean_bp": 9.678298968508384,
+   "vol_bp": 147.3001206364969
+  },
+  "information_ratio": {
+   "equal_weight_nine_book": -1.09842508654524,
+   "best_member": -0.44780372544679636
+  },
+  "survivorship_note": "the corpus is the 48 names listed today, so its buy-and-hold is hindsight-selected and flattered; a biased-favourable control makes the candidates' underperformance understated",
+  "unit_sizing_note": "the books are unit-notional, so compounded totals are a sizing artefact and are not quoted as account returns"
+ },
+ "gate_status": {
+  "label": "FETCHED",
+  "books_by_P2_taken_to_the_full_gate": true,
+  "books_gate_result": {
+   "equal_weight": "fail (positive_information_ratio, deflated_sharpe_ge_0.97, beats its best part on the held-out half)",
+   "inverse_volatility": "fail (positive_net_at_measured_cost, positive_information_ratio, deflated_sharpe_ge_0.97, beats its best part on the held-out half)",
+   "source": "out/wave_portfolio/P2.json :: gate, held_out"
+  },
+  "clusters_by_this_unit_taken_to_the_full_gate": false,
+  "why_not_the_clusters": "the book loses to its best member on three windows, and that best member is itself rejected on three of four conditions. A deflation test cannot promote a book that has already lost to a rejected one",
+  "best_member_books": {
+   "id": "S3",
+   "information_ratio": 0.3234280637078656,
+   "deflated_sharpe_phi_z": 0.01197962010642319,
+   "threshold": 0.97,
+   "source": "out/wave_rebase/R2.json :: ranking row S3"
+  },
+  "best_member_clusters": {
+   "id": "C5_onboard_operate",
+   "deflated_sharpe_phi_z": 0.490771,
+   "threshold": 0.97,
+   "conditions_passed": 1,
+   "conditions_evaluated": 4,
+   "source": "out/wave_rebase/R3.json :: the_answer_to_the_brief, signals[4]"
+  },
+  "gate_passes_in_the_wave": 0,
+  "bot_families_with_a_deflated_reading": 0,
+  "bot_note": "the six bot families carry deflated_sharpe_phi_z null and list the condition in not_measured"
+ },
+ "what_it_closes": {
+  "label": "INFERRED",
+  "statement": "there is no configuration of these candidates, singly or together, that clears the gate on this data: not alone (twelve waves), not equal weight over the nine series rebuilt here, not inverse variance, not the best eight-member subset after removing whichever diluter a given window names",
+  "the_isolation_result_stands": true,
+  "combining_changes_nothing": true,
+  "what_remains": "a construction with a higher gross Sharpe than any member currently has. The correlation is not the obstacle, so a hedge is not the fix"
+ },
+ "not_measured": [
+  {
+   "what": "any combination containing the five bot series",
+   "why": "this unit could not rebuild a bot's daily series from a module; the series exist only as archived MT5 report paths. P2 owns that book",
+   "value": null
+  },
+  {
+   "what": "Apex_ExecutionAC_EURUSD ~ Apex_VolExpansion_GBPJPY correlation",
+   "why": "23 sessions against P1's 60-session floor",
+   "value": null
+  },
+  {
+   "what": "Apex_QuoteLadder_EURUSD as a portfolio member",
+   "why": "no realised session in the archive: 0 closing deals, 0 of them boundary-closed",
+   "value": null
+  },
+  {
+   "what": "the union-cost reading of the equal-weight book",
+   "why": "each sleeve was charged its own cost; the merged-position convention was not run",
+   "value": null
+  },
+  {
+   "what": "deflation, PBO, held-out and benchmark conditions for any combination",
+   "why": "no combination beat its best member at cost, so none was taken to the gate",
+   "value": null
+  },
+  {
+   "what": "a per-basket cost sensitivity at the 124 bps end of the recorded range",
+   "why": "UNVERIFIED: the programme mean 22.185 bps was charged to every member as a declared convention",
+   "value": null
+  }
+ ],
+ "iron_rules_upheld": {
+  "records_under_out_written_by_this_unit": [
+   "out/wave_portfolio/P3.json"
+  ],
+  "records_under_out_read": [
+   "out/wave_portfolio/P1.json",
+   "out/wave_rebase/R3.json",
+   "out/wave_rebase/R2.json",
+   "out/wave_integrity/W2.json"
+  ],
+  "no_performance_claim": true,
+  "withheld": {
+   "bots": 14,
+   "dcc_signals": 8
+  },
+  "no_promotion": true,
+  "banned_phrase_absent": "the guard test scans for it and passes on this document",
+  "disk_checked_before_write": true
+ },
+ "reproduce": {
+  "p1": "cd /Users/ahmedhassan/knowledge/mql5-bots && env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 -c \"from tools import portfolio_correlation as pc; print(pc.render(pc.build_record()))\"",
+  "this_unit": "run the script below, saved as p3_reproduce.py, with argument pairs 2020-10-15 2026-10-13, 2013-01-02 2026-10-08 and 1996-02-02 2026-10-12",
+  "script": "\"\"\"P3 reproduce: the combinations, on any window. Run from /Users/ahmedhassan/knowledge/mql5-bots.\n\nRead-only against the repo and against ~/knowledge/dcc-phase-signals. Rebuilds the eight DCC\ncluster books and the cross-sectional primary, intersects their date axes, and reports the member\nSharpes, the equal-weight book, the best member, and the contributions.\n\n    env -u PYTHONPATH PYTHONPATH=src:$HOME/knowledge/dcc-phase-signals/src \\\n        /usr/bin/python3 p3_reproduce.py 1996-02-02 2026-10-12\n\"\"\"\nimport os, statistics as st, sys\n\nREPO = \"/Users/ahmedhassan/knowledge/mql5-bots\"\nDCC = os.path.expanduser(\"~/knowledge/dcc-phase-signals\")\nsys.path.insert(0, os.path.join(REPO, \"src\"))\nsys.path.insert(0, os.path.join(DCC, \"src\"))\n\nfrom dccsignals import engine\nfrom dccsignals.clusters import (c1_demand_site, c2_design_engineering, c3_supply_procurement,\n                                 c4_build_commission, c5_onboard_operate, c6_capacity_maintain,\n                                 c7_incident_optimize, c8_refresh_decommission)\nfrom mql5bots.shape import cross_sectional as xs\n\nMODS = {\"C1_demand_site\": c1_demand_site, \"C2_design_engineering\": c2_design_engineering,\n        \"C3_supply_procurement\": c3_supply_procurement, \"C4_build_commission\": c4_build_commission,\n        \"C5_onboard_operate\": c5_onboard_operate, \"C6_capacity_maintain\": c6_capacity_maintain,\n        \"C7_incident_optimize\": c7_incident_optimize, \"C8_refresh_decommission\": c8_refresh_decommission}\nCOST, PPY = 22.185, 252.0\n\n\ndef sharpe(r):\n    m, sd = sum(r) / len(r), st.pstdev(r)\n    return m / sd * PPY ** 0.5 if sd > 0 else None\n\n\ndef series(cost):\n    out = {}\n    for cid, mod in MODS.items():\n        d, r, _, _, _ = engine.backtest_cluster_series(\n            cid, mod.signal, engine.Params(cost_bps=cost, lookback=20),\n            price_dir=os.path.join(DCC, \"data\", \"long_history\"))\n        out[cid] = {x.isoformat(): y for x, y in zip(d, r)}\n    prices = xs.load_universe(os.path.join(DCC, \"data\", \"long_history\"))\n    b = xs.run_book(prices, cost_bps=cost)\n    out[\"XS_primary\"] = {d: r for d, r in zip(b[\"dates\"], b[\"net_series\"])}\n    return out\n\n\ndef main(lo, hi):\n    net, gross = series(COST), series(0.0)\n    ax = set(net[\"XS_primary\"])\n    for c in MODS:\n        ax &= set(net[c])\n    ax = sorted(d for d in ax if lo <= d <= hi)\n    ids, n = sorted(net), len(MODS) + 1\n    for c in ids:\n        r = [net[c][d] for d in ax]\n        print(\"%-24s net %+.4f  gross %+.4f  mean %7.3fbp  n=%d\"\n              % (c, sharpe(r), sharpe([gross[c][d] for d in ax]),\n                 sum(r) / len(r) * 1e4, len(ax)))\n    ew = [sum(net[c][d] for c in ids) / n for d in ax]\n    ew0 = [sum(gross[c][d] for c in ids) / n for d in ax]\n    best = max(ids, key=lambda c: sharpe([net[c][d] for d in ax]))\n    print(\"equal_weight             net %+.4f  gross %+.4f  mean %7.3fbp\"\n          % (sharpe(ew), sharpe(ew0), sum(ew) / len(ew) * 1e4))\n    print(\"best_member %-14s net %+.4f\" % (best, sharpe([net[best][d] for d in ax])))\n    for c in ids:\n        wo = [sum(net[x][d] for x in ids if x != c) / (n - 1) for d in ax]\n        print(\"  %-24s adds %+7.3fbp/day   without %+.4f\"\n              % (c, sum(net[c][d] for d in ax) / len(ax) * 1e4 / n, sharpe(wo)))\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1], sys.argv[2])\n"
+ },
+ "canonical_gate": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "summary_line": "1 failed, 3243 passed, 11 skipped, 1 xfailed in 481.76s",
+  "exit_code": 1,
+  "baseline_in_the_brief": "3199 passed, 11 skipped, 1 xfailed, 0 failed",
+  "baseline_is_stale": "the two sibling units added 44 tests while this unit worked",
+  "the_failure": {
+   "test": "tests/test_tools_standalone.py::test_every_discovered_tool_runs_standalone_without_pythonpath",
+   "flags": [
+    "tools/portfolio_combine.py"
+   ],
+   "mechanism": "the guard imports each tool with spec_from_file_location('standalone_probe', tool) and never registers it in sys.modules, so a module-level @dataclass raises AttributeError from dataclasses._is_type on this interpreter",
+   "either_tool_run_directly": "exit 0",
+   "owned_by_this_unit": false,
+   "action_taken": "reported, not relaxed and not edited: the two modules belong to P1 and P2",
+   "label": "FETCHED for the error text, INFERRED for the cause",
+   "earlier_run_flagged": [
+    "tools/portfolio_correlation.py"
+   ],
+   "note": "the flagged set moved while the siblings edited their tools; the failure did not. Confirmed in a separate run of tests/test_tools_standalone.py alone: 1 failed, 37 passed."
+  },
+  "own_files_red": false
+ }
+}

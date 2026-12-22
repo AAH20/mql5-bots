@@ -1,0 +1,894 @@
+{
+  "arms": {
+    "baseline_no_target": {
+      "delta_gross_bps_vs_baseline": 0.0,
+      "delta_net_bps_vs_baseline": 0.0,
+      "exit_counts_by_reason": {
+        "end of test": 28,
+        "stop": 112,
+        "time_stop": 421
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.049910873440285206,
+        "stop": 0.19964349376114082,
+        "time_stop": 0.750445632798574
+      },
+      "gross_bps": 27.666073437668327,
+      "gross_usd": 6493.692142856289,
+      "label": "the researched rule (R17): stop + 480h time stop, no target exists in the engine",
+      "mean_hold_hours": 425.0748663101604,
+      "median_hold_hours": 480.0,
+      "net_bps": 27.488073437668344,
+      "net_cost_identity_residual_bps": 1.7763568394002505e-14,
+      "replay_meta": {
+        "ambiguous_both_touched": 0,
+        "entry_bar_missing": 0,
+        "entry_bar_target_fills": 0,
+        "no_bar_to_exit_on": 0
+      },
+      "t_stat": 3.706615719789431,
+      "t_stat_net": 3.6829481836939366,
+      "trades": 561,
+      "win_rate": 0.5525846702317291
+    },
+    "ea_target_refusals_dropped": {
+      "delta_gross_bps_vs_baseline": -2.3320748657272077,
+      "delta_net_bps_vs_baseline": -2.332074865727229,
+      "exit_counts_by_reason": {
+        "end of test": 23,
+        "stop": 106,
+        "target": 152,
+        "time_stop": 280
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.040998217468805706,
+        "stop": 0.1889483065953654,
+        "target": 0.2709447415329768,
+        "time_stop": 0.49910873440285203
+      },
+      "gross_bps": 25.33399857194112,
+      "gross_usd": 5946.315000008594,
+      "label": "same as headline, but the 0 entries the EA would refuse for having their target on the wrong side of the fill are removed",
+      "mean_hold_hours": 358.3814616755793,
+      "median_hold_hours": 471.0,
+      "net_bps": 25.155998571941115,
+      "net_cost_identity_residual_bps": 3.552713678800501e-15,
+      "replay_meta": {
+        "ambiguous_both_touched": 0,
+        "entry_bar_missing": 0,
+        "entry_bar_target_fills": 1,
+        "no_bar_to_exit_on": 0
+      },
+      "t_stat": 3.9541821439289384,
+      "t_stat_net": 3.9266404034198357,
+      "trades": 561,
+      "win_rate": 0.5775401069518716
+    },
+    "ea_target_stop_priority": {
+      "delta_gross_bps_vs_baseline": -2.3320748657272077,
+      "delta_net_bps_vs_baseline": -2.332074865727229,
+      "exit_counts_by_reason": {
+        "end of test": 23,
+        "stop": 106,
+        "target": 152,
+        "time_stop": 280
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.040998217468805706,
+        "stop": 0.1889483065953654,
+        "target": 0.2709447415329768,
+        "time_stop": 0.49910873440285203
+      },
+      "gross_bps": 25.33399857194112,
+      "gross_usd": 5946.315000008594,
+      "label": "the EA with InpMirroredTarget=true, ambiguous bars resolved to the STOP (headline, conservative)",
+      "mean_hold_hours": 358.3814616755793,
+      "median_hold_hours": 471.0,
+      "net_bps": 25.155998571941115,
+      "net_cost_identity_residual_bps": 3.552713678800501e-15,
+      "replay_meta": {
+        "ambiguous_both_touched": 0,
+        "entry_bar_missing": 0,
+        "entry_bar_target_fills": 1,
+        "no_bar_to_exit_on": 0
+      },
+      "t_stat": 3.9541821439289384,
+      "t_stat_net": 3.9266404034198357,
+      "trades": 561,
+      "win_rate": 0.5775401069518716
+    },
+    "ea_target_target_priority": {
+      "delta_gross_bps_vs_baseline": -2.3320748657272077,
+      "delta_net_bps_vs_baseline": -2.332074865727229,
+      "exit_counts_by_reason": {
+        "end of test": 23,
+        "stop": 106,
+        "target": 152,
+        "time_stop": 280
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.040998217468805706,
+        "stop": 0.1889483065953654,
+        "target": 0.2709447415329768,
+        "time_stop": 0.49910873440285203
+      },
+      "gross_bps": 25.33399857194112,
+      "gross_usd": 5946.315000008594,
+      "label": "same, ambiguous bars resolved to the TARGET -- the optimistic bound",
+      "mean_hold_hours": 358.3814616755793,
+      "median_hold_hours": 471.0,
+      "net_bps": 25.155998571941115,
+      "net_cost_identity_residual_bps": 3.552713678800501e-15,
+      "replay_meta": {
+        "ambiguous_both_touched": 0,
+        "entry_bar_missing": 0,
+        "entry_bar_target_fills": 1,
+        "no_bar_to_exit_on": 0
+      },
+      "t_stat": 3.9541821439289384,
+      "t_stat_net": 3.9266404034198357,
+      "trades": 561,
+      "win_rate": 0.5775401069518716
+    }
+  },
+  "cost_bps_round_trip": 0.178,
+  "decision_rule_fixed_before_the_run": "'materially different' == |net bps delta| >= 5.0 bps at the venue's own 0.178 bps round trip, OR the sign of net flips. Both are reported whether or not they fire.",
+  "decomposition_of_the_divergence": {
+    "axis_1_on_the_shipped_vector": {
+      "delta_bps": -0.225654393561956,
+      "net_bps": 0.38500433276803675,
+      "why": "the target's marginal cost measured at the shipped vector instead of R17's"
+    },
+    "axis_1_target_only_same_r17_vector": {
+      "delta_bps": -2.332074865727229,
+      "material_vs_bar": false,
+      "net_bps": 25.155998571941115,
+      "why": "same 561 entries, same stop/time-stop; only the mirrored target is armed. This is the clean isolation of the EA's shipped InpMirroredTarget=true."
+    },
+    "axis_2_vector_only_target_off": {
+      "delta_bps": -26.87741471133835,
+      "material_vs_bar": true,
+      "net_bps": 0.6106587263299927,
+      "why": "the shipped defaults' parameter vector with the target still off -- isolates the 8/8/1.5/6 vector from the target"
+    },
+    "both_as_deployed": {
+      "delta_bps": -27.103069104900307,
+      "net_bps": 0.38500433276803675,
+      "trades": 5940,
+      "why": "what a chart-attached EA with no preset actually trades"
+    },
+    "starting_point_the_researched_rule": {
+      "net_bps": 27.488073437668344,
+      "trades": 561
+    }
+  },
+  "ea_source": "/Users/ahmedhassan/knowledge/mql5-bots/mql5/Apex_SessionBreak.mq5",
+  "ea_source_sha256": "baabca949a5f4b73b0d82b6337cc1a0ae2b22bd8c59c59150f22153c9d8049d6",
+  "effect_on_family_trial_count": "none on the deflated historical claim: no new free parameter is introduced and no cell is selected on -- the target-on arm is the EA's SHIPPED configuration being characterised, not a searched variant, and the frozen R17 vector is unchanged. The one idea this adds to the tried family is 'a mirrored 1:1 R target', which R44 already charged once.",
+  "entry_set": {
+    "entries": 561,
+    "frozen_vector": {
+      "atr_mult": 15.0,
+      "hold_bars": 480,
+      "mirrored_target": false,
+      "open_hour": 6,
+      "range_bars": 3,
+      "session_hours": 16
+    },
+    "symbol": "EURUSD"
+  },
+  "frozen_inputs_differing": [
+    "InpAtrMult",
+    "InpHoldBars",
+    "InpMirroredTarget",
+    "InpOpenHour",
+    "InpSessionHours"
+  ],
+  "gates": {
+    "g1_engine_is_r17": {
+      "measured_bps": 27.666073437668327,
+      "measured_trades": 561,
+      "ok": true,
+      "required_bps": 27.666073437672043,
+      "required_trades": 561
+    },
+    "g2_replay_is_baseline": {
+      "baseline": 561,
+      "exit_mismatches": 0,
+      "meta": {
+        "ambiguous_both_touched": 0,
+        "entry_bar_missing": 0,
+        "entry_bar_target_fills": 0,
+        "no_bar_to_exit_on": 0
+      },
+      "ok": true,
+      "trades": 561
+    },
+    "g3_source_matches_prereg": {
+      "ok": true
+    }
+  },
+  "hypothesis": "H_parity: the shipped default differs from the researched rule only cosmetically -- the mirrored target is a stop-distance exit on a book whose profit arrives at the clock, so arming it moves net bps by less than 5.0. H_divergence: the target truncates the population that supplies the edge, so the shipped default is a materially different, worse rule and no forward fill from it can be read as evidence about the researched rule.",
+  "hypothesis_pre_registered": true,
+  "input_gate_g3": {
+    "checks": {
+      "InpAtrMult": {
+        "ok": true,
+        "parsed_from_source": 1.5,
+        "quoted_in_prereg": 1.5
+      },
+      "InpHoldBars": {
+        "ok": true,
+        "parsed_from_source": 6,
+        "quoted_in_prereg": 6
+      },
+      "InpMirroredTarget": {
+        "ok": true,
+        "parsed_from_source": true,
+        "quoted_in_prereg": true
+      },
+      "InpOpenHour": {
+        "ok": true,
+        "parsed_from_source": 8,
+        "quoted_in_prereg": 8
+      },
+      "InpSessionHours": {
+        "ok": true,
+        "parsed_from_source": 8,
+        "quoted_in_prereg": 8
+      }
+    },
+    "ok": true,
+    "quoted": "PREREG shipped_defaults_unchanged"
+  },
+  "input_parity_table": [
+    {
+      "comparison": "SAME",
+      "ea_comment": "max fraction of equity risked per trade",
+      "ea_source_line": 35,
+      "input": "InpMaxRiskPerTrade",
+      "note": "",
+      "researched_value": 0.01,
+      "shipped_default": 0.01,
+      "source_of_researched_value": "tools/portable_replication.RISK (lots = equity*risk/(stop*unit_value))",
+      "type": "double"
+    },
+    {
+      "comparison": "NOT MODELLED",
+      "ea_comment": "stop trading beyond this drawdown",
+      "ea_source_line": 36,
+      "input": "InpMaxDrawdown",
+      "note": "the EA stops trading at a 20% equity drawdown; the researched book is flat-stake with no equity path, so this gate is a path-dependent behaviour with no research analog",
+      "researched_value": null,
+      "shipped_default": 0.2,
+      "source_of_researched_value": "entry_controls.run has no drawdown gate: no equity path, no peak, no stand-down",
+      "type": "double"
+    },
+    {
+      "comparison": "NOT MODELLED",
+      "ea_comment": "flatten beyond this daily loss",
+      "ea_source_line": 37,
+      "input": "InpMaxDailyLoss",
+      "note": "same: a 5% daily-loss stand-down exists only in the EA",
+      "researched_value": null,
+      "shipped_default": 0.05,
+      "source_of_researched_value": "entry_controls.run has no daily-loss gate",
+      "type": "double"
+    },
+    {
+      "comparison": "SAME EFFECT",
+      "ea_comment": "max concurrent positions",
+      "ea_source_line": 38,
+      "input": "InpMaxPositions",
+      "note": "declared 3, but UNREACHABLE: OnTick returns whenever ANY own position is open (`if(CountOwnPositions() > 0) ... return`), so the EA can only ever hold one position -- the same one-at-a-time cap the research engine enforces with `if pos: continue`. The number differs; the behaviour does not.",
+      "researched_value": 1,
+      "shipped_default": 3,
+      "source_of_researched_value": "entry_controls.run: `if pos: continue` -- one position at a time",
+      "type": "int"
+    },
+    {
+      "comparison": "SAME",
+      "ea_comment": "absolute lot ceiling",
+      "ea_source_line": 39,
+      "input": "InpMaxLot",
+      "note": "",
+      "researched_value": 1.0,
+      "shipped_default": 1.0,
+      "source_of_researched_value": "tools/portable_replication.MAX_LOT",
+      "type": "double"
+    },
+    {
+      "comparison": "DIFFERS",
+      "ea_comment": "session open hour (server time)",
+      "ea_source_line": 41,
+      "input": "InpOpenHour",
+      "note": "",
+      "researched_value": 6,
+      "shipped_default": 8,
+      "source_of_researched_value": "inspect.signature(entry_controls.run).open_hour default",
+      "type": "int"
+    },
+    {
+      "comparison": "DIFFERS",
+      "ea_comment": "session window length, in hours (2-24)",
+      "ea_source_line": 42,
+      "input": "InpSessionHours",
+      "note": "",
+      "researched_value": 16,
+      "shipped_default": 8,
+      "source_of_researched_value": "inspect.signature(entry_controls.run).session_hours default",
+      "type": "int"
+    },
+    {
+      "comparison": "SAME",
+      "ea_comment": "opening-range length, in bars",
+      "ea_source_line": 43,
+      "input": "InpRangeBars",
+      "note": "",
+      "researched_value": 3,
+      "shipped_default": 3,
+      "source_of_researched_value": "inspect.signature(entry_controls.run).range_bars default",
+      "type": "int"
+    },
+    {
+      "comparison": "DIFFERS",
+      "ea_comment": "stop distance = atr * this",
+      "ea_source_line": 44,
+      "input": "InpAtrMult",
+      "note": "",
+      "researched_value": 15.0,
+      "shipped_default": 1.5,
+      "source_of_researched_value": "inspect.signature(entry_controls.run).atr_mult default",
+      "type": "double"
+    },
+    {
+      "comparison": "DIFFERS",
+      "ea_comment": "time stop after this many bars",
+      "ea_source_line": 45,
+      "input": "InpHoldBars",
+      "note": "",
+      "researched_value": 480,
+      "shipped_default": 6,
+      "source_of_researched_value": "inspect.signature(entry_controls.run).hold_bars default",
+      "type": "int"
+    },
+    {
+      "comparison": "DIFFERS",
+      "ea_comment": "entry carries the mirrored take-profit",
+      "ea_source_line": 46,
+      "input": "InpMirroredTarget",
+      "note": "subject of this record: the researched rule has no target at all -- entry_controls.run sets tp=0.0 and never reads it",
+      "researched_value": false,
+      "shipped_default": true,
+      "source_of_researched_value": "PREREG frozen_params InpMirroredTarget=false AND entry_controls.run tp=0.0 (R44 confirmed byte-identical trade lists for 'full' and 'no_target')",
+      "type": "bool"
+    },
+    {
+      "comparison": "NO ANALOG",
+      "ea_comment": "",
+      "ea_source_line": 47,
+      "input": "InpMagic",
+      "note": "",
+      "researched_value": null,
+      "shipped_default": 20261014,
+      "source_of_researched_value": "the research book runs one strategy per pass; no position tagging",
+      "type": "ulong"
+    },
+    {
+      "comparison": "NOT MODELLED",
+      "ea_comment": "",
+      "ea_source_line": 48,
+      "input": "InpSlippagePoints",
+      "note": "the EA allows 20 points of deviation on a deal; the research fills are exact (bar open / stop / target price) and carry only the 0.178 bps venue charge",
+      "researched_value": null,
+      "shipped_default": 20,
+      "source_of_researched_value": "entry_controls.run / _replay fills at exact prices",
+      "type": "int"
+    },
+    {
+      "comparison": "NO ANALOG",
+      "ea_comment": "write closed fills to MQL5/Files",
+      "ea_source_line": 53,
+      "input": "InpForwardJournal",
+      "note": "",
+      "researched_value": null,
+      "shipped_default": true,
+      "source_of_researched_value": "forward instrumentation; guarded off under MQL_TESTER, so it changes no backtest",
+      "type": "bool"
+    },
+    {
+      "comparison": "NO ANALOG",
+      "ea_comment": "one row per closing deal",
+      "ea_source_line": 54,
+      "input": "InpJournalFile",
+      "note": "",
+      "researched_value": null,
+      "shipped_default": "apex_forward_fills.csv",
+      "source_of_researched_value": "forward instrumentation",
+      "type": "string"
+    }
+  ],
+  "inputs_differing": [
+    "InpOpenHour",
+    "InpSessionHours",
+    "InpAtrMult",
+    "InpHoldBars",
+    "InpMirroredTarget"
+  ],
+  "materiality": {
+    "bar_bps": 5.0,
+    "deployed_default_material": true,
+    "direction": "downward (worse)",
+    "sign_flip": false,
+    "target_axis_material": false,
+    "vector_axis_material": true
+  },
+  "not_measured_rule": "null where a quantity cannot be computed; never 0 for an unmeasured one",
+  "pooled_book_replication": {
+    "note": "each symbol at its own R17 best cell, sessions/range 16/3, hold 480 -- the R21/R41/R44 book",
+    "per_symbol": {
+      "EURUSD": {
+        "ambiguous_both_touched": 0,
+        "baseline_no_target": {
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 112,
+            "time_stop": 421
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.049910873440285206,
+            "stop": 0.19964349376114082,
+            "time_stop": 0.750445632798574
+          },
+          "gross_bps": 27.666073437668327,
+          "gross_usd": 6493.692142856289,
+          "mean_hold_hours": 425.0748663101604,
+          "median_hold_hours": 480.0,
+          "net_bps": 27.488073437668344,
+          "net_cost_identity_residual_bps": 1.7763568394002505e-14,
+          "t_stat": 3.706615719789431,
+          "t_stat_net": 3.6829481836939366,
+          "trades": 561,
+          "win_rate": 0.5525846702317291
+        },
+        "ea_target_stop_priority": {
+          "exit_counts_by_reason": {
+            "end of test": 23,
+            "stop": 106,
+            "target": 152,
+            "time_stop": 280
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.040998217468805706,
+            "stop": 0.1889483065953654,
+            "target": 0.2709447415329768,
+            "time_stop": 0.49910873440285203
+          },
+          "gross_bps": 25.33399857194112,
+          "gross_usd": 5946.315000008594,
+          "mean_hold_hours": 358.3814616755793,
+          "median_hold_hours": 471.0,
+          "net_bps": 25.155998571941115,
+          "net_cost_identity_residual_bps": 3.552713678800501e-15,
+          "t_stat": 3.9541821439289384,
+          "t_stat_net": 3.9266404034198357,
+          "trades": 561,
+          "win_rate": 0.5775401069518716
+        },
+        "status": "MEASURED",
+        "target_geometry": {
+          "entries": 561,
+          "entries_with_target_on_the_wrong_side_of_the_fill": 0,
+          "gap_over_sd_mean": -9.278355384312969e-05,
+          "r_multiple_max": 1.1727467811158703,
+          "r_multiple_mean": 1.0003192027319214,
+          "r_multiple_measured": 561,
+          "r_multiple_median": 1.0,
+          "r_multiple_min": 0.7251325951439328,
+          "share_r_multiple_below_1": 0.35472370766488415,
+          "share_refused": 0.0,
+          "why": "reward = sd - gap, risk = sd + gap at the fill. gap is the breakout's own run past the signal close, so the better the breakout the worse the payoff the EA arms."
+        }
+      },
+      "GBPUSD": {
+        "ambiguous_both_touched": 0,
+        "baseline_no_target": {
+          "exit_counts_by_reason": {
+            "end of test": 28,
+            "stop": 107,
+            "time_stop": 408
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.05156537753222836,
+            "stop": 0.19705340699815838,
+            "time_stop": 0.7513812154696132
+          },
+          "gross_bps": 14.279216003824192,
+          "gross_usd": 3050.0935714250845,
+          "mean_hold_hours": 434.7955801104972,
+          "median_hold_hours": 480.0,
+          "net_bps": 14.101216003824188,
+          "net_cost_identity_residual_bps": 3.552713678800501e-15,
+          "t_stat": 1.8326588473119327,
+          "t_stat_net": 1.8098640250109952,
+          "trades": 543,
+          "win_rate": 0.49171270718232046
+        },
+        "ea_target_stop_priority": {
+          "exit_counts_by_reason": {
+            "end of test": 26,
+            "stop": 103,
+            "target": 135,
+            "time_stop": 279
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.04788213627992634,
+            "stop": 0.18968692449355432,
+            "target": 0.24861878453038674,
+            "time_stop": 0.5138121546961326
+          },
+          "gross_bps": 14.713785761770009,
+          "gross_usd": 3142.9192857143917,
+          "mean_hold_hours": 370.9373848987109,
+          "median_hold_hours": 480.0,
+          "net_bps": 14.535785761770011,
+          "net_cost_identity_residual_bps": 3.552713678800501e-15,
+          "t_stat": 2.201605863251339,
+          "t_stat_net": 2.17508008920972,
+          "trades": 543,
+          "win_rate": 0.5267034990791897
+        },
+        "status": "MEASURED",
+        "target_geometry": {
+          "entries": 543,
+          "entries_with_target_on_the_wrong_side_of_the_fill": 0,
+          "gap_over_sd_mean": -0.0005413523892862157,
+          "r_multiple_max": 1.264150943388939,
+          "r_multiple_mean": 1.0011913762932323,
+          "r_multiple_measured": 543,
+          "r_multiple_median": 1.0,
+          "r_multiple_min": 0.9186046511627924,
+          "share_r_multiple_below_1": 0.3425414364640884,
+          "share_refused": 0.0,
+          "why": "reward = sd - gap, risk = sd + gap at the fill. gap is the breakout's own run past the signal close, so the better the breakout the worse the payoff the EA arms."
+        }
+      },
+      "USDCHF": {
+        "ambiguous_both_touched": 31,
+        "baseline_no_target": {
+          "exit_counts_by_reason": {
+            "end of test": 27,
+            "stop": 1428,
+            "time_stop": 276
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.01559792027729636,
+            "stop": 0.8249566724436742,
+            "time_stop": 0.15944540727902945
+          },
+          "gross_bps": 11.476450009892865,
+          "gross_usd": 19170.18142855792,
+          "mean_hold_hours": 130.19872905834777,
+          "median_hold_hours": 28.0,
+          "net_bps": 11.298450009892862,
+          "net_cost_identity_residual_bps": 1.7763568394002505e-15,
+          "t_stat": 3.7187349434456745,
+          "t_stat_net": 3.6611320486587267,
+          "trades": 1731,
+          "win_rate": 0.1727325245522819
+        },
+        "ea_target_stop_priority": {
+          "exit_counts_by_reason": {
+            "end of test": 2,
+            "stop": 721,
+            "target": 1008
+          },
+          "exit_share_by_reason": {
+            "end of test": 0.0011554015020219526,
+            "stop": 0.4165222414789139,
+            "target": 0.5823223570190641
+          },
+          "gross_bps": 6.5236129054950815,
+          "gross_usd": 10896.997142863871,
+          "mean_hold_hours": 9.583477758521086,
+          "median_hold_hours": 3.0,
+          "net_bps": 6.345612905495089,
+          "net_cost_identity_residual_bps": 7.105427357601002e-15,
+          "t_stat": 6.414121937671696,
+          "t_stat_net": 6.239810660484999,
+          "trades": 1731,
+          "win_rate": 0.5823223570190641
+        },
+        "status": "MEASURED",
+        "target_geometry": {
+          "entries": 1731,
+          "entries_with_target_on_the_wrong_side_of_the_fill": 1,
+          "gap_over_sd_mean": 0.0013399672439310727,
+          "r_multiple_max": 4.076923076879062,
+          "r_multiple_mean": 1.0117135061303888,
+          "r_multiple_measured": 1730,
+          "r_multiple_median": 1.0,
+          "r_multiple_min": 0.44083874188886696,
+          "share_r_multiple_below_1": 0.35491329479768785,
+          "share_refused": 0.0005777007510109763,
+          "why": "reward = sd - gap, risk = sd + gap at the fill. gap is the breakout's own run past the signal close, so the better the breakout the worse the payoff the EA arms."
+        }
+      }
+    },
+    "pooled": {
+      "baseline_no_target": {
+        "exit_counts_by_reason": {
+          "end of test": 83,
+          "stop": 1647,
+          "time_stop": 1105
+        },
+        "exit_share_by_reason": {
+          "end of test": 0.02927689594356261,
+          "stop": 0.580952380952381,
+          "time_stop": 0.3897707231040564
+        },
+        "gross_bps": 13.552548462444358,
+        "gross_usd": 28713.967142839258,
+        "mean_hold_hours": 246.8906525573192,
+        "median_hold_hours": 212.0,
+        "net_bps": 13.374548462444386,
+        "net_cost_identity_residual_bps": 2.842170943040401e-14,
+        "t_stat": 5.04354072299065,
+        "t_stat_net": 4.977442415778578,
+        "trades": 2835,
+        "win_rate": 0.308994708994709
+      },
+      "delta_net_bps": -4.119356292580777,
+      "ea_target_stop_priority": {
+        "exit_counts_by_reason": {
+          "end of test": 51,
+          "stop": 930,
+          "target": 1295,
+          "time_stop": 559
+        },
+        "exit_share_by_reason": {
+          "end of test": 0.01798941798941799,
+          "stop": 0.328042328042328,
+          "target": 0.4567901234567901,
+          "time_stop": 0.19717813051146385
+        },
+        "gross_bps": 9.43319216986358,
+        "gross_usd": 19986.23142858682,
+        "mean_hold_hours": 147.81657848324514,
+        "median_hold_hours": 15.0,
+        "net_bps": 9.255192169863609,
+        "net_cost_identity_residual_bps": 3.019806626980426e-14,
+        "t_stat": 7.4548326156276215,
+        "t_stat_net": 7.31460760348603,
+        "trades": 2835,
+        "win_rate": 0.5707231040564373
+      }
+    },
+    "symbols": [
+      "EURUSD",
+      "GBPUSD",
+      "USDCHF"
+    ]
+  },
+  "question": "does the DEPLOYED EA's shipped default (mirrored target ON, and an unfrozen parameter vector) describe the rule the 45 records measured, and by how much do they differ on the identical entry set?",
+  "shipped_default_vector": {
+    "mirrored_target": {
+      "delta_net_bps_vs_its_own_no_target": -0.225654393561956,
+      "exit_counts_by_reason": {
+        "stop": 2456,
+        "target": 2621,
+        "time_stop": 863
+      },
+      "exit_share_by_reason": {
+        "stop": 0.4134680134680135,
+        "target": 0.4412457912457912,
+        "time_stop": 0.1452861952861953
+      },
+      "gross_bps": 0.5630043327680332,
+      "gross_usd": 2810.6478571472308,
+      "mean_hold_hours": 2.3452861952861954,
+      "median_hold_hours": 2.0,
+      "net_bps": 0.38500433276803675,
+      "net_cost_identity_residual_bps": 3.552713678800501e-15,
+      "replay_meta": {
+        "ambiguous_both_touched": 81,
+        "entry_bar_missing": 0,
+        "entry_bar_target_fills": 806,
+        "no_bar_to_exit_on": 0
+      },
+      "t_stat": 1.7672675353543477,
+      "t_stat_net": 1.208532450056826,
+      "trades": 5940,
+      "win_rate": 0.5107744107744108
+    },
+    "mirrored_target_target_priority": {
+      "exit_counts_by_reason": {
+        "stop": 2375,
+        "target": 2702,
+        "time_stop": 863
+      },
+      "exit_share_by_reason": {
+        "stop": 0.3998316498316498,
+        "target": 0.4548821548821549,
+        "time_stop": 0.1452861952861953
+      },
+      "gross_bps": 1.0046581185550116,
+      "gross_usd": 5015.485714291365,
+      "mean_hold_hours": 2.3452861952861954,
+      "median_hold_hours": 2.0,
+      "net_bps": 0.8266581185550104,
+      "net_cost_identity_residual_bps": 1.3322676295501878e-15,
+      "t_stat": 3.1567087818669726,
+      "t_stat_net": 2.597434636285086,
+      "trades": 5940,
+      "win_rate": 0.5244107744107744
+    },
+    "no_target": {
+      "exit_counts_by_reason": {
+        "end of test": 3,
+        "stop": 2864,
+        "time_stop": 3073
+      },
+      "exit_share_by_reason": {
+        "end of test": 0.000505050505050505,
+        "stop": 0.48215488215488217,
+        "time_stop": 0.5173400673400673
+      },
+      "gross_bps": 0.7886587263299921,
+      "gross_usd": 3937.166785700651,
+      "mean_hold_hours": 4.150505050505051,
+      "median_hold_hours": 6.0,
+      "net_bps": 0.6106587263299927,
+      "net_cost_identity_residual_bps": 6.661338147750939e-16,
+      "t_stat": 1.915891372415133,
+      "t_stat_net": 1.4834799770402374,
+      "trades": 5940,
+      "win_rate": 0.4084175084175084
+    },
+    "target_geometry": {
+      "entries": 5940,
+      "entries_with_target_on_the_wrong_side_of_the_fill": 1,
+      "gap_over_sd_mean": -0.0006990768883952484,
+      "r_multiple_max": 2.253731343284016,
+      "r_multiple_mean": 1.0049411417931156,
+      "r_multiple_measured": 5939,
+      "r_multiple_median": 1.0,
+      "r_multiple_min": 0.34986807387757346,
+      "share_r_multiple_below_1": 0.3394510860414211,
+      "share_refused": 0.00016835016835016836,
+      "why": "reward = sd - gap, risk = sd + gap at the fill. gap is the breakout's own run past the signal close, so the better the breakout the worse the payoff the EA arms."
+    },
+    "vector": {
+      "atr_mult": 1.5,
+      "hold_bars": 6,
+      "mirrored_target": true,
+      "open_hour": 8,
+      "range_bars": 3,
+      "session_hours": 8
+    }
+  },
+  "target_geometry_on_r17_entries": {
+    "entries": 561,
+    "entries_with_target_on_the_wrong_side_of_the_fill": 0,
+    "gap_over_sd_mean": -9.278355384312969e-05,
+    "r_multiple_max": 1.1727467811158703,
+    "r_multiple_mean": 1.0003192027319214,
+    "r_multiple_measured": 561,
+    "r_multiple_median": 1.0,
+    "r_multiple_min": 0.7251325951439328,
+    "share_r_multiple_below_1": 0.35472370766488415,
+    "share_refused": 0.0,
+    "why": "reward = sd - gap, risk = sd + gap at the fill. gap is the breakout's own run past the signal close, so the better the breakout the worse the payoff the EA arms."
+  },
+  "target_semantics": {
+    "carried_as_order_field": 341,
+    "computed_at_buy": 628,
+    "computed_at_sell": 644,
+    "exit_distribution_implication": "the target converts the book's right tail into a fixed +sd exit. The researched rule's profit arrives at the clock (R44: the time-stop cohort supplies the whole net; the stop cohort is a loss), so capping the winners at one stop-distance truncates precisely the population that carries the edge, while the stop cohort is untouched.",
+    "gate_input_switch": 380,
+    "gate_refuses_wrong_side_buy": 384,
+    "gate_refuses_wrong_side_sell": 386,
+    "implication": "the two legs are symmetric about the signal close and therefore ASYMMETRIC about the fill: reward = sd - gap and risk = sd + gap, where gap = fill - signal_close. A breakout that runs away from the close (gap > 0 on a buy) arrives with less reward than risk on the same order.",
+    "level_rule": "take = signal_bar.close + d * (InpAtrMult * ATR(14)), stop = signal_bar.close - d * (InpAtrMult * ATR(14))  [d = +1 buy / -1 sell]",
+    "reference_point": "the SIGNAL BAR'S CLOSE, not the entry fill -- quoted from the source comment at the SendEntry call and from the arguments themselves",
+    "server_side": "the target is an ORDER FIELD on a TRADE_ACTION_DEAL, so it is enforced by the server between ticks -- it cannot be missed by OnTick like a software check can, and it does not depend on the EA polling."
+  },
+  "trials_in_this_test": 12,
+  "trials_note": "4 arms on the R17 EURUSD entry set (baseline, target/stop-priority, target/target-priority, target with EA refusals dropped) + 2 shipped-default cells (its no-target baseline and its shipped target-on rule) + 2 arms x 3 instruments of the pooled replication = 12 cells, all declared before the run.",
+  "unit": "R47",
+  "verdict": "TWO axes, and they are not the same size. (1) THE MIRRORED TARGET, isolated on the identical 561-entry R17 set: net 27.488 -> 25.156 bps at the venue's 0.178 bps round trip, a delta of -2.332 bps -- BELOW the pre-registered 5.0 bps materiality bar -- with t 3.71 -> 3.95, 27% of exits taken by the target, and the mean hold cut from 425 to 358 hours. It costs about 8% of the edge, and it does not flip the sign: the target is a real defect but NOT a material one at atr_mult = 15. (2) THE SHIPPED VECTOR: dropping the target and running the EA's own 8/8/3/1.5/6 gives 5940 trades at 0.611 bps net, a delta of -26.877 bps -- MATERIAL -- and t 1.92. The deployed DEFAULT is the pair, and it lands at 0.385 net (-27.103 bps, downward (worse)): MATERIALLY DIFFERENT, and the vector is the reason, not the target. Which rule a forward test would measure: with the EA attached on its shipped defaults it measures the rule in (2) -- 5940 trades, 0.563 bps gross, 0.385 bps net, t 1.77, with 44% of exits on the target -- NOT the 561-trade / 27.6661 bps rule the records describe. With Apex_SessionBreak_WAVE_PARAMS.set loaded explicitly it measures the researched rule exactly: the preset sets all six frozen inputs (InpOpenHour 6, InpSessionHours 16, InpRangeBars 3, InpAtrMult 15.0, InpHoldBars 480, InpMirroredTarget false), and G1 reproduces 561 / 27.6660734377 bps with the target off. There is no third case: the difference between the two rules is entirely the preset, and the shipped default differs from the frozen vector on 5 of the 6 pre-registered inputs (InpAtrMult, InpHoldBars, InpMirroredTarget, InpOpenHour, InpSessionHours). Why the target is cheap on this rule, and where the measurement stops: at atr_mult = 15 the target sits 15 ATR away, so most positions still leave at the clock (in the target arm 27% exit on the target and 50% still reach the time stop), and the ambiguity H1 bars cannot settle is empty here (0 bars where both legs are touched, so the target-priority bound gives the identical 25.156 bps). Two things are NOT MEASURED and both would move a live result: (a) the frozen schedule holds the entry set fixed, so a target that exits 67 hours earlier would free the slot and admit MORE entries in a live run -- the count and bps of that resimulation are not computed, because the engine cannot express a target without being edited; (b) the EA's drawdown and daily-loss gates have no research analog, so a forward book can stop trading where the research never does. Geometry: reward:risk at the fill is 1.0003 on average (35% of entries below 1.0), because the legs are mirrored about the SIGNAL CLOSE and not about the fill. Replicated across the three-symbol R21/R41/R44 book (2835 trades) the same isolation costs 4.119 bps: net 13.375 -> 9.255, t 5.04 -> 7.45, 46% of exits on the target. The per-instrument deltas are EURUSD -2.332, GBPUSD +0.435, USDCHF -4.953, so the sign is not uniform, but the pooled sign matches EURUSD's and the pooled magnitude still sits under the 5.0 bps bar. Note the direction of the side effect, which holds in every view measured here: arming the target LOWERS bps and RAISES t. It buys consistency with return, which is a different rule -- not a degraded copy of the same one.",
+  "verdict_direction": "downward (worse)",
+  "verdict_material": true,
+  "verdict_material_on_the_target_axis": false,
+  "verdict_material_on_the_vector_axis": true,
+  "verdict_net_bps_delta": -27.103069104900307,
+  "verdict_target_axis_delta_bps": -2.332074865727229,
+  "verdict_vector_axis_delta_bps": -26.87741471133835,
+  "wave": "WAVE_PARAMS",
+  "which_rule_the_forward_test_measures": {
+    "if_the_ea_is_attached_with_shipped_defaults": {
+      "measured_as_deployed": {
+        "delta_net_bps_vs_its_own_no_target": -0.225654393561956,
+        "exit_counts_by_reason": {
+          "stop": 2456,
+          "target": 2621,
+          "time_stop": 863
+        },
+        "exit_share_by_reason": {
+          "stop": 0.4134680134680135,
+          "target": 0.4412457912457912,
+          "time_stop": 0.1452861952861953
+        },
+        "gross_bps": 0.5630043327680332,
+        "gross_usd": 2810.6478571472308,
+        "mean_hold_hours": 2.3452861952861954,
+        "median_hold_hours": 2.0,
+        "net_bps": 0.38500433276803675,
+        "net_cost_identity_residual_bps": 3.552713678800501e-15,
+        "replay_meta": {
+          "ambiguous_both_touched": 81,
+          "entry_bar_missing": 0,
+          "entry_bar_target_fills": 806,
+          "no_bar_to_exit_on": 0
+        },
+        "t_stat": 1.7672675353543477,
+        "t_stat_net": 1.208532450056826,
+        "trades": 5940,
+        "win_rate": 0.5107744107744108
+      },
+      "status": "MEASURED on the identical history the research used -- this is the rule a chart-attached EA trades",
+      "vector": {
+        "atr_mult": 1.5,
+        "hold_bars": 6,
+        "mirrored_target": true,
+        "open_hour": 8,
+        "range_bars": 3,
+        "session_hours": 8
+      }
+    },
+    "if_the_preset_is_loaded_explicitly": {
+      "measured": {
+        "delta_gross_bps_vs_baseline": 0.0,
+        "delta_net_bps_vs_baseline": 0.0,
+        "exit_counts_by_reason": {
+          "end of test": 28,
+          "stop": 112,
+          "time_stop": 421
+        },
+        "exit_share_by_reason": {
+          "end of test": 0.049910873440285206,
+          "stop": 0.19964349376114082,
+          "time_stop": 0.750445632798574
+        },
+        "gross_bps": 27.666073437668327,
+        "gross_usd": 6493.692142856289,
+        "label": "the researched rule (R17): stop + 480h time stop, no target exists in the engine",
+        "mean_hold_hours": 425.0748663101604,
+        "median_hold_hours": 480.0,
+        "net_bps": 27.488073437668344,
+        "net_cost_identity_residual_bps": 1.7763568394002505e-14,
+        "replay_meta": {
+          "ambiguous_both_touched": 0,
+          "entry_bar_missing": 0,
+          "entry_bar_target_fills": 0,
+          "no_bar_to_exit_on": 0
+        },
+        "t_stat": 3.706615719789431,
+        "t_stat_net": 3.6829481836939366,
+        "trades": 561,
+        "win_rate": 0.5525846702317291
+      },
+      "status": "MEASURED -- identical to the R17 rule (G1) that every record describes",
+      "vector": {
+        "atr_mult": 15.0,
+        "hold_bars": 480,
+        "mirrored_target": false,
+        "open_hour": 6,
+        "range_bars": 3,
+        "session_hours": 16
+      }
+    },
+    "statement": "shipped defaults measure a different rule on BOTH axes: a 6-bar hold on an 8-hour session with a 1.5x ATR stop and a mirrored target, versus a 480-bar hold on a 16-hour session with a 15x ATR stop and no target",
+    "what_the_records_describe": "Apex_SessionBreak with the six frozen inputs from PREREG_session_break.json -- InpOpenHour 6, InpSessionHours 16, InpRangeBars 3, InpAtrMult 15.0, InpHoldBars 480, InpMirroredTarget false"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "engine_validation": {
+    "measured_bps": 27.666073437672043,
+    "measured_trades": 561,
+    "recorded_bps": 27.666073437672043,
+    "recorded_trades": 561,
+    "validated": true
+  },
+  "frozen_vector": {
+    "atr_mult": 15.0,
+    "hold_bars": 480,
+    "mirrored_target": false,
+    "open_hour": 6,
+    "range_bars": 3,
+    "session_gate": "signal",
+    "session_hours": 16
+  },
+  "not_measured_rule": "None where a control cannot be computed; never 0",
+  "question": "does the session-break ENTRY carry any of the edge, or is it the stop-and-hold?",
+  "results": {
+    "coinflip": {
+      "max_bps": 5.3687797881312775,
+      "mean_bps": -1.4823984190220838,
+      "mean_trades": 580.2,
+      "min_bps": -12.056269585704355,
+      "sd_bps": 5.615736522514252,
+      "seeds": 20,
+      "share_beating_real": 0.0
+    },
+    "random_entry": {
+      "max_bps": 16.987350721542512,
+      "mean_bps": 1.584969567296514,
+      "mean_trades": 558.1,
+      "min_bps": -17.69159245706475,
+      "sd_bps": 7.522885860700351,
+      "seeds": 20,
+      "share_beating_real": 0.0
+    },
+    "real": {
+      "gross_bps_per_rt": 27.666073437672043,
+      "gross_usd": 6493.692142857161,
+      "t_stat": 3.7066157197900895,
+      "trades": 561,
+      "turnover_usd": 2347167.97,
+      "win_rate": null
+    },
+    "tsmom": {
+      "gross_bps_per_rt": 8.743458154154695,
+      "gross_usd": 1847.8871428571356,
+      "t_stat": 1.154788368744611,
+      "trades": 548,
+      "turnover_usd": 2113451.1199999982,
+      "win_rate": null
+    }
+  },
+  "unit": "R15",
+  "verdict": "the ENTRY CARRIES THE EDGE: coinflip -1.48 bps and random-entry 1.58 bps against the real rule's 27.67 bps, and the 20-day momentum benchmark at 8.74 bps",
+  "wave": "WAVE_PARAMS"
+}

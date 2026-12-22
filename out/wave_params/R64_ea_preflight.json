@@ -1,0 +1,487 @@
+{
+  "checks": {
+    "ea_source_sha256": {
+      "actual": "baabca949a5f4b73b0d82b6337cc1a0ae2b22bd8c59c59150f22153c9d8049d6",
+      "expected": "baabca949a5f4b73b0d82b6337cc1a0ae2b22bd8c59c59150f22153c9d8049d6",
+      "expected_source": "PREREG_session_break_amendment1.json ea_source_sha256_after",
+      "ok": true,
+      "path": "mql5/Apex_SessionBreak.mq5",
+      "quoted_by_record": "baabca949a5f4b73b0d82b6337cc1a0ae2b22bd8c59c59150f22153c9d8049d6"
+    },
+    "parsed": {
+      "ea_inputs": 15,
+      "frozen_inputs": 6,
+      "preset_keys": 13
+    },
+    "preset_sha256": {
+      "actual": "4201f3bbff623e972ad3ace2dbb8b93484efe008001b77d10d4b3d6408c749e6",
+      "expected": "4201f3bbff623e972ad3ace2dbb8b93484efe008001b77d10d4b3d6408c749e6",
+      "expected_source": "PREREG_session_break_amendment1.json preset_sha256",
+      "ok": true,
+      "path": "mql5/Apex_SessionBreak_WAVE_PARAMS.set",
+      "quoted_by_record": "4201f3bbff623e972ad3ace2dbb8b93484efe008001b77d10d4b3d6408c749e6"
+    }
+  },
+  "counts": {
+    "absent_from_preset": 0,
+    "differing_from_frozen": 0,
+    "ea_default_differs_from_frozen": 5,
+    "frozen": 6,
+    "inputs_absent_from_preset_total": 2,
+    "inputs_declared": 15,
+    "inputs_where_preset_matches_ea_default": 7
+  },
+  "deployment_instruction": "Load mql5/Apex_SessionBreak_WAVE_PARAMS.set BEFORE the EA is attached. Strategy Tester: Inputs tab -> Load -> select the .set -> confirm the six frozen inputs read InpOpenHour 6 / InpSessionHours 16 / InpRangeBars 3 / InpAtrMult 15.0 / InpHoldBars 480 / InpMirroredTarget false -> THEN attach Apex_SessionBreak. Do not attach first and correct the inputs afterwards: every OnTick before the correction runs the shipped defaults. Live/demo chart: drag Apex_SessionBreak onto the chart, press Load in the Inputs tab, select the same .set, then OK. IF THE .SET IS NOT LOADED the EA runs its compiled defaults (InpOpenHour 8 / InpSessionHours 8 / InpRangeBars 3 / InpAtrMult 1.5 / InpHoldBars 6 / InpMirroredTarget true) and trades the MEASURED LOSER: 5,940 trades, 0.385 net bps, t 1.77 (out/wave_params/R47_ea_parity.json -> shipped_default_vector.mirrored_target). With the preset loaded it reproduces the researched rule: 561 trades, 27.6661 gross bps, t 3.71 (R47_ea_parity.json -> arms.baseline_no_target).",
+  "ea_default_vector": {
+    "InpAtrMult": 1.5,
+    "InpHoldBars": 6,
+    "InpMirroredTarget": true,
+    "InpOpenHour": 8,
+    "InpRangeBars": 3,
+    "InpSessionHours": 8
+  },
+  "exit_code": 0,
+  "exit_conditions": [
+    {
+      "code": 0,
+      "meaning": "DEPLOYABLE"
+    },
+    {
+      "code": 1,
+      "meaning": "an artifact is missing/unreadable/empty after parsing; nothing measured"
+    },
+    {
+      "code": 2,
+      "meaning": "REFUSED: the preset's sha256 is not the pre-registered sha256"
+    },
+    {
+      "code": 3,
+      "meaning": "REFUSED: the EA source's sha256 is not PREREG amendment 1's ea_source_sha256_after"
+    },
+    {
+      "code": 4,
+      "meaning": "REFUSED: a frozen input is ABSENT_FROM_PRESET -- MT5 would keep the compiled default, which for five of the six IS the loser"
+    },
+    {
+      "code": 5,
+      "meaning": "REFUSED: a frozen input is present but DIFFERS from the frozen vector"
+    },
+    {
+      "code": 8,
+      "meaning": "REFUSED: a reported check the verdict rests on did not hold"
+    }
+  ],
+  "frozen_inputs_absent_from_preset": [],
+  "frozen_inputs_differing_from_preset": [],
+  "frozen_inputs_matching_both": [
+    "InpRangeBars"
+  ],
+  "frozen_inputs_where_the_ea_default_differs": [
+    "InpAtrMult",
+    "InpHoldBars",
+    "InpMirroredTarget",
+    "InpOpenHour",
+    "InpSessionHours"
+  ],
+  "frozen_vector": {
+    "InpAtrMult": 15.0,
+    "InpHoldBars": 480,
+    "InpMirroredTarget": false,
+    "InpOpenHour": 6,
+    "InpRangeBars": 3,
+    "InpSessionHours": 16
+  },
+  "frozen_vector_source": "out/wave_params/PREREG_session_break.json frozen_params",
+  "limits": [
+    "This tool certifies FILES, not a running terminal: it cannot observe whether the .set was actually loaded, and a deployment that skips the step still passes this preflight.",
+    "It reads the EA source and never modifies it, and it never runs MT5.",
+    "Every measured number quoted here is copied from out/wave_params/R47_ea_parity.json; no new measurement is produced."
+  ],
+  "measured_consequence_of_loading_the_preset": {
+    "gross_bps": 27.666073437668327,
+    "net_bps": 27.488073437668344,
+    "note": "the researched R17 rule; G1 of R47 reproduced it and every record describes it",
+    "source": "out/wave_params/R47_ea_parity.json -> arms.baseline_no_target",
+    "t_stat": 3.706615719789431,
+    "t_stat_net": 3.6829481836939366,
+    "trades": 561
+  },
+  "measured_consequence_of_not_loading_the_preset": {
+    "gross_bps": 0.5630043327680332,
+    "net_bps": 0.38500433276803675,
+    "note": "measured on the identical history the research used; t_stat is the GROSS statistic -- t_stat_net is reported alongside it rather than conflated",
+    "source": "out/wave_params/R47_ea_parity.json -> shipped_default_vector.mirrored_target",
+    "t_stat": 1.7672675353543477,
+    "t_stat_net": 1.208532450056826,
+    "trades": 5940,
+    "vector": {
+      "atr_mult": 1.5,
+      "hold_bars": 6,
+      "mirrored_target": true,
+      "open_hour": 8,
+      "range_bars": 3,
+      "session_hours": 8
+    }
+  },
+  "not_measured_rule": "null where a quantity cannot be computed; never 0",
+  "param_hash_sha256": "becb483fc80564f580c8a24081822eb419097ab1cff899d1b719a4e8d8322885",
+  "per_input_table": [
+    {
+      "consequence": "",
+      "ea_comment": "max fraction of equity risked per trade",
+      "ea_default": 0.01,
+      "ea_default_repr": "0.01",
+      "ea_default_vs_frozen_vector": "NOT_IN_FROZEN_VECTOR",
+      "ea_source_line": 35,
+      "frozen": false,
+      "frozen_value": null,
+      "input": "InpMaxRiskPerTrade",
+      "preset_line": 6,
+      "preset_raw": "0.01",
+      "preset_value": 0.01,
+      "status": "MATCH",
+      "status_basis": "EA default (this input is not in the frozen vector)",
+      "type": "double",
+      "unparseable": null
+    },
+    {
+      "consequence": "",
+      "ea_comment": "stop trading beyond this drawdown",
+      "ea_default": 0.2,
+      "ea_default_repr": "0.20",
+      "ea_default_vs_frozen_vector": "NOT_IN_FROZEN_VECTOR",
+      "ea_source_line": 36,
+      "frozen": false,
+      "frozen_value": null,
+      "input": "InpMaxDrawdown",
+      "preset_line": 7,
+      "preset_raw": "0.20",
+      "preset_value": 0.2,
+      "status": "MATCH",
+      "status_basis": "EA default (this input is not in the frozen vector)",
+      "type": "double",
+      "unparseable": null
+    },
+    {
+      "consequence": "",
+      "ea_comment": "flatten beyond this daily loss",
+      "ea_default": 0.05,
+      "ea_default_repr": "0.05",
+      "ea_default_vs_frozen_vector": "NOT_IN_FROZEN_VECTOR",
+      "ea_source_line": 37,
+      "frozen": false,
+      "frozen_value": null,
+      "input": "InpMaxDailyLoss",
+      "preset_line": 8,
+      "preset_raw": "0.05",
+      "preset_value": 0.05,
+      "status": "MATCH",
+      "status_basis": "EA default (this input is not in the frozen vector)",
+      "type": "double",
+      "unparseable": null
+    },
+    {
+      "consequence": "",
+      "ea_comment": "max concurrent positions",
+      "ea_default": 3,
+      "ea_default_repr": "3",
+      "ea_default_vs_frozen_vector": "NOT_IN_FROZEN_VECTOR",
+      "ea_source_line": 38,
+      "frozen": false,
+      "frozen_value": null,
+      "input": "InpMaxPositions",
+      "preset_line": 9,
+      "preset_raw": "3",
+      "preset_value": 3,
+      "status": "MATCH",
+      "status_basis": "EA default (this input is not in the frozen vector)",
+      "type": "int",
+      "unparseable": null
+    },
+    {
+      "consequence": "",
+      "ea_comment": "absolute lot ceiling",
+      "ea_default": 1.0,
+      "ea_default_repr": "1.00",
+      "ea_default_vs_frozen_vector": "NOT_IN_FROZEN_VECTOR",
+      "ea_source_line": 39,
+      "frozen": false,
+      "frozen_value": null,
+      "input": "InpMaxLot",
+      "preset_line": 10,
+      "preset_raw": "1.00",
+      "preset_value": 1.0,
+      "status": "MATCH",
+      "status_basis": "EA default (this input is not in the frozen vector)",
+      "type": "double",
+      "unparseable": null
+    },
+    {
+      "consequence": "the shipped default 8 is the loser; the preset supplies 6",
+      "ea_comment": "session open hour (server time)",
+      "ea_default": 8,
+      "ea_default_repr": "8",
+      "ea_default_vs_frozen_vector": "DIFFERS",
+      "ea_source_line": 41,
+      "frozen": true,
+      "frozen_value": 6,
+      "input": "InpOpenHour",
+      "preset_line": 11,
+      "preset_raw": "6",
+      "preset_value": 6,
+      "status": "MATCH",
+      "status_basis": "frozen vector",
+      "type": "int",
+      "unparseable": null
+    },
+    {
+      "consequence": "the shipped default 8 is the loser; the preset supplies 16",
+      "ea_comment": "session window length, in hours (2-24)",
+      "ea_default": 8,
+      "ea_default_repr": "8",
+      "ea_default_vs_frozen_vector": "DIFFERS",
+      "ea_source_line": 42,
+      "frozen": true,
+      "frozen_value": 16,
+      "input": "InpSessionHours",
+      "preset_line": 12,
+      "preset_raw": "16",
+      "preset_value": 16,
+      "status": "MATCH",
+      "status_basis": "frozen vector",
+      "type": "int",
+      "unparseable": null
+    },
+    {
+      "consequence": "the shipped default already equals the frozen value",
+      "ea_comment": "opening-range length, in bars",
+      "ea_default": 3,
+      "ea_default_repr": "3",
+      "ea_default_vs_frozen_vector": "MATCH",
+      "ea_source_line": 43,
+      "frozen": true,
+      "frozen_value": 3,
+      "input": "InpRangeBars",
+      "preset_line": 13,
+      "preset_raw": "3",
+      "preset_value": 3,
+      "status": "MATCH",
+      "status_basis": "frozen vector",
+      "type": "int",
+      "unparseable": null
+    },
+    {
+      "consequence": "the shipped default 1.5 is the loser; the preset supplies 15.0",
+      "ea_comment": "stop distance = atr * this",
+      "ea_default": 1.5,
+      "ea_default_repr": "1.5",
+      "ea_default_vs_frozen_vector": "DIFFERS",
+      "ea_source_line": 44,
+      "frozen": true,
+      "frozen_value": 15.0,
+      "input": "InpAtrMult",
+      "preset_line": 14,
+      "preset_raw": "15.0",
+      "preset_value": 15.0,
+      "status": "MATCH",
+      "status_basis": "frozen vector",
+      "type": "double",
+      "unparseable": null
+    },
+    {
+      "consequence": "the shipped default 6 is the loser; the preset supplies 480",
+      "ea_comment": "time stop after this many bars",
+      "ea_default": 6,
+      "ea_default_repr": "6",
+      "ea_default_vs_frozen_vector": "DIFFERS",
+      "ea_source_line": 45,
+      "frozen": true,
+      "frozen_value": 480,
+      "input": "InpHoldBars",
+      "preset_line": 15,
+      "preset_raw": "480",
+      "preset_value": 480,
+      "status": "MATCH",
+      "status_basis": "frozen vector",
+      "type": "int",
+      "unparseable": null
+    },
+    {
+      "consequence": "the shipped default True is the loser; the preset supplies False",
+      "ea_comment": "entry carries the mirrored take-profit",
+      "ea_default": true,
+      "ea_default_repr": "true",
+      "ea_default_vs_frozen_vector": "DIFFERS",
+      "ea_source_line": 46,
+      "frozen": true,
+      "frozen_value": false,
+      "input": "InpMirroredTarget",
+      "preset_line": 16,
+      "preset_raw": "false",
+      "preset_value": false,
+      "status": "MATCH",
+      "status_basis": "frozen vector",
+      "type": "bool",
+      "unparseable": null
+    },
+    {
+      "consequence": "",
+      "ea_comment": "",
+      "ea_default": 20261014,
+      "ea_default_repr": "20261014",
+      "ea_default_vs_frozen_vector": "NOT_IN_FROZEN_VECTOR",
+      "ea_source_line": 47,
+      "frozen": false,
+      "frozen_value": null,
+      "input": "InpMagic",
+      "preset_line": 17,
+      "preset_raw": "20261014",
+      "preset_value": 20261014,
+      "status": "MATCH",
+      "status_basis": "EA default (this input is not in the frozen vector)",
+      "type": "ulong",
+      "unparseable": null
+    },
+    {
+      "consequence": "",
+      "ea_comment": "",
+      "ea_default": 20,
+      "ea_default_repr": "20",
+      "ea_default_vs_frozen_vector": "NOT_IN_FROZEN_VECTOR",
+      "ea_source_line": 48,
+      "frozen": false,
+      "frozen_value": null,
+      "input": "InpSlippagePoints",
+      "preset_line": 18,
+      "preset_raw": "20",
+      "preset_value": 20,
+      "status": "MATCH",
+      "status_basis": "EA default (this input is not in the frozen vector)",
+      "type": "int",
+      "unparseable": null
+    },
+    {
+      "consequence": "not frozen, not in the preset: the EA default stands and that is what the pre-registration intends for this input",
+      "ea_comment": "write closed fills to MQL5/Files",
+      "ea_default": true,
+      "ea_default_repr": "true",
+      "ea_default_vs_frozen_vector": "NOT_IN_FROZEN_VECTOR",
+      "ea_source_line": 53,
+      "frozen": false,
+      "frozen_value": null,
+      "input": "InpForwardJournal",
+      "preset_line": null,
+      "preset_raw": null,
+      "preset_value": null,
+      "status": "ABSENT_FROM_PRESET",
+      "status_basis": "EA default (this input is not in the frozen vector)",
+      "type": "bool",
+      "unparseable": null
+    },
+    {
+      "consequence": "not frozen, not in the preset: the EA default stands and that is what the pre-registration intends for this input",
+      "ea_comment": "one row per closing deal",
+      "ea_default": "apex_forward_fills.csv",
+      "ea_default_repr": "\"apex_forward_fills.csv\"",
+      "ea_default_vs_frozen_vector": "NOT_IN_FROZEN_VECTOR",
+      "ea_source_line": 54,
+      "frozen": false,
+      "frozen_value": null,
+      "input": "InpJournalFile",
+      "preset_line": null,
+      "preset_raw": null,
+      "preset_value": null,
+      "status": "ABSENT_FROM_PRESET",
+      "status_basis": "EA default (this input is not in the frozen vector)",
+      "type": "string",
+      "unparseable": null
+    }
+  ],
+  "purpose": "external deployment preflight for mql5/Apex_SessionBreak.mq5: certify a deployment ONLY when the frozen preset is on disk, unmodified, and complete",
+  "refusals": [
+    {
+      "code": 2,
+      "condition": "preset sha256 != the pre-registered sha256",
+      "detail": "actual 4201f3bbff623e972ad3ace2dbb8b93484efe008001b77d10d4b3d6408c749e6 / expected 4201f3bbff623e972ad3ace2dbb8b93484efe008001b77d10d4b3d6408c749e6",
+      "fired": false
+    },
+    {
+      "code": 3,
+      "condition": "EA source sha256 != PREREG amendment 1 ea_source_sha256_after",
+      "detail": "actual baabca949a5f4b73b0d82b6337cc1a0ae2b22bd8c59c59150f22153c9d8049d6 / expected baabca949a5f4b73b0d82b6337cc1a0ae2b22bd8c59c59150f22153c9d8049d6",
+      "fired": false
+    },
+    {
+      "code": 4,
+      "condition": "a frozen input is ABSENT_FROM_PRESET",
+      "detail": "none",
+      "fired": false
+    },
+    {
+      "code": 5,
+      "condition": "a frozen input DIFFERS from the frozen vector",
+      "detail": "none",
+      "fired": false
+    },
+    {
+      "code": 8,
+      "condition": "a reported check did not hold",
+      "detail": "none",
+      "fired": false
+    }
+  ],
+  "reported_checks": [
+    {
+      "check": "prereg_self_hash",
+      "ok": true,
+      "recomputed": "becb483fc80564f580c8a24081822eb419097ab1cff899d1b719a4e8d8322885",
+      "recorded": "becb483fc80564f580c8a24081822eb419097ab1cff899d1b719a4e8d8322885",
+      "why": "tools.preregister.param_hash over PREREG frozen_params must equal PREREG param_hash_sha256; if it does not, the frozen vector is not the frozen vector"
+    },
+    {
+      "check": "r47_frozen_vector_agrees_with_prereg",
+      "ok": true,
+      "prereg": {
+        "atr_mult": 15.0,
+        "hold_bars": 480,
+        "mirrored_target": false,
+        "open_hour": 6,
+        "range_bars": 3,
+        "session_hours": 16
+      },
+      "r47": {
+        "atr_mult": 15.0,
+        "hold_bars": 480,
+        "mirrored_target": false,
+        "open_hour": 6,
+        "range_bars": 3,
+        "session_hours": 16
+      },
+      "why": "the two records must describe the same six values, or one of them is stale"
+    },
+    {
+      "check": "r47_shipped_defaults_agree_with_source",
+      "ok": true,
+      "why": "R47's input_parity_table quotes each EA default; a disagreement means the defect table quoted in the records no longer describes this source"
+    },
+    {
+      "check": "every_preset_key_is_declared_by_the_ea",
+      "ok": true,
+      "unknown_in_preset": [],
+      "why": "MT5 ignores a .set key the EA does not declare, so a typo'd name silently sets nothing -- the intended value never reaches the input"
+    },
+    {
+      "check": "every_preset_line_parsed",
+      "ok": true,
+      "unparsed": [],
+      "why": "a line that is not `name=value` is a value that will not be applied"
+    }
+  ],
+  "reported_checks_all_ok": true,
+  "unit": "R64",
+  "verdict": "DEPLOYABLE",
+  "verdict_reason": "preset is the pre-registered preset and carries every frozen input at its frozen value",
+  "verdict_text": "DEPLOYABLE -- the preset is byte-identical to the pre-registered preset (sha256 4201f3bbff623e972ad3ace2dbb8b93484efe008001b77d10d4b3d6408c749e6), it carries all 6 frozen inputs at their frozen values, and the EA source is the source the pre-registration pins (sha256 baabca949a5f4b73b0d82b6337cc1a0ae2b22bd8c59c59150f22153c9d8049d6). The EA's own defaults still differ from the frozen vector on 5 of those 6 inputs (InpAtrMult 1.5 (default) vs 15.0 (frozen), InpHoldBars 6 (default) vs 480 (frozen), InpMirroredTarget true (default) vs false (frozen), InpOpenHour 8 (default) vs 6 (frozen), InpSessionHours 8 (default) vs 16 (frozen)), so the certification is conditional on the .set being loaded BEFORE the EA is attached: without it this exact tree trades the measured loser, 5,940 trades at 0.385 net bps with t 1.77. The condition cannot be enforced from inside the EA while the pinned source is untouched, so it is enforced here and in mql5/INSTALL_Apex_SessionBreak.md.",
+  "wave": "WAVE_PARAMS",
+  "why_this_is_external_not_in_ea": "PREREG_session_break_amendment1.json pins ea_source_sha256_after = baabca949a5f4b73b0d82b6337cc1a0ae2b22bd8c59c59150f22153c9d8049d6, so adding an OnInit guard to the EA would invalidate the pre-registration that makes the forward test worth one trial. The guard is the better long-term fix and needs its own documented amendment; until it exists this external preflight plus mql5/INSTALL_Apex_SessionBreak.md are the control."
+}

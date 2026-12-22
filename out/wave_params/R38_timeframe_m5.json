@@ -1,0 +1,658 @@
+{
+  "answer": {
+    "ci_narrowed_below_per_leg_budget": true,
+    "edge_clears_round_trip_budget": false,
+    "note": "edge_clears_round_trip_budget is True only if the WHOLE interval sits above 13.375 bps; the point estimate clearing is not enough, since the question is whether the edge is distinguishable from the cost",
+    "primary_convention": "time_constant",
+    "replicates_r36_magnitude": false
+  },
+  "bars": {
+    "h1": {
+      "EURUSD": {
+        "bars": 173019,
+        "bars_per_day": 22.667234377047034,
+        "distinct_days": 7633,
+        "first_date": "1997-06-11T00:00:00",
+        "first_time": 865987200,
+        "last_date": "2026-10-20T20:00:00",
+        "last_time": 1792526400,
+        "span_years": 29.360255532740133
+      },
+      "GBPUSD": {
+        "bars": 170265,
+        "bars_per_day": 21.195692767334744,
+        "distinct_days": 8033,
+        "first_date": "1995-06-14T00:00:00",
+        "first_time": 803088000,
+        "last_date": "2026-10-20T20:00:00",
+        "last_time": 1792526400,
+        "span_years": 31.353410905772304
+      },
+      "USDCHF": {
+        "bars": 173435,
+        "bars_per_day": 21.238672544697526,
+        "distinct_days": 8166,
+        "first_date": "1995-05-23T00:00:00",
+        "first_time": 801187200,
+        "last_date": "2026-10-20T20:00:00",
+        "last_time": 1792526400,
+        "span_years": 31.413643623089207
+      }
+    },
+    "m5": {
+      "EURUSD": {
+        "bars": 2061334,
+        "bars_per_day": 270.0555482772173,
+        "distinct_days": 7633,
+        "files_failed": [],
+        "first_date": "1997-06-11T00:00:00",
+        "first_time": 865987200,
+        "last_date": "2026-10-20T20:55:00",
+        "last_time": 1792529700,
+        "ratio_to_h1_bars": 11.913916968656622,
+        "source": "cache",
+        "span_years": 29.36036010342992,
+        "status": "MEASURED"
+      },
+      "GBPUSD": {
+        "bars": 2015986,
+        "bars_per_day": 250.963027511515,
+        "distinct_days": 8033,
+        "files_failed": [],
+        "first_date": "1995-06-14T00:00:00",
+        "first_time": 803088000,
+        "last_date": "2026-10-20T20:55:00",
+        "last_time": 1792529700,
+        "ratio_to_h1_bars": 11.840284262766863,
+        "source": "cache",
+        "span_years": 31.35351547646209,
+        "status": "MEASURED"
+      },
+      "USDCHF": {
+        "bars": 2054401,
+        "bars_per_day": 251.57984325251041,
+        "distinct_days": 8166,
+        "files_failed": [],
+        "first_date": "1995-05-23T00:00:00",
+        "first_time": 801187200,
+        "last_date": "2026-10-20T20:55:00",
+        "last_time": 1792529700,
+        "ratio_to_h1_bars": 11.84536569896503,
+        "source": "cache",
+        "span_years": 31.413748193778993,
+        "status": "MEASURED"
+      }
+    }
+  },
+  "baseline_reproduction": {
+    "checks": {
+      "EURUSD": {
+        "abs_diff_bps": 3.716138508025324e-12,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 6,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "gross_bps_measured": 27.666073437668327,
+        "gross_bps_recorded": 27.666073437672043,
+        "ok": true,
+        "t_stat": 3.706615719789431,
+        "trades_measured": 561,
+        "trades_recorded": 561
+      },
+      "GBPUSD": {
+        "abs_diff_bps": 1.638866820030671e-11,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "gross_bps_measured": 14.279216003824192,
+        "gross_bps_recorded": 14.279216003840581,
+        "ok": true,
+        "t_stat": 1.8326588473119327,
+        "trades_measured": 543,
+        "trades_recorded": 543
+      },
+      "USDCHF": {
+        "abs_diff_bps": 8.062883694037737e-12,
+        "cell": {
+          "atr_mult": 2.0,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "gross_bps_measured": 11.476450009892865,
+        "gross_bps_recorded": 11.476450009900928,
+        "ok": true,
+        "t_stat": 3.7187349434456745,
+        "trades_measured": 1731,
+        "trades_recorded": 1731
+      }
+    },
+    "passed": true,
+    "source": "R17_family_transfer.json via entry_controls.run"
+  },
+  "caveats": {
+    "fixed_trade_path": "the bootstrap resamples whole years of the realised trade path; which trades a different history would have taken is outside it",
+    "intrabar_path": "stops are tested against the M5 bar's high/low and filled at the worse of stop and open; inside an M5 bar the true path is unknown, which is the standard optimistic assumption and is worse at M5 than at H1",
+    "m5_bar_construction": "M5 bars are aggregated from the same M1 .hcc records as H1, so sub-H1 structure is real M1, not interpolation",
+    "occupancy_ceiling": "one position at a time with a 480-hour hold admits about 28*365/20 = 511 concurrent slots per instrument, so finer bars cannot multiply the trade count by 12; they can only enter earlier inside the same slot",
+    "range_lookahead": "pre-existing property of the rule, identical in wall-clock terms at both timeframes: the opening range is built from the whole 3-hour window, so a signal at the session open is tested against bars that close after it. Carried over unchanged rather than fixed, because fixing it would make M5 a different rule from H1",
+    "selection": "the three cells were chosen on H1 history (R17); neither convention selects anything on M5, so this is a transfer test, not a search"
+  },
+  "declared": {
+    "block_bootstrap": {
+      "block_unit": "calendar year",
+      "ci_level": 0.95,
+      "resamples": 10000,
+      "seed": 20261025
+    },
+    "cost_bps_round_trip": 0.178,
+    "effect_on_family_trial_count": 6,
+    "effect_on_family_trial_count_note": "adds 6 recorded cells (3 instruments x 2 conventions) to the family; no cell was chosen on this data, so no new selection is priced",
+    "estimator": "notional-weighted mean per-round-trip bps (sum pnl / sum notional * 1e4)",
+    "hypothesis": "if the session-break mechanism is real it also appears on M5, and the extra M5 trades narrow the pooled 95% CI below the 6.687 bps/leg slippage budget",
+    "hypothesis_pre_registered": true,
+    "naive_convention": {
+      "atr_bars": 14,
+      "hold_bars": 480,
+      "note": "the same integers as H1, which is a different rule in time",
+      "range_bars": 3
+    },
+    "net_definition": "net bps = gross bps - 0.178 (the venue cost is a constant per round trip)",
+    "thresholds": {
+      "slippage_budget_per_leg_bps": 6.687274231226405,
+      "slippage_budget_round_trip_bps": 13.37454846245281,
+      "zero_bps": 0.0
+    },
+    "time_constant_convention": {
+      "atr_hours": 14,
+      "hold_hours": 480,
+      "m5": {
+        "atr_bars": 168,
+        "hold_bars": 5760,
+        "range_bars": 36
+      },
+      "range_hours": 3
+    },
+    "trials_in_this_test": 6,
+    "trials_note": "3 instruments x 2 timeframe conventions; the 3 H1 cells are reused from R17, not selected here, and the M5 cells are the SAME cells, not a new grid"
+  },
+  "engine_faithfulness": {
+    "checks": {
+      "EURUSD": {
+        "abs_diff_bps": 3.716138508025324e-12,
+        "gross_bps_measured": 27.666073437668327,
+        "gross_bps_recorded": 27.666073437672043,
+        "ok": true,
+        "trades_measured": 561,
+        "trades_recorded": 561
+      },
+      "GBPUSD": {
+        "abs_diff_bps": 1.638866820030671e-11,
+        "gross_bps_measured": 14.279216003824192,
+        "gross_bps_recorded": 14.279216003840581,
+        "ok": true,
+        "trades_measured": 543,
+        "trades_recorded": 543
+      },
+      "USDCHF": {
+        "abs_diff_bps": 8.062883694037737e-12,
+        "gross_bps_measured": 11.476450009892865,
+        "gross_bps_recorded": 11.476450009900928,
+        "ok": true,
+        "trades_measured": 1731,
+        "trades_recorded": 1731
+      }
+    },
+    "note": "run_tf with bar_seconds=3600 and the H1 bar counts must equal entry_controls.run, otherwise the M5 numbers would come from a different rule",
+    "passed": true
+  },
+  "not_measured_rule": "None where a quantity cannot be measured, with the reason; never 0",
+  "question": "does the session-break edge replicate on M5, and do the extra trades narrow the 95% CI below the 6.687 bps/leg slippage budget?",
+  "r36_reference": {
+    "ci95_net": [
+      8.693659228885915,
+      18.686203937004066
+    ],
+    "ci95_width_bps": 9.992544708118151,
+    "pooled_net_bps": 13.374548462444357,
+    "pooled_trades": 2835,
+    "se_bps": 2.567870880097039,
+    "source": "R36_edge_ci.json groups.POOLED",
+    "trades_needed_for_6_687_width": 6423.287117636667
+  },
+  "results": {
+    "_verdict": {
+      "naive": {
+        "ci95_net": [
+          0.44977654463096967,
+          1.3535920204809249
+        ],
+        "ci95_width_below_per_leg_budget": true,
+        "ci95_width_bps": 0.9038154758499553,
+        "ci95_width_vs_r36": 0.09044897993958204,
+        "gross_bps": 1.0653726279034879,
+        "interval_disjoint_from_r36": true,
+        "mass_below_round_trip_budget": 1.0,
+        "mass_below_zero": 0.0001,
+        "net_bps": 0.8873726279034879,
+        "net_bps_below_per_leg_budget": true,
+        "net_bps_below_round_trip_budget": true,
+        "net_bps_vs_r36": 0.06634785693103766,
+        "replicates_r36_magnitude": false,
+        "t_stat": 3.164238121311814,
+        "trades": 22588,
+        "trades_vs_r36": 7.9675485008818345
+      },
+      "time_constant": {
+        "ci95_net": [
+          1.2052470576757546,
+          7.139573790094296
+        ],
+        "ci95_width_below_per_leg_budget": true,
+        "ci95_width_bps": 5.934326732418541,
+        "ci95_width_vs_r36": 0.5938754247051174,
+        "gross_bps": 4.0628321367547535,
+        "interval_disjoint_from_r36": true,
+        "mass_below_round_trip_budget": 1.0,
+        "mass_below_zero": 0.0013,
+        "net_bps": 3.8848321367547536,
+        "net_bps_below_per_leg_budget": true,
+        "net_bps_below_round_trip_budget": true,
+        "net_bps_vs_r36": 0.2904645452265799,
+        "replicates_r36_magnitude": false,
+        "t_stat": 3.437112834266639,
+        "trades": 6470,
+        "trades_vs_r36": 2.2821869488536155
+      }
+    },
+    "naive": {
+      "params": {
+        "atr_bars": 14,
+        "hold_bars": 480,
+        "range_bars": 3
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "bootstrap": {
+            "block_unit": "calendar year",
+            "blocks": 28,
+            "ci95_width_bps": 2.9463900451561678,
+            "contains_round_trip_budget": false,
+            "contains_zero": true,
+            "gross_p2_5": 0.02392189626739264,
+            "gross_p97_5": 2.97031194142356,
+            "mass_below_round_trip_budget": 1.0,
+            "mass_below_zero": 0.0395,
+            "mean_of_gross_ratio": 1.5466114013874266,
+            "mean_trades_per_resample": 5961.089,
+            "net_p2_5": -0.15407810373260733,
+            "net_p97_5": 2.79231194142356,
+            "resamples": 2000,
+            "rng": "random.Random(seed) / Mersenne Twister, whole years drawn with replacement",
+            "sd_of_gross_ratio": 0.754663506134332,
+            "seed": 20261026,
+            "status": "MEASURED"
+          },
+          "exit_reasons": {
+            "end of test": 24,
+            "stop": 2305,
+            "time_stop": 3628
+          },
+          "gross_bps_per_rt": 1.5303881592919717,
+          "gross_usd": 7419.872856885494,
+          "h1_trades_reference": 561,
+          "mean_hold_bars": 419.48296122209166,
+          "mean_hold_hours": 34.95691343517431,
+          "net_bps_per_rt": 1.3523881592919718,
+          "params": {
+            "atr_bars": 14,
+            "atr_mult": 15.0,
+            "hold_bars": 480,
+            "open_hour": 6,
+            "range_bars": 3,
+            "session_hours": 16
+          },
+          "status": "MEASURED",
+          "t_stat": 1.9028557970431221,
+          "trade_ratio_vs_h1": 10.618538324420678,
+          "trades": 5957,
+          "trades_carried": 24,
+          "turnover_usd": 48483600.79000003,
+          "win_rate": 0.4369649152257848
+        },
+        "GBPUSD": {
+          "bootstrap": {
+            "block_unit": "calendar year",
+            "blocks": 28,
+            "ci95_width_bps": 2.212620719137884,
+            "contains_round_trip_budget": false,
+            "contains_zero": false,
+            "gross_p2_5": 0.7761664229706322,
+            "gross_p97_5": 2.9887871421085164,
+            "mass_below_round_trip_budget": 1.0,
+            "mass_below_zero": 0.001,
+            "mean_of_gross_ratio": 1.8570414139658302,
+            "mean_trades_per_resample": 5568.5525,
+            "net_p2_5": 0.5981664229706323,
+            "net_p97_5": 2.8107871421085164,
+            "resamples": 2000,
+            "rng": "random.Random(seed) / Mersenne Twister, whole years drawn with replacement",
+            "sd_of_gross_ratio": 0.5435294928153224,
+            "seed": 20261026,
+            "status": "MEASURED"
+          },
+          "exit_reasons": {
+            "end of test": 28,
+            "stop": 1931,
+            "time_stop": 3607
+          },
+          "gross_bps_per_rt": 1.8548626158860384,
+          "gross_usd": 8190.579999910873,
+          "h1_trades_reference": 543,
+          "mean_hold_bars": 462.9608336327704,
+          "mean_hold_hours": 38.580069469397536,
+          "net_bps_per_rt": 1.6768626158860385,
+          "params": {
+            "atr_bars": 14,
+            "atr_mult": 15.0,
+            "hold_bars": 480,
+            "open_hour": 8,
+            "range_bars": 3,
+            "session_hours": 16
+          },
+          "status": "MEASURED",
+          "t_stat": 2.263348822361504,
+          "trade_ratio_vs_h1": 10.250460405156538,
+          "trades": 5566,
+          "trades_carried": 28,
+          "turnover_usd": 44157340.43999999,
+          "win_rate": 0.4522098454904779
+        },
+        "USDCHF": {
+          "bootstrap": {
+            "block_unit": "calendar year",
+            "blocks": 28,
+            "ci95_width_bps": 1.314312422009163,
+            "contains_round_trip_budget": false,
+            "contains_zero": true,
+            "gross_p2_5": -0.07470749415384395,
+            "gross_p97_5": 1.2396049278553192,
+            "mass_below_round_trip_budget": 1.0,
+            "mass_below_zero": 0.1395,
+            "mean_of_gross_ratio": 0.527848438286566,
+            "mean_trades_per_resample": 11071.1145,
+            "net_p2_5": -0.2527074941538439,
+            "net_p97_5": 1.0616049278553192,
+            "resamples": 2000,
+            "rng": "random.Random(seed) / Mersenne Twister, whole years drawn with replacement",
+            "sd_of_gross_ratio": 0.33192548823092777,
+            "seed": 20261026,
+            "status": "MEASURED"
+          },
+          "exit_reasons": {
+            "end of test": 5,
+            "stop": 9785,
+            "time_stop": 1275
+          },
+          "gross_bps_per_rt": 0.533858695319351,
+          "gross_usd": 5766.065714217938,
+          "h1_trades_reference": 1731,
+          "mean_hold_bars": 107.90167193854496,
+          "mean_hold_hours": 8.991805994878748,
+          "net_bps_per_rt": 0.35585869531935105,
+          "params": {
+            "atr_bars": 14,
+            "atr_mult": 2.0,
+            "hold_bars": 480,
+            "open_hour": 8,
+            "range_bars": 3,
+            "session_hours": 16
+          },
+          "status": "MEASURED",
+          "t_stat": 1.384742353580709,
+          "trade_ratio_vs_h1": 6.392258809936453,
+          "trades": 11065,
+          "trades_carried": 5,
+          "turnover_usd": 108007339.1100001,
+          "win_rate": 0.11260732037957524
+        }
+      },
+      "pooled": {
+        "bootstrap": {
+          "block_unit": "calendar year",
+          "blocks": 28,
+          "ci95_width_bps": 0.9038154758499553,
+          "contains_round_trip_budget": false,
+          "contains_zero": false,
+          "gross_p2_5": 0.6277765446309697,
+          "gross_p97_5": 1.5315920204809248,
+          "mass_below_round_trip_budget": 1.0,
+          "mass_below_zero": 0.0001,
+          "mean_of_gross_ratio": 1.0695173811048697,
+          "mean_trades_per_resample": 22586.2342,
+          "net_p2_5": 0.44977654463096967,
+          "net_p97_5": 1.3535920204809249,
+          "resamples": 10000,
+          "rng": "random.Random(seed) / Mersenne Twister, whole years drawn with replacement",
+          "sd_of_gross_ratio": 0.2285323794660081,
+          "seed": 20261025,
+          "status": "MEASURED"
+        },
+        "exit_reasons": {
+          "end of test": 57,
+          "stop": 14021,
+          "time_stop": 8510
+        },
+        "gross_bps_per_rt": 1.0653726279034879,
+        "gross_usd": 21376.51857101411,
+        "net_bps_per_rt": 0.8873726279034879,
+        "status": "MEASURED",
+        "t_stat": 3.164238121311814,
+        "trades": 22588,
+        "trades_carried": 57,
+        "turnover_usd": 200648280.3399996,
+        "win_rate": 0.281831060740216
+      }
+    },
+    "time_constant": {
+      "params": {
+        "atr_bars": 168,
+        "hold_bars": 5760,
+        "range_bars": 36
+      },
+      "per_instrument": {
+        "EURUSD": {
+          "bootstrap": {
+            "block_unit": "calendar year",
+            "blocks": 28,
+            "ci95_width_bps": 14.551222287570084,
+            "contains_round_trip_budget": true,
+            "contains_zero": false,
+            "gross_p2_5": 1.9319049823619991,
+            "gross_p97_5": 16.483127269932083,
+            "mass_below_round_trip_budget": 0.8785,
+            "mass_below_zero": 0.0055,
+            "mean_of_gross_ratio": 9.020995241426407,
+            "mean_trades_per_resample": 1106.312,
+            "net_p2_5": 1.7539049823619992,
+            "net_p97_5": 16.305127269932083,
+            "resamples": 2000,
+            "rng": "random.Random(seed) / Mersenne Twister, whole years drawn with replacement",
+            "sd_of_gross_ratio": 3.7711981243001307,
+            "seed": 20261026,
+            "status": "MEASURED"
+          },
+          "exit_reasons": {
+            "end of test": 28,
+            "stop": 762,
+            "time_stop": 316
+          },
+          "gross_bps_per_rt": 8.82559695746801,
+          "gross_usd": 7995.206071384557,
+          "h1_trades_reference": 561,
+          "mean_hold_bars": 2583.1338155515373,
+          "mean_hold_hours": 215.2611512959614,
+          "net_bps_per_rt": 8.647596957468009,
+          "params": {
+            "atr_bars": 168,
+            "atr_mult": 15.0,
+            "hold_bars": 5760,
+            "open_hour": 6,
+            "range_bars": 36,
+            "session_hours": 16
+          },
+          "status": "MEASURED",
+          "t_stat": 2.128005201174846,
+          "trade_ratio_vs_h1": 1.9714795008912656,
+          "trades": 1106,
+          "trades_carried": 28,
+          "turnover_usd": 9059110.799999997,
+          "win_rate": 0.29023508137432186
+        },
+        "GBPUSD": {
+          "bootstrap": {
+            "block_unit": "calendar year",
+            "blocks": 28,
+            "ci95_width_bps": 14.762129505079537,
+            "contains_round_trip_budget": false,
+            "contains_zero": true,
+            "gross_p2_5": -3.1723864104869777,
+            "gross_p97_5": 11.58974309459256,
+            "mass_below_round_trip_budget": 0.9915,
+            "mass_below_zero": 0.1835,
+            "mean_of_gross_ratio": 3.588314391593932,
+            "mean_trades_per_resample": 1071.4225,
+            "net_p2_5": -3.3503864104869776,
+            "net_p97_5": 11.411743094592559,
+            "resamples": 2000,
+            "rng": "random.Random(seed) / Mersenne Twister, whole years drawn with replacement",
+            "sd_of_gross_ratio": 3.688231681690399,
+            "seed": 20261026,
+            "status": "MEASURED"
+          },
+          "exit_reasons": {
+            "end of test": 28,
+            "stop": 737,
+            "time_stop": 305
+          },
+          "gross_bps_per_rt": 3.6123504257686276,
+          "gross_usd": 3107.2687499302274,
+          "h1_trades_reference": 543,
+          "mean_hold_bars": 2660.6140186915886,
+          "mean_hold_hours": 221.71783489096572,
+          "net_bps_per_rt": 3.4343504257686277,
+          "params": {
+            "atr_bars": 168,
+            "atr_mult": 15.0,
+            "hold_bars": 5760,
+            "open_hour": 8,
+            "range_bars": 36,
+            "session_hours": 16
+          },
+          "status": "MEASURED",
+          "t_stat": 0.9149811213415352,
+          "trade_ratio_vs_h1": 1.9705340699815839,
+          "trades": 1070,
+          "trades_carried": 28,
+          "turnover_usd": 8601792.14000001,
+          "win_rate": 0.2822429906542056
+        },
+        "USDCHF": {
+          "bootstrap": {
+            "block_unit": "calendar year",
+            "blocks": 28,
+            "ci95_width_bps": 4.935518236686653,
+            "contains_round_trip_budget": false,
+            "contains_zero": false,
+            "gross_p2_5": 0.8656646963812508,
+            "gross_p97_5": 5.801182933067903,
+            "mass_below_round_trip_budget": 1.0,
+            "mass_below_zero": 0.0005,
+            "mean_of_gross_ratio": 3.040830657181634,
+            "mean_trades_per_resample": 4304.496,
+            "net_p2_5": 0.6876646963812507,
+            "net_p97_5": 5.623182933067903,
+            "resamples": 2000,
+            "rng": "random.Random(seed) / Mersenne Twister, whole years drawn with replacement",
+            "sd_of_gross_ratio": 1.260172175556592,
+            "seed": 20261026,
+            "status": "MEASURED"
+          },
+          "exit_reasons": {
+            "end of test": 20,
+            "stop": 4092,
+            "time_stop": 182
+          },
+          "gross_bps_per_rt": 3.092448534598257,
+          "gross_usd": 12515.151904742987,
+          "h1_trades_reference": 1731,
+          "mean_hold_bars": 451.3425710293433,
+          "mean_hold_hours": 37.61188091911194,
+          "net_bps_per_rt": 2.914448534598257,
+          "params": {
+            "atr_bars": 168,
+            "atr_mult": 2.0,
+            "hold_bars": 5760,
+            "open_hour": 8,
+            "range_bars": 36,
+            "session_hours": 16
+          },
+          "status": "MEASURED",
+          "t_stat": 2.6946488469855585,
+          "trade_ratio_vs_h1": 2.480647024841132,
+          "trades": 4294,
+          "trades_carried": 20,
+          "turnover_usd": 40470041.01999985,
+          "win_rate": 0.04657661853749418
+        }
+      },
+      "pooled": {
+        "bootstrap": {
+          "block_unit": "calendar year",
+          "blocks": 28,
+          "ci95_width_bps": 5.934326732418541,
+          "contains_round_trip_budget": false,
+          "contains_zero": false,
+          "gross_p2_5": 1.3832470576757545,
+          "gross_p97_5": 7.317573790094296,
+          "mass_below_round_trip_budget": 1.0,
+          "mass_below_zero": 0.0013,
+          "mean_of_gross_ratio": 4.1070991787260835,
+          "mean_trades_per_resample": 6468.1367,
+          "net_p2_5": 1.2052470576757546,
+          "net_p97_5": 7.139573790094296,
+          "resamples": 10000,
+          "rng": "random.Random(seed) / Mersenne Twister, whole years drawn with replacement",
+          "sd_of_gross_ratio": 1.517260642911602,
+          "seed": 20261025,
+          "status": "MEASURED"
+        },
+        "exit_reasons": {
+          "end of test": 76,
+          "stop": 5591,
+          "time_stop": 803
+        },
+        "gross_bps_per_rt": 4.0628321367547535,
+        "gross_usd": 23617.626726057697,
+        "net_bps_per_rt": 3.8848321367547536,
+        "status": "MEASURED",
+        "t_stat": 3.437112834266639,
+        "trades": 6470,
+        "trades_carried": 76,
+        "turnover_usd": 58130943.95999984,
+        "win_rate": 0.12720247295208656
+      }
+    }
+  },
+  "unit": "R38",
+  "verdict": "R17 reproduced exactly on H1 (561/27.6661, 543/14.2792, 1731/11.4765 bps) and the timeframe-parameterised engine reproduces the same three cells at bar_seconds=3600, so the M5 numbers are the same rule, not a variant. M5 bars are real: 2,061,334 bars for EURUSD against 173,019 H1 bars (11.91x). With parameters held constant in TIME (36-bar range, 168-bar ATR, 5760-bar hold) the pooled book takes 6,470 trades -- 2.28x R36's 2,835, not 12x, because one position at a time with a 480-hour hold caps entries at roughly one per 20 days -- and earns 3.885 bps net (gross 4.063), t 3.44. The 95% year-block interval is [1.205, 7.140], width 5.934 bps: 0.59x R36's 9.993 bps, so the width IS below the 6.687 bps per-leg budget (True). But the level did not transfer: 3.885 bps net is 0.29x R36's 13.375, the M5 interval is DISJOINT from R36's [8.694, 18.686], and 100.0% of the bootstrap mass sits below the 13.375 bps round-trip budget -- so at M5 the edge cannot pay the break-even cost anywhere in the interval. It is not zero: 0.13% of the M5 mass sits below 0 bps, so the entry does carry a small real signal at M5 -- what fails to replicate is the H1 magnitude, not the sign. The naive convention (3-bar range, 14-bar ATR, 480-bar hold -- the same integers on a 12x finer grid) does multiply the trade count (22,588 trades, 7.97x) and averages only 0.887 bps net with an interval of width 0.904 bps: the extra trades are volume, not edge. Reading: the confidence-interval question is answered (M5 buys the precision R36 said would cost 6,423 trades) and the answer it buys is unwelcome -- 12x the observations put the same rule at 3.9 bps, not 13.4, so R36's estimate is more consistent with a property of 561 H1 EURUSD trades than with a mechanism that survives a change of sampling rate.",
+  "wave": "WAVE_PARAMS"
+}

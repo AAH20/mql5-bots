@@ -1,0 +1,5842 @@
+{
+  "audit": {
+    "class_precedence": [
+      "ORPHANED",
+      "PATH_COLLISION",
+      "DEPENDENT_ON_PRUNED_CACHE",
+      "STALE",
+      "REPRODUCIBLE"
+    ],
+    "method": [
+      "producer identified by the write target parsed out of tools/*.py (os.path.join chains resolved through module constants, including `open(var, 'w')` where var aliases a constant)",
+      "fallback identification: a tool named inside the record, else record-name similarity; a name-similarity match with no write target for the record's path is still ORPHANED",
+      "imports parsed with ast and resolved to <stdlib> / in-repo / outside-repo / missing; importlib.util.spec_from_file_location paths are resolved too",
+      "an outside-repo path is a defect only when it is ABSENT from disk and the tool does not recreate it itself (self-written caches are therefore not defects)",
+      "mtime comparison is exact (st_mtime), not date-truncated",
+      "no record-producing tool is executed: findings come from source text and file metadata"
+    ],
+    "n_records": 65,
+    "n_tools_scanned": 100,
+    "python": "3.9.6",
+    "record_dir": "out/wave_params",
+    "repo_root": "/Users/ahmedhassan/knowledge/mql5-bots",
+    "tool": "tools/reproducibility_audit.py",
+    "tool_sha256": "59fe8fdc064b1728ff10cb4207b459afbbe295efca8214177ef9dfb7dc69a8e4"
+  },
+  "declared_outputs_without_record": [],
+  "defects": [
+    {
+      "detail": "input path(s) outside the repo that do not exist on this machine either (the producer handles their absence, so the class is unchanged): ~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Files/apex_forward_fills.csv",
+      "evidence": [
+        "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Files/apex_forward_fills.csv"
+      ],
+      "kind": "external_input_absent",
+      "n_records": 1,
+      "records": [
+        "R26_forward_gate.json"
+      ],
+      "required_fix": "record in the evidence manifest which input was absent when the record was written, or drop the path from the producer so a re-run does not depend on a file that may appear later",
+      "severity": "low"
+    },
+    {
+      "detail": "writes <inline>, CACHE, <inline>, OUT_DIR, OUT_DIR, OUT_DIR, OUT, OUT, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes <inline>, CACHE, OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes <inline>, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes BARS_CACHE, BARS_CACHE, OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes CACHE, CACHE, CACHE, CACHE, CACHE, OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes CACHE_DIR, CACHE_DIR, OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes OUT_DIR, OUT_DIR, OUT, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes OUT_DIR, OUT_DIR, OUT_DIR, OUT, OUT, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else; writes OUT_DIR, OUT_FILTERED through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+      "evidence": [
+        "tools/battery.py",
+        "tools/book_drawdown.py",
+        "tools/boundary_audit.py",
+        "tools/breadth_deflation.py",
+        "tools/candidate_gate.py",
+        "tools/compounding.py",
+        "tools/compression_break.py",
+        "tools/compression_deflation.py",
+        "tools/compression_diff_deflation.py",
+        "tools/compression_economics.py",
+        "tools/compression_replicate.py",
+        "tools/compression_robustness.py",
+        "tools/concurrency.py",
+        "tools/confirmation.py",
+        "tools/cost_filter.py",
+        "tools/cost_size_scaling.py",
+        "tools/ea_parity.py",
+        "tools/ea_preflight.py",
+        "tools/edge_ci.py",
+        "tools/effective_trials.py",
+        "tools/entry_controls.py",
+        "tools/entry_only.py",
+        "tools/exit_attribution.py",
+        "tools/exit_redesign.py",
+        "tools/exposure_clip.py",
+        "tools/family_transfer.py",
+        "tools/fill_stress.py",
+        "tools/forward_collect.py",
+        "tools/frozen_vector_replication.py",
+        "tools/hold_boundary.py",
+        "tools/hold_decay.py",
+        "tools/horizon_portfolio.py",
+        "tools/instrument_expansion.py",
+        "tools/multi_instrument_book.py",
+        "tools/native_cost.py",
+        "tools/net_book.py",
+        "tools/no_carry.py",
+        "tools/overnight_drift.py",
+        "tools/param_ceiling.py",
+        "tools/passive_entry.py",
+        "tools/portable_replication.py",
+        "tools/preregister.py",
+        "tools/range_width.py",
+        "tools/regime_split.py",
+        "tools/required_dcc.py",
+        "tools/required_parameters.py",
+        "tools/risk_weighting.py",
+        "tools/session_portfolio.py",
+        "tools/signal_ic.py",
+        "tools/swap_cost.py",
+        "tools/tester_spread.py",
+        "tools/timeframe_h4.py",
+        "tools/timeframe_m15.py",
+        "tools/timeframe_m5.py",
+        "tools/triangular_venue_cost.py",
+        "tools/venue_spread.py",
+        "tools/vol_target_sizing.py",
+        "tools/walk_forward.py",
+        "tools/weekend_gap.py"
+      ],
+      "kind": "hardcoded_output_path",
+      "n_records": 60,
+      "records": [
+        "PREREG_session_break.json",
+        "R2_ceiling.json",
+        "R3_dcc_required.json",
+        "R4_boundary_marks.json",
+        "R5_required_guarded.json",
+        "R6_candidate_gate.json",
+        "R7_cost_size_scaling.json",
+        "R8_venue_spread.json",
+        "R9_tester_spread.json",
+        "R10_triangular_at_venue_cost.json",
+        "R11_compounding.json",
+        "R12_battery.json",
+        "R13_replication.json",
+        "R14_exposure_clip.json",
+        "R15_entry_controls.json",
+        "R16_portable_replication.json",
+        "R17_family_transfer.json",
+        "R18_multi_instrument_book.json",
+        "R19_hold_boundary.json",
+        "R20_cost_filtered_book.json",
+        "R21_net_book.json",
+        "R22_book_drawdown.json",
+        "R23_risk_weighting.json",
+        "R24_regime_split.json",
+        "R25_walk_forward.json",
+        "R26_forward_gate.json",
+        "R27_fill_stress.json",
+        "R28_instrument_expansion.json",
+        "R29_effective_trials.json",
+        "R30_passive_entry.json",
+        "R31_exit_redesign.json",
+        "R32_vol_target_sizing.json",
+        "R33_concurrency.json",
+        "R34_confirmation.json",
+        "R35_range_width.json",
+        "R36_edge_ci.json",
+        "R37_timeframe_m15.json",
+        "R38_timeframe_m5.json",
+        "R39_timeframe_h4.json",
+        "R40_no_carry.json",
+        "R41_hold_decay.json",
+        "R42_cost_filter.json",
+        "R43_entry_only.json",
+        "R44_exit_attribution.json",
+        "R45_signal_ic.json",
+        "R46_swap_cost.json",
+        "R47_ea_parity.json",
+        "R48_native_cost.json",
+        "R49_session_portfolio.json",
+        "R50_horizon_portfolio.json",
+        "R51_breadth_deflation.json",
+        "R52_weekend_gap.json",
+        "R53_overnight_drift.json",
+        "R54_compression_break.json",
+        "R55_compression_replicate.json",
+        "R56_compression_robustness.json",
+        "R57_compression_deflation.json",
+        "R61_compression_diff_deflation.json",
+        "R63_compression_economics.json",
+        "R64_ea_preflight.json"
+      ],
+      "required_fix": "add `--out` (defaulting to the current constant) so a re-run can be written beside the record and diffed, instead of overwriting it",
+      "severity": "medium"
+    },
+    {
+      "detail": "input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session; input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/cells.jsonl; input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/cells.jsonl, ~/.hermes/cache/scratch/sweep_session/portfast.py, ~/.hermes/cache/scratch/sweep_session/sweep.py; input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/h1_bars.csv, ~/.hermes/cache/scratch/sweep_session/portfast.py; input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/portfast.py",
+      "evidence": [
+        "~/.hermes/cache/scratch/sweep_session",
+        "~/.hermes/cache/scratch/sweep_session/cells.jsonl",
+        "~/.hermes/cache/scratch/sweep_session/h1_bars.csv",
+        "~/.hermes/cache/scratch/sweep_session/portfast.py",
+        "~/.hermes/cache/scratch/sweep_session/sweep.py"
+      ],
+      "kind": "missing_input_outside_repo",
+      "n_records": 8,
+      "records": [
+        "R6_candidate_gate.json",
+        "R8_venue_spread.json",
+        "R11_compounding.json",
+        "R12_battery.json",
+        "R13_replication.json",
+        "R14_exposure_clip.json",
+        "R15_entry_controls.json",
+        "R16_portable_replication.json"
+      ],
+      "required_fix": "copy the input into the repo (or regenerate it with a committed generator inside the repo) and point the producer at that path; a record cannot depend on a pruned cache",
+      "severity": "high"
+    },
+    {
+      "detail": "import(s) that resolve outside this repo: dccsignals -> /Users/ahmedhassan/knowledge/dcc-phase-signals/src/dccsignals; import(s) that resolve outside this repo: signalterm -> /Users/ahmedhassan/knowledge/signal-terminal/src/signalterm; import(s) that resolve outside this repo: tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools",
+      "evidence": [
+        "dccsignals -> /Users/ahmedhassan/knowledge/dcc-phase-signals/src/dccsignals",
+        "signalterm -> /Users/ahmedhassan/knowledge/signal-terminal/src/signalterm",
+        "tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools"
+      ],
+      "kind": "module_outside_repo",
+      "n_records": 3,
+      "records": [
+        "R7_cost_size_scaling.json",
+        "R12_battery.json",
+        "R64_ea_preflight.json"
+      ],
+      "required_fix": "vendor the module into the repo (or add an install pin) so a third party cloning this repo can import what the producer imports",
+      "severity": "medium"
+    },
+    {
+      "detail": "no tool under tools/ writes this record's path and no tool can be identified by name or by a reference inside the record",
+      "evidence": [],
+      "kind": "no_producer",
+      "n_records": 2,
+      "records": [
+        "PREREG_session_break_amendment1.json",
+        "R1_required.json"
+      ],
+      "required_fix": "restore the producing tool under tools/ with a write target for this exact path, or move the record out of out/wave_params/ into an archive directory and label it unreproducible",
+      "severity": "high"
+    },
+    {
+      "detail": "the nearest producer by name (compression_ambiguity.py) declares no write target that is this record; its declared outputs are out/wave_params",
+      "evidence": [
+        "out/wave_params"
+      ],
+      "kind": "no_write_target",
+      "n_records": 1,
+      "records": [
+        "R58_compression_ambiguity.json"
+      ],
+      "required_fix": "add the missing write target to the producer (or a --out argument defaulting to this record's path) so the file can be regenerated in place; until then the record is read-only history",
+      "severity": "high"
+    },
+    {
+      "detail": "the nearest producer by name (multi_instrument_book.py) declares no write target that is this record; its declared outputs are out/wave_params, out/wave_params/R20_cost_filtered_book.json",
+      "evidence": [
+        "out/wave_params",
+        "out/wave_params/R20_cost_filtered_book.json"
+      ],
+      "kind": "no_write_target",
+      "n_records": 1,
+      "records": [
+        "R18_multi_instrument_book.json"
+      ],
+      "required_fix": "add the missing write target to the producer (or a --out argument defaulting to this record's path) so the file can be regenerated in place; until then the record is read-only history",
+      "severity": "high"
+    },
+    {
+      "detail": "record mtime 2026-10-21T23:49:52Z precedes producer mtime 2026-10-23T03:34:38Z by 99886 s: the record cannot have been produced by the current version of the tool; record mtime 2026-10-23T02:49:15Z precedes producer mtime 2026-10-23T02:49:39Z by 25 s: the record cannot have been produced by the current version of the tool; record mtime 2026-10-23T05:14:19Z precedes producer mtime 2026-10-23T06:08:08Z by 3228 s: the record cannot have been produced by the current version of the tool; record mtime 2026-10-24T08:22:21Z precedes producer mtime 2026-10-24T08:24:14Z by 113 s: the record cannot have been produced by the current version of the tool; record mtime 2026-10-25T08:29:19Z precedes producer mtime 2026-10-25T09:03:55Z by 2076 s: the record cannot have been produced by the current version of the tool; record mtime 2026-10-25T11:45:53Z precedes producer mtime 2026-10-25T11:52:10Z by 377 s: the record cannot have been produced by the current version of the tool; record mtime 2026-10-25T11:52:17Z precedes producer mtime 2026-10-25T11:53:08Z by 51 s: the record cannot have been produced by the current version of the tool; record mtime 2026-10-25T20:15:21Z precedes producer mtime 2026-10-25T20:28:31Z by 790 s: the record cannot have been produced by the current version of the tool",
+      "evidence": [
+        "tools/compression_robustness.py",
+        "tools/concurrency.py",
+        "tools/ea_parity.py",
+        "tools/effective_trials.py",
+        "tools/entry_controls.py",
+        "tools/entry_only.py",
+        "tools/horizon_portfolio.py",
+        "tools/session_portfolio.py"
+      ],
+      "kind": "record_older_than_producer",
+      "n_records": 8,
+      "records": [
+        "R15_entry_controls.json",
+        "R29_effective_trials.json",
+        "R33_concurrency.json",
+        "R43_entry_only.json",
+        "R47_ea_parity.json",
+        "R49_session_portfolio.json",
+        "R50_horizon_portfolio.json",
+        "R56_compression_robustness.json"
+      ],
+      "required_fix": "re-run the current producer and re-write the record, or revert the producer to the version that produced it and record that version's hash",
+      "severity": "high"
+    }
+  ],
+  "path_collisions": [],
+  "records": [
+    {
+      "bytes": 2541,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/preregister.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792604659.768933,
+      "mtime_iso": "2026-10-21T17:44:19Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/PREREG_session_break.json",
+      "producer": "preregister.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792604659.537962,
+        "mtime_iso": "2026-10-21T17:44:19Z",
+        "path": "tools/preregister.py",
+        "sha256": "61cb09e2f9dd815a2504d1a6045b1c031e9e566870cc7b2ea88852aaf505f369",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/PREREG_session_break.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "PREREG_session_break.json",
+      "sha256": "22cb46b4ae27488c079ad506868955b278ced9055f8c987465e30f8f63b36227"
+    },
+    {
+      "bytes": 1601,
+      "classification": "ORPHANED",
+      "defects": [
+        {
+          "detail": "no tool under tools/ writes this record's path and no tool can be identified by name or by a reference inside the record",
+          "evidence": [],
+          "kind": "no_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "ORPHANED"
+      ],
+      "mtime": 1792720640.8284142,
+      "mtime_iso": "2026-10-23T01:57:20Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/PREREG_session_break_amendment1.json",
+      "producer": "",
+      "producer_facts": null,
+      "producer_match": "unidentified",
+      "record": "PREREG_session_break_amendment1.json",
+      "sha256": "daba89a1d7f2601ccbd726f6f63502c1f68594d8ec58af01ae22b50856b6dbae"
+    },
+    {
+      "bytes": 14123,
+      "classification": "ORPHANED",
+      "defects": [
+        {
+          "detail": "no tool under tools/ writes this record's path and no tool can be identified by name or by a reference inside the record",
+          "evidence": [],
+          "kind": "no_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "ORPHANED"
+      ],
+      "mtime": 1792553141.1132245,
+      "mtime_iso": "2026-10-21T03:25:41Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R1_required.json",
+      "producer": "",
+      "producer_facts": null,
+      "producer_match": "unidentified",
+      "record": "R1_required.json",
+      "sha256": "e061331627f55f7774b67572656896802578ebe4c9dfad74eea506bc197de261"
+    },
+    {
+      "bytes": 16035,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/param_ceiling.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792553292.9543777,
+      "mtime_iso": "2026-10-21T03:28:12Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R2_ceiling.json",
+      "producer": "param_ceiling.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792553275.6594355,
+        "mtime_iso": "2026-10-21T03:27:55Z",
+        "path": "tools/param_ceiling.py",
+        "sha256": "2f05e382e70f96af5ce6b51aa1232eeaa3982b9e6afb21653b9e9be9c8e75d76",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R2_ceiling.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R2_ceiling.json",
+      "sha256": "5ac483f7eb7055b39078dd4b981fc27589c57010b490ad7617b4cadc6d595e2d"
+    },
+    {
+      "bytes": 5156,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/required_dcc.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792553247.2803266,
+      "mtime_iso": "2026-10-21T03:27:27Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R3_dcc_required.json",
+      "producer": "required_dcc.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792553240.8812084,
+        "mtime_iso": "2026-10-21T03:27:20Z",
+        "path": "tools/required_dcc.py",
+        "sha256": "43f3173b164941cc03927b7828b723ee1ed9b7218d0d2dd5fd4225bda085db25",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R3_dcc_required.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R3_dcc_required.json",
+      "sha256": "a43069ab9c127a7c25d19ec5261fead1760e3369406620ec4e809a268d7ed02e"
+    },
+    {
+      "bytes": 9742,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/boundary_audit.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792555808.5488484,
+      "mtime_iso": "2026-10-21T04:10:08Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R4_boundary_marks.json",
+      "producer": "boundary_audit.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792555766.3583758,
+        "mtime_iso": "2026-10-21T04:09:26Z",
+        "path": "tools/boundary_audit.py",
+        "sha256": "bb2fee9fe3b605584815dfc3ce5eb1c78ec7fbdfac8abdaf2a7f94ed53d26f51",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R4_boundary_marks.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R4_boundary_marks.json",
+      "sha256": "d789c2f57a6df73ad5b9d6181253698c00b2a56bcfbffa66d772e95d5f77deff"
+    },
+    {
+      "bytes": 15669,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/required_parameters.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792556671.5686362,
+      "mtime_iso": "2026-10-21T04:24:31Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R5_required_guarded.json",
+      "producer": "required_parameters.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792556660.6860604,
+        "mtime_iso": "2026-10-21T04:24:20Z",
+        "path": "tools/required_parameters.py",
+        "sha256": "d3ccccae06a5f423fbd7321efdec6c485a5cb62784f0bcf1e84c12132952f39f",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R5_required_guarded.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R5_required_guarded.json",
+      "sha256": "93a67944bd4880b2c2935c4e972c050d5e48ed103e54868bede3054d782af4ad"
+    },
+    {
+      "bytes": 2471,
+      "classification": "DEPENDENT_ON_PRUNED_CACHE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/candidate_gate.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/cells.jsonl",
+          "evidence": [
+            "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+          ],
+          "kind": "missing_input_outside_repo",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": false,
+          "line": 37,
+          "path": "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+        }
+      ],
+      "failed_gates": [
+        "DEPENDENT_ON_PRUNED_CACHE"
+      ],
+      "mtime": 1792603462.5598314,
+      "mtime_iso": "2026-10-21T17:24:22Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R6_candidate_gate.json",
+      "producer": "candidate_gate.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792603461.3375168,
+        "mtime_iso": "2026-10-21T17:24:21Z",
+        "path": "tools/candidate_gate.py",
+        "sha256": "ee4130a124d7efcda25611e2c4ec7b8d97f624bb82b9d340b0d14baf6f6adaae",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R6_candidate_gate.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R6_candidate_gate.json",
+      "sha256": "6e59fd025c488be37f74036ec58a0acb09caeb0f758d83d9b74e3ddf1a42f000"
+    },
+    {
+      "bytes": 3921,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/cost_size_scaling.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "import(s) that resolve outside this repo: dccsignals -> /Users/ahmedhassan/knowledge/dcc-phase-signals/src/dccsignals",
+          "evidence": [
+            "dccsignals -> /Users/ahmedhassan/knowledge/dcc-phase-signals/src/dccsignals"
+          ],
+          "kind": "module_outside_repo",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792561135.7343826,
+      "mtime_iso": "2026-10-21T05:38:55Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R7_cost_size_scaling.json",
+      "producer": "cost_size_scaling.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792561063.0371947,
+        "mtime_iso": "2026-10-21T05:37:43Z",
+        "path": "tools/cost_size_scaling.py",
+        "sha256": "952980973c00a0cad4bd2e0603ac3a7fde2635a9c972d308d40efefd5ad06cf4",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R7_cost_size_scaling.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R7_cost_size_scaling.json",
+      "sha256": "9c7e2a6d7820ef53eb80fda5a5c08558af00fdf2d31fa44d731a534ef260dba1"
+    },
+    {
+      "bytes": 5992,
+      "classification": "DEPENDENT_ON_PRUNED_CACHE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/venue_spread.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/cells.jsonl",
+          "evidence": [
+            "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+          ],
+          "kind": "missing_input_outside_repo",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": false,
+          "line": 121,
+          "path": "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+        },
+        {
+          "exists": true,
+          "line": 49,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/ticks"
+        }
+      ],
+      "failed_gates": [
+        "DEPENDENT_ON_PRUNED_CACHE"
+      ],
+      "mtime": 1792612773.295256,
+      "mtime_iso": "2026-10-21T19:59:33Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R8_venue_spread.json",
+      "producer": "venue_spread.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792612773.0665114,
+        "mtime_iso": "2026-10-21T19:59:33Z",
+        "path": "tools/venue_spread.py",
+        "sha256": "68d7f1734e578ab06cfc46c3aefe5d5fd57bcb8a66e9995993f70dd9af5af7ac",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R8_venue_spread.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R8_venue_spread.json",
+      "sha256": "bc5cdb60a43b9c315cbe2031b7badf741cf52574f6ce87408d3d02dec71faa8d"
+    },
+    {
+      "bytes": 6404,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/tester_spread.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 44,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792616635.902451,
+      "mtime_iso": "2026-10-21T21:03:55Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R9_tester_spread.json",
+      "producer": "tester_spread.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792616629.6067545,
+        "mtime_iso": "2026-10-21T21:03:49Z",
+        "path": "tools/tester_spread.py",
+        "sha256": "7220017ac7886591f4df4179d3ad9898389f009e922516bae4b9fc6766558f4a",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R9_tester_spread.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R9_tester_spread.json",
+      "sha256": "2f7d7d67fdccfe11d321c2cf0ac075926fca1ba17ebbb02f2bb730375e96c456"
+    },
+    {
+      "bytes": 4594,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/triangular_venue_cost.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 38,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792616990.9526203,
+      "mtime_iso": "2026-10-21T21:09:50Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R10_triangular_at_venue_cost.json",
+      "producer": "triangular_venue_cost.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792616952.8012486,
+        "mtime_iso": "2026-10-21T21:09:12Z",
+        "path": "tools/triangular_venue_cost.py",
+        "sha256": "ddb354df81e03450b45c15f3268751eb2fbb3176f57089de42d163d94b4b67d7",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R10_triangular_at_venue_cost.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R10_triangular_at_venue_cost.json",
+      "sha256": "0cb38eb8a736dba615c2239c088a9e248a5114015d51d6266c2c971599a4dd49"
+    },
+    {
+      "bytes": 2140,
+      "classification": "DEPENDENT_ON_PRUNED_CACHE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/compounding.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/cells.jsonl",
+          "evidence": [
+            "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+          ],
+          "kind": "missing_input_outside_repo",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": false,
+          "line": 28,
+          "path": "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+        }
+      ],
+      "failed_gates": [
+        "DEPENDENT_ON_PRUNED_CACHE"
+      ],
+      "mtime": 1792616840.0117443,
+      "mtime_iso": "2026-10-21T21:07:20Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R11_compounding.json",
+      "producer": "compounding.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792616834.0469158,
+        "mtime_iso": "2026-10-21T21:07:14Z",
+        "path": "tools/compounding.py",
+        "sha256": "7ed308ecd8ac72324e34dfb6795c122a77dda6c791c6415a2def27de16357bd1",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R11_compounding.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R11_compounding.json",
+      "sha256": "83c2941df9c9982d91192a4146f6489339e35c3a821bf75af5b597d4d6b0ddf7"
+    },
+    {
+      "bytes": 9951,
+      "classification": "DEPENDENT_ON_PRUNED_CACHE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/battery.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/cells.jsonl, ~/.hermes/cache/scratch/sweep_session/portfast.py, ~/.hermes/cache/scratch/sweep_session/sweep.py",
+          "evidence": [
+            "~/.hermes/cache/scratch/sweep_session/cells.jsonl",
+            "~/.hermes/cache/scratch/sweep_session/portfast.py",
+            "~/.hermes/cache/scratch/sweep_session/sweep.py"
+          ],
+          "kind": "missing_input_outside_repo",
+          "severity": "high"
+        },
+        {
+          "detail": "import(s) that resolve outside this repo: signalterm -> /Users/ahmedhassan/knowledge/signal-terminal/src/signalterm",
+          "evidence": [
+            "signalterm -> /Users/ahmedhassan/knowledge/signal-terminal/src/signalterm"
+          ],
+          "kind": "module_outside_repo",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": false,
+          "line": 40,
+          "path": "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+        },
+        {
+          "exists": false,
+          "line": 71,
+          "path": "~/.hermes/cache/scratch/sweep_session/portfast.py"
+        },
+        {
+          "exists": false,
+          "line": 67,
+          "path": "~/.hermes/cache/scratch/sweep_session/sweep.py"
+        },
+        {
+          "exists": true,
+          "line": 43,
+          "path": "~/knowledge/signal-terminal/src"
+        }
+      ],
+      "failed_gates": [
+        "DEPENDENT_ON_PRUNED_CACHE"
+      ],
+      "mtime": 1792623634.354939,
+      "mtime_iso": "2026-10-21T23:00:34Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R12_battery.json",
+      "producer": "battery.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792623631.78688,
+        "mtime_iso": "2026-10-21T23:00:31Z",
+        "path": "tools/battery.py",
+        "sha256": "eb4533d43be0cd0ff13c6c0fcbc91d82c98d3dca2cceb8d09ee325a4c6098453",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R12_battery.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R12_battery.json",
+      "sha256": "d8a19ca7c7030e011056929ceb4d6e0b7f3a4336cfc8223c5b14468539906c25"
+    },
+    {
+      "bytes": 4189,
+      "classification": "DEPENDENT_ON_PRUNED_CACHE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/frozen_vector_replication.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/portfast.py",
+          "evidence": [
+            "~/.hermes/cache/scratch/sweep_session/portfast.py"
+          ],
+          "kind": "missing_input_outside_repo",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": false,
+          "line": 109,
+          "path": "~/.hermes/cache/scratch/sweep_session/portfast.py"
+        },
+        {
+          "exists": true,
+          "line": 42,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [
+        "DEPENDENT_ON_PRUNED_CACHE"
+      ],
+      "mtime": 1792625176.1961274,
+      "mtime_iso": "2026-10-21T23:26:16Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R13_replication.json",
+      "producer": "frozen_vector_replication.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792625000.8855712,
+        "mtime_iso": "2026-10-21T23:23:20Z",
+        "path": "tools/frozen_vector_replication.py",
+        "sha256": "57b4d154eef246183591fc7cc9d46ee3aaae5fba44eae1fd054e2cba460f9ae9",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R13_replication.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R13_replication.json",
+      "sha256": "f82ab73c8e53ee35badf6baf9a33eb303678815ccdf4c804c294c6d4d2143713"
+    },
+    {
+      "bytes": 3458,
+      "classification": "DEPENDENT_ON_PRUNED_CACHE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/exposure_clip.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/h1_bars.csv, ~/.hermes/cache/scratch/sweep_session/portfast.py",
+          "evidence": [
+            "~/.hermes/cache/scratch/sweep_session/h1_bars.csv",
+            "~/.hermes/cache/scratch/sweep_session/portfast.py"
+          ],
+          "kind": "missing_input_outside_repo",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": false,
+          "line": 59,
+          "path": "~/.hermes/cache/scratch/sweep_session/h1_bars.csv"
+        },
+        {
+          "exists": false,
+          "line": 78,
+          "path": "~/.hermes/cache/scratch/sweep_session/portfast.py"
+        }
+      ],
+      "failed_gates": [
+        "DEPENDENT_ON_PRUNED_CACHE"
+      ],
+      "mtime": 1792625032.776673,
+      "mtime_iso": "2026-10-21T23:23:52Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R14_exposure_clip.json",
+      "producer": "exposure_clip.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792625030.674647,
+        "mtime_iso": "2026-10-21T23:23:50Z",
+        "path": "tools/exposure_clip.py",
+        "sha256": "66db66667ba6bff92b2714b967d36f7aa4767119ac072f37ecf4ec382f6a8d69",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R14_exposure_clip.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R14_exposure_clip.json",
+      "sha256": "6d638005295056787a85b52ebdb9500f006034a5c62751ad93058797befc977e"
+    },
+    {
+      "bytes": 1741,
+      "classification": "DEPENDENT_ON_PRUNED_CACHE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/entry_controls.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session/h1_bars.csv, ~/.hermes/cache/scratch/sweep_session/portfast.py",
+          "evidence": [
+            "~/.hermes/cache/scratch/sweep_session/h1_bars.csv",
+            "~/.hermes/cache/scratch/sweep_session/portfast.py"
+          ],
+          "kind": "missing_input_outside_repo",
+          "severity": "high"
+        },
+        {
+          "detail": "record mtime 2026-10-21T23:49:52Z precedes producer mtime 2026-10-23T03:34:38Z by 99886 s: the record cannot have been produced by the current version of the tool",
+          "evidence": [
+            "tools/entry_controls.py"
+          ],
+          "kind": "record_older_than_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": false,
+          "line": 76,
+          "path": "~/.hermes/cache/scratch/sweep_session/h1_bars.csv"
+        },
+        {
+          "exists": false,
+          "line": 63,
+          "path": "~/.hermes/cache/scratch/sweep_session/portfast.py"
+        }
+      ],
+      "failed_gates": [
+        "DEPENDENT_ON_PRUNED_CACHE",
+        "STALE"
+      ],
+      "mtime": 1792626592.2019434,
+      "mtime_iso": "2026-10-21T23:49:52Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R15_entry_controls.json",
+      "producer": "entry_controls.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792726478.5812213,
+        "mtime_iso": "2026-10-23T03:34:38Z",
+        "path": "tools/entry_controls.py",
+        "sha256": "3993cc8d2eae93ec4bba851cc26e71d7facf42ce072e5e827d8a25df6a1c295c",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R15_entry_controls.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R15_entry_controls.json",
+      "sha256": "9899d1ea80c5f9a9e7d14c94e97e489978a4875169b8b61c57b88d70b2f394c9"
+    },
+    {
+      "bytes": 4517,
+      "classification": "DEPENDENT_ON_PRUNED_CACHE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/portable_replication.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "input path(s) under a pruned cache root that are ABSENT from disk: ~/.hermes/cache/scratch/sweep_session",
+          "evidence": [
+            "~/.hermes/cache/scratch/sweep_session"
+          ],
+          "kind": "missing_input_outside_repo",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": false,
+          "line": 51,
+          "path": "~/.hermes/cache/scratch/sweep_session"
+        },
+        {
+          "exists": true,
+          "line": 48,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [
+        "DEPENDENT_ON_PRUNED_CACHE"
+      ],
+      "mtime": 1792639854.9052691,
+      "mtime_iso": "2026-10-22T03:30:54Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R16_portable_replication.json",
+      "producer": "portable_replication.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792639444.3374963,
+        "mtime_iso": "2026-10-22T03:24:04Z",
+        "path": "tools/portable_replication.py",
+        "sha256": "ea284a425035c0742ebed9467bd13051d6505e59e2a0fb6bb1a33caf8b5c828e",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R16_portable_replication.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R16_portable_replication.json",
+      "sha256": "48cbe889297c24bbb3543f3e9c6744eb88141445fce2ab4acc5a8c4003d0bffd"
+    },
+    {
+      "bytes": 5066,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/family_transfer.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792640228.506238,
+      "mtime_iso": "2026-10-22T03:37:08Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R17_family_transfer.json",
+      "producer": "family_transfer.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792634865.522203,
+        "mtime_iso": "2026-10-22T02:07:45Z",
+        "path": "tools/family_transfer.py",
+        "sha256": "d36aa918a6f0a3b3709a0291e2f7b04bdd7ef4b6c56c193822fce569af4be36a",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R17_family_transfer.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R17_family_transfer.json",
+      "sha256": "68c4af9c70c48e7f0e851057d868f11593bf181ede291138b2f5e82f0c5d81e6"
+    },
+    {
+      "bytes": 8595,
+      "classification": "ORPHANED",
+      "defects": [
+        {
+          "detail": "the nearest producer by name (multi_instrument_book.py) declares no write target that is this record; its declared outputs are out/wave_params, out/wave_params/R20_cost_filtered_book.json",
+          "evidence": [
+            "out/wave_params",
+            "out/wave_params/R20_cost_filtered_book.json"
+          ],
+          "kind": "no_write_target",
+          "severity": "high"
+        },
+        {
+          "detail": "writes OUT_DIR, OUT_FILTERED through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/multi_instrument_book.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "ORPHANED"
+      ],
+      "mtime": 1792641186.9039373,
+      "mtime_iso": "2026-10-22T03:53:06Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R18_multi_instrument_book.json",
+      "producer": "multi_instrument_book.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792640762.42418,
+        "mtime_iso": "2026-10-22T03:46:02Z",
+        "path": "tools/multi_instrument_book.py",
+        "sha256": "ada5ba7b8e3e31ce0ada9590381edc7764a37f7fc50b1cc611b54954a70b3971",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R20_cost_filtered_book.json"
+        ]
+      },
+      "producer_match": "name_similarity",
+      "record": "R18_multi_instrument_book.json",
+      "sha256": "9f506a8655c75cc8e1238e5356d93cfb2578615affeb581068d0d0d5834f85fd"
+    },
+    {
+      "bytes": 5040,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/hold_boundary.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792635934.4159024,
+      "mtime_iso": "2026-10-22T02:25:34Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R19_hold_boundary.json",
+      "producer": "hold_boundary.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792635790.929111,
+        "mtime_iso": "2026-10-22T02:23:10Z",
+        "path": "tools/hold_boundary.py",
+        "sha256": "c3df22d0546454026b403ff726d1ffc75f87855ab296f419e4e08455358a2abf",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R19_hold_boundary.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R19_hold_boundary.json",
+      "sha256": "101ec286f8eaa067cdbd25e9899dd3ba2ca3e4a14049a19427307030601d5fe5"
+    },
+    {
+      "bytes": 4315,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT_FILTERED through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/multi_instrument_book.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792640898.7976565,
+      "mtime_iso": "2026-10-22T03:48:18Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R20_cost_filtered_book.json",
+      "producer": "multi_instrument_book.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792640762.42418,
+        "mtime_iso": "2026-10-22T03:46:02Z",
+        "path": "tools/multi_instrument_book.py",
+        "sha256": "ada5ba7b8e3e31ce0ada9590381edc7764a37f7fc50b1cc611b54954a70b3971",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R20_cost_filtered_book.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R20_cost_filtered_book.json",
+      "sha256": "caae5d99c6416e6a8f169bcac0ec872401fbc7739c23af44ed55e083a7505be5"
+    },
+    {
+      "bytes": 3948,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/net_book.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792650965.594679,
+      "mtime_iso": "2026-10-22T06:36:05Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R21_net_book.json",
+      "producer": "net_book.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792650745.5610769,
+        "mtime_iso": "2026-10-22T06:32:25Z",
+        "path": "tools/net_book.py",
+        "sha256": "bbcd44ab36804486be0b159b776fc3e0ad14fe6bb2ef110eb7f28f82ddaa0555",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R21_net_book.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R21_net_book.json",
+      "sha256": "16a8753f47ae086fce4f12c04bf82fe8aeb210f16fe1b6e1a2791803dd9eafb9"
+    },
+    {
+      "bytes": 1475,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/book_drawdown.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792658096.8904896,
+      "mtime_iso": "2026-10-22T08:34:56Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R22_book_drawdown.json",
+      "producer": "book_drawdown.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792657916.9720073,
+        "mtime_iso": "2026-10-22T08:31:56Z",
+        "path": "tools/book_drawdown.py",
+        "sha256": "6cb045e3db62dab4c9d42a9f8e7e2ad21e279968bf2875fc06400d817e3c4415",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R22_book_drawdown.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R22_book_drawdown.json",
+      "sha256": "947b03e813b63525a175f4b8cbf72c649afe7ec363e645b335f40268e815a937"
+    },
+    {
+      "bytes": 1055,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/risk_weighting.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792667502.078672,
+      "mtime_iso": "2026-10-22T11:11:42Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R23_risk_weighting.json",
+      "producer": "risk_weighting.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792667283.1210465,
+        "mtime_iso": "2026-10-22T11:08:03Z",
+        "path": "tools/risk_weighting.py",
+        "sha256": "81e7b591793cd2c765d50996d6cbb2634e8ff7e9c1d5aba4c7e7be354ff58183",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R23_risk_weighting.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R23_risk_weighting.json",
+      "sha256": "d1b3b0d004692e9fea360c81860d772ad60942d4dd6a1f39239d7467c4ef13ef"
+    },
+    {
+      "bytes": 2791,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/regime_split.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792668235.6931162,
+      "mtime_iso": "2026-10-22T11:23:55Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R24_regime_split.json",
+      "producer": "regime_split.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792668013.3538182,
+        "mtime_iso": "2026-10-22T11:20:13Z",
+        "path": "tools/regime_split.py",
+        "sha256": "f1d0bbdaeb4f6f2928a35d26ed130bf0ac7286ff5866beee2094e4680c78b94c",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R24_regime_split.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R24_regime_split.json",
+      "sha256": "7f9e009dfcb0cf6f7916f866700128e41289cc93fa84a19433debf5d44f04f8d"
+    },
+    {
+      "bytes": 8067,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/walk_forward.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792717892.4266117,
+      "mtime_iso": "2026-10-23T01:11:32Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R25_walk_forward.json",
+      "producer": "walk_forward.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792717882.9941945,
+        "mtime_iso": "2026-10-23T01:11:22Z",
+        "path": "tools/walk_forward.py",
+        "sha256": "55ccf8defd20a69f27729063b7291b4cd94af80b6ecb7032525751f205572fce",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R25_walk_forward.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R25_walk_forward.json",
+      "sha256": "9c79366163df672c432475f388b17358bef98ba007aeb5b1d6c4b8563c316504"
+    },
+    {
+      "bytes": 791,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes <inline>, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/forward_collect.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "input path(s) outside the repo that do not exist on this machine either (the producer handles their absence, so the class is unchanged): ~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Files/apex_forward_fills.csv",
+          "evidence": [
+            "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Files/apex_forward_fills.csv"
+          ],
+          "kind": "external_input_absent",
+          "severity": "low"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": false,
+          "line": 33,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Files/apex_forward_fills.csv"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792720553.802352,
+      "mtime_iso": "2026-10-23T01:55:53Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R26_forward_gate.json",
+      "producer": "forward_collect.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792720550.6939082,
+        "mtime_iso": "2026-10-23T01:55:50Z",
+        "path": "tools/forward_collect.py",
+        "sha256": "66dadd5f2c93503e64c02a42d2cb8c760eff12a660716e9d0ea61b0c984a0fd8",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R26_forward_gate.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R26_forward_gate.json",
+      "sha256": "18d391685bb305a926a65da9b7d169f259051c72866927ece312e83b7599288d"
+    },
+    {
+      "bytes": 27168,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/fill_stress.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792725288.9711242,
+      "mtime_iso": "2026-10-23T03:14:48Z",
+      "named_tools_in_record": [
+        "entry_controls.py"
+      ],
+      "path": "out/wave_params/R27_fill_stress.json",
+      "producer": "fill_stress.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792725165.911766,
+        "mtime_iso": "2026-10-23T03:12:45Z",
+        "path": "tools/fill_stress.py",
+        "sha256": "75a1ea2aec42ee1163f3e2ee439c48c45eff7c7c7caab5de911830e158ba6569",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R27_fill_stress.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R27_fill_stress.json",
+      "sha256": "724ca40efc0f642c3fd4e871c027e0ce3129ac570b283e6445ea7b4f9fbe4463"
+    },
+    {
+      "bytes": 27462,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes CACHE_DIR, CACHE_DIR, OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/instrument_expansion.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 88,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader4/drive_c/Program Files (x86)/MetaTrader 4"
+        },
+        {
+          "exists": true,
+          "line": 237,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases"
+        },
+        {
+          "exists": true,
+          "line": 238,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Tester/bases"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792723964.0429926,
+      "mtime_iso": "2026-10-23T02:52:44Z",
+      "named_tools_in_record": [
+        "entry_controls.py",
+        "instrument_expansion.py",
+        "portfast.py"
+      ],
+      "path": "out/wave_params/R28_instrument_expansion.json",
+      "producer": "instrument_expansion.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792723787.0334349,
+        "mtime_iso": "2026-10-23T02:49:47Z",
+        "path": "tools/instrument_expansion.py",
+        "sha256": "99c71a93aa18406da2e46251c86681df5e34881dd228cb8ac5caf0d947e69eda",
+        "write_targets": [
+          "../../.hermes/cache/scratch/ie_bars",
+          "../../.hermes/cache/scratch/ie_bars",
+          "out/wave_params",
+          "out/wave_params/R28_instrument_expansion.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R28_instrument_expansion.json",
+      "sha256": "9ffb191f5318efe387c2ae8e402e203b88f186b8699b0065b3c4adcea4ceb774"
+    },
+    {
+      "bytes": 37939,
+      "classification": "STALE",
+      "defects": [
+        {
+          "detail": "writes <inline>, CACHE, OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/effective_trials.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "record mtime 2026-10-23T02:49:15Z precedes producer mtime 2026-10-23T02:49:39Z by 25 s: the record cannot have been produced by the current version of the tool",
+          "evidence": [
+            "tools/effective_trials.py"
+          ],
+          "kind": "record_older_than_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "STALE"
+      ],
+      "mtime": 1792723755.0280097,
+      "mtime_iso": "2026-10-23T02:49:15Z",
+      "named_tools_in_record": [
+        "entry_controls.py",
+        "portfast.py"
+      ],
+      "path": "out/wave_params/R29_effective_trials.json",
+      "producer": "effective_trials.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792723779.7998316,
+        "mtime_iso": "2026-10-23T02:49:39Z",
+        "path": "tools/effective_trials.py",
+        "sha256": "dc87e997ec3d9b028e1d4919706ec23cefac0798cd66b8e39ad35f4077be7611",
+        "write_targets": [
+          "../../.hermes/cache/scratch",
+          "../../.hermes/cache/scratch/et_sweep_cache.json",
+          "out/wave_params",
+          "out/wave_params/R29_effective_trials.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R29_effective_trials.json",
+      "sha256": "1d2e96a4da54ec04dcefab9b2ff9706d9069509a24b02033947213afbd9c5e1a"
+    },
+    {
+      "bytes": 8907,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes <inline>, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/passive_entry.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792730523.0342886,
+      "mtime_iso": "2026-10-23T04:42:03Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R30_passive_entry.json",
+      "producer": "passive_entry.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792730190.767415,
+        "mtime_iso": "2026-10-23T04:36:30Z",
+        "path": "tools/passive_entry.py",
+        "sha256": "80f40cfd5a7a42d25ff5f6763602e25239c469f4def1e8835422ffe8dd4f8129",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R30_passive_entry.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R30_passive_entry.json",
+      "sha256": "055c347fbf8296c88d1a565fb77ed75b4fef1a9ab631d522702dea3ec3d110b5"
+    },
+    {
+      "bytes": 29818,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes <inline>, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/exit_redesign.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792731188.8276682,
+      "mtime_iso": "2026-10-23T04:53:08Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R31_exit_redesign.json",
+      "producer": "exit_redesign.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792731181.9818776,
+        "mtime_iso": "2026-10-23T04:53:01Z",
+        "path": "tools/exit_redesign.py",
+        "sha256": "4cb202fa90876ca7e1ebaff48496c5175d2e969827311d41a6da8e0168944ca4",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R31_exit_redesign.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R31_exit_redesign.json",
+      "sha256": "0044c751fb700d9349337124b2ab0b0c9a5ca969e9c8b42579f496676ec82b5d"
+    },
+    {
+      "bytes": 7137,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes <inline>, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/vol_target_sizing.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792730558.8435838,
+      "mtime_iso": "2026-10-23T04:42:38Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R32_vol_target_sizing.json",
+      "producer": "vol_target_sizing.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792730558.8261533,
+        "mtime_iso": "2026-10-23T04:42:38Z",
+        "path": "tools/vol_target_sizing.py",
+        "sha256": "32ee9b915d83f16ae1d2e8daedd9906e0985af05b9bfff37c55f180af85680e2",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R32_vol_target_sizing.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R32_vol_target_sizing.json",
+      "sha256": "b237667d113ddae44754b35cb4bf0a85963cf82471ec32fa579d828c5264aa28"
+    },
+    {
+      "bytes": 3011,
+      "classification": "STALE",
+      "defects": [
+        {
+          "detail": "writes <inline>, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/concurrency.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "record mtime 2026-10-23T05:14:19Z precedes producer mtime 2026-10-23T06:08:08Z by 3228 s: the record cannot have been produced by the current version of the tool",
+          "evidence": [
+            "tools/concurrency.py"
+          ],
+          "kind": "record_older_than_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "STALE"
+      ],
+      "mtime": 1792732459.987729,
+      "mtime_iso": "2026-10-23T05:14:19Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R33_concurrency.json",
+      "producer": "concurrency.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792735688.3930454,
+        "mtime_iso": "2026-10-23T06:08:08Z",
+        "path": "tools/concurrency.py",
+        "sha256": "79614622159ccbb78fb03225b72ee393419cdbc8bf1c268aa27f712ab53e05bc",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R33_concurrency.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R33_concurrency.json",
+      "sha256": "38bd13b9dfa8416e2f9734af0a37c1ff0915bc36512586f0c452483c92245643"
+    },
+    {
+      "bytes": 20014,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/confirmation.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792737608.2691076,
+      "mtime_iso": "2026-10-23T06:40:08Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R34_confirmation.json",
+      "producer": "confirmation.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792737444.141018,
+        "mtime_iso": "2026-10-23T06:37:24Z",
+        "path": "tools/confirmation.py",
+        "sha256": "9d10a99d4109897581ce9a0c7574a65bb05dd8f3f7d3a110e48f640c37dee345",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R34_confirmation.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R34_confirmation.json",
+      "sha256": "074c0a080ec42cd4b6bea13e797d1c9add087971ce63525483d42a4c9ffecba6"
+    },
+    {
+      "bytes": 35477,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/range_width.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792738420.2996154,
+      "mtime_iso": "2026-10-23T06:53:40Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R35_range_width.json",
+      "producer": "range_width.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792738279.9818249,
+        "mtime_iso": "2026-10-23T06:51:19Z",
+        "path": "tools/range_width.py",
+        "sha256": "8a2274daa3aa00721d8d0cc1f7da72538ef5b6e75be9b36c7d174e850ab97d46",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R35_range_width.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R35_range_width.json",
+      "sha256": "4b0f0fb9973fc734f2eb5a4749fb2f8ac8eff9f3e4f6f7e9816aa93802904ed7"
+    },
+    {
+      "bytes": 34568,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes <inline>, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/edge_ci.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792737574.7956276,
+      "mtime_iso": "2026-10-23T06:39:34Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R36_edge_ci.json",
+      "producer": "edge_ci.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792737405.705785,
+        "mtime_iso": "2026-10-23T06:36:45Z",
+        "path": "tools/edge_ci.py",
+        "sha256": "93c7145a1e4bf2554c3d4a92704da10ac13be5fb6a31c0e0411d23280d673755",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R36_edge_ci.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R36_edge_ci.json",
+      "sha256": "f57c2edc14c2ec2e06cf47bcbf6d8c44f8e19094f15fc6a93bcce24c4a60ea5c"
+    },
+    {
+      "bytes": 36061,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/timeframe_m15.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 59,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792810408.4492488,
+      "mtime_iso": "2026-10-24T02:53:28Z",
+      "named_tools_in_record": [
+        "edge_ci.py"
+      ],
+      "path": "out/wave_params/R37_timeframe_m15.json",
+      "producer": "timeframe_m15.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792810175.9332309,
+        "mtime_iso": "2026-10-24T02:49:35Z",
+        "path": "tools/timeframe_m15.py",
+        "sha256": "a8bbdb9ed52594b8d3945a37c59f970ec1934cea1214f756606d29536203c23e",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R37_timeframe_m15.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R37_timeframe_m15.json",
+      "sha256": "14b0ec19d707605793c018e882342f6d54635f279dea556c42db53c8b5802e51"
+    },
+    {
+      "bytes": 25726,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes CACHE, CACHE, CACHE, CACHE, CACHE, OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/timeframe_m5.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 77,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792809387.7673657,
+      "mtime_iso": "2026-10-24T02:36:27Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R38_timeframe_m5.json",
+      "producer": "timeframe_m5.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792809312.8390112,
+        "mtime_iso": "2026-10-24T02:35:12Z",
+        "path": "tools/timeframe_m5.py",
+        "sha256": "61685a59f0dca94c29d6e0ee087e741a86e845fed943ffa530c57324d831d2eb",
+        "write_targets": [
+          "../../.hermes/cache/scratch/r38_bars",
+          "../../.hermes/cache/scratch/r38_bars",
+          "../../.hermes/cache/scratch/r38_bars",
+          "../../.hermes/cache/scratch/r38_bars",
+          "../../.hermes/cache/scratch/r38_bars",
+          "out/wave_params",
+          "out/wave_params/R38_timeframe_m5.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R38_timeframe_m5.json",
+      "sha256": "5400f5d7953c89a8ceb4f273120b1d34661d8983f2a936b86efe8f0159de1835"
+    },
+    {
+      "bytes": 51765,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/timeframe_h4.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 75,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792810016.0715113,
+      "mtime_iso": "2026-10-24T02:46:56Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R39_timeframe_h4.json",
+      "producer": "timeframe_h4.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792810004.760752,
+        "mtime_iso": "2026-10-24T02:46:44Z",
+        "path": "tools/timeframe_h4.py",
+        "sha256": "fbbce7d289f4e7e5135b403b913d01e10268a9a103fc3f3f8cc04636efb566b5",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R39_timeframe_h4.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R39_timeframe_h4.json",
+      "sha256": "36ef0cae51d883f072ec1083a2afff734d77db814cf71750e75c589ade8a1a89"
+    },
+    {
+      "bytes": 24929,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/no_carry.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792819776.9847386,
+      "mtime_iso": "2026-10-24T05:29:36Z",
+      "named_tools_in_record": [
+        "entry_controls.py",
+        "no_carry.py",
+        "portable_replication.py",
+        "portfast.py"
+      ],
+      "path": "out/wave_params/R40_no_carry.json",
+      "producer": "no_carry.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792819103.1716669,
+        "mtime_iso": "2026-10-24T05:18:23Z",
+        "path": "tools/no_carry.py",
+        "sha256": "65c217d510cd65c9b4dbffe430c3c9e7644e610ff0eea02f5f8c5814ce44a4f3",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R40_no_carry.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R40_no_carry.json",
+      "sha256": "a1d7d36d60c2686c041b65867a6afac42db8582b84ab46db04dcf06833ee910f"
+    },
+    {
+      "bytes": 734862,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT_DIR, OUT_DIR, OUT, OUT, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/hold_decay.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792821726.630542,
+      "mtime_iso": "2026-10-24T06:02:06Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R41_hold_decay.json",
+      "producer": "hold_decay.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792821230.45123,
+        "mtime_iso": "2026-10-24T05:53:50Z",
+        "path": "tools/hold_decay.py",
+        "sha256": "f7bf592f11686946234923ecf97847681b4e23d420eaa70341fd0a4709f9c021",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params",
+          "out/wave_params",
+          "out/wave_params/R41_hold_decay.json",
+          "out/wave_params/R41_hold_decay.json",
+          "out/wave_params/R41_hold_decay.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R41_hold_decay.json",
+      "sha256": "4e1413b3872cf071a1cb8f533f3eded71563ca9cb37d01660745b995db6c68c6"
+    },
+    {
+      "bytes": 72957,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes <inline>, CACHE, <inline>, OUT_DIR, OUT_DIR, OUT_DIR, OUT, OUT, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/cost_filter.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792820096.0125585,
+      "mtime_iso": "2026-10-24T05:34:56Z",
+      "named_tools_in_record": [
+        "fill_stress.py"
+      ],
+      "path": "out/wave_params/R42_cost_filter.json",
+      "producer": "cost_filter.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792819615.7158003,
+        "mtime_iso": "2026-10-24T05:26:55Z",
+        "path": "tools/cost_filter.py",
+        "sha256": "0db905f1bf81564f5c3bf4f9e7b3f0fb6e5cc1ebf3193ccba0df003e201e8774",
+        "write_targets": [
+          "../../.hermes/cache/scratch",
+          "../../.hermes/cache/scratch/r42_build.pkl",
+          "../../.hermes/cache/scratch/r42_build.pkl.tmp",
+          "out/wave_params",
+          "out/wave_params",
+          "out/wave_params",
+          "out/wave_params/R42_cost_filter.json",
+          "out/wave_params/R42_cost_filter.json",
+          "out/wave_params/R42_cost_filter.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R42_cost_filter.json",
+      "sha256": "4ea1020edde2daf188c0ba6d45d874cf4de53d0870e8192b82f3b2b2f68c7ed7"
+    },
+    {
+      "bytes": 89501,
+      "classification": "STALE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT_DIR, OUT, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/entry_only.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "record mtime 2026-10-24T08:22:21Z precedes producer mtime 2026-10-24T08:24:14Z by 113 s: the record cannot have been produced by the current version of the tool",
+          "evidence": [
+            "tools/entry_only.py"
+          ],
+          "kind": "record_older_than_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "STALE"
+      ],
+      "mtime": 1792830141.0911384,
+      "mtime_iso": "2026-10-24T08:22:21Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R43_entry_only.json",
+      "producer": "entry_only.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792830254.1526823,
+        "mtime_iso": "2026-10-24T08:24:14Z",
+        "path": "tools/entry_only.py",
+        "sha256": "3c9d98228b8caa6c348e5e23e1cbef7f8ff46673c5b137c30c6d6896c61da580",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params",
+          "out/wave_params/R43_entry_only.json",
+          "out/wave_params/R43_entry_only.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R43_entry_only.json",
+      "sha256": "46c45e0262909f33a5518e4dcc3ccadc13b3b515b46b262144c01ce8b61e4762"
+    },
+    {
+      "bytes": 62711,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/exit_attribution.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792830144.4227612,
+      "mtime_iso": "2026-10-24T08:22:24Z",
+      "named_tools_in_record": [
+        "entry_controls.py"
+      ],
+      "path": "out/wave_params/R44_exit_attribution.json",
+      "producer": "exit_attribution.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792829977.7521226,
+        "mtime_iso": "2026-10-24T08:19:37Z",
+        "path": "tools/exit_attribution.py",
+        "sha256": "d38d3df994b6b9ebbbf658f0fe8ce5332a2f5b224968eade4f1cf6a29ff05b2b",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R44_exit_attribution.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R44_exit_attribution.json",
+      "sha256": "9893ff1d42413a00eb70a321809913330ee3f838745f1f58938b24bcd63872d0"
+    },
+    {
+      "bytes": 53585,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT_DIR, OUT, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/signal_ic.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792829091.6832306,
+      "mtime_iso": "2026-10-24T08:04:51Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R45_signal_ic.json",
+      "producer": "signal_ic.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792828929.3393626,
+        "mtime_iso": "2026-10-24T08:02:09Z",
+        "path": "tools/signal_ic.py",
+        "sha256": "25f789ac00db480b1eefa5adc4e72c668ab3c1b4f34c1af8ff4d43aa35d92062",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params",
+          "out/wave_params/R45_signal_ic.json",
+          "out/wave_params/R45_signal_ic.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R45_signal_ic.json",
+      "sha256": "725214fe76668774b87d66e12991e523105a79ba05c74aa8d7a1202702882b46"
+    },
+    {
+      "bytes": 34780,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/swap_cost.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 137,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/bases/*/symbols/symbols-*.dat"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792917762.4111981,
+      "mtime_iso": "2026-10-25T08:42:42Z",
+      "named_tools_in_record": [
+        "entry_controls.py",
+        "portable_replication.py",
+        "portfast.py"
+      ],
+      "path": "out/wave_params/R46_swap_cost.json",
+      "producer": "swap_cost.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792917646.9230678,
+        "mtime_iso": "2026-10-25T08:40:46Z",
+        "path": "tools/swap_cost.py",
+        "sha256": "c6c4e95aaf95eee1b5676d40aa702a3e9d01bffb088ca95ae46e3787da12e5dc",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R46_swap_cost.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R46_swap_cost.json",
+      "sha256": "66905065f255b8102d3e7e4cbd06114ad0d35acff59e71d4b7f09e4ec5c48cfc"
+    },
+    {
+      "bytes": 37082,
+      "classification": "STALE",
+      "defects": [
+        {
+          "detail": "writes BARS_CACHE, BARS_CACHE, OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/ea_parity.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "record mtime 2026-10-25T08:29:19Z precedes producer mtime 2026-10-25T09:03:55Z by 2076 s: the record cannot have been produced by the current version of the tool",
+          "evidence": [
+            "tools/ea_parity.py"
+          ],
+          "kind": "record_older_than_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "STALE"
+      ],
+      "mtime": 1792916959.3026438,
+      "mtime_iso": "2026-10-25T08:29:19Z",
+      "named_tools_in_record": [
+        "portable_replication.py"
+      ],
+      "path": "out/wave_params/R47_ea_parity.json",
+      "producer": "ea_parity.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792919035.7692916,
+        "mtime_iso": "2026-10-25T09:03:55Z",
+        "path": "tools/ea_parity.py",
+        "sha256": "7a124e029078e4b8a36401b7a8bcb3673bba322be48c71eae885abebc3c8a950",
+        "write_targets": [
+          "../../.hermes/cache/scratch/r47",
+          "../../.hermes/cache/scratch/r47",
+          "out/wave_params",
+          "out/wave_params/R47_ea_parity.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R47_ea_parity.json",
+      "sha256": "f3db9e09ca015592ccd53264ff6e1ee5b489f9ac320be806e5b475bc85a1a745"
+    },
+    {
+      "bytes": 34731,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/native_cost.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792918059.8715882,
+      "mtime_iso": "2026-10-25T08:47:39Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R48_native_cost.json",
+      "producer": "native_cost.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792917952.1830046,
+        "mtime_iso": "2026-10-25T08:45:52Z",
+        "path": "tools/native_cost.py",
+        "sha256": "cceb276d8583036c6ab1d77da7335714330581c2353c405a6c1e444337c61217",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R48_native_cost.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R48_native_cost.json",
+      "sha256": "49dec5675373a46b03f7c834c261535b30a1ee006b7b30dfef2338e62417badc"
+    },
+    {
+      "bytes": 75588,
+      "classification": "STALE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT_DIR, OUT, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/session_portfolio.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "record mtime 2026-10-25T11:52:17Z precedes producer mtime 2026-10-25T11:53:08Z by 51 s: the record cannot have been produced by the current version of the tool",
+          "evidence": [
+            "tools/session_portfolio.py"
+          ],
+          "kind": "record_older_than_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "STALE"
+      ],
+      "mtime": 1792929137.338607,
+      "mtime_iso": "2026-10-25T11:52:17Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R49_session_portfolio.json",
+      "producer": "session_portfolio.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792929188.3760524,
+        "mtime_iso": "2026-10-25T11:53:08Z",
+        "path": "tools/session_portfolio.py",
+        "sha256": "f1d9e0e385266680c0b3348269e93552320764e0f6bd2d7ccb4ed270b1061ff4",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params",
+          "out/wave_params/R49_session_portfolio.json",
+          "out/wave_params/R49_session_portfolio.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R49_session_portfolio.json",
+      "sha256": "6de54bb8c7cacc8decff2dc8c370250ffd33a76f2ca6580d2fedd90e11376c8a"
+    },
+    {
+      "bytes": 46885,
+      "classification": "STALE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT_DIR, OUT_DIR, OUT, OUT, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/horizon_portfolio.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "record mtime 2026-10-25T11:45:53Z precedes producer mtime 2026-10-25T11:52:10Z by 377 s: the record cannot have been produced by the current version of the tool",
+          "evidence": [
+            "tools/horizon_portfolio.py"
+          ],
+          "kind": "record_older_than_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "STALE"
+      ],
+      "mtime": 1792928753.4784322,
+      "mtime_iso": "2026-10-25T11:45:53Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R50_horizon_portfolio.json",
+      "producer": "horizon_portfolio.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792929130.4698572,
+        "mtime_iso": "2026-10-25T11:52:10Z",
+        "path": "tools/horizon_portfolio.py",
+        "sha256": "63e77c39c576e36dc0286c47012f02bb36271feb53fe2316acbd2e43e9e626f1",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params",
+          "out/wave_params",
+          "out/wave_params/R50_horizon_portfolio.json",
+          "out/wave_params/R50_horizon_portfolio.json",
+          "out/wave_params/R50_horizon_portfolio.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R50_horizon_portfolio.json",
+      "sha256": "cfdebdd165775179b938cbb4a2fb7b8dc25fa0a19edf59bdbe954b52aa18f525"
+    },
+    {
+      "bytes": 23490,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/breadth_deflation.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792927520.124299,
+      "mtime_iso": "2026-10-25T11:25:20Z",
+      "named_tools_in_record": [
+        "effective_trials.py"
+      ],
+      "path": "out/wave_params/R51_breadth_deflation.json",
+      "producer": "breadth_deflation.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792927488.3840544,
+        "mtime_iso": "2026-10-25T11:24:48Z",
+        "path": "tools/breadth_deflation.py",
+        "sha256": "e896da841fb7ef8f4138264fc81277536e6c8260b14f72b063eae3d937f6e031",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R51_breadth_deflation.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R51_breadth_deflation.json",
+      "sha256": "7e31c250ec21d525200186c45173f0e18b809d3d95db99a6a292d6ada9b19adf"
+    },
+    {
+      "bytes": 20573,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/weekend_gap.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 81,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792955512.3823364,
+      "mtime_iso": "2026-10-25T19:11:52Z",
+      "named_tools_in_record": [
+        "portable_replication.py",
+        "weekend_gap.py"
+      ],
+      "path": "out/wave_params/R52_weekend_gap.json",
+      "producer": "weekend_gap.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792954834.3821464,
+        "mtime_iso": "2026-10-25T19:00:34Z",
+        "path": "tools/weekend_gap.py",
+        "sha256": "7cf61cfb63d8d95be989347144d25a65f06de853f36f4c8b5777a9ff5d603b56",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R52_weekend_gap.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R52_weekend_gap.json",
+      "sha256": "f0c449040f71d1fe4608528c23962628f2afed42cc87e8543a9e2b3e5b96ddee"
+    },
+    {
+      "bytes": 20429,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/overnight_drift.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792957237.0710263,
+      "mtime_iso": "2026-10-25T19:40:37Z",
+      "named_tools_in_record": [
+        "portable_replication.py"
+      ],
+      "path": "out/wave_params/R53_overnight_drift.json",
+      "producer": "overnight_drift.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792956844.5272355,
+        "mtime_iso": "2026-10-25T19:34:04Z",
+        "path": "tools/overnight_drift.py",
+        "sha256": "c993aabdcd82b543e28ee0c89953fa7273f6be806d68f7e7573720ed0764e4d5",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R53_overnight_drift.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R53_overnight_drift.json",
+      "sha256": "63fd2bfc6ece46759439045574131af519a2a75c80d39f265515d54b09462141"
+    },
+    {
+      "bytes": 63969,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/compression_break.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 63,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792958331.5613654,
+      "mtime_iso": "2026-10-25T19:58:51Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R54_compression_break.json",
+      "producer": "compression_break.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792957970.876083,
+        "mtime_iso": "2026-10-25T19:52:50Z",
+        "path": "tools/compression_break.py",
+        "sha256": "a084f9641e98c6fa702faf15865d8d25ca5fe72a7e5bad28624769d6ce109110",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R54_compression_break.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R54_compression_break.json",
+      "sha256": "e4894dd479c7aaa5527594dafda0f64ce107f4e0dfdc36502cdf7816c443c194"
+    },
+    {
+      "bytes": 36986,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/compression_replicate.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [
+        {
+          "exists": true,
+          "line": 73,
+          "path": "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history"
+        }
+      ],
+      "failed_gates": [],
+      "mtime": 1792961144.1044183,
+      "mtime_iso": "2026-10-25T20:45:44Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R55_compression_replicate.json",
+      "producer": "compression_replicate.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792959297.905591,
+        "mtime_iso": "2026-10-25T20:14:57Z",
+        "path": "tools/compression_replicate.py",
+        "sha256": "5fedf668eb8e3d1dfbccd0025b596458ed5262d19b5e9baad75bbf8a40691a24",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R55_compression_replicate.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R55_compression_replicate.json",
+      "sha256": "34d6f42626bd1af1d556b120d08da33e244f92086b69cae028cef0bfaf7f0798"
+    },
+    {
+      "bytes": 42295,
+      "classification": "STALE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/compression_robustness.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "record mtime 2026-10-25T20:15:21Z precedes producer mtime 2026-10-25T20:28:31Z by 790 s: the record cannot have been produced by the current version of the tool",
+          "evidence": [
+            "tools/compression_robustness.py"
+          ],
+          "kind": "record_older_than_producer",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "STALE"
+      ],
+      "mtime": 1792959321.458154,
+      "mtime_iso": "2026-10-25T20:15:21Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R56_compression_robustness.json",
+      "producer": "compression_robustness.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792960111.779834,
+        "mtime_iso": "2026-10-25T20:28:31Z",
+        "path": "tools/compression_robustness.py",
+        "sha256": "aa6807e6345c24fee78f72f6cc87d4f7b789981fe85a14225f1825a36b2c9de1",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R56_compression_robustness.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R56_compression_robustness.json",
+      "sha256": "4f6dc85e0a8ad8b54911b67a7382909411c3391b4be0a46d76340a438892d2cf"
+    },
+    {
+      "bytes": 38779,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/compression_deflation.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1792959037.3577006,
+      "mtime_iso": "2026-10-25T20:10:37Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R57_compression_deflation.json",
+      "producer": "compression_deflation.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1792959031.6456492,
+        "mtime_iso": "2026-10-25T20:10:31Z",
+        "path": "tools/compression_deflation.py",
+        "sha256": "d7796f077bc65a9620972c7360438c129a6779ef97bda16a114b1fd722fb0bf8",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R57_compression_deflation.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R57_compression_deflation.json",
+      "sha256": "d312e34e3b0512dad524856b62d1075aa218c0f9aa745061cea8252a6f30aae8"
+    },
+    {
+      "bytes": 44687419,
+      "classification": "ORPHANED",
+      "defects": [
+        {
+          "detail": "the nearest producer by name (compression_ambiguity.py) declares no write target that is this record; its declared outputs are out/wave_params",
+          "evidence": [
+            "out/wave_params"
+          ],
+          "kind": "no_write_target",
+          "severity": "high"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [
+        "ORPHANED"
+      ],
+      "mtime": 1793081399.268621,
+      "mtime_iso": "2026-10-27T06:09:59Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R58_compression_ambiguity.json",
+      "producer": "compression_ambiguity.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": true,
+        "mtime": 1793080891.2213607,
+        "mtime_iso": "2026-10-27T06:01:31Z",
+        "path": "tools/compression_ambiguity.py",
+        "sha256": "8bb378ac742a1791c0155b97716b78f11530e86e966c5cbcda737825f3ac7b97",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params"
+        ]
+      },
+      "producer_match": "name_similarity",
+      "record": "R58_compression_ambiguity.json",
+      "sha256": "fabe4a4cd5089a8840bf66200fc818b47f82103754639356d50a8e56df62bdb1"
+    },
+    {
+      "bytes": 23925,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/compression_diff_deflation.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1793088646.3144188,
+      "mtime_iso": "2026-10-27T08:10:46Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R61_compression_diff_deflation.json",
+      "producer": "compression_diff_deflation.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1793088639.9992633,
+        "mtime_iso": "2026-10-27T08:10:39Z",
+        "path": "tools/compression_diff_deflation.py",
+        "sha256": "76b5d290833a80916a8fda4f7ec53571ce7a81ac8a0d95118591a13fc7413de0",
+        "write_targets": [
+          "out/wave_params/R61_compression_diff_deflation.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R61_compression_diff_deflation.json",
+      "sha256": "0a1930e4b0f4b88dc0ccc25844224d01d7379c7ec58d6e67d297af6dbd012825"
+    },
+    {
+      "bytes": 42075,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/compression_economics.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1793089629.1867573,
+      "mtime_iso": "2026-10-27T08:27:09Z",
+      "named_tools_in_record": [
+        "portable_replication.py",
+        "run_us500.py"
+      ],
+      "path": "out/wave_params/R63_compression_economics.json",
+      "producer": "compression_economics.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1793089621.1896253,
+        "mtime_iso": "2026-10-27T08:27:01Z",
+        "path": "tools/compression_economics.py",
+        "sha256": "c253a7e6277df3c838b349815e4d09e74d803f1c1c984f8e50bceabc0ba1cdb0",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R63_compression_economics.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R63_compression_economics.json",
+      "sha256": "d42b68c651fb7369983cf3f9be087fdde5513be6a306753e549ee9f61991e2b6"
+    },
+    {
+      "bytes": 18605,
+      "classification": "REPRODUCIBLE",
+      "defects": [
+        {
+          "detail": "writes OUT_DIR, OUT through a module constant with no --out/--output argument, so a re-run cannot be directed anywhere else",
+          "evidence": [
+            "tools/ea_preflight.py"
+          ],
+          "kind": "hardcoded_output_path",
+          "severity": "medium"
+        },
+        {
+          "detail": "import(s) that resolve outside this repo: tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools",
+          "evidence": [
+            "tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools"
+          ],
+          "kind": "module_outside_repo",
+          "severity": "medium"
+        }
+      ],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1793262562.0729246,
+      "mtime_iso": "2026-10-29T08:29:22Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R64_ea_preflight.json",
+      "producer": "ea_preflight.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": false,
+        "mtime": 1793262384.5242317,
+        "mtime_iso": "2026-10-29T08:26:24Z",
+        "path": "tools/ea_preflight.py",
+        "sha256": "dd7c1718af8623d732eb27e2558109d41a84121e27277c1659d7e61cece4e2bb",
+        "write_targets": [
+          "out/wave_params",
+          "out/wave_params/R64_ea_preflight.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R64_ea_preflight.json",
+      "sha256": "e63b3622ed44237655353b00830e5a19cba31832046a8d08f5c3d22163857a57"
+    },
+    {
+      "bytes": 69716,
+      "classification": "REPRODUCIBLE",
+      "defects": [],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1797765666.163868,
+      "mtime_iso": "2026-12-20T11:21:06Z",
+      "named_tools_in_record": [
+        "entry_controls.py"
+      ],
+      "path": "out/wave_params/R65_walk_forward_policies.json",
+      "producer": "walk_forward_policies.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": true,
+        "mtime": 1797765549.469879,
+        "mtime_iso": "2026-12-20T11:19:09Z",
+        "path": "tools/walk_forward_policies.py",
+        "sha256": "7c800057336ebea8737969bfa155124595da35b4d7f53a16218cee5e8fae901c",
+        "write_targets": [
+          "../../../..",
+          "out/wave_params",
+          "out/wave_params/R65_walk_forward_policies.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R65_walk_forward_policies.json",
+      "sha256": "f42d025cc4d63f7dbacf0b759283b68ad6374f625ca3b89b8e579ee1280ad6f0"
+    },
+    {
+      "bytes": 353982,
+      "classification": "REPRODUCIBLE",
+      "defects": [],
+      "external_requirements": [],
+      "failed_gates": [],
+      "mtime": 1797767939.4346488,
+      "mtime_iso": "2026-12-20T11:58:59Z",
+      "named_tools_in_record": [],
+      "path": "out/wave_params/R66_walk_forward_ensemble.json",
+      "producer": "walk_forward_ensemble.py",
+      "producer_facts": {
+        "has_main_guard": true,
+        "has_output_override": true,
+        "mtime": 1797767563.5357444,
+        "mtime_iso": "2026-12-20T11:52:43Z",
+        "path": "tools/walk_forward_ensemble.py",
+        "sha256": "8a62ff95f6858591084ac451795cb72305f81e4c0805f59b1134454e3865ec83",
+        "write_targets": [
+          "../../../..",
+          "out/wave_params",
+          "out/wave_params/R66_walk_forward_ensemble.json"
+        ]
+      },
+      "producer_match": "write_target",
+      "record": "R66_walk_forward_ensemble.json",
+      "sha256": "a0f56432f1942f1da6ba7d262a0524c36d631a7a5b556b37a6cd1c81677ddab4"
+    }
+  ],
+  "summary": {
+    "counts": {
+      "DEPENDENT_ON_PRUNED_CACHE": 8,
+      "ORPHANED": 4,
+      "PATH_COLLISION": 0,
+      "REPRODUCIBLE": 46,
+      "STALE": 7
+    },
+    "n_certified_self_contained": 35,
+    "n_reproducible": 46,
+    "n_with_external_requirements": 11,
+    "path_collisions": 0,
+    "records_with_defects": 63
+  },
+  "tools": [
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-12T22:13:58Z",
+      "name": "backtest_fleet_real.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/backtest_fleet_real.py",
+      "sha256": "b78312c49265992d474109532abcd2410b91828127e25d9dd397836be2160a5f",
+      "write_targets": [
+        {
+          "const": "CACHE",
+          "line": 58,
+          "path": "../../../../tmp/sp500.csv"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [
+        "~/.hermes/cache/scratch/sweep_session/cells.jsonl",
+        "~/.hermes/cache/scratch/sweep_session/portfast.py",
+        "~/.hermes/cache/scratch/sweep_session/sweep.py"
+      ],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T23:00:31Z",
+      "name": "battery.py",
+      "outside_repo_imports": [
+        "signalterm -> /Users/ahmedhassan/knowledge/signal-terminal/src/signalterm"
+      ],
+      "parse_error": "",
+      "path": "tools/battery.py",
+      "sha256": "eb4533d43be0cd0ff13c6c0fcbc91d82c98d3dca2cceb8d09ee325a4c6098453",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 336,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 337,
+          "path": "out/wave_params/R12_battery.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-22T08:31:56Z",
+      "name": "book_drawdown.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/book_drawdown.py",
+      "sha256": "6cb045e3db62dab4c9d42a9f8e7e2ad21e279968bf2875fc06400d817e3c4415",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 160,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 161,
+          "path": "out/wave_params/R22_book_drawdown.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T04:09:26Z",
+      "name": "boundary_audit.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/boundary_audit.py",
+      "sha256": "bb2fee9fe3b605584815dfc3ce5eb1c78ec7fbdfac8abdaf2a7f94ed53d26f51",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 185,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 186,
+          "path": "out/wave_params/R4_boundary_marks.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T11:24:48Z",
+      "name": "breadth_deflation.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/breadth_deflation.py",
+      "sha256": "e896da841fb7ef8f4138264fc81277536e6c8260b14f72b063eae3d937f6e031",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 757,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 758,
+          "path": "out/wave_params/R51_breadth_deflation.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-13T02:35:04Z",
+      "name": "build_panel_demo.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/build_panel_demo.py",
+      "sha256": "9a6815ccb1134e1f205b160b8cca8ae9dd7faa46969fdbf21c453cd1831c0364",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 266,
+          "path": "docs/media/_frames_real"
+        },
+        {
+          "const": "<inline>",
+          "line": 262,
+          "path": "docs/media/panel_demo.html"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [
+        "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+      ],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T17:24:21Z",
+      "name": "candidate_gate.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/candidate_gate.py",
+      "sha256": "ee4130a124d7efcda25611e2c4ec7b8d97f624bb82b9d340b0d14baf6f6adaae",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 237,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 238,
+          "path": "out/wave_params/R6_candidate_gate.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-13T21:53:35Z",
+      "name": "check_mql5.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/check_mql5.py",
+      "sha256": "009ccf37e27638d15b26b1ddc78ccda731dc1c28f1b16cac0e140ee402b8164d",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [
+        "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+      ],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T21:07:14Z",
+      "name": "compounding.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/compounding.py",
+      "sha256": "7ed308ecd8ac72324e34dfb6795c122a77dda6c791c6415a2def27de16357bd1",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 118,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 119,
+          "path": "out/wave_params/R11_compounding.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-27T06:01:31Z",
+      "name": "compression_ambiguity.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/compression_ambiguity.py",
+      "sha256": "8bb378ac742a1791c0155b97716b78f11530e86e966c5cbcda737825f3ac7b97",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 553,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 843,
+          "path": "out/wave_params"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T19:52:50Z",
+      "name": "compression_break.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/compression_break.py",
+      "sha256": "a084f9641e98c6fa702faf15865d8d25ca5fe72a7e5bad28624769d6ce109110",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 716,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 717,
+          "path": "out/wave_params/R54_compression_break.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T20:10:31Z",
+      "name": "compression_deflation.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/compression_deflation.py",
+      "sha256": "d7796f077bc65a9620972c7360438c129a6779ef97bda16a114b1fd722fb0bf8",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 862,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 863,
+          "path": "out/wave_params/R57_compression_deflation.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-27T08:10:39Z",
+      "name": "compression_diff_deflation.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/compression_diff_deflation.py",
+      "sha256": "76b5d290833a80916a8fda4f7ec53571ce7a81ac8a0d95118591a13fc7413de0",
+      "write_targets": [
+        {
+          "const": "OUT",
+          "line": 722,
+          "path": "out/wave_params/R61_compression_diff_deflation.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-27T08:27:01Z",
+      "name": "compression_economics.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/compression_economics.py",
+      "sha256": "c253a7e6277df3c838b349815e4d09e74d803f1c1c984f8e50bceabc0ba1cdb0",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 1046,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 1047,
+          "path": "out/wave_params/R63_compression_economics.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-27T08:07:34Z",
+      "name": "compression_holdout.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/compression_holdout.py",
+      "sha256": "43d6725572fd701da04eed39d6a204e140de4272a105ac40a4b5d6804701feb9",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 429,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 643,
+          "path": "out/wave_params"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T20:14:57Z",
+      "name": "compression_replicate.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/compression_replicate.py",
+      "sha256": "5fedf668eb8e3d1dfbccd0025b596458ed5262d19b5e9baad75bbf8a40691a24",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 796,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 797,
+          "path": "out/wave_params/R55_compression_replicate.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T20:28:31Z",
+      "name": "compression_robustness.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/compression_robustness.py",
+      "sha256": "aa6807e6345c24fee78f72f6cc87d4f7b789981fe85a14225f1825a36b2c9de1",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 895,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 896,
+          "path": "out/wave_params/R56_compression_robustness.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T06:08:08Z",
+      "name": "concurrency.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/concurrency.py",
+      "sha256": "79614622159ccbb78fb03225b72ee393419cdbc8bf1c268aa27f712ab53e05bc",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 185,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 186,
+          "path": "out/wave_params/R33_concurrency.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T06:37:24Z",
+      "name": "confirmation.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/confirmation.py",
+      "sha256": "9d10a99d4109897581ce9a0c7574a65bb05dd8f3f7d3a110e48f640c37dee345",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 463,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 464,
+          "path": "out/wave_params/R34_confirmation.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-18T13:35:05Z",
+      "name": "corpus_integrity.py",
+      "outside_repo_imports": [
+        "dccsignals -> /Users/ahmedhassan/knowledge/dcc-phase-signals/src/dccsignals"
+      ],
+      "parse_error": "",
+      "path": "tools/corpus_integrity.py",
+      "sha256": "1f0e86a66ce65c5a81d4492902b613c90650379ab23b5653efabc47fe51577b0",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 1397,
+          "path": "out/wave_integrity"
+        },
+        {
+          "const": "RECORD_PATH",
+          "line": 1404,
+          "path": "out/wave_integrity/W1.json"
+        },
+        {
+          "const": "<inline>",
+          "line": 1400,
+          "path": "out/wave_integrity/W1.json.tmp"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-24T05:26:55Z",
+      "name": "cost_filter.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/cost_filter.py",
+      "sha256": "0db905f1bf81564f5c3bf4f9e7b3f0fb6e5cc1ebf3193ccba0df003e201e8774",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 131,
+          "path": "../../.hermes/cache/scratch"
+        },
+        {
+          "const": "CACHE",
+          "line": 135,
+          "path": "../../.hermes/cache/scratch/r42_build.pkl"
+        },
+        {
+          "const": "<inline>",
+          "line": 133,
+          "path": "../../.hermes/cache/scratch/r42_build.pkl.tmp"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 571,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 606,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 1208,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 572,
+          "path": "out/wave_params/R42_cost_filter.json"
+        },
+        {
+          "const": "OUT",
+          "line": 607,
+          "path": "out/wave_params/R42_cost_filter.json"
+        },
+        {
+          "const": "OUT",
+          "line": 1209,
+          "path": "out/wave_params/R42_cost_filter.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T05:37:43Z",
+      "name": "cost_size_scaling.py",
+      "outside_repo_imports": [
+        "dccsignals -> /Users/ahmedhassan/knowledge/dcc-phase-signals/src/dccsignals"
+      ],
+      "parse_error": "",
+      "path": "tools/cost_size_scaling.py",
+      "sha256": "952980973c00a0cad4bd2e0603ac3a7fde2635a9c972d308d40efefd5ad06cf4",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 162,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 163,
+          "path": "out/wave_params/R7_cost_size_scaling.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-20T03:12:58Z",
+      "name": "dcc_deflation.py",
+      "outside_repo_imports": [
+        "dccsignals -> /Users/ahmedhassan/knowledge/dcc-phase-signals/src/dccsignals",
+        "signalterm -> /Users/ahmedhassan/knowledge/signal-terminal/src/signalterm",
+        "tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools"
+      ],
+      "parse_error": "",
+      "path": "tools/dcc_deflation.py",
+      "sha256": "dcfe7ba81581b0c85b7827d633e4242a74b78369f6e58f34e5144b3349f7dd7d",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-14T21:48:39Z",
+      "name": "demo_render.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/demo_render.py",
+      "sha256": "49537ff6819a22a4bb4e282d310aaf3dc9f772e46541fdaf4624d22a0569addb",
+      "write_targets": [
+        {
+          "const": "DEMO_DIR",
+          "line": 471,
+          "path": "docs/demo"
+        },
+        {
+          "const": "<inline>",
+          "line": 535,
+          "path": "out/wave_market"
+        },
+        {
+          "const": "RECORD_JSON",
+          "line": 536,
+          "path": "out/wave_market/M5.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-12T23:48:52Z",
+      "name": "dom_probe.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/dom_probe.py",
+      "sha256": "121bf4ef8c166f0857390a57e910cadbc8769f77da3eaad6a24ddc852af000e4",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 204,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 215,
+          "path": "../../../.."
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T09:03:55Z",
+      "name": "ea_parity.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/ea_parity.py",
+      "sha256": "7a124e029078e4b8a36401b7a8bcb3673bba322be48c71eae885abebc3c8a950",
+      "write_targets": [
+        {
+          "const": "BARS_CACHE",
+          "line": 258,
+          "path": "../../.hermes/cache/scratch/r47"
+        },
+        {
+          "const": "BARS_CACHE",
+          "line": 259,
+          "path": "../../.hermes/cache/scratch/r47"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 964,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 965,
+          "path": "out/wave_params/R47_ea_parity.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-29T08:26:24Z",
+      "name": "ea_preflight.py",
+      "outside_repo_imports": [
+        "tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools"
+      ],
+      "parse_error": "",
+      "path": "tools/ea_preflight.py",
+      "sha256": "dd7c1718af8623d732eb27e2558109d41a84121e27277c1659d7e61cece4e2bb",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 591,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 592,
+          "path": "out/wave_params/R64_ea_preflight.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T06:36:45Z",
+      "name": "edge_ci.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/edge_ci.py",
+      "sha256": "93c7145a1e4bf2554c3d4a92704da10ac13be5fb6a31c0e0411d23280d673755",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 657,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 658,
+          "path": "out/wave_params/R36_edge_ci.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T02:49:39Z",
+      "name": "effective_trials.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/effective_trials.py",
+      "sha256": "dc87e997ec3d9b028e1d4919706ec23cefac0798cd66b8e39ad35f4077be7611",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 410,
+          "path": "../../.hermes/cache/scratch"
+        },
+        {
+          "const": "CACHE",
+          "line": 411,
+          "path": "../../.hermes/cache/scratch/et_sweep_cache.json"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 925,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 926,
+          "path": "out/wave_params/R29_effective_trials.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-14T21:49:06Z",
+      "name": "enforcement_record.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/enforcement_record.py",
+      "sha256": "c99fe6317937feeea0e3825827f0b6f210069a4671114b791b611b9b3aa97886",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": false,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-14T00:15:43Z",
+      "name": "enhanced_fleet_report.py",
+      "outside_repo_imports": [
+        "signalterm -> /Users/ahmedhassan/knowledge/signal-terminal/src/signalterm"
+      ],
+      "parse_error": "",
+      "path": "tools/enhanced_fleet_report.py",
+      "sha256": "6199a6fc6da506660ceb01a6f82f9b874abc04a64766ed0e0b219b663897b6e5",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [
+        "~/.hermes/cache/scratch/sweep_session/h1_bars.csv",
+        "~/.hermes/cache/scratch/sweep_session/portfast.py"
+      ],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T03:34:38Z",
+      "name": "entry_controls.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/entry_controls.py",
+      "sha256": "3993cc8d2eae93ec4bba851cc26e71d7facf42ce072e5e827d8a25df6a1c295c",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 322,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 323,
+          "path": "out/wave_params/R15_entry_controls.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-24T08:24:14Z",
+      "name": "entry_only.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/entry_only.py",
+      "sha256": "3c9d98228b8caa6c348e5e23e1cbef7f8ff46673c5b137c30c6d6896c61da580",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 581,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 891,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 582,
+          "path": "out/wave_params/R43_entry_only.json"
+        },
+        {
+          "const": "OUT",
+          "line": 892,
+          "path": "out/wave_params/R43_entry_only.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-17T23:59:27Z",
+      "name": "eval_runner.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/eval_runner.py",
+      "sha256": "cbd4dfa58c0eab121f3f8c5b0f57249d5fe62d044965967f73dbf0618ea9145d",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-18T00:39:23Z",
+      "name": "evolution_report.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/evolution_report.py",
+      "sha256": "cb97e863153cb5b74dc32f736a28c89a5477472f1f4dde5fa257e46c4d4d077b",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 102,
+          "path": "../../../.."
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 773,
+          "path": "out/wave_evolve"
+        },
+        {
+          "const": "RECORD_JSON",
+          "line": 774,
+          "path": "out/wave_evolve/M3.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-18T01:30:08Z",
+      "name": "evolution_surface.py",
+      "outside_repo_imports": [
+        "tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools"
+      ],
+      "parse_error": "",
+      "path": "tools/evolution_surface.py",
+      "sha256": "7f891a30ccc788ef75bbe8364cb297c62762546eab5c9d840af29c1d402e1748",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 141,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 148,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 151,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 154,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 177,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 251,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 297,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 314,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 332,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 433,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 441,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 453,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 559,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 573,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 654,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 656,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 658,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 660,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 663,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 667,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 680,
+          "path": "../../../.."
+        },
+        {
+          "const": "<inline>",
+          "line": 898,
+          "path": "../../../.."
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-24T08:19:37Z",
+      "name": "exit_attribution.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/exit_attribution.py",
+      "sha256": "d38d3df994b6b9ebbbf658f0fe8ce5332a2f5b224968eade4f1cf6a29ff05b2b",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 667,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 668,
+          "path": "out/wave_params/R44_exit_attribution.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T04:53:01Z",
+      "name": "exit_redesign.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/exit_redesign.py",
+      "sha256": "4cb202fa90876ca7e1ebaff48496c5175d2e969827311d41a6da8e0168944ca4",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 214,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 215,
+          "path": "out/wave_params/R31_exit_redesign.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [
+        "~/.hermes/cache/scratch/sweep_session/h1_bars.csv",
+        "~/.hermes/cache/scratch/sweep_session/portfast.py"
+      ],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T23:23:50Z",
+      "name": "exposure_clip.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/exposure_clip.py",
+      "sha256": "66db66667ba6bff92b2714b967d36f7aa4767119ac072f37ecf4ec382f6a8d69",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 173,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 174,
+          "path": "out/wave_params/R14_exposure_clip.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [
+        "~/.hermes/cache/scratch/run_pass30y.sh"
+      ],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-15T18:58:43Z",
+      "name": "extend_fx_horizon.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/extend_fx_horizon.py",
+      "sha256": "0ee81c7d9b0e835a3853fe33a821fdcde344b70807c3a92ebac68218c691a98e",
+      "write_targets": [
+        {
+          "const": "WAVE",
+          "line": 279,
+          "path": "out/wave_30y"
+        },
+        {
+          "const": "<inline>",
+          "line": 260,
+          "path": "out/wave_30y/Y1.json"
+        },
+        {
+          "const": "PROGRESS",
+          "line": 308,
+          "path": "out/wave_30y/Y1_progress.jsonl"
+        },
+        {
+          "const": "OUTDIR",
+          "line": 278,
+          "path": "out/wave_30y/reports"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-22T02:07:45Z",
+      "name": "family_transfer.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/family_transfer.py",
+      "sha256": "d36aa918a6f0a3b3709a0291e2f7b04bdd7ef4b6c56c193822fce569af4be36a",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 166,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 167,
+          "path": "out/wave_params/R17_family_transfer.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T03:12:45Z",
+      "name": "fill_stress.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/fill_stress.py",
+      "sha256": "75a1ea2aec42ee1163f3e2ee439c48c45eff7c7c7caab5de911830e158ba6569",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 660,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 661,
+          "path": "out/wave_params/R27_fill_stress.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [
+        "~/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Files/apex_forward_fills.csv"
+      ],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T01:55:50Z",
+      "name": "forward_collect.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/forward_collect.py",
+      "sha256": "66dadd5f2c93503e64c02a42d2cb8c760eff12a660716e9d0ea61b0c984a0fd8",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 118,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 119,
+          "path": "out/wave_params/R26_forward_gate.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [
+        "~/.hermes/cache/scratch/sweep_session/portfast.py"
+      ],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T23:23:20Z",
+      "name": "frozen_vector_replication.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/frozen_vector_replication.py",
+      "sha256": "57b4d154eef246183591fc7cc9d46ee3aaae5fba44eae1fd054e2cba460f9ae9",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 202,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 203,
+          "path": "out/wave_params/R13_replication.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-22T02:23:10Z",
+      "name": "hold_boundary.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/hold_boundary.py",
+      "sha256": "c3df22d0546454026b403ff726d1ffc75f87855ab296f419e4e08455358a2abf",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 120,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 121,
+          "path": "out/wave_params/R19_hold_boundary.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-24T05:53:50Z",
+      "name": "hold_decay.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/hold_decay.py",
+      "sha256": "f7bf592f11686946234923ecf97847681b4e23d420eaa70341fd0a4709f9c021",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 483,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 491,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 622,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 484,
+          "path": "out/wave_params/R41_hold_decay.json"
+        },
+        {
+          "const": "OUT",
+          "line": 492,
+          "path": "out/wave_params/R41_hold_decay.json"
+        },
+        {
+          "const": "OUT",
+          "line": 623,
+          "path": "out/wave_params/R41_hold_decay.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T11:52:10Z",
+      "name": "horizon_portfolio.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/horizon_portfolio.py",
+      "sha256": "63e77c39c576e36dc0286c47012f02bb36271feb53fe2316acbd2e43e9e626f1",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 300,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 385,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 591,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 301,
+          "path": "out/wave_params/R50_horizon_portfolio.json"
+        },
+        {
+          "const": "OUT",
+          "line": 386,
+          "path": "out/wave_params/R50_horizon_portfolio.json"
+        },
+        {
+          "const": "OUT",
+          "line": 592,
+          "path": "out/wave_params/R50_horizon_portfolio.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T02:49:47Z",
+      "name": "instrument_expansion.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/instrument_expansion.py",
+      "sha256": "99c71a93aa18406da2e46251c86681df5e34881dd228cb8ac5caf0d947e69eda",
+      "write_targets": [
+        {
+          "const": "CACHE_DIR",
+          "line": 424,
+          "path": "../../.hermes/cache/scratch/ie_bars"
+        },
+        {
+          "const": "CACHE_DIR",
+          "line": 425,
+          "path": "../../.hermes/cache/scratch/ie_bars"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 891,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 892,
+          "path": "out/wave_params/R28_instrument_expansion.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-20T06:50:01Z",
+      "name": "ir_by_instrument.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/ir_by_instrument.py",
+      "sha256": "a8c3523f2ddb9ae721a57001e303ac898bafc961d7160523dd6cfb063c0bdf42",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-12T23:49:20Z",
+      "name": "l4_harness_cli.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/l4_harness_cli.py",
+      "sha256": "75ea7aa0553f2d54b01b436aee43def6ec70f8a654dacb4bcba8c269b9e2fb95",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-18T00:11:51Z",
+      "name": "loop_schedule.py",
+      "outside_repo_imports": [
+        "tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools"
+      ],
+      "parse_error": "",
+      "path": "tools/loop_schedule.py",
+      "sha256": "3eebba2fceaf4845c8c9975da492f59d8cbc253cc62e005292cd05f6158137d4",
+      "write_targets": [
+        {
+          "const": "_HERE",
+          "line": 776,
+          "path": "tools"
+        },
+        {
+          "const": "_HERE",
+          "line": 1360,
+          "path": "tools"
+        },
+        {
+          "const": "_HERE",
+          "line": 1386,
+          "path": "tools"
+        },
+        {
+          "const": "<inline>",
+          "line": 781,
+          "path": "tools/enforcement_record.py"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-13T01:35:05Z",
+      "name": "make_demos.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/make_demos.py",
+      "sha256": "cf35a412d85c134ec0946acfad79425169cfea2a794b1ba867d80e2faa9abf7a",
+      "write_targets": [
+        {
+          "const": "OUT",
+          "line": 85,
+          "path": "docs/media"
+        },
+        {
+          "const": "OUT",
+          "line": 100,
+          "path": "docs/media"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-14T22:18:39Z",
+      "name": "market_positioning.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/market_positioning.py",
+      "sha256": "0adb977d4f15f61172a549c3afef61e88093ee3a2dcdc356495f713cb2e95658",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-14T00:41:20Z",
+      "name": "mql5_concentration_fix.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/mql5_concentration_fix.py",
+      "sha256": "20d1cf9718ce5c4662e1098dd76a37d6646a78568762eeeee69f8280ea7ca76a",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-22T03:46:02Z",
+      "name": "multi_instrument_book.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/multi_instrument_book.py",
+      "sha256": "ada5ba7b8e3e31ce0ada9590381edc7764a37f7fc50b1cc611b54954a70b3971",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 229,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_FILTERED",
+          "line": 230,
+          "path": "out/wave_params/R20_cost_filtered_book.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T08:45:52Z",
+      "name": "native_cost.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/native_cost.py",
+      "sha256": "cceb276d8583036c6ab1d77da7335714330581c2353c405a6c1e444337c61217",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 869,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 870,
+          "path": "out/wave_params/R48_native_cost.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-22T06:32:25Z",
+      "name": "net_book.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/net_book.py",
+      "sha256": "bbcd44ab36804486be0b159b776fc3e0ad14fe6bb2ef110eb7f28f82ddaa0555",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 131,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 132,
+          "path": "out/wave_params/R21_net_book.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-24T05:18:23Z",
+      "name": "no_carry.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/no_carry.py",
+      "sha256": "65c217d510cd65c9b4dbffe430c3c9e7644e610ff0eea02f5f8c5814ce44a4f3",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 879,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 880,
+          "path": "out/wave_params/R40_no_carry.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T19:34:04Z",
+      "name": "overnight_drift.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/overnight_drift.py",
+      "sha256": "c993aabdcd82b543e28ee0c89953fa7273f6be806d68f7e7573720ed0764e4d5",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 722,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 723,
+          "path": "out/wave_params/R53_overnight_drift.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-12T23:32:35Z",
+      "name": "package_includes.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/package_includes.py",
+      "sha256": "11ebafb7f3edb00135f4457c1baac425fdb67ef00380a96dc45b8cfb3f395faf",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T03:27:55Z",
+      "name": "param_ceiling.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/param_ceiling.py",
+      "sha256": "2f05e382e70f96af5ce6b51aa1232eeaa3982b9e6afb21653b9e9be9c8e75d76",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 212,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 213,
+          "path": "out/wave_params/R2_ceiling.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T04:36:30Z",
+      "name": "passive_entry.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/passive_entry.py",
+      "sha256": "80f40cfd5a7a42d25ff5f6763602e25239c469f4def1e8835422ffe8dd4f8129",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 196,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 197,
+          "path": "out/wave_params/R30_passive_entry.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [
+        "~/.hermes/cache/scratch/sweep_session"
+      ],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-22T03:24:04Z",
+      "name": "portable_replication.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/portable_replication.py",
+      "sha256": "ea284a425035c0742ebed9467bd13051d6505e59e2a0fb6bb1a33caf8b5c828e",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 243,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 244,
+          "path": "out/wave_params/R16_portable_replication.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": false,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T03:34:45Z",
+      "name": "portfast.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/portfast.py",
+      "sha256": "3c2d8081549ffae715e1072430da4da3383041d6d335bfa259a0506f2d76cd37",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-20T06:05:46Z",
+      "name": "portfolio_combine.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/portfolio_combine.py",
+      "sha256": "5bf6fca5950ca2356530e932afdceaa471f002c4c89566fc6052659513be5145",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 1666,
+          "path": "out/wave_portfolio"
+        },
+        {
+          "const": "RECORD_PATH",
+          "line": 1667,
+          "path": "out/wave_portfolio/P2.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-20T05:26:40Z",
+      "name": "portfolio_correlation.py",
+      "outside_repo_imports": [
+        "dccsignals -> /Users/ahmedhassan/knowledge/dcc-phase-signals/src/dccsignals"
+      ],
+      "parse_error": "",
+      "path": "tools/portfolio_correlation.py",
+      "sha256": "78cca2334a209509113d40a0c625c857eb0f5a30020e584c86e4eac7359da950",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 1137,
+          "path": "out/wave_portfolio"
+        },
+        {
+          "const": "RECORD_PATH",
+          "line": 1138,
+          "path": "out/wave_portfolio/P1.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T17:44:19Z",
+      "name": "preregister.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/preregister.py",
+      "sha256": "61cb09e2f9dd815a2504d1a6045b1c031e9e566870cc7b2ea88852aaf505f369",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 134,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 135,
+          "path": "out/wave_params/PREREG_session_break.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-14T21:45:14Z",
+      "name": "pricing_model.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/pricing_model.py",
+      "sha256": "ed3bfa30d194f4711eee5bd590244a0797897528f0833d2b708618e63638ecd9",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T06:51:19Z",
+      "name": "range_width.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/range_width.py",
+      "sha256": "8a2274daa3aa00721d8d0cc1f7da72538ef5b6e75be9b36c7d174e850ab97d46",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 663,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 664,
+          "path": "out/wave_params/R35_range_width.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-20T03:58:21Z",
+      "name": "rebased_ranking.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/rebased_ranking.py",
+      "sha256": "6f6b50230da3e771ba3ec3b6df010f4f213a4c12a17a9c723ca1303bae83043b",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-22T11:20:13Z",
+      "name": "regime_split.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/regime_split.py",
+      "sha256": "f1d0bbdaeb4f6f2928a35d26ed130bf0ac7286ff5866beee2094e4680c78b94c",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 133,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 134,
+          "path": "out/wave_params/R24_regime_split.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-17T03:07:39Z",
+      "name": "render_bot_demo.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/render_bot_demo.py",
+      "sha256": "11e383b30f465bc8718e437b6773d4f7ffe5aa789689f37f2272428ae46f04e3",
+      "write_targets": [
+        {
+          "const": "FRAME_ROOT",
+          "line": 624,
+          "path": "demo/bots/frames"
+        },
+        {
+          "const": "<inline>",
+          "line": 759,
+          "path": "out/wave_demo"
+        },
+        {
+          "const": "RECORD",
+          "line": 760,
+          "path": "out/wave_demo/G2.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-17T03:08:56Z",
+      "name": "render_product_demo.py",
+      "outside_repo_imports": [
+        "tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools"
+      ],
+      "parse_error": "",
+      "path": "tools/render_product_demo.py",
+      "sha256": "af0b8f6c683f526a66b34383704d59561e38e82f75ba2fca91edf2c7552265b3",
+      "write_targets": [
+        {
+          "const": "RECORD_PATH",
+          "line": 1056,
+          "path": "out/wave_demo/G1.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-11T23:37:30Z",
+      "name": "report_benchmarks.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/report_benchmarks.py",
+      "sha256": "7adec16d43d5e0424a8e884df7fa79c50061222190e2b26aa2d662cbd987ef22",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": false,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-13T22:16:42Z",
+      "name": "report_grid.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/report_grid.py",
+      "sha256": "3a4110f866efb375d3203859f8eaa308da88084871e37e994a241701b0d04a66",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-14T02:00:17Z",
+      "name": "report_realised.py",
+      "outside_repo_imports": [
+        "tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools"
+      ],
+      "parse_error": "",
+      "path": "tools/report_realised.py",
+      "sha256": "823e415f130637257448f823282f5c31826fa6d1f099d80b67155ad2cf18c731",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [
+        "import ast",
+        "import sysconfig"
+      ],
+      "mtime_iso": "2026-10-29T08:32:38Z",
+      "name": "reproducibility_audit.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/reproducibility_audit.py",
+      "sha256": "59fe8fdc064b1728ff10cb4207b459afbbe295efca8214177ef9dfb7dc69a8e4",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 1150,
+          "path": "../../../.."
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T03:27:20Z",
+      "name": "required_dcc.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/required_dcc.py",
+      "sha256": "43f3173b164941cc03927b7828b723ee1ed9b7218d0d2dd5fd4225bda085db25",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 94,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 95,
+          "path": "out/wave_params/R3_dcc_required.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T04:24:20Z",
+      "name": "required_parameters.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/required_parameters.py",
+      "sha256": "d3ccccae06a5f423fbd7321efdec6c485a5cb62784f0bcf1e84c12132952f39f",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 275,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 276,
+          "path": "out/wave_params/R5_required_guarded.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-22T11:08:03Z",
+      "name": "risk_weighting.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/risk_weighting.py",
+      "sha256": "81e7b591793cd2c765d50996d6cbb2634e8ff7e9c1d5aba4c7e7be354ff58183",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 163,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 164,
+          "path": "out/wave_params/R23_risk_weighting.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-20T22:40:14Z",
+      "name": "run_pairs.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/run_pairs.py",
+      "sha256": "29e0190fbfcbe18704eae20ca6e3dc332c6f289ca83611c29fb0af1507be8b1b",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 915,
+          "path": "out/wave_pairs/T1.json"
+        },
+        {
+          "const": "PROG",
+          "line": 943,
+          "path": "out/wave_pairs/T1_progress.jsonl"
+        },
+        {
+          "const": "PROG",
+          "line": 1003,
+          "path": "out/wave_pairs/T1_progress.jsonl"
+        },
+        {
+          "const": "COSTCACHE",
+          "line": 447,
+          "path": "out/wave_pairs/cost_bh.json"
+        },
+        {
+          "const": "PROBEDIR",
+          "line": 924,
+          "path": "out/wave_pairs/probe"
+        },
+        {
+          "const": "OUTDIR",
+          "line": 963,
+          "path": "out/wave_pairs/reports"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-20T08:19:02Z",
+      "name": "run_us500.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/run_us500.py",
+      "sha256": "9039401f38cb8ef2f090e195423f98a95d9c88654699062023a962ce675d4fcf",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 725,
+          "path": "out/wave_us500/U1.json"
+        },
+        {
+          "const": "PROG",
+          "line": 768,
+          "path": "out/wave_us500/U1_progress.jsonl"
+        },
+        {
+          "const": "OUTDIR",
+          "line": 742,
+          "path": "out/wave_us500/reports"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-20T18:25:21Z",
+      "name": "run_usdchf.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/run_usdchf.py",
+      "sha256": "f4533adf41164e81316fe540e1d4f9cf37ce3668af492b593b4b9deacf1d2934",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 1042,
+          "path": "out/wave_pairs/T2.json"
+        },
+        {
+          "const": "PROG",
+          "line": 634,
+          "path": "out/wave_pairs/T2_progress.jsonl"
+        },
+        {
+          "const": "PROBEDIR",
+          "line": 1062,
+          "path": "out/wave_pairs/probe"
+        },
+        {
+          "const": "OUTDIR",
+          "line": 639,
+          "path": "out/wave_pairs/reports"
+        },
+        {
+          "const": "SNBDIR",
+          "line": 669,
+          "path": "out/wave_pairs/snb"
+        },
+        {
+          "const": "<inline>",
+          "line": 231,
+          "path": "../../../../tmp"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T11:53:08Z",
+      "name": "session_portfolio.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/session_portfolio.py",
+      "sha256": "f1d9e0e385266680c0b3348269e93552320764e0f6bd2d7ccb4ed270b1061ff4",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 349,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 722,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 350,
+          "path": "out/wave_params/R49_session_portfolio.json"
+        },
+        {
+          "const": "OUT",
+          "line": 723,
+          "path": "out/wave_params/R49_session_portfolio.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-24T08:02:09Z",
+      "name": "signal_ic.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/signal_ic.py",
+      "sha256": "25f789ac00db480b1eefa5adc4e72c668ab3c1b4f34c1af8ff4d43aa35d92062",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 379,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 623,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 380,
+          "path": "out/wave_params/R45_signal_ic.json"
+        },
+        {
+          "const": "OUT",
+          "line": 624,
+          "path": "out/wave_params/R45_signal_ic.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T08:40:46Z",
+      "name": "swap_cost.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/swap_cost.py",
+      "sha256": "c6c4e95aaf95eee1b5676d40aa702a3e9d01bffb088ca95ae46e3787da12e5dc",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 842,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 843,
+          "path": "out/wave_params/R46_swap_cost.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T21:03:49Z",
+      "name": "tester_spread.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/tester_spread.py",
+      "sha256": "7220017ac7886591f4df4179d3ad9898389f009e922516bae4b9fc6766558f4a",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 200,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 201,
+          "path": "out/wave_params/R9_tester_spread.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-24T02:46:44Z",
+      "name": "timeframe_h4.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/timeframe_h4.py",
+      "sha256": "fbbce7d289f4e7e5135b403b913d01e10268a9a103fc3f3f8cc04636efb566b5",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 1059,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 1060,
+          "path": "out/wave_params/R39_timeframe_h4.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-24T02:49:35Z",
+      "name": "timeframe_m15.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/timeframe_m15.py",
+      "sha256": "a8bbdb9ed52594b8d3945a37c59f970ec1934cea1214f756606d29536203c23e",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 763,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 765,
+          "path": "out/wave_params/R37_timeframe_m15.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-24T02:35:12Z",
+      "name": "timeframe_m5.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/timeframe_m5.py",
+      "sha256": "61685a59f0dca94c29d6e0ee087e741a86e845fed943ffa530c57324d831d2eb",
+      "write_targets": [
+        {
+          "const": "CACHE",
+          "line": 164,
+          "path": "../../.hermes/cache/scratch/r38_bars"
+        },
+        {
+          "const": "CACHE",
+          "line": 211,
+          "path": "../../.hermes/cache/scratch/r38_bars"
+        },
+        {
+          "const": "CACHE",
+          "line": 233,
+          "path": "../../.hermes/cache/scratch/r38_bars"
+        },
+        {
+          "const": "CACHE",
+          "line": 319,
+          "path": "../../.hermes/cache/scratch/r38_bars"
+        },
+        {
+          "const": "CACHE",
+          "line": 322,
+          "path": "../../.hermes/cache/scratch/r38_bars"
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 976,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 977,
+          "path": "out/wave_params/R38_timeframe_m5.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T21:09:12Z",
+      "name": "triangular_venue_cost.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/triangular_venue_cost.py",
+      "sha256": "ddb354df81e03450b45c15f3268751eb2fbb3176f57089de42d163d94b4b67d7",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 138,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 139,
+          "path": "out/wave_params/R10_triangular_at_venue_cost.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-17T20:43:09Z",
+      "name": "true_cost_retest.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/true_cost_retest.py",
+      "sha256": "23aa269adc086ae6d7336f8933ec2b9bacfa89eea9b9b084ae1f2f91aecdb4cc",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 507,
+          "path": "out/wave_alpha"
+        },
+        {
+          "const": "RECORD_JSON",
+          "line": 508,
+          "path": "out/wave_alpha/A2.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [
+        "~/.hermes/cache/scratch/sweep_session/cells.jsonl"
+      ],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-21T19:59:33Z",
+      "name": "venue_spread.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/venue_spread.py",
+      "sha256": "68d7f1734e578ab06cfc46c3aefe5d5fd57bcb8a66e9995993f70dd9af5af7ac",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 208,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 209,
+          "path": "out/wave_params/R8_venue_spread.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-18T01:19:37Z",
+      "name": "verification_report.py",
+      "outside_repo_imports": [
+        "tools -> /Users/ahmedhassan/knowledge/dcc-phase-signals/tools"
+      ],
+      "parse_error": "",
+      "path": "tools/verification_report.py",
+      "sha256": "0b59993f3e5d5e41a61f856ca5960dec940f70a7f96d14dbb83746c0cad39c25",
+      "write_targets": []
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T04:42:38Z",
+      "name": "vol_target_sizing.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/vol_target_sizing.py",
+      "sha256": "32ee9b915d83f16ae1d2e8daedd9906e0985af05b9bfff37c55f180af85680e2",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 232,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 233,
+          "path": "out/wave_params/R32_vol_target_sizing.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-23T01:11:22Z",
+      "name": "walk_forward.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/walk_forward.py",
+      "sha256": "55ccf8defd20a69f27729063b7291b4cd94af80b6ecb7032525751f205572fce",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 205,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 206,
+          "path": "out/wave_params/R25_walk_forward.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-12-20T11:52:43Z",
+      "name": "walk_forward_ensemble.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/walk_forward_ensemble.py",
+      "sha256": "8a62ff95f6858591084ac451795cb72305f81e4c0805f59b1134454e3865ec83",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 273,
+          "path": "../../../.."
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 379,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 380,
+          "path": "out/wave_params/R66_walk_forward_ensemble.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": true,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-12-20T11:19:09Z",
+      "name": "walk_forward_policies.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/walk_forward_policies.py",
+      "sha256": "7c800057336ebea8737969bfa155124595da35b4d7f53a16218cee5e8fae901c",
+      "write_targets": [
+        {
+          "const": "<inline>",
+          "line": 355,
+          "path": "../../../.."
+        },
+        {
+          "const": "OUT_DIR",
+          "line": 417,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 418,
+          "path": "out/wave_params/R65_walk_forward_policies.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-14T20:15:08Z",
+      "name": "wave_system_verdict.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/wave_system_verdict.py",
+      "sha256": "86e59cfce69145a9ecf0661483c588edcf7453ca78aaec55a6720bdd0170454d",
+      "write_targets": [
+        {
+          "const": "WS",
+          "line": 451,
+          "path": "out/wave_system"
+        },
+        {
+          "const": "RECORD_JSON",
+          "line": 452,
+          "path": "out/wave_system/V1.json"
+        }
+      ]
+    },
+    {
+      "absent_inputs": [],
+      "has_main_guard": true,
+      "has_output_override": false,
+      "in_repo": true,
+      "missing_inputs": [],
+      "missing_modules": [],
+      "mtime_iso": "2026-10-25T19:00:34Z",
+      "name": "weekend_gap.py",
+      "outside_repo_imports": [],
+      "parse_error": "",
+      "path": "tools/weekend_gap.py",
+      "sha256": "7cf61cfb63d8d95be989347144d25a65f06de853f36f4c8b5777a9ff5d603b56",
+      "write_targets": [
+        {
+          "const": "OUT_DIR",
+          "line": 573,
+          "path": "out/wave_params"
+        },
+        {
+          "const": "OUT",
+          "line": 574,
+          "path": "out/wave_params/R52_weekend_gap.json"
+        }
+      ]
+    }
+  ]
+}

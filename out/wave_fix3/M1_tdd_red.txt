@@ -1,0 +1,147 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /Users/ahmedhassan/knowledge/mql5-bots
+configfile: pytest.ini
+plugins: anyio-4.12.1, benchmark-5.2.3, asyncio-1.2.0, cov-7.1.0, hypothesis-6.141.1, timeout-2.4.0, Faker-37.12.0
+asyncio: mode=strict, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 12 items
+
+tests/test_fix3_gate.py FFFFFF.FFFFF                                     [100%]
+
+=================================== FAILURES ===================================
+________ test_a_rule_that_loses_to_the_alternative_cannot_pass_the_gate ________
+
+    def test_a_rule_that_loses_to_the_alternative_cannot_pass_the_gate():
+        """C3's measured case: the literal 3-condition gate PASSES, and the rule still loses to
+        buy-and-hold by 1150 pp. With the decisive condition opted in, that record must not be
+        reported as a pass."""
+        r = ReSpec(bot_id="C3", dev=DEV, test=TEST)
+        r.pre_register(rule="long/flat, 200d trend filter, no short leg", params={"lookback": 200})
+>       r.record_alternative_test(total_return=C3_BUY_AND_HOLD)          # buy-and-hold, same axis
+E       AttributeError: 'ReSpec' object has no attribute 'record_alternative_test'
+
+tests/test_fix3_gate.py:64: AttributeError
+______________ test_a_tie_with_the_alternative_is_not_beating_it _______________
+
+    def test_a_tie_with_the_alternative_is_not_beating_it():
+        """Decisive means decisive: matching buy-and-hold is not beating it."""
+        r = ReSpec(bot_id="X", dev=DEV, test=TEST)
+        r.pre_register(rule="r", params={})
+>       r.record_alternative_test(total_return=0.25)
+E       AttributeError: 'ReSpec' object has no attribute 'record_alternative_test'
+
+tests/test_fix3_gate.py:81: AttributeError
+______ test_a_gate_pass_with_no_measured_alternative_cannot_claim_a_pass _______
+
+    def test_a_gate_pass_with_no_measured_alternative_cannot_claim_a_pass():
+        """The alternative is what makes a pass meaningful. If it was never measured, the record cannot
+        be certified — a decisive refusal, not a silent pass."""
+        r = ReSpec(bot_id="X", dev=DEV, test=TEST)
+        r.pre_register(rule="r", params={})
+        r.record_baseline_test(total_return=0.10, sharpe=0.2, gate_passed=False)
+        r.record_test(total_return=0.25, sharpe=0.8, gate_passed=True)
+>       got = r.verdict(require_beating_alternative=True)
+E       TypeError: verdict() got an unexpected keyword argument 'require_beating_alternative'
+
+tests/test_fix3_gate.py:93: TypeError
+_______ test_a_rule_that_beats_the_alternative_and_the_baseline_is_fixed _______
+
+    def test_a_rule_that_beats_the_alternative_and_the_baseline_is_fixed():
+        """The condition is decisive in BOTH directions: beating it still admits the old `fixed`."""
+        r = ReSpec(bot_id="Y", dev=DEV, test=TEST)
+        r.pre_register(rule="r", params={})
+>       r.record_alternative_test(total_return=0.20)
+E       AttributeError: 'ReSpec' object has no attribute 'record_alternative_test'
+
+tests/test_fix3_gate.py:102: AttributeError
+___ test_a_rule_that_beats_the_alternative_but_has_no_baseline_is_unverified ___
+
+    def test_a_rule_that_beats_the_alternative_but_has_no_baseline_is_unverified():
+        """Beating the alternative does NOT supply the baseline `fixed` requires."""
+        r = ReSpec(bot_id="Y", dev=DEV, test=TEST)
+        r.pre_register(rule="r", params={})
+>       r.record_alternative_test(total_return=0.20)
+E       AttributeError: 'ReSpec' object has no attribute 'record_alternative_test'
+
+tests/test_fix3_gate.py:112: AttributeError
+______ test_the_flag_does_not_touch_a_record_that_never_cleared_the_gate _______
+
+    def test_the_flag_does_not_touch_a_record_that_never_cleared_the_gate():
+        """A record the gate already refused is not re-labelled by the new condition: the existing
+        tokens are the honest ones there."""
+        losing = ReSpec(bot_id="Z", dev=DEV, test=TEST)
+        losing.pre_register(rule="r", params={})
+>       losing.record_alternative_test(total_return=0.30)
+E       AttributeError: 'ReSpec' object has no attribute 'record_alternative_test'
+
+tests/test_fix3_gate.py:122: AttributeError
+___________ test_the_c3_record_keeps_its_old_default_token_verbatim ____________
+
+    def test_the_c3_record_keeps_its_old_default_token_verbatim():
+        """The record the defect is about: the DEFAULT verdict is unchanged (the trap still reads as a
+        pass on the literal gate), and only the opt-in path refuses it. This is the pin that keeps the
+        five sibling units green."""
+        r = ReSpec(bot_id="C3", dev=DEV, test=TEST)
+        r.pre_register(rule="long/flat, 200d trend filter, no short leg", params={"lookback": 200})
+>       r.record_alternative_test(total_return=C3_BUY_AND_HOLD)
+E       AttributeError: 'ReSpec' object has no attribute 'record_alternative_test'
+
+tests/test_fix3_gate.py:193: AttributeError
+______________ test_the_gap_to_the_alternative_is_reported_in_pp _______________
+
+    def test_the_gap_to_the_alternative_is_reported_in_pp():
+        r = ReSpec(bot_id="C3", dev=DEV, test=TEST)
+        r.pre_register(rule="r", params={})
+>       r.record_alternative_test(total_return=C3_BUY_AND_HOLD)
+E       AttributeError: 'ReSpec' object has no attribute 'record_alternative_test'
+
+tests/test_fix3_gate.py:207: AttributeError
+__________ test_the_gap_is_none_when_the_alternative_was_not_measured __________
+
+    def test_the_gap_is_none_when_the_alternative_was_not_measured():
+        """`None` = NOT MEASURED, never 0.0 — the programme's iron rule."""
+        r = ReSpec(bot_id="X", dev=DEV, test=TEST)
+        r.pre_register(rule="r", params={})
+        r.record_test(total_return=0.25, gate_passed=True)
+>       assert r.alternative_gap_pp() is None
+E       AttributeError: 'ReSpec' object has no attribute 'alternative_gap_pp'
+
+tests/test_fix3_gate.py:220: AttributeError
+______________ test_strict_verdict_is_the_opt_in_flag_spelled_out ______________
+
+    def test_strict_verdict_is_the_opt_in_flag_spelled_out():
+        r = ReSpec(bot_id="X", dev=DEV, test=TEST)
+        r.pre_register(rule="r", params={})
+>       r.record_alternative_test(total_return=0.20)
+E       AttributeError: 'ReSpec' object has no attribute 'record_alternative_test'
+
+tests/test_fix3_gate.py:228: AttributeError
+_____________ test_the_existing_refusal_branches_are_not_weakened ______________
+
+    def test_the_existing_refusal_branches_are_not_weakened():
+        """The anti-fabrication guards must still fire, with the new condition on or off."""
+        # 1. test_result() refuses before pre-registration
+        r = ReSpec(bot_id="X", dev=DEV, test=TEST)
+        with pytest.raises(NotPreRegistered):
+            r.test_result()
+    
+        # 2. the alternative cannot be read before pre-registration either
+        with pytest.raises(NotPreRegistered):
+>           r.record_alternative_test(total_return=0.20)
+E           AttributeError: 'ReSpec' object has no attribute 'record_alternative_test'
+
+tests/test_fix3_gate.py:247: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_fix3_gate.py::test_a_rule_that_loses_to_the_alternative_cannot_pass_the_gate
+FAILED tests/test_fix3_gate.py::test_a_tie_with_the_alternative_is_not_beating_it
+FAILED tests/test_fix3_gate.py::test_a_gate_pass_with_no_measured_alternative_cannot_claim_a_pass
+FAILED tests/test_fix3_gate.py::test_a_rule_that_beats_the_alternative_and_the_baseline_is_fixed
+FAILED tests/test_fix3_gate.py::test_a_rule_that_beats_the_alternative_but_has_no_baseline_is_unverified
+FAILED tests/test_fix3_gate.py::test_the_flag_does_not_touch_a_record_that_never_cleared_the_gate
+FAILED tests/test_fix3_gate.py::test_the_c3_record_keeps_its_old_default_token_verbatim
+FAILED tests/test_fix3_gate.py::test_the_gap_to_the_alternative_is_reported_in_pp
+FAILED tests/test_fix3_gate.py::test_the_gap_is_none_when_the_alternative_was_not_measured
+FAILED tests/test_fix3_gate.py::test_strict_verdict_is_the_opt_in_flag_spelled_out
+FAILED tests/test_fix3_gate.py::test_the_existing_refusal_branches_are_not_weakened
+========================= 11 failed, 1 passed in 0.21s =========================

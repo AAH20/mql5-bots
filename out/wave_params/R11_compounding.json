@@ -1,0 +1,61 @@
+{
+  "calmar_invariance": {
+    "max": 0.6274179002358977,
+    "meaning": "leverage scales return and drawdown together; it does not improve the risk-adjusted result, it only enlarges the bet",
+    "min": 0.6148413793278911
+  },
+  "candidate": "Apex_SessionBreak, pre-registered vector (out/wave_params/PREREG_session_break.json)",
+  "caveats": [
+    "max drawdown is measured on YEAR-END equity only: the true intra-year drawdown is larger and is NOT in this record",
+    "the yearly series is the sweep's flat-stake P&L rescaled by leverage, not a re-run with compounding inside the year",
+    "no cost is re-applied here: the venue cost (0.089-0.71 bps) is already inside the measured gross edge"
+  ],
+  "flat_stake_total_return_pct": 64.93689999999998,
+  "method": "yearly net P&L compounded on a $10,000 start; leverage L scales each year's return by L, which is what sizing every trade at L x the risk does",
+  "n_years": 28,
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "rows": [
+    {
+      "cagr_pct": 2.2868264963180174,
+      "calmar": 0.6274179002358977,
+      "leverage": 1.0,
+      "max_drawdown_pct": 3.644821888980554,
+      "terminal_equity": 18834.397360525796
+    },
+    {
+      "cagr_pct": 4.512130950361759,
+      "calmar": 0.6249961438509329,
+      "leverage": 2.0,
+      "max_drawdown_pct": 7.219454063444497,
+      "terminal_equity": 34408.653714086904
+    },
+    {
+      "cagr_pct": 6.680078320446525,
+      "calmar": 0.6229007086552301,
+      "leverage": 3.0,
+      "max_drawdown_pct": 10.724146284675184,
+      "terminal_equity": 61141.082566143006
+    },
+    {
+      "cagr_pct": 10.857358956497754,
+      "calmar": 0.6195457163436361,
+      "leverage": 5.0,
+      "max_drawdown_pct": 17.524709912570245,
+      "terminal_equity": 179228.3800204695
+    },
+    {
+      "cagr_pct": 20.48630146492796,
+      "calmar": 0.6148413793278911,
+      "leverage": 10.0,
+      "max_drawdown_pct": 33.319653090561985,
+      "terminal_equity": 1846098.4115778238
+    }
+  ],
+  "unit": "R11",
+  "wave": "WAVE_PARAMS",
+  "yearly_vol_pct": 2.624839525482851,
+  "years": [
+    "1999",
+    "2026"
+  ]
+}

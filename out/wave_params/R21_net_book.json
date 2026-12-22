@@ -1,0 +1,135 @@
+{
+  "caveat": "cells were selected on the whole history; the halves are reported to show whether the result is spread across the window or concentrated in one half",
+  "cost_bps_round_trip": 0.178,
+  "gross": {
+    "book_full": {
+      "cagr_pct": 3.3604807160103167,
+      "label": "full",
+      "max_drawdown_pct": 1.9839330475978967,
+      "sharpe": 1.0257631459408159,
+      "total_return_pct": 152.30541649944612,
+      "vol_pct": 3.325648432732202,
+      "years": 28
+    },
+    "book_h1": {
+      "cagr_pct": 3.963705154677344,
+      "label": "h1_1999_2012",
+      "max_drawdown_pct": 1.9839330475978967,
+      "sharpe": 0.8954944489979937,
+      "total_return_pct": 72.32349113726164,
+      "vol_pct": 4.527968674240072,
+      "years": 14
+    },
+    "book_h2": {
+      "cagr_pct": 2.76075634232138,
+      "label": "h2_2013_2026",
+      "max_drawdown_pct": 0.0,
+      "sharpe": 2.2045196476375115,
+      "total_return_pct": 46.41382601660282,
+      "vol_pct": 1.2555498823757303,
+      "years": 14
+    },
+    "instances": {
+      "EURUSD": {
+        "cagr_pct": 2.3078813868268044,
+        "label": "EURUSD",
+        "max_drawdown_pct": 5.096169248771876,
+        "sharpe": 0.8029884217543167,
+        "total_return_pct": 89.43252857142888,
+        "vol_pct": 2.92398919204326,
+        "years": 28
+      },
+      "GBPUSD": {
+        "cagr_pct": 1.0923619261089756,
+        "label": "GBPUSD",
+        "max_drawdown_pct": 5.994078052163854,
+        "sharpe": 0.44503427331644835,
+        "total_return_pct": 35.55440000000021,
+        "vol_pct": 2.522491189772089,
+        "years": 28
+      },
+      "USDCHF": {
+        "cagr_pct": 6.356867964171342,
+        "label": "USDCHF",
+        "max_drawdown_pct": 4.871679203443746,
+        "sharpe": 0.6924277450051822,
+        "total_return_pct": 461.61035714285657,
+        "vol_pct": 9.767745941165455,
+        "years": 28
+      }
+    },
+    "window": [
+      1999,
+      2026
+    ]
+  },
+  "members": [
+    "EURUSD",
+    "GBPUSD",
+    "USDCHF"
+  ],
+  "net": {
+    "book_full": {
+      "cagr_pct": 3.324954772374844,
+      "label": "full",
+      "max_drawdown_pct": 2.0212633777937583,
+      "sharpe": 1.0117471621783316,
+      "total_return_pct": 149.8884987172244,
+      "vol_pct": 3.336964094429455,
+      "years": 28
+    },
+    "book_h1": {
+      "cagr_pct": 3.933959772700013,
+      "label": "h1_1999_2012",
+      "max_drawdown_pct": 2.0212633777937583,
+      "sharpe": 0.8874500961005651,
+      "total_return_pct": 71.63451715465865,
+      "vol_pct": 4.535879269141988,
+      "years": 14
+    },
+    "book_h2": {
+      "cagr_pct": 2.7195182600706413,
+      "label": "h2_2013_2026",
+      "max_drawdown_pct": 0.0,
+      "sharpe": 2.1259968003030196,
+      "total_return_pct": 45.593382298533555,
+      "vol_pct": 1.2826742787057255,
+      "years": 14
+    },
+    "instances": {
+      "EURUSD": {
+        "cagr_pct": 2.296250951563339,
+        "label": "EURUSD",
+        "max_drawdown_pct": 5.1502380492035815,
+        "sharpe": 0.7998275378731953,
+        "total_return_pct": 88.8304778203372,
+        "vol_pct": 2.9209138752002044,
+        "years": 28
+      },
+      "GBPUSD": {
+        "cagr_pct": 1.075587462759553,
+        "label": "GBPUSD",
+        "max_drawdown_pct": 6.041120996676375,
+        "sharpe": 0.4409293778674769,
+        "total_return_pct": 34.92600981104024,
+        "vol_pct": 2.5071148376586696,
+        "years": 28
+      },
+      "USDCHF": {
+        "cagr_pct": 6.278224157564072,
+        "label": "USDCHF",
+        "max_drawdown_pct": 4.964676303411264,
+        "sharpe": 0.6831099118191847,
+        "total_return_pct": 450.09803333227103,
+        "vol_pct": 9.788767230635251,
+        "years": 28
+      }
+    },
+    "window": [
+      1999,
+      2026
+    ]
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "verdict": "NET of the venue spread the book earns Sharpe 1.01 over 28 years (gross 1.03), with H1 Sharpe 0.89 and H2 Sharpe 2.13"
+}

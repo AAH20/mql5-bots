@@ -1,0 +1,54 @@
+{
+  "common_context": "FROZEN CONTRACT -- import these, NEVER redefine them:\n  mql5bots/core.py   -> Bar, Decision, AccountState, RiskLimits, Position, ConfigError, RiskBreach\n  mql5bots/gate.py   -> hard_gate(account, limits): returns a Decision when a limit is breached, else None\n  mql5bots/registry.py -> @register decorator\nRead src/mql5bots/fade_extreme.py FIRST -- it is the reference implementation and already\ndemonstrates every rule below. Mirror its structure.\n\nMANDATORY RULES (a violation fails several unrelated test modules):\n R1. @register the class; expose `name` (str) and `limits` (RiskLimits).\n R2. on_bar(bar, history, account) -> Decision. Call hard_gate FIRST and return it if not None.\n R3. Sizing MUST go through core.position_size AND be clamped to self.limits.max_lot:\n       lots = min(position_size(equity, self.limits.max_risk_per_trade, stop_distance),\n                  float(self.limits.max_lot))\n     Returning the raw position_size result is a DEFECT: raw size is 14-50 lots against\n     max_lot=1.0 at small ATR, and the harness counts every oversized proposal as a breach.\n R4. Every buy/sell Decision MUST carry a stop (Decision.validate raises RiskBreach otherwise).\n R5. DETERMINISTIC: no clock, no RNG, no I/O, no network. Same bars in -> same decisions out.\n R6. params() returns a NON-EMPTY Dict[str,float] search space; set_params() raises ConfigError\n     on unknown keys and on out-of-range values. Validate bounds in __init__ too.\n R7. Only the last CLOSED bar may be read for a signal -- never the forming bar.\n R8. Python 3.9 compatible: use typing.Optional/Tuple/List, NEVER `X | None` or `tuple[...]`.\n R9. Do NOT touch any file other than the two you own. Do not edit core.py, gate.py,\n     registry.py, harness/, or any other strategy.\n\nTDD IS IRON LAW: write the test file FIRST, RUN it, confirm it fails for the RIGHT reason\n(an AssertionError naming a real defect, not a ModuleNotFoundError), THEN implement.\nReport the exact RED output in your summary.\n\nThe test file MUST assert, at minimum:\n  * registration + name + valid limits\n  * the strategy's OWN signal logic (its direction, both sides)\n  * R3: a decision's lots never exceed limits.max_lot\n  * R4: no naked entry over every fixture bar\n  * R5: determinism (two instances, same inputs, identical decisions)\n  * R6: params roundtrip + ConfigError on an unknown key\n  * run_e2e over harness.market.make_bars(n=200, seed=<yours>, regime=\"chop\") reports\n    res.errors == [] and res.risk_breaches == 0\n\nTest command: cd ~/knowledge/mql5-bots && python3 -m pytest tests/<yourfile> -ra -o addopts=\"\"\n(no -q: the summary line must survive).",
+  "tasks": [
+    {
+      "goal": "Build and TEST the Apex_CarryDifferential strategy module using strict TDD.",
+      "owns": "src/mql5bots/carry_differential.py, tests/test_carry_differential.py",
+      "module": "src/mql5bots/carry_differential.py",
+      "test": "tests/test_carry_differential.py",
+      "design": "CARRY: return comes from the INTEREST-RATE DIFFERENTIAL, not from price shape -- it must\nbe uncorrelated with every price-pattern bot. Model a per-symbol carry rate supplied as an\ninjected Dict[str,float] (default empty = above  no trade, fail closed like news_guard does with a\nmissing calendar). Signal: hold the HIGHER-yielding leg while a realized-volatility gate is\nopen; stand aside when realized vol exceeds its own rolling median. Params: carry_threshold\n(min rate differential to act), vol_lookback, vol_gate_mult. Rationale to encode in the\ndocstring: carry is earned via swap, so this bot is structurally independent of breakout/fade."
+    },
+    {
+      "goal": "Build and TEST the Apex_VolExpansion strategy module using strict TDD.",
+      "owns": "src/mql5bots/vol_expansion.py, tests/test_vol_expansion.py",
+      "module": "src/mql5bots/vol_expansion.py",
+      "test": "tests/test_vol_expansion.py",
+      "design": "VOLATILITY REGIME: trade EXPANSION, not price level. A Donchian breakout waits for a\nprice extreme; this waits for ATR to expand beyond its own trailing 90th percentile. Trigger:\ncurrent ATR(lookback) above vol_gate_mult * median(ATR over vol_window) - above  take the direction of\nthe last closed bar's body (up-close = above  buy, down-close = above  sell), stop at atr_mult*ATR.\nThe percentile must be computed from a ROLLING window of ATR values, not a global constant.\nParams: lookback, vol_window, vol_gate_mult, atr_mult. Rationale: the trigger is a volatility\nstatistic, so this is not correlated with a price-extreme breakout by construction."
+    },
+    {
+      "goal": "Build and TEST the Apex_SessionBreak strategy module using strict TDD.",
+      "owns": "src/mql5bots/session_break.py, tests/test_session_break.py",
+      "module": "src/mql5bots/session_break.py",
+      "test": "tests/test_session_break.py",
+      "design": "TIME-BASED: the edge, if any, is in the SESSION OPEN, not in the price pattern.\nEntries are CLOCK-driven. Model a session as an injected (start_hour, end_hour) pair in server\ntime and derive the bar's hour from bar.time (NEVER from the system clock -- the clock is a\nvalue on the bar). Signal: record the high/low of the first N bars after the session opens;\nenter on a close beyond that opening range in either direction; stop at atr_mult*ATR; optional\ntime stop after hold_bars. Params: open_hour, range_bars, atr_mult, hold_bars.\nRationale: entries are clock-gated, so their trade times barely overlap price-pattern bots."
+    },
+    {
+      "goal": "Build and TEST the Apex_GoldTrend strategy module using strict TDD.",
+      "owns": "src/mql5bots/gold_trend.py, tests/test_gold_trend.py",
+      "module": "src/mql5bots/gold_trend.py",
+      "test": "tests/test_gold_trend.py",
+      "design": "THE CLEAN EXPERIMENT. This is deliberately the DONCHIAN BREAKOUT -- buying strength and\nselling weakness -- but as a parameterised strategy so the SAME code can be pointed at gold\n(a trending asset) versus FX (mean-reverting). It exists to answer: was the measured 2020\nfailure (0 winners from 23 trades) the SIGNAL or the INSTRUMENT? Signal: close above max(high of\nlookback) = above  buy (stop atr_mult*ATR below); close below min(low of lookback) = above  sell (stop above).\nParams: lookback, atr_mult. Do NOT add a trend filter -- the point is the unfiltered breakout,\nand any filter would confound the experiment. Say so in the docstring."
+    },
+    {
+      "goal": "Build and TEST the Apex_EMBasket strategy module using strict TDD.",
+      "owns": "src/mql5bots/em_basket.py, tests/test_em_basket.py",
+      "module": "src/mql5bots/em_basket.py",
+      "test": "tests/test_em_basket.py",
+      "design": "MACRO ALLOCATOR, not a signal. It WEIGHTS other strategies by a macro regime read\nsupplied as an injected mapping (e.g. {\"inverted\": bool, \"vix\": float}) and exposes\nweight_for(name) - above  float in [0,1]. It must be usable as a strategy too: on_bar returns hold\nunless a regime is supplied, in which case it delegates to an injected child ONLY when the\nregime is risk-on. It must NOT act as a losing-year filter -- the measurement refuted that\n(sustained inversions in 2019/2020 preceded losses but 2022/2024 were inverted and PROFITABLE,\nso inversion did not predict the losing years). Encode that refutation in the docstring:\nuse it as an ALLOCATOR for position size, never as a timing switch.\nParams: risk_on_scale, risk_off_scale. Fail closed when no regime is supplied."
+    },
+    {
+      "goal": "Build and TEST the Apex_PairsNeutral strategy module using strict TDD.",
+      "owns": "src/mql5bots/pairs_neutral.py, tests/test_pairs_neutral.py",
+      "module": "src/mql5bots/pairs_neutral.py",
+      "test": "tests/test_pairs_neutral.py",
+      "design": "MARKET-NEUTRAL: cointegration arbitrage on a spread. Model a spread series from two\ninjected price series (or a single spread series) and trade its reversion: z = (spread - mean)\n/ stddev over lookback; z above +entry_z = above  SELL the spread (short rich / long cheap); z below -entry_z\n= above  BUY the spread; exit when |z| below exit_z. Because it is a SPREAD, the two legs are always\nequal and opposite, so net market exposure is zero -- state that in the docstring as the\nstructural reason it is uncorrelated with the directional bots. Emit a single Decision with a\nstop at stop_z standard deviations beyond entry. Params: lookback, entry_z, exit_z, stop_z.\nValidate entry_z above exit_z above 0 in __init__. Fail closed when fewer than `lookback` spreads."
+    },
+    {
+      "goal": "Build and TEST the Apex_PortfolioGovernor strategy module using strict TDD.",
+      "owns": "src/mql5bots/portfolio_governor.py, tests/test_portfolio_governor.py",
+      "module": "src/mql5bots/portfolio_governor.py",
+      "test": "tests/test_portfolio_governor.py",
+      "design": "PORTFOLIO RISK, explicitly NOT a strategy. Document that in the module docstring the\nway risk_governor documents itself. It wraps N children and enforces PORTFOLIO-level limits\nthat no single strategy can see: (a) a per-child drawdown budget, (b) a total-open-risk cap,\n(c) a kill-switch that halts ALL children once portfolio drawdown exceeds a threshold, and\n(d) a correlation-aware exposure cap -- modeled as an injected pairwise correlation mapping,\nwhere two children whose correlation exceeds a threshold may not both be in a position.\nAPI: add(name, child), on_bar(bar, history, account) delegating to children, plus\nallocations() - above  Dict[str,float] exposing each child's permitted scale in [0,1].\nParams: portfolio_max_drawdown, max_total_risk, corr_threshold, per_child_dd_budget.\nThis is the SHIPPABLE component -- it must be the most heavily tested file in the wave."
+    }
+  ]
+}

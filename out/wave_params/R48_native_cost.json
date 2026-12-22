@@ -1,0 +1,685 @@
+{
+  "baseline_gate": {
+    "passed": true,
+    "r17_per_instrument": {
+      "EURUSD": {
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 6
+        },
+        "gross_bps_measured": 27.666073437668327,
+        "gross_bps_recorded": 27.666073437672043,
+        "reproduced": true,
+        "t_stat_measured": 3.706615719789431,
+        "t_stat_recorded": 3.7066157197900895,
+        "trades_measured": 561,
+        "trades_recorded": 561
+      },
+      "GBPUSD": {
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 8
+        },
+        "gross_bps_measured": 14.279216003824192,
+        "gross_bps_recorded": 14.279216003840581,
+        "reproduced": true,
+        "t_stat_measured": 1.8326588473119327,
+        "t_stat_recorded": 1.8326588473142578,
+        "trades_measured": 543,
+        "trades_recorded": 543
+      },
+      "USDCHF": {
+        "cell": {
+          "atr_mult": 2.0,
+          "hold_bars": 480,
+          "open_hour": 8
+        },
+        "gross_bps_measured": 11.476450009892865,
+        "gross_bps_recorded": 11.476450009900928,
+        "reproduced": true,
+        "t_stat_measured": 3.7187349434456745,
+        "t_stat_recorded": 3.7187349434483497,
+        "trades_measured": 1731,
+        "trades_recorded": 1731
+      }
+    },
+    "r27_book": {
+      "breakeven_bar_fraction": {
+        "abs_diff": 1.895341894861402e-05,
+        "measured": 0.17736012373365492,
+        "method": "interpolated between measured grid points",
+        "recorded": 0.1773411703147063
+      },
+      "breakeven_bps_per_leg": {
+        "abs_diff": 4.210853887798294e-12,
+        "measured": 6.687274231222194,
+        "recorded": 6.687274231226405,
+        "reproduced": true
+      },
+      "grid_crosscheck": {
+        "0.0": {
+          "measured_gross_bps": 13.552548462444387,
+          "measured_net_bps": 13.374548462444386,
+          "recorded_gross_bps": 13.552548462452808,
+          "recorded_net_bps": 13.37454846245281
+        },
+        "0.1": {
+          "measured_gross_bps": 5.405070555513577,
+          "measured_net_bps": 5.227070555513577,
+          "recorded_gross_bps": 5.404348419180369,
+          "recorded_net_bps": 5.22634841918037
+        },
+        "0.25": {
+          "measured_gross_bps": -4.730132769994253,
+          "measured_net_bps": -4.9081327699942525,
+          "recorded_gross_bps": -4.7319381108411225,
+          "recorded_net_bps": -4.909938110841122
+        },
+        "0.5": {
+          "measured_gross_bps": -16.76560476861436,
+          "measured_net_bps": -16.94360476861436,
+          "recorded_gross_bps": -16.769215450313983,
+          "recorded_net_bps": -16.94721545031398
+        },
+        "1.0": {
+          "measured_gross_bps": -27.052784855975197,
+          "measured_net_bps": -27.230784855975198,
+          "recorded_gross_bps": -27.058307075047953,
+          "recorded_net_bps": -27.23630707504795
+        }
+      },
+      "grid_max_abs_diff_bps": 0.005522219072755519,
+      "grid_note": "the interpolated grid is a CROSS-CHECK, not one of the gate's required quantities. EURUSD, GBPUSD reproduce R27's re-priced grid to 1e-11. USDCHF does not: its residual is 7.00e-03 bps and it is also the only instrument whose recorded fill-bar MEAN range disagrees with the one measured on this bar file (+0.0022 bps, 0.0050% of the level, median identical), which is what a handful of exit fills resolving to a different bar looks like -- the k=0 P&L is nevertheless identical to 1e-11, so the trade SET is the same at baseline fills, and its per-leg break-even reproduces to 4e-12 bps. Not isolated further: that would mean re-running R27 itself, which this record may not touch. Nothing converted here depends on the residual -- the pooled break-even is half the k=0 net edge, which reproduces to 4e-12 bps.",
+      "grid_reproduced": false,
+      "grid_reproduced_instruments": [
+        "EURUSD",
+        "GBPUSD"
+      ],
+      "grid_status": "REPRODUCED to 1e-11 for EURUSD, GBPUSD; USDCHF residual 7.00e-03 bps",
+      "per_instrument_grid_max_abs_diff_bps": {
+        "EURUSD": 7.979394922585925e-12,
+        "GBPUSD": 1.638866820030671e-11,
+        "USDCHF": 0.007004339818905692
+      },
+      "pooled_gross_bps": {
+        "abs_diff": 8.421707775596587e-12,
+        "measured": 13.552548462444387,
+        "recorded": 13.552548462452808,
+        "reproduced": true
+      },
+      "pooled_net_bps": {
+        "abs_diff": 8.423484132435988e-12,
+        "measured": 13.374548462444386,
+        "recorded": 13.37454846245281,
+        "reproduced": true
+      }
+    },
+    "required": "R17 exactly for all three; R27 pooled gross 13.552548462452808, pooled net 13.37454846245281, break-even 6.687274231226405 bps/leg"
+  },
+  "book": {
+    "breakeven_bps_per_leg": 6.687274231222194,
+    "breakeven_k_fraction_of_bar_range": 0.17736012373365492,
+    "breakeven_leg_share_of_median_fill_range": 0.28158937066985773,
+    "breakeven_x_quoted_spread": 75.13791271036173,
+    "budget_identity_note": "the per-leg budget is EXACTLY half the net round-trip edge (6.687 x 2 = 13.375 bps). It is not an independent estimate: the slippage axis charges each leg linearly, so the zero crossing happens where the two legs together consume the net edge. This record adds units, not information",
+    "currency_note": "engine_native_* are R27's own totals and MIX currencies (USDCHF's CHF P&L is added to USD P&L unconverted); net_usd_total/gross_usd_total convert each instrument at its measured rate, and those are the figures used for every USD column here. Pooled BPS is a ratio, so the mixed notional weight does not change it -- but it does mean USDCHF carries 1.07x more weight in the pooled denominator than its USD notional implies",
+    "engine_native_gross_total_mixed_ccy": 28713.967142839294,
+    "engine_native_net_total_mixed_ccy": 28336.836143043292,
+    "gross_bps_round_trip": 13.552548462444387,
+    "gross_usd_total": 27385.07489966135,
+    "mean_lots": 0.06699118165784991,
+    "net_bps_round_trip": 13.374548462444386,
+    "net_usd_total": 27028.55504870334,
+    "per_leg_budget_over_half_net_edge": 1.0000000000000002,
+    "pips_per_lot_per_leg_at_breakeven_usd_weighted": 7.543832680660438,
+    "pips_per_lot_round_trip_usd_weighted": 15.087665361320877,
+    "pooled_mean_fill_bar_range_bps": 40.41989156232677,
+    "pooled_median_fill_bar_range_bps": 23.748319104922885,
+    "quoted_spread_pips_per_leg": 0.11049072935512833,
+    "total_lots": 189.92000000000448,
+    "trades": 2835,
+    "turnover_quote_ccy_mixed": 21187134.82,
+    "turnover_usd_converted": 20029205.11000046,
+    "usd_per_lot_per_leg_at_breakeven": 72.09634293297364,
+    "usd_per_lot_per_round_trip_at_breakeven": 144.19268586594728,
+    "usd_per_lot_round_trip": 142.3154751932535,
+    "usd_per_lot_round_trip_engine_native": 149.20406562259174,
+    "usd_per_trade": 9.533881851394476,
+    "usdchf_share_of_turnover": 0.7883996515768619,
+    "weighting_note": "the book's per-leg budget is a turnover-weighted composite: it is NOT the mean of the three instruments' per-leg budgets. USDCHF carries the most turnover and has the tightest budget of the three, so it sets the figure"
+  },
+  "budget_exceeds_assumption": {
+    "EURUSD": true,
+    "GBPUSD": true,
+    "USDCHF": true
+  },
+  "caveats": [
+    "USDCHF's P&L is denominated in CHF, and the engine (portable_replication.SPEC) never converts it: unit=100000 is applied to a CHF price difference, so every 'USD' figure for USDCHF in R16/R17/R21/R27 is really CHF. bps, pips and the break-even are unaffected (they are price-relative). The USD column here divides by the measured median USDCHF rate; the un-converted figure is in edge.quote_ccy_per_lot_round_trip.",
+    "a 'pip' is a CONVENTION. 0.0001 is used here, and the data confirms a 1e-5 tick (10 points per pip) for these three pairs; a broker quoting 5 digits is quoting points, not pips, and calling a point a pip would divide every figure in this record by 10.",
+    "the break-even pip figure is a price distance, not an account-currency risk: it is quoted per LEG, so the round-trip budget is twice it",
+    "slippage is still measured as a FILL PRICE offset. Partial fills, queue position, size-dependent impact, swap/commission and stop-order re-quotes are outside the model",
+    "the R27 re-priced grid reproduces exactly for EURUSD and GBPUSD and to 7e-3 bps for USDCHF, whose recorded fill-bar mean range also differs from this bar file's by 0.005% (median identical) -- consistent with a few USDCHF exit fills landing on a different bar in R27's run. The k=0 P&L and the per-leg break-even are unaffected to 1e-11, and nothing in the conversion uses the intermediate grid",
+    "the per-leg budget is half the net edge by construction (the slippage axis is linear per leg), so the pips-per-leg column and the pips-per-round-trip column are one measurement restated; nothing here re-estimates the edge",
+    "the bps->pips conversion uses the sample's notional-weighted price. At the price extremes shown in instruments[*].price the same bps maps to a different pip count, so the budget moves with the price level over a 28-year window"
+  ],
+  "conversion_crosscheck": {
+    "EURUSD": {
+      "abs_diff_pips": 3.552713678800501e-14,
+      "agrees": true,
+      "method": "two independent routes to the same pip number: bps x price (the cost model's own unit) vs the lot-weighted mean (exit_price - entry_price)/pip_size taken straight off the trade list",
+      "pips_from_bps_at_notional_weighted_price": 32.50096167595748,
+      "pips_measured_directly_on_the_trade_list": 32.50096167595744
+    },
+    "GBPUSD": {
+      "abs_diff_pips": 3.552713678800501e-15,
+      "agrees": true,
+      "method": "two independent routes to the same pip number: bps x price (the cost model's own unit) vs the lot-weighted mean (exit_price - entry_price)/pip_size taken straight off the trade list",
+      "pips_from_bps_at_notional_weighted_price": 21.064182123101553,
+      "pips_measured_directly_on_the_trade_list": 21.064182123101556
+    },
+    "USDCHF": {
+      "abs_diff_pips": 2.842170943040401e-14,
+      "agrees": true,
+      "method": "two independent routes to the same pip number: bps x price (the cost model's own unit) vs the lot-weighted mean (exit_price - entry_price)/pip_size taken straight off the trade list",
+      "pips_from_bps_at_notional_weighted_price": 12.331262979903096,
+      "pips_measured_directly_on_the_trade_list": 12.331262979903125
+    }
+  },
+  "conversion_rules": {
+    "account_currency": "quote_ccy_per_lot = bps * 1e-4 * price * contract_size",
+    "bps_definition": "bps of TRADED NOTIONAL: bps = pnl / (lots * unit * entry_price) * 1e4 (the engine's own definition, pf.metrics)",
+    "pip_size": "1e-4 by CONVENTION, confirmed against the data's tick (see pip.tick_conformance_1e-5); 1 pip = 10 points",
+    "pips": "pips = dP / 1e-4 = bps * price / 1e-4 * 1e-4 = bps * price (for a 1e-4 pip). THE PIP FIGURE SCALES WITH THE PRICE LEVEL",
+    "price_distance": "dP = bps * 1e-4 * price  -- follows from bps = dP/price * 1e4",
+    "price_used": "the instrument's own NOTIONAL-WEIGHTED mean entry price (turnover / sum(lots*unit)), so the aggregate conversion is exact; the median entry price is reported beside it for sensitivity",
+    "usd": "USD = quote_ccy / (quote units per USD); 1.0 for EURUSD/GBPUSD, the measured USDCHF rate for USDCHF"
+  },
+  "effect_on_family_trial_count": "none -- no parameter cell, instrument or decision rule was added or searched. The trade set is byte-identical to R17's; the 15 re-priced grid points (3 instruments x 5 k levels) reproduce R27's already-counted grid and are not new trials",
+  "hypothesis_pre_registered": true,
+  "instruments": {
+    "EURUSD": {
+      "bar_range_all_h1_bars": {
+        "bps": {
+          "mean": 17.775801531071977,
+          "median": 13.619817758505302
+        },
+        "bps_denominator": "notional-weighted entry price of this instrument's trade list",
+        "n": 172613,
+        "pips": {
+          "mean": 20.88227827568028,
+          "median": 16.00000000000046,
+          "p10": 6.500000000000394,
+          "p25": 10.000000000001119,
+          "p75": 24.999999999999467,
+          "p90": 38.69999999999818
+        },
+        "window": "H1 bars restricted to the years the trade list covers",
+        "years": [
+          1999,
+          2026
+        ]
+      },
+      "break_even": {
+        "bar_range_note": "the budget is stated against BOTH distributions: the all-bars median is the ordinary hour, the fill-bar range is the hour the order actually lands in (stops only trigger on bars that travel), and the two differ by ~1.3x -- R27's 0.177x is a fraction of the FILL-bar bar, not of the median bar",
+        "bps_per_leg": 13.744036718834163,
+        "k_fraction_of_bar_range": 0.9407273413215755,
+        "k_method": "interpolated between measured grid points",
+        "pips_per_leg": 16.145927309785545,
+        "price_distance_per_leg": 0.0016145927309785548,
+        "quote_ccy_per_lot_per_leg": 161.4592730978555,
+        "share_of_mean_fill_bar_range_bps": 0.4128759326479791,
+        "share_of_median_all_bar_range": 1.0091204568615677,
+        "share_of_median_fill_bar_range_bps": 0.6788584642737953,
+        "usd_per_lot_per_leg": 161.4592730978555,
+        "usd_per_lot_per_leg_at_median_lots": 4.843778192935664,
+        "usd_per_lot_per_round_trip": 322.918546195711,
+        "x_quoted_spread": 154.42737886330522
+      },
+      "edge": {
+        "currency_note": "the engine reports USDCHF P&L in CHF (it never converts); usd_per_lot_round_trip divides by the measured rate, while quote_ccy_per_lot_round_trip is the engine's own number",
+        "gross_bps_round_trip": 27.666073437668327,
+        "gross_pips_round_trip": 32.50096167595748,
+        "lot_weighted_mean_price_move_pips_round_trip": 32.50096167595744,
+        "net_bps_round_trip": 27.488073437668326,
+        "net_quote_ccy_per_trade": 11.50073538857449,
+        "net_quote_ccy_total_engine": 6451.912552990289,
+        "net_usd_total_converted": 6451.912552990289,
+        "pips_round_trip": 32.29185461957109,
+        "quote_ccy_per_lot_round_trip": 322.918546195711,
+        "quote_ccy_per_lot_round_trip_direct": 322.9185461957109,
+        "trades": 561,
+        "turnover_quote_ccy": 2347167.97,
+        "usd_per_lot_round_trip": 322.918546195711,
+        "usd_per_trade_at_median_lots": 9.687556385871329
+      },
+      "fill_bar_range": {
+        "all_fills": {
+          "mean_bps": 33.2885393214538,
+          "median_bps": 20.245805925888785,
+          "recorded_r27_mean_bps": 33.2885393214538,
+          "recorded_r27_median_bps": 20.245805925888785
+        },
+        "bps_denominator": "each fill bar's own OPEN (R27's definition, for cross-check)",
+        "entry": {
+          "mean_bps": 23.0858064729278,
+          "mean_pips": 27.11639928698756,
+          "median_bps": 18.752221827229242,
+          "median_pips": 21.500000000000963,
+          "n": 561
+        },
+        "exit": {
+          "mean_bps": 43.49127216997979,
+          "mean_pips": 49.74901960784315,
+          "median_bps": 25.37130476923468,
+          "median_pips": 31.600000000000517,
+          "n": 561
+        }
+      },
+      "lots": {
+        "max": 0.08,
+        "mean": 0.035614973262032085,
+        "median": 0.03,
+        "min": 0.01,
+        "n": 561,
+        "p75": 0.05,
+        "p90": 0.06
+      },
+      "pip": {
+        "instrument_quote_currency": "USD",
+        "pip_size": 0.0001,
+        "pip_value_per_lot_quote_ccy": 10.0,
+        "pip_value_per_lot_usd": 10.0,
+        "point_size": 1e-05,
+        "points_per_pip": 10.0,
+        "quote_ccy_per_usd_at_conversion": 1.0,
+        "source": "CONVENTION (1 pip = 1e-4 price on a 5-decimal major) confirmed against the data's own tick; see tick_conformance",
+        "tick_conformance_1e-4": 0.4351173274765923,
+        "tick_conformance_1e-5": 1.0
+      },
+      "price": {
+        "first_bar_year": 1997,
+        "last_bar_year": 2026,
+        "median_entry_price": 1.17133,
+        "note": "bps of notional x price = price distance; the pip figure therefore SCALES WITH THE PRICE LEVEL, which is why one bps number is not one pip number across instruments -- or across decades for the same instrument",
+        "notional_weighted_entry_price": 1.1747587437437466,
+        "pips_per_1bps_of_notional": 1.1747587437437466,
+        "year_median_close_max": 1.4816,
+        "year_median_close_max_year": 2008,
+        "year_median_close_min": 0.8954,
+        "year_median_close_min_year": 2001
+      },
+      "r27_grid_crosscheck": {
+        "0.0": {
+          "abs_diff": 3.716138508025324e-12,
+          "measured_gross_bps": 27.666073437668327,
+          "recorded_gross_bps": 27.666073437672043
+        },
+        "0.1": {
+          "abs_diff": 7.979394922585925e-12,
+          "measured_gross_bps": 22.302972572143634,
+          "recorded_gross_bps": 22.302972572151614
+        },
+        "0.25": {
+          "abs_diff": 2.298605750183924e-12,
+          "measured_gross_bps": 15.553348501328513,
+          "recorded_gross_bps": 15.553348501330811
+        },
+        "0.5": {
+          "abs_diff": 3.0251356974986265e-12,
+          "measured_gross_bps": 7.3095626933611495,
+          "recorded_gross_bps": 7.309562693364175
+        },
+        "1.0": {
+          "abs_diff": 0.0,
+          "measured_gross_bps": -0.7811115452466428,
+          "recorded_gross_bps": -0.7811115452466428
+        }
+      }
+    },
+    "GBPUSD": {
+      "bar_range_all_h1_bars": {
+        "bps": {
+          "mean": 17.7523213291608,
+          "median": 13.557816696014866
+        },
+        "bps_denominator": "notional-weighted entry price of this instrument's trade list",
+        "n": 169341,
+        "pips": {
+          "mean": 26.187581270926707,
+          "median": 20.000000000000018,
+          "p10": 8.299999999998864,
+          "p25": 12.600000000000389,
+          "p75": 31.30000000000077,
+          "p90": 47.999999999999154
+        },
+        "window": "H1 bars restricted to the years the trade list covers",
+        "years": [
+          1999,
+          2026
+        ]
+      },
+      "break_even": {
+        "bar_range_note": "the budget is stated against BOTH distributions: the all-bars median is the ordinary hour, the fill-bar range is the hour the order actually lands in (stops only trigger on bars that travel), and the two differ by ~1.3x -- R27's 0.177x is a fraction of the FILL-bar bar, not of the median bar",
+        "bps_per_leg": 7.050608001912096,
+        "k_fraction_of_bar_range": 0.2918181047541745,
+        "k_method": "interpolated between measured grid points",
+        "pips_per_leg": 10.400801485956851,
+        "price_distance_per_leg": 0.0010400801485956853,
+        "quote_ccy_per_lot_per_leg": 104.00801485956853,
+        "share_of_mean_fill_bar_range_bps": 0.1975772097077944,
+        "share_of_median_all_bar_range": 0.520040074297842,
+        "share_of_median_fill_bar_range_bps": 0.32641603276545167,
+        "usd_per_lot_per_leg": 104.00801485956853,
+        "usd_per_lot_per_leg_at_median_lots": 2.080160297191371,
+        "usd_per_lot_per_round_trip": 208.01602971913707,
+        "x_quoted_spread": 79.2203146282258
+      },
+      "edge": {
+        "currency_note": "the engine reports USDCHF P&L in CHF (it never converts); usd_per_lot_round_trip divides by the measured rate, while quote_ccy_per_lot_round_trip is the engine's own number",
+        "gross_bps_round_trip": 14.279216003824192,
+        "gross_pips_round_trip": 21.064182123101553,
+        "lot_weighted_mean_price_move_pips_round_trip": 21.064182123101556,
+        "net_bps_round_trip": 14.101216003824192,
+        "net_quote_ccy_per_trade": 5.547094125843618,
+        "net_quote_ccy_total_engine": 3012.0721103330843,
+        "net_usd_total_converted": 3012.0721103330843,
+        "pips_round_trip": 20.801602971913702,
+        "quote_ccy_per_lot_round_trip": 208.01602971913707,
+        "quote_ccy_per_lot_round_trip_direct": 208.01602971913704,
+        "trades": 543,
+        "turnover_quote_ccy": 2136037.139999999,
+        "usd_per_lot_round_trip": 208.01602971913707,
+        "usd_per_trade_at_median_lots": 4.160320594382742
+      },
+      "fill_bar_range": {
+        "all_fills": {
+          "mean_bps": 35.685330369527684,
+          "median_bps": 21.600066461742568,
+          "recorded_r27_mean_bps": 35.685330369527684,
+          "recorded_r27_median_bps": 21.600066461742568
+        },
+        "bps_denominator": "each fill bar's own OPEN (R27's definition, for cross-check)",
+        "entry": {
+          "mean_bps": 24.911781811906053,
+          "mean_pips": 37.44880294659303,
+          "median_bps": 18.031587865971577,
+          "median_pips": 27.000000000001467,
+          "n": 543
+        },
+        "exit": {
+          "mean_bps": 46.458878927149314,
+          "mean_pips": 70.57845303867407,
+          "median_bps": 31.120662209488064,
+          "median_pips": 46.99999999999926,
+          "n": 543
+        }
+      },
+      "lots": {
+        "max": 0.07,
+        "mean": 0.02666666666666667,
+        "median": 0.02,
+        "min": 0.01,
+        "n": 543,
+        "p75": 0.03,
+        "p90": 0.05
+      },
+      "pip": {
+        "instrument_quote_currency": "USD",
+        "pip_size": 0.0001,
+        "pip_value_per_lot_quote_ccy": 10.0,
+        "pip_value_per_lot_usd": 10.0,
+        "point_size": 1e-05,
+        "points_per_pip": 10.0,
+        "quote_ccy_per_usd_at_conversion": 1.0,
+        "source": "CONVENTION (1 pip = 1e-4 price on a 5-decimal major) confirmed against the data's own tick; see tick_conformance",
+        "tick_conformance_1e-4": 0.435384217821317,
+        "tick_conformance_1e-5": 1.0
+      },
+      "price": {
+        "first_bar_year": 1995,
+        "last_bar_year": 2026,
+        "median_entry_price": 1.51179,
+        "note": "bps of notional x price = price distance; the pip figure therefore SCALES WITH THE PRICE LEVEL, which is why one bps number is not one pip number across instruments -- or across decades for the same instrument",
+        "notional_weighted_entry_price": 1.4751637707182412,
+        "pips_per_1bps_of_notional": 1.4751637707182412,
+        "year_median_close_max": 1.9724,
+        "year_median_close_max_year": 2007,
+        "year_median_close_min": 1.22231,
+        "year_median_close_min_year": 2022
+      },
+      "r27_grid_crosscheck": {
+        "0.0": {
+          "abs_diff": 1.638866820030671e-11,
+          "measured_gross_bps": 14.279216003824192,
+          "recorded_gross_bps": 14.279216003840581
+        },
+        "0.1": {
+          "abs_diff": 1.3965717471364769e-11,
+          "measured_gross_bps": 8.625819118468273,
+          "recorded_gross_bps": 8.625819118482239
+        },
+        "0.25": {
+          "abs_diff": 6.4359628737520325e-12,
+          "measured_gross_bps": 1.6891877905873345,
+          "recorded_gross_bps": 1.6891877905937704
+        },
+        "0.5": {
+          "abs_diff": 6.226130722097878e-12,
+          "measured_gross_bps": -7.345103693153799,
+          "recorded_gross_bps": -7.345103693147573
+        },
+        "1.0": {
+          "abs_diff": 0.0,
+          "measured_gross_bps": -16.351869237629494,
+          "recorded_gross_bps": -16.351869237629494
+        }
+      }
+    },
+    "USDCHF": {
+      "bar_range_all_h1_bars": {
+        "bps": {
+          "mean": 20.547566697106568,
+          "median": 14.704731417359037
+        },
+        "bps_denominator": "notional-weighted entry price of this instrument's trade list",
+        "n": 172495,
+        "pips": {
+          "mean": 22.078033566190324,
+          "median": 15.799999999999148,
+          "p10": 5.7000000000007045,
+          "p25": 9.00000000000123,
+          "p75": 26.999999999999247,
+          "p90": 42.999999999997485
+        },
+        "window": "H1 bars restricted to the years the trade list covers",
+        "years": [
+          1999,
+          2026
+        ]
+      },
+      "break_even": {
+        "bar_range_note": "the budget is stated against BOTH distributions: the all-bars median is the ordinary hour, the fill-bar range is the hour the order actually lands in (stops only trigger on bars that travel), and the two differ by ~1.3x -- R27's 0.177x is a fraction of the FILL-bar bar, not of the median bar",
+        "bps_per_leg": 5.649225004946432,
+        "k_fraction_of_bar_range": 0.1332232219310596,
+        "k_method": "interpolated between measured grid points",
+        "pips_per_leg": 6.0700024056732795,
+        "price_distance_per_leg": 0.000607000240567328,
+        "quote_ccy_per_lot_per_leg": 60.7000240567328,
+        "share_of_mean_fill_bar_range_bps": 0.1277634502955044,
+        "share_of_median_all_bar_range": 0.38417736744769665,
+        "share_of_median_fill_bar_range_bps": 0.21662795441751517,
+        "usd_per_lot_per_leg": 56.492250049464324,
+        "usd_per_lot_per_leg_at_median_lots": 5.084302504451789,
+        "usd_per_lot_per_round_trip": 112.98450009892865,
+        "x_quoted_spread": 63.474438257825085
+      },
+      "edge": {
+        "currency_note": "the engine reports USDCHF P&L in CHF (it never converts); usd_per_lot_round_trip divides by the measured rate, while quote_ccy_per_lot_round_trip is the engine's own number",
+        "gross_bps_round_trip": 11.476450009892865,
+        "gross_pips_round_trip": 12.331262979903096,
+        "lot_weighted_mean_price_move_pips_round_trip": 12.331262979903125,
+        "net_bps_round_trip": 11.298450009892864,
+        "net_quote_ccy_per_trade": 10.902860473552813,
+        "net_quote_ccy_total_engine": 18872.85147971992,
+        "net_usd_total_converted": 17564.570385379968,
+        "pips_round_trip": 12.140004811346559,
+        "quote_ccy_per_lot_round_trip": 121.4000481134656,
+        "quote_ccy_per_lot_round_trip_direct": 121.40004811346559,
+        "trades": 1731,
+        "turnover_quote_ccy": 16703929.709999999,
+        "usd_per_lot_round_trip": 112.98450009892865,
+        "usd_per_trade_at_median_lots": 10.168605008903578
+      },
+      "fill_bar_range": {
+        "all_fills": {
+          "mean_bps": 44.21628401456227,
+          "median_bps": 26.078005583981415,
+          "recorded_r27_mean_bps": 44.214091223726214,
+          "recorded_r27_median_bps": 26.078005583981415
+        },
+        "bps_denominator": "each fill bar's own OPEN (R27's definition, for cross-check)",
+        "entry": {
+          "mean_bps": 33.42069042113065,
+          "mean_pips": 38.6775852108608,
+          "median_bps": 21.557837408521163,
+          "median_pips": 22.000000000002018,
+          "n": 1731
+        },
+        "exit": {
+          "mean_bps": 55.01187760799388,
+          "mean_pips": 64.21542461005201,
+          "median_bps": 33.63120976265818,
+          "median_pips": 34.999999999998366,
+          "n": 1731
+        }
+      },
+      "lots": {
+        "max": 0.09,
+        "mean": 0.08980935875216638,
+        "median": 0.09,
+        "min": 0.04,
+        "n": 1731,
+        "p75": 0.09,
+        "p90": 0.09
+      },
+      "pip": {
+        "instrument_quote_currency": "CHF",
+        "pip_size": 0.0001,
+        "pip_value_per_lot_quote_ccy": 10.0,
+        "pip_value_per_lot_usd": 9.30679203630369,
+        "pip_value_per_lot_usd_at_price_extremes": [
+          5.958410296132992,
+          12.53871327724349
+        ],
+        "pip_value_range_note": "quote currency is CHF; USD value of a pip moves inversely with the rate across the sample's year-median extremes 0.7975-1.6783",
+        "point_size": 1e-05,
+        "points_per_pip": 10.0,
+        "quote_ccy_per_usd_at_conversion": 1.0744840930142483,
+        "source": "CONVENTION (1 pip = 1e-4 price on a 5-decimal major) confirmed against the data's own tick; see tick_conformance",
+        "tick_conformance_1e-4": 0.44507484028690697,
+        "tick_conformance_1e-5": 1.0
+      },
+      "price": {
+        "first_bar_year": 1995,
+        "last_bar_year": 2026,
+        "median_entry_price": 0.98671,
+        "note": "bps of notional x price = price distance; the pip figure therefore SCALES WITH THE PRICE LEVEL, which is why one bps number is not one pip number across instruments -- or across decades for the same instrument",
+        "notional_weighted_entry_price": 1.0744840930142483,
+        "pips_per_1bps_of_notional": 1.0744840930142483,
+        "year_median_close_max": 1.6783000000000001,
+        "year_median_close_max_year": 2000,
+        "year_median_close_min": 0.79753,
+        "year_median_close_min_year": 2026
+      },
+      "r27_grid_crosscheck": {
+        "0.0": {
+          "abs_diff": 8.062883694037737e-12,
+          "measured_gross_bps": 11.476450009892865,
+          "recorded_gross_bps": 11.476450009900928
+        },
+        "0.1": {
+          "abs_diff": 0.0009159521240960089,
+          "measured_gross_bps": 2.618788900194917,
+          "recorded_gross_bps": 2.617872948070821
+        },
+        "0.25": {
+          "abs_diff": 0.002289880321688642,
+          "measured_gross_bps": -8.401163824106105,
+          "recorded_gross_bps": -8.403453704427793
+        },
+        "0.5": {
+          "abs_diff": 0.004579760649768616,
+          "measured_gross_bps": -21.35320801193098,
+          "recorded_gross_bps": -21.35778777258075
+        },
+        "1.0": {
+          "abs_diff": 0.007004339818905692,
+          "measured_gross_bps": -32.112766834673224,
+          "recorded_gross_bps": -32.11977117449213
+        }
+      }
+    }
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "preregistration_note": "the conversion rules below were fixed before any number was produced; they are arithmetic identities on R17/R27's already-measured results, not a search",
+  "question": "what is the cost budget in pips per leg and USD per lot -- and is it realistic?",
+  "realistic_slippage_assumption": {
+    "bps_per_leg": 2.0,
+    "multiple_of_quoted_spread": 22.471910112359552,
+    "pips_per_leg": {
+      "EURUSD": 2.349517487487493,
+      "GBPUSD": 2.9503275414364825,
+      "USDCHF": 2.1489681860284966
+    },
+    "source": "ASSUMPTION, not measured: R27_fill_stress.json `declared_before_run.realistic_slippage_bps_per_leg` = 2.0 bps/leg, basis 'retail account, 0.01-0.10 lots, EURUSD/GBPUSD/USDCHF: 0.5-2.0 bps of extra slippage per leg on market and stop orders; 2.0 is the generous end'. No tick-level execution log, broker fill report or statement reconciliation exists anywhere in this repository, so there is NO measured retail slippage distribution to compare against",
+    "usd_per_lot_per_leg": {
+      "EURUSD": 23.49517487487493,
+      "GBPUSD": 29.50327541436483,
+      "USDCHF": 20.0
+    }
+  },
+  "table": [
+    {
+      "breakeven_slippage_bps_per_leg": 13.744036718834163,
+      "breakeven_slippage_pips_per_leg": 16.145927309785545,
+      "breakeven_usd_per_lot_per_leg": 161.4592730978555,
+      "edge_pips_per_round_trip": 32.29185461957109,
+      "edge_usd_per_lot_per_round_trip": 322.918546195711,
+      "implied_usd_per_round_trip_at_typical_lots": 9.687556385871329,
+      "instrument": "EURUSD",
+      "median_bar_range_pips": 16.00000000000046,
+      "pip_value_usd_per_lot": 10.0,
+      "typical_lots": 0.03
+    },
+    {
+      "breakeven_slippage_bps_per_leg": 7.050608001912096,
+      "breakeven_slippage_pips_per_leg": 10.400801485956851,
+      "breakeven_usd_per_lot_per_leg": 104.00801485956853,
+      "edge_pips_per_round_trip": 20.801602971913702,
+      "edge_usd_per_lot_per_round_trip": 208.01602971913707,
+      "implied_usd_per_round_trip_at_typical_lots": 4.160320594382742,
+      "instrument": "GBPUSD",
+      "median_bar_range_pips": 20.000000000000018,
+      "pip_value_usd_per_lot": 10.0,
+      "typical_lots": 0.02
+    },
+    {
+      "breakeven_slippage_bps_per_leg": 5.649225004946432,
+      "breakeven_slippage_pips_per_leg": 6.0700024056732795,
+      "breakeven_usd_per_lot_per_leg": 56.492250049464324,
+      "edge_pips_per_round_trip": 12.140004811346559,
+      "edge_usd_per_lot_per_round_trip": 112.98450009892865,
+      "implied_usd_per_round_trip_at_typical_lots": 10.168605008903578,
+      "instrument": "USDCHF",
+      "median_bar_range_pips": 15.799999999999148,
+      "pip_value_usd_per_lot": 9.30679203630369,
+      "typical_lots": 0.09
+    }
+  ],
+  "trials_in_this_test": 0,
+  "unit": "R48",
+  "verdict": "In the units a trader quotes, the book's break-even slippage is 7.54 pips per leg (= 6.687 bps per leg = 0.00067 of price per leg, i.e. 7.54 pips and $144.19 per lot per ROUND TRIP), and its measured net edge is 15.09 pips per round trip = $142.32 per lot. Per instrument: EURUSD 16.15 pips/leg (13.744 bps) on a 32.3-pip edge, band 2.3 pips -> budget ABOVE the band; GBPUSD 10.40 pips/leg (7.051 bps) on a 20.8-pip edge, band 3.0 pips -> budget ABOVE the band; USDCHF 6.07 pips/leg (5.649 bps) on a 12.1-pip edge, band 2.1 pips -> budget ABOVE the band. The book's composite 7.54 pips/leg sits between the tightest instrument (USDCHF 6.07) and the widest (EURUSD 16.15) because it is turnover-weighted, and USDCHF -- the tightest of the three -- carries 79% of the book's traded notional at a margin-capped 0.09 lots. Read the arithmetic before reading the comfort: the per-leg budget is EXACTLY half the net edge (6.687 x 2 = 13.375 bps) because the slippage axis is linear in the per-leg charge, so the budget and the edge are ONE measurement in two units, not two independent confirmations. Edge per instrument: EURUSD 32.29 pips and $322.92/lot over the round trip (0.03 lots typical = $9.69 per trade); GBPUSD 20.80 pips and $208.02/lot over the round trip (0.02 lots typical = $4.16 per trade); USDCHF 12.14 pips and $112.98/lot over the round trip (0.09 lots typical = $10.17 per trade). Converted, the budget is 75x the venue's own quoted one-leg spread (0.11 pips) and 28% of the median hourly range of the bars it fills on (23.7 bps pooled). VERDICT ON REALISM: the budget is REALISTIC, and in pip terms it is generous rather than marginal -- every leg can fill 7.54 pips past the open, on average, and the book still breaks even; that is a far larger miss than the quoted spread, and the strategy's problem is not slippage. The honest caveat is that this is the WEAKER of R27's two tests: the same 6.687 bps is only 0.18 of one bar's range, so the book is comfortable against execution and fragile against bar geometry, and only the first of those is a claim about a broker. One number here is NOT measured: the comparison band itself (2.0 bps/leg, R27's pre-registration = 2.1-3.0 pips/leg). No tick-level fill log, broker report or statement reconciliation exists in this programme, so 'realistic' is asserted RELATIVE TO the measured quoted spread and bar range, not relative to an observed retail fill distribution.",
+  "wave": "WAVE_PARAMS"
+}

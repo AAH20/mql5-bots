@@ -1,0 +1,133 @@
+==============================================================================
+F6  Apex_QuoteLadder — zero-trade diagnosis, fix, attribution, re-spec
+==============================================================================
+data   : FRED SP500 daily close (REAL), /Users/ahmedhassan/knowledge/mql5-bots/out/data/sp500_fred.csv
+series : 2512 bars | DEV 1008 bars | TEST 502 bars
+cost   : measured mean 22.185 bps/side (dccsignals WAVE_ENHANCE E6), not the flat 5.0
+
+------------------------------------------------------------------------------
+1. DIAGNOSIS — reproduce the zero-trade result
+------------------------------------------------------------------------------
+  flat bars (high == low)            : 2512 / 2512  (all_flat=True)
+  QuoteLadder reference trades       : 0
+  reference total_return             : None
+  measurable / reason                : False / 'flat bar series (high == low on every bar): this strategy fills on intrabar range, so it was never exercised — result is NOT MEASURED'
+  bars where an entry was considered : 2511
+  bars where BOTH sides unsatisfiable: 2511  (1.0000)
+    close=2126.50 low=2126.50 bid=2125.854615 bid-low=-0.645385 | high=2126.50 ask=2127.145385 high-ask=-0.645385
+    close=2139.60 low=2139.60 bid=2138.954615 bid-low=-0.645385 | high=2139.60 ask=2140.245385 high-ask=-0.645385
+    close=2144.29 low=2144.29 bid=2143.644614 bid-low=-0.645386 | high=2144.29 ask=2144.935386 high-ask=-0.645386
+
+------------------------------------------------------------------------------
+2. THE FIX — quote from the last completed bar (no parameter changed)
+------------------------------------------------------------------------------
+| strategy | trades | return | sharpe | maxDD | PF | PSR | breaches |
+|---|---|---|---|---|---|---|---|
+| quote_ladder | 0 | n/a | n/a | n/a | n/a | n/a | 0 |
+| quote_ladder_fixed | 1580 | 1.9819 | 3.7743 | 0.0106 | 2.6003 | 1.0000 | 0 |
+  extractor == run_e2e : trades 1580/1580 match=True | return 1.981892 vs 1.981892 match=True
+
+------------------------------------------------------------------------------
+3. DEV 2019-01-01..2022-12-31 — attribution under the HARNESS's own fill model
+------------------------------------------------------------------------------
+  DEV trades=486 net=-0.1950 sharpe=-1.1832 maxDD=0.2076
+  | feature | AUC | |AUC-0.5| | n_win | n_loss |
+  | touch_dist_bps | 0.7213 | 0.2213 | 180 | 306 |
+  | stop_dist_bps | 0.5341 | 0.0341 | 180 | 306 |
+  | sigma | 0.5337 | 0.0337 | 180 | 306 |
+  | sigma_bps | 0.5337 | 0.0337 | 180 | 306 |
+  | spread | 0.5337 | 0.0337 | 180 | 306 |
+  | reward_risk | 0.4673 | 0.0327 | 180 | 306 |
+  | ref | 0.4778 | 0.0222 | 180 | 306 |
+  | spread_bps | 0.5222 | 0.0222 | 180 | 306 |
+  | take_dist_bps | 0.5222 | 0.0222 | 180 | 306 |
+  | bar_move_bps | 0.5096 | 0.0096 | 180 | 306 |
+  | inventory | NOT MEASURED | NOT MEASURED | 180 | 306 |
+  DEV exit stats: {'trades': 486, 'hit_rate': 0.37037037037037035, 'avg_win': 29.070024148362684, 'avg_loss': -23.47120754648187, 'by_reason': {'stop': {'n': 323, 'wins': 147, 'net': 1447.09}, 'take': {'n': 163, 'wins': 33, 'net': -3396.68}}}
+  DEV phantom-stop: {'stop_exits': 323, 'stop_exits_that_won': 147, 'phantom_net': 4772.538534493999, 'total_net': -1949.585162518169, 'phantom_share_of_net': -2.4479764342941452}
+
+------------------------------------------------------------------------------
+4. MODEL CONTROL on DEV — is that net real? (decided on DEV, before any TEST read)
+------------------------------------------------------------------------------
+  A long CANNOT profit by hitting its stop, yet the harness books `stop - entry`
+  whenever the fill gapped past the stop. That is a phantom gain — the same class of
+  defect as a tester boundary close: a REPORTED number that is not a REALISED one.
+    loose (run_e2e fill model)  trades=486  net=-0.1950   sharpe=-1.1832
+    REALISED (strict stop)      trades=127  net=-0.2014   sharpe=-4.4506
+    reversed series, loose      trades=624  net=-0.1083   sharpe=-0.4658
+    reversed series, REALISED   trades=93   net=-0.2008   sharpe=-3.0335
+    zero-drift GBM, loose       trades=640  net=0.1435    sharpe=1.1111
+    zero-drift GBM, REALISED    trades=126  net=-0.2003   sharpe=-3.9386
+  => a market-neutral rule must not earn money on a zero-drift random walk. It does
+     under the loose model and does not under the realised model, so the REALISED model
+     (strict stop) is the one this unit scores on from here on.
+
+------------------------------------------------------------------------------
+5. DEV attribution under the REALISED model
+------------------------------------------------------------------------------
+  DEV trades=127 net=-0.2014 sharpe=-4.4506 maxDD=0.2014
+  | feature | AUC | |AUC-0.5| | n_win | n_loss |
+  | touch_dist_bps | 0.6171 | 0.1171 | 6 | 121 |
+  | reward_risk | 0.4050 | 0.0950 | 6 | 121 |
+  | sigma | 0.5813 | 0.0813 | 6 | 121 |
+  | sigma_bps | 0.5813 | 0.0813 | 6 | 121 |
+  | spread | 0.5813 | 0.0813 | 6 | 121 |
+  | stop_dist_bps | 0.5813 | 0.0813 | 6 | 121 |
+  | bar_move_bps | 0.4697 | 0.0303 | 6 | 121 |
+  | ref | 0.5152 | 0.0152 | 6 | 121 |
+  | spread_bps | 0.4848 | 0.0152 | 6 | 121 |
+  | take_dist_bps | 0.4848 | 0.0152 | 6 | 121 |
+  | inventory | NOT MEASURED | NOT MEASURED | 6 | 121 |
+  DEV exit stats: {'trades': 127, 'hit_rate': 0.047244094488188976, 'avg_win': 8.238931902245177, 'avg_loss': -17.05497825222163, 'by_reason': {'close': {'n': 1, 'wins': 0, 'net': -18.53}, 'stop': {'n': 21, 'wins': 0, 'net': -558.44}, 'stop_gap': {'n': 67, 'wins': 0, 'net': -857.28}, 'take': {'n': 38, 'wins': 6, 'net': -579.97}}}
+  DEV yearly={2019: -2014.22}
+  DEV concentration=0.42374986925130315
+  DEV drawdown halt: {'halt_index': 216, 'bars': 1008, 'min_equity': 7985.781222894654, 'halted': True}  (the fleet's own 20% limit stops trading -> a RUIN
+    outcome, not the unconstrained expectancy)
+  DEV ladder geometry (medians, price units / bps): spread=1.290773 (4.4696 bps) take_dist=2.2348 bps stop_dist=76.1883 bps reward_risk=0.0303 (1 : 33.0) sigma=73.8037 bps touch_dist=68.9534 bps
+  dimensionless log term (2/gamma)*ln(1+gamma/k) at the reference defaults = 1.290770
+
+------------------------------------------------------------------------------
+6. DEV threshold sweep under the REALISED model — DESIGN on DEV only
+------------------------------------------------------------------------------
+  | min_touch_bps | trades | DEV net | DEV sharpe | maxDD |
+  | 0.00 | 127 | -0.2014 | -4.4506 | 0.2014 |
+  | 29.53 | 134 | -0.2015 | -4.5035 | 0.2015 |
+  | 60.67 | 118 | -0.2015 | -3.2717 | 0.2015 |
+  | 68.95 | 132 | -0.2001 | -2.9561 | 0.2001 |
+  | 81.62 | 126 | -0.2013 | -2.9531 | 0.2013 |
+  | 96.62 | 128 | -0.2003 | -3.1015 | 0.2003 |
+  | 121.06 | 125 | -0.2018 | -3.2286 | 0.2018 |
+  | 155.49 | 123 | -0.2012 | -3.0104 | 0.2012 |
+
+  FROZEN: min_touch_bps=68.95 (chosen on DEV by DEV net under the realised model)
+  rule: quote the ladder from the last COMPLETED bar (history[-1].close) and observe the fill against the current bar; enter only when the touch distance to the quoted level is >= 68.95 bps of the reference close
+  DEV (frozen rule): trades=132 net=-0.2001 gate=False yearly={2019: -983.42, 2020: -1017.85}
+
+------------------------------------------------------------------------------
+7. TEST 2023-01-01..2024-12-31 — read ONCE, after the freeze
+------------------------------------------------------------------------------
+  REALISED model: trades=102 net=-0.2005 sharpe=-6.3837 maxDD=0.2005
+    exit stats={'trades': 102, 'hit_rate': 0.06862745098039216, 'avg_win': 8.689172662474197, 'avg_loss': -21.746698993190176, 'by_reason': {'stop': {'n': 6, 'wins': 0, 'net': -162.94}, 'stop_gap': {'n': 75, 'wins': 0, 'net': -1430.18}, 'take': {'n': 21, 'wins': 7, 'net': -412.0}}}
+    yearly={2023: -1851.91, 2024: -153.21} concentration=0.25081414811379843
+    gate: years 0/2 (need 2) ok=False | conc<1 ok=True | net>0 ok=False -> PASSED=False
+    TEST drawdown halt: {'halt_index': 275, 'bars': 502, 'min_equity': 7994.8878042842425, 'halted': True}
+  HARNESS (loose) model, for the record: trades=169 net=0.1156 sharpe=1.5406 -> gate PASSED=True
+    yearly={2023: 671.61, 2024: 484.25} concentration=0.06144346625039074
+    phantom-stop: {'stop_exits': 138, 'stop_exits_that_won': 85, 'phantom_net': 2876.7031595159706, 'total_net': 1155.8564893974174, 'phantom_share_of_net': 2.4888065135280613}
+
+------------------------------------------------------------------------------
+8. TEST controls — POST-HOC falsification (reported, never used to re-tune)
+------------------------------------------------------------------------------
+    reversed series  REALISED  trades=78   net=-0.2016 sharpe=-5.2213
+    reversed series  loose     trades=174  net=0.1404 sharpe=1.7653
+    zero-drift GBM   REALISED  trades=107  net=-0.2003 sharpe=-6.7164
+    zero-drift GBM   loose     trades=192  net=0.0229 sharpe=0.4429
+
+  search effort: 9 configurations scored on DEV; deflated_haircut(9)=1.6988 (a PENALTY
+    on the DEV Sharpe, not a claim).
+
+  ReSpec VERDICT (derived, never declared): still-losing
+  dev=Result(total_return=-0.20012683278624943, sharpe=-2.9561209055193536, gate_passed=False)
+  test=Result(total_return=-0.2005112195715757, sharpe=-6.383653897783784, gate_passed=False)
+  record written: /Users/ahmedhassan/knowledge/mql5-bots/out/wave_fix/F6_quote_ladder_respec.json
+  verdict=still-losing

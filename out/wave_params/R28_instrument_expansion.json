@@ -1,0 +1,1005 @@
+{
+  "bonferroni": {
+    "actual_trials_basis": "cells_per_instrument x qualifying new instruments",
+    "actual_trials_run": 0,
+    "note": "the bar is undefined (None) when no trial is run -- there is nothing to correct for. It is never reported as 0.",
+    "per_instrument_bar_18_cells": 2.991316115183766,
+    "pooled_bar_over_actual_trials": null,
+    "reference_R17_bar_18_cells": 2.991316115183766,
+    "reference_R17_pooled_bar_126_trials": 3.542186105472184
+  },
+  "cells_per_instrument": 18,
+  "discovered_not_in_R17": [
+    {
+      "bars_per_year": 228.54545454545453,
+      "bytes": 792759,
+      "distinct_hours": 1,
+      "duplicate_copies_not_decoded": [],
+      "failed": [
+        "B: daily-only -- 1 distinct hour-of-day, 229 bars/yr, 100% of bars are o=h=l=c; a session window and a 3-bar opening range cannot be expressed",
+        "C: 2514 H1 bars < 5000"
+      ],
+      "files": [
+        {
+          "bytes": 29586,
+          "error": null,
+          "file": "2016.hcc",
+          "m1_rows": 58,
+          "server": "Custom"
+        },
+        {
+          "bytes": 77643,
+          "error": null,
+          "file": "2017.hcc",
+          "m1_rows": 251,
+          "server": "Custom"
+        },
+        {
+          "bytes": 77643,
+          "error": null,
+          "file": "2018.hcc",
+          "m1_rows": 251,
+          "server": "Custom"
+        },
+        {
+          "bytes": 77892,
+          "error": null,
+          "file": "2019.hcc",
+          "m1_rows": 252,
+          "server": "Custom"
+        },
+        {
+          "bytes": 78141,
+          "error": null,
+          "file": "2020.hcc",
+          "m1_rows": 253,
+          "server": "Custom"
+        },
+        {
+          "bytes": 77892,
+          "error": null,
+          "file": "2021.hcc",
+          "m1_rows": 252,
+          "server": "Custom"
+        },
+        {
+          "bytes": 77643,
+          "error": null,
+          "file": "2022.hcc",
+          "m1_rows": 251,
+          "server": "Custom"
+        },
+        {
+          "bytes": 77394,
+          "error": null,
+          "file": "2023.hcc",
+          "m1_rows": 250,
+          "server": "Custom"
+        },
+        {
+          "bytes": 77892,
+          "error": null,
+          "file": "2024.hcc",
+          "m1_rows": 252,
+          "server": "Custom"
+        },
+        {
+          "bytes": 77394,
+          "error": null,
+          "file": "2025.hcc",
+          "m1_rows": 250,
+          "server": "Custom"
+        },
+        {
+          "bytes": 63639,
+          "error": null,
+          "file": "2026.hcc",
+          "m1_rows": 194,
+          "server": "Custom"
+        }
+      ],
+      "first_bar": "2016-10-10 00:00:00",
+      "flat_bars_fraction": 1.0,
+      "h1_bars": 2514,
+      "hour_histogram": {
+        "0": 2514
+      },
+      "last_bar": "2026-10-09 00:00:00",
+      "m1_rows": 2514,
+      "price_band": [
+        200.0,
+        12000.0
+      ],
+      "qualified": false,
+      "span_years": 9.995893223819301,
+      "status": "DECODED",
+      "symbol": "SP500R",
+      "years_present": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    }
+  ],
+  "engine_provenance": {
+    "metrics": {
+      "atr": "TR-ATR(14) over the 14 closed bars before the signal",
+      "gross_bps_per_rt": "sum(pnl)/sum(lots*unit*entry)*1e4",
+      "loo_gross_bps_per_rt": "(sum(pnl)-max(pnl))/sum(lots*unit*entry)*1e4",
+      "t_stat": "mean(pnl)/stdev(pnl)*sqrt(n)"
+    },
+    "pf_reconstruction": "~/.hermes/cache/scratch/sweep_session/portfast.py was pruned from disk, so entry_controls._pf() cannot run; its four primitives are supplied by tools/instrument_expansion.py::_PF, pinned to R17 by exact reproduction on two instruments",
+    "simulation": "tools/entry_controls.py::run, imported UNMODIFIED"
+  },
+  "enumeration": {
+    "bar_history_ranking_by_bytes": [
+      {
+        "already_measured_in_R17": true,
+        "bytes": 833248284,
+        "files": 32,
+        "symbol": "USDCHF",
+        "year_span": [
+          "1995",
+          "2026"
+        ]
+      },
+      {
+        "already_measured_in_R17": true,
+        "bytes": 665147502,
+        "files": 31,
+        "symbol": "USDJPY",
+        "year_span": [
+          "1996",
+          "2026"
+        ]
+      },
+      {
+        "already_measured_in_R17": true,
+        "bytes": 625598010,
+        "files": 32,
+        "symbol": "GBPUSD",
+        "year_span": [
+          "1995",
+          "2026"
+        ]
+      },
+      {
+        "already_measured_in_R17": true,
+        "bytes": 609096159,
+        "files": 30,
+        "symbol": "EURUSD",
+        "year_span": [
+          "1997",
+          "2026"
+        ]
+      },
+      {
+        "already_measured_in_R17": true,
+        "bytes": 605603586,
+        "files": 31,
+        "symbol": "GBPJPY",
+        "year_span": [
+          "1996",
+          "2026"
+        ]
+      },
+      {
+        "already_measured_in_R17": true,
+        "bytes": 428022471,
+        "files": 23,
+        "symbol": "XAUUSD",
+        "year_span": [
+          "2004",
+          "2026"
+        ]
+      },
+      {
+        "already_measured_in_R17": true,
+        "bytes": 193300533,
+        "files": 15,
+        "symbol": "US500",
+        "year_span": [
+          "2012",
+          "2026"
+        ]
+      },
+      {
+        "already_measured_in_R17": false,
+        "bytes": 792759,
+        "files": 11,
+        "symbol": "SP500R",
+        "year_span": [
+          "2016",
+          "2026"
+        ]
+      }
+    ],
+    "mt4_hst_dirs_searched": [
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader4/drive_c/Program Files (x86)/MetaTrader 4/history",
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader4/drive_c/Program Files (x86)/MetaTrader 4/tester/history"
+    ],
+    "mt4_hst_file_count": 8,
+    "mt4_hst_symbols": [
+      "EURUSD",
+      "GBPUSD",
+      "USDCHF",
+      "USDJPY"
+    ],
+    "mt5_bar_file_count_decoded": 205,
+    "mt5_bar_symbol_count": 8,
+    "mt5_bar_symbols": {
+      "EURUSD": {
+        "already_measured_in_R17": true,
+        "bytes": 609096159,
+        "duplicate_copies": [
+          {
+            "bytes": 14533845,
+            "files": 2,
+            "root": "bases",
+            "server": "Default"
+          },
+          {
+            "bytes": 57242725,
+            "files": 29,
+            "root": "tester_bases",
+            "server": "MetaQuotes-Demo"
+          }
+        ],
+        "files": 30,
+        "root": "bases",
+        "server": "MetaQuotes-Demo",
+        "years": [
+          "1997",
+          "1998",
+          "1999",
+          "2000",
+          "2001",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ]
+      },
+      "GBPJPY": {
+        "already_measured_in_R17": true,
+        "bytes": 605603586,
+        "duplicate_copies": [
+          {
+            "bytes": 66883879,
+            "files": 29,
+            "root": "tester_bases",
+            "server": "MetaQuotes-Demo"
+          }
+        ],
+        "files": 31,
+        "root": "bases",
+        "server": "MetaQuotes-Demo",
+        "years": [
+          "1996",
+          "1997",
+          "1998",
+          "1999",
+          "2000",
+          "2001",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ]
+      },
+      "GBPUSD": {
+        "already_measured_in_R17": true,
+        "bytes": 625598010,
+        "duplicate_copies": [
+          {
+            "bytes": 16253196,
+            "files": 1,
+            "root": "bases",
+            "server": "Default"
+          },
+          {
+            "bytes": 59300554,
+            "files": 30,
+            "root": "tester_bases",
+            "server": "MetaQuotes-Demo"
+          }
+        ],
+        "files": 32,
+        "root": "bases",
+        "server": "MetaQuotes-Demo",
+        "years": [
+          "1995",
+          "1996",
+          "1997",
+          "1998",
+          "1999",
+          "2000",
+          "2001",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ]
+      },
+      "SP500R": {
+        "already_measured_in_R17": false,
+        "bytes": 792759,
+        "duplicate_copies": [],
+        "files": 11,
+        "root": "bases",
+        "server": "Custom",
+        "years": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ]
+      },
+      "US500": {
+        "already_measured_in_R17": true,
+        "bytes": 193300533,
+        "duplicate_copies": [
+          {
+            "bytes": 22582575,
+            "files": 13,
+            "root": "tester_bases",
+            "server": "MetaQuotes-Demo"
+          }
+        ],
+        "files": 15,
+        "root": "bases",
+        "server": "MetaQuotes-Demo",
+        "years": [
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ]
+      },
+      "USDCHF": {
+        "already_measured_in_R17": true,
+        "bytes": 833248284,
+        "duplicate_copies": [
+          {
+            "bytes": 15232056,
+            "files": 1,
+            "root": "bases",
+            "server": "Default"
+          },
+          {
+            "bytes": 19101676,
+            "files": 12,
+            "root": "tester_bases",
+            "server": "MetaQuotes-Demo"
+          }
+        ],
+        "files": 32,
+        "root": "bases",
+        "server": "MetaQuotes-Demo",
+        "years": [
+          "1995",
+          "1996",
+          "1997",
+          "1998",
+          "1999",
+          "2000",
+          "2001",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ]
+      },
+      "USDJPY": {
+        "already_measured_in_R17": true,
+        "bytes": 665147502,
+        "duplicate_copies": [
+          {
+            "bytes": 16251036,
+            "files": 1,
+            "root": "bases",
+            "server": "Default"
+          },
+          {
+            "bytes": 57770792,
+            "files": 30,
+            "root": "tester_bases",
+            "server": "MetaQuotes-Demo"
+          }
+        ],
+        "files": 31,
+        "root": "bases",
+        "server": "MetaQuotes-Demo",
+        "years": [
+          "1996",
+          "1997",
+          "1998",
+          "1999",
+          "2000",
+          "2001",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ]
+      },
+      "XAUUSD": {
+        "already_measured_in_R17": true,
+        "bytes": 428022471,
+        "duplicate_copies": [
+          {
+            "bytes": 47431365,
+            "files": 23,
+            "root": "tester_bases",
+            "server": "MetaQuotes-Demo"
+          }
+        ],
+        "files": 23,
+        "root": "bases",
+        "server": "MetaQuotes-Demo",
+        "years": [
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ]
+      }
+    },
+    "mt5_duplicate_copy_files_skipped": 171,
+    "mt5_roots_searched": [
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases",
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/Custom/history",
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/Default/history",
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/history",
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Tester/bases",
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Tester/bases/MetaQuotes-Demo/history"
+    ],
+    "tick_cache_dirs_searched": [
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/Custom/ticks",
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/Default/ticks",
+      "/Users/ahmedhassan/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/Bases/MetaQuotes-Demo/ticks"
+    ],
+    "tick_cache_symbols": {
+      "AMD": {
+        "already_measured_in_R17": false,
+        "first_tick": "2026-10-15 20:53:39",
+        "last_tick": "2026-10-20 20:43:02",
+        "records": 2048,
+        "span_days": 4.992627314814815,
+        "status": "READ"
+      },
+      "AUDUSD": {
+        "already_measured_in_R17": false,
+        "first_tick": "2026-10-15 21:29:32",
+        "last_tick": "2026-10-20 20:58:01",
+        "records": 2048,
+        "span_days": 4.978113425925926,
+        "status": "READ"
+      },
+      "EURUSD": {
+        "already_measured_in_R17": true,
+        "first_tick": "2026-10-20 20:51:07",
+        "last_tick": "2026-10-20 20:58:01",
+        "records": 548,
+        "span_days": 0.004791666666666666,
+        "status": "READ"
+      },
+      "GBPJPY": {
+        "already_measured_in_R17": true,
+        "first_tick": "2026-10-20 10:30:43",
+        "last_tick": "2026-10-20 20:58:01",
+        "records": 2048,
+        "span_days": 0.435625,
+        "status": "READ"
+      },
+      "GBPUSD": {
+        "already_measured_in_R17": true,
+        "first_tick": "2026-10-20 10:13:58",
+        "last_tick": "2026-10-20 20:58:01",
+        "records": 2048,
+        "span_days": 0.44725694444444447,
+        "status": "READ"
+      },
+      "INTC": {
+        "already_measured_in_R17": false,
+        "first_tick": "2026-10-15 21:23:46",
+        "last_tick": "2026-10-20 20:43:02",
+        "records": 2048,
+        "span_days": 4.971712962962963,
+        "status": "READ"
+      },
+      "MSFT": {
+        "already_measured_in_R17": false,
+        "first_tick": "2026-10-20 20:36:35",
+        "last_tick": "2026-10-20 20:43:02",
+        "records": 2048,
+        "span_days": 0.004479166666666667,
+        "status": "READ"
+      },
+      "NVDA": {
+        "already_measured_in_R17": false,
+        "first_tick": "2026-10-15 21:27:51",
+        "last_tick": "2026-10-20 20:43:02",
+        "records": 2048,
+        "span_days": 4.968877314814815,
+        "status": "READ"
+      },
+      "NZDUSD": {
+        "already_measured_in_R17": false,
+        "first_tick": "2026-10-15 20:49:34",
+        "last_tick": "2026-10-20 20:58:01",
+        "records": 2048,
+        "span_days": 5.005868055555555,
+        "status": "READ"
+      },
+      "US500": {
+        "already_measured_in_R17": true,
+        "first_tick": "2026-10-20 09:41:30",
+        "last_tick": "2026-10-20 20:58:00",
+        "records": 1505,
+        "span_days": 0.46979166666666666,
+        "status": "READ"
+      },
+      "USDCAD": {
+        "already_measured_in_R17": false,
+        "first_tick": "2026-10-20 10:03:49",
+        "last_tick": "2026-10-20 20:58:02",
+        "records": 2048,
+        "span_days": 0.4543171296296296,
+        "status": "READ"
+      },
+      "USDCHF": {
+        "already_measured_in_R17": true,
+        "first_tick": "2026-10-20 09:53:28",
+        "last_tick": "2026-10-20 20:58:01",
+        "records": 2048,
+        "span_days": 0.46149305555555553,
+        "status": "READ"
+      },
+      "USDCNH": {
+        "already_measured_in_R17": false,
+        "first_tick": "2026-10-20 09:59:43",
+        "last_tick": "2026-10-20 20:58:02",
+        "records": 2048,
+        "span_days": 0.45716435185185184,
+        "status": "READ"
+      },
+      "USDJPY": {
+        "already_measured_in_R17": true,
+        "first_tick": "2026-10-20 10:23:50",
+        "last_tick": "2026-10-20 20:58:02",
+        "records": 2048,
+        "span_days": 0.4404166666666667,
+        "status": "READ"
+      },
+      "USDSEK": {
+        "already_measured_in_R17": false,
+        "first_tick": "2026-10-20 10:08:05",
+        "last_tick": "2026-10-20 20:58:02",
+        "records": 2048,
+        "span_days": 0.45135416666666667,
+        "status": "READ"
+      },
+      "XAUUSD": {
+        "already_measured_in_R17": true,
+        "first_tick": "2026-10-20 10:25:56",
+        "last_tick": "2026-10-20 20:58:02",
+        "records": 2048,
+        "span_days": 0.43895833333333334,
+        "status": "READ"
+      }
+    },
+    "tick_cache_symbols_not_in_R17": [
+      "AMD",
+      "AUDUSD",
+      "INTC",
+      "MSFT",
+      "NVDA",
+      "NZDUSD",
+      "USDCAD",
+      "USDCNH",
+      "USDSEK"
+    ]
+  },
+  "grid_declared_before_run": {
+    "atr_mult": [
+      2.0,
+      5.0,
+      15.0
+    ],
+    "hold_bars": [
+      48,
+      120,
+      480
+    ],
+    "open_hour": [
+      6,
+      8
+    ],
+    "range_bars": 3,
+    "session_hours": 16
+  },
+  "grid_results": [],
+  "harness_control": {
+    "note": "trades/bps/t/loo/cells exact within float summation order; the engine and the metrics aggregator are R17's, not a lookalike",
+    "rows": [
+      {
+        "measured": {
+          "gross_bps": 27.666073437668327,
+          "loo_bps": 26.551964846624454,
+          "t_stat": 3.706615719789431,
+          "trades": 561
+        },
+        "measured_cells": [
+          18,
+          18
+        ],
+        "recorded": {
+          "gross_bps": 27.666073437672043,
+          "loo_bps": 26.55196484662817,
+          "t_stat": 3.7066157197900895,
+          "trades": 561
+        },
+        "recorded_cells": [
+          18,
+          18
+        ],
+        "reproduced": true,
+        "symbol": "EURUSD"
+      },
+      {
+        "measured": {
+          "gross_bps": 14.279216003824192,
+          "loo_bps": 12.798623770301509,
+          "t_stat": 1.8326588473119327,
+          "trades": 543
+        },
+        "measured_cells": [
+          18,
+          16
+        ],
+        "recorded": {
+          "gross_bps": 14.279216003840581,
+          "loo_bps": 12.7986237703179,
+          "t_stat": 1.8326588473142578,
+          "trades": 543
+        },
+        "recorded_cells": [
+          18,
+          16
+        ],
+        "reproduced": true,
+        "symbol": "GBPUSD"
+      }
+    ],
+    "run": true,
+    "tolerance": 1e-08,
+    "validated": true
+  },
+  "non_qualifying_grid_attempts": [
+    {
+      "bars_with_a_previous_hour_bar": 0,
+      "cells_attempted": 18,
+      "cells_measured": 0,
+      "gross_bps": null,
+      "h1_bars": 2514,
+      "status": "NOT MEASURED -- the grid produced no trades on 2514 H1 bars: no session window exists in a daily series",
+      "symbol": "SP500R",
+      "t_stat": null,
+      "trades": 0,
+      "trades_at_a_forced_1.0_lot_one_cell": 0
+    }
+  ],
+  "not_measured_rule": "null plus a reason where an instrument cannot be measured; never 0.0. A grid that runs and makes no trades reports trades=0 with gross_bps=null -- a measured absence, not a zero return.",
+  "pooled": {
+    "mean_bps": null,
+    "n": 0,
+    "note": "no new instrument qualified, so there is nothing to pool -- a data-availability result, NOT a measured zero",
+    "positive": null,
+    "sd_bps": null,
+    "se_bps": null,
+    "t_stat": null
+  },
+  "qualification_declared_before_run": {
+    "A_min_years": 5.0,
+    "B_must_be_intraday": ">1 distinct hour-of-day, because a session window and a >=3-bar opening range cannot exist in a daily series",
+    "C_min_h1_bars": 5000,
+    "material_edge_bps": 5.0
+  },
+  "qualifying_count": 0,
+  "qualifying_instruments": [],
+  "question": "does the session-break mechanism replicate on instruments it was never fitted to, and how many such instruments actually exist on disk?",
+  "reading": "R17's positive results stand unchanged: EURUSD (27.67 bps, t 3.71) and USDCHF (11.48 bps, t 3.72) clear the pooled 3.542 bar; GBPUSD (14.28 bps) does not at t 1.83. R28 neither adds nor subtracts an instrument, so it cannot move that verdict. What it does establish is that the programme's claim of GENERALITY is untested rather than supported: this disk holds intraday history for exactly the seven instruments R17 used. Widening the family needs history for other symbols pulled through the terminal, which this run neither does nor is permitted to do.",
+  "replicates_on_new_instruments": null,
+  "replication_status": "NOT TESTABLE -- no qualifying new instrument exists on disk, so the question was never put to the mechanism",
+  "tick_caches_without_bars": [
+    {
+      "bytes": 123312,
+      "first_tick": "2026-10-15 20:53:39",
+      "last_tick": "2026-10-20 20:43:02",
+      "monotonic": true,
+      "price_max": 558.83,
+      "price_min": 540.14,
+      "record_bytes": 60,
+      "record_offset": 432,
+      "records": 2048,
+      "span_days": 4.992627314814815,
+      "span_years": 0.01366906862372297,
+      "status": "READ",
+      "symbol": "AMD"
+    },
+    {
+      "bytes": 123312,
+      "first_tick": "2026-10-15 21:29:32",
+      "last_tick": "2026-10-20 20:58:01",
+      "monotonic": true,
+      "price_max": 0.7004,
+      "price_min": 0.69176,
+      "record_bytes": 60,
+      "record_offset": 432,
+      "records": 2048,
+      "span_days": 4.978113425925926,
+      "span_years": 0.013629331761604179,
+      "status": "READ",
+      "symbol": "AUDUSD"
+    },
+    {
+      "bytes": 123312,
+      "first_tick": "2026-10-15 21:23:46",
+      "last_tick": "2026-10-20 20:43:02",
+      "monotonic": true,
+      "price_max": 95.72,
+      "price_min": 92.42,
+      "record_bytes": 60,
+      "record_offset": 432,
+      "records": 2048,
+      "span_days": 4.971712962962963,
+      "span_years": 0.01361180824904302,
+      "status": "READ",
+      "symbol": "INTC"
+    },
+    {
+      "bytes": 123312,
+      "first_tick": "2026-10-20 20:36:35",
+      "last_tick": "2026-10-20 20:43:02",
+      "monotonic": true,
+      "price_max": 534.21,
+      "price_min": 533.48,
+      "record_bytes": 60,
+      "record_offset": 432,
+      "records": 2048,
+      "span_days": 0.004479166666666667,
+      "span_years": 1.2263289984029205e-05,
+      "status": "READ",
+      "symbol": "MSFT"
+    },
+    {
+      "bytes": 123312,
+      "first_tick": "2026-10-15 21:27:51",
+      "last_tick": "2026-10-20 20:43:02",
+      "monotonic": true,
+      "price_max": 217.42,
+      "price_min": 216.81,
+      "record_bytes": 60,
+      "record_offset": 432,
+      "records": 2048,
+      "span_days": 4.968877314814815,
+      "span_years": 0.013604044667528584,
+      "status": "READ",
+      "symbol": "NVDA"
+    },
+    {
+      "bytes": 123312,
+      "first_tick": "2026-10-15 20:49:34",
+      "last_tick": "2026-10-20 20:58:01",
+      "monotonic": true,
+      "price_max": 0.56877,
+      "price_min": 0.56125,
+      "record_bytes": 60,
+      "record_offset": 432,
+      "records": 2048,
+      "span_days": 5.005868055555555,
+      "span_years": 0.013705319796182218,
+      "status": "READ",
+      "symbol": "NZDUSD"
+    },
+    {
+      "bytes": 123312,
+      "first_tick": "2026-10-20 10:03:49",
+      "last_tick": "2026-10-20 20:58:02",
+      "monotonic": true,
+      "price_max": 1.4078300000000001,
+      "price_min": 1.40603,
+      "record_bytes": 60,
+      "record_offset": 432,
+      "records": 2048,
+      "span_days": 0.4543171296296296,
+      "span_years": 0.0012438525109640783,
+      "status": "READ",
+      "symbol": "USDCAD"
+    },
+    {
+      "bytes": 123312,
+      "first_tick": "2026-10-20 09:59:43",
+      "last_tick": "2026-10-20 20:58:02",
+      "monotonic": true,
+      "price_max": 6.67831,
+      "price_min": 6.67478,
+      "record_bytes": 60,
+      "record_offset": 432,
+      "records": 2048,
+      "span_days": 0.45716435185185184,
+      "span_years": 0.0012516477805663295,
+      "status": "READ",
+      "symbol": "USDCNH"
+    },
+    {
+      "bytes": 123312,
+      "first_tick": "2026-10-20 10:08:05",
+      "last_tick": "2026-10-20 20:58:02",
+      "monotonic": true,
+      "price_max": 9.9032,
+      "price_min": 9.89064,
+      "record_bytes": 60,
+      "record_offset": 432,
+      "records": 2048,
+      "span_days": 0.45135416666666667,
+      "span_years": 0.0012357403604836869,
+      "status": "READ",
+      "symbol": "USDSEK"
+    }
+  ],
+  "unit": "R28",
+  "verdict": "ZERO new instruments qualify. The disk holds MT5 bar history for exactly 8 symbols: 7 are the seven R17 already measured (EURUSD, GBPUSD, USDCHF, USDJPY, GBPJPY, XAUUSD, US500), and the only other one, SP500R, carries DAILY bars -- one 00:00 bar per trading day, 100% of them with o=h=l=c, 229 bars/yr over 10.00 years -- so a 16-hour session window and a 3-bar opening range cannot be expressed; the declared 18-cell grid was run on it anyway and produced 0 trades. 9 further symbols (AMD, AUDUSD, INTC, MSFT, NVDA, NZDUSD, USDCAD, USDCNH, USDSEK) have tick caches only, each spanning 2.9 days on average, nowhere near 5 years of bars. The mechanism therefore CANNOT BE SHOWN TO REPLICATE on instruments it has never seen: there are none on this disk to test it on. That is an absence of evidence caused by data availability, NOT evidence of absence -- and it leaves R17's seven-instrument result exactly where it was.",
+  "wave": "WAVE_PARAMS"
+}

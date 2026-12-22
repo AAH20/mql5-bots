@@ -1,0 +1,120 @@
+{
+  "bots_withheld": true,
+  "capture_blocked": {
+    "blocked": true,
+    "never_faked": "a capture cannot be produced on this host and is NOT faked; this is a render of the same drawing from measured levels",
+    "reason": "A live capture is BLOCKED on this host: MetaTrader 5 runs under Wine and launching terminal64.exe crashes wineserver, so no live chart can be screenshotted. This render is drawn from the bot's own recorded levels."
+  },
+  "deliverable": "the demo artifact - a real position drawn from MEASURED levels, money at every level, and at least one honest losing state",
+  "doc": "docs/DEMO_ARTIFACT.md",
+  "honest_label": "RENDER FROM MEASURED DATA \u00b7 NOT A LIVE SESSION CAPTURE",
+  "is_a_live_capture": false,
+  "kind": "render",
+  "no_performance_claim": true,
+  "positions": {
+    "buy": {
+      "bot_id": "Apex_FadeExtreme",
+      "comment": "sl 1.12813",
+      "cross_check_gross_matches_report": true,
+      "entry_price": 1.13419,
+      "entry_time": "2020.03.10 08:00:00",
+      "exit_price": 1.12813,
+      "exit_time": "2020.03.10 21:14:40",
+      "lots": 0.07,
+      "mae_money": -47.320000000000704,
+      "mae_price": 1.12743,
+      "mae_time": 1583874000,
+      "mark_is_measured_bar_close": true,
+      "mark_price": 1.12998,
+      "mark_time": 1583874000,
+      "money_at_entry": 0.0,
+      "money_at_exit_gross": -42.41999999999969,
+      "money_at_mark": -29.470000000000333,
+      "money_at_stop": -42.41999999999969,
+      "money_at_take": 54.810000000000024,
+      "n_life_bars": 14,
+      "realised_net": -42.42,
+      "report_profit_field": -42.42,
+      "reward_risk": 1.292079207920802,
+      "risk_of_deposit": 0.004241999999999969,
+      "side": "buy",
+      "sl_pips": 60.59999999999954,
+      "span_hours": 13.244444444444444,
+      "stop_price": 1.12813,
+      "symbol": "EURUSD",
+      "take_price": 1.14202,
+      "timeframe": "H1",
+      "tp_pips": 78.30000000000003,
+      "year": 2020
+    },
+    "sell": {
+      "bot_id": "Apex_FadeExtreme",
+      "comment": "sl 1.04549",
+      "cross_check_gross_matches_report": true,
+      "entry_price": 1.04135,
+      "entry_time": "2022.11.30 22:00:00",
+      "exit_price": 1.04549,
+      "exit_time": "2022.12.01 08:53:40",
+      "lots": 0.08,
+      "mae_money": -34.31999999999924,
+      "mae_price": 1.04564,
+      "mae_time": 1669881600,
+      "mark_is_measured_bar_close": true,
+      "mark_price": 1.04458,
+      "mark_time": 1669878000,
+      "money_at_entry": 0.0,
+      "money_at_exit_gross": -33.12000000000026,
+      "money_at_mark": -25.84000000000053,
+      "money_at_stop": -33.12000000000026,
+      "money_at_take": 48.479999999999634,
+      "n_life_bars": 11,
+      "realised_net": -33.36,
+      "report_profit_field": -33.12,
+      "reward_risk": 1.4637681159420064,
+      "risk_of_deposit": 0.003312000000000026,
+      "side": "sell",
+      "sl_pips": 41.400000000000325,
+      "span_hours": 10.894444444444444,
+      "stop_price": 1.04549,
+      "symbol": "EURUSD",
+      "take_price": 1.03529,
+      "timeframe": "H1",
+      "tp_pips": 60.59999999999954,
+      "year": 2022
+    }
+  },
+  "renders": [
+    {
+      "png": "docs/demo/position_render_buy.png",
+      "selection": "largest realised loss among stop-outs held >=8h with TP and SL >=25 pips from entry",
+      "side": "buy"
+    },
+    {
+      "png": "docs/demo/position_render_sell.png",
+      "selection": "largest realised loss among stop-outs held >=8h with TP and SL >=25 pips from entry",
+      "side": "sell"
+    },
+    {
+      "kind": "levels_and_money_card",
+      "png": "docs/demo/levels_and_money_card.png",
+      "side": "buy"
+    }
+  ],
+  "source_records": {
+    "levels_side_lots_times_pnl": {
+      "frozen": true,
+      "parser": "mql5bots.respec.fade_extreme.load_all_trades",
+      "path": "docs/multi_year_fade/Apex_FadeExtreme_<year>.htm"
+    },
+    "money_per_level": {
+      "basis": "reproduces every deal's reported Profit exactly (report-verified)",
+      "identity": "direction * (level - entry) * lots * 100000"
+    },
+    "price_path_h1_bars": {
+      "decoder": "mql5bots.respec.fade_extreme.load_h1_bars",
+      "source": "terminal's own EURUSD .hcc history (bases/MetaQuotes-Demo/history/EURUSD/<year>.hcc)"
+    }
+  },
+  "tool": "tools/demo_render.py",
+  "unit": "M5"
+}

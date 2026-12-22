@@ -1,0 +1,1269 @@
+{
+  "attacks_r54": {
+    "r54_headline": {
+      "compressed_mean_bps": 9.393997271622258,
+      "compressed_net_bps": 9.215997271622259,
+      "compressed_t": 21.67491711282092,
+      "compressed_trades": 12615,
+      "difference_bps": 7.070502703476728,
+      "difference_t": 8.138379996227503,
+      "uncompressed_mean_bps": 2.32349456814553,
+      "uncompressed_net_bps": 2.145494568145531,
+      "uncompressed_t": 3.0858152249853825,
+      "uncompressed_trades": 10173
+    },
+    "r54_record": "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_params/R54_compression_break.json",
+    "what_is_added": "a per-trade instrument tag and one record per skipped day carrying its two hypothetical payoffs; nothing in the rule changes",
+    "what_is_reused": "compression_break.load_days, label_days and simulate, imported by path: this tool runs no new rule, no new tercile and no new entry, so every number below describes the declared R54 rule"
+  },
+  "baseline_gate": {
+    "checks": [
+      {
+        "delta": 0,
+        "field": "compressed_trades",
+        "passed": true,
+        "recomputed": 12615,
+        "recorded": 12615
+      },
+      {
+        "delta": 0.0,
+        "field": "compressed_gross_bps",
+        "passed": true,
+        "recomputed": 9.393997271622258,
+        "recorded": 9.393997271622258
+      },
+      {
+        "delta": 0.0,
+        "field": "compressed_net_bps",
+        "passed": true,
+        "recomputed": 9.215997271622259,
+        "recorded": 9.215997271622259
+      },
+      {
+        "delta": 0.0,
+        "field": "compressed_t_stat",
+        "passed": true,
+        "recomputed": 21.67491711282092,
+        "recorded": 21.67491711282092
+      },
+      {
+        "delta": 0,
+        "field": "control_trades",
+        "passed": true,
+        "recomputed": 10173,
+        "recorded": 10173
+      },
+      {
+        "delta": 0.0,
+        "field": "control_gross_bps",
+        "passed": true,
+        "recomputed": 2.32349456814553,
+        "recorded": 2.32349456814553
+      }
+    ],
+    "passed": true,
+    "per_instrument_counts_match": [
+      {
+        "counts_match_r54": true,
+        "recomputed": {
+          "ambiguous_skipped": 210,
+          "close_exits": 1870,
+          "gap_entries": 64,
+          "labelled_days": 2524,
+          "long": 1118,
+          "no_trigger": 126,
+          "short": 1070,
+          "stop_exits": 318,
+          "triggered": 2188
+        },
+        "recorded": {
+          "ambiguous_skipped": 210,
+          "close_exits": 1870,
+          "gap_entries": 64,
+          "labelled_days": 2524,
+          "long": 1118,
+          "no_trigger": 126,
+          "short": 1070,
+          "stop_exits": 318,
+          "triggered": 2188
+        },
+        "symbol": "EURUSD"
+      },
+      {
+        "counts_match_r54": true,
+        "recomputed": {
+          "ambiguous_skipped": 179,
+          "close_exits": 1829,
+          "gap_entries": 70,
+          "labelled_days": 2443,
+          "long": 1101,
+          "no_trigger": 128,
+          "short": 1035,
+          "stop_exits": 307,
+          "triggered": 2136
+        },
+        "recorded": {
+          "ambiguous_skipped": 179,
+          "close_exits": 1829,
+          "gap_entries": 70,
+          "labelled_days": 2443,
+          "long": 1101,
+          "no_trigger": 128,
+          "short": 1035,
+          "stop_exits": 307,
+          "triggered": 2136
+        },
+        "symbol": "GBPUSD"
+      },
+      {
+        "counts_match_r54": true,
+        "recomputed": {
+          "ambiguous_skipped": 235,
+          "close_exits": 1751,
+          "gap_entries": 89,
+          "labelled_days": 2446,
+          "long": 1046,
+          "no_trigger": 127,
+          "short": 1038,
+          "stop_exits": 333,
+          "triggered": 2084
+        },
+        "recorded": {
+          "ambiguous_skipped": 235,
+          "close_exits": 1751,
+          "gap_entries": 89,
+          "labelled_days": 2446,
+          "long": 1046,
+          "no_trigger": 127,
+          "short": 1038,
+          "stop_exits": 333,
+          "triggered": 2084
+        },
+        "symbol": "USDCHF"
+      },
+      {
+        "counts_match_r54": true,
+        "recomputed": {
+          "ambiguous_skipped": 166,
+          "close_exits": 1806,
+          "gap_entries": 53,
+          "labelled_days": 2392,
+          "long": 1125,
+          "no_trigger": 164,
+          "short": 937,
+          "stop_exits": 256,
+          "triggered": 2062
+        },
+        "recorded": {
+          "ambiguous_skipped": 166,
+          "close_exits": 1806,
+          "gap_entries": 53,
+          "labelled_days": 2392,
+          "long": 1125,
+          "no_trigger": 164,
+          "short": 937,
+          "stop_exits": 256,
+          "triggered": 2062
+        },
+        "symbol": "USDJPY"
+      },
+      {
+        "counts_match_r54": true,
+        "recomputed": {
+          "ambiguous_skipped": 170,
+          "close_exits": 1922,
+          "gap_entries": 76,
+          "labelled_days": 2546,
+          "long": 1153,
+          "no_trigger": 155,
+          "short": 1068,
+          "stop_exits": 299,
+          "triggered": 2221
+        },
+        "recorded": {
+          "ambiguous_skipped": 170,
+          "close_exits": 1922,
+          "gap_entries": 76,
+          "labelled_days": 2546,
+          "long": 1153,
+          "no_trigger": 155,
+          "short": 1068,
+          "stop_exits": 299,
+          "triggered": 2221
+        },
+        "symbol": "GBPJPY"
+      },
+      {
+        "counts_match_r54": true,
+        "recomputed": {
+          "ambiguous_skipped": 302,
+          "close_exits": 1342,
+          "gap_entries": 81,
+          "labelled_days": 1777,
+          "long": 725,
+          "no_trigger": 111,
+          "short": 638,
+          "stop_exits": 21,
+          "triggered": 1363
+        },
+        "recorded": {
+          "ambiguous_skipped": 302,
+          "close_exits": 1342,
+          "gap_entries": 81,
+          "labelled_days": 1777,
+          "long": 725,
+          "no_trigger": 111,
+          "short": 638,
+          "stop_exits": 21,
+          "triggered": 1363
+        },
+        "symbol": "XAUUSD"
+      },
+      {
+        "counts_match_r54": true,
+        "recomputed": {
+          "ambiguous_skipped": 127,
+          "close_exits": 530,
+          "gap_entries": 46,
+          "labelled_days": 730,
+          "long": 326,
+          "no_trigger": 42,
+          "short": 235,
+          "stop_exits": 31,
+          "triggered": 561
+        },
+        "recorded": {
+          "ambiguous_skipped": 127,
+          "close_exits": 530,
+          "gap_entries": 46,
+          "labelled_days": 730,
+          "long": 326,
+          "no_trigger": 42,
+          "short": 235,
+          "stop_exits": 31,
+          "triggered": 561
+        },
+        "symbol": "US500"
+      }
+    ],
+    "r54_record": "/Users/ahmedhassan/knowledge/mql5-bots/out/wave_params/R54_compression_break.json",
+    "recomputed_compressed": {
+      "gross_bps": 9.393997271622258,
+      "n": 12615,
+      "net_bps": 9.215997271622259,
+      "sd_bps": 48.67843549943331,
+      "t_stat": 21.67491711282092,
+      "t_stat_net": 21.264214923483813,
+      "win_rate": 0.540864050733254
+    },
+    "recomputed_control": {
+      "gross_bps": 2.32349456814553,
+      "n": 10173,
+      "net_bps": 2.145494568145531,
+      "sd_bps": 75.94448935943778,
+      "t_stat": 3.0858152249853825,
+      "t_stat_net": 2.849414797122195,
+      "win_rate": 0.4860906320652708
+    },
+    "recomputed_difference": {
+      "mean_diff_bps": 7.070502703476728,
+      "se_diff_bps": 0.868785029299961,
+      "t_stat": 8.138379996227503,
+      "welch_df": 16562.75257896797
+    },
+    "tolerance_bps_and_t": 1e-06,
+    "why": "R54's recorded pooled compressed figures must be re-derived from the bars before any attack is run; otherwise a robustness table would be describing a different rule than the one on record"
+  },
+  "caveats": [
+    "this tool cannot settle the skip question from M1 bars: the ordering of the high and the low inside one minute is not in the data, which is why both extremes are reported and the arm is quoted as an interval rather than a point",
+    "the halves split at the midpoint of the TRADED calendar, not the calendar year: an instrument only enters after 250 labelled days, so 1999-2012 / 2013-2026 is a sample-size split, not a regime claim",
+    "leave-one-out drops an instrument's days from BOTH arms, so the difference stays a like-for-like comparison; dropping a symbol from one arm only would be a different statistic",
+    "equal weight is one point per instrument and therefore has 7 degrees of freedom; its t is a t over 7 numbers and is reported as such, not as a pooled t",
+    "no cost is re-declared here: net is R54's gross minus the same 0.178 bps round trip, so the difference of means is untouched by it and only the levels move",
+    "reading (a) does not hurt both arms equally in absolute bps: the control's skipped days are wider (its mean level distance is several times the treated arm's), so the difference can stay positive while the compressed LEVEL collapses. The level is what the skip convention controls; the difference moves the other way for the same reason, so a surviving difference is not evidence that the level survived",
+    "reading (a) is a hard floor only under the assumption that every skipped day was entered; if a day is skipped because the bar touched both levels, an entry may also never have been taken in the direction that lost, which is exactly why (b) exists and why the pair is an interval"
+  ],
+  "criteria_failed": [
+    "skip_bound"
+  ],
+  "criteria_passed": {
+    "equal_weight_by_instrument": true,
+    "halves": true,
+    "leave_one_instrument_out": true,
+    "per_year": true,
+    "skip_bound": false
+  },
+  "declared_criteria": {
+    "equal_weight_by_instrument": "instrument-equal-weight compressed gross mean > 0 with t >= 1.96, so a single long-history symbol cannot vote twice",
+    "halves": "compressed gross mean > 0 with per-trade t >= 1.96 in BOTH halves, and the compressed-minus-control difference > 0 in BOTH halves",
+    "leave_one_instrument_out": "compressed gross mean > 0 with t >= 1.96 after dropping EVERY instrument in turn",
+    "per_year": ">= 2/3 of traded years positive AND the mean with the single best year removed still > 0, so no one year carries the result",
+    "skip_bound": "under the hard worst-case skip reading (a) the compressed gross mean keeps at least HALF of its headline level and stays > 0, and the compressed-minus-control difference stays > 0. Half is the declared bar: the skip rule removes 11% of the treated days, so if restoring them at their worst-case loss takes away more than half the effect, the headline is a statement about the skip convention rather than about the rule. The bar is a convention, not a measured quantity"
+  },
+  "effect_on_family_trial_count": 0,
+  "elapsed_seconds": 421.5,
+  "equal_weight_vs_pooled": {
+    "compressed": {
+      "max_bps": 27.80033877778256,
+      "mean_bps": 11.005676779463043,
+      "min_bps": 5.0408769850022805,
+      "n": 7,
+      "sd_bps": 8.166748317038872,
+      "se_bps": 3.08674072384859,
+      "t_stat": 3.565468487337354,
+      "win_rate": 1.0
+    },
+    "control": {
+      "max_bps": 7.827548113880856,
+      "mean_bps": 2.9868496557464876,
+      "min_bps": 0.15778026914668442,
+      "n": 7,
+      "sd_bps": 3.1918487510540925,
+      "se_bps": 1.20640543111732,
+      "t_stat": 2.475825770263814,
+      "win_rate": 1.0
+    },
+    "difference": {
+      "mean_diff_bps": 8.018827123716555,
+      "se_diff_bps": 3.3141186400753204,
+      "t_stat": 2.4195956737186424,
+      "welch_df": 7.791226420068456
+    },
+    "equal_weight_minus_pooled_bps": 1.611679507840785,
+    "instruments": 7,
+    "instruments_positive": 7,
+    "instruments_positive_difference": 7,
+    "passes": true,
+    "per_instrument_gross_bps": {
+      "EURUSD": 6.403570571656579,
+      "GBPJPY": 6.876771684352601,
+      "GBPUSD": 5.0408769850022805,
+      "US500": 15.550271889127167,
+      "USDCHF": 6.793198693824968,
+      "USDJPY": 8.574708854495139,
+      "XAUUSD": 27.80033877778256
+    },
+    "per_instrument_gross_bps_control": {
+      "EURUSD": 0.36715161729251733,
+      "GBPJPY": 2.6254882202176133,
+      "GBPUSD": 1.5804167064259027,
+      "US500": 7.166234044529112,
+      "USDCHF": 1.183328618732726,
+      "USDJPY": 0.15778026914668442,
+      "XAUUSD": 7.827548113880856
+    },
+    "pooled_compressed_gross_bps": 9.393997271622258,
+    "pooled_control_gross_bps": 2.32349456814553,
+    "why": "pooled bps weights by trade count, so a symbol with a long history and many compressed days contributes most of the mean; equal weight asks whether the average instrument shows the effect"
+  },
+  "halves": {
+    "both_halves_difference_positive": true,
+    "both_halves_positive": true,
+    "both_halves_t_ge_1_96": true,
+    "first_half": {
+      "control": {
+        "gross_bps": 1.2145588393357571,
+        "n": 4311,
+        "net_bps": 1.0365588393357583,
+        "sd_bps": 75.25741894639947,
+        "t_stat": 1.059639773043617,
+        "t_stat_net": 0.9043439788069896,
+        "win_rate": 0.46880074228717233
+      },
+      "difference_bps": 11.173537653119151,
+      "difference_t": 8.24983339246101,
+      "gross_bps": 12.388096492454908,
+      "n": 5368,
+      "net_bps": 12.21009649245491,
+      "sd_bps": 52.86447781158407,
+      "t_stat": 17.169074550279333,
+      "t_stat_net": 16.922378435843108,
+      "t_stat_year_clustered": 5.960190140206953,
+      "win_rate": 0.5570044709388972,
+      "years": 14
+    },
+    "median_split_note": "traded years rather than calendar years, because an instrument only enters once it has 250 labelled days",
+    "passes": true,
+    "second_half": {
+      "control": {
+        "gross_bps": 3.1390220207042008,
+        "n": 5862,
+        "net_bps": 2.9610220207042017,
+        "sd_bps": 76.44196916285793,
+        "t_stat": 3.144020747843489,
+        "t_stat_net": 2.9657372922242162,
+        "win_rate": 0.498805868304333
+      },
+      "difference_bps": 4.037185183658546,
+      "difference_t": 3.570069442055998,
+      "gross_bps": 7.176207204362747,
+      "n": 7247,
+      "net_bps": 6.998207204362748,
+      "sd_bps": 45.20529946812413,
+      "t_stat": 13.5140259950315,
+      "t_stat_net": 13.178821539723522,
+      "t_stat_year_clustered": 8.964840454876274,
+      "win_rate": 0.5289085138678074,
+      "years": 14
+    },
+    "split_year": 2013,
+    "weak_half": "second_half",
+    "why": "a rule that only works in one half of a 28-year sample is a regime description, not an edge; the split is at the midpoint of the traded calendar, fixed by year count and not chosen",
+    "years_first_half": [
+      1999,
+      2012
+    ],
+    "years_second_half": [
+      2013,
+      2026
+    ]
+  },
+  "instrument_counts_recomputed": {
+    "EURUSD": {
+      "COMPRESSED": {
+        "ambiguous_skipped": 210,
+        "close_exits": 1870,
+        "gap_entries": 64,
+        "labelled_days": 2524,
+        "long": 1118,
+        "no_trigger": 126,
+        "short": 1070,
+        "stop_exits": 318,
+        "triggered": 2188
+      },
+      "UNCOMPRESSED": {
+        "ambiguous_skipped": 32,
+        "close_exits": 1685,
+        "gap_entries": 71,
+        "labelled_days": 2272,
+        "long": 823,
+        "no_trigger": 509,
+        "short": 908,
+        "stop_exits": 46,
+        "triggered": 1731
+      }
+    },
+    "GBPJPY": {
+      "COMPRESSED": {
+        "ambiguous_skipped": 170,
+        "close_exits": 1922,
+        "gap_entries": 76,
+        "labelled_days": 2546,
+        "long": 1153,
+        "no_trigger": 155,
+        "short": 1068,
+        "stop_exits": 299,
+        "triggered": 2221
+      },
+      "UNCOMPRESSED": {
+        "ambiguous_skipped": 15,
+        "close_exits": 1621,
+        "gap_entries": 83,
+        "labelled_days": 2244,
+        "long": 862,
+        "no_trigger": 550,
+        "short": 817,
+        "stop_exits": 58,
+        "triggered": 1679
+      }
+    },
+    "GBPUSD": {
+      "COMPRESSED": {
+        "ambiguous_skipped": 179,
+        "close_exits": 1829,
+        "gap_entries": 70,
+        "labelled_days": 2443,
+        "long": 1101,
+        "no_trigger": 128,
+        "short": 1035,
+        "stop_exits": 307,
+        "triggered": 2136
+      },
+      "UNCOMPRESSED": {
+        "ambiguous_skipped": 23,
+        "close_exits": 1653,
+        "gap_entries": 60,
+        "labelled_days": 2235,
+        "long": 822,
+        "no_trigger": 505,
+        "short": 884,
+        "stop_exits": 53,
+        "triggered": 1706
+      }
+    },
+    "US500": {
+      "COMPRESSED": {
+        "ambiguous_skipped": 127,
+        "close_exits": 530,
+        "gap_entries": 46,
+        "labelled_days": 730,
+        "long": 326,
+        "no_trigger": 42,
+        "short": 235,
+        "stop_exits": 31,
+        "triggered": 561
+      },
+      "UNCOMPRESSED": {
+        "ambiguous_skipped": 41,
+        "close_exits": 552,
+        "gap_entries": 57,
+        "labelled_days": 718,
+        "long": 298,
+        "no_trigger": 122,
+        "short": 257,
+        "stop_exits": 3,
+        "triggered": 555
+      }
+    },
+    "USDCHF": {
+      "COMPRESSED": {
+        "ambiguous_skipped": 235,
+        "close_exits": 1751,
+        "gap_entries": 89,
+        "labelled_days": 2446,
+        "long": 1046,
+        "no_trigger": 127,
+        "short": 1038,
+        "stop_exits": 333,
+        "triggered": 2084
+      },
+      "UNCOMPRESSED": {
+        "ambiguous_skipped": 28,
+        "close_exits": 1630,
+        "gap_entries": 86,
+        "labelled_days": 2287,
+        "long": 839,
+        "no_trigger": 580,
+        "short": 840,
+        "stop_exits": 49,
+        "triggered": 1679
+      }
+    },
+    "USDJPY": {
+      "COMPRESSED": {
+        "ambiguous_skipped": 166,
+        "close_exits": 1806,
+        "gap_entries": 53,
+        "labelled_days": 2392,
+        "long": 1125,
+        "no_trigger": 164,
+        "short": 937,
+        "stop_exits": 256,
+        "triggered": 2062
+      },
+      "UNCOMPRESSED": {
+        "ambiguous_skipped": 21,
+        "close_exits": 1536,
+        "gap_entries": 77,
+        "labelled_days": 2168,
+        "long": 828,
+        "no_trigger": 561,
+        "short": 758,
+        "stop_exits": 50,
+        "triggered": 1586
+      }
+    },
+    "XAUUSD": {
+      "COMPRESSED": {
+        "ambiguous_skipped": 302,
+        "close_exits": 1342,
+        "gap_entries": 81,
+        "labelled_days": 1777,
+        "long": 725,
+        "no_trigger": 111,
+        "short": 638,
+        "stop_exits": 21,
+        "triggered": 1363
+      },
+      "UNCOMPRESSED": {
+        "ambiguous_skipped": 49,
+        "close_exits": 1232,
+        "gap_entries": 80,
+        "labelled_days": 1749,
+        "long": 666,
+        "no_trigger": 463,
+        "short": 571,
+        "stop_exits": 5,
+        "triggered": 1237
+      }
+    }
+  },
+  "leave_one_instrument_out": {
+    "headline_pooled_gross_bps": 9.393997271622258,
+    "max_gross_bps": 10.281320960163175,
+    "min_gross_bps": 7.1643631201028395,
+    "passes": true,
+    "rows": [
+      {
+        "delta_vs_headline_bps": 0.6275106569027429,
+        "difference_bps": 7.296872677137755,
+        "difference_t": 7.344545007615695,
+        "dropped": "EURUSD",
+        "equal_weight_gross_bps": 11.77269448076412,
+        "gross_bps": 10.021507928525,
+        "headline_when_this_is_dropped": 10.021507928525,
+        "n": 10427,
+        "net_bps": 9.843507928525002,
+        "t_stat": 20.50151254877437,
+        "t_stat_year_clustered": 8.774965376551283
+      },
+      {
+        "delta_vs_headline_bps": 0.887323688540917,
+        "difference_bps": 7.808105022926624,
+        "difference_t": 7.871464199746016,
+        "dropped": "GBPUSD",
+        "equal_weight_gross_bps": 11.999810078539836,
+        "gross_bps": 10.281320960163175,
+        "headline_when_this_is_dropped": 10.281320960163175,
+        "n": 10479,
+        "net_bps": 10.103320960163176,
+        "t_stat": 20.90859046415823,
+        "t_stat_year_clustered": 8.95742432369248
+      },
+      {
+        "delta_vs_headline_bps": 0.514677071135651,
+        "difference_bps": 7.359804376794614,
+        "difference_t": 7.584391157960348,
+        "dropped": "USDCHF",
+        "equal_weight_gross_bps": 11.70775646040272,
+        "gross_bps": 9.908674342757909,
+        "headline_when_this_is_dropped": 9.908674342757909,
+        "n": 10531,
+        "net_bps": 9.73067434275791,
+        "t_stat": 20.69107020137074,
+        "t_stat_year_clustered": 9.734998578048662
+      },
+      {
+        "delta_vs_headline_bps": 0.1600845935862889,
+        "difference_bps": 6.830584632778381,
+        "difference_t": 7.011035586003867,
+        "dropped": "USDJPY",
+        "equal_weight_gross_bps": 11.410838100291025,
+        "gross_bps": 9.554081865208547,
+        "headline_when_this_is_dropped": 9.554081865208547,
+        "n": 10553,
+        "net_bps": 9.376081865208548,
+        "t_stat": 19.703126755309253,
+        "t_stat_year_clustered": 6.9218500776242164
+      },
+      {
+        "delta_vs_headline_bps": 0.5378832046686455,
+        "difference_bps": 7.668080674077682,
+        "difference_t": 8.124074298179716,
+        "dropped": "GBPJPY",
+        "equal_weight_gross_bps": 11.693827628648116,
+        "gross_bps": 9.931880476290903,
+        "headline_when_this_is_dropped": 9.931880476290903,
+        "n": 10394,
+        "net_bps": 9.753880476290904,
+        "t_stat": 20.91010048127974,
+        "t_stat_year_clustered": 8.361980768433792
+      },
+      {
+        "delta_vs_headline_bps": -2.2296341515194182,
+        "difference_bps": 5.602788229226177,
+        "difference_t": 6.5155884527197525,
+        "dropped": "XAUUSD",
+        "equal_weight_gross_bps": 8.20656644640979,
+        "gross_bps": 7.1643631201028395,
+        "headline_when_this_is_dropped": 7.1643631201028395,
+        "n": 11252,
+        "net_bps": 6.9863631201028396,
+        "t_stat": 16.933971686203538,
+        "t_stat_year_clustered": 5.725829703727605
+      },
+      {
+        "delta_vs_headline_bps": -0.2865165140551067,
+        "difference_bps": 7.063433102438141,
+        "difference_t": 8.32418796815463,
+        "dropped": "US500",
+        "equal_weight_gross_bps": 10.248244261185688,
+        "gross_bps": 9.107480757567151,
+        "headline_when_this_is_dropped": 9.107480757567151,
+        "n": 12054,
+        "net_bps": 8.929480757567152,
+        "t_stat": 20.710817823566472,
+        "t_stat_year_clustered": 7.740146727760081
+      }
+    ],
+    "spread_bps": 3.1169578400603353,
+    "why": "R35 failed exactly here: a pooled effect that lived in one instrument. Dropping one symbol at a time shows whether the pooled figure is a property of the rule or of one series with a long history",
+    "worst_case_drop": "XAUUSD"
+  },
+  "not_measured_rule": "None wherever a statistic cannot be computed -- never 0. Reading (b) is labelled a scenario because an all-winners skip reading has no finite ceiling, so it cannot be reported as a bound",
+  "per_year": {
+    "best_year": {
+      "control_gross_bps": -1.623870860844125,
+      "difference_bps": 27.698994741612644,
+      "gross_bps": 26.07512388076852,
+      "n": 278,
+      "net_bps": 25.897123880768522,
+      "year": 2000
+    },
+    "mean_excluding_best_year_bps": 9.761471565102502,
+    "mean_of_yearly_means_bps": 10.344102004947716,
+    "negative_years": [
+      1999
+    ],
+    "passes": true,
+    "rows": [
+      {
+        "control_gross_bps": null,
+        "difference_bps": null,
+        "gross_bps": -3.6613711891897833,
+        "n": 17,
+        "net_bps": -3.839371189189783,
+        "year": 1999
+      },
+      {
+        "control_gross_bps": -1.623870860844125,
+        "difference_bps": 27.698994741612644,
+        "gross_bps": 26.07512388076852,
+        "n": 278,
+        "net_bps": 25.897123880768522,
+        "year": 2000
+      },
+      {
+        "control_gross_bps": -4.5185433369078165,
+        "difference_bps": 19.174339260109413,
+        "gross_bps": 14.655795923201595,
+        "n": 413,
+        "net_bps": 14.477795923201596,
+        "year": 2001
+      },
+      {
+        "control_gross_bps": -3.3123119692700915,
+        "difference_bps": 20.317213845564606,
+        "gross_bps": 17.004901876294515,
+        "n": 361,
+        "net_bps": 16.826901876294517,
+        "year": 2002
+      },
+      {
+        "control_gross_bps": -7.6345565893781275,
+        "difference_bps": 28.139396732975385,
+        "gross_bps": 20.504840143597256,
+        "n": 289,
+        "net_bps": 20.326840143597256,
+        "year": 2003
+      },
+      {
+        "control_gross_bps": -1.7415523361510963,
+        "difference_bps": 23.368461702114047,
+        "gross_bps": 21.626909365962952,
+        "n": 339,
+        "net_bps": 21.448909365962955,
+        "year": 2004
+      },
+      {
+        "control_gross_bps": 5.8678309354395894,
+        "difference_bps": 6.995319458062419,
+        "gross_bps": 12.863150393502009,
+        "n": 342,
+        "net_bps": 12.68515039350201,
+        "year": 2005
+      },
+      {
+        "control_gross_bps": 0.31510728757220563,
+        "difference_bps": 13.337756552209145,
+        "gross_bps": 13.65286383978135,
+        "n": 423,
+        "net_bps": 13.474863839781351,
+        "year": 2006
+      },
+      {
+        "control_gross_bps": -3.1074057313824377,
+        "difference_bps": 11.98504721635987,
+        "gross_bps": 8.877641484977433,
+        "n": 453,
+        "net_bps": 8.699641484977434,
+        "year": 2007
+      },
+      {
+        "control_gross_bps": 13.776952080174786,
+        "difference_bps": 9.29182070745721,
+        "gross_bps": 23.068772787631996,
+        "n": 170,
+        "net_bps": 22.890772787632,
+        "year": 2008
+      },
+      {
+        "control_gross_bps": 7.8120695234074455,
+        "difference_bps": 0.7507427862236407,
+        "gross_bps": 8.562812309631086,
+        "n": 629,
+        "net_bps": 8.384812309631087,
+        "year": 2009
+      },
+      {
+        "control_gross_bps": -4.139206211439484,
+        "difference_bps": 12.066719923576414,
+        "gross_bps": 7.927513712136929,
+        "n": 543,
+        "net_bps": 7.74951371213693,
+        "year": 2010
+      },
+      {
+        "control_gross_bps": 4.212009825105689,
+        "difference_bps": 4.981184792113623,
+        "gross_bps": 9.193194617219312,
+        "n": 447,
+        "net_bps": 9.015194617219315,
+        "year": 2011
+      },
+      {
+        "control_gross_bps": -6.610022654563739,
+        "difference_bps": 9.540742210184444,
+        "gross_bps": 2.9307195556207044,
+        "n": 664,
+        "net_bps": 2.7527195556207054,
+        "year": 2012
+      },
+      {
+        "control_gross_bps": 3.61340876926786,
+        "difference_bps": 2.3573007505992187,
+        "gross_bps": 5.9707095198670785,
+        "n": 423,
+        "net_bps": 5.7927095198670795,
+        "year": 2013
+      },
+      {
+        "control_gross_bps": -2.9806762036328833,
+        "difference_bps": 8.318628806855983,
+        "gross_bps": 5.3379526032230995,
+        "n": 655,
+        "net_bps": 5.1599526032231,
+        "year": 2014
+      },
+      {
+        "control_gross_bps": 10.125781903270205,
+        "difference_bps": 0.44795822021288956,
+        "gross_bps": 10.573740123483095,
+        "n": 332,
+        "net_bps": 10.395740123483096,
+        "year": 2015
+      },
+      {
+        "control_gross_bps": -1.1549028601419817,
+        "difference_bps": 8.292611914696822,
+        "gross_bps": 7.13770905455484,
+        "n": 418,
+        "net_bps": 6.959709054554841,
+        "year": 2016
+      },
+      {
+        "control_gross_bps": -5.61140863725378,
+        "difference_bps": 9.960511213430554,
+        "gross_bps": 4.349102576176772,
+        "n": 603,
+        "net_bps": 4.171102576176773,
+        "year": 2017
+      },
+      {
+        "control_gross_bps": -0.2118971781247105,
+        "difference_bps": 6.99804450274339,
+        "gross_bps": 6.78614732461868,
+        "n": 517,
+        "net_bps": 6.608147324618681,
+        "year": 2018
+      },
+      {
+        "control_gross_bps": 3.5850766302605304,
+        "difference_bps": -0.22857313819897707,
+        "gross_bps": 3.3565034920615533,
+        "n": 661,
+        "net_bps": 3.178503492061554,
+        "year": 2019
+      },
+      {
+        "control_gross_bps": 3.2429177043491615,
+        "difference_bps": 6.243901015763426,
+        "gross_bps": 9.486818720112588,
+        "n": 372,
+        "net_bps": 9.308818720112587,
+        "year": 2020
+      },
+      {
+        "control_gross_bps": 4.378894127164502,
+        "difference_bps": 3.082549153069942,
+        "gross_bps": 7.461443280234444,
+        "n": 697,
+        "net_bps": 7.283443280234445,
+        "year": 2021
+      },
+      {
+        "control_gross_bps": 11.013653453794893,
+        "difference_bps": 3.57936114315973,
+        "gross_bps": 14.593014596954623,
+        "n": 237,
+        "net_bps": 14.415014596954624,
+        "year": 2022
+      },
+      {
+        "control_gross_bps": 2.4228609712392966,
+        "difference_bps": 8.523829712757482,
+        "gross_bps": 10.94669068399678,
+        "n": 749,
+        "net_bps": 10.76869068399678,
+        "year": 2023
+      },
+      {
+        "control_gross_bps": -2.3368812319203713,
+        "difference_bps": 8.436808798304032,
+        "gross_bps": 6.09992756638366,
+        "n": 573,
+        "net_bps": 5.92192756638366,
+        "year": 2024
+      },
+      {
+        "control_gross_bps": 2.083100740728112,
+        "difference_bps": 8.062648147456285,
+        "gross_bps": 10.145748888184396,
+        "n": 515,
+        "net_bps": 9.967748888184397,
+        "year": 2025
+      },
+      {
+        "control_gross_bps": 3.790200419008082,
+        "difference_bps": 0.31627858854050306,
+        "gross_bps": 4.106479007548585,
+        "n": 495,
+        "net_bps": 3.9284790075485856,
+        "year": 2026
+      }
+    ],
+    "share_of_total_gross_from_best_year": 0.06116929734379163,
+    "share_years_positive": 0.9642857142857143,
+    "t_of_yearly_means": 8.142321936252552,
+    "why": "27 of 28 positive is a strong statement only if the years are not all shaped by one regime; the best and worst year are named, and the mean is also reported with the best year removed",
+    "worst_year": {
+      "control_gross_bps": null,
+      "difference_bps": null,
+      "gross_bps": -3.6613711891897833,
+      "n": 17,
+      "net_bps": -3.839371189189783,
+      "year": 1999
+    },
+    "years_positive": 27,
+    "years_traded": 28
+  },
+  "pooled_recomputed": {
+    "compressed": {
+      "gross_bps": 9.393997271622258,
+      "n": 12615,
+      "net_bps": 9.215997271622259,
+      "sd_bps": 48.67843549943331,
+      "t_stat": 21.67491711282092,
+      "t_stat_net": 21.264214923483813,
+      "win_rate": 0.540864050733254
+    },
+    "control": {
+      "gross_bps": 2.32349456814553,
+      "n": 10173,
+      "net_bps": 2.145494568145531,
+      "sd_bps": 75.94448935943778,
+      "t_stat": 3.0858152249853825,
+      "t_stat_net": 2.849414797122195,
+      "win_rate": 0.4860906320652708
+    },
+    "difference": {
+      "mean_diff_bps": 7.070502703476728,
+      "se_diff_bps": 0.868785029299961,
+      "t_stat": 8.138379996227503,
+      "welch_df": 16562.75257896797
+    },
+    "year_clustered_compressed_t": 8.142321936252552
+  },
+  "provenance": {
+    "EURUSD": {
+      "elapsed_seconds": 66.1,
+      "provenance": {
+        "daily_bars": 7218,
+        "days_dropped_low_coverage": 415,
+        "files": 30,
+        "first_day": "1999-01-04",
+        "hcc_errors": [],
+        "last_day": "2026-10-20",
+        "m1_rows": 10076279,
+        "status": "MEASURED",
+        "symbol": "EURUSD",
+        "utc_days_seen": 7633,
+        "years": 28
+      },
+      "status": "MEASURED"
+    },
+    "GBPJPY": {
+      "elapsed_seconds": 56.2,
+      "provenance": {
+        "daily_bars": 7208,
+        "days_dropped_low_coverage": 671,
+        "files": 31,
+        "first_day": "1999-01-07",
+        "hcc_errors": [],
+        "last_day": "2026-10-15",
+        "m1_rows": 10061632,
+        "status": "MEASURED",
+        "symbol": "GBPJPY",
+        "utc_days_seen": 7879,
+        "years": 28
+      },
+      "status": "MEASURED"
+    },
+    "GBPUSD": {
+      "elapsed_seconds": 76.4,
+      "provenance": {
+        "daily_bars": 7070,
+        "days_dropped_low_coverage": 963,
+        "files": 32,
+        "first_day": "1999-01-04",
+        "hcc_errors": [],
+        "last_day": "2026-10-20",
+        "m1_rows": 9762654,
+        "status": "MEASURED",
+        "symbol": "GBPUSD",
+        "utc_days_seen": 8033,
+        "years": 28
+      },
+      "status": "MEASURED"
+    },
+    "US500": {
+      "elapsed_seconds": 19.2,
+      "provenance": {
+        "daily_bars": 2429,
+        "days_dropped_low_coverage": 1206,
+        "files": 15,
+        "first_day": "2017-03-21",
+        "hcc_errors": [],
+        "last_day": "2026-10-19",
+        "m1_rows": 3208691,
+        "status": "MEASURED",
+        "symbol": "US500",
+        "utc_days_seen": 3635,
+        "years": 10
+      },
+      "status": "MEASURED"
+    },
+    "USDCHF": {
+      "elapsed_seconds": 82.6,
+      "provenance": {
+        "daily_bars": 7211,
+        "days_dropped_low_coverage": 955,
+        "files": 32,
+        "first_day": "1999-01-04",
+        "hcc_errors": [],
+        "last_day": "2026-10-20",
+        "m1_rows": 9953856,
+        "status": "MEASURED",
+        "symbol": "USDCHF",
+        "utc_days_seen": 8166,
+        "years": 28
+      },
+      "status": "MEASURED"
+    },
+    "USDJPY": {
+      "elapsed_seconds": 79.0,
+      "provenance": {
+        "daily_bars": 6925,
+        "days_dropped_low_coverage": 683,
+        "files": 31,
+        "first_day": "1999-01-04",
+        "hcc_errors": [],
+        "last_day": "2026-10-20",
+        "m1_rows": 9617853,
+        "status": "MEASURED",
+        "symbol": "USDJPY",
+        "utc_days_seen": 7608,
+        "years": 28
+      },
+      "status": "MEASURED"
+    },
+    "XAUUSD": {
+      "elapsed_seconds": 38.3,
+      "provenance": {
+        "daily_bars": 5356,
+        "days_dropped_low_coverage": 361,
+        "files": 23,
+        "first_day": "2004-06-25",
+        "hcc_errors": [],
+        "last_day": "2026-10-19",
+        "m1_rows": 7057419,
+        "status": "MEASURED",
+        "symbol": "XAUUSD",
+        "utc_days_seen": 5717,
+        "years": 23
+      },
+      "status": "MEASURED"
+    }
+  },
+  "question": "does R54's compression result survive halves, per-year, leave-one-instrument-out, equal weighting and the skip-asymmetry bound -- or is it a composition of the sample?",
+  "skip_asymmetry": {
+    "baseline": {
+      "compressed": {
+        "gross_bps": 9.393997271622258,
+        "n": 12615,
+        "net_bps": 9.215997271622259,
+        "sd_bps": 48.67843549943331,
+        "t_stat": 21.67491711282092,
+        "t_stat_net": 21.264214923483813,
+        "win_rate": 0.540864050733254
+      },
+      "control": {
+        "gross_bps": 2.32349456814553,
+        "n": 10173,
+        "net_bps": 2.145494568145531,
+        "sd_bps": 75.94448935943778,
+        "t_stat": 3.0858152249853825,
+        "t_stat_net": 2.849414797122195,
+        "win_rate": 0.4860906320652708
+      },
+      "difference_bps": 7.070502703476728
+    },
+    "bound": {
+      "compressed_gross_floor_bps": 2.4535320289916935,
+      "compressed_gross_scenario_ceiling_bps": 14.470957485649091,
+      "difference_ceiling_bps": 8.823211204263266,
+      "difference_floor_bps": 3.5478376935899085,
+      "headline_compressed_gross_bps": 9.393997271622258,
+      "headline_difference_bps": 7.070502703476728,
+      "statement": "the compressed arm is bracketed from below by the hard floor and above by the all-winners scenario; the headline is a point INSIDE that interval chosen by an unrecoverable intra-bar ordering, and the interval is wide enough that significance is not a property of the rule but of the skip convention"
+    },
+    "compressed_labelled_days": 14858,
+    "compressed_skip_rate": 0.09348499125050477,
+    "compressed_skipped": 1389,
+    "control_labelled_days": 13673,
+    "control_skip_rate": 0.015285599356395816,
+    "control_skipped": 209,
+    "passes": false,
+    "rate_multiple": 6.11588653286197,
+    "reading_a_all_losers": {
+      "compressed": {
+        "gross_bps": 2.4535320289916935,
+        "n": 14004,
+        "n_skips_added": 1389,
+        "net_bps": 2.2755320289916936,
+        "t_stat": 5.670058606715065
+      },
+      "control": {
+        "gross_bps": -1.0943056645982152,
+        "n": 10382,
+        "n_skips_added": 209,
+        "net_bps": -1.2723056645982151,
+        "t_stat": -1.3929840084254224
+      },
+      "damage_vs_baseline_bps": -6.940465242630564,
+      "difference": {
+        "mean_diff_bps": 3.5478376935899085,
+        "se_diff_bps": 0.8968757423694435,
+        "t_stat": 3.9557739450248994,
+        "welch_df": 16509.26561967841
+      },
+      "rule": "every skipped day entered at one level and stopped at the other: loss = the level distance from that bar. HARD FLOOR -- the bar touched both levels, so the stop filled at the level and the loss cannot exceed it"
+    },
+    "reading_b_all_winners": {
+      "compressed": {
+        "gross_bps": 14.470957485649091,
+        "n": 14004,
+        "n_skips_added": 1389,
+        "net_bps": 14.29295748564909,
+        "t_stat": 34.81982087489619
+      },
+      "control": {
+        "gross_bps": 5.647746281385824,
+        "n": 10382,
+        "n_skips_added": 209,
+        "net_bps": 5.469746281385824,
+        "t_stat": 7.206521890202272
+      },
+      "damage_vs_baseline_bps": 5.076960214026833,
+      "difference": {
+        "mean_diff_bps": 8.823211204263266,
+        "se_diff_bps": 0.8870761849852224,
+        "t_stat": 9.946396209937989,
+        "welch_df": 16096.880794235734
+      },
+      "rule": "every skipped day resolves in the favourable direction and takes the same level distance. DECLARED SCENARIO, no finite ceiling -- reported to size the interval, never as an achievable expectation"
+    },
+    "reading_b_close_exit": {
+      "compressed": {
+        "gross_bps": 10.042660442556208,
+        "n": 14004,
+        "n_skips_added": 1389,
+        "net_bps": 9.864660442556207,
+        "t_stat": 24.87157940572067
+      },
+      "control": {
+        "gross_bps": 2.503011312647513,
+        "n": 10382,
+        "n_skips_added": 209,
+        "net_bps": 2.325011312647513,
+        "t_stat": 3.366332780148937
+      },
+      "damage_vs_baseline_bps": 0.6486631709339505,
+      "difference": {
+        "mean_diff_bps": 7.539649129908695,
+        "se_diff_bps": 0.8461052635350367,
+        "t_stat": 8.911006058995499,
+        "welch_df": 16352.310854551291
+      },
+      "rule": "every skipped day enters on the better of its two sides and exits at the day's close, the exit the rule actually uses; a variant of (b) that respects the close exit"
+    },
+    "retained_share_of_headline_under_a": 0.2611808326156764,
+    "skipped_level_gap_bps": {
+      "compressed_max": 175.2975887679318,
+      "compressed_mean": 60.58028297157315,
+      "compressed_median": 58.21132474863434,
+      "compressed_min": 0.33476725306700045,
+      "control_mean": 167.4545055100629,
+      "control_median": 141.33779625330703,
+      "reading": "the level distance IS the (a) loss and the (b) mirror gain, so these are the per-day stakes of the skip decision"
+    },
+    "why": "a skip rule that fires six times more often on the treated side is not a neutral exclusion; it decides which tail is missing, and the tail it removes is the one the rule is built to trade"
+  },
+  "trials_definition": "zero new cells. Every statistic here is a re-cut of R54's existing trade list or of days R54 already counted and excluded; no parameter is searched, no arm is added and no threshold is chosen. The five robustness cuts are fixed in `declared_criteria` before the numbers are read and are not alternative configurations of the rule.",
+  "trials_in_this_test": 0,
+  "unit": "R56",
+  "verdict": "DOES NOT SURVIVE INTACT. The rule reproduces exactly (12615 trades, 9.394 bps gross, 9.216 net, t 21.67), so the arithmetic is not in question; what does not survive is the claim that the number is a property of compression. Failed: skip_bound. Halves give 12.388 bps (t 17.17) then 7.176 bps (t 13.51); 27 of 28 years are positive with the worst year 1999 at -3.661 bps; dropping XAUUSD leaves 7.164 bps (t 16.93); equal weight gives 11.006 bps (t 3.57). The decisive one is the skip bound: 1389 of 14858 compressed days (9.35%) are skipped because their first bar touched both levels, against 209 of 13673 (1.53%) in the control, and if every skipped day is a loser at the level distance the arm falls to 2.454 bps (t 5.67), 26.1% of the headline, with a compressed-minus-control difference of 3.548 bps (t 3.96). The skipped level distance is 60.580 bps on average, so the skip rule is deciding a tail roughly that size on one day in eleven. The single sensitivity that hurts it most is skip_bound: it moves the pooled compressed mean by 6.940 bps (reading_a_all_losers).",
+  "verdict_kind": "DOES NOT SURVIVE: skip_bound",
+  "wave": "WAVE_PARAMS",
+  "which_sensitivity_hurts_most": {
+    "damage_bps": {
+      "equal_weight_by_instrument": -1.611679507840785,
+      "halves": 2.2177900672595108,
+      "leave_one_instrument_out": 2.2296341515194182,
+      "per_year": -0.3674742934802442,
+      "skip_bound": 6.940465242630564
+    },
+    "detail": {
+      "equal_weight_by_instrument": "equal weight",
+      "halves": "second_half",
+      "leave_one_instrument_out": "XAUUSD",
+      "per_year": "mean_excluding_best_year",
+      "skip_bound": "reading_a_all_losers"
+    },
+    "metric": "bps of the pooled compressed gross mean, measured against the headline 9.393997 bps",
+    "note": "price of the test, not its p-value: the skip bound is the only cut that removes more than half the effect without touching a single traded day's realised P&L, because it re-admits days the rule refused to price",
+    "ranking": [
+      {
+        "damage_bps": 6.940465242630564,
+        "test": "skip_bound"
+      },
+      {
+        "damage_bps": 2.2296341515194182,
+        "test": "leave_one_instrument_out"
+      },
+      {
+        "damage_bps": 2.2177900672595108,
+        "test": "halves"
+      },
+      {
+        "damage_bps": -0.3674742934802442,
+        "test": "per_year"
+      },
+      {
+        "damage_bps": -1.611679507840785,
+        "test": "equal_weight_by_instrument"
+      }
+    ],
+    "worst": "skip_bound"
+  }
+}

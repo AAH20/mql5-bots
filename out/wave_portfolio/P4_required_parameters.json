@@ -1,0 +1,71 @@
+{
+ "bar_annual": 0.6629967973316078,
+ "bar_session": 0.04176487251837442,
+ "bots": [
+  {
+   "bot": "Apex_FadeExtreme",
+   "years": 28,
+   "mean_pct": -5.084,
+   "sd_pct": 6.317,
+   "required_mean_pct": 4.188,
+   "gap_pp": 9.272,
+   "trades": 11721,
+   "trades_per_year": 418.61,
+   "required_usd_per_rt": 1.0,
+   "earned_usd_per_rt": -1.214,
+   "multiple_needed": null
+  },
+  {
+   "bot": "Apex_GoldTrend",
+   "years": 23,
+   "mean_pct": 0.874,
+   "sd_pct": 8.025,
+   "required_mean_pct": 5.321,
+   "gap_pp": 4.446,
+   "trades": 2767,
+   "trades_per_year": 120.3,
+   "required_usd_per_rt": 4.423,
+   "earned_usd_per_rt": 0.727,
+   "multiple_needed": 6.1
+  },
+  {
+   "bot": "Apex_VolExpansion",
+   "years": 28,
+   "mean_pct": 0.507,
+   "sd_pct": 10.488,
+   "required_mean_pct": 6.954,
+   "gap_pp": 6.447,
+   "trades": 433,
+   "trades_per_year": 15.46,
+   "required_usd_per_rt": 44.967,
+   "earned_usd_per_rt": 3.276,
+   "multiple_needed": 13.7
+  },
+  {
+   "bot": "Apex_SessionBreak",
+   "years": 28,
+   "mean_pct": -2.216,
+   "sd_pct": 3.156,
+   "required_mean_pct": 2.092,
+   "gap_pp": 4.308,
+   "trades": 5922,
+   "trades_per_year": 211.5,
+   "required_usd_per_rt": 0.989,
+   "earned_usd_per_rt": -1.048,
+   "multiple_needed": null
+  },
+  {
+   "bot": "Apex_ExecutionAC",
+   "years": 28,
+   "mean_pct": 0.521,
+   "sd_pct": 8.944,
+   "required_mean_pct": 5.93,
+   "gap_pp": 5.408,
+   "trades": 3386,
+   "trades_per_year": 120.93,
+   "required_usd_per_rt": 4.903,
+   "earned_usd_per_rt": 0.431,
+   "multiple_needed": 11.4
+  }
+ ]
+}

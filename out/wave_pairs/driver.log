@@ -1,0 +1,71 @@
+=== START 2026-10-20T18:06:24Z free=5801060
+--- SNB window 2026-10-20T18:06:24Z
+=== START 2026-10-20T18:10:52Z free=4718880
+--- SNB window 2026-10-20T18:10:52Z
+=== START 2026-10-20T18:19:39Z free=8932068
+--- SNB window 2026-10-20T18:19:39Z
+=== START 2026-10-20T18:25:25Z free=8918276
+--- SNB window 2026-10-20T18:25:25Z
+=== START 2026-10-20T18:28:46Z free=8952524
+--- SNB window 2026-10-20T18:28:46Z
+--- SPAN 2010-2026 2026-10-20T18:29:31Z
+=== START 2026-10-20T18:30:40Z free=7855368
+--- SNB window 2026-10-20T18:30:40Z
+      retry 1/3 (MISSING)
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_FadeExtreme     SPAN  bars=None trades=None net=None
+      retry 3/3 (MISSING)
+  MISSING              Apex_FadeExtreme NO REPORT (rc=191) Apex_FadeExtreme USDCHF period=60 2015.01.12..2015.01.16
+      retry 1/3 (MISSING)
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_FadeExtreme     2015  bars=None trades=None net=None
+      retry 2/3 (MISSING)
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_GoldTrend   NO REPORT (rc=191) Apex_GoldTrend USDCHF period=240 2015.01.12..2015.01.16
+      retry 3/3 (MISSING)
+  MISSING              Apex_GoldTrend       SPAN  bars=None trades=None net=None
+      retry 1/3 (MISSING)
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_GoldTrend       2015  bars=None trades=None net=None
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_VolExpansion    SPAN  bars=None trades=None net=None
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_VolExpansion    2015  bars=None trades=None net=None
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_SessionBreak    SPAN  bars=None trades=None net=None
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_SessionBreak    2015  bars=None trades=None net=None
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_ExecutionAC     SPAN  bars=None trades=None net=None
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_ExecutionAC     2015  bars=None trades=None net=None
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_QuoteLadder     SPAN  bars=None trades=None net=None
+      retry 1/3 (MISSING)
+      retry 2/3 (MISSING)
+      retry 3/3 (MISSING)
+  MISSING              Apex_QuoteLadder     2015  bars=None trades=None net=None
+=== DONE 2026-10-20T18:48:06Z free=8943576

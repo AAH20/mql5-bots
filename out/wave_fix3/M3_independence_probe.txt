@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /Users/ahmedhassan/knowledge/mql5-bots
+configfile: pytest.ini
+plugins: anyio-4.12.1, benchmark-5.2.3, asyncio-1.2.0, cov-7.1.0, hypothesis-6.141.1, timeout-2.4.0, Faker-37.12.0
+asyncio: mode=strict, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 28 items
+
+tests/test_fix3_fade_extreme.py ..........F.......F.........             [100%]
+
+=================================== FAILURES ===================================
+________________ test_no_edge_identity_is_internally_consistent ________________
+
+books = {'k3': {'_trades': [Trade(year=2019, side='sell', lots=0.07, exit_time='2019.01.02 10:30:40', exit_price=1.14439, prof...ised_trades': 3314, ...}, 'join': {'declared_trades': 3319, 'exit_deals': 3319, 'matched': 3314, 'unmatched': 5}, ...}}
+
+    def test_no_edge_identity_is_internally_consistent(books):
+        """Hit rate, payoff ratio and break-even hit rate must agree; the shortfall is the spread."""
+        ne = k3.no_edge_identity([t for t in books["k3"]["_trades"] if t.realised])
+>       assert ne["n"] > 3000
+E       assert 2674 > 3000
+
+tests/test_fix3_fade_extreme.py:152: AssertionError
+______________________ test_record_exists_and_is_faithful ______________________
+
+books = {'k3': {'_trades': [Trade(year=2019, side='sell', lots=0.07, exit_time='2019.01.02 10:30:40', exit_price=1.14439, prof...ised_trades': 3314, ...}, 'join': {'declared_trades': 3319, 'exit_deals': 3319, 'matched': 3314, 'unmatched': 5}, ...}}
+
+    def test_record_exists_and_is_faithful(books):
+        assert os.path.exists(k3.RECORD_JSON), "a missing record FAILS the unit"
+        with open(k3.RECORD_JSON, "r", encoding="utf-8") as fh:
+            rec = json.load(fh)
+        assert rec["unit"] == "K3" and rec["bot_id"] == "Apex_FadeExtreme"
+        assert rec["k3"]["totals"]["realised_net"] == pytest.approx(
+            books["k3"]["totals"]["realised_net"], abs=0.01)
+        assert rec["pre_k3_g1_fixed"]["totals"]["realised_net"] == pytest.approx(-421.21, abs=0.01)
+        for key in ("defect", "fix", "rule", "verdict", "strict_verdict_vs_pre_k3",
+                    "substantive_verdict", "no_edge_identity", "loss_attribution", "candidate_rules",
+                    "disclosure", "owner_files", "mql5_compile", "fix_verification",
+                    "grid_completeness", "alternative_test_result", "pre_k3_test_result",
+                    "cross_hour_rule_bound_vs_actual", "information_ratio"):
+>           assert key in rec, "record is missing %s" % key
+E           AssertionError: record is missing candidate_rules
+E           assert 'candidate_rules' in {'alternative_test_result': {'gap_pp': 9.24, 'is': "buy-and-hold EURUSD, the SAME window and date axis (the brief's M1...states it. The measured result is the real grid.', 'filter_bound_net_6y': 498.15, 'measured_grid_net_6y': 366.79}, ...}
+
+tests/test_fix3_fade_extreme.py:244: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fix3_fade_extreme.py::test_no_edge_identity_is_internally_consistent
+FAILED tests/test_fix3_fade_extreme.py::test_record_exists_and_is_faithful - ...
+======================== 2 failed, 26 passed in 40.21s =========================

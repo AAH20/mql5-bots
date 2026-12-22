@@ -1,0 +1,784 @@
+{
+  "baseline_check": {
+    "passed": true,
+    "per_symbol": {
+      "EURUSD": {
+        "abs_diff_bps": 3.716138508025324e-12,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 6,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "gross_bps_measured": 27.666073437668327,
+        "gross_bps_recorded": 27.666073437672043,
+        "reproduced": true,
+        "t_stat_measured": 3.706615719789431,
+        "t_stat_recorded": 3.7066157197900895,
+        "trades_measured": 561,
+        "trades_recorded": 561
+      },
+      "GBPUSD": {
+        "abs_diff_bps": 1.638866820030671e-11,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "gross_bps_measured": 14.279216003824192,
+        "gross_bps_recorded": 14.279216003840581,
+        "reproduced": true,
+        "t_stat_measured": 1.8326588473119327,
+        "t_stat_recorded": 1.8326588473142578,
+        "trades_measured": 543,
+        "trades_recorded": 543
+      },
+      "USDCHF": {
+        "abs_diff_bps": 8.062883694037737e-12,
+        "cell": {
+          "atr_mult": 2.0,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "range_bars": 3,
+          "session_hours": 16
+        },
+        "gross_bps_measured": 11.476450009892865,
+        "gross_bps_recorded": 11.476450009900928,
+        "reproduced": true,
+        "t_stat_measured": 3.7187349434456745,
+        "t_stat_recorded": 3.7187349434483497,
+        "trades_measured": 1731,
+        "trades_recorded": 1731
+      }
+    },
+    "required": "reproduce R17 exactly for all three, or report nothing"
+  },
+  "bonferroni_z_bar_if_12_cells_counted": 2.6382572734767513,
+  "caveat": "in-sample selection: the three cells were chosen by R17's 18-cell grid on the whole history, so every tercile here inherits that selection. This unit asks WHERE inside the selected cell the edge sits; it cannot make the cell out-of-sample. Terciles cut on a quantity that shares an input with the stop (ATR) are not independent of the risk model either -- atr_mult is fixed per instrument, so the normalisation is a scale, not a second parameter.",
+  "descriptive_cells_reported": 12,
+  "effect_on_family_trial_count": "+1 on the WAVE_PARAMS family denominator (the single pre-registered hypothesis). The 12 descriptive cells are NOT counted as independent trials: they are one cut of one hypothesis, and counting them would inflate the family denominator without adding a search. If a reader insists on the conservative reading and treats each of the 12 cells as a trial, the one-sided Bonferroni z bar becomes 2.64 and only cells above it should be read as evidence.",
+  "hypothesis": "a tight opening range that breaks is a compression release; a wide range that breaks is a move already spent. If true, the edge is concentrated in the narrow tercile of (opening range width / ATR at the signal bar).",
+  "hypothesis_pre_registered": true,
+  "hypothesis_supported": false,
+  "hypothesis_verdict": "NOT SUPPORTED",
+  "instruments": {
+    "EURUSD": {
+      "bars_h1": 173019,
+      "full_sample": {
+        "distinct_days": 560,
+        "edge_per_range_pct": 139.93666895215193,
+        "gross_bps": 27.666073437668317,
+        "gross_usd": 6493.692142856284,
+        "mean_trade_bps": 26.115800829598896,
+        "mean_trade_bps_net": 25.9378008295989,
+        "median_hold_bps": 135.41929514677435,
+        "median_or_width_bps": 19.770424467605473,
+        "median_ratio": 1.2896425297889154,
+        "median_signal_bar_range_bps": 20.879480010167114,
+        "net_bps": 27.488073437668316,
+        "ratio_max": 3.1948573724424305,
+        "ratio_min": 0.2420749279538532,
+        "share_net_positive": 0.5508021390374331,
+        "t_stat_gross": 3.1654913362163972,
+        "t_stat_net": 3.143915989493432,
+        "t_stat_pnl_engine": 3.706615719789431,
+        "trades": 561,
+        "win_rate": 0.5525846702317291
+      },
+      "spearman_ratio_vs_bps": {
+        "reading": "negative rho = narrower range, higher bps",
+        "rho": -0.001289933637641404,
+        "t": -0.030498159633393723
+      },
+      "tercile_bounds": {
+        "mid": {
+          "ratio_max": 1.5076923076933626,
+          "ratio_min": 1.0742574257428077
+        },
+        "narrow": {
+          "ratio_max": 1.0679933664990877,
+          "ratio_min": 0.2420749279538532
+        },
+        "wide": {
+          "ratio_max": 3.1948573724424305,
+          "ratio_min": 1.5084175084165563
+        }
+      },
+      "terciles": {
+        "mid": {
+          "distinct_days": 187,
+          "edge_per_range_pct": 115.85835230514421,
+          "gross_bps": 25.080422625017146,
+          "gross_usd": 1871.0999999993153,
+          "mean_trade_bps": 17.962718241006506,
+          "mean_trade_bps_net": 17.78471824100651,
+          "median_hold_bps": 147.6232127238,
+          "median_or_width_bps": 21.647487752079446,
+          "median_ratio": 1.2896425297889154,
+          "median_signal_bar_range_bps": 21.38710663000296,
+          "net_bps": 24.902422625017145,
+          "ratio_max": 1.5076923076933626,
+          "ratio_min": 1.0742574257428077,
+          "share_net_positive": 0.5508021390374331,
+          "t_stat_gross": 1.1783398666375222,
+          "t_stat_net": 1.166663209828273,
+          "t_stat_pnl_engine": 1.831494135566115,
+          "trades": 187,
+          "win_rate": 0.5508021390374331
+        },
+        "narrow": {
+          "distinct_days": 187,
+          "edge_per_range_pct": 228.89582235577674,
+          "gross_bps": 26.63369749063079,
+          "gross_usd": 2195.5621428551976,
+          "mean_trade_bps": 20.45240502587959,
+          "mean_trade_bps_net": 20.27440502587959,
+          "median_hold_bps": 102.43828791424535,
+          "median_or_width_bps": 11.635728960240076,
+          "median_ratio": 0.8652777777696031,
+          "median_signal_bar_range_bps": 18.031843468253015,
+          "net_bps": 26.45569749063079,
+          "ratio_max": 1.0679933664990877,
+          "ratio_min": 0.2420749279538532,
+          "share_net_positive": 0.5614973262032086,
+          "t_stat_gross": 1.7777810874758984,
+          "t_stat_net": 1.7623088223232042,
+          "t_stat_pnl_engine": 2.3644168559230976,
+          "trades": 187,
+          "win_rate": 0.5614973262032086
+        },
+        "wide": {
+          "distinct_days": 187,
+          "edge_per_range_pct": 101.05366577212803,
+          "gross_bps": 31.245038768882054,
+          "gross_usd": 2427.030000001772,
+          "mean_trade_bps": 39.93227922191059,
+          "mean_trade_bps_net": 39.75427922191059,
+          "median_hold_bps": 150.44014221173364,
+          "median_or_width_bps": 30.91925318111504,
+          "median_ratio": 1.8368932038825783,
+          "median_signal_bar_range_bps": 23.860924894897842,
+          "net_bps": 31.067038768882053,
+          "ratio_max": 3.1948573724424305,
+          "ratio_min": 1.5084175084165563,
+          "share_net_positive": 0.5401069518716578,
+          "t_stat_gross": 2.533198085602215,
+          "t_stat_net": 2.5219062368016147,
+          "t_stat_pnl_engine": 2.2405403853576153,
+          "trades": 187,
+          "win_rate": 0.5454545454545454
+        }
+      },
+      "trades": 561,
+      "trades_measured": 561,
+      "trades_unmeasured": 0,
+      "unmeasured_examples": []
+    },
+    "GBPUSD": {
+      "bars_h1": 170265,
+      "full_sample": {
+        "distinct_days": 543,
+        "edge_per_range_pct": 47.22161783720768,
+        "gross_bps": 14.27921600382417,
+        "gross_usd": 3050.0935714250822,
+        "mean_trade_bps": 7.892330984519464,
+        "mean_trade_bps_net": 7.714330984519466,
+        "median_hold_bps": 126.53164192005363,
+        "median_or_width_bps": 30.238726790451132,
+        "median_ratio": 2.0159999999995684,
+        "median_signal_bar_range_bps": 19.992225245738034,
+        "net_bps": 14.101216003824169,
+        "ratio_max": 7.3199999999828735,
+        "ratio_min": 0.3733333333332902,
+        "share_net_positive": 0.49171270718232046,
+        "t_stat_gross": 0.916060491320897,
+        "t_stat_net": 0.8954000846837511,
+        "t_stat_pnl_engine": 1.8326588473119327,
+        "trades": 543,
+        "win_rate": 0.49171270718232046
+      },
+      "spearman_ratio_vs_bps": {
+        "reading": "negative rho = narrower range, higher bps",
+        "rho": 0.0025781240177188787,
+        "t": 0.059965834337655795
+      },
+      "tercile_bounds": {
+        "mid": {
+          "ratio_max": 2.3267790262156383,
+          "ratio_min": 1.7705882352912732
+        },
+        "narrow": {
+          "ratio_max": 1.769230769230551,
+          "ratio_min": 0.3733333333332902
+        },
+        "wide": {
+          "ratio_max": 7.3199999999828735,
+          "ratio_min": 2.3276875216082296
+        }
+      },
+      "terciles": {
+        "mid": {
+          "distinct_days": 181,
+          "edge_per_range_pct": 83.74970710576602,
+          "gross_bps": 26.57832695856965,
+          "gross_usd": 1862.2157142825927,
+          "mean_trade_bps": 28.521804369070868,
+          "mean_trade_bps_net": 28.34380436907087,
+          "median_hold_bps": 130.54680790151565,
+          "median_or_width_bps": 31.735426757975826,
+          "median_ratio": 2.0159999999995684,
+          "median_signal_bar_range_bps": 19.894841551798603,
+          "net_bps": 26.40032695856965,
+          "ratio_max": 2.3267790262156383,
+          "ratio_min": 1.7705882352912732,
+          "share_net_positive": 0.580110497237569,
+          "t_stat_gross": 1.9466763908619429,
+          "t_stat_net": 1.9345274961745798,
+          "t_stat_pnl_engine": 1.9206219116162189,
+          "trades": 181,
+          "win_rate": 0.580110497237569
+        },
+        "narrow": {
+          "distinct_days": 181,
+          "edge_per_range_pct": 37.182908212238075,
+          "gross_bps": 8.744762829341886,
+          "gross_usd": 566.2692857152157,
+          "mean_trade_bps": -7.701377169403563,
+          "mean_trade_bps_net": -7.879377169403562,
+          "median_hold_bps": 107.1794812343105,
+          "median_or_width_bps": 23.518232569188083,
+          "median_ratio": 1.4810761513947144,
+          "median_signal_bar_range_bps": 18.235075704443627,
+          "net_bps": 8.566762829341885,
+          "ratio_max": 1.769230769230551,
+          "ratio_min": 0.3733333333332902,
+          "share_net_positive": 0.4530386740331492,
+          "t_stat_gross": -0.48135696896173324,
+          "t_stat_net": -0.4924824519228312,
+          "t_stat_pnl_engine": 0.658697751639561,
+          "trades": 181,
+          "win_rate": 0.4530386740331492
+        },
+        "wide": {
+          "distinct_days": 181,
+          "edge_per_range_pct": 19.103285728434802,
+          "gross_bps": 7.890108893898219,
+          "gross_usd": 621.6085714272757,
+          "mean_trade_bps": 2.856565753891086,
+          "mean_trade_bps_net": 2.678565753891088,
+          "median_hold_bps": 135.8415901245473,
+          "median_or_width_bps": 41.302365499113975,
+          "median_ratio": 2.857142857111844,
+          "median_signal_bar_range_bps": 21.840557598931102,
+          "net_bps": 7.712108893898219,
+          "ratio_max": 7.3199999999828735,
+          "ratio_min": 2.3276875216082296,
+          "share_net_positive": 0.4419889502762431,
+          "t_stat_gross": 0.20403190595540768,
+          "t_stat_net": 0.19131815021196233,
+          "t_stat_pnl_engine": 0.5940234605571515,
+          "trades": 181,
+          "win_rate": 0.4419889502762431
+        }
+      },
+      "trades": 543,
+      "trades_measured": 543,
+      "trades_unmeasured": 0,
+      "unmeasured_examples": []
+    },
+    "USDCHF": {
+      "bars_h1": 173435,
+      "full_sample": {
+        "distinct_days": 1484,
+        "edge_per_range_pct": 37.5864989245578,
+        "gross_bps": 11.476450009892856,
+        "gross_usd": 19170.18142855789,
+        "mean_trade_bps": 10.491253060567015,
+        "mean_trade_bps_net": 10.313253060567016,
+        "median_hold_bps": 33.710909977696566,
+        "median_or_width_bps": 30.5334371071058,
+        "median_ratio": 2.012499999999961,
+        "median_signal_bar_range_bps": 23.55072463768125,
+        "net_bps": 11.298450009892855,
+        "ratio_max": 8.801114527281015,
+        "ratio_min": 0.5685279187818005,
+        "share_net_positive": 0.1727325245522819,
+        "t_stat_gross": 3.7007460917560757,
+        "t_stat_net": 3.6379573285330697,
+        "t_stat_pnl_engine": 3.7187349434456745,
+        "trades": 1731,
+        "win_rate": 0.1727325245522819
+      },
+      "spearman_ratio_vs_bps": {
+        "reading": "negative rho = narrower range, higher bps",
+        "rho": 0.11016967484962055,
+        "t": 4.6090485530685195
+      },
+      "tercile_bounds": {
+        "mid": {
+          "ratio_max": 2.33572159672394,
+          "ratio_min": 1.7056229327384345
+        },
+        "narrow": {
+          "ratio_max": 1.7051282051278414,
+          "ratio_min": 0.5685279187818005
+        },
+        "wide": {
+          "ratio_max": 8.801114527281015,
+          "ratio_min": 2.338797814207362
+        }
+      },
+      "terciles": {
+        "mid": {
+          "distinct_days": 542,
+          "edge_per_range_pct": 37.83197741752063,
+          "gross_bps": 11.328941943631962,
+          "gross_usd": 6278.671428565404,
+          "mean_trade_bps": 10.566677339083999,
+          "mean_trade_bps_net": 10.388677339084,
+          "median_hold_bps": 31.97636925875503,
+          "median_or_width_bps": 29.94541315830173,
+          "median_ratio": 2.012499999999961,
+          "median_signal_bar_range_bps": 23.11223682127619,
+          "net_bps": 11.150941943631961,
+          "ratio_max": 2.33572159672394,
+          "ratio_min": 1.7056229327384345,
+          "share_net_positive": 0.1681109185441941,
+          "t_stat_gross": 2.2144384738872676,
+          "t_stat_net": 2.177135352413692,
+          "t_stat_pnl_engine": 2.202889250253636,
+          "trades": 577,
+          "win_rate": 0.1681109185441941
+        },
+        "narrow": {
+          "distinct_days": 502,
+          "edge_per_range_pct": 66.86723723001295,
+          "gross_bps": 15.756660304043836,
+          "gross_usd": 9201.384285708971,
+          "mean_trade_bps": 15.549169627606314,
+          "mean_trade_bps_net": 15.371169627606315,
+          "median_hold_bps": 41.64047768693589,
+          "median_or_width_bps": 23.564096494436228,
+          "median_ratio": 1.3909531502351828,
+          "median_signal_bar_range_bps": 22.157831941366418,
+          "net_bps": 15.578660304043835,
+          "ratio_max": 1.7051282051278414,
+          "ratio_min": 0.5685279187818005,
+          "share_net_positive": 0.20623916811091855,
+          "t_stat_gross": 2.87211901388549,
+          "t_stat_net": 2.8392402688003537,
+          "t_stat_pnl_engine": 2.7246965393633635,
+          "trades": 577,
+          "win_rate": 0.20623916811091855
+        },
+        "wide": {
+          "distinct_days": 553,
+          "edge_per_range_pct": 17.405091730254053,
+          "gross_bps": 6.933591189784584,
+          "gross_usd": 3690.1257142835366,
+          "mean_trade_bps": 5.357912215010733,
+          "mean_trade_bps_net": 5.1799122150107335,
+          "median_hold_bps": 29.654036243815153,
+          "median_or_width_bps": 39.83656792645572,
+          "median_ratio": 2.8097053726192427,
+          "median_signal_bar_range_bps": 25.007355104442997,
+          "net_bps": 6.755591189784584,
+          "ratio_max": 8.801114527281015,
+          "ratio_min": 2.338797814207362,
+          "share_net_positive": 0.1438474870017331,
+          "t_stat_gross": 1.1908030106394767,
+          "t_stat_net": 1.1512422773934206,
+          "t_stat_pnl_engine": 1.3897127217841452,
+          "trades": 577,
+          "win_rate": 0.1438474870017331
+        }
+      },
+      "trades": 1731,
+      "trades_measured": 1731,
+      "trades_unmeasured": 0,
+      "unmeasured_examples": []
+    }
+  },
+  "measurement": {
+    "edge_per_range_pct": "aggregate gross bps / the tercile's median opening-range width in bps -- the width-invariant control. A median of per-trade ratios is NOT used: it explodes when a trade's bps is near zero.",
+    "gross_bps": "notional-weighted: sum(pnl) / sum(lots * unit * entry_price) * 1e4",
+    "net_bps": "gross_bps - 0.178 (R27 round-trip venue cost)",
+    "ratio": "opening range width (max high - min low over the same 3 session bars from open_hour that entry_controls.run breaks) / atrc at the signal bar",
+    "t_stat": "on the PER-TRADE bps series, the unit the claim is made in; the engine's per-trade PnL t-stat is reported alongside as t_stat_pnl_engine",
+    "tercile_cut": "per instrument, on that instrument's own trade distribution (rank thirds), so each tercile holds a third of the instrument's trades and the pooled terciles stay balanced",
+    "window": "re-derived with run()'s exact day bucketing, open_hour, session_hours=16, range_bars=3; not approximated from the signal bar alone"
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0. A trade whose opening-range window or ATR is unavailable is counted in trades_unmeasured, not bucketed.",
+  "ordering": {
+    "continuous_rank_check": {
+      "clears_2sigma_expectation": false,
+      "pooled_rho": -0.002204948312592762,
+      "pooled_t": -0.11736071761259138,
+      "reading": "negative rho = narrower range, higher per-trade bps. This is the cut-free version of the tercile claim and it is the one that cannot be manufactured by a bucketing choice."
+    },
+    "instruments_where_edge_per_range_falls_with_width": [
+      "EURUSD",
+      "USDCHF"
+    ],
+    "instruments_with_same_monotone_order": [
+      "USDCHF"
+    ],
+    "kind": "POOLED MONOTONE, REPRODUCED IN ONLY 1 OF 3 -- COMPOSITIONAL, NOT A MECHANISM",
+    "monotone_inverted": false,
+    "monotone_narrow_to_wide": true,
+    "narrow_minus_wide_net_bps": 6.576816393204453,
+    "narrow_tercile_gross_over_tercile_mean": 1.212812862827463,
+    "peak_in_mid_tercile": false,
+    "pooled_gross_bps_narrow_mid_wide": [
+      16.36199652273483,
+      14.325670456042175,
+      9.785180129530378
+    ],
+    "pooled_net_bps_narrow_mid_wide": [
+      16.18399652273483,
+      14.147670456042174,
+      9.607180129530377
+    ]
+  },
+  "pooled": {
+    "mid": {
+      "by_instrument": {
+        "EURUSD": {
+          "distinct_days": 187,
+          "edge_per_range_pct": 115.85835230514421,
+          "gross_bps": 25.080422625017146,
+          "gross_usd": 1871.0999999993153,
+          "mean_trade_bps": 17.962718241006506,
+          "mean_trade_bps_net": 17.78471824100651,
+          "median_hold_bps": 147.6232127238,
+          "median_or_width_bps": 21.647487752079446,
+          "median_ratio": 1.2896425297889154,
+          "median_signal_bar_range_bps": 21.38710663000296,
+          "net_bps": 24.902422625017145,
+          "ratio_max": 1.5076923076933626,
+          "ratio_min": 1.0742574257428077,
+          "share_net_positive": 0.5508021390374331,
+          "t_stat_gross": 1.1783398666375222,
+          "t_stat_net": 1.166663209828273,
+          "t_stat_pnl_engine": 1.831494135566115,
+          "trades": 187,
+          "win_rate": 0.5508021390374331
+        },
+        "GBPUSD": {
+          "distinct_days": 181,
+          "edge_per_range_pct": 83.74970710576602,
+          "gross_bps": 26.57832695856965,
+          "gross_usd": 1862.2157142825927,
+          "mean_trade_bps": 28.521804369070868,
+          "mean_trade_bps_net": 28.34380436907087,
+          "median_hold_bps": 130.54680790151565,
+          "median_or_width_bps": 31.735426757975826,
+          "median_ratio": 2.0159999999995684,
+          "median_signal_bar_range_bps": 19.894841551798603,
+          "net_bps": 26.40032695856965,
+          "ratio_max": 2.3267790262156383,
+          "ratio_min": 1.7705882352912732,
+          "share_net_positive": 0.580110497237569,
+          "t_stat_gross": 1.9466763908619429,
+          "t_stat_net": 1.9345274961745798,
+          "t_stat_pnl_engine": 1.9206219116162189,
+          "trades": 181,
+          "win_rate": 0.580110497237569
+        },
+        "USDCHF": {
+          "distinct_days": 542,
+          "edge_per_range_pct": 37.83197741752063,
+          "gross_bps": 11.328941943631962,
+          "gross_usd": 6278.671428565404,
+          "mean_trade_bps": 10.566677339083999,
+          "mean_trade_bps_net": 10.388677339084,
+          "median_hold_bps": 31.97636925875503,
+          "median_or_width_bps": 29.94541315830173,
+          "median_ratio": 2.012499999999961,
+          "median_signal_bar_range_bps": 23.11223682127619,
+          "net_bps": 11.150941943631961,
+          "ratio_max": 2.33572159672394,
+          "ratio_min": 1.7056229327384345,
+          "share_net_positive": 0.1681109185441941,
+          "t_stat_gross": 2.2144384738872676,
+          "t_stat_net": 2.177135352413692,
+          "t_stat_pnl_engine": 2.202889250253636,
+          "trades": 577,
+          "win_rate": 0.1681109185441941
+        }
+      },
+      "distinct_days": 863,
+      "edge_per_range_pct": 50.87403720702128,
+      "gross_bps": 14.325670456042175,
+      "gross_usd": 10011.987142847305,
+      "mean_trade_bps": 15.469256853461916,
+      "mean_trade_bps_net": 15.291256853461919,
+      "median_hold_bps": 49.5151817853015,
+      "median_or_width_bps": 28.159098908834086,
+      "median_ratio": 1.929978118161989,
+      "median_signal_bar_range_bps": 22.080411520635874,
+      "net_bps": 14.147670456042174,
+      "ratio_max": 2.33572159672394,
+      "ratio_min": 1.0742574257428077,
+      "share_net_positive": 0.32275132275132273,
+      "t_stat_gross": 3.067292957317637,
+      "t_stat_net": 3.0319985568448473,
+      "t_stat_pnl_engine": 3.151384188512273,
+      "trades": 945,
+      "win_rate": 0.32275132275132273
+    },
+    "narrow": {
+      "by_instrument": {
+        "EURUSD": {
+          "distinct_days": 187,
+          "edge_per_range_pct": 228.89582235577674,
+          "gross_bps": 26.63369749063079,
+          "gross_usd": 2195.5621428551976,
+          "mean_trade_bps": 20.45240502587959,
+          "mean_trade_bps_net": 20.27440502587959,
+          "median_hold_bps": 102.43828791424535,
+          "median_or_width_bps": 11.635728960240076,
+          "median_ratio": 0.8652777777696031,
+          "median_signal_bar_range_bps": 18.031843468253015,
+          "net_bps": 26.45569749063079,
+          "ratio_max": 1.0679933664990877,
+          "ratio_min": 0.2420749279538532,
+          "share_net_positive": 0.5614973262032086,
+          "t_stat_gross": 1.7777810874758984,
+          "t_stat_net": 1.7623088223232042,
+          "t_stat_pnl_engine": 2.3644168559230976,
+          "trades": 187,
+          "win_rate": 0.5614973262032086
+        },
+        "GBPUSD": {
+          "distinct_days": 181,
+          "edge_per_range_pct": 37.182908212238075,
+          "gross_bps": 8.744762829341886,
+          "gross_usd": 566.2692857152157,
+          "mean_trade_bps": -7.701377169403563,
+          "mean_trade_bps_net": -7.879377169403562,
+          "median_hold_bps": 107.1794812343105,
+          "median_or_width_bps": 23.518232569188083,
+          "median_ratio": 1.4810761513947144,
+          "median_signal_bar_range_bps": 18.235075704443627,
+          "net_bps": 8.566762829341885,
+          "ratio_max": 1.769230769230551,
+          "ratio_min": 0.3733333333332902,
+          "share_net_positive": 0.4530386740331492,
+          "t_stat_gross": -0.48135696896173324,
+          "t_stat_net": -0.4924824519228312,
+          "t_stat_pnl_engine": 0.658697751639561,
+          "trades": 181,
+          "win_rate": 0.4530386740331492
+        },
+        "USDCHF": {
+          "distinct_days": 502,
+          "edge_per_range_pct": 66.86723723001295,
+          "gross_bps": 15.756660304043836,
+          "gross_usd": 9201.384285708971,
+          "mean_trade_bps": 15.549169627606314,
+          "mean_trade_bps_net": 15.371169627606315,
+          "median_hold_bps": 41.64047768693589,
+          "median_or_width_bps": 23.564096494436228,
+          "median_ratio": 1.3909531502351828,
+          "median_signal_bar_range_bps": 22.157831941366418,
+          "net_bps": 15.578660304043835,
+          "ratio_max": 1.7051282051278414,
+          "ratio_min": 0.5685279187818005,
+          "share_net_positive": 0.20623916811091855,
+          "t_stat_gross": 2.87211901388549,
+          "t_stat_net": 2.8392402688003537,
+          "t_stat_pnl_engine": 2.7246965393633635,
+          "trades": 577,
+          "win_rate": 0.20623916811091855
+        }
+      },
+      "distinct_days": 812,
+      "edge_per_range_pct": 78.98072071495264,
+      "gross_bps": 16.36199652273483,
+      "gross_usd": 11963.2157142794,
+      "mean_trade_bps": 12.066160155879663,
+      "mean_trade_bps_net": 11.888160155879664,
+      "median_hold_bps": 51.872832002050565,
+      "median_or_width_bps": 20.71644367716839,
+      "median_ratio": 1.315901060062613,
+      "median_signal_bar_range_bps": 20.12996958624109,
+      "net_bps": 16.18399652273483,
+      "ratio_max": 1.769230769230551,
+      "ratio_min": 0.2420749279538532,
+      "share_net_positive": 0.3238095238095238,
+      "t_stat_gross": 2.3880297859471455,
+      "t_stat_net": 2.352801569479999,
+      "t_stat_pnl_engine": 3.3162387481885482,
+      "trades": 945,
+      "win_rate": 0.3238095238095238
+    },
+    "wide": {
+      "by_instrument": {
+        "EURUSD": {
+          "distinct_days": 187,
+          "edge_per_range_pct": 101.05366577212803,
+          "gross_bps": 31.245038768882054,
+          "gross_usd": 2427.030000001772,
+          "mean_trade_bps": 39.93227922191059,
+          "mean_trade_bps_net": 39.75427922191059,
+          "median_hold_bps": 150.44014221173364,
+          "median_or_width_bps": 30.91925318111504,
+          "median_ratio": 1.8368932038825783,
+          "median_signal_bar_range_bps": 23.860924894897842,
+          "net_bps": 31.067038768882053,
+          "ratio_max": 3.1948573724424305,
+          "ratio_min": 1.5084175084165563,
+          "share_net_positive": 0.5401069518716578,
+          "t_stat_gross": 2.533198085602215,
+          "t_stat_net": 2.5219062368016147,
+          "t_stat_pnl_engine": 2.2405403853576153,
+          "trades": 187,
+          "win_rate": 0.5454545454545454
+        },
+        "GBPUSD": {
+          "distinct_days": 181,
+          "edge_per_range_pct": 19.103285728434802,
+          "gross_bps": 7.890108893898219,
+          "gross_usd": 621.6085714272757,
+          "mean_trade_bps": 2.856565753891086,
+          "mean_trade_bps_net": 2.678565753891088,
+          "median_hold_bps": 135.8415901245473,
+          "median_or_width_bps": 41.302365499113975,
+          "median_ratio": 2.857142857111844,
+          "median_signal_bar_range_bps": 21.840557598931102,
+          "net_bps": 7.712108893898219,
+          "ratio_max": 7.3199999999828735,
+          "ratio_min": 2.3276875216082296,
+          "share_net_positive": 0.4419889502762431,
+          "t_stat_gross": 0.20403190595540768,
+          "t_stat_net": 0.19131815021196233,
+          "t_stat_pnl_engine": 0.5940234605571515,
+          "trades": 181,
+          "win_rate": 0.4419889502762431
+        },
+        "USDCHF": {
+          "distinct_days": 553,
+          "edge_per_range_pct": 17.405091730254053,
+          "gross_bps": 6.933591189784584,
+          "gross_usd": 3690.1257142835366,
+          "mean_trade_bps": 5.357912215010733,
+          "mean_trade_bps_net": 5.1799122150107335,
+          "median_hold_bps": 29.654036243815153,
+          "median_or_width_bps": 39.83656792645572,
+          "median_ratio": 2.8097053726192427,
+          "median_signal_bar_range_bps": 25.007355104442997,
+          "net_bps": 6.755591189784584,
+          "ratio_max": 8.801114527281015,
+          "ratio_min": 2.338797814207362,
+          "share_net_positive": 0.1438474870017331,
+          "t_stat_gross": 1.1908030106394767,
+          "t_stat_net": 1.1512422773934206,
+          "t_stat_pnl_engine": 1.3897127217841452,
+          "trades": 577,
+          "win_rate": 0.1438474870017331
+        }
+      },
+      "distinct_days": 860,
+      "edge_per_range_pct": 26.066295607044747,
+      "gross_bps": 9.785180129530378,
+      "gross_usd": 6738.764285712583,
+      "mean_trade_bps": 11.720518480436782,
+      "mean_trade_bps_net": 11.542518480436785,
+      "median_hold_bps": 43.972421021592325,
+      "median_or_width_bps": 37.53958858229863,
+      "median_ratio": 2.690515806999464,
+      "median_signal_bar_range_bps": 24.29483220094624,
+      "net_bps": 9.607180129530377,
+      "ratio_max": 8.801114527281015,
+      "ratio_min": 1.5084175084165563,
+      "share_net_positive": 0.27936507936507937,
+      "t_stat_gross": 2.3631479695467545,
+      "t_stat_net": 2.3272587433763063,
+      "t_stat_pnl_engine": 2.2081114897602787,
+      "trades": 945,
+      "win_rate": 0.2804232804232804
+    }
+  },
+  "pooled_decomposition": {
+    "closure_check": "exact to 1e-9 bps",
+    "closure_residual_bps": 2.1316282072803006e-14,
+    "dominant_contributor": "USDCHF",
+    "per_instrument": {
+      "EURUSD": {
+        "contribution_bps": -0.5213724550982426,
+        "contribution_detail": {
+          "narrow_bps": 26.63369749063079,
+          "narrow_turnover_share": 0.11274638694159467,
+          "wide_bps": 31.245038768882054,
+          "wide_turnover_share": 0.11279312674664277
+        },
+        "net_bps_narrow_mid_wide": [
+          26.45569749063079,
+          24.902422625017145,
+          31.067038768882053
+        ],
+        "shape": "U-shaped (wide best, trough in mid)",
+        "share_of_pooled_trades": 0.19788359788359788,
+        "spearman_rho_ratio_vs_bps": -0.001289933637641404,
+        "spearman_t": -0.030498159633393723
+      },
+      "GBPUSD": {
+        "contribution_bps": -0.1281391786372632,
+        "contribution_detail": {
+          "narrow_bps": 8.744762829341886,
+          "narrow_turnover_share": 0.08856524599319675,
+          "wide_bps": 7.890108893898219,
+          "wide_turnover_share": 0.11439908649019137
+        },
+        "net_bps_narrow_mid_wide": [
+          8.566762829341885,
+          26.40032695856965,
+          7.712108893898219
+        ],
+        "shape": "humped (mid best -- selection artefact)",
+        "share_of_pooled_trades": 0.19153439153439153,
+        "spearman_rho_ratio_vs_bps": 0.0025781240177188787,
+        "spearman_t": 0.059965834337655795
+      },
+      "USDCHF": {
+        "contribution_bps": 7.226328026939938,
+        "contribution_detail": {
+          "narrow_bps": 15.756660304043836,
+          "narrow_turnover_share": 0.7986883670652074,
+          "wide_bps": 6.933591189784584,
+          "wide_turnover_share": 0.7728077867631655
+        },
+        "net_bps_narrow_mid_wide": [
+          15.578660304043835,
+          11.150941943631961,
+          6.755591189784584
+        ],
+        "shape": "monotone decreasing (narrow best, as hypothesised)",
+        "share_of_pooled_trades": 0.6105820105820106,
+        "spearman_rho_ratio_vs_bps": 0.11016967484962055,
+        "spearman_t": 4.6090485530685195
+      }
+    },
+    "pooled_narrow_minus_wide_gross_bps": 6.576816393204453,
+    "sum_of_contributions_bps": 6.576816393204432,
+    "why": "the pooled narrow-minus-wide bps, split EXACTLY across instruments. Tercile mix is constant by construction, so a pooled ordering is not an instrument-mix effect; it is still free to be a SIC of three different shapes. Each instrument contributes w(narrow_i)*bps(narrow_i) - w(wide_i)*bps(wide_i) with w = the instrument's share of its own tercile's turnover; those shares sum to 1 within each tercile, so the contributions sum to the spread exactly. A common-denominator split of the P&L does NOT, because the two terciles have different turnover denominators and leave a several-bps remainder."
+  },
+  "pooled_spearman_ratio_vs_bps": {
+    "n": 2835,
+    "reading": "negative rho = narrower range, higher bps",
+    "rho": -0.002204948312592762,
+    "t": -0.11736071761259138
+  },
+  "question": "is the session-break edge concentrated in NARROW opening ranges relative to volatility, or spread evenly across range width?",
+  "trials_definition": "one pre-registered directional hypothesis, one fixed 3-way cut at the tertiles of the observed distribution. No grid, no threshold search, no re-cut after seeing the result -- so the trial count is 1, not 9.",
+  "trials_in_this_test": 1,
+  "unit": "R35",
+  "verdict": "Baseline reproduced exactly for all three instruments (EURUSD 561 / 27.6660734 bps, GBPUSD 543 / 14.2792160, USDCHF 1731 / 11.4764500, t-stats identical to 1e-6), so these are terciles of the rule the records describe. Pooled net bps at the 0.178 round trip run narrow 16.184 / mid 14.148 / wide 9.607, a narrow-minus-wide spread of 6.577 bps, and pooled the ranking is monotone narrow>mid>wide, in the hypothesised direction. Asked per instrument it does not hold together: EURUSD is U-shaped (wide best, trough in mid) (narrow/mid/wide 26.456 / 24.902 / 31.067), best tercile wide; GBPUSD is humped (mid best -- selection artefact) (narrow/mid/wide 8.567 / 26.400 / 7.712), best tercile mid; USDCHF is monotone decreasing (narrow best, as hypothesised) (narrow/mid/wide 15.579 / 11.151 / 6.756), best tercile narrow. The ordering reproduces on its own in USDCHF only. The pooled number is a composition and the decomposition measures it exactly: USDCHF contributes 7.226 bps of the 6.577 bps gap, EURUSD -0.521 and GBPUSD -0.128 the rest, and USDCHF carries 61% of the pooled trades. Closure residual 0.000000000 bps (zero by construction; recorded as a check). The cut-free check agrees with the per-instrument view, not the pooled one: Spearman rho of the ratio against per-trade bps is EURUSD -0.0013 (t -0.03), not distinguishable from zero; GBPUSD 0.0026 (t 0.06), not distinguishable from zero; USDCHF 0.1102 (t 4.61), POSITIVE (wrong sign) and significant. A hypothesis about concentration cannot be carried by a pooled tercile ordering that no instrument produces and that no rank correlation supports. The pre-registered hypothesis is NOT SUPPORTED in the form it was stated. What does survive is narrower than the hypothesis: the width-invariant control (edge per bps of opening range traded) falls with width in 2 of 3 instruments (EURUSD, USDCHF) and pooled (79.0 -> 50.9 -> 26.1 pct), which is what a compression release would look like once the trivial width scaling is divided out; but the narrow tercile also trades a 20.7 bps band against 37.5 bps in the wide one, so part of any narrow-tercile advantage is the CHEAPER FILL R27 already measured -- a cost effect, not a signal. Every pooled tercile stays net-positive at the 0.178 round trip, so this concerns WHERE the edge sits, not whether it exists.",
+  "verdict_kind": "POOLED MONOTONE, REPRODUCED IN ONLY 1 OF 3 -- COMPOSITIONAL, NOT A MECHANISM",
+  "wave": "WAVE_PARAMS",
+  "why_not_supported": "the pre-registered hypothesis required the edge to be concentrated in the NARROW tercile and the pooled tercile means run POOLED MONOTONE, REPRODUCED IN ONLY 1 OF 3 -- COMPOSITIONAL, NOT A MECHANISM, but (a) the ordering reproduces in only 1 of 3 instruments -- EURUSD is U-shaped (wide best, trough in mid) and GBPUSD is humped (mid best -- selection artefact), neither of which is a narrow-range concentration, and (b) the cut-free Spearman correlation between the ratio and per-trade bps is essentially zero pooled (-0.0022) and significantly POSITIVE in USDCHF (0.1102, t 4.61). A pooled ordering that no instrument produces on its own is a composition of shapes, not a mechanism."
+}

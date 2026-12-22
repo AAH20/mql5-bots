@@ -1,0 +1,716 @@
+{
+  "alternative_freeze": {
+    "gate_passed": false,
+    "rule": "take-profit at 1.5 x ATR AND close when the volatility expansion ends (ATR <= the EA's own gate threshold)",
+    "test_net_after_cost": -4384.021720607383,
+    "test_realised_winners": 96,
+    "verdict": "still-losing"
+  },
+  "baseline_test_result": {
+    "gate_passed": false,
+    "sharpe": null,
+    "total_return": -537.0868256446895
+  },
+  "baseline_unmodified": {
+    "all": {
+      "by_reason": {
+        "sl": 80
+      },
+      "carried": 5,
+      "concentration_realised": null,
+      "n_years": 6,
+      "per_year": {
+        "2019": {
+          "by_reason": {
+            "sl": 9
+          },
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 9,
+          "realised_net_usd": -242.87981330559876,
+          "realised_trades": 9,
+          "realised_winners": 0,
+          "trades": 10,
+          "win_rate": 0.0
+        },
+        "2020": {
+          "by_reason": {
+            "sl": 35
+          },
+          "carried": 0,
+          "profitable_realised": false,
+          "realised_losers": 35,
+          "realised_net_usd": -1018.8917989471645,
+          "realised_trades": 35,
+          "realised_winners": 0,
+          "trades": 35,
+          "win_rate": 0.0
+        },
+        "2021": {
+          "by_reason": {},
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 0,
+          "realised_net_usd": 0,
+          "realised_trades": 0,
+          "realised_winners": 0,
+          "trades": 1,
+          "win_rate": null
+        },
+        "2022": {
+          "by_reason": {
+            "sl": 18
+          },
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 18,
+          "realised_net_usd": -832.8130477484544,
+          "realised_trades": 18,
+          "realised_winners": 0,
+          "trades": 19,
+          "win_rate": 0.0
+        },
+        "2023": {
+          "by_reason": {
+            "sl": 5
+          },
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 5,
+          "realised_net_usd": -222.581432540568,
+          "realised_trades": 5,
+          "realised_winners": 0,
+          "trades": 6,
+          "win_rate": 0.0
+        },
+        "2024": {
+          "by_reason": {
+            "sl": 13
+          },
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 13,
+          "realised_net_usd": -314.5053931041216,
+          "realised_trades": 13,
+          "realised_winners": 0,
+          "trades": 14,
+          "win_rate": 0.0
+        }
+      },
+      "positive_years_realised": 0,
+      "realised_losers": 80,
+      "realised_net_usd": -2631.671485645909,
+      "realised_trades": 80,
+      "realised_winners": 0,
+      "trades": 85,
+      "win_rate": 0.0,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "dev": {
+      "by_reason": {
+        "sl": 62
+      },
+      "carried": 3,
+      "concentration_realised": null,
+      "n_years": 4,
+      "per_year": {
+        "2019": {
+          "by_reason": {
+            "sl": 9
+          },
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 9,
+          "realised_net_usd": -242.87981330559876,
+          "realised_trades": 9,
+          "realised_winners": 0,
+          "trades": 10,
+          "win_rate": 0.0
+        },
+        "2020": {
+          "by_reason": {
+            "sl": 35
+          },
+          "carried": 0,
+          "profitable_realised": false,
+          "realised_losers": 35,
+          "realised_net_usd": -1018.8917989471645,
+          "realised_trades": 35,
+          "realised_winners": 0,
+          "trades": 35,
+          "win_rate": 0.0
+        },
+        "2021": {
+          "by_reason": {},
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 0,
+          "realised_net_usd": 0,
+          "realised_trades": 0,
+          "realised_winners": 0,
+          "trades": 1,
+          "win_rate": null
+        },
+        "2022": {
+          "by_reason": {
+            "sl": 18
+          },
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 18,
+          "realised_net_usd": -832.8130477484544,
+          "realised_trades": 18,
+          "realised_winners": 0,
+          "trades": 19,
+          "win_rate": 0.0
+        }
+      },
+      "positive_years_realised": 0,
+      "realised_losers": 62,
+      "realised_net_usd": -2094.5846600012187,
+      "realised_trades": 62,
+      "realised_winners": 0,
+      "trades": 65,
+      "win_rate": 0.0,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022
+      ]
+    },
+    "test": {
+      "by_reason": {
+        "sl": 18
+      },
+      "carried": 2,
+      "concentration_realised": null,
+      "n_years": 2,
+      "per_year": {
+        "2023": {
+          "by_reason": {
+            "sl": 5
+          },
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 5,
+          "realised_net_usd": -222.581432540568,
+          "realised_trades": 5,
+          "realised_winners": 0,
+          "trades": 6,
+          "win_rate": 0.0
+        },
+        "2024": {
+          "by_reason": {
+            "sl": 13
+          },
+          "carried": 1,
+          "profitable_realised": false,
+          "realised_losers": 13,
+          "realised_net_usd": -314.5053931041216,
+          "realised_trades": 13,
+          "realised_winners": 0,
+          "trades": 14,
+          "win_rate": 0.0
+        }
+      },
+      "positive_years_realised": 0,
+      "realised_losers": 18,
+      "realised_net_usd": -537.0868256446895,
+      "realised_trades": 18,
+      "realised_winners": 0,
+      "trades": 20,
+      "win_rate": 0.0,
+      "years": [
+        2023,
+        2024
+      ]
+    }
+  },
+  "bot_id": "Apex_VolExpansion",
+  "boundary_flatten_not_delivered": "a close-before-window-boundary flatten is NOT delivered: the fleet's static gate permits exactly ONE OrderSend call site and a FlattenAll helper needs a second, and routing a CLOSE through the entry-only SendEntry would be unsound.",
+  "calibration": {
+    "archive_realised_winners": 0,
+    "defect_signature_reproduced": true,
+    "fixed_lots_measured": 0.06,
+    "modal_lots_archive": 0.06,
+    "port_baseline_realised_winners": 0,
+    "usdjpy_divisor_measured": 118.3416,
+    "usdjpy_divisor_rederived": 118.34160834280473
+  },
+  "defect": "Apex_VolExpansion carried ONLY a stop and no take-profit, so the only way a position could leave the book on strategy logic was a stop-out: all 102 realised trades were stop-outs and no realised win was possible.",
+  "defect_fixed": true,
+  "defect_measured_archive": {
+    "available": true,
+    "carried": 5,
+    "divisor_reconciling_archive": 118.34160834280473,
+    "exit_reasons_realised": {
+      "sl": 102
+    },
+    "lot_counts": {
+      "0.05": 4,
+      "0.06": 78,
+      "0.07": 25
+    },
+    "modal_lots": 0.06,
+    "per_year": {
+      "2019": {
+        "realised": 10,
+        "realised_net": -291.04999999999995,
+        "realised_winners": 0,
+        "trades": 11
+      },
+      "2020": {
+        "realised": 52,
+        "realised_net": -1432.6900000000003,
+        "realised_winners": 0,
+        "trades": 52
+      },
+      "2021": {
+        "realised": 0,
+        "realised_net": 0,
+        "realised_winners": 0,
+        "trades": 1
+      },
+      "2022": {
+        "realised": 24,
+        "realised_net": -773.06,
+        "realised_winners": 0,
+        "trades": 25
+      },
+      "2023": {
+        "realised": 5,
+        "realised_net": -257.62,
+        "realised_winners": 0,
+        "trades": 6
+      },
+      "2024": {
+        "realised": 11,
+        "realised_net": -254.63999999999996,
+        "realised_winners": 0,
+        "trades": 12
+      }
+    },
+    "realised_losers": 102,
+    "realised_net": -3009.0599999999986,
+    "realised_trades": 102,
+    "realised_winners": 0,
+    "reported_net": 72.78999999999996,
+    "trades": 107
+  },
+  "defect_measured_port_baseline": {
+    "carried": 5,
+    "exit_reasons": {
+      "sl": 80
+    },
+    "realised_net_usd": -2631.671485645909,
+    "realised_trades": 80,
+    "realised_winners": 0,
+    "trades": 85
+  },
+  "defect_signature_reproduced": true,
+  "dev_cost_usd": 4755.531383723049,
+  "dev_result": {
+    "gate_passed": false,
+    "sharpe": null,
+    "total_return": -4714.630418092319
+  },
+  "dev_window": [
+    "2019-01-01",
+    "2022-12-31"
+  ],
+  "disclosure": "no window in this programme is virgin. Both DEV (2019-2022) and TEST (2023-2024) have been read by earlier waves, and the take-profit multiple (1.5) is the EA's own declared STOP multiple rather than a value chosen on a window. The protocol is a discipline \u2014 freeze the rule before reading the test window \u2014 it is NOT a claim of uncontaminated out-of-sample data. The unmodified bot's result on the SAME test window is recorded as the baseline.",
+  "fix": "a take-profit at InpTakeProfitAtrMult x ATR \u2014 the MIRROR of the stop on the profit side at the same declared ATR multiple (1.5), a structural symmetry. The entry signal and the stop distance are untouched. SHIPPED as InpTakeProfitAtrMult + SendEntry's req.tp.",
+  "fixed": {
+    "all": {
+      "by_reason": {
+        "sl": 231,
+        "tp": 243
+      },
+      "carried": 1,
+      "concentration_realised": 0.015226691580901744,
+      "n_years": 6,
+      "per_year": {
+        "2019": {
+          "by_reason": {
+            "sl": 35,
+            "tp": 48
+          },
+          "carried": 0,
+          "profitable_realised": true,
+          "realised_losers": 35,
+          "realised_net_usd": 212.66763818833758,
+          "realised_trades": 83,
+          "realised_winners": 48,
+          "trades": 83,
+          "win_rate": 0.5783132530120482
+        },
+        "2020": {
+          "by_reason": {
+            "sl": 35,
+            "tp": 27
+          },
+          "carried": 0,
+          "profitable_realised": false,
+          "realised_losers": 36,
+          "realised_net_usd": -397.1094816072411,
+          "realised_trades": 62,
+          "realised_winners": 26,
+          "trades": 62,
+          "win_rate": 0.41935483870967744
+        },
+        "2021": {
+          "by_reason": {
+            "sl": 23,
+            "tp": 32
+          },
+          "carried": 0,
+          "profitable_realised": true,
+          "realised_losers": 23,
+          "realised_net_usd": 203.8801233040612,
+          "realised_trades": 55,
+          "realised_winners": 32,
+          "trades": 55,
+          "win_rate": 0.5818181818181818
+        },
+        "2022": {
+          "by_reason": {
+            "sl": 41,
+            "tp": 45
+          },
+          "carried": 1,
+          "profitable_realised": true,
+          "realised_losers": 41,
+          "realised_net_usd": 21.46268574557245,
+          "realised_trades": 86,
+          "realised_winners": 45,
+          "trades": 87,
+          "win_rate": 0.5232558139534884
+        },
+        "2023": {
+          "by_reason": {
+            "sl": 43,
+            "tp": 40
+          },
+          "carried": 0,
+          "profitable_realised": false,
+          "realised_losers": 43,
+          "realised_net_usd": -232.48255172193603,
+          "realised_trades": 83,
+          "realised_winners": 40,
+          "trades": 83,
+          "win_rate": 0.4819277108433735
+        },
+        "2024": {
+          "by_reason": {
+            "sl": 54,
+            "tp": 51
+          },
+          "carried": 0,
+          "profitable_realised": false,
+          "realised_losers": 54,
+          "realised_net_usd": -265.5556939764715,
+          "realised_trades": 105,
+          "realised_winners": 51,
+          "trades": 105,
+          "win_rate": 0.4857142857142857
+        }
+      },
+      "positive_years_realised": 3,
+      "realised_losers": 232,
+      "realised_net_usd": -457.1372800676776,
+      "realised_trades": 474,
+      "realised_winners": 242,
+      "trades": 475,
+      "win_rate": 0.510548523206751,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "dev": {
+      "by_reason": {
+        "sl": 134,
+        "tp": 152
+      },
+      "carried": 1,
+      "concentration_realised": 0.022314035374979963,
+      "n_years": 4,
+      "per_year": {
+        "2019": {
+          "by_reason": {
+            "sl": 35,
+            "tp": 48
+          },
+          "carried": 0,
+          "profitable_realised": true,
+          "realised_losers": 35,
+          "realised_net_usd": 212.66763818833758,
+          "realised_trades": 83,
+          "realised_winners": 48,
+          "trades": 83,
+          "win_rate": 0.5783132530120482
+        },
+        "2020": {
+          "by_reason": {
+            "sl": 35,
+            "tp": 27
+          },
+          "carried": 0,
+          "profitable_realised": false,
+          "realised_losers": 36,
+          "realised_net_usd": -397.1094816072411,
+          "realised_trades": 62,
+          "realised_winners": 26,
+          "trades": 62,
+          "win_rate": 0.41935483870967744
+        },
+        "2021": {
+          "by_reason": {
+            "sl": 23,
+            "tp": 32
+          },
+          "carried": 0,
+          "profitable_realised": true,
+          "realised_losers": 23,
+          "realised_net_usd": 203.8801233040612,
+          "realised_trades": 55,
+          "realised_winners": 32,
+          "trades": 55,
+          "win_rate": 0.5818181818181818
+        },
+        "2022": {
+          "by_reason": {
+            "sl": 41,
+            "tp": 45
+          },
+          "carried": 1,
+          "profitable_realised": true,
+          "realised_losers": 41,
+          "realised_net_usd": 21.46268574557245,
+          "realised_trades": 86,
+          "realised_winners": 45,
+          "trades": 87,
+          "win_rate": 0.5232558139534884
+        }
+      },
+      "positive_years_realised": 3,
+      "realised_losers": 135,
+      "realised_net_usd": 40.90096563073018,
+      "realised_trades": 286,
+      "realised_winners": 151,
+      "trades": 287,
+      "win_rate": 0.527972027972028,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022
+      ]
+    },
+    "test": {
+      "by_reason": {
+        "sl": 97,
+        "tp": 91
+      },
+      "carried": 0,
+      "concentration_realised": 0.0359785793510119,
+      "n_years": 2,
+      "per_year": {
+        "2023": {
+          "by_reason": {
+            "sl": 43,
+            "tp": 40
+          },
+          "carried": 0,
+          "profitable_realised": false,
+          "realised_losers": 43,
+          "realised_net_usd": -232.48255172193603,
+          "realised_trades": 83,
+          "realised_winners": 40,
+          "trades": 83,
+          "win_rate": 0.4819277108433735
+        },
+        "2024": {
+          "by_reason": {
+            "sl": 54,
+            "tp": 51
+          },
+          "carried": 0,
+          "profitable_realised": false,
+          "realised_losers": 54,
+          "realised_net_usd": -265.5556939764715,
+          "realised_trades": 105,
+          "realised_winners": 51,
+          "trades": 105,
+          "win_rate": 0.4857142857142857
+        }
+      },
+      "positive_years_realised": 0,
+      "realised_losers": 97,
+      "realised_net_usd": -498.0382456984077,
+      "realised_trades": 188,
+      "realised_winners": 91,
+      "trades": 188,
+      "win_rate": 0.48404255319148937,
+      "years": [
+        2023,
+        2024
+      ]
+    }
+  },
+  "gate_passed": false,
+  "kind": "fx-logic",
+  "measurement_path": "faithful Python port of the fixed EA's signal+exit structure over the real GBPJPY H1 bars the tester ran on (data/gbpjpy_h1_bars.csv, 49713 bars, server time). NOT a Strategy Tester run and not presented as one.",
+  "mql5_compile": "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Apex_VolExpansion.mq5 -> 'Result: 0 errors, 0 warnings'",
+  "n_bars": 49713,
+  "need_positive_years": 1,
+  "not_shipped": "a signal-based exit (close when the volatility expansion ends) was implemented in the interrupted run and measured here as a SEPARATE lever; it is NOT in the shipped EA (removed in the repair). It is measured and rejected, not hidden.",
+  "owner_files": [
+    "mql5/Apex_VolExpansion.mq5",
+    "src/mql5bots/respec/g3_vol_expansion.py",
+    "docs/FIX2_Apex_VolExpansion.md",
+    "tests/test_fix2_vol_expansion.py",
+    "out/wave_fix2/G3.json"
+  ],
+  "params": {
+    "atr_mult": 1.5,
+    "cost_bps": 22.2,
+    "exit_on_gate_revert": false,
+    "lookback": 14,
+    "lots": 0.06,
+    "take_profit_atr_mult": 1.5,
+    "usdjpy_divisor": 118.3416,
+    "vol_gate_mult": 1.5,
+    "vol_window": 60
+  },
+  "pre_registered": true,
+  "realised_win_now_possible": true,
+  "rule": "Add the missing PROFIT EXIT to Apex_VolExpansion, leaving the entry signal and the stop distance untouched: a take-profit at InpTakeProfitAtrMult x ATR \u2014 the MIRROR of the stop on the profit side at the SAME ATR multiple (1.5), a structural symmetry, not a fitted threshold. A realised win becomes POSSIBLE.",
+  "shipped_variant": {
+    "carried": 1,
+    "cost_usd": 8690.63806100306,
+    "exit_reasons": {
+      "sl": 231,
+      "tp": 243
+    },
+    "n_years": 6,
+    "net_after_cost_usd": -9147.775341070737,
+    "positive_years_realised": 3,
+    "realised_net_usd": -457.1372800676776,
+    "realised_trades": 474,
+    "realised_winners": 242,
+    "test_n_years": 2,
+    "test_net_after_cost_usd": -4433.1449229784175,
+    "test_positive_years": 0,
+    "test_realised_winners": 91,
+    "trades": 475,
+    "win_rate": 0.510548523206751
+  },
+  "test_cost_usd": 3935.10667728001,
+  "test_result": {
+    "gate_passed": false,
+    "sharpe": null,
+    "total_return": -4433.1449229784175
+  },
+  "test_window": [
+    "2023-01-01",
+    "2024-12-31"
+  ],
+  "unit": "G3",
+  "variants": {
+    "both (rejected)": {
+      "carried": 1,
+      "cost_usd": 9054.934122573966,
+      "exit_reasons": {
+        "gate_revert": 262,
+        "sl": 113,
+        "tp": 119
+      },
+      "n_years": 6,
+      "net_after_cost_usd": -9758.983731019844,
+      "positive_years_realised": 0,
+      "realised_net_usd": -704.0496084458775,
+      "realised_trades": 494,
+      "realised_winners": 235,
+      "test_n_years": 2,
+      "test_net_after_cost_usd": -4384.021720607383,
+      "test_positive_years": 0,
+      "test_realised_winners": 96,
+      "trades": 495,
+      "win_rate": 0.4757085020242915
+    },
+    "signal_exit (rejected)": {
+      "carried": 1,
+      "cost_usd": 6388.289518140701,
+      "exit_reasons": {
+        "gate_revert": 265,
+        "sl": 86
+      },
+      "n_years": 6,
+      "net_after_cost_usd": -6734.915604946074,
+      "positive_years_realised": 2,
+      "realised_net_usd": -346.62608680537363,
+      "realised_trades": 351,
+      "realised_winners": 158,
+      "test_n_years": 2,
+      "test_net_after_cost_usd": -2706.9791278323783,
+      "test_positive_years": 1,
+      "test_realised_winners": 60,
+      "trades": 352,
+      "win_rate": 0.45014245014245013
+    },
+    "stop_only (baseline)": {
+      "carried": 5,
+      "cost_usd": 1376.1073556551542,
+      "exit_reasons": {
+        "sl": 80
+      },
+      "n_years": 6,
+      "net_after_cost_usd": -4007.778841301063,
+      "positive_years_realised": 0,
+      "realised_net_usd": -2631.671485645909,
+      "realised_trades": 80,
+      "realised_winners": 0,
+      "test_n_years": 2,
+      "test_net_after_cost_usd": -904.8205578233992,
+      "test_positive_years": 0,
+      "test_realised_winners": 0,
+      "trades": 85,
+      "win_rate": 0.0
+    },
+    "take_profit (SHIPPED)": {
+      "carried": 1,
+      "cost_usd": 8690.63806100306,
+      "exit_reasons": {
+        "sl": 231,
+        "tp": 243
+      },
+      "n_years": 6,
+      "net_after_cost_usd": -9147.775341070737,
+      "positive_years_realised": 3,
+      "realised_net_usd": -457.1372800676776,
+      "realised_trades": 474,
+      "realised_winners": 242,
+      "test_n_years": 2,
+      "test_net_after_cost_usd": -4433.1449229784175,
+      "test_positive_years": 0,
+      "test_realised_winners": 91,
+      "trades": 475,
+      "win_rate": 0.510548523206751
+    }
+  },
+  "verdict": "still-losing",
+  "verdict_is_invariant_to_freeze": true
+}

@@ -1,0 +1,1067 @@
+{
+  "unit": "G2",
+  "wave": "WAVE_DEMO",
+  "purpose": "a demo GIF per BOT - the 6 FX bots and the 8 DCC signals - carrying the REAL measured results and the extracted trade-level record",
+  "generated_utc": "2026-10-17T03:08:32Z",
+  "iron_rules": [
+    "no performance claim, no superlative, no fabricated trade",
+    "None renders as NOT MEASURED, never 0.00",
+    "the DCC run carries the PRICE-ONLY label wherever it appears",
+    "every displayed value is read from a record or parsed from a report"
+  ],
+  "sources": {
+    "fx_record": "out/wave_30y/Y1.json",
+    "fx_reports": "out/wave_30y/reports/*.htm (168 files, UTF-16LE, parsed - a byte grep finds nothing)",
+    "dcc_record": "~/knowledge/dcc-phase-signals/out/wave_30y/Y2.json"
+  },
+  "rendering": {
+    "method": "ImageMagick primitives (-size xc: + -annotate + -draw); never SVG",
+    "assembly": "magick -delay 150 -loop 0 -dispose background frames/*.png out.gif",
+    "canvas": "1600x900 (2x a 800x450 layout)"
+  },
+  "frame_provenance": {
+    "FX": [
+      {
+        "frame": "01 identity + headline",
+        "shows": "bot identity, measured horizon, feed, deposit, leverage, headline net / positive-year ratio / worst MaxDD",
+        "source": "out/wave_30y/Y1.json (bots.<bot>.per_year / .totals)"
+      },
+      {
+        "frame": "02 per-year net",
+        "shows": "every measured year's net profit, each cell coloured by its own sign; MISSING years named",
+        "source": "out/wave_30y/Y1.json (bots.<bot>.per_year)"
+      },
+      {
+        "frame": "03 trade-level record",
+        "shows": "deal counts, winners/losers/breakeven, median+mean trade, largest win and loss, hold-time median and range, exit-comment tally",
+        "source": "out/wave_30y/reports/<bot>_*.htm (UTF-16LE, parsed)"
+      },
+      {
+        "frame": "04 distribution",
+        "shows": "count per fixed USD bucket of the net result of every closed position",
+        "source": "out/wave_30y/reports/<bot>_*.htm (UTF-16LE, parsed)"
+      },
+      {
+        "frame": "05 verdict + provenance",
+        "shows": "the verdict, the 6-bot fleet contrast (NOT MEASURED shown for the empty book), and the provenance of every number",
+        "source": "out/wave_30y/Y1.json + out/wave_30y/reports/*.htm"
+      }
+    ],
+    "DCC": [
+      {
+        "frame": "01 identity + headline",
+        "shows": "signal identity, the PRICE-ONLY variant label, the 30.69-year common window, headline IR and total return",
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (labelling, windows.common, common_window_table)"
+      },
+      {
+        "frame": "02 cost sweep",
+        "shows": "total return / information ratio / trades / hit rate / positive years at 0, 5, 22.185 and 50 bps, plus the buy-and-hold baseline",
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (common_window_table)"
+      },
+      {
+        "frame": "03 trade-level record",
+        "shows": "the aggregate trade count and hit rate, and the explicit statement that per-deal detail is NOT EXTRACTABLE",
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (aggregate only)"
+      },
+      {
+        "frame": "04 cost response",
+        "shows": "two panels - total return and information ratio at each cost level, each scaled to its own maximum",
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (common_window_table + .ir)"
+      },
+      {
+        "frame": "05 verdict + provenance",
+        "shows": "the verdict, the 8-signal fleet contrast (all IR negative), and the provenance",
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json"
+      }
+    ]
+  },
+  "gifs": [
+    {
+      "bot": "Apex_FadeExtreme",
+      "kind": "FX",
+      "gif": "demo/bots/Apex_FadeExtreme.gif",
+      "frames": [
+        "demo/bots/frames/Apex_FadeExtreme_00_identity.png",
+        "demo/bots/frames/Apex_FadeExtreme_01_peryear.png",
+        "demo/bots/frames/Apex_FadeExtreme_02_tradelevel.png",
+        "demo/bots/frames/Apex_FadeExtreme_03_distribution.png",
+        "demo/bots/frames/Apex_FadeExtreme_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "identity": {
+        "symbol": "EURUSD",
+        "period": "H1",
+        "measured_years": 28,
+        "span": "1999-2026",
+        "missing_years": []
+      },
+      "result": {
+        "performance": "MEASURED",
+        "net_profit_sum_over_measured_years": -14235.04,
+        "trades_sum_over_measured_years": 11721,
+        "positive_years": 5,
+        "measured_year_count": 28,
+        "positive_year_ratio": "5/28",
+        "worst_maxdd_balance": {
+          "abs": 2052.08,
+          "rel_pct": 20.02
+        },
+        "worst_maxdd_equity": {
+          "abs": 2065.88,
+          "rel_pct": 20.13
+        }
+      },
+      "trade_level": {
+        "source": "out/wave_30y/reports/Apex_FadeExtreme_*.htm (UTF-16LE, parsed)",
+        "closed_positions": 11721,
+        "entry_deals": 11721,
+        "total_deals": 23442,
+        "declared_deals": 23442,
+        "declared_trades": 11721,
+        "winners": 3973,
+        "losers": 7720,
+        "breakeven": 28,
+        "largest_win": 247.56,
+        "largest_loss": -79.38,
+        "median_pnl": -2.28,
+        "mean_pnl": -1.214490231208943,
+        "sum_pnl": -14235.04,
+        "hold_matched": 11721,
+        "hold_unmatched": 0,
+        "median_hold_hours": 2.8222222222222224,
+        "min_hold_hours": 0.0,
+        "max_hold_hours": 1279.5111111111112,
+        "exit_comments": {
+          "sl": 7240,
+          "tp": 4473,
+          "end of test": 8
+        },
+        "per_deal_extractable": true,
+        "tp_sl_labelled_series": "ABSENT - 'Take Profit'/'Stop Loss' labels do not appear in these reports"
+      }
+    },
+    {
+      "bot": "Apex_GoldTrend",
+      "kind": "FX",
+      "gif": "demo/bots/Apex_GoldTrend.gif",
+      "frames": [
+        "demo/bots/frames/Apex_GoldTrend_00_identity.png",
+        "demo/bots/frames/Apex_GoldTrend_01_peryear.png",
+        "demo/bots/frames/Apex_GoldTrend_02_tradelevel.png",
+        "demo/bots/frames/Apex_GoldTrend_03_distribution.png",
+        "demo/bots/frames/Apex_GoldTrend_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "identity": {
+        "symbol": "XAUUSD",
+        "period": "H4",
+        "measured_years": 23,
+        "span": "2004-2026",
+        "missing_years": [
+          1999,
+          2000,
+          2001,
+          2002,
+          2003
+        ]
+      },
+      "result": {
+        "performance": "MEASURED",
+        "net_profit_sum_over_measured_years": 2011.35,
+        "trades_sum_over_measured_years": 2767,
+        "positive_years": 11,
+        "measured_year_count": 23,
+        "positive_year_ratio": "11/23",
+        "worst_maxdd_balance": {
+          "abs": 1412.86,
+          "rel_pct": 13.76
+        },
+        "worst_maxdd_equity": {
+          "abs": 1507.65,
+          "rel_pct": 14.55
+        }
+      },
+      "trade_level": {
+        "source": "out/wave_30y/reports/Apex_GoldTrend_*.htm (UTF-16LE, parsed)",
+        "closed_positions": 2767,
+        "entry_deals": 2767,
+        "total_deals": 5534,
+        "declared_deals": 5534,
+        "declared_trades": 2767,
+        "winners": 1503,
+        "losers": 1264,
+        "breakeven": 0,
+        "largest_win": 274.43,
+        "largest_loss": -491.24,
+        "median_pnl": 26.31,
+        "mean_pnl": 0.7269063968196579,
+        "sum_pnl": 2011.35,
+        "hold_matched": 2767,
+        "hold_unmatched": 0,
+        "median_hold_hours": 14.594444444444445,
+        "min_hold_hours": 0.0,
+        "max_hold_hours": 171.52777777777777,
+        "exit_comments": {
+          "sl": 1245,
+          "tp": 1499,
+          "maxhold": 13,
+          "end of test": 10
+        },
+        "per_deal_extractable": true,
+        "tp_sl_labelled_series": "ABSENT - 'Take Profit'/'Stop Loss' labels do not appear in these reports"
+      }
+    },
+    {
+      "bot": "Apex_VolExpansion",
+      "kind": "FX",
+      "gif": "demo/bots/Apex_VolExpansion.gif",
+      "frames": [
+        "demo/bots/frames/Apex_VolExpansion_00_identity.png",
+        "demo/bots/frames/Apex_VolExpansion_01_peryear.png",
+        "demo/bots/frames/Apex_VolExpansion_02_tradelevel.png",
+        "demo/bots/frames/Apex_VolExpansion_03_distribution.png",
+        "demo/bots/frames/Apex_VolExpansion_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "identity": {
+        "symbol": "GBPJPY",
+        "period": "H1",
+        "measured_years": 28,
+        "span": "1999-2026",
+        "missing_years": []
+      },
+      "result": {
+        "performance": "MEASURED",
+        "net_profit_sum_over_measured_years": 1418.37,
+        "trades_sum_over_measured_years": 433,
+        "positive_years": 14,
+        "measured_year_count": 28,
+        "positive_year_ratio": "14/28",
+        "worst_maxdd_balance": {
+          "abs": 1772.19,
+          "rel_pct": 17.72
+        },
+        "worst_maxdd_equity": {
+          "abs": 2079.41,
+          "rel_pct": 15.45
+        }
+      },
+      "trade_level": {
+        "source": "out/wave_30y/reports/Apex_VolExpansion_*.htm (UTF-16LE, parsed)",
+        "closed_positions": 433,
+        "entry_deals": 433,
+        "total_deals": 866,
+        "declared_deals": 866,
+        "declared_trades": 433,
+        "winners": 21,
+        "losers": 412,
+        "breakeven": 0,
+        "largest_win": 3821.19,
+        "largest_loss": -318.53,
+        "median_pnl": -29.4,
+        "mean_pnl": 3.2756812933025494,
+        "sum_pnl": 1418.37,
+        "hold_matched": 433,
+        "hold_unmatched": 0,
+        "median_hold_hours": 20.633333333333333,
+        "min_hold_hours": 0.0,
+        "max_hold_hours": 8718.991666666667,
+        "exit_comments": {
+          "sl": 410,
+          "end of test": 23
+        },
+        "per_deal_extractable": true,
+        "tp_sl_labelled_series": "ABSENT - 'Take Profit'/'Stop Loss' labels do not appear in these reports"
+      }
+    },
+    {
+      "bot": "Apex_SessionBreak",
+      "kind": "FX",
+      "gif": "demo/bots/Apex_SessionBreak.gif",
+      "frames": [
+        "demo/bots/frames/Apex_SessionBreak_00_identity.png",
+        "demo/bots/frames/Apex_SessionBreak_01_peryear.png",
+        "demo/bots/frames/Apex_SessionBreak_02_tradelevel.png",
+        "demo/bots/frames/Apex_SessionBreak_03_distribution.png",
+        "demo/bots/frames/Apex_SessionBreak_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "identity": {
+        "symbol": "EURUSD",
+        "period": "H1",
+        "measured_years": 28,
+        "span": "1999-2026",
+        "missing_years": []
+      },
+      "result": {
+        "performance": "MEASURED",
+        "net_profit_sum_over_measured_years": -6204.83,
+        "trades_sum_over_measured_years": 5922,
+        "positive_years": 7,
+        "measured_year_count": 28,
+        "positive_year_ratio": "7/28",
+        "worst_maxdd_balance": {
+          "abs": 1155.27,
+          "rel_pct": 11.52
+        },
+        "worst_maxdd_equity": {
+          "abs": 1186.87,
+          "rel_pct": 11.82
+        }
+      },
+      "trade_level": {
+        "source": "out/wave_30y/reports/Apex_SessionBreak_*.htm (UTF-16LE, parsed)",
+        "closed_positions": 5922,
+        "entry_deals": 5922,
+        "total_deals": 11844,
+        "declared_deals": 11844,
+        "declared_trades": 5922,
+        "winners": 2842,
+        "losers": 3073,
+        "breakeven": 7,
+        "largest_win": 85.44,
+        "largest_loss": -66.3,
+        "median_pnl": -2.8449999999999998,
+        "mean_pnl": -1.0477592029719678,
+        "sum_pnl": -6204.83,
+        "hold_matched": 5922,
+        "hold_unmatched": 0,
+        "median_hold_hours": 1.7444444444444445,
+        "min_hold_hours": 0.011111111111111112,
+        "max_hold_hours": 5.658333333333333,
+        "exit_comments": {
+          "tp": 2542,
+          "sl": 2680,
+          "boundary (tester close)": 700
+        },
+        "per_deal_extractable": true,
+        "tp_sl_labelled_series": "ABSENT - 'Take Profit'/'Stop Loss' labels do not appear in these reports"
+      }
+    },
+    {
+      "bot": "Apex_ExecutionAC",
+      "kind": "FX",
+      "gif": "demo/bots/Apex_ExecutionAC.gif",
+      "frames": [
+        "demo/bots/frames/Apex_ExecutionAC_00_identity.png",
+        "demo/bots/frames/Apex_ExecutionAC_01_peryear.png",
+        "demo/bots/frames/Apex_ExecutionAC_02_tradelevel.png",
+        "demo/bots/frames/Apex_ExecutionAC_03_distribution.png",
+        "demo/bots/frames/Apex_ExecutionAC_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "identity": {
+        "symbol": "EURUSD",
+        "period": "H1",
+        "measured_years": 28,
+        "span": "1999-2026",
+        "missing_years": []
+      },
+      "result": {
+        "performance": "MEASURED",
+        "net_profit_sum_over_measured_years": 1459.98,
+        "trades_sum_over_measured_years": 3386,
+        "positive_years": 12,
+        "measured_year_count": 28,
+        "positive_year_ratio": "12/28",
+        "worst_maxdd_balance": {
+          "abs": 1821.33,
+          "rel_pct": 18.21
+        },
+        "worst_maxdd_equity": {
+          "abs": 2199.99,
+          "rel_pct": 20.2
+        }
+      },
+      "trade_level": {
+        "source": "out/wave_30y/reports/Apex_ExecutionAC_*.htm (UTF-16LE, parsed)",
+        "closed_positions": 3386,
+        "entry_deals": 3386,
+        "total_deals": 6772,
+        "declared_deals": 6772,
+        "declared_trades": 3386,
+        "winners": 73,
+        "losers": 3313,
+        "breakeven": 0,
+        "largest_win": 1877.48,
+        "largest_loss": -34.51,
+        "median_pnl": -2.04,
+        "mean_pnl": 0.4311813349084491,
+        "sum_pnl": 1459.98,
+        "hold_matched": 3386,
+        "hold_unmatched": 0,
+        "median_hold_hours": 0.027916666666666666,
+        "min_hold_hours": 0.0,
+        "max_hold_hours": 8759.924722222222,
+        "exit_comments": {
+          "sl": 3313,
+          "end of test": 73
+        },
+        "per_deal_extractable": true,
+        "tp_sl_labelled_series": "ABSENT - 'Take Profit'/'Stop Loss' labels do not appear in these reports"
+      }
+    },
+    {
+      "bot": "Apex_QuoteLadder",
+      "kind": "FX",
+      "gif": "demo/bots/Apex_QuoteLadder.gif",
+      "frames": [
+        "demo/bots/frames/Apex_QuoteLadder_00_identity.png",
+        "demo/bots/frames/Apex_QuoteLadder_01_peryear.png",
+        "demo/bots/frames/Apex_QuoteLadder_02_tradelevel.png",
+        "demo/bots/frames/Apex_QuoteLadder_03_distribution.png",
+        "demo/bots/frames/Apex_QuoteLadder_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "identity": {
+        "symbol": "EURUSD",
+        "period": "H1",
+        "measured_years": 28,
+        "span": "1999-2026",
+        "missing_years": []
+      },
+      "result": {
+        "performance": "NOT MEASURED (the EA opened 0 trades in every measured year)",
+        "net_profit_sum_over_measured_years": null,
+        "trades_sum_over_measured_years": 0,
+        "positive_years": 0,
+        "measured_year_count": 28,
+        "positive_year_ratio": "0/28",
+        "worst_maxdd_balance": null,
+        "worst_maxdd_equity": null
+      },
+      "trade_level": {
+        "source": "out/wave_30y/reports/Apex_QuoteLadder_*.htm (UTF-16LE, parsed)",
+        "closed_positions": 0,
+        "entry_deals": 0,
+        "total_deals": 0,
+        "declared_deals": 0,
+        "declared_trades": 0,
+        "winners": 0,
+        "losers": 0,
+        "breakeven": 0,
+        "largest_win": null,
+        "largest_loss": null,
+        "median_pnl": null,
+        "mean_pnl": null,
+        "sum_pnl": null,
+        "hold_matched": 0,
+        "hold_unmatched": 0,
+        "median_hold_hours": null,
+        "min_hold_hours": null,
+        "max_hold_hours": null,
+        "exit_comments": {},
+        "per_deal_extractable": false,
+        "tp_sl_labelled_series": "ABSENT - 'Take Profit'/'Stop Loss' labels do not appear in these reports"
+      }
+    },
+    {
+      "bot": "C1_demand_site",
+      "kind": "DCC",
+      "gif": "demo/bots/C1_demand_site.gif",
+      "frames": [
+        "demo/bots/frames/C1_demand_site_00_identity.png",
+        "demo/bots/frames/C1_demand_site_01_costsweep.png",
+        "demo/bots/frames/C1_demand_site_02_tradelevel.png",
+        "demo/bots/frames/C1_demand_site_03_distribution.png",
+        "demo/bots/frames/C1_demand_site_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "variant": "PRICE-ONLY",
+      "window": {
+        "start": "1996-02-02",
+        "end": "2026-10-12",
+        "years": 30.69,
+        "periods_hint": "see table",
+        "binding_constraint": [
+          "C1_demand_site"
+        ],
+        "note": "Common window = intersection of all 8 clusters' scored ranges. It is 1996, NOT 1970: C1's basket member IRM only starts 1996-02-01. Early periods hold PARTIAL baskets (e.g. C1 = 1 of 3 names until DLR in 2004)."
+      },
+      "result": {
+        "cost_0.0_bps": {
+          "total_return": 0.6652750655698907,
+          "trades": 6402.0,
+          "hit_rate": 0.49512002110261144,
+          "years_positive": 19.0,
+          "information_ratio": -0.374745
+        },
+        "cost_5.0_bps": {
+          "total_return": -0.3508806884439155,
+          "trades": 6402.0,
+          "hit_rate": 0.4883935637035083,
+          "years_positive": 17.0,
+          "information_ratio": -0.445912
+        },
+        "cost_22.185_bps": {
+          "total_return": -0.9745788774532118,
+          "trades": 6402.0,
+          "hit_rate": 0.4608282774993405,
+          "years_positive": 9.0,
+          "information_ratio": -0.690502
+        },
+        "cost_50.0_bps": {
+          "total_return": -0.9998666799076971,
+          "trades": 6402.0,
+          "hit_rate": 0.42653653389606966,
+          "years_positive": 3.0,
+          "information_ratio": -1.085914
+        }
+      },
+      "buyhold_total_return": 121.06120988053259,
+      "trade_level": {
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (aggregate only)",
+        "closed_trades": 6402.0,
+        "hit_rate_22_185_bps": 0.4608282774993405,
+        "per_deal_extractable": false,
+        "why": "tools/long_window_dcc.py writes aggregate metrics only; there is no per-deal table"
+      }
+    },
+    {
+      "bot": "C2_design_engineering",
+      "kind": "DCC",
+      "gif": "demo/bots/C2_design_engineering.gif",
+      "frames": [
+        "demo/bots/frames/C2_design_engineering_00_identity.png",
+        "demo/bots/frames/C2_design_engineering_01_costsweep.png",
+        "demo/bots/frames/C2_design_engineering_02_tradelevel.png",
+        "demo/bots/frames/C2_design_engineering_03_distribution.png",
+        "demo/bots/frames/C2_design_engineering_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "variant": "PRICE-ONLY",
+      "window": {
+        "start": "1996-02-02",
+        "end": "2026-10-12",
+        "years": 30.69,
+        "periods_hint": "see table",
+        "binding_constraint": [
+          "C1_demand_site"
+        ],
+        "note": "Common window = intersection of all 8 clusters' scored ranges. It is 1996, NOT 1970: C1's basket member IRM only starts 1996-02-01. Early periods hold PARTIAL baskets (e.g. C1 = 1 of 3 names until DLR in 2004)."
+      },
+      "result": {
+        "cost_0.0_bps": {
+          "total_return": -0.7954296107955445,
+          "trades": 2049.0,
+          "hit_rate": 0.5052706552706553,
+          "years_positive": 13.0,
+          "information_ratio": -0.596251
+        },
+        "cost_5.0_bps": {
+          "total_return": -0.881633170188491,
+          "trades": 2049.0,
+          "hit_rate": 0.5014245014245015,
+          "years_positive": 12.0,
+          "information_ratio": -0.638771
+        },
+        "cost_22.185_bps": {
+          "total_return": -0.9819697658324098,
+          "trades": 2049.0,
+          "hit_rate": 0.4897435897435897,
+          "years_positive": 7.0,
+          "information_ratio": -0.784752
+        },
+        "cost_50.0_bps": {
+          "total_return": -0.9991460280818466,
+          "trades": 2049.0,
+          "hit_rate": 0.4722222222222222,
+          "years_positive": 2.0,
+          "information_ratio": -1.020254
+        }
+      },
+      "buyhold_total_return": 283.21218579283664,
+      "trade_level": {
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (aggregate only)",
+        "closed_trades": 2049.0,
+        "hit_rate_22_185_bps": 0.4897435897435897,
+        "per_deal_extractable": false,
+        "why": "tools/long_window_dcc.py writes aggregate metrics only; there is no per-deal table"
+      }
+    },
+    {
+      "bot": "C3_supply_procurement",
+      "kind": "DCC",
+      "gif": "demo/bots/C3_supply_procurement.gif",
+      "frames": [
+        "demo/bots/frames/C3_supply_procurement_00_identity.png",
+        "demo/bots/frames/C3_supply_procurement_01_costsweep.png",
+        "demo/bots/frames/C3_supply_procurement_02_tradelevel.png",
+        "demo/bots/frames/C3_supply_procurement_03_distribution.png",
+        "demo/bots/frames/C3_supply_procurement_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "variant": "PRICE-ONLY",
+      "window": {
+        "start": "1996-02-02",
+        "end": "2026-10-12",
+        "years": 30.69,
+        "periods_hint": "see table",
+        "binding_constraint": [
+          "C1_demand_site"
+        ],
+        "note": "Common window = intersection of all 8 clusters' scored ranges. It is 1996, NOT 1970: C1's basket member IRM only starts 1996-02-01. Early periods hold PARTIAL baskets (e.g. C1 = 1 of 3 names until DLR in 2004)."
+      },
+      "result": {
+        "cost_0.0_bps": {
+          "total_return": 9.70965194910103,
+          "trades": 2649.0,
+          "hit_rate": 0.5243779663454624,
+          "years_positive": 17.0,
+          "information_ratio": -0.436072
+        },
+        "cost_5.0_bps": {
+          "total_return": 6.782903846213982,
+          "trades": 2649.0,
+          "hit_rate": 0.5232273838630807,
+          "years_positive": 17.0,
+          "information_ratio": -0.46044
+        },
+        "cost_22.185_bps": {
+          "total_return": 1.5971887000168583,
+          "trades": 2649.0,
+          "hit_rate": 0.5161800661584928,
+          "years_positive": 17.0,
+          "information_ratio": -0.544158
+        },
+        "cost_50.0_bps": {
+          "total_return": -0.5609358175213748,
+          "trades": 2649.0,
+          "hit_rate": 0.50755069754063,
+          "years_positive": 12.0,
+          "information_ratio": -0.679514
+        }
+      },
+      "buyhold_total_return": 1638.518125679615,
+      "trade_level": {
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (aggregate only)",
+        "closed_trades": 2649.0,
+        "hit_rate_22_185_bps": 0.5161800661584928,
+        "per_deal_extractable": false,
+        "why": "tools/long_window_dcc.py writes aggregate metrics only; there is no per-deal table"
+      }
+    },
+    {
+      "bot": "C4_build_commission",
+      "kind": "DCC",
+      "gif": "demo/bots/C4_build_commission.gif",
+      "frames": [
+        "demo/bots/frames/C4_build_commission_00_identity.png",
+        "demo/bots/frames/C4_build_commission_01_costsweep.png",
+        "demo/bots/frames/C4_build_commission_02_tradelevel.png",
+        "demo/bots/frames/C4_build_commission_03_distribution.png",
+        "demo/bots/frames/C4_build_commission_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "variant": "PRICE-ONLY",
+      "window": {
+        "start": "1996-02-02",
+        "end": "2026-10-12",
+        "years": 30.69,
+        "periods_hint": "see table",
+        "binding_constraint": [
+          "C1_demand_site"
+        ],
+        "note": "Common window = intersection of all 8 clusters' scored ranges. It is 1996, NOT 1970: C1's basket member IRM only starts 1996-02-01. Early periods hold PARTIAL baskets (e.g. C1 = 1 of 3 names until DLR in 2004)."
+      },
+      "result": {
+        "cost_0.0_bps": {
+          "total_return": 1.228534661581235,
+          "trades": 1699.0,
+          "hit_rate": 0.5000954745083063,
+          "years_positive": 16.0,
+          "information_ratio": -0.624821
+        },
+        "cost_5.0_bps": {
+          "total_return": 0.430695694658614,
+          "trades": 1699.0,
+          "hit_rate": 0.49723123925911783,
+          "years_positive": 15.0,
+          "information_ratio": -0.666106
+        },
+        "cost_22.185_bps": {
+          "total_return": -0.6884181558609389,
+          "trades": 1699.0,
+          "hit_rate": 0.48653809432881423,
+          "years_positive": 11.0,
+          "information_ratio": -0.807759
+        },
+        "cost_50.0_bps": {
+          "total_return": -0.9736580443088614,
+          "trades": 1699.0,
+          "hit_rate": 0.4710712239831965,
+          "years_positive": 7.0,
+          "information_ratio": -1.035943
+        }
+      },
+      "buyhold_total_return": 524.7753126654003,
+      "trade_level": {
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (aggregate only)",
+        "closed_trades": 1699.0,
+        "hit_rate_22_185_bps": 0.48653809432881423,
+        "per_deal_extractable": false,
+        "why": "tools/long_window_dcc.py writes aggregate metrics only; there is no per-deal table"
+      }
+    },
+    {
+      "bot": "C5_onboard_operate",
+      "kind": "DCC",
+      "gif": "demo/bots/C5_onboard_operate.gif",
+      "frames": [
+        "demo/bots/frames/C5_onboard_operate_00_identity.png",
+        "demo/bots/frames/C5_onboard_operate_01_costsweep.png",
+        "demo/bots/frames/C5_onboard_operate_02_tradelevel.png",
+        "demo/bots/frames/C5_onboard_operate_03_distribution.png",
+        "demo/bots/frames/C5_onboard_operate_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "variant": "PRICE-ONLY",
+      "window": {
+        "start": "1996-02-02",
+        "end": "2026-10-12",
+        "years": 30.69,
+        "periods_hint": "see table",
+        "binding_constraint": [
+          "C1_demand_site"
+        ],
+        "note": "Common window = intersection of all 8 clusters' scored ranges. It is 1996, NOT 1970: C1's basket member IRM only starts 1996-02-01. Early periods hold PARTIAL baskets (e.g. C1 = 1 of 3 names until DLR in 2004)."
+      },
+      "result": {
+        "cost_0.0_bps": {
+          "total_return": 81.0067157514317,
+          "trades": 806.0,
+          "hit_rate": 0.5297128234290589,
+          "years_positive": 23.0,
+          "information_ratio": -0.571356
+        },
+        "cost_5.0_bps": {
+          "total_return": 71.93625579947047,
+          "trades": 806.0,
+          "hit_rate": 0.5294284901905033,
+          "years_positive": 23.0,
+          "information_ratio": -0.588635
+        },
+        "cost_22.185_bps": {
+          "total_return": 47.743790154856946,
+          "trades": 806.0,
+          "hit_rate": 0.526869491043503,
+          "years_positive": 22.0,
+          "information_ratio": -0.647959
+        },
+        "cost_50.0_bps": {
+          "total_return": 24.376584119013152,
+          "trades": 806.0,
+          "hit_rate": 0.5233153255615581,
+          "years_positive": 20.0,
+          "information_ratio": -0.74372
+        }
+      },
+      "buyhold_total_return": 1547.8919228715054,
+      "trade_level": {
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (aggregate only)",
+        "closed_trades": 806.0,
+        "hit_rate_22_185_bps": 0.526869491043503,
+        "per_deal_extractable": false,
+        "why": "tools/long_window_dcc.py writes aggregate metrics only; there is no per-deal table"
+      }
+    },
+    {
+      "bot": "C6_capacity_maintain",
+      "kind": "DCC",
+      "gif": "demo/bots/C6_capacity_maintain.gif",
+      "frames": [
+        "demo/bots/frames/C6_capacity_maintain_00_identity.png",
+        "demo/bots/frames/C6_capacity_maintain_01_costsweep.png",
+        "demo/bots/frames/C6_capacity_maintain_02_tradelevel.png",
+        "demo/bots/frames/C6_capacity_maintain_03_distribution.png",
+        "demo/bots/frames/C6_capacity_maintain_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "variant": "PRICE-ONLY",
+      "window": {
+        "start": "1996-02-02",
+        "end": "2026-10-12",
+        "years": 30.69,
+        "periods_hint": "see table",
+        "binding_constraint": [
+          "C1_demand_site"
+        ],
+        "note": "Common window = intersection of all 8 clusters' scored ranges. It is 1996, NOT 1970: C1's basket member IRM only starts 1996-02-01. Early periods hold PARTIAL baskets (e.g. C1 = 1 of 3 names until DLR in 2004)."
+      },
+      "result": {
+        "cost_0.0_bps": {
+          "total_return": 1.0049549222845582,
+          "trades": 6978.0,
+          "hit_rate": 0.508177570093458,
+          "years_positive": 18.0,
+          "information_ratio": -0.484752
+        },
+        "cost_5.0_bps": {
+          "total_return": -0.2299684523230976,
+          "trades": 6978.0,
+          "hit_rate": 0.49831256490134995,
+          "years_positive": 14.0,
+          "information_ratio": -0.589197
+        },
+        "cost_22.185_bps": {
+          "total_return": -0.9713327877349494,
+          "trades": 6978.0,
+          "hit_rate": 0.46845794392523366,
+          "years_positive": 5.0,
+          "information_ratio": -0.947859
+        },
+        "cost_50.0_bps": {
+          "total_return": -0.999861358303038,
+          "trades": 6978.0,
+          "hit_rate": 0.4266614745586708,
+          "years_positive": 0.0,
+          "information_ratio": -1.526411
+        }
+      },
+      "buyhold_total_return": 104.12081834667451,
+      "trade_level": {
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (aggregate only)",
+        "closed_trades": 6978.0,
+        "hit_rate_22_185_bps": 0.46845794392523366,
+        "per_deal_extractable": false,
+        "why": "tools/long_window_dcc.py writes aggregate metrics only; there is no per-deal table"
+      }
+    },
+    {
+      "bot": "C7_incident_optimize",
+      "kind": "DCC",
+      "gif": "demo/bots/C7_incident_optimize.gif",
+      "frames": [
+        "demo/bots/frames/C7_incident_optimize_00_identity.png",
+        "demo/bots/frames/C7_incident_optimize_01_costsweep.png",
+        "demo/bots/frames/C7_incident_optimize_02_tradelevel.png",
+        "demo/bots/frames/C7_incident_optimize_03_distribution.png",
+        "demo/bots/frames/C7_incident_optimize_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "variant": "PRICE-ONLY",
+      "window": {
+        "start": "1996-02-02",
+        "end": "2026-10-12",
+        "years": 30.69,
+        "periods_hint": "see table",
+        "binding_constraint": [
+          "C1_demand_site"
+        ],
+        "note": "Common window = intersection of all 8 clusters' scored ranges. It is 1996, NOT 1970: C1's basket member IRM only starts 1996-02-01. Early periods hold PARTIAL baskets (e.g. C1 = 1 of 3 names until DLR in 2004)."
+      },
+      "result": {
+        "cost_0.0_bps": {
+          "total_return": 0.7008770529919226,
+          "trades": 7094.0,
+          "hit_rate": 0.49144856180357605,
+          "years_positive": 16.0,
+          "information_ratio": -0.508952
+        },
+        "cost_5.0_bps": {
+          "total_return": 0.0005824330964774305,
+          "trades": 7094.0,
+          "hit_rate": 0.4863954392329619,
+          "years_positive": 15.0,
+          "information_ratio": -0.586778
+        },
+        "cost_22.185_bps": {
+          "total_return": -0.8385374236246163,
+          "trades": 7094.0,
+          "hit_rate": 0.46540554547810314,
+          "years_positive": 10.0,
+          "information_ratio": -0.854129
+        },
+        "cost_50.0_bps": {
+          "total_return": -0.9915835272722325,
+          "trades": 7094.0,
+          "hit_rate": 0.4297745529930034,
+          "years_positive": 2.0,
+          "information_ratio": -1.285995
+        }
+      },
+      "buyhold_total_return": 40.56505044708793,
+      "trade_level": {
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (aggregate only)",
+        "closed_trades": 7094.0,
+        "hit_rate_22_185_bps": 0.46540554547810314,
+        "per_deal_extractable": false,
+        "why": "tools/long_window_dcc.py writes aggregate metrics only; there is no per-deal table"
+      }
+    },
+    {
+      "bot": "C8_refresh_decommission",
+      "kind": "DCC",
+      "gif": "demo/bots/C8_refresh_decommission.gif",
+      "frames": [
+        "demo/bots/frames/C8_refresh_decommission_00_identity.png",
+        "demo/bots/frames/C8_refresh_decommission_01_costsweep.png",
+        "demo/bots/frames/C8_refresh_decommission_02_tradelevel.png",
+        "demo/bots/frames/C8_refresh_decommission_03_distribution.png",
+        "demo/bots/frames/C8_refresh_decommission_04_verdict.png"
+      ],
+      "frame_count": 5,
+      "variant": "PRICE-ONLY",
+      "window": {
+        "start": "1996-02-02",
+        "end": "2026-10-12",
+        "years": 30.69,
+        "periods_hint": "see table",
+        "binding_constraint": [
+          "C1_demand_site"
+        ],
+        "note": "Common window = intersection of all 8 clusters' scored ranges. It is 1996, NOT 1970: C1's basket member IRM only starts 1996-02-01. Early periods hold PARTIAL baskets (e.g. C1 = 1 of 3 names until DLR in 2004)."
+      },
+      "result": {
+        "cost_0.0_bps": {
+          "total_return": 2.2505036026804235,
+          "trades": 4499.0,
+          "hit_rate": 0.5213930348258706,
+          "years_positive": 16.0,
+          "information_ratio": -0.509922
+        },
+        "cost_5.0_bps": {
+          "total_return": 1.0044897885264419,
+          "trades": 4499.0,
+          "hit_rate": 0.5179815209665956,
+          "years_positive": 15.0,
+          "information_ratio": -0.54577
+        },
+        "cost_22.185_bps": {
+          "total_return": -0.6196267205811976,
+          "trades": 4499.0,
+          "hit_rate": 0.5047619047619047,
+          "years_positive": 12.0,
+          "information_ratio": -0.66896
+        },
+        "cost_50.0_bps": {
+          "total_return": -0.9742212359984002,
+          "trades": 4499.0,
+          "hit_rate": 0.48599857853589196,
+          "years_positive": 7.0,
+          "information_ratio": -0.868241
+        }
+      },
+      "buyhold_total_return": 963.7941566134649,
+      "trade_level": {
+        "source": "dcc-phase-signals/out/wave_30y/Y2.json (aggregate only)",
+        "closed_trades": 4499.0,
+        "hit_rate_22_185_bps": 0.5047619047619047,
+        "per_deal_extractable": false,
+        "why": "tools/long_window_dcc.py writes aggregate metrics only; there is no per-deal table"
+      }
+    }
+  ],
+  "fleet": {
+    "fx": {
+      "Apex_FadeExtreme": {
+        "net_usd": -14235.04,
+        "positive_years": "5/28",
+        "trades": 11721,
+        "performance": "MEASURED"
+      },
+      "Apex_GoldTrend": {
+        "net_usd": 2011.35,
+        "positive_years": "11/23",
+        "trades": 2767,
+        "performance": "MEASURED"
+      },
+      "Apex_VolExpansion": {
+        "net_usd": 1418.37,
+        "positive_years": "14/28",
+        "trades": 433,
+        "performance": "MEASURED"
+      },
+      "Apex_SessionBreak": {
+        "net_usd": -6204.83,
+        "positive_years": "7/28",
+        "trades": 5922,
+        "performance": "MEASURED"
+      },
+      "Apex_ExecutionAC": {
+        "net_usd": 1459.98,
+        "positive_years": "12/28",
+        "trades": 3386,
+        "performance": "MEASURED"
+      },
+      "Apex_QuoteLadder": {
+        "net_usd": null,
+        "positive_years": "0/28",
+        "trades": 0,
+        "performance": "NOT MEASURED (the EA opened 0 trades in every measured year)"
+      }
+    },
+    "dcc_price_only": {
+      "C1_demand_site": {
+        "total_return_22_185_bps": -0.9745788774532118,
+        "information_ratio_22_185_bps": -0.690502
+      },
+      "C2_design_engineering": {
+        "total_return_22_185_bps": -0.9819697658324098,
+        "information_ratio_22_185_bps": -0.784752
+      },
+      "C3_supply_procurement": {
+        "total_return_22_185_bps": 1.5971887000168583,
+        "information_ratio_22_185_bps": -0.544158
+      },
+      "C4_build_commission": {
+        "total_return_22_185_bps": -0.6884181558609389,
+        "information_ratio_22_185_bps": -0.807759
+      },
+      "C5_onboard_operate": {
+        "total_return_22_185_bps": 47.743790154856946,
+        "information_ratio_22_185_bps": -0.647959
+      },
+      "C6_capacity_maintain": {
+        "total_return_22_185_bps": -0.9713327877349494,
+        "information_ratio_22_185_bps": -0.947859
+      },
+      "C7_incident_optimize": {
+        "total_return_22_185_bps": -0.8385374236246163,
+        "information_ratio_22_185_bps": -0.854129
+      },
+      "C8_refresh_decommission": {
+        "total_return_22_185_bps": -0.6196267205811976,
+        "information_ratio_22_185_bps": -0.66896
+      }
+    },
+    "dcc_all_information_ratios_negative": true,
+    "dcc_negative_in_absolute_at_22_185": 6
+  },
+  "gates": {
+    "canonical_gate": {
+      "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+      "cwd": "/Users/ahmedhassan/knowledge/mql5-bots",
+      "summary": "3 failed, 2320 passed, 6 skipped, 1 xfailed in 136.14s",
+      "exit_code": 1,
+      "failures_attributed": [
+        {
+          "test": "tests/test_tools_standalone.py::test_every_discovered_tool_runs_standalone_without_pythonpath",
+          "cause": "the broken tool is tools/render_product_demo.py (owned by unit G1, written concurrently) - a dataclass + `from __future__ import annotations` AttributeError under Python 3.9. G2's own tool tools/render_bot_demo.py PASSES this test (verified: `env -u PYTHONPATH /usr/bin/python3 tools/render_bot_demo.py --only Apex_QuoteLadder` exits 0).",
+          "owned_by_g2": false
+        },
+        {
+          "test": "tests/test_fix_execution_ac.py::test_realized_book_separation_is_not_measured_and_the_verdict_is_still_losing",
+          "cause": "PermissionError: [Errno 1] Operation not permitted: '/Users/ahmedhassan/Downloads/EURUSD=X.csv' - a TCC-protected path in src/mql5bots/respec/execution_ac.py::load_daily. Environmental, not a G2 change.",
+          "owned_by_g2": false
+        },
+        {
+          "test": "tests/test_fix_execution_ac.py::test_the_full_book_separation_is_the_boundary_mechanism",
+          "cause": "same PermissionError on '/Users/ahmedhassan/Downloads/EURUSD=X.csv'. Environmental, not a G2 change.",
+          "owned_by_g2": false
+        }
+      ],
+      "g2_owned_tests": "none - G2 owns demo/bots/**, tools/render_bot_demo.py and out/wave_demo/G2.json, and adds no test file"
+    },
+    "dcc_gate": {
+      "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest -o addopts=\"\"",
+      "cwd": "/Users/ahmedhassan/knowledge/dcc-phase-signals",
+      "summary": "SEE G2 REPORT - the DCC suite is a separate repo; -o addopts=\"\" is required because its pytest.ini sets addopts=-q, which suppresses the summary line"
+    },
+    "g2_tool_standalone": {
+      "command": "env -u PYTHONPATH /usr/bin/python3 tools/render_bot_demo.py --only Apex_QuoteLadder",
+      "exit_code": 0
+    },
+    "g2_regenerable_by_one_command": "env -u PYTHONPATH /usr/bin/python3 tools/render_bot_demo.py --gates-json demo/bots/G2_gates.json"
+  }
+}

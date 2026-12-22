@@ -1,0 +1,1763 @@
+{
+  "baseline_reproduction": {
+    "baseline": {
+      "gross_bps": 13.552548462444358,
+      "gross_usd": 28713.967142839258,
+      "net_bps": 13.374548462444357,
+      "net_usd": 28336.836143043256,
+      "reasons": {
+        "end of test": 83,
+        "stop": 1647,
+        "time_stop": 1105
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 5.04354072299065,
+      "t_stat_gross_bps": 4.517260961962037,
+      "t_stat_net_bps": 4.455812487391464,
+      "trades": 2835,
+      "turnover_usd": 21187134.82000002,
+      "win_rate": 0.308994708994709
+    },
+    "baseline_per_instrument": {
+      "EURUSD": {
+        "gross_bps": 27.666073437668327,
+        "gross_usd": 6493.692142856289,
+        "net_bps": 27.488073437668326,
+        "net_usd": 6451.912552990289,
+        "reasons": {
+          "end of test": 28,
+          "stop": 112,
+          "time_stop": 421
+        },
+        "status": "MEASURED",
+        "t_stat_engine_pnl_gross": 3.706615719789431,
+        "t_stat_gross_bps": 3.1654913362163972,
+        "t_stat_net_bps": 3.143915989493432,
+        "trades": 561,
+        "turnover_usd": 2347167.97,
+        "win_rate": 0.5525846702317291
+      },
+      "GBPUSD": {
+        "gross_bps": 14.279216003824192,
+        "gross_usd": 3050.0935714250845,
+        "net_bps": 14.101216003824192,
+        "net_usd": 3012.0721103330843,
+        "reasons": {
+          "end of test": 28,
+          "stop": 107,
+          "time_stop": 408
+        },
+        "status": "MEASURED",
+        "t_stat_engine_pnl_gross": 1.8326588473119327,
+        "t_stat_gross_bps": 0.916060491320897,
+        "t_stat_net_bps": 0.8954000846837511,
+        "trades": 543,
+        "turnover_usd": 2136037.139999999,
+        "win_rate": 0.49171270718232046
+      },
+      "USDCHF": {
+        "gross_bps": 11.476450009892865,
+        "gross_usd": 19170.18142855792,
+        "net_bps": 11.298450009892864,
+        "net_usd": 18872.85147971992,
+        "reasons": {
+          "end of test": 27,
+          "stop": 1428,
+          "time_stop": 276
+        },
+        "status": "MEASURED",
+        "t_stat_engine_pnl_gross": 3.7187349434456745,
+        "t_stat_gross_bps": 3.7007460917560757,
+        "t_stat_net_bps": 3.6379573285330697,
+        "trades": 1731,
+        "turnover_usd": 16703929.709999999,
+        "win_rate": 0.1727325245522819
+      }
+    },
+    "gate": "the task's gate: R17 exact for all three, then R27's pooled net 13.374548 bps",
+    "passed": true,
+    "required_checks": {
+      "BOOK": {
+        "gross_bps_measured": 13.552548462444358,
+        "gross_bps_recorded": 13.552548462452808,
+        "net_bps_measured": 13.374548462444357,
+        "net_bps_recorded": 13.37454846245281,
+        "ok": true,
+        "trades_measured": 2835,
+        "trades_recorded": 2835,
+        "venue_cost_bps_round_trip": 0.178
+      },
+      "EURUSD": {
+        "abs_diff_bps": 3.716138508025324e-12,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 6
+        },
+        "gross_bps_measured": 27.666073437668327,
+        "gross_bps_recorded": 27.666073437672043,
+        "ok": true,
+        "range_bars": 3,
+        "session_hours": 16,
+        "t_stat_measured": 3.706615719789431,
+        "t_stat_recorded": 3.7066157197900895,
+        "trades_measured": 561,
+        "trades_recorded": 561
+      },
+      "GBPUSD": {
+        "abs_diff_bps": 1.638866820030671e-11,
+        "cell": {
+          "atr_mult": 15.0,
+          "hold_bars": 480,
+          "open_hour": 8
+        },
+        "gross_bps_measured": 14.279216003824192,
+        "gross_bps_recorded": 14.279216003840581,
+        "ok": true,
+        "range_bars": 3,
+        "session_hours": 16,
+        "t_stat_measured": 1.8326588473119327,
+        "t_stat_recorded": 1.8326588473142578,
+        "trades_measured": 543,
+        "trades_recorded": 543
+      },
+      "USDCHF": {
+        "abs_diff_bps": 8.062883694037737e-12,
+        "cell": {
+          "atr_mult": 2.0,
+          "hold_bars": 480,
+          "open_hour": 8
+        },
+        "gross_bps_measured": 11.476450009892865,
+        "gross_bps_recorded": 11.476450009900928,
+        "ok": true,
+        "range_bars": 3,
+        "session_hours": 16,
+        "t_stat_measured": 3.7187349434456745,
+        "t_stat_recorded": 3.7187349434483497,
+        "trades_measured": 1731,
+        "trades_recorded": 1731
+      }
+    },
+    "supplementary_checks": {
+      "fill_bar_widths": {
+        "materiality": {
+          "effect_on_reported_numbers": "the EXIT bar's width enters nothing the filter decides -- the rule reads the SIGNAL bar only. It appears in the oracle bound and in the sensor correlation. The published record carries no per-trade exit widths, so the source of a sub-1e-2 bps mean difference on one instrument CANNOT be resolved from it: NOT MEASURED, not 0.",
+          "failing": [
+            "USDCHF.exit"
+          ],
+          "statistics_compared": 12,
+          "statistics_matching_to_1e-6": 10
+        },
+        "per_instrument": {
+          "EURUSD": {
+            "entry": {
+              "mean": 23.0858064729278,
+              "mean_abs_diff": 0.0,
+              "mean_recorded": 23.0858064729278,
+              "median": 18.752221827229242,
+              "median_abs_diff": 0.0,
+              "median_recorded": 18.752221827229242,
+              "n": 561,
+              "n_recorded": 561
+            },
+            "exit": {
+              "mean": 43.49127216997979,
+              "mean_abs_diff": 0.0,
+              "mean_recorded": 43.49127216997979,
+              "median": 25.37130476923468,
+              "median_abs_diff": 0.0,
+              "median_recorded": 25.37130476923468,
+              "n": 561,
+              "n_recorded": 561
+            },
+            "ok": true
+          },
+          "GBPUSD": {
+            "entry": {
+              "mean": 24.911781811906053,
+              "mean_abs_diff": 0.0,
+              "mean_recorded": 24.911781811906053,
+              "median": 18.031587865971577,
+              "median_abs_diff": 0.0,
+              "median_recorded": 18.031587865971577,
+              "n": 543,
+              "n_recorded": 543
+            },
+            "exit": {
+              "mean": 46.458878927149314,
+              "mean_abs_diff": 0.0,
+              "mean_recorded": 46.458878927149314,
+              "median": 31.120662209488064,
+              "median_abs_diff": 0.0,
+              "median_recorded": 31.120662209488064,
+              "n": 543,
+              "n_recorded": 543
+            },
+            "ok": true
+          },
+          "USDCHF": {
+            "entry": {
+              "mean": 33.42069042113065,
+              "mean_abs_diff": 0.0,
+              "mean_recorded": 33.42069042113065,
+              "median": 21.557837408521163,
+              "median_abs_diff": 0.0,
+              "median_recorded": 21.557837408521163,
+              "n": 1731,
+              "n_recorded": 1731
+            },
+            "exit": {
+              "mean": 55.01187760799388,
+              "mean_abs_diff": 0.004385581672110561,
+              "mean_recorded": 55.00749202632177,
+              "median": 33.63120976265818,
+              "median_abs_diff": 0.0,
+              "median_recorded": 33.63120976265818,
+              "n": 1731,
+              "n_recorded": 1731
+            },
+            "ok": false
+          }
+        },
+        "reproduced": false
+      },
+      "r27_k_curve": {
+        "cells": {
+          "0.0": {
+            "abs_diff_gross_bps": 8.432365916632989e-12,
+            "gross_bps_measured": 13.552548462444376,
+            "gross_bps_recorded": 13.552548462452808,
+            "net_bps_measured": 13.374548462444375,
+            "net_bps_recorded": 13.37454846245281,
+            "ok": true
+          },
+          "0.1": {
+            "abs_diff_gross_bps": 0.0007221363332021724,
+            "gross_bps_measured": 5.405070555513571,
+            "gross_bps_recorded": 5.404348419180369,
+            "net_bps_measured": 5.227070555513572,
+            "net_bps_recorded": 5.22634841918037,
+            "ok": false
+          },
+          "0.25": {
+            "abs_diff_gross_bps": 0.001805340846874337,
+            "gross_bps_measured": -4.730132769994248,
+            "gross_bps_recorded": -4.7319381108411225,
+            "net_bps_measured": -4.908132769994248,
+            "net_bps_recorded": -4.909938110841122,
+            "ok": false
+          },
+          "0.5": {
+            "abs_diff_gross_bps": 0.003610681699637297,
+            "gross_bps_measured": -16.765604768614345,
+            "gross_bps_recorded": -16.769215450313983,
+            "net_bps_measured": -16.943604768614346,
+            "net_bps_recorded": -16.94721545031398,
+            "ok": false
+          },
+          "1.0": {
+            "abs_diff_gross_bps": 0.005522219072776835,
+            "gross_bps_measured": -27.052784855975176,
+            "gross_bps_recorded": -27.058307075047953,
+            "net_bps_measured": -27.230784855975173,
+            "net_bps_recorded": -27.23630707504795,
+            "ok": false
+          }
+        },
+        "ok": false,
+        "why": "rebuilds R27's ENTIRE fractional-bar-range curve through tools/fill_stress._reprice, not just the k=0 anchor -- if this matches, the stress column below is R27's model, not a copy of its arithmetic"
+      }
+    }
+  },
+  "caveats": {
+    "bootstrap": "the year-block interval describes the sampling variability of the split given this fixed trade set; it does not price selection and it does not make the cells out-of-sample.",
+    "fixed_path": "the engine is NOT re-run with the filter wired in. The rule is applied to the realised trade set, exactly as R27 applied its adverse fills, so the counterfactual is not priced: in live trading a refused entry frees the one-position-at-a-time slot and a DIFFERENT trade may take it, and that trade's P&L is not in any number here. The filter's live effect is therefore NOT MEASURED -- it is neither this number nor obviously smaller.",
+    "in_sample": "the threshold uses the baseline's own net bps as the expected edge, and the three cells were chosen by R17 on this same 28-year history. Nothing in this record is out-of-sample.",
+    "outcome_contamination_of_the_oracle": "exit-bar width is partly an outcome (stops fill on bars that travel), so the oracle rows are look-ahead and are not an achievable bound.",
+    "selection_surface": "9 deployable cells were scored on one trade set; the best one is a maximum over that surface and should be read as such, which is why the verdict is quoted on the DECLARED primary cell as well as on the grid as a whole."
+  },
+  "declared_before_run": {
+    "expected_edge_bps": 13.374548462444357,
+    "expected_edge_source": "the BASELINE's own measured net bps -- IN-SAMPLE, see in_sample_caveat",
+    "k_grid": [
+      0.1,
+      0.1773411703147063,
+      0.3
+    ],
+    "legs": 2,
+    "r27_measured_budget_bps_per_leg": 6.687274231226405,
+    "r27_measured_budget_k_per_leg": 0.1773411703147063,
+    "retention_bar": 0.6,
+    "seed_declared": 20261024,
+    "seed_note": "no resampling is used in this unit; the seed is declared and unused",
+    "share_grid": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "venue_cost_bps_round_trip": 0.178,
+    "verdict_rule": "a filter passes iff its net bps exceeds the baseline's AND it retains at least 60% of the baseline's net USD"
+  },
+  "effect_on_family_trial_count": 9,
+  "filter_kind": "COST filter -- selects on the execution geometry of the signal bar, which is known when the signal closes. It is NOT a signal filter: no directional forecast, no re-ranking, no peeking at the outcome. The distinction matters because a cost filter that works is a rule about price of execution, while a signal filter dressed as one is direction in disguise.",
+  "filters": {
+    "k0.100_share0.5": {
+      "cutoff_signal_bar_range_bps": 33.436371156110894,
+      "decomposition": {
+        "dominant_channel": "WITHIN-INSTRUMENT",
+        "interaction_bps": 0.057394424828359374,
+        "mix_bps": 0.4052904417383042,
+        "mix_share_of_total": 0.3932598658708855,
+        "per_instrument": {
+          "EURUSD": {
+            "mix_bps": 0.5956569076731836,
+            "net_bps_baseline": 27.488073437668326,
+            "net_bps_filtered": 27.477205897849718,
+            "weight_baseline": 0.11078269855461279,
+            "weight_filtered": 0.13245234772169207,
+            "within_bps": -0.0012039353877551747
+          },
+          "GBPUSD": {
+            "mix_bps": 0.2740331082474831,
+            "net_bps_baseline": 14.101216003824192,
+            "net_bps_filtered": 17.637161100538364,
+            "weight_baseline": 0.10081764986852522,
+            "weight_filtered": 0.12025094612986655,
+            "within_bps": 0.356485674714858
+          },
+          "USDCHF": {
+            "mix_bps": -0.46439957418236244,
+            "net_bps_baseline": 11.298450009892864,
+            "net_bps_filtered": 11.568142313186561,
+            "weight_baseline": 0.7883996515768619,
+            "weight_filtered": 0.7472967061484415,
+            "within_bps": 0.21262531794971196
+          }
+        },
+        "status": "MEASURED",
+        "total_bps": 1.0305919238434784,
+        "within_bps": 0.5679070572768148
+      },
+      "delta_net_bps_vs_baseline": 1.0305919238434846,
+      "equivalence_to_literal_formula": "identical to `k*x > edge*share' with k' = 2*k and share' = share/2.0",
+      "gross_bps": 14.583140386287843,
+      "gross_usd": 22011.249999985288,
+      "k_label": "0.100",
+      "k_threshold": 0.1,
+      "kept_vs_rejected_welch": {
+        "df": 1114.52315640894,
+        "diff_bps": 3.3194663064749115,
+        "status": "MEASURED",
+        "t": 0.4509604674191216
+      },
+      "legs": 2,
+      "meets_retention_bar": true,
+      "net_bps": 14.405140386287842,
+      "net_usd": 21742.58341677929,
+      "passes_verdict": true,
+      "per_instrument": {
+        "EURUSD": {
+          "delta_net_bps": -0.010867539818608662,
+          "gross_bps": 27.65520589784972,
+          "net_bps": 27.477205897849718,
+          "net_usd": 5493.2059088701535,
+          "retained_turnover_share": 0.8517441127146942,
+          "trades": 435,
+          "trades_baseline": 561
+        },
+        "GBPUSD": {
+          "delta_net_bps": 3.5359450967141726,
+          "gross_bps": 17.815161100538365,
+          "net_bps": 17.637161100538364,
+          "net_usd": 3201.1854463155323,
+          "retained_turnover_share": 0.8497151318258446,
+          "trades": 435,
+          "trades_baseline": 543
+        },
+        "USDCHF": {
+          "delta_net_bps": 0.26969230329369687,
+          "gross_bps": 11.746142313186562,
+          "net_bps": 11.568142313186561,
+          "net_usd": 13048.192061593623,
+          "retained_turnover_share": 0.6752553971325345,
+          "trades": 1198,
+          "trades_baseline": 1731
+        }
+      },
+      "raises_net_bps": true,
+      "rejected_group": {
+        "net_bps": 10.821770145244164,
+        "net_usd": 6594.252726263974,
+        "per_trade_bps_net_mean": 10.485916301957827,
+        "status": "MEASURED",
+        "trades": 767
+      },
+      "retained_net_usd_share": 0.767290438037033,
+      "retained_turnover_share": 0.7123959137576293,
+      "share": 0.5,
+      "share_of_baseline_trades": 0.7294532627865962,
+      "significance": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "excludes_zero": false,
+        "hi95": 16.512329416837982,
+        "lo95": -9.208100949048369,
+        "mean_delta_bps": 3.57628332340038,
+        "note": "kept minus REJECTED, not kept minus the whole book: the groups are disjoint, so this is the sampling variability of the selection itself",
+        "resamples": 4000,
+        "sd_delta_bps": 6.56283054823919,
+        "seed": 20261024,
+        "status": "MEASURED"
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 4.949656660530553,
+      "t_stat_gross_bps": 4.501555339385874,
+      "t_stat_net_bps": 4.444253263568577,
+      "trades_dropped": 767,
+      "trades_kept": 2068,
+      "win_rate": 0.324468085106383
+    },
+    "k0.100_share1.0": {
+      "cutoff_signal_bar_range_bps": 66.87274231222179,
+      "decomposition": {
+        "dominant_channel": "WITHIN-INSTRUMENT",
+        "interaction_bps": -0.016586296259639307,
+        "mix_bps": 0.0874707067275733,
+        "mix_share_of_total": 0.24937452859459136,
+        "per_instrument": {
+          "EURUSD": {
+            "mix_bps": 0.12122535780394346,
+            "net_bps_baseline": 27.488073437668326,
+            "net_bps_filtered": 24.973196311964415,
+            "weight_baseline": 0.11078269855461279,
+            "weight_filtered": 0.11519280601735778,
+            "within_bps": -0.2786048745187475
+          },
+          "GBPUSD": {
+            "mix_bps": 0.08086476165612322,
+            "net_bps_baseline": 14.101216003824192,
+            "net_bps_filtered": 14.341666273186188,
+            "weight_baseline": 0.10081764986852522,
+            "weight_filtered": 0.10655224478815435,
+            "within_bps": 0.024241631067330367
+          },
+          "USDCHF": {
+            "mix_bps": -0.11461941273249336,
+            "net_bps_baseline": 11.298450009892864,
+            "net_bps_filtered": 11.976074893668303,
+            "weight_baseline": 0.7883996515768619,
+            "weight_filtered": 0.7782549491944879,
+            "within_bps": 0.5342392222683672
+          }
+        },
+        "status": "MEASURED",
+        "total_bps": 0.350760389284884,
+        "within_bps": 0.27987597881695003
+      },
+      "delta_net_bps_vs_baseline": 0.3507603892848863,
+      "equivalence_to_literal_formula": "identical to `k*x > edge*share' with k' = 2*k and share' = share/2.0",
+      "gross_bps": 13.903308851729244,
+      "gross_usd": 27651.18999998299,
+      "k_label": "0.100",
+      "k_threshold": 0.1,
+      "kept_vs_rejected_welch": {
+        "df": 151.07171169956365,
+        "diff_bps": -9.015301402199448,
+        "status": "MEASURED",
+        "t": -0.5105935965965289
+      },
+      "legs": 2,
+      "meets_retention_bar": true,
+      "net_bps": 13.725308851729244,
+      "net_usd": 27297.179895446992,
+      "passes_verdict": true,
+      "per_instrument": {
+        "EURUSD": {
+          "delta_net_bps": -2.5148771257039115,
+          "gross_bps": 25.151196311964416,
+          "net_bps": 24.973196311964415,
+          "net_usd": 5721.305582698977,
+          "retained_turnover_share": 0.9760607375704773,
+          "trades": 545,
+          "trades_baseline": 561
+        },
+        "GBPUSD": {
+          "delta_net_bps": 0.24045026936199676,
+          "gross_bps": 14.51966627318619,
+          "net_bps": 14.341666273186188,
+          "net_usd": 3039.190142966244,
+          "retained_turnover_share": 0.9920863173755491,
+          "trades": 534,
+          "trades_baseline": 543
+        },
+        "USDCHF": {
+          "delta_net_bps": 0.6776248837754384,
+          "gross_bps": 12.154074893668303,
+          "net_bps": 11.976074893668303,
+          "net_usd": 18536.68416978178,
+          "retained_turnover_share": 0.9266140763711346,
+          "trades": 1612,
+          "trades_baseline": 1731
+        }
+      },
+      "raises_net_bps": true,
+      "rejected_group": {
+        "net_bps": 8.003963946512618,
+        "net_usd": 1039.6562475962621,
+        "per_trade_bps_net_mean": 21.46469316090274,
+        "status": "MEASURED",
+        "trades": 144
+      },
+      "retained_net_usd_share": 0.9633107859202023,
+      "retained_turnover_share": 0.9386926684030048,
+      "share": 1.0,
+      "share_of_baseline_trades": 0.9492063492063492,
+      "significance": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "excludes_zero": false,
+        "hi95": 26.26580334252677,
+        "lo95": -16.71520210851186,
+        "mean_delta_bps": 5.555733220353361,
+        "note": "kept minus REJECTED, not kept minus the whole book: the groups are disjoint, so this is the sampling variability of the selection itself",
+        "resamples": 4000,
+        "sd_delta_bps": 11.056819208494337,
+        "seed": 20261024,
+        "status": "MEASURED"
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 5.093511938016646,
+      "t_stat_gross_bps": 4.344214399589367,
+      "t_stat_net_bps": 4.282976878975188,
+      "trades_dropped": 144,
+      "trades_kept": 2691,
+      "win_rate": 0.3114083983649201
+    },
+    "k0.100_share2.0": {
+      "cutoff_signal_bar_range_bps": 133.74548462444358,
+      "decomposition": {
+        "dominant_channel": "WITHIN-INSTRUMENT",
+        "interaction_bps": 7.532400190395544e-05,
+        "mix_bps": 0.00013862237941029976,
+        "mix_share_of_total": 0.003664920332364606,
+        "per_instrument": {
+          "EURUSD": {
+            "mix_bps": -0.0017750936785117875,
+            "net_bps_baseline": 27.488073437668326,
+            "net_bps_filtered": 26.498240082513362,
+            "weight_baseline": 0.11078269855461279,
+            "weight_filtered": 0.11071812168702921,
+            "within_bps": -0.10965641020343336
+          },
+          "GBPUSD": {
+            "mix_bps": 0.005957406121777891,
+            "net_bps_baseline": 14.101216003824192,
+            "net_bps_filtered": 14.268343575038442,
+            "weight_baseline": 0.10081764986852522,
+            "weight_filtered": 0.101240124506185,
+            "within_bps": 0.016849408958055263
+          },
+          "USDCHF": {
+            "mix_bps": -0.004043690063855803,
+            "net_bps_baseline": 11.298450009892864,
+            "net_bps_filtered": 11.4638701400066,
+            "weight_baseline": 0.7883996515768619,
+            "weight_filtered": 0.7880417538067859,
+            "within_bps": 0.13041717294546853
+          }
+        },
+        "status": "MEASURED",
+        "total_bps": 0.037824118081404685,
+        "within_bps": 0.03761017170009043
+      },
+      "delta_net_bps_vs_baseline": 0.03782411808140651,
+      "equivalence_to_literal_formula": "identical to `k*x > edge*share' with k' = 2*k and share' = share/2.0",
+      "gross_bps": 13.590372580525765,
+      "gross_usd": 28639.362857125223,
+      "k_label": "0.100",
+      "k_threshold": 0.1,
+      "kept_vs_rejected_welch": {
+        "df": 14.033446812713644,
+        "diff_bps": 6.4680202409146235,
+        "status": "MEASURED",
+        "t": 0.07753950796468939
+      },
+      "legs": 2,
+      "meets_retention_bar": true,
+      "net_bps": 13.412372580525764,
+      "net_usd": 28264.258601641224,
+      "passes_verdict": true,
+      "per_instrument": {
+        "EURUSD": {
+          "delta_net_bps": -0.9898333551549641,
+          "gross_bps": 26.676240082513363,
+          "net_bps": 26.498240082513362,
+          "net_usd": 6182.551304252283,
+          "retained_turnover_share": 0.9940461056990312,
+          "trades": 558,
+          "trades_baseline": 561
+        },
+        "GBPUSD": {
+          "delta_net_bps": 0.16712757121424993,
+          "gross_bps": 14.446343575038442,
+          "net_bps": 14.268343575038442,
+          "net_usd": 3044.095112754262,
+          "retained_turnover_share": 0.9987938505601078,
+          "trades": 541,
+          "trades_baseline": 543
+        },
+        "USDCHF": {
+          "delta_net_bps": 0.1654201301137359,
+          "gross_bps": 11.641870140006601,
+          "net_bps": 11.4638701400066,
+          "net_usd": 19037.61218463471,
+          "retained_turnover_share": 0.9941743726362942,
+          "trades": 1721,
+          "trades_baseline": 1731
+        }
+      },
+      "raises_net_bps": true,
+      "rejected_group": {
+        "net_bps": 6.374164857931223,
+        "net_usd": 72.5775414020359,
+        "per_trade_bps_net_mean": 6.473513918328508,
+        "status": "MEASURED",
+        "trades": 15
+      },
+      "retained_net_usd_share": 0.9974387563581317,
+      "retained_turnover_share": 0.994625887786747,
+      "share": 2.0,
+      "share_of_baseline_trades": 0.9947089947089947,
+      "significance": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "excludes_zero": false,
+        "hi95": 96.20148625314349,
+        "lo95": -98.24643640466958,
+        "mean_delta_bps": 6.64914340662421,
+        "note": "kept minus REJECTED, not kept minus the whole book: the groups are disjoint, so this is the sampling variability of the selection itself",
+        "resamples": 4000,
+        "sd_delta_bps": 50.39856581967844,
+        "seed": 20261024,
+        "status": "MEASURED"
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 5.065651798235577,
+      "t_stat_gross_bps": 4.554699670243869,
+      "t_stat_net_bps": 4.492903532403699,
+      "trades_dropped": 15,
+      "trades_kept": 2820,
+      "win_rate": 0.30851063829787234
+    },
+    "k0.177_share0.5": {
+      "cutoff_signal_bar_range_bps": 18.8542632806445,
+      "decomposition": {
+        "dominant_channel": "WITHIN-INSTRUMENT",
+        "interaction_bps": 0.11817524348741079,
+        "mix_bps": 0.7522033750293066,
+        "mix_share_of_total": 0.22402616668745853,
+        "per_instrument": {
+          "EURUSD": {
+            "mix_bps": 1.1240041863865613,
+            "net_bps_baseline": 27.488073437668326,
+            "net_bps_filtered": 34.08753983542212,
+            "weight_baseline": 0.11078269855461279,
+            "weight_filtered": 0.15167331203959716,
+            "within_bps": 0.7311066965636549
+          },
+          "GBPUSD": {
+            "mix_bps": 0.453810997334544,
+            "net_bps_baseline": 14.101216003824192,
+            "net_bps_filtered": 14.368281738826928,
+            "weight_baseline": 0.10081764986852522,
+            "weight_filtered": 0.1330000515288836,
+            "within_bps": 0.026924939763386235
+          },
+          "USDCHF": {
+            "mix_bps": -0.8256118086917986,
+            "net_bps_baseline": 11.298450009892864,
+            "net_bps_filtered": 13.491815134146586,
+            "weight_baseline": 0.7883996515768619,
+            "weight_filtered": 0.7153266364315192,
+            "within_bps": 1.7292482997424747
+          }
+        },
+        "status": "MEASURED",
+        "total_bps": 3.357658554586233,
+        "within_bps": 2.487279936069516
+      },
+      "delta_net_bps_vs_baseline": 3.3576585545862745,
+      "equivalence_to_literal_formula": "identical to `k*x > edge*share' with k' = 2*k and share' = share/2.0",
+      "gross_bps": 16.910207017030633,
+      "gross_usd": 14308.845714275376,
+      "k_label": "0.177",
+      "k_threshold": 0.1773411703147063,
+      "kept_vs_rejected_welch": {
+        "df": 2740.716039001889,
+        "diff_bps": 6.221643696572796,
+        "status": "MEASURED",
+        "t": 1.096700322910275
+      },
+      "legs": 2,
+      "meets_retention_bar": false,
+      "net_bps": 16.732207017030632,
+      "net_usd": 14158.228129607376,
+      "passes_verdict": false,
+      "per_instrument": {
+        "EURUSD": {
+          "delta_net_bps": 6.599466397753794,
+          "gross_bps": 34.26553983542212,
+          "net_bps": 34.08753983542212,
+          "net_usd": 4374.823189223679,
+          "retained_turnover_share": 0.5467901430164797,
+          "trades": 241,
+          "trades_baseline": 561
+        },
+        "GBPUSD": {
+          "delta_net_bps": 0.26706573500273656,
+          "gross_bps": 14.546281738826929,
+          "net_bps": 14.368281738826928,
+          "net_usd": 1617.0085677615607,
+          "retained_turnover_share": 0.5268641958163703,
+          "trades": 246,
+          "trades_baseline": 543
+        },
+        "USDCHF": {
+          "delta_net_bps": 2.193365124253722,
+          "gross_bps": 13.669815134146587,
+          "net_bps": 13.491815134146586,
+          "net_usd": 8166.3963726221355,
+          "retained_turnover_share": 0.36236097523664684,
+          "trades": 656,
+          "trades_baseline": 1731
+        }
+      },
+      "raises_net_bps": true,
+      "rejected_group": {
+        "net_bps": 11.141910623551471,
+        "net_usd": 14178.608013435905,
+        "per_trade_bps_net_mean": 10.398903101466614,
+        "status": "MEASURED",
+        "trades": 1692
+      },
+      "retained_net_usd_share": 0.49964039944816657,
+      "retained_turnover_share": 0.3993773642301289,
+      "share": 0.5,
+      "share_of_baseline_trades": 0.4031746031746032,
+      "significance": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "excludes_zero": false,
+        "hi95": 14.621135913587397,
+        "lo95": -3.502841207451581,
+        "mean_delta_bps": 5.624357719640315,
+        "note": "kept minus REJECTED, not kept minus the whole book: the groups are disjoint, so this is the sampling variability of the selection itself",
+        "resamples": 4000,
+        "sd_delta_bps": 4.633902922765729,
+        "seed": 20261024,
+        "status": "MEASURED"
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 4.458615353993601,
+      "t_stat_gross_bps": 4.216771026825593,
+      "t_stat_net_bps": 4.172089468843294,
+      "trades_dropped": 1692,
+      "trades_kept": 1143,
+      "win_rate": 0.32983377077865267
+    },
+    "k0.177_share1.0": {
+      "cutoff_signal_bar_range_bps": 37.708526561289,
+      "decomposition": {
+        "dominant_channel": "WITHIN-INSTRUMENT",
+        "interaction_bps": 0.0057485198759163955,
+        "mix_bps": 0.32176690388507756,
+        "mix_share_of_total": 0.19399944263015073,
+        "per_instrument": {
+          "EURUSD": {
+            "mix_bps": 0.4667172044847483,
+            "net_bps_baseline": 27.488073437668326,
+            "net_bps_filtered": 26.83241040204527,
+            "weight_baseline": 0.11078269855461279,
+            "weight_filtered": 0.12776159689549038,
+            "within_bps": -0.07263612042883147
+          },
+          "GBPUSD": {
+            "mix_bps": 0.23588646944902283,
+            "net_bps_baseline": 14.101216003824192,
+            "net_bps_filtered": 17.75619885987418,
+            "weight_baseline": 0.10081764986852522,
+            "weight_filtered": 0.11754574405451963,
+            "within_bps": 0.3684867818567099
+          },
+          "USDCHF": {
+            "mix_bps": -0.38083677004869354,
+            "net_bps_baseline": 11.298450009892864,
+            "net_bps_filtered": 12.611528936328758,
+            "weight_baseline": 0.7883996515768619,
+            "weight_filtered": 0.7546926590499901,
+            "within_bps": 1.0352309680949787
+          }
+        },
+        "status": "MEASURED",
+        "total_bps": 1.6585970532838512,
+        "within_bps": 1.3310816295228571
+      },
+      "delta_net_bps_vs_baseline": 1.6585970532838417,
+      "equivalence_to_literal_formula": "identical to `k*x > edge*share' with k' = 2*k and share' = share/2.0",
+      "gross_bps": 15.2111455157282,
+      "gross_usd": 24837.85499998351,
+      "k_label": "0.177",
+      "k_threshold": 0.1773411703147063,
+      "kept_vs_rejected_welch": {
+        "df": 797.7329715400473,
+        "diff_bps": 7.168751383661455,
+        "status": "MEASURED",
+        "t": 0.8667168856234395
+      },
+      "legs": 2,
+      "meets_retention_bar": true,
+      "net_bps": 15.033145515728199,
+      "net_usd": 24547.20376760751,
+      "passes_verdict": true,
+      "per_instrument": {
+        "EURUSD": {
+          "delta_net_bps": -0.6556630356230571,
+          "gross_bps": 27.01041040204527,
+          "net_bps": 26.83241040204527,
+          "net_usd": 5597.73307726788,
+          "retained_turnover_share": 0.8888087630132411,
+          "trades": 467,
+          "trades_baseline": 561
+        },
+        "GBPUSD": {
+          "delta_net_bps": 3.654982856049987,
+          "gross_bps": 17.93419885987418,
+          "net_bps": 17.75619885987418,
+          "net_usd": 3408.0744703404816,
+          "retained_turnover_share": 0.8985666091929471,
+          "trades": 466,
+          "trades_baseline": 543
+        },
+        "USDCHF": {
+          "delta_net_bps": 1.3130789264358942,
+          "gross_bps": 12.78952893632876,
+          "net_bps": 12.611528936328758,
+          "net_usd": 15541.396219999217,
+          "retained_turnover_share": 0.7377405211794318,
+          "trades": 1300,
+          "trades_baseline": 1731
+        }
+      },
+      "raises_net_bps": true,
+      "rejected_group": {
+        "net_bps": 7.800143119621246,
+        "net_usd": 3789.632375435716,
+        "per_trade_bps_net_mean": 7.260813826498952,
+        "status": "MEASURED",
+        "trades": 602
+      },
+      "retained_net_usd_share": 0.8662648025945512,
+      "retained_turnover_share": 0.7706903769067522,
+      "share": 1.0,
+      "share_of_baseline_trades": 0.7876543209876543,
+      "significance": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "excludes_zero": false,
+        "hi95": 20.832708646276764,
+        "lo95": -7.557708852245346,
+        "mean_delta_bps": 7.28710071204689,
+        "note": "kept minus REJECTED, not kept minus the whole book: the groups are disjoint, so this is the sampling variability of the selection itself",
+        "resamples": 4000,
+        "sd_delta_bps": 7.222557087905354,
+        "seed": 20261024,
+        "status": "MEASURED"
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 5.272887567249288,
+      "t_stat_gross_bps": 4.809389304756491,
+      "t_stat_net_bps": 4.750784651350513,
+      "trades_dropped": 602,
+      "trades_kept": 2233,
+      "win_rate": 0.3246753246753247
+    },
+    "k0.177_share2.0": {
+      "cutoff_signal_bar_range_bps": 75.417053122578,
+      "decomposition": {
+        "dominant_channel": "WITHIN-INSTRUMENT",
+        "interaction_bps": -0.009269318073732744,
+        "mix_bps": 0.06411223561522496,
+        "mix_share_of_total": 0.2114713756190597,
+        "per_instrument": {
+          "EURUSD": {
+            "mix_bps": 0.08987300936983357,
+            "net_bps_baseline": 27.488073437668326,
+            "net_bps_filtered": 25.58447476352233,
+            "weight_baseline": 0.11078269855461279,
+            "weight_filtered": 0.11405222595796569,
+            "within_bps": -0.2108857980868765
+          },
+          "GBPUSD": {
+            "mix_bps": 0.0562476607800579,
+            "net_bps_baseline": 14.101216003824192,
+            "net_bps_filtered": 14.341666273186188,
+            "weight_baseline": 0.10081764986852522,
+            "weight_filtered": 0.10480650166434224,
+            "within_bps": 0.024241631067330367
+          },
+          "USDCHF": {
+            "mix_bps": -0.08200843453466651,
+            "net_bps_baseline": 11.298450009892864,
+            "net_bps_filtered": 11.850166918377539,
+            "weight_baseline": 0.7883996515768619,
+            "weight_filtered": 0.781141272377692,
+            "within_bps": 0.4349734184183811
+          }
+        },
+        "status": "MEASURED",
+        "total_bps": 0.30317216894032717,
+        "within_bps": 0.248329251398835
+      },
+      "delta_net_bps_vs_baseline": 0.30317216894033017,
+      "equivalence_to_literal_formula": "identical to `k*x > edge*share' with k' = 2*k and share' = share/2.0",
+      "gross_bps": 13.855720631384688,
+      "gross_usd": 28015.549999982893,
+      "k_label": "0.177",
+      "k_threshold": 0.1773411703147063,
+      "kept_vs_rejected_welch": {
+        "df": 110.99171871566882,
+        "diff_bps": -5.7854645094499855,
+        "status": "MEASURED",
+        "t": -0.2695117289762715
+      },
+      "legs": 2,
+      "meets_retention_bar": true,
+      "net_bps": 13.677720631384688,
+      "net_usd": 27655.643212550895,
+      "passes_verdict": true,
+      "per_instrument": {
+        "EURUSD": {
+          "delta_net_bps": -1.9035986741459965,
+          "gross_bps": 25.76247476352233,
+          "net_bps": 25.58447476352233,
+          "net_usd": 5899.976829754979,
+          "retained_turnover_share": 0.9824933747711289,
+          "trades": 550,
+          "trades_baseline": 561
+        },
+        "GBPUSD": {
+          "delta_net_bps": 0.24045026936199676,
+          "gross_bps": 14.51966627318619,
+          "net_bps": 14.341666273186188,
+          "net_usd": 3039.190142966244,
+          "retained_turnover_share": 0.9920863173755491,
+          "trades": 534,
+          "trades_baseline": 543
+        },
+        "USDCHF": {
+          "delta_net_bps": 0.5517169084846749,
+          "gross_bps": 12.02816691837754,
+          "net_bps": 11.850166918377539,
+          "net_usd": 18716.476239829677,
+          "retained_turnover_share": 0.9455423073616374,
+          "trades": 1643,
+          "trades_baseline": 1731
+        }
+      },
+      "raises_net_bps": true,
+      "rejected_group": {
+        "net_bps": 7.0396450685353695,
+        "net_usd": 681.1929304923511,
+        "per_trade_bps_net_mean": 18.47237769139706,
+        "status": "MEASURED",
+        "trades": 108
+      },
+      "retained_net_usd_share": 0.9759608684945021,
+      "retained_turnover_share": 0.9543283040287944,
+      "share": 2.0,
+      "share_of_baseline_trades": 0.9619047619047619,
+      "significance": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "excludes_zero": false,
+        "hi95": 29.13970809889142,
+        "lo95": -15.317080802960493,
+        "mean_delta_bps": 6.919009049563839,
+        "note": "kept minus REJECTED, not kept minus the whole book: the groups are disjoint, so this is the sampling variability of the selection itself",
+        "resamples": 4000,
+        "sd_delta_bps": 11.147564213923058,
+        "seed": 20261024,
+        "status": "MEASURED"
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 5.104915034485785,
+      "t_stat_gross_bps": 4.448038752207363,
+      "t_stat_net_bps": 4.386495321117292,
+      "trades_dropped": 108,
+      "trades_kept": 2727,
+      "win_rate": 0.31096442977631095
+    },
+    "k0.300_share0.5": {
+      "cutoff_signal_bar_range_bps": 11.145457052036965,
+      "decomposition": {
+        "dominant_channel": "WITHIN-INSTRUMENT",
+        "interaction_bps": 1.4193150674909656,
+        "mix_bps": 1.3610598642062535,
+        "mix_share_of_total": 0.1126046820986823,
+        "per_instrument": {
+          "EURUSD": {
+            "mix_bps": 2.139632156140958,
+            "net_bps_baseline": 27.488073437668326,
+            "net_bps_filtered": 55.84433397017293,
+            "weight_baseline": 0.11078269855461279,
+            "weight_filtered": 0.18862126228636233,
+            "within_bps": 3.1413830627085217
+          },
+          "GBPUSD": {
+            "mix_bps": 0.5075595212493528,
+            "net_bps_baseline": 14.101216003824192,
+            "net_bps_filtered": 16.1245016703485,
+            "weight_baseline": 0.10081764986852522,
+            "weight_filtered": 0.13681167485982418,
+            "within_bps": 0.20398290591165347
+          },
+          "USDCHF": {
+            "mix_bps": -1.2861318131840573,
+            "net_bps_baseline": 11.298450009892864,
+            "net_bps_filtered": 18.859744448184287,
+            "weight_baseline": 0.7883996515768619,
+            "weight_filtered": 0.6745670628538134,
+            "within_bps": 5.961321900619021
+          }
+        },
+        "status": "MEASURED",
+        "total_bps": 12.087062800936415,
+        "within_bps": 9.306687869239196
+      },
+      "delta_net_bps_vs_baseline": 12.08706280093647,
+      "equivalence_to_literal_formula": "identical to `k*x > edge*share' with k' = 2*k and share' = share/2.0",
+      "gross_bps": 25.63961126338083,
+      "gross_usd": 7362.027857140001,
+      "k_label": "0.300",
+      "k_threshold": 0.3,
+      "kept_vs_rejected_welch": {
+        "df": 603.5953944831198,
+        "diff_bps": 16.009772075400264,
+        "status": "MEASURED",
+        "t": 2.2839200841506924
+      },
+      "legs": 2,
+      "meets_retention_bar": false,
+      "net_bps": 25.461611263380828,
+      "net_usd": 7310.917840490001,
+      "passes_verdict": false,
+      "per_instrument": {
+        "EURUSD": {
+          "delta_net_bps": 28.356260532504606,
+          "gross_bps": 56.02233397017293,
+          "net_bps": 55.84433397017293,
+          "net_usd": 3024.51527842974,
+          "retained_turnover_share": 0.23074510513195173,
+          "trades": 88,
+          "trades_baseline": 561
+        },
+        "GBPUSD": {
+          "delta_net_bps": 2.023285666524309,
+          "gross_bps": 16.3025016703485,
+          "net_bps": 16.1245016703485,
+          "net_usd": 633.4254101619852,
+          "retained_turnover_share": 0.18390789778121563,
+          "trades": 81,
+          "trades_baseline": 543
+        },
+        "USDCHF": {
+          "delta_net_bps": 7.561294438291423,
+          "gross_bps": 19.037744448184288,
+          "net_bps": 18.859744448184287,
+          "net_usd": 3652.9771518982775,
+          "retained_turnover_share": 0.11595580582696312,
+          "trades": 214,
+          "trades_baseline": 1731
+        }
+      },
+      "raises_net_bps": true,
+      "rejected_group": {
+        "net_bps": 11.479670485437605,
+        "net_usd": 21025.91830255331,
+        "per_trade_bps_net_mean": 10.744439623619844,
+        "status": "MEASURED",
+        "trades": 2452
+      },
+      "retained_net_usd_share": 0.2580004981355283,
+      "retained_turnover_share": 0.13552324438364027,
+      "share": 0.5,
+      "share_of_baseline_trades": 0.13509700176366843,
+      "significance": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "excludes_zero": true,
+        "hi95": 25.857216841955424,
+        "lo95": 2.981576460743683,
+        "mean_delta_bps": 14.072449937664729,
+        "note": "kept minus REJECTED, not kept minus the whole book: the groups are disjoint, so this is the sampling variability of the selection itself",
+        "resamples": 4000,
+        "sd_delta_bps": 5.766959605747104,
+        "seed": 20261024,
+        "status": "MEASURED"
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 4.123215443981757,
+      "t_stat_gross_bps": 4.319264590559597,
+      "t_stat_net_bps": 4.290717766937696,
+      "trades_dropped": 2452,
+      "trades_kept": 383,
+      "win_rate": 0.38642297650130547
+    },
+    "k0.300_share1.0": {
+      "cutoff_signal_bar_range_bps": 22.29091410407393,
+      "decomposition": {
+        "dominant_channel": "WITHIN-INSTRUMENT",
+        "interaction_bps": 0.20709801677229733,
+        "mix_bps": 0.6755004741564293,
+        "mix_share_of_total": 0.23581669926977927,
+        "per_instrument": {
+          "EURUSD": {
+            "mix_bps": 0.9966181708234321,
+            "net_bps_baseline": 27.488073437668326,
+            "net_bps_filtered": 34.3723550493158,
+            "weight_baseline": 0.11078269855461279,
+            "weight_filtered": 0.14703908345853678,
+            "within_bps": 0.7626592945482059
+          },
+          "GBPUSD": {
+            "mix_bps": 0.4453763007054695,
+            "net_bps_baseline": 14.101216003824192,
+            "net_bps_filtered": 15.651513729553203,
+            "weight_baseline": 0.10081764986852522,
+            "weight_filtered": 0.1324018976798264,
+            "within_bps": 0.15629737330451843
+          },
+          "USDCHF": {
+            "mix_bps": -0.7664939973724721,
+            "net_bps_baseline": 11.298450009892864,
+            "net_bps_filtered": 12.646700033757902,
+            "weight_baseline": 0.7883996515768619,
+            "weight_filtered": 0.7205590188616369,
+            "within_bps": 1.0629598490536918
+          }
+        },
+        "status": "MEASURED",
+        "total_bps": 2.864515007835143,
+        "within_bps": 1.9819165169064161
+      },
+      "delta_net_bps_vs_baseline": 2.864515007835161,
+      "equivalence_to_literal_formula": "identical to `k*x > edge*share' with k' = 2*k and share' = share/2.0",
+      "gross_bps": 16.41706347027952,
+      "gross_usd": 17223.00714284462,
+      "k_label": "0.300",
+      "k_threshold": 0.3,
+      "kept_vs_rejected_welch": {
+        "df": 2706.874321017293,
+        "diff_bps": 7.827602908407053,
+        "status": "MEASURED",
+        "t": 1.3490688171108185
+      },
+      "legs": 2,
+      "meets_retention_bar": true,
+      "net_bps": 16.23906347027952,
+      "net_usd": 17036.26879728262,
+      "passes_verdict": true,
+      "per_instrument": {
+        "EURUSD": {
+          "delta_net_bps": 6.884281611647474,
+          "gross_bps": 34.5503550493158,
+          "net_bps": 34.3723550493158,
+          "net_usd": 5302.193593392187,
+          "retained_turnover_share": 0.6572069105050031,
+          "trades": 303,
+          "trades_baseline": 561
+        },
+        "GBPUSD": {
+          "delta_net_bps": 1.5502977257290116,
+          "gross_bps": 15.829513729553204,
+          "net_bps": 15.651513729553203,
+          "net_usd": 2174.022631532452,
+          "retained_turnover_share": 0.6502777802824159,
+          "trades": 310,
+          "trades_baseline": 543
+        },
+        "USDCHF": {
+          "delta_net_bps": 1.3482500238650381,
+          "gross_bps": 12.824700033757903,
+          "net_bps": 12.646700033757902,
+          "net_usd": 9560.052572358001,
+          "retained_turnover_share": 0.4525477490170786,
+          "trades": 816,
+          "trades_baseline": 1731
+        }
+      },
+      "raises_net_bps": true,
+      "rejected_group": {
+        "net_bps": 10.565013632685522,
+        "net_usd": 11300.567345760635,
+        "per_trade_bps_net_mean": 8.961758194612655,
+        "status": "MEASURED",
+        "trades": 1406
+      },
+      "retained_net_usd_share": 0.6012057489863791,
+      "retained_turnover_share": 0.4951551202712357,
+      "share": 1.0,
+      "share_of_baseline_trades": 0.5040564373897707,
+      "significance": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "excludes_zero": false,
+        "hi95": 13.685307861703908,
+        "lo95": -2.466243367437243,
+        "mean_delta_bps": 5.851485395349406,
+        "note": "kept minus REJECTED, not kept minus the whole book: the groups are disjoint, so this is the sampling variability of the selection itself",
+        "resamples": 4000,
+        "sd_delta_bps": 4.131489997128739,
+        "seed": 20261024,
+        "status": "MEASURED"
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 4.731308749716163,
+      "t_stat_gross_bps": 4.646207263715155,
+      "t_stat_net_bps": 4.5974651589223186,
+      "trades_dropped": 1406,
+      "trades_kept": 1429,
+      "win_rate": 0.3296011196641008
+    },
+    "k0.300_share2.0": {
+      "cutoff_signal_bar_range_bps": 44.58182820814786,
+      "decomposition": {
+        "dominant_channel": "INSTRUMENT MIX",
+        "interaction_bps": -0.035635633270151866,
+        "mix_bps": 0.22792952769673813,
+        "mix_share_of_total": 0.6956670256689608,
+        "per_instrument": {
+          "EURUSD": {
+            "mix_bps": 0.32670405728484214,
+            "net_bps_baseline": 27.488073437668326,
+            "net_bps_filtered": 24.45496101053854,
+            "weight_baseline": 0.11078269855461279,
+            "weight_filtered": 0.1226680006666605,
+            "within_bps": -0.33601637969696907
+          },
+          "GBPUSD": {
+            "mix_bps": 0.17866198935285843,
+            "net_bps_baseline": 14.101216003824192,
+            "net_bps_filtered": 15.055978296456491,
+            "weight_baseline": 0.10081764986852522,
+            "weight_filtered": 0.11348762026713524,
+            "within_bps": 0.09625689052627358
+          },
+          "USDCHF": {
+            "mix_bps": -0.27743651894096244,
+            "net_bps_baseline": 11.298450009892864,
+            "net_bps_filtered": 11.774233193084887,
+            "weight_baseline": 0.7883996515768619,
+            "weight_filtered": 0.7638443790662042,
+            "within_bps": 0.3751072958547213
+          }
+        },
+        "status": "MEASURED",
+        "total_bps": 0.3276417011106121,
+        "within_bps": 0.1353478066840258
+      },
+      "delta_net_bps_vs_baseline": 0.32764170111060587,
+      "equivalence_to_literal_formula": "identical to `k*x > edge*share' with k' = 2*k and share' = share/2.0",
+      "gross_bps": 13.880190163554964,
+      "gross_usd": 24524.027857127,
+      "k_label": "0.300",
+      "k_threshold": 0.3,
+      "kept_vs_rejected_welch": {
+        "df": 519.7259999918632,
+        "diff_bps": -5.008792830728591,
+        "status": "MEASURED",
+        "t": -0.5128934215676246
+      },
+      "legs": 2,
+      "meets_retention_bar": true,
+      "net_bps": 13.702190163554963,
+      "net_usd": 24209.530944107,
+      "passes_verdict": true,
+      "per_instrument": {
+        "EURUSD": {
+          "delta_net_bps": -3.0331124271297867,
+          "gross_bps": 24.63296101053854,
+          "net_bps": 24.45496101053854,
+          "net_usd": 5300.229149605896,
+          "retained_turnover_share": 0.9233864587884609,
+          "trades": 496,
+          "trades_baseline": 561
+        },
+        "GBPUSD": {
+          "delta_net_bps": 0.9547622926322994,
+          "gross_bps": 15.233978296456492,
+          "net_bps": 15.055978296456491,
+          "net_usd": 3018.9356366139414,
+          "retained_turnover_share": 0.938720007462043,
+          "trades": 494,
+          "trades_baseline": 543
+        },
+        "USDCHF": {
+          "delta_net_bps": 0.4757831831920232,
+          "gross_bps": 11.952233193084888,
+          "net_bps": 11.774233193084887,
+          "net_usd": 15890.366157887205,
+          "retained_turnover_share": 0.8079465260154037,
+          "trades": 1416,
+          "trades_baseline": 1731
+        }
+      },
+      "raises_net_bps": true,
+      "rejected_group": {
+        "net_bps": 11.7294010853553,
+        "net_usd": 4127.305198936251,
+        "per_trade_bps_net_mean": 17.15816034870319,
+        "status": "MEASURED",
+        "trades": 429
+      },
+      "retained_net_usd_share": 0.8543484114422026,
+      "retained_turnover_share": 0.8339195483535412,
+      "share": 2.0,
+      "share_of_baseline_trades": 0.8486772486772487,
+      "significance": {
+        "block_unit": "calendar year",
+        "blocks": 28,
+        "excludes_zero": false,
+        "hi95": 17.01470578244025,
+        "lo95": -13.113617008650623,
+        "mean_delta_bps": 2.2543824813326765,
+        "note": "kept minus REJECTED, not kept minus the whole book: the groups are disjoint, so this is the sampling variability of the selection itself",
+        "resamples": 4000,
+        "sd_delta_bps": 7.608855146697491,
+        "seed": 20261024,
+        "status": "MEASURED"
+      },
+      "status": "MEASURED",
+      "t_stat_engine_pnl_gross": 4.960287539350149,
+      "t_stat_gross_bps": 4.130821738172104,
+      "t_stat_net_bps": 4.07117508057692,
+      "trades_dropped": 429,
+      "trades_kept": 2406,
+      "win_rate": 0.3171238570241064
+    }
+  },
+  "geometry": {
+    "note": "a trade with no signal bar cannot be filtered and is counted here, never bucketed; only the SIGNAL bar is closed when the decision is made",
+    "trades": 2835,
+    "trades_unmeasured": 0
+  },
+  "hypothesis": "filtering out entries whose bar range implies a modelled cost above some share of the expected edge raises the net edge per trade even though it discards trades",
+  "hypothesis_pre_registered": true,
+  "hypothesis_supported": true,
+  "in_sample_caveat": "expected_edge is the baseline's OWN measured net bps (13.3745). The threshold therefore uses the same trades it is applied to: the filter is told exactly how much edge exists to protect, which a live rule could not know. This ROUNDS IN THE STRATEGY'S FAVOUR -- every cell here is an upper bound on what the rule would have done, and a filter that fails even with this help fails without it. Separately inherited from R17: the three cells were selected on this same 28-year history, so nothing here is out-of-sample.",
+  "mechanism_established": false,
+  "mechanism_note": "hypothesis_supported is about the DECLARED criterion (point-estimate net bps up while keeping >=60% of net USD). mechanism_established is stricter: the kept-minus-rejected difference would have to exclude zero on the year-block bootstrap AND the range->bps relation would have to hold in every sleeve, not just USDCHF. It does not, so the honest position is 'a passing rule with an unproven mechanism'.",
+  "not_measured_rule": "None where a quantity cannot be computed; never 0. A trade whose signal bar is missing cannot be filtered and is counted in sensor.trades_unmeasured.",
+  "oracle_upper_bound": {
+    "k0.100_share1.0": {
+      "contamination": "and it is worse than unavailable: exit-bar width is partly an OUTCOME, because a stop only fills on a bar that travels. Filtering on it selects on how the trade ended, so this row is look-ahead and is NOT an upper bound on what any pre-trade rule could earn.",
+      "deployable": false,
+      "gross_bps": 20.66985650002794,
+      "is_an_upper_bound_on_a_pretrade_rule": false,
+      "k_threshold": 0.1,
+      "net_bps": 20.49185650002794,
+      "retained_net_usd_share": 1.236572877736773,
+      "share": 1.0,
+      "status": "MEASURED",
+      "t_stat_net_bps": 6.096183503952085,
+      "trades_dropped": 438,
+      "trades_kept": 2397,
+      "why_not": "needs the exit bar's range, which does not exist when the entry is decided"
+    },
+    "k0.177_share1.0": {
+      "contamination": "and it is worse than unavailable: exit-bar width is partly an OUTCOME, because a stop only fills on a bar that travels. Filtering on it selects on how the trade ended, so this row is look-ahead and is NOT an upper bound on what any pre-trade rule could earn.",
+      "deployable": false,
+      "gross_bps": 29.402474441883236,
+      "is_an_upper_bound_on_a_pretrade_rule": false,
+      "k_threshold": 0.1773411703147063,
+      "net_bps": 29.224474441883235,
+      "retained_net_usd_share": 1.2692027685980465,
+      "share": 1.0,
+      "status": "MEASURED",
+      "t_stat_net_bps": 7.558363925212804,
+      "trades_dropped": 1093,
+      "trades_kept": 1742,
+      "why_not": "needs the exit bar's range, which does not exist when the entry is decided"
+    },
+    "k0.300_share1.0": {
+      "contamination": "and it is worse than unavailable: exit-bar width is partly an OUTCOME, because a stop only fills on a bar that travels. Filtering on it selects on how the trade ended, so this row is look-ahead and is NOT an upper bound on what any pre-trade rule could earn.",
+      "deployable": false,
+      "gross_bps": 31.19071473871383,
+      "is_an_upper_bound_on_a_pretrade_rule": false,
+      "k_threshold": 0.3,
+      "net_bps": 31.01271473871383,
+      "retained_net_usd_share": 0.7645365920535835,
+      "share": 1.0,
+      "status": "MEASURED",
+      "t_stat_net_bps": 7.605523675443907,
+      "trades_dropped": 1834,
+      "trades_kept": 1001,
+      "why_not": "needs the exit bar's range, which does not exist when the entry is decided"
+    }
+  },
+  "pre_registration_basis": "the k grid {0.10, R27's measured 0.177, 0.30}, the share grid {0.5, 1.0, 2.0}, the two-leg round-trip definition and the verdict rule (net bps up AND >=60% of net USD retained) were all fixed before any number was computed, and the tool refuses to report anything unless R17 and R27 both reproduce exactly",
+  "question": "can a PRE-TRADE cost filter -- refuse entries whose signal bar is too wide for R27's measured slippage to leave any edge -- raise net bps without giving away the book's money?",
+  "quintiles_of_signal_bar_range": [
+    {
+      "net_bps": 23.41695528482931,
+      "net_usd": 9970.854673817408,
+      "quintile": 1,
+      "signal_range_bps_hi": 13.176701804538512,
+      "signal_range_bps_lo": 0.6875214850478587,
+      "t_stat_net_bps": 4.204327978212037,
+      "trades": 567
+    },
+    {
+      "net_bps": 11.122085317383476,
+      "net_usd": 4603.449786846265,
+      "quintile": 2,
+      "signal_range_bps_hi": 18.737270875763492,
+      "signal_range_bps_lo": 13.188096484516908,
+      "t_stat_net_bps": 2.0519158699754216,
+      "trades": 567
+    },
+    {
+      "net_bps": 7.458464583661243,
+      "net_usd": 2983.9759173484945,
+      "quintile": 3,
+      "signal_range_bps_hi": 26.311624594445938,
+      "signal_range_bps_lo": 18.739043704285077,
+      "t_stat_net_bps": 1.2509475501045846,
+      "trades": 567
+    },
+    {
+      "net_bps": 20.8689867402925,
+      "net_usd": 8811.89338078955,
+      "quintile": 4,
+      "signal_range_bps_hi": 38.91904837937105,
+      "signal_range_bps_lo": 26.31608291796328,
+      "t_stat_net_bps": 2.629321462156003,
+      "trades": 567
+    },
+    {
+      "net_bps": 4.306358321049939,
+      "net_usd": 1966.6623842415693,
+      "quintile": 5,
+      "signal_range_bps_hi": 1982.9207145095581,
+      "signal_range_bps_lo": 38.9370858665212,
+      "t_stat_net_bps": 0.5879434934222979,
+      "trades": 567
+    }
+  ],
+  "relationship_to_r35": {
+    "difference": "R35 cuts range/ATR into per-instrument terciles and asks WHERE the edge sits -- a relative, bucketed, descriptive split. R42 asks whether an ABSOLUTE pre-trade budget in bps, derived from R27's measured fill model, is worth running, and it is judged on retained NET USD rather than on a bps ordering. The two share one underlying fact: bar width does not predict per-trade profitability here.",
+    "r35_finding": {
+      "hypothesis_supported": false,
+      "pooled_net_bps_narrow_mid_wide": [
+        16.18399652273483,
+        14.147670456042174,
+        9.607180129530377
+      ],
+      "pooled_spearman_ratio_vs_bps": {
+        "n": 2835,
+        "reading": "negative rho = narrower range, higher bps",
+        "rho": -0.002204948312592762,
+        "t": -0.11736071761259138
+      }
+    },
+    "r35_question": "is the edge concentrated in NARROW opening ranges relative to volatility?"
+  },
+  "sensor": {
+    "fill_range_reproduction": {
+      "EURUSD": {
+        "entry": {
+          "mean": 23.0858064729278,
+          "mean_abs_diff": 0.0,
+          "mean_recorded": 23.0858064729278,
+          "median": 18.752221827229242,
+          "median_abs_diff": 0.0,
+          "median_recorded": 18.752221827229242,
+          "n": 561,
+          "n_recorded": 561
+        },
+        "exit": {
+          "mean": 43.49127216997979,
+          "mean_abs_diff": 0.0,
+          "mean_recorded": 43.49127216997979,
+          "median": 25.37130476923468,
+          "median_abs_diff": 0.0,
+          "median_recorded": 25.37130476923468,
+          "n": 561,
+          "n_recorded": 561
+        },
+        "ok": true
+      },
+      "GBPUSD": {
+        "entry": {
+          "mean": 24.911781811906053,
+          "mean_abs_diff": 0.0,
+          "mean_recorded": 24.911781811906053,
+          "median": 18.031587865971577,
+          "median_abs_diff": 0.0,
+          "median_recorded": 18.031587865971577,
+          "n": 543,
+          "n_recorded": 543
+        },
+        "exit": {
+          "mean": 46.458878927149314,
+          "mean_abs_diff": 0.0,
+          "mean_recorded": 46.458878927149314,
+          "median": 31.120662209488064,
+          "median_abs_diff": 0.0,
+          "median_recorded": 31.120662209488064,
+          "n": 543,
+          "n_recorded": 543
+        },
+        "ok": true
+      },
+      "USDCHF": {
+        "entry": {
+          "mean": 33.42069042113065,
+          "mean_abs_diff": 0.0,
+          "mean_recorded": 33.42069042113065,
+          "median": 21.557837408521163,
+          "median_abs_diff": 0.0,
+          "median_recorded": 21.557837408521163,
+          "n": 1731,
+          "n_recorded": 1731
+        },
+        "exit": {
+          "mean": 55.01187760799388,
+          "mean_abs_diff": 0.004385581672110561,
+          "mean_recorded": 55.00749202632177,
+          "median": 33.63120976265818,
+          "median_abs_diff": 0.0,
+          "median_recorded": 33.63120976265818,
+          "n": 1731,
+          "n_recorded": 1731
+        },
+        "ok": false
+      }
+    },
+    "fill_range_reproduction_materiality": {
+      "effect_on_reported_numbers": "the EXIT bar's width enters nothing the filter decides -- the rule reads the SIGNAL bar only. It appears in the oracle bound and in the sensor correlation. The published record carries no per-trade exit widths, so the source of a sub-1e-2 bps mean difference on one instrument CANNOT be resolved from it: NOT MEASURED, not 0.",
+      "failing": [
+        "USDCHF.exit"
+      ],
+      "statistics_compared": 12,
+      "statistics_matching_to_1e-6": 10
+    },
+    "fill_range_reproduction_ok": false,
+    "modelled_round_trip_cost_bps_at_r27_budget": {
+      "definition": "0.177341 x (entry_fill_bar_range + exit_fill_bar_range), both in bps of their own bar's open -- R27's cost driver",
+      "mean": 14.336221747313104,
+      "median": 10.511220567176531,
+      "n": 2835
+    },
+    "per_instrument": {
+      "EURUSD": {
+        "modelled_cost_mean_bps": 11.80685704266747,
+        "n": 561,
+        "net_bps": 27.488073437668326,
+        "ols_range_vs_net_bps": {
+          "intercept_bps": 11.559815546497262,
+          "n": 561,
+          "reading": "slope > 0 means a WIDER signal bar earns MORE per-trade bps, which would make a wide-bar cost filter destructive",
+          "slope_bps_per_bps": 0.5631814913880214,
+          "slope_se": 0.43516724285055575,
+          "slope_t": 1.2941725293910233,
+          "status": "MEASURED"
+        },
+        "rho_range_vs_net_bps": {
+          "n": 561,
+          "rho": -0.05312047174094484,
+          "status": "MEASURED",
+          "t": -1.2577126700672001
+        },
+        "signal_range_mean": 25.529932185210036,
+        "signal_range_median": 20.854868251636372
+      },
+      "GBPUSD": {
+        "modelled_cost_mean_bps": 12.656956501597941,
+        "n": 543,
+        "net_bps": 14.101216003824192,
+        "ols_range_vs_net_bps": {
+          "intercept_bps": 28.715697800735477,
+          "n": 543,
+          "reading": "slope > 0 means a WIDER signal bar earns MORE per-trade bps, which would make a wide-bar cost filter destructive",
+          "slope_bps_per_bps": -0.8534593874676027,
+          "slope_se": 0.425875259575765,
+          "slope_t": -2.0040126029339556,
+          "status": "MEASURED"
+        },
+        "rho_range_vs_net_bps": {
+          "n": 543,
+          "rho": -0.05760795786378403,
+          "status": "MEASURED",
+          "t": -1.3421558626545491
+        },
+        "signal_range_mean": 24.60734174889279,
+        "signal_range_median": 20.020020020020283
+      },
+      "USDCHF": {
+        "modelled_cost_mean_bps": 15.682735108219825,
+        "n": 1731,
+        "net_bps": 11.298450009892864,
+        "ols_range_vs_net_bps": {
+          "intercept_bps": 17.947841614099353,
+          "n": 1731,
+          "reading": "slope > 0 means a WIDER signal bar earns MORE per-trade bps, which would make a wide-bar cost filter destructive",
+          "slope_bps_per_bps": -0.24354327551540633,
+          "slope_se": 0.05358752947201479,
+          "slope_t": -4.544775210109151,
+          "status": "MEASURED"
+        },
+        "rho_range_vs_net_bps": {
+          "n": 1731,
+          "rho": -0.26007813339225944,
+          "status": "MEASURED",
+          "t": -11.199784532588385
+        },
+        "signal_range_mean": 31.34797516940425,
+        "signal_range_median": 23.533000675483624
+      }
+    },
+    "proxy_bias": {
+      "r27_modelled_round_trip_bps": 14.336221747313104,
+      "ratio_proxy_over_true": 0.715133456647811,
+      "reading": "the pre-trade proxy assumes both legs are as wide as the signal bar. It understates/overstates the true modelled cost by this factor, and the understatement is structural: exit bars are the wider half (R27).",
+      "signal_bar_proxy_round_trip_bps": 10.25231181342554
+    },
+    "signal_bar_outliers": {
+      "max_bps": 1982.9207145095581,
+      "threshold_bps": 500.0,
+      "trades": 1,
+      "treatment": "KEPT -- a pre-trade rule cannot retroactively call a real bar corrupt, and dropping it would be an editorial filter on the outcome. It is flagged here so a reader can see it is one print, not a population."
+    },
+    "signal_bar_range_bps": {
+      "max": 1982.9207145095581,
+      "mean": 28.90561677029643,
+      "median": 22.134588474748774,
+      "n": 2835,
+      "p10": 9.842519685039969,
+      "p90": 52.280511988462486
+    },
+    "signal_range_vs_modelled_cost": {
+      "n": 2835,
+      "rho": 0.23235299642825424,
+      "status": "MEASURED",
+      "t": 12.71520078731385
+    },
+    "signal_range_vs_realised_net_bps": {
+      "n": 2835,
+      "rho": -0.13899097709995603,
+      "status": "MEASURED",
+      "t": -7.47043518542496
+    },
+    "signal_range_vs_realised_net_bps_ols": {
+      "intercept_bps": 19.88819464305206,
+      "n": 2835,
+      "reading": "slope > 0 means a WIDER signal bar earns MORE per-trade bps, which would make a wide-bar cost filter destructive",
+      "slope_bps_per_bps": -0.24150610134358153,
+      "slope_se": 0.06724246265386825,
+      "slope_t": -3.5915713347195264,
+      "status": "MEASURED"
+    },
+    "signal_vs_entry_fill_range": {
+      "n": 2835,
+      "rho": 0.35215735815538096,
+      "status": "MEASURED",
+      "t": 20.026805100402235
+    },
+    "what_the_sensor_cannot_see": "at decision time only the SIGNAL bar is closed. R27 prices the ENTRY FILL bar and the EXIT FILL bar, and the exit bar does not exist yet -- so any pre-trade rule is a proxy for the cost, never the cost itself. The correlation above is the size of that gap."
+  },
+  "stressed_scale": {
+    "baseline": {
+      "clipped_fill_share": 0.23139329805996472,
+      "net_bps": -0.3104979111299904,
+      "net_usd": -657.8561104439492,
+      "trades": 2835
+    },
+    "cells": {
+      "k0.100_share0.5": {
+        "clipped_fill_share": 0.2279980657640232,
+        "net_bps": 1.4994311463409364,
+        "net_usd": 2263.1856339330066,
+        "trades": 2068
+      },
+      "k0.100_share1.0": {
+        "clipped_fill_share": 0.23244147157190637,
+        "net_bps": 0.3750414856034035,
+        "net_usd": 745.8903119314487,
+        "trades": 2691
+      },
+      "k0.100_share2.0": {
+        "clipped_fill_share": 0.23085106382978723,
+        "net_bps": -0.19880930371124692,
+        "net_usd": -418.95626883089767,
+        "trades": 2820
+      },
+      "k0.177_share0.5": {
+        "clipped_fill_share": 0.2222222222222222,
+        "net_bps": 3.8217000851755487,
+        "net_usd": 3233.793461542868,
+        "trades": 1143
+      },
+      "k0.177_share1.0": {
+        "clipped_fill_share": 0.22884012539184953,
+        "net_bps": 2.114757320897054,
+        "net_usd": 3453.1282106454855,
+        "trades": 2233
+      },
+      "k0.177_share2.0": {
+        "clipped_fill_share": 0.23193986065273195,
+        "net_bps": 0.3264932311218565,
+        "net_usd": 660.1524153447251,
+        "trades": 2727
+      },
+      "k0.300_share0.5": {
+        "clipped_fill_share": 0.2193211488250653,
+        "net_bps": 12.800685776137193,
+        "net_usd": 3675.523950279716,
+        "trades": 383
+      },
+      "k0.300_share1.0": {
+        "clipped_fill_share": 0.2232330300909727,
+        "net_bps": 3.030048102345171,
+        "net_usd": 3178.798705647273,
+        "trades": 1429
+      },
+      "k0.300_share2.0": {
+        "clipped_fill_share": 0.2275561097256858,
+        "net_bps": 0.4930898053336526,
+        "net_usd": 871.2091102194747,
+        "trades": 2406
+      }
+    },
+    "definition": "every filter's kept book scored under R27's k=0.177341 adverse-fill model (both fill prices moved against the position by k x that bar's range, clipped at the bar's adverse extreme), then net of the 0.178 venue spread",
+    "measured_zero_crossing_k": {
+      "grid": "k = 0.000..0.300 step 0.005 through fill_stress._reprice, linear interpolation between the bracketing points",
+      "measured": 0.17275731283214268,
+      "r27_interpolated": 0.1773411703147063,
+      "reading": "R27 interpolated its break-even between two grid points 0.15 apart; measured denser, the same model crosses zero slightly EARLIER, so R27's 0.1773 is if anything a marginally generous budget and the cutoffs above are not flattered by the coarser interpolation"
+    },
+    "why": "in this world bar width IS the cost, so it is the one world where a cost filter has a mechanism. Reported for context; the verdict uses the 0.178 scale the book is actually quoted on."
+  },
+  "trial_accounting_reason": "9 deployable cost filters were scored on the SAME 2,835 trades that R17 selected the cells on. Each one is a threshold choice a reader could pick after the fact, so the search surface grows by 9 even though no new cell was fitted. The 3 oracle bounds are NOT added: they are not selectable, they exist to size the information gap between the signal bar and the fill bars. If a reader counts them too, the family grows by 12.",
+  "trials_breakdown": {
+    "deployable_cost_filters": 9,
+    "note": "the grid is 3 k values x 3 shares; the oracle rows reuse the k axis and are not deployable, but they are counted here because they were measured on the same trades",
+    "oracle_upper_bounds": 3
+  },
+  "trials_in_this_test": 12,
+  "unit": "R42",
+  "verdict": "Baseline reproduced exactly as required: R17 for all three (EURUSD 561 trades / 27.6661 bps, GBPUSD 543 / 14.2792, USDCHF 1731 / 11.4765, t-stats to 1e-6) and R27's pooled book at 2835 trades / gross 13.552548 / net 13.374548 bps. R27's whole fractional-bar-range curve re-run through the repo's own re-pricing routine reproduces its recorded values to 8.4e-12 bps at k=0 and to 5.5e-03 bps at worst across k>0 -- close, NOT bit-exact, and the residual (a sub-0.01 bps difference in a handful of re-priced fills) cannot be resolved from the record. On the pre-registered criterion -- raise net bps above 13.3745 AND retain at least 60% of the book's net USD -- the answer is YES: 9 of 9 cells raise net bps and 7 of those clear the retention bar (k0.100_share0.5 14.4051 bps / 76.7%, k0.100_share1.0 13.7253 bps / 96.3%, k0.100_share2.0 13.4124 bps / 99.7%, k0.177_share1.0 15.0331 bps / 86.6%, k0.177_share2.0 13.6777 bps / 97.6%, k0.300_share1.0 16.2391 bps / 60.1%, k0.300_share2.0 13.7022 bps / 85.4%). The declared primary cell (k=0.177, share=1.0: skip when 2 x 0.177 x signal-bar range exceeds the whole 13.3745 bps edge, i.e. above 37.7 bps of range) keeps 2233 of 2835 trades and earns 15.0331 bps net, +1.6586 on the baseline, while retaining 86.6% of the net USD (24547 of 28337 -- 3790 USD of the book's money given up over 28 years, about 135 a year). The highest bps in the grid is k0.300_share0.5 at 25.4616 bps (+12.0871) but it keeps only 383 trades and 25.8% of the net USD, which is the failure mode the retention bar exists to catch: a bigger number on a quarter of the book. The gain is NOT statistically established. Year-block bootstrap (R36's block unit, 4000 resamples, 28 blocks) puts the kept-minus-rejected difference at [-7.558, +20.833] bps at 95%, which INCLUDES zero; the Welch test on per-trade net bps gives t 0.87. So the point estimate is +1.6586 bps and the honest reading is 'somewhere between a real gain and nothing', not 'a proven 1.6586 bps improvement'. Per sleeve at that cell the rule is not uniform: EURUSD -0.6557 bps, GBPUSD +3.6550, USDCHF +1.3131 (baseline 27.4881 / 14.1012 / 11.2985). It HURTS the instrument with the highest edge and helps the other two, which is what a single absolute bps cutoff does to three instruments with different bar widths. The gain is a WITHIN-instrument effect, not an instrument re-weighting: at the primary cell 1.3311 of the +1.6586 bps comes from each instrument's own improvement and 0.3218 from the shift in turnover weights (8 of 9 cells are within-dominant). But it is carried by ONE sleeve: rank correlation between signal-bar range and per-trade net bps is EURUSD -0.0531 (t -1.26), GBPUSD -0.0576 (t -1.34), USDCHF -0.2601 (t -11.20) -- only USDCHF is distinguishable from zero, and USDCHF is 61% of the trades. That is the same instrument, and the same finding, as R35. It is also not a clean cost gradient: the five quintiles of signal-bar range earn 23.42 / 11.12 / 7.46 / 20.87 / 4.31 net bps from narrowest to widest. The narrowest and the widest are the extremes the rule relies on, but the middle is out of order, so the pooled relation is a tail effect rather than a monotone 'wider costs more' curve. The oracle rows are NOT a target: filtering on the ACTUAL fill bars would have retained 76-127% of the net USD while raising bps, but the exit bar's width is partly an OUTCOME (a stop only fills on a bar that travels), so that filter is look-ahead, not an upper bound on anything a pre-trade rule could do. Among the cells that clear both bars, the strongest is k0.300_share1.0 at 16.2391 bps with 60.1% of the net USD kept (the primary cell gives 15.0331 bps for 86.6%), so the more aggressive you make the worksheet the closer you sit to the retention line: 60.1% is one tenth of a point above it. PLAIN ANSWER: yes, a pre-trade cost filter can raise net bps without losing most of the money -- 7 of 9 cells do both, the declared primary cell at 15.0331 bps against 13.3745 with 86.6% of the net USD kept. But it is a 1.01-sigma effect in one instrument, and it buys 1.6586 bps by giving up 3790 USD of a 28337 USD book. That is a small real improvement at best, not a fix for an edge that is under one bar's range; anyone running it should size it as a modest tilt, not as the thing that makes the book survive execution costs.",
+  "verdict_kind": "PASS",
+  "wave": "WAVE_PARAMS"
+}

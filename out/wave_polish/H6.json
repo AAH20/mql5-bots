@@ -1,0 +1,253 @@
+{
+  "unit": "H6",
+  "completes": "H5",
+  "wave": "WAVE_POLISH",
+  "generated": "2026-10-17 21:45 EEST",
+  "task": "Close H5's two named open items: (1) a RUNTIME pixel-level render guard for the two defects H5 fixed but could not guard at source level, with a sabotage proof that it has teeth; (2) re-capture Panel_Risk at the same geometry as the other four (1277x536).",
+
+  "item_1_the_runtime_render_guard": {
+    "file": "tests/test_panel_render_runtime.py (NEW, 456 lines, owned by this unit)",
+    "why_H5s_conclusion_was_wrong": "H5 wrote that the two fixes are 'runtime rendering properties that a source-level guard cannot see'. That is true of a SOURCE guard and it is not the whole truth: H5 itself found BOTH defects by MEASURING PIXELS (about 30 value-tone pixels in the broken News panel; 152 and 173 ink pixels in the phantom's value column). The guard is therefore a pixel measurement, and this unit wrote it.",
+    "what_it_asserts_per_panel": [
+      "1. the panel's own background fill (UI_BG C'18,20,26' -> rendered (19,20,25)) forms a SOLID rectangle that is FOUND in the image;",
+      "2. every DECLARED row band carries at least ROW_INK_FLOOR non-background pixels (H5-D1 leaves every row band at ZERO: the frame paints over its own rows);",
+      "3. the panel's whole area carries at least TOTAL_INK_FLOOR non-background pixels;",
+      "4. no row band carries a PHANTOM blob in the value column -- a SHORT run that begins at the value column's own start and does NOT reach its right-aligned edge (H5-D2)."
+    ],
+    "source_vs_pixels_split": "The guard reads each panel's source ONLY for the DECLARED LAYOUT -- where the rows and the value column are -- and measures the PIXELS for what is actually there. test_declared_layout_table_matches_the_source re-parses all five sources (#define and `const int` forms; LAY_TITLE_H or HEAD_HEIGHT; CORE_ROWS / ROW_COUNT / NEWS_ROWS / RISK_ROW_COUNT+1) and fails if the layout table drifts from the code, so the table cannot rot silently.",
+
+    "thresholds_and_their_justification": {
+      "ROW_INK_FLOOR": 40,
+      "why": "Measured on the five WORKING captures. The sparsest working row band is Panel_Enforcement's 83 px; the floor is HALF of it (40). Half, not nine-tenths, because a row band is 18 px tall and a short row ('tabs 1', '+4 more rule(s)') is legitimately sparse -- and it still has all the teeth it needs, because H5-D1 leaves every row band at exactly ZERO.",
+      "measured_row_band_ink_working_captures": {
+        "Panel_Core": [624, 103],
+        "Panel_Journal": [404, 478, 477, 467, 462, 446, 459, 485],
+        "Panel_News": [229, 198, 270, 400, 383, 418, 184],
+        "Panel_Enforcement": [541, 223, 376, 357, 280, 167, 270, 139, 1552, 194, 1467, 204, 259, 422, 83, 383, 647, 474, 183, 180, 1079, 783, 317, 246],
+        "Panel_Risk": [442, 335, 467, 525, 483, 526, 162]
+      },
+      "TOTAL_INK_FLOOR": 900,
+      "why_total": "The lowest total panel ink among the five working captures is Panel_Core's 1918; the floor is 900 (47% of it). This one is a sanity floor, not the primary guard -- H5-D1 does not empty the whole panel, it empties the ROW REGION only (title / status / detail / button still draw), so the row-band check is the one with the teeth.",
+      "PHANTOM_SLACK": 16,
+      "why_slack": "= LAY_GUTTER. A run that begins no earlier than the value column's own gutter is IN the value column. The panel's declared UI_CHAR_W (7) understates the real monospace advance, so a value drawn at the DECLARED column x can land a few px either side of it; the gutter covers that, and it is far short of the label column (>= 56 px, Panel_Core).",
+      "PHANTOM_MAX_W": 60,
+      "why_max_w": "A value is RIGHT-ALIGNED, so it must reach the column's right edge -- VAL_COL_W = 108 px away. 60 is less than half of that, so no right-aligned value can satisfy it. The phantom ('Label', ~5 glyphs at the 8 pt label size) is ~35 px wide.",
+      "MIN_RUN_INK": 8,
+      "why_min_run_ink": "A sub-8-pixel speck in an 18 px band is antialiasing, not a glyph. One 8 pt glyph carries >= 20 ink pixels (measured).",
+      "INK_LUM": 90,
+      "why_ink_lum": "The panel's text tones are UI_LABEL C'160,170,192' (lum 174), UI_MUTED C'126,134,154' (lum 138) and UI_VALUE C'228,233,242' (lum 234); the fill is lum 21. 90 sits between the fill and the dimmest text tone.",
+      "BORDER_EXCLUSION": "The frame's own 1 px edge, UI_BORDER C'96,104,124', has luminance 108 and would be counted as ink. It is excluded by colour (tolerance 20). Measured: without the exclusion it produced a full-height 'ink' column on Panel_Enforcement's capture and eight spurious phantom runs.",
+      "RUN_GAP": 12,
+      "SOLID_NEED": 20
+    },
+
+    "measured_working_captures_zero_phantoms": true,
+    "measured_working_captures_all_five": {
+      "Panel_Core": {"bbox": [20, 28, 222, 148], "panel_px": [203, 121], "total_ink": 1918, "phantoms": 0},
+      "Panel_Journal": {"bbox": [20, 28, 361, 267], "panel_px": [342, 240], "total_ink": 5357, "phantoms": 0},
+      "Panel_News": {"bbox": [20, 28, 367, 259], "panel_px": [348, 232], "total_ink": 3747, "phantoms": 0},
+      "Panel_Enforcement": {"bbox": [20, 28, 501, 510], "panel_px": [482, 483], "total_ink": 11282, "phantoms": 0},
+      "Panel_Risk": {"bbox": [20, 28, 273, 194], "panel_px": [254, 167], "total_ink": 3380, "phantoms": 0}
+    },
+
+    "non_vacuity_in_the_suite": [
+      "test_guard_rejects_a_blanked_row_region[panel] (5 tests): the row region of a working capture is overwritten with the bare background -- exactly what H5-D1 produced -- and the measurement MUST report a row band below the floor.",
+      "test_guard_rejects_a_painted_phantom_blob[panel] (5 tests): the value column's own ink is cleared and a 35 px blob is painted at the column's left edge -- exactly what H5-D2 produced -- and the measurement MUST report a phantom.",
+      "Both sabotage images are built from the shipped capture in tmp_path; nothing on disk in the repo is written."
+    ],
+
+    "sabotage_proof_on_a_LIVE_RENDER": {
+      "claim": "A guard that has never failed is not a guard. The invariant was broken deliberately, re-rendered through MT5, and the guard was watched FAIL -- then the source was restored byte-for-byte and the guard was watched PASS.",
+      "panel": "Panel_News (the panel where H5-D1 and H5-D2 were both found)",
+      "what_was_broken": "DrawRows()'s unused-slot initialisation, back to the empty string. Line 807 of mql5/Panel_News.mq5: `string keyText = \" \", valText = \" \", wideText = \" \";` -> `string keyText = \"\", valText = \"\", wideText = \"\";`",
+      "source_hash_before": "858ecdeb3028df82b8ed1c16d721f51202282de54ccce4789dd415a331b13f17",
+      "source_hash_sabotaged": "2b951c55b422b6c508f7eba39d066df582a55f82cda7782d4ac69d52a36f41dd",
+      "compile_sabotaged": "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_News.mq5 -> 'Result: 0 errors, 0 warnings, 1046 ms elapsed' -> Panel_News.ex5 (36K)",
+      "sabotaged_capture": "background pixel read of the wine window -> crop_panel.py -> ~/.hermes/cache/scratch/h6/news_sabotaged.png (1277x536)",
+      "sabotaged_measurement": {
+        "total_ink": 4672,
+        "row_ink": [461, 401, 332, 478, 442, 479, 420],
+        "phantoms": [[114, [230, 268], 158], [204, [230, 268], 168]],
+        "reading": "Two phantom runs, both the SAME 38 px blob at the value column's left edge, on the two wide rows whose sentence stops short of the column. H5 measured the same two rows at 152 and 173 ink pixels; this unit measures 158 and 168. Same defect, same rows, same blob."
+      },
+      "guard_verdict_sabotaged": {
+        "command": "H6_LIVE_CAPTURE_DIR=~/.hermes/cache/scratch/h6/live env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_render_runtime.py -m integration -ra",
+        "result": "1 failed, 4 passed, 36 deselected   (PYTEST EXIT=1)",
+        "failure": "AssertionError: Panel_News: live capture carries phantom value-column ink: [(114, (230, 268), 158), (204, (230, 268), 168)]"
+      },
+      "restore": {
+        "how": "cp -f ~/.hermes/cache/scratch/h6/Panel_News.mq5.orig mql5/Panel_News.mq5",
+        "source_hash_after": "858ecdeb3028df82b8ed1c16d721f51202282de54ccce4789dd415a331b13f17",
+        "byte_for_byte": "cmp mql5/Panel_News.mq5 ~/.hermes/cache/scratch/h6/Panel_News.mq5.orig -> IDENTICAL (hash matches the pre-sabotage hash exactly)",
+        "compile_restored": "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_News.mq5 -> 'Result: 0 errors, 0 warnings, 1048 ms elapsed'",
+        "restored_capture": "~/.hermes/cache/scratch/h6/news_restored.png (1277x536)",
+        "restored_measurement": {"total_ink": 3742, "row_ink": [229, 198, 266, 409, 381, 418, 182], "phantoms": []},
+        "guard_verdict_restored": {
+          "command": "H6_LIVE_CAPTURE_DIR=~/.hermes/cache/scratch/h6/live env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_render_runtime.py -m integration -ra",
+          "result": "5 passed, 36 deselected   (PYTEST EXIT=0)"
+        }
+      },
+      "note_on_dist": "The sabotaged and restored captures are held in SCRATCH only. dist/Panel_News/assets/screenshot_1.png was NOT touched -- it is H5's shipped capture and this unit does not own it."
+    },
+
+    "hermetic_vs_integration_scoping": {
+      "hermetic": "The four capture predicates take the SHIPPED PNG as input, so they run in the canonical gate (36 passed, 5 skipped). Their teeth are on the CAPTURE: regenerating it after a UI change -- which the wave's own rule requires -- is what puts a regression in front of them.",
+      "integration": "test_live_render_of_the_panel_has_content_and_no_phantom is marked `integration` and REQUIRES THE TERMINAL: producing its input means launching MT5 with the panel attached and taking a background pixel read of its window (H5's path). It SKIPS with that reason when H6_LIVE_CAPTURE_DIR is unset, rather than passing vacuously. It was RUN during the sabotage above and produced the FAIL and the PASS quoted.",
+      "not_weakened": "The guard was NOT turned into a source scan. It never asserts what the source already says; it asserts what the PIXELS contain."
+    }
+  },
+
+  "item_2_the_panel_risk_recapture": {
+    "why": "H5: 'Panel_Risk is 1193x411 while the four new ones are 1277x536 - compliant but not size-uniform. In-scope; say the word and I'll redo it.' The word was given.",
+    "shipped_file": "dist/Panel_Risk/assets/screenshot_1.png",
+    "geometry": {
+      "dimensions_px": [1277, 536],
+      "bytes": 225698,
+      "format": "PNG",
+      "sha256": "bc6a0ec29d7c6573570580739fded7bf4d6c57864f166aad6bb016762435e6be",
+      "chart_region_in_the_source_capture": "x=4..1280 y=103..638 -- IDENTICAL to the chart region of all four H5 captures (verified by running crop_panel.py over an H5-era raw capture: same x=4..1280 y=103..638, same 1277x536 crop).",
+      "source_window_capture": "1568x913",
+      "panel_bbox_in_the_shipped_png": [20, 28, 273, 194],
+      "panel_size_px": [254, 167],
+      "size_uniform_with_the_other_four": true,
+      "previous_geometry": [1193, 411]
+    },
+    "pixel_measurement_of_the_shipped_capture": {
+      "command": "env -u PYTHONPATH /usr/bin/python3 -c \"import sys; sys.path.insert(0,'.'); from tests.test_panel_render_runtime import measure_capture as M; r=M('dist/Panel_Risk/assets/screenshot_1.png','Panel_Risk'); print(r.bbox, r.total_ink, r.row_ink, r.phantoms)\"",
+      "bbox": [20, 28, 273, 194],
+      "total_ink": 3380,
+      "row_ink": [442, 335, 467, 525, 483, 526, 162],
+      "min_row_band": 162,
+      "row_bands_below_the_floor": 0,
+      "phantoms": [],
+      "reading": "7 row bands, every one far above ROW_INK_FLOOR (40); no phantom ink in the value column. The four NOT MEASURED rows are the panel's honest state (the demo account holds 0 open positions)."
+    },
+    "capture_method": {
+      "mandated_mechanism_NOT_used": "ChartScreenShot -- non-functional in this Wine build: err 4110 (ERR_CHART_SCREENSHOT_FAILED) for every size, format, alignment and chart, measured by unit T1. NOT retried.",
+      "used": "A BACKGROUND PIXEL READ of the MT5 window: computer_use action='capture', app='wine', mode='vision'. The read has NO side effects -- it does not raise, focus or front the window, does not move the cursor, and sends no synthetic input. The image was then cropped to the chart pane by ~/.hermes/cache/scratch/h2/crop_panel.py.",
+      "no_window_raise_evidence": "No focus_app, raise_window, delivery_mode='foreground', click, type, key, drag or scroll action was ever issued in this unit. Every computer_use call was action='capture' (mode='vision', or app='screen' for one diagnostic).",
+      "panes_hidden": "The docked panes are hidden by patching the operator's own terminal.ini (IsVisible=0 for 59393 / 32841 / 32843 / 32845 / 32846), T1's proven approach, rebuilt for this unit as ~/.hermes/cache/scratch/h6/terminal_h6.ini.",
+      "panel_attached_as_itself": "The [StartUp] config attaches Advisors\\AAH20\\Panel_Risk -- the product's own drawing, no capture harness on the chart.",
+      "spec_compliance": ">= 720 px on at least one side; <= 1920x1080; <= 2 MB; PNG. 1277x536, 225698 bytes."
+    },
+    "the_geometry_had_to_be_re_found_and_here_is_why": {
+      "observation": "The first launch of this unit produced a 1456x851 window and a 1186x497 crop, not H5's 1568x917 / 1277x536. H5-era raw captures in ~/.hermes/cache/images are 1568x917; this unit's first captures were 1456x851.",
+      "diagnosis": "Measured, not guessed. The panel's own frame is a FIXED 253x170 px by #define; it rendered 257 px in H2's shipped capture (scale 1.02) and in H5's raw captures (scale ~1.02), but 238 px (scale 0.94) with Right=1512 and 365 px (scale 1.44) with Right=1000. The capture width stayed 1456 in both. So the window's LOGICAL size follows the ini while its PHYSICAL size is clamped, i.e. the effective UI scale = physical / logical and it is set by the ini's window width.",
+      "solution": "Solve for the scale that makes the chart come out 1277x536. Measured crop = k / Right, with k = 1,941,000 fitted from two runs (Right=1405 -> 1382x580; Right=1494 -> 1299x545); k_h = 814,500 -> Right = 1520. Right=1520 reproduces H5's geometry exactly: source window capture 1568x913, chart region x=4..1280 y=103..638, crop 1277x536.",
+      "final_ini_window_block": "[Window] Fullscreen=0 Type=1 Left=0 Top=25 Right=1520 Bottom=900",
+      "honesty": "The final geometry is not a lucky match on the crop size alone: the chart region's pixel origin and extent in the source capture are identical to H5's, and the panel's own measured scale (254/253) is the same as the other four. No upscaling, no resampling, no retouching."
+    },
+    "restore_verified": {
+      "terminal_ini_after": "d19355d4b288032eaa733377c5ac2686b0821b204da81b508f343ad7ebfe6619",
+      "terminal_ini_expected": "d19355d4b288032eaa733377c5ac2686b0821b204da81b508f343ad7ebfe6619  (MATCH)",
+      "chart01_chr_after": "b1edffe5f45714e947f94834b7a526abf0762b31ce2444ce9e0c3507839d9f26",
+      "chart01_chr_expected": "b1edffe5f45714e947f94834b7a526abf0762b31ce2444ce9e0c3507839d9f26  (MATCH)",
+      "chart02_chr_after": "1a3b0e01805b10f3e02e382e802c24046ee2a2f3f565016de3e5a10d15101178",
+      "chart02_chr_expected": "1a3b0e01805b10f3e02e382e802c24046ee2a2f3f565016de3e5a10d15101178  (MATCH)",
+      "order_wnd_after": "7a272f6660be5c8f64c91af0fc8b369a602431d9e2339c1bb00e2cd8f5d25509",
+      "order_wnd_expected": "7a272f6660be5c8f64c91af0fc8b369a602431d9e2339c1bb00e2cd8f5d25509  (MATCH)",
+      "terminal_process": "no terminal64.exe survives (pgrep returns nothing)",
+      "lock": "$TMPDIR/mt5_tester.lock removed"
+    }
+  },
+
+  "vision_is_not_proof": {
+    "rule": "Use vision for legibility and clipping; use PIXEL MEASUREMENT for whether content exists. Every claim about a capture in this record has a number behind it.",
+    "the_warning_it_comes_from": "H5 reported that vision described 'a full set of rows' on a pre-fix Panel_News capture whose pixels provably contained no row text at all (~30 value-tone pixels in the panel).",
+    "this_unit": "Vision was used only to confirm wording. The sabotaged render's vision reading did reproduce H5-D2's own symptom ('nobblackout Label', 'labelout events 0', 'labeled currencies none', 'labelbar changes since poll 0', 'labelonly: places no orders Label') -- and it was the 158 / 168 ink-pixel measurement, not the reading, that produced the verdict."
+  },
+
+  "read_only_check": {
+    "claim": "0 order-path lines in all five panels.",
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_ui_contract.py -k \"order_path or read_only\"",
+    "result": "1 passed, 34 deselected",
+    "what_this_unit_changed_in_the_panels": "NOTHING. Panel_News.mq5 was sabotaged and restored byte-for-byte; its final sha256 858ecdeb3028df82b8ed1c16d721f51202282de54ccce4789dd415a331b13f17 equals the pre-sabotage hash. Panel_Core / Panel_Journal / Panel_Risk / Panel_Enforcement were never written by this unit.",
+    "panel_hashes_at_close": {
+      "Panel_Core": "c0b53899eec2c79e",
+      "Panel_Enforcement": "c6f91271d1cc8f46",
+      "Panel_Journal": "ebf4e6c7be7cc02c",
+      "Panel_News": "858ecdeb3028df82",
+      "Panel_Risk": "3d40fe3b3403108f"
+    },
+    "no_measurement_changed": "The guard changes nothing a panel MEASURES. It only reads pixels. The panels remain read-only; none renders NOT MEASURED distinctly and a measured zero still stays 0.00."
+  },
+
+  "gate": {
+    "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+    "run_by": "this unit, backgrounded, from the repository root",
+    "log": "/tmp/h6_gate2.txt (final run, after the last edit to the guard file)",
+    "summary_line": "=========== 2431 passed, 11 skipped, 1 xfailed in 117.80s (0:01:57) ============",
+    "exit_code": 0,
+    "failed": 0,
+    "zero_failed": true,
+    "delta_vs_H5": "H5's run was 2395 passed, 6 skipped, 1 xfailed, 0 failed. This run is +36 passed and +5 skipped, which is exactly this unit's new file: 36 hermetic tests pass, and 5 integration tests skip (H6_LIVE_CAPTURE_DIR is unset in the gate). 0 failed is kept. Re-run after the final edit to tests/test_panel_render_runtime.py; the earlier run (/tmp/h6_gate.txt) was on a draft of the same file and reported the same 2431 / 0 failed."
+  },
+
+  "commands_run": [
+    "bash ~/.hermes/cache/scratch/h6/h6_capture.sh start Panel_Risk 45      # launch, panel attached as itself",
+    "computer_use action='capture' app='wine' mode='vision'                 # BACKGROUND pixel read, no raise, no synthetic input",
+    "python3 ~/.hermes/cache/scratch/h2/crop_panel.py <capture> dist/Panel_Risk/assets/screenshot_1.png Panel_Risk",
+    "bash ~/.hermes/cache/scratch/h6/h6_capture.sh stop",
+    "cp -f ~/.hermes/cache/scratch/h6/backup/terminal.ini '<MT5>/config/terminal.ini'",
+    "cp -f ~/.hermes/cache/scratch/h6/backup/charts/{chart01.chr,chart02.chr,order.wnd} '<MT5>/MQL5/Profiles/Charts/Default/'",
+    "shasum -a 256 '<MT5>/config/terminal.ini' '<MT5>/MQL5/Profiles/Charts/Default/'*.chr '<MT5>/MQL5/Profiles/Charts/Default/order.wnd'",
+    "cp -f mql5/Panel_News.mq5 ~/.hermes/cache/scratch/h6/Panel_News.mq5.orig",
+    "python3 - <<'EOF'  # SABOTAGE: DrawRows unused slot \" \" -> \"\"  (line 807)",
+    "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_News.mq5        # Result: 0 errors, 0 warnings",
+    "bash ~/.hermes/cache/scratch/h6/h6_capture.sh start Panel_News 45",
+    "python3 ~/.hermes/cache/scratch/h2/crop_panel.py <capture> ~/.hermes/cache/scratch/h6/news_sabotaged.png Panel_News",
+    "H6_LIVE_CAPTURE_DIR=~/.hermes/cache/scratch/h6/live env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_render_runtime.py -m integration -ra   # 1 failed, 4 passed",
+    "cp -f ~/.hermes/cache/scratch/h6/Panel_News.mq5.orig mql5/Panel_News.mq5",
+    "cmp mql5/Panel_News.mq5 ~/.hermes/cache/scratch/h6/Panel_News.mq5.orig  # IDENTICAL",
+    "bash ~/knowledge/mt5-install/compile_mql5.sh mql5/Panel_News.mq5        # Result: 0 errors, 0 warnings",
+    "bash ~/.hermes/cache/scratch/h6/h6_capture.sh start Panel_News 45",
+    "H6_LIVE_CAPTURE_DIR=~/.hermes/cache/scratch/h6/live env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_render_runtime.py -m integration -ra   # 5 passed",
+    "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_render_runtime.py -ra    # 36 passed, 5 skipped",
+    "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_panel_ui_contract.py -k \"order_path or read_only\"   # 1 passed",
+    "env -u PYTHONPATH /usr/bin/python3 -m pytest                            # 2431 passed, 11 skipped, 1 xfailed, 0 failed",
+    "df -k /System/Volumes/Data"
+  ],
+
+  "files_created_or_modified": {
+    "owned_and_written": [
+      "tests/test_panel_render_runtime.py (NEW - the guard)",
+      "dist/Panel_Risk/assets/screenshot_1.png (re-captured at 1277x536)",
+      "out/wave_polish/H6.json (this record)"
+    ],
+    "not_touched": [
+      "mql5/Panel_*.mq5 (all five - Panel_News.mq5 was sabotaged and restored byte-for-byte)",
+      "dist/Panel_Core|Panel_Journal|Panel_News|Panel_Enforcement/assets/screenshot_1.png (H5's captures, kept)",
+      "tests/test_panel_ui_contract.py and every other test",
+      "every other unit's record"
+    ],
+    "outside_the_repo_restored": [
+      "MT5 config/terminal.ini (patched for the captures, restored, hash verified)",
+      "MT5 MQL5/Profiles/Charts/Default/chart01.chr + chart02.chr + order.wnd (stashed, restored, hashes verified)"
+    ],
+    "scratch_harness_this_unit": [
+      "~/.hermes/cache/scratch/h6/h6_capture.sh (h5_capture.sh re-pointed at this unit's ini)",
+      "~/.hermes/cache/scratch/h6/terminal_h6.ini",
+      "~/.hermes/cache/scratch/h6/backup/ (terminal.ini + chart profile)",
+      "~/.hermes/cache/scratch/h6/measure.py, measure2.py, measure3.py (the measurement's development probes)",
+      "~/.hermes/cache/scratch/h6/news_sabotaged.png, news_restored.png, live/",
+      "~/.hermes/cache/scratch/h6/Panel_News.mq5.orig"
+    ],
+    "disk": "df -k /System/Volumes/Data checked before and after; intermediate crops deleted; scratch/h6 is 1.7 MB at close."
+  },
+
+  "honesty_notes": [
+    "No performance claim and no superlative of any kind is made in this record.",
+    "No window was raised, focused or fronted, and no synthetic input was sent at any point. Every computer_use call in this unit was action='capture'.",
+    "The shipped Panel_Risk capture is a real pixel read of the terminal window. Nothing was drawn, retouched, upscaled or resynthesised; crop_panel.py only removes window chrome outside the chart.",
+    "The guard is a measurement of PIXELS. Its hermetic input is the shipped PNG; its teeth on a SOURCE regression come from the re-capture the wave's own rule requires, and the integration test closes that loop when the terminal is up. That scoping is stated in the test file and above rather than papered over.",
+    "The 1277x536 geometry had to be re-found because the environment no longer produced H5's window; the reasoning and the fitted relation are recorded above rather than presented as a lucky crop.",
+    "The panel's own rendered size in the new capture (254 px, declared 253) matches the other four; the crop's chart region is byte-for-byte the same region (x=4..1280 y=103..638) as H5's."
+  ],
+
+  "open_items_for_the_parent": [
+    "The guard measures the SHIPPED capture in the gate. A panel edit that is NOT re-captured is therefore invisible to it. The wave's re-capture rule is what makes it load-bearing, and the `integration` test is the end-to-end path; both are stated in the test file's docstring.",
+    "Panel_Risk still shows 0 open positions, so its exposure / margin / money-at-stop / unrealised rows are honestly NOT MEASURED -- unchanged by this unit. WAVE_POLISH's brief lists that as closable 'capture with a position open'; that is a data condition, not a rendering one, and is not in this unit's scope.",
+    "The ChartScreenShot mechanism is still non-functional in this Wine build (err 4110, measured by T1). Every capture in this repo comes from a background pixel read of the terminal window.",
+    "The MT5 window's effective UI scale is set by the ini's [Window] Right value (physical size is clamped, logical size follows the ini). The value that reproduces the 1277x536 geometry is Right=1520, and that is recorded so a future re-capture can start there rather than re-deriving it."
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "mql5-bots: the delivered system",
+    "output": ".archify/architecture-mql5-bots-system-20261017-062036/mql5-bots-system.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "enforce_tool",
+      "type": "backend",
+      "label": "Enforcement record tool",
+      "sublabel": "tools/enforcement_record.py",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        200,
+        78
+      ]
+    },
+    {
+      "id": "chassis",
+      "type": "backend",
+      "label": "Governance chassis",
+      "sublabel": "mql5bots.system.chassis",
+      "pos": [
+        380,
+        60
+      ],
+      "size": [
+        200,
+        84
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "GovernanceGate",
+      "sublabel": "the chokepoint",
+      "pos": [
+        680,
+        60
+      ],
+      "size": [
+        160,
+        84
+      ]
+    },
+    {
+      "id": "broker",
+      "type": "backend",
+      "label": "Broker",
+      "sublabel": "in-process record",
+      "pos": [
+        940,
+        60
+      ],
+      "size": [
+        180,
+        84
+      ]
+    },
+    {
+      "id": "record",
+      "type": "database",
+      "label": "Sealed enforcement record",
+      "sublabel": "JSON in MQL5/Files",
+      "pos": [
+        40,
+        240
+      ],
+      "size": [
+        200,
+        74
+      ]
+    },
+    {
+      "id": "chain",
+      "type": "database",
+      "label": "AuditChain",
+      "sublabel": "one SHA-256 chain",
+      "pos": [
+        380,
+        240
+      ],
+      "size": [
+        180,
+        74
+      ]
+    },
+    {
+      "id": "panel_enforcement",
+      "type": "frontend",
+      "label": "Panel_Enforcement",
+      "sublabel": "reads the sealed record",
+      "pos": [
+        40,
+        460
+      ],
+      "size": [
+        200,
+        68
+      ]
+    },
+    {
+      "id": "operator",
+      "type": "external",
+      "label": "Operator / buyer",
+      "pos": [
+        280,
+        460
+      ],
+      "size": [
+        150,
+        66
+      ]
+    },
+    {
+      "id": "console",
+      "type": "backend",
+      "label": "Operator console",
+      "sublabel": "mql5bots.system.console",
+      "tag": "read-only",
+      "pos": [
+        560,
+        460
+      ],
+      "size": [
+        200,
+        82
+      ]
+    },
+    {
+      "id": "botdef",
+      "type": "database",
+      "label": "Bot definition",
+      "sublabel": "buyer input, JSON",
+      "pos": [
+        320,
+        760
+      ],
+      "size": [
+        170,
+        74
+      ]
+    },
+    {
+      "id": "verify_tool",
+      "type": "backend",
+      "label": "Verification instrument",
+      "sublabel": "tools/verification_report.py",
+      "pos": [
+        580,
+        760
+      ],
+      "size": [
+        200,
+        78
+      ]
+    },
+    {
+      "id": "panel_core",
+      "type": "frontend",
+      "label": "Panel_Core",
+      "sublabel": "panel shell",
+      "pos": [
+        340,
+        620
+      ],
+      "size": [
+        160,
+        72
+      ]
+    },
+    {
+      "id": "panel_risk",
+      "type": "frontend",
+      "label": "Panel_Risk",
+      "pos": [
+        560,
+        620
+      ],
+      "size": [
+        140,
+        66
+      ]
+    },
+    {
+      "id": "panel_journal",
+      "type": "frontend",
+      "label": "Panel_Journal",
+      "pos": [
+        760,
+        620
+      ],
+      "size": [
+        150,
+        66
+      ]
+    },
+    {
+      "id": "panel_news",
+      "type": "frontend",
+      "label": "Panel_News",
+      "pos": [
+        960,
+        620
+      ],
+      "size": [
+        140,
+        66
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "enforce-drives-chassis",
+      "from": "enforce_tool",
+      "to": "chassis",
+      "label": "drives a session",
+      "variant": "emphasis"
+    },
+    {
+      "id": "enforce-seals-record",
+      "from": "enforce_tool",
+      "to": "record",
+      "label": "seals"
+    },
+    {
+      "id": "chassis-appends-chain",
+      "from": "chassis",
+      "to": "chain",
+      "label": "appends verdicts"
+    },
+    {
+      "id": "chassis-evaluates-gate",
+      "from": "chassis",
+      "to": "gate",
+      "label": "evaluate()"
+    },
+    {
+      "id": "gate-mints-receipt",
+      "from": "gate",
+      "to": "broker",
+      "label": "GateReceipt",
+      "variant": "security"
+    },
+    {
+      "id": "record-read-by-panel",
+      "from": "record",
+      "to": "panel_enforcement",
+      "label": "reads"
+    },
+    {
+      "id": "operator-reads-console",
+      "from": "operator",
+      "to": "console",
+      "label": "reads",
+      "variant": "emphasis"
+    },
+    {
+      "id": "botdef-read-by-verify",
+      "from": "botdef",
+      "to": "verify_tool",
+      "label": "reads"
+    },
+    {
+      "id": "console-reads-core",
+      "from": "console",
+      "to": "panel_core",
+      "label": "reads source",
+      "variant": "dashed"
+    },
+    {
+      "id": "console-reads-risk",
+      "from": "console",
+      "to": "panel_risk",
+      "label": "reads source",
+      "variant": "dashed"
+    },
+    {
+      "id": "console-reads-journal",
+      "from": "console",
+      "to": "panel_journal",
+      "label": "reads source",
+      "variant": "dashed"
+    },
+    {
+      "id": "console-reads-news",
+      "from": "console",
+      "to": "panel_news",
+      "label": "reads source",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "The order path",
+      "items": [
+        "A strategy is handed (bar, history, account) and returns a Decision; it never sees the gate or the broker",
+        "GateReceipt is the only object the broker accepts, and its seq is spent on first use",
+        "The module holds exactly one broker call site, inside _route, asserted over the source"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "The five panels",
+      "items": [
+        "Panel_Core draws the frame and exposes PanelRegisterTab() for sibling tab modules",
+        "Panel_Risk, Panel_Journal and Panel_News are standalone read-only EAs; they place no order",
+        "Panel_Enforcement reads the sealed record from MQL5/Files and does not verify the chain or the seal"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "The evidence tools",
+      "items": [
+        "verification_report.py reads a bot definition and prints five sections; it exits 3 when the bot does not beat its alternative",
+        "enforcement_record.py drives a governed synthetic session through the chassis and seals the refusals",
+        "verify recomputes the chain and the seal from the record's own bytes; it does not trust the record"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Where each module lives",
+      "items": [
+        "Chassis, gate, receipt, broker: src/mql5bots/system/chassis.py (Chassis 448, GovernanceGate 209, evaluate 326, _route 587)",
+        "Console: src/mql5bots/system/console.py (PANELS 103, read_only_violations 267)",
+        "Tools: tools/enforcement_record.py (build_record 345, verify_record 428) and tools/verification_report.py (REQUIRED_SECTIONS 114, load_book 244)",
+        "Panels: mql5/Panel_Core.mq5, Panel_Risk.mq5, Panel_Journal.mq5, Panel_News.mq5, Panel_Enforcement.mq5"
+      ]
+    }
+  ]
+}

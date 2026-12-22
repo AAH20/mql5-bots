@@ -1,0 +1,91 @@
+QUICKSTART -- MT5 Read Only Enforcement Record Panel
+====================================================
+
+This takes about a minute. Read it once before you start.
+
+WHAT THIS IS
+  A panel for MetaTrader 5. You attach it to a chart. It reads one record file and
+  draws the enforcement state on the chart. It places no trades.
+
+WHAT YOU NEED
+  - MetaTrader 5, installed and open, on a desktop computer.
+  - The file Panel_Enforcement.ex5. It is in this folder, next to this file.
+  - The record file (the sealed enforcement record) that goes with this panel.
+
+STEP 1 -- PUT THE FILES WHERE THE TERMINAL CAN SEE THEM
+  a) The panel:
+     1. In MetaTrader 5, open the menu File > Open Data Folder. A folder window
+        opens.
+     2. In that window, open the folder named MQL5, then the folder named Experts.
+     3. Copy Panel_Enforcement.ex5 into the Experts folder.
+  b) The record file:
+     4. In the same data folder, open MQL5, then the folder named Files.
+     5. Copy the record file into the Files folder. The panel reads it from there.
+  c) Then:
+     6. Back in MetaTrader 5, look at the Navigator panel on the left side. If you
+        cannot see it, press Ctrl+N.
+     7. In the Navigator, find Expert Advisors. Right-click it and choose Refresh.
+     8. If the panel does not appear, close MetaTrader 5 completely and open it
+        again.
+
+  If you bought this panel on the MQL5 Market, the terminal installs the panel for
+  you. The record file still has to be placed in MQL5\Files as in step b) above.
+
+STEP 2 -- ATTACH IT TO A CHART
+  1. Open a chart: menu File > New Chart, then pick a symbol (for example EURUSD).
+  2. Drag the panel's name from the Navigator onto the chart, or double-click the
+     name in the Navigator.
+  3. MetaTrader 5 normally shows the attached program's name in the top-right corner
+     of the chart. The panel draws its rows as text on the chart. It draws as soon as
+     it is attached, from the record file it read.
+
+WHAT YOU SHOULD SEE ON THE CHART
+  The enforcement state, drawn from the record file:
+    - refusals - every gate refusal in the record
+    - enforcement firing - the refusals that are the governance rule firing
+    - strategy declined - a hold, where a strategy declined rather than the guard
+      firing
+    - gate events and approvals
+    - chain entries - the length of the hash chain
+    - rules that fired - one row per rule, with its count
+    - reasons - one row per refusal reason, the gate's own string, with its count
+    - chain head and seal commitment - the record's identity
+    - record file sha256 - the terminal's own SHA-256 of the bytes it read
+
+  Look first at the refusals row and the reasons below it. Each refusal carries the
+  gate's own reason string, not a paraphrase. The record file sha256 row is a
+  fingerprint of the file the panel read; it is not the record's own seal, and the
+  panel labels it that way.
+
+  A value the panel cannot compute says NOT MEASURED. That is a real answer, not a
+  fault: it means there is nothing it can measure for that value. A measured zero
+  still shows 0, so the two stay different on screen.
+
+  The panel displays the record; it does not verify it. Verification is a separate
+  step, done by the verifier.
+
+WHAT "READ-ONLY" MEANS
+  The panel reads a file and draws it, but it cannot place, close or change any
+  trade: it has no order path in it.
+
+IF NOTHING APPEARS
+  Check these, in this order:
+  1. Is the panel file in the MQL5\Experts folder? Not the Downloads folder, not the
+     Desktop.
+  2. Is the record file in the MQL5\Files folder? A missing or misplaced record file
+     is the most common cause of the rows reading NOT MEASURED.
+  3. Did you right-click Expert Advisors in the Navigator and choose Refresh, or
+     restart MetaTrader 5?
+  4. Look at all four corners of the chart. The panel's position is set by its own
+     input. To change it: right-click the chart, then Expert Advisors, then
+     Properties, and open the Inputs tab.
+  5. Try the Algo Trading button on the main toolbar. Switch it on, then remove the
+     panel from the chart and attach it again.
+  6. Open the Experts tab in the Toolbox at the bottom of the terminal (press Ctrl+T
+     if the Toolbox is hidden). Any message the panel printed is listed there.
+  7. If it still does not draw, remove the panel from the chart and attach it again.
+
+WHAT THIS PANEL DOES NOT DO
+  It does not trade. It is not a signal and not a strategy. It does not prove that
+  the record is genuine; the verifier is what proves it. It makes no performance
+  claim of any kind.

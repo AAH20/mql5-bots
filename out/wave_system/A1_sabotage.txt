@@ -1,0 +1,8 @@
+MUT1 disable the receipt tag check -> detected=True rc=1 applied=True restored=True
+========================= 6 failed, 28 passed in 0.41s =========================
+MUT2 disable the one-time seq check -> detected=True rc=1 applied=True restored=True
+========================= 1 failed, 33 passed in 0.46s =========================
+grounding violations in tree: 2
+   /Users/ahmedhassan/knowledge/mql5-bots/tests/test_system_a_console.py 387 institutional-grade
+   /Users/ahmedhassan/knowledge/mql5-bots/tests/test_system_a_console.py 388 institutional-grade
+grounding violations in A1 files: 0

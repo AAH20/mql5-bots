@@ -1,0 +1,1047 @@
+{
+  "annual_return_on_notional": {
+    "per_instrument": {
+      "EURUSD": {
+        "mean_net_bps": 0.901347,
+        "net_bps_per_year": 77.772,
+        "pct_per_year_on_notional": 0.7777,
+        "trades_per_year": 86.284
+      },
+      "GBPJPY": {
+        "mean_net_bps": 2.160685,
+        "net_bps_per_year": 186.035,
+        "pct_per_year_on_notional": 1.8604,
+        "trades_per_year": 86.1
+      },
+      "GBPUSD": {
+        "mean_net_bps": 0.68834,
+        "net_bps_per_year": 57.337,
+        "pct_per_year_on_notional": 0.5734,
+        "trades_per_year": 83.298
+      },
+      "US500": {
+        "mean_net_bps": 0.109208,
+        "net_bps_per_year": 7.82,
+        "pct_per_year_on_notional": 0.0782,
+        "trades_per_year": 71.609
+      },
+      "USDCHF": {
+        "mean_net_bps": 0.055569,
+        "net_bps_per_year": 4.637,
+        "pct_per_year_on_notional": 0.0464,
+        "trades_per_year": 83.442
+      },
+      "USDJPY": {
+        "mean_net_bps": 3.957284,
+        "net_bps_per_year": 317.244,
+        "pct_per_year_on_notional": 3.1724,
+        "trades_per_year": 80.167
+      },
+      "XAUUSD": {
+        "mean_net_bps": 8.250934,
+        "net_bps_per_year": 615.597,
+        "pct_per_year_on_notional": 6.156,
+        "trades_per_year": 74.609
+      }
+    },
+    "pooled": {
+      "at_10x": 22.145,
+      "at_1x": 2.2145,
+      "at_2x": 4.429,
+      "at_5x": 11.0725,
+      "basis": "notional_weighted divides the book's annual dollars by the capital needed to hold 1.00 lot of every instrument at 1:1; equal_sleeve is the unweighted mean of the seven per-instrument returns. They differ because a gold lot is worth USD 152k of notional and a US500 lot USD 4.6k, while an equal-capital book would give each sleeve the same money.",
+      "leverage_note": "at_1x..at_10x are the return on the CAPITAL POSTED when the same capital carries 1x..10x the lots, i.e. L:1 leverage. The return on notional itself (2.21%) is a property of the trades and does not change with leverage -- only the capital behind them does. The leverage_scaling table carries the same rows with drawdown, vol and Calmar.",
+      "net_bps_per_trade": 2.262502,
+      "pct_per_year_on_notional_equal_sleeve": 1.8092,
+      "pct_per_year_on_notional_notional_weighted": 2.2145,
+      "sum_of_sleeve_bps_per_year": 1266.442,
+      "two_annual_rates": {
+        "realised_path_pct_per_year": 2.1283,
+        "steady_state_pct_per_year": 2.2145,
+        "why_they_differ": "the steady-state rate adds each instrument's own bps/yr at full weight, which assumes every instrument trades for the whole period. XAUUSD only has data from 2004 and US500 from 2017, and the final year is partial, so the realised path earns USD 16,459 a year against the USD 17,125 the sum of sleeves implies -- 2.13% against 2.21% of notional. The lower number is the one that happened."
+      }
+    }
+  },
+  "cash_comparison": {
+    "assumption": "ASSUMPTION 4.0%: a round figure for what a USD deposit has been able to earn, chosen before the comparison was run and NOT measured anywhere in this programme. The verdict does not lean on it -- the break-even cash rate is reported as well, and that number is the strategy's own CAGR, which is computed from the trades.",
+    "breakeven_cash_rate_pct": 2.1115,
+    "breakeven_meaning": "cash beats this strategy at ANY risk-free rate above 2.11%, and that break-even is the strategy's own measured CAGR rather than a number chosen here, so the comparison does not depend on the assumption",
+    "cash_usd_per_year_at_assumption": 30933.12,
+    "difference_usd_per_year_at_assumption": 13807.92,
+    "grid": [
+      {
+        "cash_max_drawdown_pct": 0.0,
+        "cash_pct_per_year": 0.0,
+        "risk_free_pct": 0.0,
+        "strategy_minus_cash_pct": 2.1115,
+        "strategy_wins": true
+      },
+      {
+        "cash_max_drawdown_pct": 0.0,
+        "cash_pct_per_year": 1.0,
+        "risk_free_pct": 1.0,
+        "strategy_minus_cash_pct": 1.1115,
+        "strategy_wins": true
+      },
+      {
+        "cash_max_drawdown_pct": 0.0,
+        "cash_pct_per_year": 2.0,
+        "risk_free_pct": 2.0,
+        "strategy_minus_cash_pct": 0.1115,
+        "strategy_wins": true
+      },
+      {
+        "cash_max_drawdown_pct": 0.0,
+        "cash_pct_per_year": 3.0,
+        "risk_free_pct": 3.0,
+        "strategy_minus_cash_pct": -0.8885,
+        "strategy_wins": false
+      },
+      {
+        "cash_max_drawdown_pct": 0.0,
+        "cash_pct_per_year": 4.0,
+        "risk_free_pct": 4.0,
+        "strategy_minus_cash_pct": -1.8885,
+        "strategy_wins": false
+      },
+      {
+        "cash_max_drawdown_pct": 0.0,
+        "cash_pct_per_year": 5.0,
+        "risk_free_pct": 5.0,
+        "strategy_minus_cash_pct": -2.8885,
+        "strategy_wins": false
+      },
+      {
+        "cash_max_drawdown_pct": 0.0,
+        "cash_pct_per_year": 6.0,
+        "risk_free_pct": 6.0,
+        "strategy_minus_cash_pct": -3.8885,
+        "strategy_wins": false
+      }
+    ],
+    "risk_free_rate_pct_used": 4.0,
+    "strategy_cagr_basis": "reinvested yearly P&L (R11's convention) -- cash compounds by definition, so the strategy is given its more favourable reading before being compared",
+    "strategy_cagr_pct_for_the_rate_comparison": 2.1115,
+    "strategy_capital_usd": 773328.07,
+    "strategy_trade_path_max_drawdown_pct": 3.6415,
+    "strategy_usd_per_year": 17125.2,
+    "strategy_year_end_max_drawdown_pct": 2.5038
+  },
+  "caveats": [
+    "the trade list is R58's T1 DEFER treatment: 2.263 bps is what survives the ambiguity correction, not the 9.216 bps headline, and this record adds no new treatment",
+    "capital is held constant at the notional implied by each instrument's notional-weighted mean entry price (USD 773,328). A dynamic 1:1 base would need less in the early years, when prices were lower, so the early-year return on capital is understated; no number here is corrected for that",
+    "the equity path is fixed-size, so the CAGR is diluted as the capital base grows; the arithmetic annual average is reported beside it",
+    "yearly buckets include a partial 2026 (through the last day of the trade list), which biases neither the vol nor the CAGR much but is not a full year",
+    "drawdown is measured on the merged daily trade path with ties broken by list order. Same-day booking order is NOT measured (R58 has one fill per day per instrument and no intraday sequence) and it moves the peak-to-trough between 3.53%% and 3.64%%; the figure quoted is the worse of the orderings tested, and the Calmar moves proportionally",
+    "the USDJPY conversion price is one measured mean over the whole span; a per-day rate would move the JPY-leg dollar figures by a few percent but cannot change the verdict",
+    "the cost realism block corrects only the three instruments with a measured spread series; four keep the declared 0.178 bps, so the corrected figure is still optimistic",
+    "nothing here is out-of-sample, forward, or live"
+  ],
+  "conversion_rules": {
+    "bps_definition": "bps of TRADED NOTIONAL: pnl / (lots * unit * entry_price) * 1e4 (R48)",
+    "capital_1to1": "unit * price / quote_ccy_per_usd",
+    "pnl_quote": "bps * 1e-4 * unit * price",
+    "pnl_usd": "pnl_quote / quote_ccy_per_usd",
+    "price": "each instrument's notional-weighted mean entry price -- with lots constant that is the mean of its own trade entries, which is what R48 uses",
+    "quote_ccy_per_usd": "1.0 for EURUSD, GBPUSD, XAUUSD, US500; the instrument's own price for USDCHF and USDJPY; the measured USDJPY price for GBPJPY",
+    "trades_per_year": "n / measured calendar span of that instrument's daily-bar coverage"
+  },
+  "cost_realism": {
+    "direction_of_the_error": "the re-price uses the MEDIAN half-spread of each year and charges spread only -- no commission, no impact, no slippage beyond the crossing. It is therefore a LOWER bound on cost for those three instruments, and the four unmeasured ones are still at R58's optimistic 0.178 bps.",
+    "instruments_flipping_negative": [
+      "GBPUSD",
+      "US500"
+    ],
+    "pct_per_year_on_notional_repriced": 1.8721,
+    "per_instrument": {
+      "EURUSD": {
+        "delta_bps": null,
+        "flips_negative": null,
+        "net_bps_declared_cost": 0.901347,
+        "net_bps_own_measured_spread": null,
+        "reason": "no per-year measured spread series for this instrument exists in this programme's records; it stays at the declared 0.178 bps round trip, so the pooled re-price below is a PARTIAL correction, not a full one",
+        "status": "NOT MEASURED"
+      },
+      "GBPJPY": {
+        "delta_bps": null,
+        "flips_negative": null,
+        "net_bps_declared_cost": 2.160685,
+        "net_bps_own_measured_spread": null,
+        "reason": "no per-year measured spread series for this instrument exists in this programme's records; it stays at the declared 0.178 bps round trip, so the pooled re-price below is a PARTIAL correction, not a full one",
+        "status": "NOT MEASURED"
+      },
+      "GBPUSD": {
+        "delta_bps": -1.093869,
+        "first_year_half_spread_bps": 1.5459,
+        "flips_negative": true,
+        "last_year_half_spread_bps": 0.1496,
+        "mean_half_spread_bps_per_leg": 0.6782,
+        "mean_round_trip_spread_bps": 1.3564,
+        "net_bps_declared_cost": 0.68834,
+        "net_bps_own_measured_spread": -0.40553,
+        "source": "out/wave_pairs/T1.json cost.GBPUSD.per_year[*].half_spread_bps_median",
+        "status": "MEASURED"
+      },
+      "US500": {
+        "delta_bps": -1.020935,
+        "first_year_half_spread_bps": 1.1589,
+        "flips_negative": true,
+        "last_year_half_spread_bps": 0.3223,
+        "mean_half_spread_bps_per_leg": 0.6854,
+        "mean_round_trip_spread_bps": 1.3709,
+        "net_bps_declared_cost": 0.109208,
+        "net_bps_own_measured_spread": -0.911727,
+        "source": "out/wave_us500/U1.json cost.per_year[*].half_spread_bps",
+        "status": "MEASURED"
+      },
+      "USDCHF": {
+        "delta_bps": null,
+        "flips_negative": null,
+        "net_bps_declared_cost": 0.055569,
+        "net_bps_own_measured_spread": null,
+        "reason": "no per-year measured spread series for this instrument exists in this programme's records; it stays at the declared 0.178 bps round trip, so the pooled re-price below is a PARTIAL correction, not a full one",
+        "status": "NOT MEASURED"
+      },
+      "USDJPY": {
+        "delta_bps": -1.547254,
+        "first_year_half_spread_bps": 2.1846,
+        "flips_negative": false,
+        "last_year_half_spread_bps": 0.0958,
+        "mean_half_spread_bps_per_leg": 0.9077,
+        "mean_round_trip_spread_bps": 1.8154,
+        "net_bps_declared_cost": 3.957284,
+        "net_bps_own_measured_spread": 2.41003,
+        "source": "out/wave_pairs/T1.json cost.USDJPY.per_year[*].half_spread_bps_median",
+        "status": "MEASURED"
+      },
+      "XAUUSD": {
+        "delta_bps": null,
+        "flips_negative": null,
+        "net_bps_declared_cost": 8.250934,
+        "net_bps_own_measured_spread": null,
+        "reason": "no per-year measured spread series for this instrument exists in this programme's records; it stays at the declared 0.178 bps round trip, so the pooled re-price below is a PARTIAL correction, not a full one",
+        "status": "NOT MEASURED"
+      }
+    },
+    "pooled_bps_declared_cost": 2.262502,
+    "pooled_bps_repriced_where_measured": 1.785431,
+    "pooled_change_bps": -0.477071,
+    "pooled_change_pct": -21.086,
+    "question": "is the declared 0.178 bps round trip the cost the venue's own data implies, for the instruments where the data can answer?",
+    "usd_per_year_book_repriced": 14477.57,
+    "why_it_matters": "the declared charge is 0.178 bps for a 1999 GBPUSD fill and a 2026 gold fill alike. The feed's own 1999 GBPUSD half-spread is 1.55 bps per leg, 8.7x the declared round trip. Where the data can check the assumption, the assumption is wrong by an order of magnitude in the early years."
+  },
+  "dollars": {
+    "capital_required_1to1": {
+      "EURUSD": 118740.32,
+      "GBPJPY": 146813.45,
+      "GBPUSD": 150742.54,
+      "US500": 4598.32,
+      "USDCHF": 100000.0,
+      "USDJPY": 100000.0,
+      "XAUUSD": 152433.44
+    },
+    "per_instrument": {
+      "EURUSD": {
+        "capital_required_1to1_usd": 118740.32,
+        "contract_size": 100000.0,
+        "notional_per_lot_usd": 118740.32,
+        "notional_weighted_entry_price": 1.187403,
+        "quote_currency": "USD",
+        "usd_per_bps_per_lot": 11.874,
+        "usd_per_trade_per_lot": 10.7026,
+        "usd_per_year_per_lot": 923.47
+      },
+      "GBPJPY": {
+        "capital_required_1to1_usd": 146813.45,
+        "contract_size": 100000.0,
+        "notional_per_lot_usd": 146813.45,
+        "notional_weighted_entry_price": 169.848828,
+        "quote_currency": "JPY",
+        "usd_per_bps_per_lot": 14.6813,
+        "usd_per_trade_per_lot": 31.7218,
+        "usd_per_year_per_lot": 2731.25
+      },
+      "GBPUSD": {
+        "capital_required_1to1_usd": 150742.54,
+        "contract_size": 100000.0,
+        "notional_per_lot_usd": 150742.54,
+        "notional_weighted_entry_price": 1.507425,
+        "quote_currency": "USD",
+        "usd_per_bps_per_lot": 15.0743,
+        "usd_per_trade_per_lot": 10.3762,
+        "usd_per_year_per_lot": 864.31
+      },
+      "US500": {
+        "capital_required_1to1_usd": 4598.32,
+        "contract_size": 1.0,
+        "notional_per_lot_usd": 4598.32,
+        "notional_weighted_entry_price": 4598.321181,
+        "quote_currency": "USD",
+        "usd_per_bps_per_lot": 0.4598,
+        "usd_per_trade_per_lot": 0.0502,
+        "usd_per_year_per_lot": 3.6
+      },
+      "USDCHF": {
+        "capital_required_1to1_usd": 100000.0,
+        "contract_size": 100000.0,
+        "notional_per_lot_usd": 100000.0,
+        "notional_weighted_entry_price": 1.080634,
+        "quote_currency": "CHF",
+        "usd_per_bps_per_lot": 10.0,
+        "usd_per_trade_per_lot": 0.5557,
+        "usd_per_year_per_lot": 46.37
+      },
+      "USDJPY": {
+        "capital_required_1to1_usd": 100000.0,
+        "contract_size": 100000.0,
+        "notional_per_lot_usd": 100000.0,
+        "notional_weighted_entry_price": 115.690235,
+        "quote_currency": "JPY",
+        "usd_per_bps_per_lot": 10.0,
+        "usd_per_trade_per_lot": 39.5728,
+        "usd_per_year_per_lot": 3172.44
+      },
+      "XAUUSD": {
+        "capital_required_1to1_usd": 152433.44,
+        "contract_size": 100.0,
+        "notional_per_lot_usd": 152433.44,
+        "notional_weighted_entry_price": 1524.334432,
+        "quote_currency": "USD",
+        "usd_per_bps_per_lot": 15.2433,
+        "usd_per_trade_per_lot": 125.7718,
+        "usd_per_year_per_lot": 9383.76
+      }
+    },
+    "pooled": {
+      "capital_1to1_book_usd": 773328.07,
+      "contract_sizes_source": "tools/portable_replication.py (FX 100k, XAUUSD 100 oz, US500 1 unit)",
+      "usd_per_trade_book_average": 30.2828,
+      "usd_per_year_book": 17125.2
+    }
+  },
+  "effect_on_family_trial_count": 0,
+  "equity_path": {
+    "annualised_vol_pct": 1.8917,
+    "arithmetic_pct_per_year": 2.1283,
+    "basis": "FLAT STAKE -- 1.00 lot always; profits accumulate as cash, they are not reinvested",
+    "best_year": {
+      "net_usd": 49637.97,
+      "pct_of_capital": 6.4187,
+      "trades": 456,
+      "year": 2011
+    },
+    "cagr_pct": 1.6979,
+    "calmar": 0.4663,
+    "construction": "fixed 1.00 lot of each instrument, capital held at the notional implied by each instrument's notional-weighted mean entry price (USD 773328.07), no rebalancing, no compounding of size; trades merged by exit day in instrument order, ties broken by list order (R22's convention)",
+    "curve_note": "the flat-stake CAGR (1.70%) is lower than the arithmetic annual average (2.13%) because the stake is fixed at 1.00 lot while the capital base grows: the same dollars are a smaller percentage each year. Reinvesting the yearly P&L instead gives 2.11%. All three are computed; none is adjusted.",
+    "final_equity_usd": 1214882.65,
+    "max_drawdown_pct": 3.6415,
+    "n_year_buckets": 28,
+    "ordering_sensitivity": {
+      "max_drawdown_pct_by_ordering": {
+        "instrument_order_then_list_order_USED": 3.6415,
+        "reversed_instrument_and_list_order": 3.5303,
+        "same_day_best_trade_first": 3.6415,
+        "same_day_worst_trade_first": 3.5303
+      },
+      "note": "same-day booking order is not measured -- R58 has one fill per day per instrument and no intraday sequence -- so the drawdown is reported for the stated convention with the spread across plausible orderings shown beside it. The Calmar moves with it by the same ratio.",
+      "range_pp": 0.1112
+    },
+    "peak_at": "2004-12-27",
+    "reinvested_r11_convention": {
+      "basis": "yearly net P&L compounded into size on the same capital, which is R11's method; this is the reading most favourable to the strategy and the one the cash comparison uses",
+      "cagr_pct": 2.1115,
+      "calmar": 0.8433,
+      "caveat": "that drawdown is measured on YEAR-END equity, which is R11's own caveat: the true intra-year drawdown is larger and is the trade-path figure reported above",
+      "max_drawdown_pct": 2.5038,
+      "terminal_equity_usd": 1354623.84,
+      "total_return_pct": 75.1681
+    },
+    "span_years": 26.828,
+    "start_capital_usd": 773328.07,
+    "total_return_pct": 57.098,
+    "trades": 14002,
+    "trough_at": "2005-12-02",
+    "underwater_days": 340.0,
+    "worst_year": {
+      "net_usd": -19362.42,
+      "pct_of_capital": -2.5038,
+      "trades": 448,
+      "year": 2005
+    },
+    "yearly": [
+      {
+        "net_usd": -2328.31,
+        "pct_of_capital": -0.3011,
+        "trades": 19,
+        "year": 1999
+      },
+      {
+        "net_usd": 26001.34,
+        "pct_of_capital": 3.3623,
+        "trades": 349,
+        "year": 2000
+      },
+      {
+        "net_usd": -2090.94,
+        "pct_of_capital": -0.2704,
+        "trades": 505,
+        "year": 2001
+      },
+      {
+        "net_usd": 4346.93,
+        "pct_of_capital": 0.5621,
+        "trades": 461,
+        "year": 2002
+      },
+      {
+        "net_usd": 13222.44,
+        "pct_of_capital": 1.7098,
+        "trades": 373,
+        "year": 2003
+      },
+      {
+        "net_usd": 19651.01,
+        "pct_of_capital": 2.5411,
+        "trades": 436,
+        "year": 2004
+      },
+      {
+        "net_usd": -19362.42,
+        "pct_of_capital": -2.5038,
+        "trades": 448,
+        "year": 2005
+      },
+      {
+        "net_usd": 20042.2,
+        "pct_of_capital": 2.5917,
+        "trades": 508,
+        "year": 2006
+      },
+      {
+        "net_usd": 18124.55,
+        "pct_of_capital": 2.3437,
+        "trades": 492,
+        "year": 2007
+      },
+      {
+        "net_usd": 29182.32,
+        "pct_of_capital": 3.7736,
+        "trades": 190,
+        "year": 2008
+      },
+      {
+        "net_usd": 21725.18,
+        "pct_of_capital": 2.8093,
+        "trades": 655,
+        "year": 2009
+      },
+      {
+        "net_usd": 27440.99,
+        "pct_of_capital": 3.5484,
+        "trades": 572,
+        "year": 2010
+      },
+      {
+        "net_usd": 49637.97,
+        "pct_of_capital": 6.4187,
+        "trades": 456,
+        "year": 2011
+      },
+      {
+        "net_usd": 5102.43,
+        "pct_of_capital": 0.6598,
+        "trades": 685,
+        "year": 2012
+      },
+      {
+        "net_usd": 23054.34,
+        "pct_of_capital": 2.9812,
+        "trades": 432,
+        "year": 2013
+      },
+      {
+        "net_usd": 25922.26,
+        "pct_of_capital": 3.352,
+        "trades": 673,
+        "year": 2014
+      },
+      {
+        "net_usd": 14457.97,
+        "pct_of_capital": 1.8696,
+        "trades": 371,
+        "year": 2015
+      },
+      {
+        "net_usd": 14132.31,
+        "pct_of_capital": 1.8275,
+        "trades": 447,
+        "year": 2016
+      },
+      {
+        "net_usd": -8782.91,
+        "pct_of_capital": -1.1357,
+        "trades": 663,
+        "year": 2017
+      },
+      {
+        "net_usd": 14121.03,
+        "pct_of_capital": 1.826,
+        "trades": 557,
+        "year": 2018
+      },
+      {
+        "net_usd": -4945.42,
+        "pct_of_capital": -0.6395,
+        "trades": 699,
+        "year": 2019
+      },
+      {
+        "net_usd": 33627.71,
+        "pct_of_capital": 4.3484,
+        "trades": 400,
+        "year": 2020
+      },
+      {
+        "net_usd": 6648.1,
+        "pct_of_capital": 0.8597,
+        "trades": 768,
+        "year": 2021
+      },
+      {
+        "net_usd": 11955.03,
+        "pct_of_capital": 1.5459,
+        "trades": 275,
+        "year": 2022
+      },
+      {
+        "net_usd": 19822.45,
+        "pct_of_capital": 2.5633,
+        "trades": 860,
+        "year": 2023
+      },
+      {
+        "net_usd": 27532.1,
+        "pct_of_capital": 3.5602,
+        "trades": 610,
+        "year": 2024
+      },
+      {
+        "net_usd": 27150.68,
+        "pct_of_capital": 3.5109,
+        "trades": 579,
+        "year": 2025
+      },
+      {
+        "net_usd": 26163.23,
+        "pct_of_capital": 3.3832,
+        "trades": 519,
+        "year": 2026
+      }
+    ],
+    "years_negative": 5,
+    "years_positive": 23
+  },
+  "gate": {
+    "checks": [
+      {
+        "abs_delta": 0.0,
+        "field": "T1_compressed_trades",
+        "passed": true,
+        "recomputed": 14002.0,
+        "recorded": 14002.0
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "T1_control_trades",
+        "passed": true,
+        "recomputed": 10382.0,
+        "recorded": 10382.0
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "T1_compressed_net_bps",
+        "passed": true,
+        "recomputed": 2.262501812603381,
+        "recorded": 2.262501812603381
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "T1_compressed_net_t",
+        "passed": true,
+        "recomputed": 5.22482183301458,
+        "recorded": 5.22482183301458
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "T1_control_net_bps",
+        "passed": true,
+        "recomputed": -1.2754474416888895,
+        "recorded": -1.2754474416888895
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "T1_difference_bps",
+        "passed": true,
+        "recomputed": 3.53794925429227,
+        "recorded": 3.53794925429227
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "T1_difference_t",
+        "passed": true,
+        "recomputed": 3.9442725009393933,
+        "recorded": 3.9442725009393933
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "EURUSD_compressed_n",
+        "passed": true,
+        "recomputed": 2398.0,
+        "recorded": 2398.0
+      },
+      {
+        "abs_delta": 1.1102230246251565e-16,
+        "field": "EURUSD_compressed_mean_bps",
+        "passed": true,
+        "recomputed": 0.9013474146109601,
+        "recorded": 0.90134741461096
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "EURUSD_compressed_t",
+        "passed": true,
+        "recomputed": 1.0017640751549999,
+        "recorded": 1.0017640751549999
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "GBPUSD_compressed_n",
+        "passed": true,
+        "recomputed": 2315.0,
+        "recorded": 2315.0
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "GBPUSD_compressed_mean_bps",
+        "passed": true,
+        "recomputed": 0.6883396652636061,
+        "recorded": 0.6883396652636061
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "GBPUSD_compressed_t",
+        "passed": true,
+        "recomputed": 0.817262897228418,
+        "recorded": 0.817262897228418
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "USDCHF_compressed_n",
+        "passed": true,
+        "recomputed": 2319.0,
+        "recorded": 2319.0
+      },
+      {
+        "abs_delta": 6.938893903907228e-18,
+        "field": "USDCHF_compressed_mean_bps",
+        "passed": true,
+        "recomputed": 0.055568535040046274,
+        "recorded": 0.05556853504004628
+      },
+      {
+        "abs_delta": 6.938893903907228e-18,
+        "field": "USDCHF_compressed_t",
+        "passed": true,
+        "recomputed": 0.055474754180699276,
+        "recorded": 0.05547475418069928
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "USDJPY_compressed_n",
+        "passed": true,
+        "recomputed": 2228.0,
+        "recorded": 2228.0
+      },
+      {
+        "abs_delta": 4.440892098500626e-16,
+        "field": "USDJPY_compressed_mean_bps",
+        "passed": true,
+        "recomputed": 3.9572841476691885,
+        "recorded": 3.957284147669189
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "USDJPY_compressed_t",
+        "passed": true,
+        "recomputed": 4.2585159821020335,
+        "recorded": 4.2585159821020335
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "GBPJPY_compressed_n",
+        "passed": true,
+        "recomputed": 2391.0,
+        "recorded": 2391.0
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "GBPJPY_compressed_mean_bps",
+        "passed": true,
+        "recomputed": 2.160685245676748,
+        "recorded": 2.160685245676748
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "GBPJPY_compressed_t",
+        "passed": true,
+        "recomputed": 2.0752422643915347,
+        "recorded": 2.0752422643915347
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "XAUUSD_compressed_n",
+        "passed": true,
+        "recomputed": 1665.0,
+        "recorded": 1665.0
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "XAUUSD_compressed_mean_bps",
+        "passed": true,
+        "recomputed": 8.250934145319514,
+        "recorded": 8.250934145319514
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "XAUUSD_compressed_t",
+        "passed": true,
+        "recomputed": 4.401525805059199,
+        "recorded": 4.401525805059199
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "US500_compressed_n",
+        "passed": true,
+        "recomputed": 686.0,
+        "recorded": 686.0
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "US500_compressed_mean_bps",
+        "passed": true,
+        "recomputed": 0.10920796882695627,
+        "recorded": 0.10920796882695627
+      },
+      {
+        "abs_delta": 0.0,
+        "field": "US500_compressed_t",
+        "passed": true,
+        "recomputed": 0.04635872682336889,
+        "recorded": 0.04635872682336889
+      }
+    ],
+    "compressed_net_bps": 2.262501812603381,
+    "control_net_bps": -1.2754474416888895,
+    "difference_bps": 3.53794925429227,
+    "difference_t": 3.9442725009393933,
+    "difference_t_year_clustered_recorded": 3.534746667774466,
+    "n_checks": 28,
+    "passed": true,
+    "rule_reuse": "the trade lists are R58's own verdict_numbers (T1_compressed_trades, T1_control_trades), split into instrument blocks by day_index, and every pooled figure is recomputed from the trades rather than quoted back; the control t and the Welch difference t are recomputed too, which R58 reports but does not expose per trade",
+    "tolerance": 1e-09
+  },
+  "instrument_concentration": {
+    "instruments_indistinguishable_from_zero": [
+      "EURUSD",
+      "GBPUSD",
+      "USDCHF",
+      "US500"
+    ],
+    "n_indistinguishable": 4,
+    "n_instruments": 7,
+    "pct_per_year_excluding_xauusd": 1.0011,
+    "per_instrument": {
+      "EURUSD": {
+        "distinguishable_from_zero_at_1_96": false,
+        "mean_net_bps": 0.901347,
+        "share_of_book_dollars_pct": 5.392,
+        "t_stat": 1.001764,
+        "usd_per_year": 923.47
+      },
+      "GBPJPY": {
+        "distinguishable_from_zero_at_1_96": true,
+        "mean_net_bps": 2.160685,
+        "share_of_book_dollars_pct": 15.949,
+        "t_stat": 2.075242,
+        "usd_per_year": 2731.25
+      },
+      "GBPUSD": {
+        "distinguishable_from_zero_at_1_96": false,
+        "mean_net_bps": 0.68834,
+        "share_of_book_dollars_pct": 5.047,
+        "t_stat": 0.817263,
+        "usd_per_year": 864.31
+      },
+      "US500": {
+        "distinguishable_from_zero_at_1_96": false,
+        "mean_net_bps": 0.109208,
+        "share_of_book_dollars_pct": 0.021,
+        "t_stat": 0.046359,
+        "usd_per_year": 3.6
+      },
+      "USDCHF": {
+        "distinguishable_from_zero_at_1_96": false,
+        "mean_net_bps": 0.055569,
+        "share_of_book_dollars_pct": 0.271,
+        "t_stat": 0.055475,
+        "usd_per_year": 46.37
+      },
+      "USDJPY": {
+        "distinguishable_from_zero_at_1_96": true,
+        "mean_net_bps": 3.957284,
+        "share_of_book_dollars_pct": 18.525,
+        "t_stat": 4.258516,
+        "usd_per_year": 3172.44
+      },
+      "XAUUSD": {
+        "distinguishable_from_zero_at_1_96": true,
+        "mean_net_bps": 8.250934,
+        "share_of_book_dollars_pct": 54.795,
+        "t_stat": 4.401526,
+        "usd_per_year": 9383.76
+      }
+    },
+    "usd_per_year_excluding_xauusd": 7741.44,
+    "xauusd_plus_usdjpy_share_pct": 73.32,
+    "xauusd_plus_usdjpy_usd_per_year": 12556.2
+  },
+  "leverage_scaling": {
+    "convention_note": "the two tables answer different questions. Fixed stake answers 'what do these trades do if I size them L times and keep the profits in cash' -- the honest one for a book whose capacity is unmeasured. R11 reinvested answers 'what if the profits are resized every year' -- the convention R11 uses and the one most favourable to the strategy. The gap between 1.70% and 2.11% CAGR at 1x is the value of compounding, not of the edge.",
+    "fixed_stake_trade_path": [
+      {
+        "annualised_vol_pct": 1.8917,
+        "cagr_pct": 1.6979,
+        "calmar": 0.4663,
+        "capital_posted_usd": 773328.07,
+        "leverage": 1.0,
+        "lots_per_instrument": 1.0,
+        "max_drawdown_pct": 3.6415,
+        "max_drawdown_usd": 37131.31,
+        "notional_carried_usd": 773328.07,
+        "pct_per_year_on_capital_realised_path": 2.1283,
+        "pct_per_year_on_notional": 2.2145,
+        "terminal_equity_usd": 1214882.65
+      },
+      {
+        "annualised_vol_pct": 3.7834,
+        "cagr_pct": 2.8799,
+        "calmar": 0.4254,
+        "capital_posted_usd": 773328.07,
+        "leverage": 2.0,
+        "lots_per_instrument": 2.0,
+        "max_drawdown_pct": 6.77,
+        "max_drawdown_usd": 74262.62,
+        "notional_carried_usd": 1546656.14,
+        "pct_per_year_on_capital_realised_path": 4.2566,
+        "pct_per_year_on_notional": 2.2145,
+        "terminal_equity_usd": 1656437.23
+      },
+      {
+        "annualised_vol_pct": 9.4585,
+        "cagr_pct": 5.1582,
+        "calmar": 0.3692,
+        "capital_posted_usd": 773328.07,
+        "leverage": 5.0,
+        "lots_per_instrument": 5.0,
+        "max_drawdown_pct": 13.9722,
+        "max_drawdown_usd": 185656.54,
+        "notional_carried_usd": 3866640.35,
+        "pct_per_year_on_capital_realised_path": 10.6414,
+        "pct_per_year_on_notional": 2.2145,
+        "terminal_equity_usd": 2981100.97
+      },
+      {
+        "annualised_vol_pct": 18.917,
+        "cagr_pct": 7.3532,
+        "calmar": 0.3396,
+        "capital_posted_usd": 773328.07,
+        "leverage": 10.0,
+        "lots_per_instrument": 10.0,
+        "max_drawdown_pct": 21.6496,
+        "max_drawdown_usd": 371313.08,
+        "notional_carried_usd": 7733280.7,
+        "pct_per_year_on_capital_realised_path": 21.2828,
+        "pct_per_year_on_notional": 2.2145,
+        "terminal_equity_usd": 5188873.87
+      }
+    ],
+    "r11_reinvested_yearly": [
+      {
+        "cagr_pct": 2.1115,
+        "calmar": 0.8433,
+        "leverage": 1.0,
+        "max_drawdown_pct_year_end": 2.5038,
+        "terminal_multiple_of_capital": 1.7517
+      },
+      {
+        "cagr_pct": 4.1903,
+        "calmar": 0.8368,
+        "leverage": 2.0,
+        "max_drawdown_pct_year_end": 5.0076,
+        "terminal_multiple_of_capital": 3.008
+      },
+      {
+        "cagr_pct": 10.2426,
+        "calmar": 0.8182,
+        "leverage": 5.0,
+        "max_drawdown_pct_year_end": 12.5189,
+        "terminal_multiple_of_capital": 13.6823
+      },
+      {
+        "cagr_pct": 19.7592,
+        "calmar": 0.7892,
+        "leverage": 10.0,
+        "max_drawdown_pct_year_end": 25.0378,
+        "terminal_multiple_of_capital": 126.1509
+      }
+    ],
+    "reading": "leverage multiplies the arithmetic return on capital by L and the DOLLAR drawdown by exactly L (USD 37,131 at 1x, USD 371,313 at 10x), so it buys no risk-adjusted improvement. On the fixed-stake trade path the Calmar FALLS from 0.47 at 1x to 0.34 at 10x, and the percentage drawdown does not even scale linearly (3.64% to 21.65%) because it is measured against a peak that already contains profits -- a 3.6% move in the underlying against a book carrying ten times its capital. R11's reinvested convention gives a roughly flat Calmar (0.84 at 1x, 0.79 at 10x) and a 19.76% CAGR at 10x, but it assumes every year's profit is immediately resized with no capacity limit, which this record does not measure."
+  },
+  "not_measured": [
+    "risk-free rate: ASSUMPTION 4.0%, no rate series exists in this programme",
+    "venue spread for EURUSD, GBPJPY, XAUUSD, USDCHF: no per-year measured series in these records; left at the declared 0.178 bps round trip",
+    "commission: not modelled anywhere; the per-trade dollar figure is what a commission would have to be smaller than",
+    "correlation of this book's returns against any other strategy or asset: not computed",
+    "intraday sequencing and fill distribution: not measured, fills are exact-level by R58's declaration",
+    "capacity and market impact at size: not measured"
+  ],
+  "not_measured_rule": "None wherever a quantity cannot be computed; never 0",
+  "provenance": {
+    "contract_sizes": [
+      "tools/portable_replication.py lines 13-19",
+      "tools/run_us500.py CONTRACT_SIZE"
+    ],
+    "drawdown_convention": "out/wave_params/R22_book_drawdown.json construction + _dd",
+    "leverage_convention": "out/wave_params/R11_compounding.json method + calmar_invariance",
+    "measured_spreads": [
+      "out/wave_pairs/T1.json cost",
+      "out/wave_us500/U1.json cost"
+    ],
+    "n_trades_measured": 14002,
+    "swap": "out/wave_params/R46_swap_cost.json venue_observed_charges",
+    "trade_list": "out/wave_params/R58_compression_ambiguity.json verdict_numbers",
+    "unit_conventions": "out/wave_params/R48_native_cost.json conversion_rules",
+    "usdjpy_conversion_note": "the notional-weighted mean entry price of the USDJPY trade list itself, used for the JPY-quoted legs (USDJPY, GBPJPY) so the conversion is measured from the same feed rather than quoted from a rate source",
+    "usdjpy_conversion_price": 115.690235
+  },
+  "question": "what is the surviving +2.263 bps per compressed-day trade worth in annual return on notional, dollars per lot, and a drawdown-and-Calmar equity path -- and is it economically meaningful enough to build?",
+  "swap": {
+    "break_even_nights": 28.53,
+    "nights_charged": 0,
+    "note": "financing is the one cost this record leaves at zero, and it is zero by construction rather than by assumption: an intraday round trip pays no swap. The sensitivity shows what it would cost if a fill slipped past the daily close.",
+    "one_night_bps": 0.079314,
+    "one_night_pct_of_edge": 3.506,
+    "reason": "the rule enters on the day after the level is touched and exits at that day's close or its stop, inside one UTC day by declaration (R58's declared_rule), so no position is held overnight and R46's financing does not apply",
+    "sensitivity_at_r46_typical_hold": {
+      "cost_bps": 0.6547,
+      "nights_notional_weighted_mean": 8.2551,
+      "note": "if this book held overnight as long as R46's session-break book does, the venue's own measured swap would take that share of the edge. It does not hold overnight, so this is a sensitivity, not a charge",
+      "pct_of_edge": 28.939
+    },
+    "venue_swap_bps_per_night": 0.079314,
+    "venue_swap_source": "out/wave_params/R46_swap_cost.json sensitivity.venue_observed.rate_bps_per_night -- the venue's OWN booked swap, measured"
+  },
+  "trades_per_year": {
+    "per_instrument": {
+      "EURUSD": {
+        "compressed_days_per_year": 90.818,
+        "span_years": 27.7919,
+        "trade_rate_on_labelled_days": 0.9501,
+        "trades": 2398,
+        "trades_per_year": 86.284
+      },
+      "GBPJPY": {
+        "compressed_days_per_year": 91.682,
+        "span_years": 27.77,
+        "trade_rate_on_labelled_days": 0.9391,
+        "trades": 2391,
+        "trades_per_year": 86.1
+      },
+      "GBPUSD": {
+        "compressed_days_per_year": 87.903,
+        "span_years": 27.7919,
+        "trade_rate_on_labelled_days": 0.9476,
+        "trades": 2315,
+        "trades_per_year": 83.298
+      },
+      "US500": {
+        "compressed_days_per_year": 76.202,
+        "span_years": 9.5797,
+        "trade_rate_on_labelled_days": 0.9397,
+        "trades": 686,
+        "trades_per_year": 71.609
+      },
+      "USDCHF": {
+        "compressed_days_per_year": 88.011,
+        "span_years": 27.7919,
+        "trade_rate_on_labelled_days": 0.9481,
+        "trades": 2319,
+        "trades_per_year": 83.442
+      },
+      "USDJPY": {
+        "compressed_days_per_year": 86.068,
+        "span_years": 27.7919,
+        "trade_rate_on_labelled_days": 0.9314,
+        "trades": 2228,
+        "trades_per_year": 80.167
+      },
+      "XAUUSD": {
+        "compressed_days_per_year": 79.628,
+        "span_years": 22.3162,
+        "trade_rate_on_labelled_days": 0.937,
+        "trades": 1665,
+        "trades_per_year": 74.609
+      }
+    },
+    "pooled_mean_per_instrument": 80.787,
+    "pooled_trades_per_year": 565.509
+  },
+  "trials_in_this_test": 0,
+  "trials_note": "zero. This is a unit conversion and an equity-path construction on one fixed trade list that R58 already produced. No parameter is searched, no cell is added, no instrument is added or dropped, and the one ASSUMPTION (the cash rate) is declared and made irrelevant by reporting the break-even rate.",
+  "unit": "R63",
+  "verdict": "NOT WORTH BUILDING as a standalone strategy, on its own numbers. The surviving edge is 2.263 bps per compressed-day trade against a control arm at -1.275, and turned into money at 1.00 lot per instrument it is USD 17,125 a year on USD 773,328 of capital at 1:1 -- 2.21% of notional per year. On the flat-stake trade path that is 57.10% total over 26.8 years, a 1.70% CAGR, with 1.89% annualised volatility and a worst peak-to-trough of 3.64% (peak 2004-12-27, trough 2005-12-02, 340 days underwater): a Calmar of 0.47. Reinvesting the yearly P&L instead -- the reading most favourable to the strategy, and the one a compounding deposit should be compared against -- raises the CAGR to 2.11% on a year-end drawdown of 2.50%. Cash at the 4.0% ASSUMPTION used here pays USD 30,933 a year on the same capital with no drawdown, no broker and no execution; the strategy is USD 13,808 a year behind, and the break-even cash rate is 2.11% -- its own reinvested CAGR -- so it loses to cash at any deposit rate above that, whatever rate one assumes. Leverage does not repair it: 10x turns a 1.70% CAGR into 7.35% while the measured drawdown goes from 3.64% to 21.65% (USD 371,313 peak-to-trough, exactly ten times the 1x dollar figure), so the Calmar FALLS from 0.47 to 0.34 -- more dollars of return for proportionally more dollars of drawdown, and a 3.6% move in the underlying against a book carrying ten times its capital. The one convention that flatters leverage, reinvesting every year's profit (R11's), reaches 19.76% CAGR at 10x for a 25.04% year-end drawdown, and assumes a capacity this record does not measure. Two further facts make the honest answer worse than the headline: 73.3% of the dollars come from XAUUSD and USDJPY (USD 12,556 of USD 17,125) while 4 of 7 instruments are indistinguishable from zero at 1.96 (EURUSD t 1.00, GBPUSD t 0.82, USDCHF t 0.06, US500 t 0.05) -- without XAUUSD the book earns 1.00% of notional a year, so this is a gold result with six passengers rather than a seven-instrument edge; and re-pricing the three instruments that have their own measured spread series on that spread instead of the declared 0.178 bps round trip takes the pooled edge from 2.263 to 1.785 bps and flips GBPUSD and US500 negative. This is a real statistical finding about a very small effect, not a business: keep it as a research artefact, and do not build a strategy, a broker relationship or a capital allocation around it. WHAT WOULD CHANGE THE ANSWER: a cost model that charges every instrument its own measured spread and still leaves the edge above roughly 10 bps per trade, or evidence that the size can be multiplied 5-10x without the fill distribution moving -- neither of which this record measures.",
+  "verdict_kind": "NOT WORTH BUILDING as a standalone strategy",
+  "verdict_numbers": {
+    "annualised_vol_pct": 1.8917,
+    "bps_difference": 3.537949,
+    "bps_per_trade_compressed": 2.262502,
+    "bps_per_trade_control": -1.275447,
+    "breakeven_cash_rate_pct": 2.1115,
+    "cagr_at_10x_pct": 7.3532,
+    "cagr_at_10x_reinvested_pct": 19.7592,
+    "cagr_pct": 1.6979,
+    "calmar": 0.4663,
+    "capital_1to1_usd": 773328.07,
+    "cash_rate_assumption_pct": 4.0,
+    "cash_usd_per_year": 30933.12,
+    "instruments_indistinguishable_from_zero": 4,
+    "max_drawdown_at_10x_pct": 21.6496,
+    "max_drawdown_pct": 3.6415,
+    "max_drawdown_pct_range_across_orderings": [
+      3.5303,
+      3.6415
+    ],
+    "pct_per_year_equal_sleeve": 1.8092,
+    "pct_per_year_excluding_xauusd": 1.0011,
+    "pct_per_year_on_notional": 2.2145,
+    "pooled_bps_repriced_where_measured": 1.785431,
+    "total_return_pct": 57.098,
+    "trades_per_year_pooled": 565.509,
+    "usd_per_year_book": 17125.2,
+    "xauusd_plus_usdjpy_share_of_dollars_pct": 73.32
+  },
+  "wave": "WAVE_PARAMS",
+  "why_this_record": "R58 left the rule standing at 2.263 bps net per trade. Basis points per trade is not a decision unit: it says nothing about how often the trade fires, what capital it needs, or what the path looks like. This record converts it with the programme's own unit conventions and then compares it to cash, which is the alternative that requires no code, no broker and no drawdown."
+}

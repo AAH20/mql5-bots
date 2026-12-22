@@ -1,0 +1,179 @@
+{
+  "holds_swept": [
+    120,
+    240,
+    480,
+    960,
+    1920
+  ],
+  "not_measured_rule": "None where a cell cannot be computed; never 0",
+  "note": "R17's grid topped out at hold_bars = 480; every one of the seven best cells sat there",
+  "question": "is R17's best hold a boundary or an interior optimum?",
+  "results": [
+    {
+      "fixed": {
+        "atr_mult": 15.0,
+        "open_hour": 6,
+        "range_bars": 3
+      },
+      "peak_at_new_maximum": false,
+      "peak_bps": 27.666073437672043,
+      "peak_hold": 480,
+      "rows": [
+        {
+          "gross_bps": 3.9579351288509694,
+          "hold_bars": 120,
+          "loo_bps": 3.597272513450065,
+          "realised_bps": 3.7521372817369545,
+          "t_stat": 1.449509340969949,
+          "trades": 1563
+        },
+        {
+          "gross_bps": 4.8885978782303345,
+          "hold_bars": 240,
+          "loo_bps": 4.241388935832269,
+          "realised_bps": 5.021753647083221,
+          "t_stat": 1.1799085933794478,
+          "trades": 1037
+        },
+        {
+          "gross_bps": 27.666073437672043,
+          "hold_bars": 480,
+          "loo_bps": 26.55196484662817,
+          "realised_bps": 24.9042112682937,
+          "t_stat": 3.7066157197900895,
+          "trades": 561
+        },
+        {
+          "gross_bps": 8.602938519782477,
+          "hold_bars": 960,
+          "loo_bps": 6.08860668970578,
+          "realised_bps": 1.9826412229290036,
+          "t_stat": 0.7239384970977584,
+          "trades": 338
+        },
+        {
+          "gross_bps": -2.3573519981676996,
+          "hold_bars": 1920,
+          "loo_bps": -7.121354447628364,
+          "realised_bps": -22.254365843167378,
+          "t_stat": -0.12834013283387366,
+          "trades": 219
+        }
+      ],
+      "status": "MEASURED",
+      "symbol": "EURUSD"
+    },
+    {
+      "fixed": {
+        "atr_mult": 2.0,
+        "open_hour": 8,
+        "range_bars": 3
+      },
+      "peak_at_new_maximum": true,
+      "peak_bps": 16.33284902175233,
+      "peak_hold": 1920,
+      "rows": [
+        {
+          "gross_bps": 4.447006862654474,
+          "hold_bars": 120,
+          "loo_bps": 4.282878833994029,
+          "realised_bps": 4.114336458142585,
+          "t_stat": 3.385936095696857,
+          "trades": 3874
+        },
+        {
+          "gross_bps": 6.105258741517887,
+          "hold_bars": 240,
+          "loo_bps": 5.749635546286014,
+          "realised_bps": 5.32431328738194,
+          "t_stat": 2.991789164476551,
+          "trades": 2586
+        },
+        {
+          "gross_bps": 11.476450009900928,
+          "hold_bars": 480,
+          "loo_bps": 10.951663318853484,
+          "realised_bps": 9.204611540210388,
+          "t_stat": 3.7187349434483497,
+          "trades": 1731
+        },
+        {
+          "gross_bps": 10.546635431796311,
+          "hold_bars": 960,
+          "loo_bps": 9.053146942404904,
+          "realised_bps": 4.8860096696560955,
+          "t_stat": 2.3113216424280414,
+          "trades": 1208
+        },
+        {
+          "gross_bps": 16.33284902175233,
+          "hold_bars": 1920,
+          "loo_bps": 14.114913375606571,
+          "realised_bps": 4.336962882764543,
+          "t_stat": 2.356962109883633,
+          "trades": 838
+        }
+      ],
+      "status": "MEASURED",
+      "symbol": "USDCHF"
+    },
+    {
+      "fixed": {
+        "atr_mult": 5.0,
+        "open_hour": 8,
+        "range_bars": 3
+      },
+      "peak_at_new_maximum": true,
+      "peak_bps": 33.60324368176598,
+      "peak_hold": 1920,
+      "rows": [
+        {
+          "gross_bps": 10.0411781969194,
+          "hold_bars": 120,
+          "loo_bps": 9.770607583102695,
+          "realised_bps": 9.79125651412898,
+          "t_stat": 4.506423531364582,
+          "trades": 2127
+        },
+        {
+          "gross_bps": 9.922037686819273,
+          "hold_bars": 240,
+          "loo_bps": 9.32172539810419,
+          "realised_bps": 9.565815005729945,
+          "t_stat": 2.869557909732145,
+          "trades": 1397
+        },
+        {
+          "gross_bps": 19.151658158115865,
+          "hold_bars": 480,
+          "loo_bps": 17.914250133007403,
+          "realised_bps": 16.594571071191513,
+          "t_stat": 3.421844900559521,
+          "trades": 854
+        },
+        {
+          "gross_bps": 18.864072185209352,
+          "hold_bars": 960,
+          "loo_bps": 16.96629343442086,
+          "realised_bps": 14.000950552242346,
+          "t_stat": 2.230918585727871,
+          "trades": 562
+        },
+        {
+          "gross_bps": 33.60324368176598,
+          "hold_bars": 1920,
+          "loo_bps": 30.492993950100082,
+          "realised_bps": 15.247726742288924,
+          "t_stat": 2.482801280718062,
+          "trades": 377
+        }
+      ],
+      "status": "MEASURED",
+      "symbol": "USDJPY"
+    }
+  ],
+  "unit": "R19",
+  "verdict": "BOUNDARY, NOT OPTIMUM: on USDCHF, USDJPY the edge peaks at the NEW maximum (1920 bars), so the hold axis is measuring exposure and R17's ranking was the edge of the grid",
+  "wave": "WAVE_PARAMS"
+}

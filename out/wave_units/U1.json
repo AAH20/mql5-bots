@@ -1,0 +1,632 @@
+{
+ "unit": "U1",
+ "wave": "WAVE_UNITS",
+ "generated_at": "2026-10-20T01:15:44.031622+00:00",
+ "deliverable": "the deflated Sharpe's INPUT UNITS fixed and pinned, and every candidate the programme has recorded re-measured under BOTH pairings -- the annualised-with-session-T pairing the engine used, and the per-period-with-the-same-observation-count pairing signalterm's own docstring requires -- side by side and labelled",
+ "the_defect": {
+  "statement": "the gate fed signalterm's deflated Sharpe an ANNUALISED Sharpe and an ANNUALISED trial-Sharpe variance with sample_length set to the SESSION count (9569). The statistic documents `sharpe` as PER PERIOD and `sample_length` as T, the number of return OBSERVATIONS behind that Sharpe, so z = (SR - SR0)*sqrt(T-1)/sqrt(1 - skew*SR + ((kurt-1)/4)*SR^2) multiplied an annualised figure by a per-session sqrt(T-1)",
+  "measured_effect_on_the_only_pass": {
+   "recorded_pairing_phi_z": 0.9995192509072118,
+   "matched_pairing_phi_z": 0.6777939676688332,
+   "difference": -0.3217252832383787,
+   "threshold": 0.97
+  },
+  "label": "FETCHED (the record's own numbers, reproduced to 1e-9 by this unit) -- the docstring quote is FETCHED from signalterm/backtest/metrics/deflated.py"
+ },
+ "the_units_test": {
+  "file": "tests/test_deflator_units.py",
+  "tests": 17,
+  "what_it_pins": [
+   "a DECLARED annualised reading and the per-period reading of the SAME measurement return ONE probability (the deflator normalises; it does not forward)",
+   "the normalised call equals signalterm's own function at the documented inputs",
+   "the unmatched pairing's inflation is pinned as an INEQUALITY across the 0.97 bar, never as a frozen number",
+   "the bar is inverted in the documented units and expressed in the declared basis, and the ARTEFACT bar is shown to be a third number (neither basis)",
+   "T is the observation count and does not move when the units are normalised",
+   "an annualised reading with no period factor, a per-period reading claiming one, and an unknown basis name are all REFUSED",
+   "None stays NOT MEASURED through the normalisation"
+  ],
+  "red": {
+   "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_deflator_units.py -ra",
+   "result": "15 failed, 1 passed, 0 collection errors",
+   "failure_reason": "every failure carried its reason. The headline: 'Failed: the deflator accepts no units declaration, so an ANNUALISED Sharpe cannot be declared and is forwarded raw to a statistic documented to want a per-period one'. NOT an ImportError: the module and signalterm both import, and the only test that passed at RED is the one asserting the per-period passthrough default already behaves correctly"
+  },
+  "green": {
+   "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_deflator_units.py -ra",
+   "result": "17 passed"
+  },
+  "mutation_check": {
+   "mutation": "normalise_sharpe_inputs forced to return its inputs unchanged -- i.e. the defect's own behaviour reinstated behind the new API",
+   "result": "5 failed, 12 passed",
+   "restored": "17 passed",
+   "what_it_proves": "the tests fail on the UNITS BEHAVIOUR, not on the presence of a keyword: a deflator that accepts the declaration and ignores it is caught"
+  }
+ },
+ "the_fix": {
+  "file": "src/mql5bots/loop/deflator.py",
+  "what_changed": [
+   "deflated_sharpe_probability / deflation_bar / deflation_report take a declared basis: units in {SHARPE_UNITS_PER_PERIOD, SHARPE_UNITS_ANNUALISED} plus periods_per_year",
+   "an annualised declaration is NORMALISED before the statistic is called: Sharpe / sqrt(periods_per_year), trial variance / periods_per_year, T UNCHANGED as the observation count",
+   "deflation_bar inverts in the documented units and expresses the result in the declared basis, so a bar and the Sharpe compared against it always share units",
+   "new sharpe_per_period / sharpe_annualised / normalise_sharpe_inputs helpers",
+   "new deflated_sharpe_from_series: the Sharpe and T come from ONE return array, so the defect's shape is inexpressible there",
+   "the default basis is SHARPE_UNITS_PER_PERIOD -- the statistic's own contract -- so a compliant caller is unaffected; this is why the pre-existing deflator tests still pass unchanged"
+  ],
+  "what_did_NOT_change": "signalterm's statistic. No probability, benchmark or inversion was reimplemented: the module still imports deflated_sharpe_probability and expected_max_sharpe and calls them. Only the INPUT is normalised -- that was the whole job",
+  "label": "FETCHED (the source, and the suite result)"
+ },
+ "the_caller_handoff": {
+  "why_this_exists": "the deflator's own call site is fixed, but the GATE's Phi path does not go through this module: cross_sectional.deflated_sharpe_for imports signalterm directly, so the fix cannot reach the gate until that one caller declares its basis",
+  "file": "src/mql5bots/shape/cross_sectional.py",
+  "function": "deflated_sharpe_for (line ~712) and its call at ~920; deflation_bar_for is already routed through this module",
+  "exact_change": "deflated_sharpe_probability(sharpe, n_trials, variance, sample_length, skew, kurtosis, units=SHARPE_UNITS_ANNUALISED, periods_per_year=<the annualisation factor the caller used>) -- or route the call through mql5bots.loop.deflator.deflated_sharpe_probability with the same declaration",
+  "why_NOT_made_by_this_unit": "src/mql5bots/shape/cross_sectional.py is outside U1's ownership. Unit C2 recorded the same conclusion independently: 'the call site is unit S2's and is not this unit's to change'. Editing it here would race whichever unit owns that file",
+  "consequence_if_not_applied": "the gate keeps reading the annualised pairing for its Phi condition, i.e. the verdict this record measures as an artefact stays in the product. The record below is the measurement of what the honest reading is, not a change to the gate",
+  "label": "INFERRED (from reading the caller; the change itself is unapplied and therefore unverified)"
+ },
+ "the_re_measurement": {
+  "method": "for each recorded candidate: (1) REPRODUCE its recorded Phi and bar under the recorded pairing by calling signalterm directly, and require agreement to 1e-9 / 1e-6 before proceeding; (2) re-read the SAME inputs through the fixed deflator, declared annualised, so the statistic receives the per-period Sharpe with the same observation count; (3) recompute the bar in both bases and the four gate conditions",
+  "anchor": "all 6 recorded readings reproduce their own Phi and bar exactly: True",
+  "bars_per_year": 252.0,
+  "bars_per_year_source": "DERIVED, not assumed: every record's annualised Sharpe over its own per-session Sharpe is sqrt(252) to 1e-4 (0.19312265646915852 / 0.01216558384641792 = 15.8745)",
+  "the_invariant_that_settles_it": "Sharpe/bar is IDENTICAL in both coherent bases for every candidate (measured: 0.3012-0.3012, 0.4894-0.4894, 0.1721-0.1721, 0.2515-0.2515, 0.3235-0.3235), so the two honest bases always reach the same verdict. Only the ARTEFACT pairing differs -- and it differs by a factor that varies per candidate, so no single conversion relates it to either",
+  "the_records_bar_is_in_no_coherent_basis": {
+   "explanation": "the recorded bar is inverted with an annualised Sharpe against the moment term of that same annualised Sharpe. It is NOT the per-session bar and NOT the annualised one: measured ratios to the honest per-session bar are 5.31x (C1), 6.24x (C2/S2-corrected), 8.71x (S2-recorded), 18.23x (V1), 8.60x (V2) against a sqrt(252) of 15.87x. A reader cannot compare a recorded bar to a Sharpe",
+   "label": "MEASURED here (the ratios are in each candidate's block)"
+  },
+  "candidates": [
+   {
+    "candidate": "C1 :: xs_spliced_lk252_ns10_rb21 (artefact-free / splice-repaired corpus)",
+    "record": "out/wave_control/C1.json",
+    "record_reproduces": true,
+    "inputs": {
+     "sharpe_annualised": 0.12963059890332906,
+     "sharpe_per_session": 0.00816596016672788,
+     "trial_sharpe_variance_annualised": 0.0037977227980718047,
+     "trial_sharpe_variance_per_session": 1.5070328563777004e-05,
+     "sample_length_observations": 9569.0,
+     "n_trials": 26.0,
+     "skew": -0.21583050972972398,
+     "raw_kurtosis": 7.357648027361522,
+     "periods_per_year": 252.0
+    },
+    "recorded_pairing": {
+     "label": "ANNUALISED Sharpe + ANNUALISED trial variance + T = the session count",
+     "phi_z": 0.7008927151713181,
+     "recorded_phi_z": 0.7008927151713181,
+     "bar": 0.14393141383168861,
+     "recorded_bar": 0.14393141383168861,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false,
+     "gate_passed_as_recorded": false
+    },
+    "matched_pairing": {
+     "label": "PER-SESSION Sharpe + PER-SESSION trial variance + T = the SAME observations",
+     "phi_z": 0.5135852604197528,
+     "bar_in_the_declared_annualised_basis": 0.430399948038049,
+     "bar_per_session": 0.027112648257233328,
+     "sharpe_over_bar_annualised_basis": 0.3011863721039976,
+     "sharpe_per_session_over_bar_per_session": 0.3011863721039976,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false
+    },
+    "the_recorded_bar_is_in_neither_coherent_basis": {
+     "recorded_bar": 0.14393141383168861,
+     "matched_bar_per_session": 0.027112648257233328,
+     "matched_bar_annualised": 0.430399948038049,
+     "ratio_to_the_per_session_bar": 5.308644602553328,
+     "note": "the records' bar is inverted with an annualised Sharpe against the moment term of that same annualised Sharpe, so it is in no basis a candidate's Sharpe can be quoted in. It is NOT the per-session bar and NOT the annualised one -- a third scale, which is why a reader cannot compare it to anything"
+    },
+    "verdict_changes": false,
+    "note": "the only candidate measured on the repaired corpus"
+   },
+   {
+    "candidate": "C2 primary :: the corpus as it stands (THE ONLY GATE PASS THE PROGRAMME HAS RETURNED)",
+    "record": "out/wave_control/C2.json :: primary",
+    "record_reproduces": true,
+    "inputs": {
+     "sharpe_annualised": 0.19312265646915852,
+     "sharpe_per_session": 0.01216558384641792,
+     "trial_sharpe_variance_annualised": 0.0037977227980718047,
+     "trial_sharpe_variance_per_session": 1.5070328563777004e-05,
+     "sample_length_observations": 9569.0,
+     "n_trials": 25.0,
+     "skew": 12.15664658312109,
+     "raw_kurtosis": 607.4504118791879,
+     "periods_per_year": 252.0
+    },
+    "recorded_pairing": {
+     "label": "ANNUALISED Sharpe + ANNUALISED trial variance + T = the session count",
+     "phi_z": 0.9995192509072118,
+     "recorded_phi_z": 0.9995192509072118,
+     "bar": 0.15501132292528974,
+     "recorded_bar": 0.15501132292528974,
+     "deflated_condition": true,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": true
+     },
+     "gate_passed": true,
+     "gate_passed_as_recorded": true
+    },
+    "matched_pairing": {
+     "label": "PER-SESSION Sharpe + PER-SESSION trial variance + T = the SAME observations",
+     "phi_z": 0.6777939676688332,
+     "bar_in_the_declared_annualised_basis": 0.39462784746761304,
+     "bar_per_session": 0.024859217733810342,
+     "sharpe_over_bar_annualised_basis": 0.48937919031425686,
+     "sharpe_per_session_over_bar_per_session": 0.48937919031425686,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false
+    },
+    "the_recorded_bar_is_in_neither_coherent_basis": {
+     "recorded_bar": 0.15501132292528974,
+     "matched_bar_per_session": 0.024859217733810342,
+     "matched_bar_annualised": 0.39462784746761304,
+     "ratio_to_the_per_session_bar": 6.2355672083141656,
+     "note": "the records' bar is inverted with an annualised Sharpe against the moment term of that same annualised Sharpe, so it is in no basis a candidate's Sharpe can be quoted in. It is NOT the per-session bar and NOT the annualised one -- a third scale, which is why a reader cannot compare it to anything"
+    },
+    "verdict_changes": true,
+    "note": "the pass under review"
+   },
+   {
+    "candidate": "S2 corrected :: the turnover read repaired (W2 both_readings.corrected)",
+    "record": "out/wave_integrity/W2.json :: both_readings",
+    "record_reproduces": true,
+    "inputs": {
+     "sharpe_annualised": 0.19312265646915852,
+     "sharpe_per_session": 0.01216558384641792,
+     "trial_sharpe_variance_annualised": 0.0037977227980718047,
+     "trial_sharpe_variance_per_session": 1.5070328563777004e-05,
+     "sample_length_observations": 9569.0,
+     "n_trials": 25.0,
+     "skew": 12.15664658312109,
+     "raw_kurtosis": 607.4504118791879,
+     "periods_per_year": 252.0
+    },
+    "recorded_pairing": {
+     "label": "ANNUALISED Sharpe + ANNUALISED trial variance + T = the session count",
+     "phi_z": 0.9995192509072118,
+     "recorded_phi_z": 0.9995192509072118,
+     "bar": 0.15501132292528974,
+     "recorded_bar": 0.15501132292528974,
+     "deflated_condition": true,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": true
+     },
+     "gate_passed": true,
+     "gate_passed_as_recorded": true
+    },
+    "matched_pairing": {
+     "label": "PER-SESSION Sharpe + PER-SESSION trial variance + T = the SAME observations",
+     "phi_z": 0.6777939676688332,
+     "bar_in_the_declared_annualised_basis": 0.39462784746761304,
+     "bar_per_session": 0.024859217733810342,
+     "sharpe_over_bar_annualised_basis": 0.48937919031425686,
+     "sharpe_per_session_over_bar_per_session": 0.48937919031425686,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false
+    },
+    "the_recorded_bar_is_in_neither_coherent_basis": {
+     "recorded_bar": 0.15501132292528974,
+     "matched_bar_per_session": 0.024859217733810342,
+     "matched_bar_annualised": 0.39462784746761304,
+     "ratio_to_the_per_session_bar": 6.2355672083141656,
+     "note": "the records' bar is inverted with an annualised Sharpe against the moment term of that same annualised Sharpe, so it is in no basis a candidate's Sharpe can be quoted in. It is NOT the per-session bar and NOT the annualised one -- a third scale, which is why a reader cannot compare it to anything"
+    },
+    "verdict_changes": true,
+    "note": "same book and same numbers as C2's primary; two units reached one measurement"
+   },
+   {
+    "candidate": "S2 as recorded :: the defective turnover read (W2 both_readings.recorded_defective)",
+    "record": "out/wave_integrity/W2.json :: both_readings",
+    "record_reproduces": true,
+    "inputs": {
+     "sharpe_annualised": 0.0814780942001064,
+     "sharpe_per_session": 0.005132637489356565,
+     "trial_sharpe_variance_annualised": 0.010562869681059992,
+     "trial_sharpe_variance_per_session": 4.191614952801584e-05,
+     "sample_length_observations": 9569.0,
+     "n_trials": 25.0,
+     "skew": 12.13308180402353,
+     "raw_kurtosis": 605.6798654955682,
+     "periods_per_year": 252.0
+    },
+    "recorded_pairing": {
+     "label": "ANNUALISED Sharpe + ANNUALISED trial variance + T = the session count",
+     "phi_z": 1.4287991156934089e-33,
+     "recorded_phi_z": 1.4287991156934089e-33,
+     "bar": 0.2598219681525721,
+     "recorded_bar": 0.2598219681525721,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false,
+     "gate_passed_as_recorded": false
+    },
+    "matched_pairing": {
+     "label": "PER-SESSION Sharpe + PER-SESSION trial variance + T = the SAME observations",
+     "phi_z": 0.21594308124893566,
+     "bar_in_the_declared_annualised_basis": 0.4735481063767563,
+     "bar_per_session": 0.02983072674520136,
+     "sharpe_over_bar_annualised_basis": 0.17205874778703514,
+     "sharpe_per_session_over_bar_per_session": 0.17205874778703514,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false
+    },
+    "the_recorded_bar_is_in_neither_coherent_basis": {
+     "recorded_bar": 0.2598219681525721,
+     "matched_bar_per_session": 0.02983072674520136,
+     "matched_bar_annualised": 0.4735481063767563,
+     "ratio_to_the_per_session_bar": 8.709877247438085,
+     "note": "the records' bar is inverted with an annualised Sharpe against the moment term of that same annualised Sharpe, so it is in no basis a candidate's Sharpe can be quoted in. It is NOT the per-session bar and NOT the annualised one -- a third scale, which is why a reader cannot compare it to anything"
+    },
+    "verdict_changes": false,
+    "note": "the reading every pre-fix record carries"
+   },
+   {
+    "candidate": "V1 :: xs_vol_lk252_ns10_rb21 (inverse-volatility construction)",
+    "record": "out/wave_sharpe/V1.json :: candidate",
+    "record_reproduces": true,
+    "inputs": {
+     "sharpe_annualised": 0.08518713483169148,
+     "sharpe_per_session": 0.005366285087304376,
+     "trial_sharpe_variance_annualised": 0.006255326206482035,
+     "trial_sharpe_variance_per_session": 2.4822723041595377e-05,
+     "sample_length_observations": 9569.0,
+     "n_trials": 26.0,
+     "skew": 53.59276167113557,
+     "raw_kurtosis": 4298.682835347784,
+     "periods_per_year": 252.0
+    },
+    "recorded_pairing": {
+     "label": "ANNUALISED Sharpe + ANNUALISED trial variance + T = the session count",
+     "phi_z": 0.0002136361672228827,
+     "recorded_phi_z": 0.0002136361672228827,
+     "bar": 0.38896221454321733,
+     "recorded_bar": 0.38896221454321733,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false,
+     "gate_passed_as_recorded": false
+    },
+    "matched_pairing": {
+     "label": "PER-SESSION Sharpe + PER-SESSION trial variance + T = the SAME observations",
+     "phi_z": 0.29824907240375464,
+     "bar_in_the_declared_annualised_basis": 0.33871715289780235,
+     "bar_per_session": 0.021337175032367282,
+     "sharpe_over_bar_annualised_basis": 0.25149932355918836,
+     "sharpe_per_session_over_bar_per_session": 0.2514993235591884,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false
+    },
+    "the_recorded_bar_is_in_neither_coherent_basis": {
+     "recorded_bar": 0.38896221454321733,
+     "matched_bar_per_session": 0.021337175032367282,
+     "matched_bar_annualised": 0.33871715289780235,
+     "ratio_to_the_per_session_bar": 18.229321077095904,
+     "note": "the records' bar is inverted with an annualised Sharpe against the moment term of that same annualised Sharpe, so it is in no basis a candidate's Sharpe can be quoted in. It is NOT the per-session bar and NOT the annualised one -- a third scale, which is why a reader cannot compare it to anything"
+    },
+    "verdict_changes": false,
+    "note": ""
+   },
+   {
+    "candidate": "V2 :: xs_lk252_ns10_rb21_band10pct_of_position (no-trade band)",
+    "record": "out/wave_sharpe/V2.json :: candidate",
+    "record_reproduces": true,
+    "inputs": {
+     "sharpe_annualised": 0.1509774300458018,
+     "sharpe_per_session": 0.009510684130591491,
+     "trial_sharpe_variance_annualised": 0.0097475548308597,
+     "trial_sharpe_variance_per_session": 3.8680773138332146e-05,
+     "sample_length_observations": 9568.0,
+     "n_trials": 26.0,
+     "skew": 12.434531270946383,
+     "raw_kurtosis": 630.4335587084385,
+     "periods_per_year": 252.0
+    },
+    "recorded_pairing": {
+     "label": "ANNUALISED Sharpe + ANNUALISED trial variance + T = the session count",
+     "phi_z": 0.002237308691775548,
+     "recorded_phi_z": 0.002237308691775548,
+     "bar": 0.2529381991635644,
+     "recorded_bar": 0.2529381991635644,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false,
+     "gate_passed_as_recorded": false
+    },
+    "matched_pairing": {
+     "label": "PER-SESSION Sharpe + PER-SESSION trial variance + T = the SAME observations",
+     "phi_z": 0.37774909754802805,
+     "bar_in_the_declared_annualised_basis": 0.46674529781398866,
+     "bar_per_session": 0.029402190086299837,
+     "sharpe_over_bar_annualised_basis": 0.3234685614464843,
+     "sharpe_per_session_over_bar_per_session": 0.32346856144648434,
+     "deflated_condition": false,
+     "gate_checks": {
+      "positive_net_at_measured_cost": true,
+      "positive_information_ratio": true,
+      "pbo_below_0.5": true,
+      "deflated_sharpe_ge_0.97": false
+     },
+     "gate_passed": false
+    },
+    "the_recorded_bar_is_in_neither_coherent_basis": {
+     "recorded_bar": 0.2529381991635644,
+     "matched_bar_per_session": 0.029402190086299837,
+     "matched_bar_annualised": 0.46674529781398866,
+     "ratio_to_the_per_session_bar": 8.60269926903924,
+     "note": "the records' bar is inverted with an annualised Sharpe against the moment term of that same annualised Sharpe, so it is in no basis a candidate's Sharpe can be quoted in. It is NOT the per-session bar and NOT the annualised one -- a third scale, which is why a reader cannot compare it to anything"
+    },
+    "verdict_changes": false,
+    "note": ""
+   }
+  ],
+  "dcc_signals": [
+   {
+    "cluster": "C1_demand_site",
+    "sharpe_as_recorded": -0.2517003326994121,
+    "trades": 6402.0,
+    "deflated_pairing_recorded": null,
+    "deflated_pairing_matched": null,
+    "why_not_measured": "the record carries a Sharpe and a trade count but no trial-Sharpe variance, no sample length and no return moments, so Phi(z) is NOT MEASURED under either pairing -- None, not 0",
+    "no_recorded_verdict_to_flip": "these clusters carry no gate verdict at all: the deflated-Sharpe condition was never applied to them, so there is no certified reading whose units could change a verdict",
+    "a_negative_sharpe_cannot_clear_either_pairing": true,
+    "label": "FETCHED (the Sharpe and the trade count); INFERRED (that a negative Sharpe cannot clear a strictly positive bar under either pairing, and that these signals carry no gate verdict)"
+   },
+   {
+    "cluster": "C2_design_engineering",
+    "sharpe_as_recorded": -0.3948558988166338,
+    "trades": 2049.0,
+    "deflated_pairing_recorded": null,
+    "deflated_pairing_matched": null,
+    "why_not_measured": "the record carries a Sharpe and a trade count but no trial-Sharpe variance, no sample length and no return moments, so Phi(z) is NOT MEASURED under either pairing -- None, not 0",
+    "no_recorded_verdict_to_flip": "these clusters carry no gate verdict at all: the deflated-Sharpe condition was never applied to them, so there is no certified reading whose units could change a verdict",
+    "a_negative_sharpe_cannot_clear_either_pairing": true,
+    "label": "FETCHED (the Sharpe and the trade count); INFERRED (that a negative Sharpe cannot clear a strictly positive bar under either pairing, and that these signals carry no gate verdict)"
+   },
+   {
+    "cluster": "C3_supply_procurement",
+    "sharpe_as_recorded": 0.24980729023834616,
+    "trades": 2649.0,
+    "deflated_pairing_recorded": null,
+    "deflated_pairing_matched": null,
+    "why_not_measured": "the record carries a Sharpe and a trade count but no trial-Sharpe variance, no sample length and no return moments, so Phi(z) is NOT MEASURED under either pairing -- None, not 0",
+    "no_recorded_verdict_to_flip": "these clusters carry no gate verdict at all: the deflated-Sharpe condition was never applied to them, so there is no certified reading whose units could change a verdict",
+    "a_negative_sharpe_cannot_clear_either_pairing": false,
+    "label": "FETCHED (the Sharpe and the trade count); INFERRED (that a negative Sharpe cannot clear a strictly positive bar under either pairing, and that these signals carry no gate verdict)"
+   },
+   {
+    "cluster": "C4_build_commission",
+    "sharpe_as_recorded": -0.13935927314252927,
+    "trades": 1699.0,
+    "deflated_pairing_recorded": null,
+    "deflated_pairing_matched": null,
+    "why_not_measured": "the record carries a Sharpe and a trade count but no trial-Sharpe variance, no sample length and no return moments, so Phi(z) is NOT MEASURED under either pairing -- None, not 0",
+    "no_recorded_verdict_to_flip": "these clusters carry no gate verdict at all: the deflated-Sharpe condition was never applied to them, so there is no certified reading whose units could change a verdict",
+    "a_negative_sharpe_cannot_clear_either_pairing": true,
+    "label": "FETCHED (the Sharpe and the trade count); INFERRED (that a negative Sharpe cannot clear a strictly positive bar under either pairing, and that these signals carry no gate verdict)"
+   },
+   {
+    "cluster": "C5_onboard_operate",
+    "sharpe_as_recorded": 0.7100617021175021,
+    "trades": 806.0,
+    "deflated_pairing_recorded": null,
+    "deflated_pairing_matched": null,
+    "why_not_measured": "the record carries a Sharpe and a trade count but no trial-Sharpe variance, no sample length and no return moments, so Phi(z) is NOT MEASURED under either pairing -- None, not 0",
+    "no_recorded_verdict_to_flip": "these clusters carry no gate verdict at all: the deflated-Sharpe condition was never applied to them, so there is no certified reading whose units could change a verdict",
+    "a_negative_sharpe_cannot_clear_either_pairing": false,
+    "label": "FETCHED (the Sharpe and the trade count); INFERRED (that a negative Sharpe cannot clear a strictly positive bar under either pairing, and that these signals carry no gate verdict)"
+   },
+   {
+    "cluster": "C6_capacity_maintain",
+    "sharpe_as_recorded": -0.4984401460443339,
+    "trades": 6978.0,
+    "deflated_pairing_recorded": null,
+    "deflated_pairing_matched": null,
+    "why_not_measured": "the record carries a Sharpe and a trade count but no trial-Sharpe variance, no sample length and no return moments, so Phi(z) is NOT MEASURED under either pairing -- None, not 0",
+    "no_recorded_verdict_to_flip": "these clusters carry no gate verdict at all: the deflated-Sharpe condition was never applied to them, so there is no certified reading whose units could change a verdict",
+    "a_negative_sharpe_cannot_clear_either_pairing": true,
+    "label": "FETCHED (the Sharpe and the trade count); INFERRED (that a negative Sharpe cannot clear a strictly positive bar under either pairing, and that these signals carry no gate verdict)"
+   },
+   {
+    "cluster": "C7_incident_optimize",
+    "sharpe_as_recorded": -0.3222233636792438,
+    "trades": 7094.0,
+    "deflated_pairing_recorded": null,
+    "deflated_pairing_matched": null,
+    "why_not_measured": "the record carries a Sharpe and a trade count but no trial-Sharpe variance, no sample length and no return moments, so Phi(z) is NOT MEASURED under either pairing -- None, not 0",
+    "no_recorded_verdict_to_flip": "these clusters carry no gate verdict at all: the deflated-Sharpe condition was never applied to them, so there is no certified reading whose units could change a verdict",
+    "a_negative_sharpe_cannot_clear_either_pairing": true,
+    "label": "FETCHED (the Sharpe and the trade count); INFERRED (that a negative Sharpe cannot clear a strictly positive bar under either pairing, and that these signals carry no gate verdict)"
+   },
+   {
+    "cluster": "C8_refresh_decommission",
+    "sharpe_as_recorded": -0.03598344904704834,
+    "trades": 4499.0,
+    "deflated_pairing_recorded": null,
+    "deflated_pairing_matched": null,
+    "why_not_measured": "the record carries a Sharpe and a trade count but no trial-Sharpe variance, no sample length and no return moments, so Phi(z) is NOT MEASURED under either pairing -- None, not 0",
+    "no_recorded_verdict_to_flip": "these clusters carry no gate verdict at all: the deflated-Sharpe condition was never applied to them, so there is no certified reading whose units could change a verdict",
+    "a_negative_sharpe_cannot_clear_either_pairing": true,
+    "label": "FETCHED (the Sharpe and the trade count); INFERRED (that a negative Sharpe cannot clear a strictly positive bar under either pairing, and that these signals carry no gate verdict)"
+   }
+  ]
+ },
+ "verdicts_changed": {
+  "recorded_readings_re_measured": 6,
+  "distinct_measurements": "5: C2-primary and S2-corrected carry the SAME book and the same numbers, reached by two units",
+  "recorded_gate_passes": 2,
+  "gate_passes_under_matched_units": 0,
+  "how_many_change": 2,
+  "which_change": [
+   "C2 primary :: the corpus as it stands (THE ONLY GATE PASS THE PROGRAMME HAS RETURNED)",
+   "S2 corrected :: the turnover read repaired (W2 both_readings.corrected)"
+  ],
+  "direction": "PASS -> FAIL",
+  "old_and_new_values": [
+   {
+    "reading": "C2 primary :: the corpus as it stands (THE ONLY GATE PASS THE PROGRAMME HAS RETURNED)",
+    "condition": "deflated_sharpe_ge_0.97",
+    "old_phi_z": 0.9995192509072118,
+    "new_phi_z": 0.6777939676688332,
+    "old_gate_passed": true,
+    "new_gate_passed": false
+   },
+   {
+    "reading": "S2 corrected :: the turnover read repaired (W2 both_readings.corrected)",
+    "condition": "deflated_sharpe_ge_0.97",
+    "old_phi_z": 0.9995192509072118,
+    "new_phi_z": 0.6777939676688332,
+    "old_gate_passed": true,
+    "new_gate_passed": false
+   }
+  ],
+  "which_do_not_change": [
+   "C1 :: xs_spliced_lk252_ns10_rb21 (artefact-free / splice-repaired corpus)",
+   "S2 as recorded :: the defective turnover read (W2 both_readings.recorded_defective)",
+   "V1 :: xs_vol_lk252_ns10_rb21 (inverse-volatility construction)",
+   "V2 :: xs_lk252_ns10_rb21_band10pct_of_position (no-trade band)"
+  ],
+  "failures_that_became_passes": 0,
+  "plainly": "the pass the gate returned was a units error and it is the ONLY pass the programme has recorded. Under the units the statistic documents, that reading is a fail. Two record entries change (C2's primary and W2's corrected reading of S2) and they are ONE measurement recorded twice, so ONE distinct candidate changes. The other four readings fail in both pairings and none of them turns into a pass. After the fix the programme has ZERO recorded gate passes",
+  "labels": {
+   "fetched": "every Phi, bar and gate flag above",
+   "inferred": "that 'the pass the gate returned is the only pass' -- read off the six records this unit re-measured, not off every record in the tree"
+  }
+ },
+ "corrections_to_the_brief": [
+  {
+   "brief_claim": "it INFLATED EVERY RESULT THE GATE EVER CERTIFIED",
+   "status": "HOLDS for the certified set, and is too broad as a statement about every readings' movement",
+   "measured": "for the one certified reading the error inflated Phi by +-0.321725 (0.999519 -> 0.677794). It did NOT inflate every reading in the tree: the four FAILING readings come out HIGHER under matched units (S2-recorded 0.000000 -> 0.215943, V1 0.000214 -> 0.298249, V2 0.002237 -> 0.377749, C1 0.700893 -> 0.513585 is the one that moves DOWN). The error's direction depends on whether the Sharpe sits above or below its own trial-variance benchmark, so it inflated the pass and largely DEPRESSED the failures. The brief's conclusion survives in the form that matters: the only certification the programme ever issued is void",
+   "label": "MEASURED here"
+  },
+  {
+   "brief_claim": "the pass read Phi 0.9995192509072118 under the wrong pairing and 0.6778 under the documented one",
+   "status": "HOLDS exactly",
+   "measured": "both reproduced: 0.9995192509072118 and 0.6777939676688332",
+   "label": "FETCHED (C2.json) and reproduced here to 1e-12"
+  },
+  {
+   "brief_claim": "C2 recorded bar_per_session 0.04176487251837442, which annualises to roughly 0.663",
+   "status": "ARITHMETIC HOLDS for that control; the annualisation of a bar is only meaningful when the bar was inverted in per-period units, which for the controls it was",
+   "measured": "0.04176487251837442 * sqrt(252) = 0.6631",
+   "label": "FETCHED (C2.json) + INFERRED (the basis that bar was inverted in)"
+  }
+ ],
+ "labels": {
+  "fetched": [
+   "every candidate's Sharpe, trial-Sharpe variance, observation count, n_trials, skew and raw kurtosis -- read from out/wave_control/C1.json, C2.json, out/wave_integrity/W2.json, out/wave_shape/S2.json, out/wave_sharpe/V1.json, V2.json, out/wave_integrity/W1.json",
+   "the statistic's documented units: signalterm/backtest/metrics/deflated.py",
+   "the gate's four conditions and the 0.97 threshold: tools/eval_runner.py via mql5bots.loop.deflator.DEFLATED_SHARPE_THRESHOLD",
+   "the suite result and the disk figure"
+  ],
+  "inferred": [
+   "that 252 is the annualisation factor the engine used -- derived from the ratio of each record's annualised Sharpe to its own per-session Sharpe, which is sqrt(252) to 1e-4, rather than read off a constant",
+   "that a negative Sharpe cannot clear a strictly positive bar under either pairing (6 of the 8 DCC clusters)",
+   "that the DCC clusters carry no gate verdict -- they were never put through the deflated-Sharpe condition"
+  ],
+  "unverified": [
+   "that the one-line caller handoff compiles and passes -- it is UNAPPLIED",
+   "the DCC clusters' Sharpe basis (annualised or per-trade): the record does not say and this unit did not re-run the engine",
+   "any claim about a real market: this record re-reads numbers, it measures no market"
+  ]
+ },
+ "not_measured": {
+  "dcc_signals_deflated_reading": "NOT MEASURED under either pairing for all 8 clusters: their records carry a Sharpe and a trade count but no trial-Sharpe variance, no sample length and no return moments. None, not 0",
+  "s1_s3_and_the_fleet_bot_records": "NOT MEASURED here: those records carry a Sharpe but no deflated-Sharpe condition, so there is no deflated verdict whose units could change. They are outside the brief's enumerated set and outside this re-measurement",
+  "the_gates_own_behaviour_after_the_fix": "NOT MEASURED as a product change: the gate's Phi path is still an annualised call (see the_caller_handoff). The matched readings in this record are a re-measurement of existing records, not a re-run of the engine"
+ },
+ "not_done": [
+  "the caller change in cross_sectional.py (outside U1's ownership) -- named exactly, unapplied",
+  "no candidate was re-run end to end; no MQL5 compiled; no live or paper trading",
+  "no control was re-run under matched units -- C2's controls fail the deflation condition in BOTH pairings, so their verdict does not turn on it (C2's own finding, not re-measured here)"
+ ],
+ "canonical_gate": {
+  "command": "env -u PYTHONPATH /usr/bin/python3 -m pytest",
+  "result": "3147 passed, 11 skipped, 1 xfailed, 0 failed",
+  "baseline_was": "3130 passed, 11 skipped, 1 xfailed, 0 failed",
+  "delta": "+17 (this unit's new test file, all passing); 0 failed before and after",
+  "label": "FETCHED (the run's own summary line)"
+ },
+ "disk_free_kb": 2298280,
+ "reproduce": {
+  "units_test": "env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_deflator_units.py -ra",
+  "re_measurement": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 out/wave_units/remeasure_units.py",
+  "record": "env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 out/wave_units/build_u1.py",
+  "suite": "env -u PYTHONPATH /usr/bin/python3 -m pytest"
+ },
+ "iron_rules_upheld": {
+  "signalterms_statistic_not_rebuilt": true,
+  "the_input_units_are_what_changed": true,
+  "both_pairings_reported_for_every_candidate": true,
+  "every_flip_named_with_old_and_new": true,
+  "records_under_out_are_read_never_written_by_the_suite": true,
+  "no_promise_of_a_positive_result": true,
+  "none_is_not_measured_never_zero": true,
+  "the_14_bots_stay_withheld": true,
+  "no_performance_claim_no_superlative": true
+ },
+ "no_performance_claim": "This record makes no performance claim and no superlative, and it promotes nothing. It records what one statistic returns when its inputs are in the units it documents, on numbers other units already measured. That a reading fails deflation says it is not certifiable at this search breadth -- not that it loses money, and not that anything else would win",
+ "withheld": {
+  "bots_withheld": true,
+  "count_withheld": 14,
+  "no_candidate_promoted": true
+ }
+}

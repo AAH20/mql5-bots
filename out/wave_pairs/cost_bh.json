@@ -1,0 +1,652 @@
+{
+  "GBPUSD": {
+    "symbol": "GBPUSD",
+    "point_size": 1e-05,
+    "contract_size": 100000.0,
+    "per_year": {
+      "1999": {
+        "full_spread_bps_median": 3.0918,
+        "full_spread_bps_mean": 3.0898,
+        "half_spread_bps_median": 1.5459,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 1.6172,
+        "m1_bars": 257235,
+        "m1_bars_with_spread": 257235
+      },
+      "2000": {
+        "full_spread_bps_median": 3.3247,
+        "full_spread_bps_mean": 3.3067,
+        "half_spread_bps_median": 1.6623,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 1.5039,
+        "m1_bars": 312133,
+        "m1_bars_with_spread": 312133
+      },
+      "2001": {
+        "full_spread_bps_median": 3.472,
+        "full_spread_bps_mean": 3.4726,
+        "half_spread_bps_median": 1.736,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 1.4401,
+        "m1_bars": 336223,
+        "m1_bars_with_spread": 336223
+      },
+      "2002": {
+        "full_spread_bps_median": 3.2808,
+        "full_spread_bps_mean": 3.3324,
+        "half_spread_bps_median": 1.6404,
+        "spread_points_median": 50.0,
+        "spread_points_p95": 50,
+        "price_median": 1.524,
+        "m1_bars": 346878,
+        "m1_bars_with_spread": 346878
+      },
+      "2003": {
+        "full_spread_bps_median": 3.0826,
+        "full_spread_bps_mean": 3.0611,
+        "half_spread_bps_median": 1.5413,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 1.622,
+        "m1_bars": 355093,
+        "m1_bars_with_spread": 355093
+      },
+      "2004": {
+        "full_spread_bps_median": 2.7339,
+        "full_spread_bps_mean": 2.7293,
+        "half_spread_bps_median": 1.3669,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 1.8289,
+        "m1_bars": 369669,
+        "m1_bars_with_spread": 369669
+      },
+      "2005": {
+        "full_spread_bps_median": 2.2008,
+        "full_spread_bps_mean": 2.2009,
+        "half_spread_bps_median": 1.1004,
+        "spread_points_median": 40,
+        "spread_points_p95": 40,
+        "price_median": 1.8175,
+        "m1_bars": 370047,
+        "m1_bars_with_spread": 370047
+      },
+      "2006": {
+        "full_spread_bps_median": 1.6167,
+        "full_spread_bps_mean": 1.6321,
+        "half_spread_bps_median": 0.8084,
+        "spread_points_median": 30.0,
+        "spread_points_p95": 30,
+        "price_median": 1.8556,
+        "m1_bars": 360174,
+        "m1_bars_with_spread": 360174
+      },
+      "2007": {
+        "full_spread_bps_median": 1.0002,
+        "full_spread_bps_mean": 0.9987,
+        "half_spread_bps_median": 0.5001,
+        "spread_points_median": 20.0,
+        "spread_points_p95": 20,
+        "price_median": 1.9997,
+        "m1_bars": 302912,
+        "m1_bars_with_spread": 302912
+      },
+      "2008": {
+        "full_spread_bps_median": 1.023,
+        "full_spread_bps_mean": 1.094,
+        "half_spread_bps_median": 0.5115,
+        "spread_points_median": 20.0,
+        "spread_points_p95": 20,
+        "price_median": 1.955,
+        "m1_bars": 329210,
+        "m1_bars_with_spread": 329210
+      },
+      "2009": {
+        "full_spread_bps_median": 1.3275,
+        "full_spread_bps_mean": 1.3553,
+        "half_spread_bps_median": 0.6638,
+        "spread_points_median": 20,
+        "spread_points_p95": 28,
+        "price_median": 1.60782,
+        "m1_bars": 355335,
+        "m1_bars_with_spread": 355335
+      },
+      "2010": {
+        "full_spread_bps_median": 1.6296,
+        "full_spread_bps_mean": 1.628,
+        "half_spread_bps_median": 0.8148,
+        "spread_points_median": 25,
+        "spread_points_p95": 28,
+        "price_median": 1.54778,
+        "m1_bars": 367557,
+        "m1_bars_with_spread": 367557
+      },
+      "2011": {
+        "full_spread_bps_median": 1.3647,
+        "full_spread_bps_mean": 1.5465,
+        "half_spread_bps_median": 0.6823,
+        "spread_points_median": 22,
+        "spread_points_p95": 37,
+        "price_median": 1.60814,
+        "m1_bars": 368609,
+        "m1_bars_with_spread": 368609
+      },
+      "2012": {
+        "full_spread_bps_median": 1.0257,
+        "full_spread_bps_mean": 1.0249,
+        "half_spread_bps_median": 0.5128,
+        "spread_points_median": 16.0,
+        "spread_points_p95": 28,
+        "price_median": 1.58567,
+        "m1_bars": 369904,
+        "m1_bars_with_spread": 369904
+      },
+      "2013": {
+        "full_spread_bps_median": 0.4885,
+        "full_spread_bps_mean": 0.5207,
+        "half_spread_bps_median": 0.2442,
+        "spread_points_median": 8.0,
+        "spread_points_p95": 15,
+        "price_median": 1.55703,
+        "m1_bars": 368682,
+        "m1_bars_with_spread": 368682
+      },
+      "2014": {
+        "full_spread_bps_median": 0.4091,
+        "full_spread_bps_mean": 0.4312,
+        "half_spread_bps_median": 0.2045,
+        "spread_points_median": 7,
+        "spread_points_p95": 15,
+        "price_median": 1.6596,
+        "m1_bars": 368048,
+        "m1_bars_with_spread": 365819
+      },
+      "2015": {
+        "full_spread_bps_median": 0.8329,
+        "full_spread_bps_mean": 0.9307,
+        "half_spread_bps_median": 0.4164,
+        "spread_points_median": 13,
+        "spread_points_p95": 23,
+        "price_median": 1.52959,
+        "m1_bars": 370876,
+        "m1_bars_with_spread": 370813
+      },
+      "2016": {
+        "full_spread_bps_median": 0.982,
+        "full_spread_bps_mean": 1.1576,
+        "half_spread_bps_median": 0.491,
+        "spread_points_median": 13.0,
+        "spread_points_p95": 24,
+        "price_median": 1.33438,
+        "m1_bars": 373110,
+        "m1_bars_with_spread": 372674
+      },
+      "2017": {
+        "full_spread_bps_median": 0.9035,
+        "full_spread_bps_mean": 0.9173,
+        "half_spread_bps_median": 0.4517,
+        "spread_points_median": 11.0,
+        "spread_points_p95": 20,
+        "price_median": 1.29226,
+        "m1_bars": 370247,
+        "m1_bars_with_spread": 358370
+      },
+      "2018": {
+        "full_spread_bps_median": 0.6107,
+        "full_spread_bps_mean": 0.7138,
+        "half_spread_bps_median": 0.3053,
+        "spread_points_median": 8,
+        "spread_points_p95": 18,
+        "price_median": 1.32332,
+        "m1_bars": 371927,
+        "m1_bars_with_spread": 371921
+      },
+      "2019": {
+        "full_spread_bps_median": 0.9174,
+        "full_spread_bps_mean": 0.9427,
+        "half_spread_bps_median": 0.4587,
+        "spread_points_median": 12,
+        "spread_points_p95": 21,
+        "price_median": 1.2852,
+        "m1_bars": 371476,
+        "m1_bars_with_spread": 371117
+      },
+      "2020": {
+        "full_spread_bps_median": 0.4635,
+        "full_spread_bps_mean": 0.6306,
+        "half_spread_bps_median": 0.2318,
+        "spread_points_median": 6,
+        "spread_points_p95": 20,
+        "price_median": 1.2931,
+        "m1_bars": 372994,
+        "m1_bars_with_spread": 358681
+      },
+      "2021": {
+        "full_spread_bps_median": 0.3787,
+        "full_spread_bps_mean": 0.7059,
+        "half_spread_bps_median": 0.1893,
+        "spread_points_median": 5.0,
+        "spread_points_p95": 43,
+        "price_median": 1.37821,
+        "m1_bars": 373119,
+        "m1_bars_with_spread": 203544
+      },
+      "2022": {
+        "full_spread_bps_median": 0.2508,
+        "full_spread_bps_mean": 0.6813,
+        "half_spread_bps_median": 0.1254,
+        "spread_points_median": 3.0,
+        "spread_points_p95": 28,
+        "price_median": 1.22236,
+        "m1_bars": 372704,
+        "m1_bars_with_spread": 249674
+      },
+      "2023": {
+        "full_spread_bps_median": 0.3318,
+        "full_spread_bps_mean": 0.5533,
+        "half_spread_bps_median": 0.1659,
+        "spread_points_median": 4.0,
+        "spread_points_p95": 17,
+        "price_median": 1.24358,
+        "m1_bars": 371212,
+        "m1_bars_with_spread": 352396
+      },
+      "2024": {
+        "full_spread_bps_median": 0.4495,
+        "full_spread_bps_mean": 0.5646,
+        "half_spread_bps_median": 0.2247,
+        "spread_points_median": 6,
+        "spread_points_p95": 18,
+        "price_median": 1.27208,
+        "m1_bars": 373200,
+        "m1_bars_with_spread": 323567
+      },
+      "2025": {
+        "full_spread_bps_median": 0.4874,
+        "full_spread_bps_mean": 0.9879,
+        "half_spread_bps_median": 0.2437,
+        "spread_points_median": 6.0,
+        "spread_points_p95": 21,
+        "price_median": 1.33298,
+        "m1_bars": 370873,
+        "m1_bars_with_spread": 370826
+      },
+      "2026": {
+        "full_spread_bps_median": 0.2992,
+        "full_spread_bps_mean": 0.5345,
+        "half_spread_bps_median": 0.1496,
+        "spread_points_median": 4.0,
+        "spread_points_p95": 21,
+        "price_median": 1.3436,
+        "m1_bars": 298603,
+        "m1_bars_with_spread": 159398
+      }
+    },
+    "charged_bps_per_position_change": 0.4955,
+    "charged_bps_per_round_trip": 0.9911,
+    "sensitivity_charged_at_MEAN_spread": 0.5059,
+    "median_spread_points_all_years": 14.5,
+    "buyhold_annual_pct": {
+      "1999": -2.35,
+      "2000": -7.58,
+      "2001": -2.57,
+      "2002": 10.66,
+      "2003": 10.95,
+      "2004": 7.46,
+      "2005": -10.22,
+      "2006": 13.69,
+      "2007": 1.3,
+      "2008": -26.74,
+      "2009": 11.06,
+      "2010": -3.31,
+      "2011": -0.47,
+      "2012": 4.53,
+      "2013": 1.99,
+      "2014": -5.95,
+      "2015": -5.45,
+      "2016": -16.34,
+      "2017": 9.6,
+      "2018": -5.65,
+      "2019": 3.93,
+      "2020": 3.24,
+      "2021": -1.11,
+      "2022": -10.59,
+      "2023": 5.29,
+      "2024": -1.73,
+      "2025": 7.69,
+      "2026": -0.69
+    },
+    "_span": [
+      1999,
+      2026
+    ]
+  },
+  "USDJPY": {
+    "symbol": "USDJPY",
+    "point_size": 0.001,
+    "contract_size": 100000.0,
+    "per_year": {
+      "1999": {
+        "full_spread_bps_median": 4.3691,
+        "full_spread_bps_mean": 4.4278,
+        "half_spread_bps_median": 2.1846,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 114.44,
+        "m1_bars": 294491,
+        "m1_bars_with_spread": 294491
+      },
+      "2000": {
+        "full_spread_bps_median": 4.6438,
+        "full_spread_bps_mean": 4.6405,
+        "half_spread_bps_median": 2.3219,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 107.67,
+        "m1_bars": 328927,
+        "m1_bars_with_spread": 328927
+      },
+      "2001": {
+        "full_spread_bps_median": 4.1075,
+        "full_spread_bps_mean": 4.1177,
+        "half_spread_bps_median": 2.0537,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 121.73,
+        "m1_bars": 353833,
+        "m1_bars_with_spread": 353833
+      },
+      "2002": {
+        "full_spread_bps_median": 4.0258,
+        "full_spread_bps_mean": 4.0005,
+        "half_spread_bps_median": 2.0129,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 124.2,
+        "m1_bars": 358173,
+        "m1_bars_with_spread": 358173
+      },
+      "2003": {
+        "full_spread_bps_median": 4.2445,
+        "full_spread_bps_mean": 4.3207,
+        "half_spread_bps_median": 2.1222,
+        "spread_points_median": 50,
+        "spread_points_p95": 50,
+        "price_median": 117.8,
+        "m1_bars": 360285,
+        "m1_bars_with_spread": 360285
+      },
+      "2004": {
+        "full_spread_bps_median": 3.6812,
+        "full_spread_bps_mean": 3.7006,
+        "half_spread_bps_median": 1.8406,
+        "spread_points_median": 40.0,
+        "spread_points_p95": 40,
+        "price_median": 108.66,
+        "m1_bars": 347320,
+        "m1_bars_with_spread": 347320
+      },
+      "2005": {
+        "full_spread_bps_median": 2.7385,
+        "full_spread_bps_mean": 2.7288,
+        "half_spread_bps_median": 1.3692,
+        "spread_points_median": 30,
+        "spread_points_p95": 30,
+        "price_median": 109.55,
+        "m1_bars": 370609,
+        "m1_bars_with_spread": 370609
+      },
+      "2006": {
+        "full_spread_bps_median": 2.572,
+        "full_spread_bps_mean": 2.5815,
+        "half_spread_bps_median": 1.286,
+        "spread_points_median": 30.0,
+        "spread_points_p95": 30,
+        "price_median": 116.64,
+        "m1_bars": 359138,
+        "m1_bars_with_spread": 359138
+      },
+      "2007": {
+        "full_spread_bps_median": 2.537,
+        "full_spread_bps_mean": 2.5531,
+        "half_spread_bps_median": 1.2685,
+        "spread_points_median": 30,
+        "spread_points_p95": 30,
+        "price_median": 118.25,
+        "m1_bars": 326143,
+        "m1_bars_with_spread": 326143
+      },
+      "2008": {
+        "full_spread_bps_median": 2.8601,
+        "full_spread_bps_mean": 2.912,
+        "half_spread_bps_median": 1.4301,
+        "spread_points_median": 30,
+        "spread_points_p95": 30,
+        "price_median": 104.89,
+        "m1_bars": 346363,
+        "m1_bars_with_spread": 346363
+      },
+      "2009": {
+        "full_spread_bps_median": 3.1433,
+        "full_spread_bps_mean": 3.0291,
+        "half_spread_bps_median": 1.5717,
+        "spread_points_median": 30.0,
+        "spread_points_p95": 30,
+        "price_median": 93.7,
+        "m1_bars": 352656,
+        "m1_bars_with_spread": 352656
+      },
+      "2010": {
+        "full_spread_bps_median": 1.9584,
+        "full_spread_bps_mean": 1.9895,
+        "half_spread_bps_median": 0.9792,
+        "spread_points_median": 17,
+        "spread_points_p95": 23,
+        "price_median": 88.504,
+        "m1_bars": 367049,
+        "m1_bars_with_spread": 367049
+      },
+      "2011": {
+        "full_spread_bps_median": 2.1949,
+        "full_spread_bps_mean": 2.4036,
+        "half_spread_bps_median": 1.0975,
+        "spread_points_median": 18,
+        "spread_points_p95": 29,
+        "price_median": 80.169,
+        "m1_bars": 368497,
+        "m1_bars_with_spread": 368497
+      },
+      "2012": {
+        "full_spread_bps_median": 1.6555,
+        "full_spread_bps_mean": 1.7466,
+        "half_spread_bps_median": 0.8277,
+        "spread_points_median": 13,
+        "spread_points_p95": 20,
+        "price_median": 79.465,
+        "m1_bars": 369645,
+        "m1_bars_with_spread": 369645
+      },
+      "2013": {
+        "full_spread_bps_median": 0.384,
+        "full_spread_bps_mean": 0.4787,
+        "half_spread_bps_median": 0.192,
+        "spread_points_median": 4,
+        "spread_points_p95": 15,
+        "price_median": 98.27,
+        "m1_bars": 368682,
+        "m1_bars_with_spread": 368681
+      },
+      "2014": {
+        "full_spread_bps_median": 0.4882,
+        "full_spread_bps_mean": 0.5375,
+        "half_spread_bps_median": 0.2441,
+        "spread_points_median": 5.0,
+        "spread_points_p95": 12,
+        "price_median": 102.657,
+        "m1_bars": 367840,
+        "m1_bars_with_spread": 366096
+      },
+      "2015": {
+        "full_spread_bps_median": 0.7504,
+        "full_spread_bps_mean": 0.8277,
+        "half_spread_bps_median": 0.3752,
+        "spread_points_median": 9,
+        "spread_points_p95": 16,
+        "price_median": 120.526,
+        "m1_bars": 370855,
+        "m1_bars_with_spread": 366117
+      },
+      "2016": {
+        "full_spread_bps_median": 0.8811,
+        "full_spread_bps_mean": 0.9712,
+        "half_spread_bps_median": 0.4406,
+        "spread_points_median": 9.0,
+        "spread_points_p95": 15,
+        "price_median": 108.651,
+        "m1_bars": 373328,
+        "m1_bars_with_spread": 372920
+      },
+      "2017": {
+        "full_spread_bps_median": 0.8081,
+        "full_spread_bps_mean": 0.7532,
+        "half_spread_bps_median": 0.404,
+        "spread_points_median": 9,
+        "spread_points_p95": 12,
+        "price_median": 112.306,
+        "m1_bars": 370562,
+        "m1_bars_with_spread": 331351
+      },
+      "2018": {
+        "full_spread_bps_median": 0.374,
+        "full_spread_bps_mean": 0.4873,
+        "half_spread_bps_median": 0.187,
+        "spread_points_median": 4.0,
+        "spread_points_p95": 10,
+        "price_median": 110.802,
+        "m1_bars": 371938,
+        "m1_bars_with_spread": 371928
+      },
+      "2019": {
+        "full_spread_bps_median": 0.7152,
+        "full_spread_bps_mean": 0.6012,
+        "half_spread_bps_median": 0.3576,
+        "spread_points_median": 8,
+        "spread_points_p95": 10,
+        "price_median": 108.781,
+        "m1_bars": 371473,
+        "m1_bars_with_spread": 371473
+      },
+      "2020": {
+        "full_spread_bps_median": 0.3672,
+        "full_spread_bps_mean": 0.4242,
+        "half_spread_bps_median": 0.1836,
+        "spread_points_median": 4,
+        "spread_points_p95": 9,
+        "price_median": 106.827,
+        "m1_bars": 372985,
+        "m1_bars_with_spread": 354913
+      },
+      "2021": {
+        "full_spread_bps_median": 0.1762,
+        "full_spread_bps_mean": 0.6004,
+        "half_spread_bps_median": 0.0881,
+        "spread_points_median": 2.0,
+        "spread_points_p95": 33,
+        "price_median": 109.823,
+        "m1_bars": 373116,
+        "m1_bars_with_spread": 96464
+      },
+      "2022": {
+        "full_spread_bps_median": 0.1568,
+        "full_spread_bps_mean": 0.564,
+        "half_spread_bps_median": 0.0784,
+        "spread_points_median": 2,
+        "spread_points_p95": 33,
+        "price_median": 133.819,
+        "m1_bars": 372697,
+        "m1_bars_with_spread": 152583
+      },
+      "2023": {
+        "full_spread_bps_median": 0.2149,
+        "full_spread_bps_mean": 0.4727,
+        "half_spread_bps_median": 0.1075,
+        "spread_points_median": 3,
+        "spread_points_p95": 23,
+        "price_median": 140.896,
+        "m1_bars": 371140,
+        "m1_bars_with_spread": 262083
+      },
+      "2024": {
+        "full_spread_bps_median": 0.2687,
+        "full_spread_bps_mean": 0.4325,
+        "half_spread_bps_median": 0.1343,
+        "spread_points_median": 4,
+        "spread_points_p95": 17,
+        "price_median": 151.402,
+        "m1_bars": 373135,
+        "m1_bars_with_spread": 366473
+      },
+      "2025": {
+        "full_spread_bps_median": 0.3223,
+        "full_spread_bps_mean": 0.7576,
+        "half_spread_bps_median": 0.1611,
+        "spread_points_median": 5,
+        "spread_points_p95": 20,
+        "price_median": 148.565,
+        "m1_bars": 370862,
+        "m1_bars_with_spread": 370801
+      },
+      "2026": {
+        "full_spread_bps_median": 0.1917,
+        "full_spread_bps_mean": 0.3629,
+        "half_spread_bps_median": 0.0958,
+        "spread_points_median": 3,
+        "spread_points_p95": 15,
+        "price_median": 158.748,
+        "m1_bars": 298712,
+        "m1_bars_with_spread": 157479
+      }
+    },
+    "charged_bps_per_position_change": 0.6341,
+    "charged_bps_per_round_trip": 1.2683,
+    "sensitivity_charged_at_MEAN_spread": 0.6794,
+    "median_spread_points_all_years": 11.0,
+    "buyhold_annual_pct": {
+      "1999": -8.37,
+      "2000": 11.84,
+      "2001": 15.14,
+      "2002": -9.8,
+      "2003": -9.74,
+      "2004": -4.42,
+      "2005": 14.85,
+      "2006": 1.16,
+      "2007": -6.17,
+      "2008": -18.66,
+      "2009": 2.5,
+      "2010": -12.89,
+      "2011": -5.23,
+      "2012": 12.65,
+      "2013": 21.52,
+      "2014": 13.86,
+      "2015": 0.31,
+      "2016": -2.82,
+      "2017": -3.53,
+      "2018": -2.74,
+      "2019": -0.86,
+      "2020": -4.97,
+      "2021": 11.46,
+      "2022": 13.92,
+      "2023": 7.54,
+      "2024": 11.44,
+      "2025": -0.3,
+      "2026": 0.96
+    },
+    "_span": [
+      1999,
+      2026
+    ]
+  }
+}

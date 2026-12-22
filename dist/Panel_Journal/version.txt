@@ -1,0 +1,3 @@
+Panel_Journal
+1.20
+MT5 build 6259

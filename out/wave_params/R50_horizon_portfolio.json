@@ -1,0 +1,1397 @@
+{
+  "baseline_gate": {
+    "convention": "R17's own: flat-stake (compound=False), no cost",
+    "per_instrument": {
+      "EURUSD": {
+        "measured": {
+          "gross_bps": 27.666073437668327,
+          "t_stat": 3.706615719789431,
+          "trades": 561
+        },
+        "recorded": {
+          "atr_mult": 15.0,
+          "gross_bps": 27.666073437672043,
+          "hold_bars": 480,
+          "open_hour": 6,
+          "t_stat": 3.7066157197900895,
+          "trades": 561
+        },
+        "reproduced": true,
+        "status": "MEASURED"
+      },
+      "GBPUSD": {
+        "measured": {
+          "gross_bps": 14.279216003824192,
+          "t_stat": 1.8326588473119327,
+          "trades": 543
+        },
+        "recorded": {
+          "atr_mult": 15.0,
+          "gross_bps": 14.279216003840581,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "t_stat": 1.8326588473142578,
+          "trades": 543
+        },
+        "reproduced": true,
+        "status": "MEASURED"
+      },
+      "USDCHF": {
+        "measured": {
+          "gross_bps": 11.476450009892865,
+          "t_stat": 3.7187349434456745,
+          "trades": 1731
+        },
+        "recorded": {
+          "atr_mult": 2.0,
+          "gross_bps": 11.476450009900928,
+          "hold_bars": 480,
+          "open_hour": 8,
+          "t_stat": 3.7187349434483497,
+          "trades": 1731
+        },
+        "reproduced": true,
+        "status": "MEASURED"
+      }
+    },
+    "validated": true
+  },
+  "book_construction": {
+    "aggregation": "equal-weight mean of sleeve MONTHLY returns, fixed weights, monthly rebalance, no look-ahead",
+    "missing_month_convention": "a sleeve's months without a trade mark carry a 0.0 return (R23's convention), not a dropped month",
+    "sleeve": "one (instrument x hold) equity path, compound=True, cost 0.178 bps/round trip",
+    "sleeves": 12
+  },
+  "correlations": {
+    "basis": "Pearson on sleeve MONTHLY returns over the book calendar (unstruck months 0.0); the overlapping-months variant uses only months where both sleeves mark an exit",
+    "matrix": {
+      "EURUSD@120": {
+        "EURUSD@120": 1.0,
+        "EURUSD@48": 0.2614334714208396,
+        "EURUSD@480": 0.3036123244464311,
+        "EURUSD@960": 0.0815692339480709,
+        "GBPUSD@120": 0.20107354566457752,
+        "GBPUSD@48": 0.006536897084955457,
+        "GBPUSD@480": 0.06691199144287117,
+        "GBPUSD@960": 0.09916122438234017,
+        "USDCHF@120": 0.037271208563991416,
+        "USDCHF@48": 0.06647076607890424,
+        "USDCHF@480": -0.01204543075995667,
+        "USDCHF@960": -0.04626202173744841
+      },
+      "EURUSD@48": {
+        "EURUSD@120": 0.2614334714208396,
+        "EURUSD@48": 1.0,
+        "EURUSD@480": 0.09713671877683815,
+        "EURUSD@960": 0.0012102481162257308,
+        "GBPUSD@120": 0.22597793796316595,
+        "GBPUSD@48": 0.17361158805100363,
+        "GBPUSD@480": 0.09162370942369973,
+        "GBPUSD@960": -0.010387269753491126,
+        "USDCHF@120": 0.12326509321686063,
+        "USDCHF@48": 0.17202114644469493,
+        "USDCHF@480": 0.05594010798867295,
+        "USDCHF@960": -0.0425128598272916
+      },
+      "EURUSD@480": {
+        "EURUSD@120": 0.3036123244464311,
+        "EURUSD@48": 0.09713671877683815,
+        "EURUSD@480": 1.0,
+        "EURUSD@960": 0.2717296629694867,
+        "GBPUSD@120": 0.09317585788145741,
+        "GBPUSD@48": 0.09003085606170319,
+        "GBPUSD@480": 0.2337146269277623,
+        "GBPUSD@960": 0.24348138694064939,
+        "USDCHF@120": 0.04440369474346958,
+        "USDCHF@48": 0.01813750150943303,
+        "USDCHF@480": 0.1081715047601336,
+        "USDCHF@960": 0.04548061742305029
+      },
+      "EURUSD@960": {
+        "EURUSD@120": 0.0815692339480709,
+        "EURUSD@48": 0.0012102481162257308,
+        "EURUSD@480": 0.2717296629694867,
+        "EURUSD@960": 1.0,
+        "GBPUSD@120": 0.010710401607554716,
+        "GBPUSD@48": 0.11960184785686805,
+        "GBPUSD@480": 0.03729176294668705,
+        "GBPUSD@960": 0.3361314792392827,
+        "USDCHF@120": -0.038885561606123324,
+        "USDCHF@48": -0.02232488505022415,
+        "USDCHF@480": 0.10219146145715217,
+        "USDCHF@960": 0.16890412876770478
+      },
+      "GBPUSD@120": {
+        "EURUSD@120": 0.20107354566457752,
+        "EURUSD@48": 0.22597793796316595,
+        "EURUSD@480": 0.09317585788145741,
+        "EURUSD@960": 0.010710401607554716,
+        "GBPUSD@120": 1.0,
+        "GBPUSD@48": 0.39868301618902396,
+        "GBPUSD@480": 0.2584235050630769,
+        "GBPUSD@960": 0.09120358638483059,
+        "USDCHF@120": 0.06103814625546068,
+        "USDCHF@48": 5.654394373437511e-05,
+        "USDCHF@480": -0.004833261787560605,
+        "USDCHF@960": -0.011557980531185192
+      },
+      "GBPUSD@48": {
+        "EURUSD@120": 0.006536897084955457,
+        "EURUSD@48": 0.17361158805100363,
+        "EURUSD@480": 0.09003085606170319,
+        "EURUSD@960": 0.11960184785686805,
+        "GBPUSD@120": 0.39868301618902396,
+        "GBPUSD@48": 1.0,
+        "GBPUSD@480": 0.06581963849489926,
+        "GBPUSD@960": -0.018446606069539802,
+        "USDCHF@120": -0.009923510781043103,
+        "USDCHF@48": 0.012036904510716739,
+        "USDCHF@480": 0.06164562532233222,
+        "USDCHF@960": 0.04167847412085855
+      },
+      "GBPUSD@480": {
+        "EURUSD@120": 0.06691199144287117,
+        "EURUSD@48": 0.09162370942369973,
+        "EURUSD@480": 0.2337146269277623,
+        "EURUSD@960": 0.03729176294668705,
+        "GBPUSD@120": 0.2584235050630769,
+        "GBPUSD@48": 0.06581963849489926,
+        "GBPUSD@480": 1.0,
+        "GBPUSD@960": 0.23425768281282983,
+        "USDCHF@120": 0.05568250414588412,
+        "USDCHF@48": 0.02852967959836971,
+        "USDCHF@480": 0.04490609629649171,
+        "USDCHF@960": 0.007042813010435711
+      },
+      "GBPUSD@960": {
+        "EURUSD@120": 0.09916122438234017,
+        "EURUSD@48": -0.010387269753491126,
+        "EURUSD@480": 0.24348138694064939,
+        "EURUSD@960": 0.3361314792392827,
+        "GBPUSD@120": 0.09120358638483059,
+        "GBPUSD@48": -0.018446606069539802,
+        "GBPUSD@480": 0.23425768281282983,
+        "GBPUSD@960": 1.0,
+        "USDCHF@120": 0.036562099840292,
+        "USDCHF@48": 0.04355058944003881,
+        "USDCHF@480": 0.010769779962191089,
+        "USDCHF@960": 0.1634179281699162
+      },
+      "USDCHF@120": {
+        "EURUSD@120": 0.037271208563991416,
+        "EURUSD@48": 0.12326509321686063,
+        "EURUSD@480": 0.04440369474346958,
+        "EURUSD@960": -0.038885561606123324,
+        "GBPUSD@120": 0.06103814625546068,
+        "GBPUSD@48": -0.009923510781043103,
+        "GBPUSD@480": 0.05568250414588412,
+        "GBPUSD@960": 0.036562099840292,
+        "USDCHF@120": 1.0,
+        "USDCHF@48": 0.6904374927683006,
+        "USDCHF@480": 0.430295112245058,
+        "USDCHF@960": 0.3456120861359198
+      },
+      "USDCHF@48": {
+        "EURUSD@120": 0.06647076607890424,
+        "EURUSD@48": 0.17202114644469493,
+        "EURUSD@480": 0.01813750150943303,
+        "EURUSD@960": -0.02232488505022415,
+        "GBPUSD@120": 5.654394373437511e-05,
+        "GBPUSD@48": 0.012036904510716739,
+        "GBPUSD@480": 0.02852967959836971,
+        "GBPUSD@960": 0.04355058944003881,
+        "USDCHF@120": 0.6904374927683006,
+        "USDCHF@48": 1.0,
+        "USDCHF@480": 0.33102013436843797,
+        "USDCHF@960": 0.2804112342310578
+      },
+      "USDCHF@480": {
+        "EURUSD@120": -0.01204543075995667,
+        "EURUSD@48": 0.05594010798867295,
+        "EURUSD@480": 0.1081715047601336,
+        "EURUSD@960": 0.10219146145715217,
+        "GBPUSD@120": -0.004833261787560605,
+        "GBPUSD@48": 0.06164562532233222,
+        "GBPUSD@480": 0.04490609629649171,
+        "GBPUSD@960": 0.010769779962191089,
+        "USDCHF@120": 0.430295112245058,
+        "USDCHF@48": 0.33102013436843797,
+        "USDCHF@480": 1.0,
+        "USDCHF@960": 0.6120987525878117
+      },
+      "USDCHF@960": {
+        "EURUSD@120": -0.04626202173744841,
+        "EURUSD@48": -0.0425128598272916,
+        "EURUSD@480": 0.04548061742305029,
+        "EURUSD@960": 0.16890412876770478,
+        "GBPUSD@120": -0.011557980531185192,
+        "GBPUSD@48": 0.04167847412085855,
+        "GBPUSD@480": 0.007042813010435711,
+        "GBPUSD@960": 0.1634179281699162,
+        "USDCHF@120": 0.3456120861359198,
+        "USDCHF@48": 0.2804112342310578,
+        "USDCHF@480": 0.6120987525878117,
+        "USDCHF@960": 1.0
+      }
+    },
+    "max": 0.6904374927683006,
+    "mean": 0.12236339457728246,
+    "median": 0.06669137876088771,
+    "median_cross_instrument": 0.045193356859771,
+    "median_overlapping_months_only": 0.06711514315624195,
+    "median_within_instrument_across_holds": 0.2665815671951631,
+    "min": -0.04626202173744841,
+    "n_pairs": 66,
+    "pairs": [
+      {
+        "a": "EURUSD@120",
+        "b": "EURUSD@48",
+        "overlap_months": 334,
+        "r": 0.2614334714208396,
+        "r_overlapping_months": 0.2614334714208396,
+        "same_instrument": true
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "EURUSD@480",
+        "overlap_months": 334,
+        "r": 0.3036123244464311,
+        "r_overlapping_months": 0.3036123244464311,
+        "same_instrument": true
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "EURUSD@960",
+        "overlap_months": 257,
+        "r": 0.0815692339480709,
+        "r_overlapping_months": 0.09385708846862698,
+        "same_instrument": true
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "GBPUSD@120",
+        "overlap_months": 330,
+        "r": 0.20107354566457752,
+        "r_overlapping_months": 0.20351806096138314,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "GBPUSD@48",
+        "overlap_months": 331,
+        "r": 0.006536897084955457,
+        "r_overlapping_months": 0.006683635698364912,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "GBPUSD@480",
+        "overlap_months": 331,
+        "r": 0.06691199144287117,
+        "r_overlapping_months": 0.06775952023357965,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "GBPUSD@960",
+        "overlap_months": 254,
+        "r": 0.09916122438234017,
+        "r_overlapping_months": 0.11562716061586166,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "USDCHF@120",
+        "overlap_months": 334,
+        "r": 0.037271208563991416,
+        "r_overlapping_months": 0.037271208563991416,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "USDCHF@48",
+        "overlap_months": 334,
+        "r": 0.06647076607890424,
+        "r_overlapping_months": 0.06647076607890424,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "USDCHF@480",
+        "overlap_months": 334,
+        "r": -0.01204543075995667,
+        "r_overlapping_months": -0.01204543075995667,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@120",
+        "b": "USDCHF@960",
+        "overlap_months": 284,
+        "r": -0.04626202173744841,
+        "r_overlapping_months": -0.0490877499509515,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "EURUSD@480",
+        "overlap_months": 334,
+        "r": 0.09713671877683815,
+        "r_overlapping_months": 0.09713671877683815,
+        "same_instrument": true
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "EURUSD@960",
+        "overlap_months": 257,
+        "r": 0.0012102481162257308,
+        "r_overlapping_months": 0.001470544151343591,
+        "same_instrument": true
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "GBPUSD@120",
+        "overlap_months": 330,
+        "r": 0.22597793796316595,
+        "r_overlapping_months": 0.2294949797686342,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "GBPUSD@48",
+        "overlap_months": 331,
+        "r": 0.17361158805100363,
+        "r_overlapping_months": 0.17522120870533522,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "GBPUSD@480",
+        "overlap_months": 331,
+        "r": 0.09162370942369973,
+        "r_overlapping_months": 0.09248943737575882,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "GBPUSD@960",
+        "overlap_months": 254,
+        "r": -0.010387269753491126,
+        "r_overlapping_months": -0.011839975398082462,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "USDCHF@120",
+        "overlap_months": 334,
+        "r": 0.12326509321686063,
+        "r_overlapping_months": 0.12326509321686063,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "USDCHF@48",
+        "overlap_months": 334,
+        "r": 0.17202114644469493,
+        "r_overlapping_months": 0.17202114644469493,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "USDCHF@480",
+        "overlap_months": 334,
+        "r": 0.05594010798867295,
+        "r_overlapping_months": 0.05594010798867295,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@48",
+        "b": "USDCHF@960",
+        "overlap_months": 284,
+        "r": -0.0425128598272916,
+        "r_overlapping_months": -0.045386030194517646,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@480",
+        "b": "EURUSD@960",
+        "overlap_months": 257,
+        "r": 0.2717296629694867,
+        "r_overlapping_months": 0.312094978654803,
+        "same_instrument": true
+      },
+      {
+        "a": "EURUSD@480",
+        "b": "GBPUSD@120",
+        "overlap_months": 330,
+        "r": 0.09317585788145741,
+        "r_overlapping_months": 0.09322933038044788,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@480",
+        "b": "GBPUSD@48",
+        "overlap_months": 331,
+        "r": 0.09003085606170319,
+        "r_overlapping_months": 0.0899882609963727,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@480",
+        "b": "GBPUSD@480",
+        "overlap_months": 331,
+        "r": 0.2337146269277623,
+        "r_overlapping_months": 0.2337183148864468,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@480",
+        "b": "GBPUSD@960",
+        "overlap_months": 254,
+        "r": 0.24348138694064939,
+        "r_overlapping_months": 0.26755852653983875,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@480",
+        "b": "USDCHF@120",
+        "overlap_months": 334,
+        "r": 0.04440369474346958,
+        "r_overlapping_months": 0.04440369474346958,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@480",
+        "b": "USDCHF@48",
+        "overlap_months": 334,
+        "r": 0.01813750150943303,
+        "r_overlapping_months": 0.01813750150943303,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@480",
+        "b": "USDCHF@480",
+        "overlap_months": 334,
+        "r": 0.1081715047601336,
+        "r_overlapping_months": 0.1081715047601336,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@480",
+        "b": "USDCHF@960",
+        "overlap_months": 284,
+        "r": 0.04548061742305029,
+        "r_overlapping_months": 0.055028365634890615,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@960",
+        "b": "GBPUSD@120",
+        "overlap_months": 253,
+        "r": 0.010710401607554716,
+        "r_overlapping_months": 0.00970395622308385,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@960",
+        "b": "GBPUSD@48",
+        "overlap_months": 254,
+        "r": 0.11960184785686805,
+        "r_overlapping_months": 0.13649327382597923,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@960",
+        "b": "GBPUSD@480",
+        "overlap_months": 254,
+        "r": 0.03729176294668705,
+        "r_overlapping_months": 0.039362236822426414,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@960",
+        "b": "GBPUSD@960",
+        "overlap_months": 213,
+        "r": 0.3361314792392827,
+        "r_overlapping_months": 0.3980372966918104,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@960",
+        "b": "USDCHF@120",
+        "overlap_months": 257,
+        "r": -0.038885561606123324,
+        "r_overlapping_months": -0.05191633961074417,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@960",
+        "b": "USDCHF@48",
+        "overlap_months": 257,
+        "r": -0.02232488505022415,
+        "r_overlapping_months": -0.029288240647730997,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@960",
+        "b": "USDCHF@480",
+        "overlap_months": 257,
+        "r": 0.10219146145715217,
+        "r_overlapping_months": 0.12602823302288246,
+        "same_instrument": false
+      },
+      {
+        "a": "EURUSD@960",
+        "b": "USDCHF@960",
+        "overlap_months": 223,
+        "r": 0.16890412876770478,
+        "r_overlapping_months": 0.22074254130253027,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@120",
+        "b": "GBPUSD@48",
+        "overlap_months": 330,
+        "r": 0.39868301618902396,
+        "r_overlapping_months": 0.39873208277288563,
+        "same_instrument": true
+      },
+      {
+        "a": "GBPUSD@120",
+        "b": "GBPUSD@480",
+        "overlap_months": 330,
+        "r": 0.2584235050630769,
+        "r_overlapping_months": 0.2584342502233161,
+        "same_instrument": true
+      },
+      {
+        "a": "GBPUSD@120",
+        "b": "GBPUSD@960",
+        "overlap_months": 254,
+        "r": 0.09120358638483059,
+        "r_overlapping_months": 0.10407650973769582,
+        "same_instrument": true
+      },
+      {
+        "a": "GBPUSD@120",
+        "b": "USDCHF@120",
+        "overlap_months": 330,
+        "r": 0.06103814625546068,
+        "r_overlapping_months": 0.06111752357037556,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@120",
+        "b": "USDCHF@48",
+        "overlap_months": 330,
+        "r": 5.654394373437511e-05,
+        "r_overlapping_months": 1.0757715632119202e-06,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@120",
+        "b": "USDCHF@480",
+        "overlap_months": 330,
+        "r": -0.004833261787560605,
+        "r_overlapping_months": -0.004919769136952053,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@120",
+        "b": "USDCHF@960",
+        "overlap_months": 280,
+        "r": -0.011557980531185192,
+        "r_overlapping_months": -0.013280025491166707,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@48",
+        "b": "GBPUSD@480",
+        "overlap_months": 331,
+        "r": 0.06581963849489926,
+        "r_overlapping_months": 0.06580893078967034,
+        "same_instrument": true
+      },
+      {
+        "a": "GBPUSD@48",
+        "b": "GBPUSD@960",
+        "overlap_months": 254,
+        "r": -0.018446606069539802,
+        "r_overlapping_months": -0.023358783053864008,
+        "same_instrument": true
+      },
+      {
+        "a": "GBPUSD@48",
+        "b": "USDCHF@120",
+        "overlap_months": 331,
+        "r": -0.009923510781043103,
+        "r_overlapping_months": -0.009852861971631698,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@48",
+        "b": "USDCHF@48",
+        "overlap_months": 331,
+        "r": 0.012036904510716739,
+        "r_overlapping_months": 0.012372988267158653,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@48",
+        "b": "USDCHF@480",
+        "overlap_months": 331,
+        "r": 0.06164562532233222,
+        "r_overlapping_months": 0.06195718411656781,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@48",
+        "b": "USDCHF@960",
+        "overlap_months": 281,
+        "r": 0.04167847412085855,
+        "r_overlapping_months": 0.04667476603139902,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@480",
+        "b": "GBPUSD@960",
+        "overlap_months": 254,
+        "r": 0.23425768281282983,
+        "r_overlapping_months": 0.2582608174932273,
+        "same_instrument": true
+      },
+      {
+        "a": "GBPUSD@480",
+        "b": "USDCHF@120",
+        "overlap_months": 331,
+        "r": 0.05568250414588412,
+        "r_overlapping_months": 0.05578037899727234,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@480",
+        "b": "USDCHF@48",
+        "overlap_months": 331,
+        "r": 0.02852967959836971,
+        "r_overlapping_months": 0.028735403428617388,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@480",
+        "b": "USDCHF@480",
+        "overlap_months": 331,
+        "r": 0.04490609629649171,
+        "r_overlapping_months": 0.045083817590227435,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@480",
+        "b": "USDCHF@960",
+        "overlap_months": 281,
+        "r": 0.007042813010435711,
+        "r_overlapping_months": 0.00955339813431402,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@960",
+        "b": "USDCHF@120",
+        "overlap_months": 254,
+        "r": 0.036562099840292,
+        "r_overlapping_months": 0.043260825746053895,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@960",
+        "b": "USDCHF@48",
+        "overlap_months": 254,
+        "r": 0.04355058944003881,
+        "r_overlapping_months": 0.05191940707749831,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@960",
+        "b": "USDCHF@480",
+        "overlap_months": 254,
+        "r": 0.010769779962191089,
+        "r_overlapping_months": 0.010682057312523205,
+        "same_instrument": false
+      },
+      {
+        "a": "GBPUSD@960",
+        "b": "USDCHF@960",
+        "overlap_months": 219,
+        "r": 0.1634179281699162,
+        "r_overlapping_months": 0.20221998204928487,
+        "same_instrument": false
+      },
+      {
+        "a": "USDCHF@120",
+        "b": "USDCHF@48",
+        "overlap_months": 334,
+        "r": 0.6904374927683006,
+        "r_overlapping_months": 0.6904374927683006,
+        "same_instrument": true
+      },
+      {
+        "a": "USDCHF@120",
+        "b": "USDCHF@480",
+        "overlap_months": 334,
+        "r": 0.430295112245058,
+        "r_overlapping_months": 0.430295112245058,
+        "same_instrument": true
+      },
+      {
+        "a": "USDCHF@120",
+        "b": "USDCHF@960",
+        "overlap_months": 284,
+        "r": 0.3456120861359198,
+        "r_overlapping_months": 0.3744180960660686,
+        "same_instrument": true
+      },
+      {
+        "a": "USDCHF@48",
+        "b": "USDCHF@480",
+        "overlap_months": 334,
+        "r": 0.33102013436843797,
+        "r_overlapping_months": 0.33102013436843797,
+        "same_instrument": true
+      },
+      {
+        "a": "USDCHF@48",
+        "b": "USDCHF@960",
+        "overlap_months": 284,
+        "r": 0.2804112342310578,
+        "r_overlapping_months": 0.3004932562098322,
+        "same_instrument": true
+      },
+      {
+        "a": "USDCHF@480",
+        "b": "USDCHF@960",
+        "overlap_months": 284,
+        "r": 0.6120987525878117,
+        "r_overlapping_months": 0.6431913844797228,
+        "same_instrument": true
+      }
+    ]
+  },
+  "declared_entries": {
+    "atr_mult": {
+      "EURUSD": 15.0,
+      "GBPUSD": 15.0,
+      "USDCHF": 2.0
+    },
+    "atr_mult_source": "each instrument's R17 best cell",
+    "hold_weights": {
+      "120": 0.25,
+      "48": 0.25,
+      "480": 0.25,
+      "960": 0.25
+    },
+    "holds": [
+      48,
+      120,
+      480,
+      960
+    ],
+    "mode": "real",
+    "open_hour": 6,
+    "range_bars": 3,
+    "session_hours": 16
+  },
+  "defects": {
+    "cost": "0.178 bps per round trip, the venue's measured spread; no swap, no slippage beyond the spread, no commission",
+    "cost_basis_note": "the shorter holds turn over more often, so they pay the round-trip cost more times per unit of time",
+    "identical_entries": "same entry rule and parameters in every sleeve, but the engine holds one position at a time, so a shorter time stop takes entries the longer hold blocks; the realised trade sets differ and the measured entry overlap is reported above"
+  },
+  "effect_on_family_trial_count": 1,
+  "effect_on_family_trial_count_note": "the 12 sleeve measurements are not a search: every declared (instrument x hold) cell is HELD at a fixed weight and none is chosen on its result, so the test contributes ONE new structural trial to the family. The hold values themselves were already in the family -- 48/120/480 in R17's grid, 960 in R19's sweep -- so no new cell is opened.",
+  "elapsed_seconds": 1184.3,
+  "entry_overlap": {
+    "EURUSD|120": 0.5071174377224199,
+    "EURUSD|48": 0.5640569395017794,
+    "EURUSD|960": 0.3757396449704142,
+    "GBPUSD|120": 0.5026642984014209,
+    "GBPUSD|48": 0.5683836589698046,
+    "GBPUSD|960": 0.32710280373831774,
+    "USDCHF|120": 0.5884816753926702,
+    "USDCHF|48": 0.6816753926701571,
+    "USDCHF|960": 0.5375191424196019
+  },
+  "entry_overlap_note": "share of the shorter sleeve's distinct entry hours that the 480h sleeve also enters; one position at a time means a shorter time stop frees the slot for entries the longer hold blocks, so the trade sets cannot be identical",
+  "halves": {
+    "h1": {
+      "portfolio": {
+        "cagr_pct": 3.040120826425685,
+        "calmar": 0.5527232631718302,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "portfolio_h1",
+        "max_drawdown_pct": 5.5002585000309185,
+        "months": 168,
+        "sharpe_monthly_annualised": 1.0789054882387135,
+        "sharpe_yearly": 0.8036962254542895,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 52.08592721808769,
+        "vol_annual_pct": 2.815654015497825,
+        "window": [
+          "1999-01",
+          "2012-12"
+        ],
+        "yearly_vol_pct": 3.8672259162996845,
+        "years": 14
+      },
+      "single_480": {
+        "cagr_pct": 2.910536408936326,
+        "calmar": 0.2716415955339639,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "single_480_h1",
+        "max_drawdown_pct": 10.71461976659026,
+        "months": 168,
+        "sharpe_monthly_annualised": 0.6575892709931672,
+        "sharpe_yearly": 0.5933387226833486,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 49.42999668254693,
+        "vol_annual_pct": 4.521759405778277,
+        "window": [
+          "1999-01",
+          "2012-12"
+        ],
+        "yearly_vol_pct": 5.107152381092545,
+        "years": 14
+      }
+    },
+    "h2": {
+      "portfolio": {
+        "cagr_pct": 0.14172431852113032,
+        "calmar": 0.01969440256755091,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "portfolio_h2",
+        "max_drawdown_pct": 7.196172518309318,
+        "months": 166,
+        "sharpe_monthly_annualised": 0.065338062825083,
+        "sharpe_yearly": 0.0766760319604982,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 1.9784487126956796,
+        "vol_annual_pct": 2.7589220365157687,
+        "window": [
+          "2013-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 2.0952077935332425,
+        "years": 14
+      },
+      "single_480": {
+        "cagr_pct": 0.7310026369211187,
+        "calmar": 0.1007428569640141,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "single_480_h2",
+        "max_drawdown_pct": 7.25612374862703,
+        "months": 166,
+        "sharpe_monthly_annualised": 0.23480253969011933,
+        "sharpe_yearly": 0.35043112340622423,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 10.600477501788452,
+        "vol_annual_pct": 3.3425138422104568,
+        "window": [
+          "2013-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 2.1203497898672383,
+        "years": 14
+      }
+    }
+  },
+  "horizon_portfolio": {
+    "cagr_pct": 1.589263523493023,
+    "calmar": 0.22084844678882293,
+    "drawdown_basis": "month-end equity marks of the book's trade path",
+    "label": "horizon_portfolio_48-120-480-960",
+    "max_drawdown_pct": 7.196172518309307,
+    "months": 334,
+    "sharpe_monthly_annualised": 0.5748607389892573,
+    "sharpe_yearly": 0.48055629021994445,
+    "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+    "sleeve_count": 12,
+    "sleeve_sharpe_yearly_mean": 0.2673318651276546,
+    "status": "MEASURED",
+    "total_return_pct": 55.094869287325366,
+    "trade_counts": {
+      "per_sleeve": {
+        "EURUSD@120": 1563,
+        "EURUSD@48": 4266,
+        "EURUSD@480": 562,
+        "EURUSD@960": 338,
+        "GBPUSD@120": 1537,
+        "GBPUSD@48": 4175,
+        "GBPUSD@480": 563,
+        "GBPUSD@960": 321,
+        "USDCHF@120": 4171,
+        "USDCHF@48": 6565,
+        "USDCHF@480": 1910,
+        "USDCHF@960": 1306
+      },
+      "trades_total": 27277
+    },
+    "vol_annual_pct": 2.8138974551788967,
+    "window": [
+      "1999-01",
+      "2026-10"
+    ],
+    "yearly_vol_pct": 3.4009825260572994,
+    "years": 28
+  },
+  "hypothesis_pre_registered": true,
+  "instrument_hold_cells": {
+    "EURUSD": {
+      "120": {
+        "gross_bps_per_rt_net_of_cost": 3.8089710343245833,
+        "pnl_usd": 3005.571436851737,
+        "status": "MEASURED",
+        "t_stat": 1.4154330428447113,
+        "trades": 1563,
+        "win_rate": 0.5099168266154831
+      },
+      "48": {
+        "gross_bps_per_rt_net_of_cost": 0.5145398857063239,
+        "pnl_usd": 1221.7758384728704,
+        "status": "MEASURED",
+        "t_stat": 0.519444904595916,
+        "trades": 4266,
+        "win_rate": 0.5035161744022504
+      },
+      "480": {
+        "gross_bps_per_rt_net_of_cost": 27.136410098837732,
+        "pnl_usd": 8883.047782031279,
+        "status": "MEASURED",
+        "t_stat": 3.6098937443799963,
+        "trades": 562,
+        "win_rate": 0.5480427046263345
+      },
+      "960": {
+        "gross_bps_per_rt_net_of_cost": 8.106493914619595,
+        "pnl_usd": 1338.4534905566375,
+        "status": "MEASURED",
+        "t_stat": 0.6918205861433281,
+        "trades": 338,
+        "win_rate": 0.47633136094674555
+      }
+    },
+    "GBPUSD": {
+      "120": {
+        "gross_bps_per_rt_net_of_cost": -0.9305462764896439,
+        "pnl_usd": -556.4209723520768,
+        "status": "MEASURED",
+        "t_stat": -0.34171745688701266,
+        "trades": 1537,
+        "win_rate": 0.5035783994795056
+      },
+      "48": {
+        "gross_bps_per_rt_net_of_cost": 0.8763458452371214,
+        "pnl_usd": 1852.859333350925,
+        "status": "MEASURED",
+        "t_stat": 0.8730006599747206,
+        "trades": 4175,
+        "win_rate": 0.5061077844311377
+      },
+      "480": {
+        "gross_bps_per_rt_net_of_cost": 2.687841059184248,
+        "pnl_usd": 647.6351930089608,
+        "status": "MEASURED",
+        "t_stat": 0.3593060279660348,
+        "trades": 563,
+        "win_rate": 0.49023090586145646
+      },
+      "960": {
+        "gross_bps_per_rt_net_of_cost": 12.350669892427412,
+        "pnl_usd": 1911.262411249496,
+        "status": "MEASURED",
+        "t_stat": 0.9713089713891002,
+        "trades": 321,
+        "win_rate": 0.470404984423676
+      }
+    },
+    "USDCHF": {
+      "120": {
+        "gross_bps_per_rt_net_of_cost": 2.1278691653922444,
+        "pnl_usd": 16315.284855357098,
+        "status": "MEASURED",
+        "t_stat": 1.6868724536635131,
+        "trades": 4171,
+        "win_rate": 0.25797170942220093
+      },
+      "48": {
+        "gross_bps_per_rt_net_of_cost": 1.2228500123710613,
+        "pnl_usd": 16450.855746190384,
+        "status": "MEASURED",
+        "t_stat": 1.5527605549033276,
+        "trades": 6565,
+        "win_rate": 0.33587204874333587
+      },
+      "480": {
+        "gross_bps_per_rt_net_of_cost": 3.1602504315702533,
+        "pnl_usd": 10052.37222260348,
+        "status": "MEASURED",
+        "t_stat": 1.0891957185275243,
+        "trades": 1910,
+        "win_rate": 0.14607329842931938
+      },
+      "960": {
+        "gross_bps_per_rt_net_of_cost": 3.985802764707826,
+        "pnl_usd": 8565.315786400992,
+        "status": "MEASURED",
+        "t_stat": 0.9092651289491328,
+        "trades": 1306,
+        "win_rate": 0.11332312404287902
+      }
+    }
+  },
+  "not_measured_rule": "None where a quantity cannot be computed; never 0",
+  "pre_registration": "hold set [48, 120, 480, 960] and weights 1/4 within an instrument / 1/12 per sleeve were declared in the module header before any cell ran; no hold is chosen on the result; the single-480 book is the 480 subset of the same runs",
+  "question": "does an equal-weight book of the SAME entries held at several declared horizons beat the single 480-hour hold on Sharpe and Calmar, with no hold selected on the result?",
+  "selection_caveat": "480 was the SELECTED hold in R14/R19 (edge monotone in holding, peak at 480). This test stops selecting by holding all four declared horizons at once, but it inherits two known problems: the entry parameters (atr_mult) are still each instrument's R17 in-sample best, and the hold values themselves were seen in earlier sweeps. A horizon book reduces the selection on the HOLD axis only; it is not out-of-sample evidence of an edge.",
+  "sharpe_bar_quoted": 1.298,
+  "single_480": {
+    "cagr_pct": 1.8214632145245213,
+    "calmar": 0.16999793312349804,
+    "drawdown_basis": "month-end equity marks of the book's trade path",
+    "label": "single_480",
+    "max_drawdown_pct": 10.71461976659026,
+    "months": 334,
+    "sharpe_monthly_annualised": 0.4730562421920304,
+    "sharpe_yearly": 0.4704964983995148,
+    "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+    "sleeve_count": 3,
+    "sleeve_sharpe_yearly_mean": 0.392596902676111,
+    "status": "MEASURED",
+    "total_return_pct": 65.27028986180339,
+    "trade_counts": {
+      "per_sleeve": {
+        "EURUSD@480": 562,
+        "GBPUSD@480": 563,
+        "USDCHF@480": 1910
+      },
+      "trades_total": 3035
+    },
+    "vol_annual_pct": 3.986203374185767,
+    "window": [
+      "1999-01",
+      "2026-10"
+    ],
+    "yearly_vol_pct": 4.0099212662152,
+    "years": 28
+  },
+  "sleeves": {
+    "EURUSD@120": {
+      "months_marked": 334,
+      "stats": {
+        "cagr_pct": 0.9486368539200596,
+        "calmar": 0.11478540128218974,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "EURUSD@120",
+        "max_drawdown_pct": 8.264438189207702,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.30097041313381817,
+        "sharpe_yearly": 0.3121016876138647,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 30.05571436851755,
+        "vol_annual_pct": 3.3205415140423167,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 3.1733436248639153,
+        "years": 28
+      },
+      "trades": 1563
+    },
+    "EURUSD@48": {
+      "months_marked": 334,
+      "stats": {
+        "cagr_pct": 0.4150063292171602,
+        "calmar": 0.025411833582489253,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "EURUSD@48",
+        "max_drawdown_pct": 16.331223320427068,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.1310353814578518,
+        "sharpe_yearly": 0.12997230990138275,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 12.217758384728938,
+        "vol_annual_pct": 3.673719277895963,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 3.6774142495231104,
+        "years": 28
+      },
+      "trades": 4266
+    },
+    "EURUSD@480": {
+      "months_marked": 334,
+      "stats": {
+        "cagr_pct": 2.310158575236465,
+        "calmar": 0.29593657790146866,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "EURUSD@480",
+        "max_drawdown_pct": 7.806262381007956,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.6825253828281154,
+        "sharpe_yearly": 0.7998275378732177,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 88.83047782031257,
+        "vol_annual_pct": 3.4350118884074625,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 2.920913875199499,
+        "years": 28
+      },
+      "trades": 562
+    },
+    "EURUSD@960": {
+      "months_marked": 257,
+      "stats": {
+        "cagr_pct": 0.45233066944272426,
+        "calmar": 0.05345616027832467,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "EURUSD@960",
+        "max_drawdown_pct": 8.4617126835826,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.16022252071592372,
+        "sharpe_yearly": 0.1809604228606901,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 13.384534905566458,
+        "vol_annual_pct": 3.1191100093708872,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 2.6750641778070396,
+        "years": 28
+      },
+      "trades": 338
+    },
+    "GBPUSD@120": {
+      "months_marked": 330,
+      "stats": {
+        "cagr_pct": -0.20547740939373949,
+        "calmar": -0.009641154598303975,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "GBPUSD@120",
+        "max_drawdown_pct": 21.31253132585241,
+        "months": 334,
+        "sharpe_monthly_annualised": -0.04642378698217261,
+        "sharpe_yearly": -0.047432304279988735,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": -5.564209723520719,
+        "vol_annual_pct": 3.277700889247368,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 3.260363237472832,
+        "years": 28
+      },
+      "trades": 1537
+    },
+    "GBPUSD@48": {
+      "months_marked": 331,
+      "stats": {
+        "cagr_pct": 0.6125898033236599,
+        "calmar": 0.056152888726183396,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "GBPUSD@48",
+        "max_drawdown_pct": 10.909319488634194,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.18235686615643512,
+        "sharpe_yearly": 0.20711039718476218,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 18.528593333509026,
+        "vol_annual_pct": 3.7301264490270514,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 3.1702378716605972,
+        "years": 28
+      },
+      "trades": 4175
+    },
+    "GBPUSD@480": {
+      "months_marked": 331,
+      "stats": {
+        "cagr_pct": 0.22571324873446041,
+        "calmar": 0.021967885557327458,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "GBPUSD@480",
+        "max_drawdown_pct": 10.274691578551721,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.08480860347717205,
+        "sharpe_yearly": 0.10123971536046253,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 6.476351930089397,
+        "vol_annual_pct": 3.294176996793379,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 2.5156121574628707,
+        "years": 28
+      },
+      "trades": 563
+    },
+    "GBPUSD@960": {
+      "months_marked": 254,
+      "stats": {
+        "cagr_pct": 0.6303591021896704,
+        "calmar": 0.0692970869842793,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "GBPUSD@960",
+        "max_drawdown_pct": 9.096473309659803,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.2058773975316932,
+        "sharpe_yearly": 0.22604865032525875,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 19.11262411249506,
+        "vol_annual_pct": 3.3168891416221933,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 2.9555633331517956,
+        "years": 28
+      },
+      "trades": 321
+    },
+    "USDCHF@120": {
+      "months_marked": 334,
+      "stats": {
+        "cagr_pct": 3.5374098257759057,
+        "calmar": 0.14944099583839024,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "USDCHF@120",
+        "max_drawdown_pct": 23.670946556066596,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.42179076969614304,
+        "sharpe_yearly": 0.41952826524840237,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 163.1528485535714,
+        "vol_annual_pct": 9.29388683541811,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 9.309588333521857,
+        "years": 28
+      },
+      "trades": 4171
+    },
+    "USDCHF@48": {
+      "months_marked": 334,
+      "stats": {
+        "cagr_pct": 3.5565265835039606,
+        "calmar": 0.1338338892113798,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "USDCHF@48",
+        "max_drawdown_pct": 26.574185391016435,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.44171097921945024,
+        "sharpe_yearly": 0.3512197790655593,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 164.50855746190305,
+        "vol_annual_pct": 8.829356081860565,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 11.774621770371398,
+        "years": 28
+      },
+      "trades": 6565
+    },
+    "USDCHF@480": {
+      "months_marked": 334,
+      "stats": {
+        "cagr_pct": 2.5312506370883447,
+        "calmar": 0.08295459961331222,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "USDCHF@480",
+        "max_drawdown_pct": 30.513686388550056,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.2967925839831909,
+        "sharpe_yearly": 0.2767234547946529,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 100.52372222603508,
+        "vol_annual_pct": 10.22005931162088,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 11.203427131175077,
+        "years": 28
+      },
+      "trades": 1910
+    },
+    "USDCHF@960": {
+      "months_marked": 284,
+      "stats": {
+        "cagr_pct": 2.247800934400157,
+        "calmar": 0.048873616136229585,
+        "drawdown_basis": "month-end equity marks of the book's trade path",
+        "label": "USDCHF@960",
+        "max_drawdown_pct": 45.99211419377421,
+        "months": 334,
+        "sharpe_monthly_annualised": 0.2711366838632101,
+        "sharpe_yearly": 0.25068246558359103,
+        "sharpe_yearly_note": "mean/sd of calendar-year returns -- one period = one year, NOT annualised, the basis of R29's 0.8835 and R20's yearly book Sharpe",
+        "status": "MEASURED",
+        "total_return_pct": 85.65315786400998,
+        "vol_annual_pct": 10.115004084860066,
+        "window": [
+          "1999-01",
+          "2026-10"
+        ],
+        "yearly_vol_pct": 11.359044365969739,
+        "years": 28
+      },
+      "trades": 1306
+    }
+  },
+  "trials_in_this_test": 12,
+  "unit": "R50",
+  "verdict": "HORIZON PORTFOLIO BEATS the single 480-hour hold on Sharpe (per-year 0.481 vs 0.470; monthly annualised 0.575 vs 0.473) and BEATS on Calmar (0.221 vs 0.170), with max drawdown 7.20% vs 10.71%. It does not reach the 1.298 yearly-Sharpe bar (reaches 0.481). Median inter-sleeve correlation is 0.067, so the cross-horizon diversification is real but limited.",
+  "verdict_numbers": {
+    "beats_on_calmar": true,
+    "beats_on_sharpe": true,
+    "median_sleeve_correlation": 0.06669137876088771,
+    "portfolio_calmar": 0.22084844678882293,
+    "portfolio_max_drawdown_pct": 7.196172518309307,
+    "portfolio_sharpe_monthly_annualised": 0.5748607389892573,
+    "portfolio_sharpe_yearly": 0.48055629021994445,
+    "reaches_1_298": false,
+    "single_480_calmar": 0.16999793312349804,
+    "single_480_max_drawdown_pct": 10.71461976659026,
+    "single_480_sharpe_monthly_annualised": 0.4730562421920304,
+    "single_480_sharpe_yearly": 0.4704964983995148
+  },
+  "wave": "WAVE_PARAMS",
+  "window": [
+    "1999-01",
+    "2026-10"
+  ]
+}

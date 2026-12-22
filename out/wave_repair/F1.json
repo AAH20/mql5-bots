@@ -1,0 +1,117 @@
+{
+  "unit": "F1",
+  "wave": "WAVE_REPAIR",
+  "repo": "/Users/ahmedhassan/knowledge/mql5-bots",
+  "verdict": "BLOCKED - STOPPED at rule 1. The in-repo corpus is NOT the pre-K3 (G1-fixed) grid. Repointing PRE_K3_GLOB onto docs/multi_year_fade/ would SILENTLY SUBSTITUTE DIFFERENT DATA (explicitly forbidden) and would NOT restore the green suite - it would swap FileNotFoundError for AssertionError on the tests that pin the pre-K3 numbers. No production code was changed.",
+
+  "defect_confirmed": {
+    "claim": "Three respec modules resolve their pre-K3 corpus from a scratch dir that Hermes prunes after 24h idle.",
+    "verified": true,
+    "evidence": [
+      {
+        "command": "ls ~/.hermes/cache/scratch/g1_reports",
+        "output": "ls: /Users/ahmedhassan/.hermes/cache/scratch/g1_reports: No such file or directory"
+      },
+      {
+        "command": "/usr/bin/python3 -m pytest tests/test_fix3_fade_extreme.py tests/test_f1_fade_extreme.py tests/test_fix2_fade_extreme.py tests/test_fade_extreme.py -p no:cacheprovider",
+        "output_tail": "13 failed, 40 passed, 32 errors in 5.30s",
+        "note": "The 32 errors are FileNotFoundError raised by the module-scoped `books` fixture (test_fix3) and the FIXED_GLOB fixture (test_fix2). The 13 failures are assertion failures in test_f1_fade_extreme.py because f1's K3/PRE_K3 grids glob to ZERO files, so window summaries return None (e.g. `assert None == 2023`)."
+      }
+    ]
+  },
+
+  "rule_1_verification": {
+    "requirement": "Verify the in-repo corpus IS the same grid as the scratch corpus (parse a load-bearing number: trades / net profit / PF). If they differ, STOP.",
+    "result": "DIFFERENT. STOP.",
+    "parsed_in_repo_corpus": {
+      "command": "/usr/bin/python3 ~/.hermes/cache/scratch/f1_probe.py",
+      "pattern": "docs/multi_year_fade/Apex_FadeExtreme_*.htm",
+      "files": ["2019","2020","2021","2022","2023","2024"],
+      "k3.parse_book_totals": {
+        "realised": 5822,
+        "carried": 5,
+        "realised_net": -1284.10,
+        "wins": 1161,
+        "positive_years": 1,
+        "years": 6
+      },
+      "identity": "This EXACTLY matches test_original_unmodified_totals in tests/test_fix3_fade_extreme.py (5822 realised, -1284.10, 1/6 positive years). It is the ORIGINAL/UNMODIFIED grid, i.e. ORIGINAL_GLOB/BASELINE_GLOB."
+    },
+    "required_pre_k3_corpus": {
+      "source_of_truth": "tests/test_fix3_fade_extreme.py::test_pre_k3_totals_are_the_g1_record",
+      "pinned_values": {"realised": 3314, "realised_net": -421.21, "positive_years": 3, "years": 6},
+      "source_path": "~/.hermes/cache/scratch/g1_reports/Apex_FadeExtreme_*.htm (MISSING)"
+    },
+    "mismatch": "5822 != 3314 and -1284.10 != -421.21. The in-repo corpus is the pre-G1 (unmodified) book, NOT the G1-fixed (pre-K3) book that PRE_K3_GLOB must supply."
+  },
+
+  "grids_on_disk": [
+    {"name": "ORIGINAL / unmodified (pre-G1)", "path": "docs/multi_year_fade/ (IN-REPO)", "trades": 5822, "net": -1284.10, "role": "ORIGINAL_GLOB / g1.BASELINE_GLOB"},
+    {"name": "30Y wave", "path": "out/wave_30y/reports/Apex_FadeExtreme_EURUSD_*.htm (IN-REPO, 28 years, different filename scheme)", "trades_2019_2024": 2679, "net_2019_2024": 455.93, "role": "not referenced by these modules; a THIRD distinct grid"},
+    {"name": "PRE-K3 (G1-fixed)", "path": "~/.hermes/cache/scratch/g1_reports/ (MISSING)", "trades": 3314, "net": -421.21, "role": "PRE_K3_GLOB / g1.FIXED_GLOB"},
+    {"name": "K3 (fixed)", "path": "~/.hermes/cache/scratch/k3_reports/ (MISSING)", "trades": null, "net": 366.79, "role": "K3_GLOB"}
+  ],
+
+  "why_repointing_would_not_restore_green": {
+    "argument": "Repointing PRE_K3_GLOB -> docs/multi_year_fade/ changes the book from the G1-fixed 3314/-421.21 to the unmodified 5822/-1284.10.",
+    "tests_that_would_then_fail_on_assertion": [
+      "tests/test_fix3_fade_extreme.py::test_pre_k3_totals_are_the_g1_record  (asserts 3314 / -421.21 / 3-of-6; corpus gives 5822 / -1284.10 / 1-of-6)",
+      "tests/test_fix3_fade_extreme.py::test_g1_same_hour_churn_stays_zero  (asserts pre_k3 same_hour_churn == 0; the unmodified grid's same_hour_churn is 2599, per the same test's original==2599 line)"
+    ],
+    "also_still_broken": "K3_GLOB (f1_fade_extreme.py:114, k3_fade_extreme.py:113) and g1.FIXED_GLOB (g1_fade_extreme.py:83) ALSO point at scratch and have NO in-repo equivalent at all. So even a 'successful' PRE_K3 repoint leaves the K3-dependent tests (test_k3_eliminates_the_hour_after_a_stopout, test_no_edge_identity_*, test_k3_grid_flips_the_six_year_book_positive, and all of test_f1_fade_extreme.py) red.",
+    "conclusion": "The defect is DATA AVAILABILITY, not a path typo. The G1-fixed and K3 grids do not exist anywhere on this host, in-repo or otherwise. The suite cannot be made green without regenerating those grids via the MT5 Strategy Tester (out of scope: the modules READ, not re-run, those grids), or by substituting different data + re-baselining the pinned tests (explicitly forbidden)."
+  },
+
+  "scratch_reference_inventory": {
+    "command": "grep -rn 'cache/scratch' src/ tests/ tools/",
+    "tests_hits": 0,
+    "src_hits": [
+      {"file": "src/mql5bots/respec/f1_fade_extreme.py", "line": 78, "kind": "docstring", "path": "~/.hermes/cache/scratch/k3_reports/"},
+      {"file": "src/mql5bots/respec/f1_fade_extreme.py", "line": 79, "kind": "docstring", "path": "~/.hermes/cache/scratch/g1_reports/"},
+      {"file": "src/mql5bots/respec/f1_fade_extreme.py", "line": 114, "kind": "PRODUCTION constant", "name": "K3_GLOB", "path": "~/.hermes/cache/scratch/k3_reports/Apex_FadeExtreme_*.htm"},
+      {"file": "src/mql5bots/respec/f1_fade_extreme.py", "line": 116, "kind": "PRODUCTION constant", "name": "PRE_K3_GLOB", "path": "~/.hermes/cache/scratch/g1_reports/Apex_FadeExtreme_*.htm"},
+      {"file": "src/mql5bots/respec/f1_fade_extreme.py", "line": 127, "kind": "docstring/comment", "path": "~/.hermes/cache/scratch/f1_fx_suite.txt"},
+      {"file": "src/mql5bots/respec/f1_fade_extreme.py", "line": 763, "kind": "PRODUCTION dict value", "key": "log", "path": "~/.hermes/cache/scratch/f1_fx_suite.txt"},
+      {"file": "src/mql5bots/respec/k3_fade_extreme.py", "line": 71, "kind": "docstring", "path": "g1_reports/ + k3_reports/"},
+      {"file": "src/mql5bots/respec/k3_fade_extreme.py", "line": 110, "kind": "PRODUCTION constant", "name": "PRE_K3_GLOB", "path": "~/.hermes/cache/scratch/g1_reports/Apex_FadeExtreme_*.htm"},
+      {"file": "src/mql5bots/respec/k3_fade_extreme.py", "line": 113, "kind": "PRODUCTION constant", "name": "K3_GLOB", "path": "~/.hermes/cache/scratch/k3_reports/Apex_FadeExtreme_*.htm"},
+      {"file": "src/mql5bots/respec/g1_fade_extreme.py", "line": 83, "kind": "PRODUCTION constant", "name": "FIXED_GLOB", "path": "~/.hermes/cache/scratch/g1_reports/Apex_FadeExtreme_*.htm"},
+      {"file": "src/mql5bots/respec/execution_ac.py", "line": 89, "kind": "PRODUCTION constant (NOT a fade grid)", "path": "~/.hermes/cache/scratch/f5/eurusd_daily_fred.csv"}
+    ],
+    "tools_hits": [
+      {"file": "tools/extend_fx_horizon.py", "line": 38, "kind": "PRODUCTION constant", "name": "RUNNER", "path": "~/.hermes/cache/scratch/run_pass30y.sh"},
+      {"file": "tools/extend_fx_horizon.py", "line": 230, "kind": "recorded provenance string", "path": "~/.hermes/cache/scratch/run_pass30y.sh"}
+    ],
+    "note": "Per the hard rule, listed not fixed. The execution_ac.py and extend_fx_horizon.py hits are NOT part of this unit's PRE_K3 defect (different artefacts: a FRED csv and a shell runner)."
+  },
+
+  "changes_made": {
+    "production_modules": "NONE (no edit to f1_fade_extreme.py / k3_fade_extreme.py / g1_fade_extreme.py)",
+    "tests": "NONE (no tests/test_respec_corpus_in_repo.py created - a test pinning 'resolve pre-K3 in-repo' cannot pass without the missing grid and would add a permanently-red test to the suite, which the hard rules forbid)",
+    "rationale": "Rule 1 says STOP and report when the in-repo corpus differs. It differs."
+  },
+
+  "commands": [
+    "ls ~/.hermes/cache/scratch/g1_reports",
+    "find . -name 'Apex_FadeExtreme_*.htm'",
+    "grep -rn 'cache/scratch' src/ tests/ tools/",
+    "/usr/bin/python3 ~/.hermes/cache/scratch/f1_probe.py",
+    "/usr/bin/python3 ~/.hermes/cache/scratch/f1_probe2.py",
+    "/usr/bin/python3 ~/.hermes/cache/scratch/f1_probe3.py",
+    "/usr/bin/python3 -m pytest tests/test_fix3_fade_extreme.py tests/test_f1_fade_extreme.py tests/test_fix2_fade_extreme.py tests/test_fade_extreme.py -p no:cacheprovider"
+  ],
+
+  "artifacts": [
+    "out/wave_repair/F1.json",
+    "~/.hermes/cache/scratch/f1_probe.py (ephemeral probe, not a repo artifact)",
+    "~/.hermes/cache/scratch/f1_probe2.py (ephemeral probe)",
+    "~/.hermes/cache/scratch/f1_probe3.py (ephemeral probe)"
+  ],
+
+  "recommendation_to_parent": [
+    "Do NOT repoint PRE_K3_GLOB to docs/multi_year_fade/ - it is the wrong book and the pinned tests would fail.",
+    "To restore green durably you must place the ACTUAL G1-fixed grid and K3 grid in-repo, e.g. copy them to docs/ from wherever the K3/G1 tester runs are archived, or regenerate them via the MT5 Strategy Tester (mt5-install + k3_tester.sh) and commit them under a tracked docs/ path.",
+    "If the grids are truly unrecoverable, the only remaining options are (a) re-baseline the pinned constants to the surviving corpus AND relabel the scientific claims (K3's improvement is measured against the G1-fixed book - changing the corpus invalidates that comparison), or (b) mark those tests xfail/skip with an explicit 'data unavailable' reason - both are out of this unit's mandate (they alter/weaken tests) and need the wave owner's decision.",
+    "Note there is NO .git in the repo, so history recovery of the pruned grids is not possible from this checkout."
+  ]
+}

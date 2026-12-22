@@ -1,0 +1,512 @@
+{
+  "best_cell": {
+    "gate_mult": 3.0,
+    "gross_bps_per_round_trip": 40.246751081982595,
+    "gross_usd": 476.2025477817674,
+    "net_usd_at_one_leg": 213.70798018254618,
+    "net_usd_at_two_legs": -48.78658741667505,
+    "status": "MEASURED",
+    "tp_atr_mult": 8.0,
+    "trades": 14,
+    "turnover_usd": 118320.7426636111
+  },
+  "cells": [
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": -1.167744824518801,
+      "gross_usd": -457.1372800676776,
+      "net_usd_at_one_leg": -9141.903288326826,
+      "net_usd_at_two_legs": -17826.669296585973,
+      "status": "MEASURED",
+      "tp_atr_mult": 1.5,
+      "trades": 474,
+      "turnover_usd": 3914701.8292806624
+    },
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": -0.011422661486821325,
+      "gross_usd": -3.9256814896126606,
+      "net_usd_at_one_leg": -7628.352260841257,
+      "net_usd_at_two_legs": -15252.778840192901,
+      "status": "MEASURED",
+      "tp_atr_mult": 2.0,
+      "trades": 416,
+      "turnover_usd": 3436748.514469977
+    },
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": 5.053917749465849,
+      "gross_usd": 1521.0404214820412,
+      "net_usd_at_one_leg": -5155.815717331365,
+      "net_usd_at_two_legs": -11832.67185614477,
+      "status": "MEASURED",
+      "tp_atr_mult": 3.0,
+      "trades": 365,
+      "turnover_usd": 3009626.3866636944
+    },
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": 3.184756672192376,
+      "gross_usd": 870.9272865284082,
+      "net_usd_at_one_leg": -5195.948095298443,
+      "net_usd_at_two_legs": -11262.823477125296,
+      "status": "MEASURED",
+      "tp_atr_mult": 4.5,
+      "trades": 334,
+      "turnover_usd": 2734674.5016122838
+    },
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": 7.259780222827241,
+      "gross_usd": 1826.6007654354712,
+      "net_usd_at_one_leg": -3755.267657215571,
+      "net_usd_at_two_legs": -9337.136079866614,
+      "status": "MEASURED",
+      "tp_atr_mult": 6.0,
+      "trades": 307,
+      "turnover_usd": 2516055.182623864
+    },
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": 6.100077882181721,
+      "gross_usd": 1301.6422675663432,
+      "net_usd_at_one_leg": -3432.220850855245,
+      "net_usd_at_two_legs": -8166.083969276833,
+      "status": "MEASURED",
+      "tp_atr_mult": 8.0,
+      "trades": 264,
+      "turnover_usd": 2133812.5392930307
+    },
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": 13.871213971359113,
+      "gross_usd": 2359.877796866993,
+      "net_usd_at_one_leg": -1414.4053359282366,
+      "net_usd_at_two_legs": -5188.688468723466,
+      "status": "MEASURED",
+      "tp_atr_mult": 12.0,
+      "trades": 211,
+      "turnover_usd": 1701277.048814618
+    },
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": 15.24815969089309,
+      "gross_usd": 2330.5112367200304,
+      "net_usd_at_one_leg": -1060.21871592553,
+      "net_usd_at_two_legs": -4450.948668571091,
+      "status": "MEASURED",
+      "tp_atr_mult": 16.0,
+      "trades": 190,
+      "turnover_usd": 1528388.529477377
+    },
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": 2.8093398016994704,
+      "gross_usd": 380.72953937705387,
+      "net_usd_at_one_leg": -2625.8433308646872,
+      "net_usd_at_two_legs": -5632.416201106428,
+      "status": "MEASURED",
+      "tp_atr_mult": 20.0,
+      "trades": 169,
+      "turnover_usd": 1355227.7981707195
+    },
+    {
+      "gate_mult": 1.5,
+      "gross_bps_per_round_trip": -2.151900248966539,
+      "gross_usd": -248.76652480132157,
+      "net_usd_at_one_leg": -2813.423206897897,
+      "net_usd_at_two_legs": -5378.079888994473,
+      "status": "MEASURED",
+      "tp_atr_mult": 24.0,
+      "trades": 148,
+      "turnover_usd": 1156031.8603094774
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": -10.928029670611132,
+      "gross_usd": -874.4346873795823,
+      "net_usd_at_one_leg": -2649.6251036068434,
+      "net_usd_at_two_legs": -4424.815519834105,
+      "status": "MEASURED",
+      "tp_atr_mult": 1.5,
+      "trades": 93,
+      "turnover_usd": 800175.9820722385
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": 0.931316596519347,
+      "gross_usd": 68.41332935454403,
+      "net_usd_at_one_leg": -1561.2684753109331,
+      "net_usd_at_two_legs": -3190.95027997641,
+      "status": "MEASURED",
+      "tp_atr_mult": 2.0,
+      "trades": 86,
+      "turnover_usd": 734587.2457360727
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": -3.462818815378196,
+      "gross_usd": -221.4605852886866,
+      "net_usd_at_one_leg": -1640.2766847076568,
+      "net_usd_at_two_legs": -3059.092784126627,
+      "status": "MEASURED",
+      "tp_atr_mult": 3.0,
+      "trades": 75,
+      "turnover_usd": 639538.4716785983
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": 9.473531833188972,
+      "gross_usd": 579.8039621859881,
+      "net_usd_at_one_leg": -777.9738051333655,
+      "net_usd_at_two_legs": -2135.7515724527193,
+      "status": "MEASURED",
+      "tp_atr_mult": 4.5,
+      "trades": 72,
+      "turnover_usd": 612025.1373988523
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": 8.742724409801182,
+      "gross_usd": 503.00510193734954,
+      "net_usd_at_one_leg": -773.389722308731,
+      "net_usd_at_two_legs": -2049.7845465548116,
+      "status": "MEASURED",
+      "tp_atr_mult": 6.0,
+      "trades": 68,
+      "turnover_usd": 575341.3677016365
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": 21.487394969487283,
+      "gross_usd": 1193.6950802954025,
+      "net_usd_at_one_leg": -38.75424145620468,
+      "net_usd_at_two_legs": -1271.2035632078118,
+      "status": "MEASURED",
+      "tp_atr_mult": 8.0,
+      "trades": 66,
+      "turnover_usd": 555532.7120809589
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": 16.870880484849533,
+      "gross_usd": 787.1661359995154,
+      "net_usd_at_one_leg": -247.9476354975742,
+      "net_usd_at_two_legs": -1283.0614069946637,
+      "status": "MEASURED",
+      "tp_atr_mult": 12.0,
+      "trades": 56,
+      "turnover_usd": 466582.7232351092
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": -14.849541712419553,
+      "gross_usd": -686.2192645213993,
+      "net_usd_at_one_leg": -1711.4208955370352,
+      "net_usd_at_two_legs": -2736.622526552671,
+      "status": "MEASURED",
+      "tp_atr_mult": 16.0,
+      "trades": 55,
+      "turnover_usd": 462114.7762071832
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": -43.343316800163336,
+      "gross_usd": -1939.958439925483,
+      "net_usd_at_one_leg": -2932.913782687453,
+      "net_usd_at_two_legs": -3925.8691254494233,
+      "status": "MEASURED",
+      "tp_atr_mult": 20.0,
+      "trades": 53,
+      "turnover_usd": 447579.60007300886
+    },
+    {
+      "gate_mult": 2.0,
+      "gross_bps_per_round_trip": -41.03741234591545,
+      "gross_usd": -1836.71736252147,
+      "net_usd_at_one_leg": -2829.654596089378,
+      "net_usd_at_two_legs": -3822.5918296572863,
+      "status": "MEASURED",
+      "tp_atr_mult": 24.0,
+      "trades": 53,
+      "turnover_usd": 447571.4372629742
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": -33.16480355046789,
+      "gross_usd": -940.3021181296938,
+      "net_usd_at_one_leg": -1569.3003408679363,
+      "net_usd_at_two_legs": -2198.2985636061785,
+      "status": "MEASURED",
+      "tp_atr_mult": 1.5,
+      "trades": 32,
+      "turnover_usd": 283524.1031049099
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": -29.678697409522353,
+      "gross_usd": -811.900826565998,
+      "net_usd_at_one_leg": -1418.801445849496,
+      "net_usd_at_two_legs": -2025.702065132994,
+      "status": "MEASURED",
+      "tp_atr_mult": 2.0,
+      "trades": 31,
+      "turnover_usd": 273563.49753594684
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": -26.52284411941068,
+      "gross_usd": -626.0158244075997,
+      "net_usd_at_one_leg": -1149.6459826951334,
+      "net_usd_at_two_legs": -1673.2761409826671,
+      "status": "MEASURED",
+      "tp_atr_mult": 3.0,
+      "trades": 27,
+      "turnover_usd": 236028.91966983717
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": -20.103782845485192,
+      "gross_usd": -454.65294657886477,
+      "net_usd_at_one_leg": -956.3732296407804,
+      "net_usd_at_two_legs": -1458.0935127026962,
+      "status": "MEASURED",
+      "tp_atr_mult": 4.5,
+      "trades": 26,
+      "turnover_usd": 226152.93354154416
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": -21.674216984772958,
+      "gross_usd": -490.1687753322366,
+      "net_usd_at_one_leg": -991.8890583941522,
+      "net_usd_at_two_legs": -1493.609341456068,
+      "status": "MEASURED",
+      "tp_atr_mult": 6.0,
+      "trades": 26,
+      "turnover_usd": 226152.93354154416
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": -6.727309412516417,
+      "gross_usd": -152.14007584822298,
+      "net_usd_at_one_leg": -653.8603589101388,
+      "net_usd_at_two_legs": -1155.5806419720543,
+      "status": "MEASURED",
+      "tp_atr_mult": 8.0,
+      "trades": 26,
+      "turnover_usd": 226152.93354154416
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": 4.8973233319040155,
+      "gross_usd": 88.34775164198031,
+      "net_usd_at_one_leg": -311.86982382598705,
+      "net_usd_at_two_legs": -712.0873992939545,
+      "status": "MEASURED",
+      "tp_atr_mult": 12.0,
+      "trades": 21,
+      "turnover_usd": 180400.07909306622
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": -12.98893285828029,
+      "gross_usd": -234.3204514968291,
+      "net_usd_at_one_leg": -634.5380269647965,
+      "net_usd_at_two_legs": -1034.755602432764,
+      "status": "MEASURED",
+      "tp_atr_mult": 16.0,
+      "trades": 21,
+      "turnover_usd": 180400.07909306622
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": -48.76004000967899,
+      "gross_usd": -879.6315074327164,
+      "net_usd_at_one_leg": -1279.8490829006837,
+      "net_usd_at_two_legs": -1680.0666583686511,
+      "status": "MEASURED",
+      "tp_atr_mult": 20.0,
+      "trades": 21,
+      "turnover_usd": 180400.07909306622
+    },
+    {
+      "gate_mult": 2.5,
+      "gross_bps_per_round_trip": -42.781794479802564,
+      "gross_usd": -771.7839107899686,
+      "net_usd_at_one_leg": -1172.001486257936,
+      "net_usd_at_two_legs": -1572.2190617259034,
+      "status": "MEASURED",
+      "tp_atr_mult": 24.0,
+      "trades": 21,
+      "turnover_usd": 180400.07909306622
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": -21.615531581069664,
+      "gross_usd": -318.4546141967713,
+      "net_usd_at_one_leg": -645.2990218606867,
+      "net_usd_at_two_legs": -972.143429524602,
+      "status": "MEASURED",
+      "tp_atr_mult": 1.5,
+      "trades": 17,
+      "turnover_usd": 147326.75576466773
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": -15.162243391131398,
+      "gross_usd": -194.38460959025238,
+      "net_usd_at_one_leg": -478.8031123483695,
+      "net_usd_at_two_legs": -763.2216151064866,
+      "status": "MEASURED",
+      "tp_atr_mult": 2.0,
+      "trades": 15,
+      "turnover_usd": 128203.06637733476
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": 12.80134637799721,
+      "gross_usd": 151.46648105387578,
+      "net_usd_at_one_leg": -111.02808654534545,
+      "net_usd_at_two_legs": -373.5226541445667,
+      "status": "MEASURED",
+      "tp_atr_mult": 3.0,
+      "trades": 14,
+      "turnover_usd": 118320.7426636111
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": 19.7798087007587,
+      "gross_usd": 234.0361655217926,
+      "net_usd_at_one_leg": -28.458402077428616,
+      "net_usd_at_two_legs": -290.95296967664984,
+      "status": "MEASURED",
+      "tp_atr_mult": 4.5,
+      "trades": 14,
+      "turnover_usd": 118320.7426636111
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": 14.592332004384748,
+      "gross_usd": 172.65755599527841,
+      "net_usd_at_one_leg": -89.83701160394281,
+      "net_usd_at_two_legs": -352.33157920316404,
+      "status": "MEASURED",
+      "tp_atr_mult": 6.0,
+      "trades": 14,
+      "turnover_usd": 118320.7426636111
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": 40.246751081982595,
+      "gross_usd": 476.2025477817674,
+      "net_usd_at_one_leg": 213.70798018254618,
+      "net_usd_at_two_legs": -48.78658741667505,
+      "status": "MEASURED",
+      "tp_atr_mult": 8.0,
+      "trades": 14,
+      "turnover_usd": 118320.7426636111
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": -20.987288493611818,
+      "gross_usd": -190.8844516938423,
+      "net_usd_at_one_leg": -392.6623784668452,
+      "net_usd_at_two_legs": -594.440305239848,
+      "status": "MEASURED",
+      "tp_atr_mult": 12.0,
+      "trades": 11,
+      "turnover_usd": 90952.41233851832
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": -2.0597477352535716,
+      "gross_usd": -18.73390253301121,
+      "net_usd_at_one_leg": -220.5118293060141,
+      "net_usd_at_two_legs": -422.28975607901697,
+      "status": "MEASURED",
+      "tp_atr_mult": 16.0,
+      "trades": 11,
+      "turnover_usd": 90952.41233851832
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": -84.86773855307062,
+      "gross_usd": -771.8925551116447,
+      "net_usd_at_one_leg": -973.6704818846476,
+      "net_usd_at_two_legs": -1175.4484086576504,
+      "status": "MEASURED",
+      "tp_atr_mult": 20.0,
+      "trades": 11,
+      "turnover_usd": 90952.41233851832
+    },
+    {
+      "gate_mult": 3.0,
+      "gross_bps_per_round_trip": -84.86773855307062,
+      "gross_usd": -771.8925551116447,
+      "net_usd_at_one_leg": -973.6704818846476,
+      "net_usd_at_two_legs": -1175.4484086576504,
+      "status": "MEASURED",
+      "tp_atr_mult": 24.0,
+      "trades": 11,
+      "turnover_usd": 90952.41233851832
+    }
+  ],
+  "cells_clearing_one_leg": 1,
+  "cells_clearing_two_legs": 0,
+  "clearing_cells_detail": [
+    {
+      "biggest_share_of_gross": 0.9135778058314584,
+      "biggest_trade_usd": 435.0480787338174,
+      "gate_mult": 3.0,
+      "gross_usd": 476.2025477817675,
+      "mean_usd": 34.01446769869768,
+      "mean_without_the_biggest_usd": 3.165728388303854,
+      "note": "a cell whose gross is carried by one trade has no measurable edge; the leave-one-out mean is the number that would have to survive a held-out window",
+      "sd_usd": 202.53740156532635,
+      "t_stat": 0.6283801576321004,
+      "tp_atr_mult": 8.0,
+      "trades": 14,
+      "trades_per_year": 2.3333333333333335,
+      "winners": 3,
+      "worst_trade_usd": -110.48946439797989
+    }
+  ],
+  "cost_readings_bps_per_round_trip": {
+    "one_leg": 22.185,
+    "two_legs": 44.37,
+    "why_two_readings": "A2 states round_trip = TWO position changes -> 2 x 22.185 bps and its arithmetic reproduces the recorded books exactly. K2 charges 22.2 bps for the round trip. The two readings differ by a factor of two and the programme has not reconciled them, so every verdict below is stated against BOTH."
+  },
+  "instrument": "GBPJPY",
+  "measurement_path": "faithful Python port (src/mql5bots/respec/g3_vol_expansion.simulate_years) over the real GBPJPY H1 bars the tester ran on. NOT a Strategy Tester run.",
+  "n_bars": 49713,
+  "not_measured_rule": "a cell with 0 trades has no edge, no turnover and no net: None, never 0",
+  "params": {
+    "gate_mult": [
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "tp_atr_mult": [
+      1.5,
+      2.0,
+      3.0,
+      4.5,
+      6.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0
+    ]
+  },
+  "purpose": "does the gross edge the gate requires exist inside the rule's own parameter space?",
+  "unit": "R2",
+  "verdict": "some cells reach the one-leg reading; see cells_clearing_one_leg",
+  "wave": "WAVE_PARAMS",
+  "window": [
+    "2019",
+    "2024"
+  ]
+}
