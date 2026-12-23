@@ -77,6 +77,16 @@ The panel was compiled with a bundled Wine and MetaEditor toolchain: 0 errors, 0
 
 No performance claim is made for this panel. It reports an enforcement event, not a return.
 
+Who this is for
+
+A signal provider, EA vendor or trading-room operator who is asked why the system did not trade, and who needs an on-chart enforcement record: the refusals, the rule each names, the gate's own reason string and the record identity.
+
+A small funded-account desk that wants a refusal record it can point at during a review.
+
+Who this is not for
+
+A buyer who wants a certification, a regulator attestation or a seal verified by the panel. The panel shows the verify line only, is read-only and makes no performance claim.
+
 ============================================================
 [FIELD 4] CATEGORY / TYPE
 ============================================================

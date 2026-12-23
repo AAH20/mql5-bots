@@ -244,4 +244,8 @@ Growth needed for **$50,000** cumulative net by month 36: **0.0566** per month i
 
 A visual, self-contained version of this playbook is `dist/ICP_ATTRACTION.html` (rebuild: `python3 -m mql5bots.gtm.cli page --out dist/ICP_ATTRACTION.html`). A PDF print of it is `dist/ICP_ATTRACTION.pdf` (same command plus `--pdf dist/ICP_ATTRACTION.pdf`; needs a local Chrome/Chromium). Each panel submission kit (`dist/<Panel>/<Panel>_SUBMISSION_KIT.pdf`) carries the attraction ranking as an internal, ILLUSTRATIVE appendix page and appends those PDF pages after the kit pages (rebuild: `python3 dist/_generator/build_submission_kits.py`).
 
+## Listing bridge (compliant, no figures)
+
+The internal page itself is not uploaded to MQL5 Market: rule IV.3 forbids money and profit figures and IV.10 forbids external links. The listing carries a buyer-facing "Who this is for" block instead (`src/mql5bots/gtm/listing_copy.py`, mapping in `LEAD_ICP`), appended to each panel's FULL DESCRIPTION in `dist/<Panel>/listing.txt` and `SUBMISSION_PAYLOAD.txt` FIELD 3, and copied into the kit paste pages by the kit generator. The kit appendix stays marked NOT PART OF THE MQL5 MARKET SUBMISSION AND NOT UPLOADED.
+
 _Replace every assumption with measured pipeline data before using any figure externally._

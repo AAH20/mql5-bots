@@ -71,6 +71,18 @@ The panel was compiled with a bundled Wine and MetaEditor toolchain: 0 errors, 0
 
 No performance claim is made for this panel. It reports a read-out of the account's own state, not a return.
 
+Who this is for
+
+A trader on a prop-firm evaluation or funded account with a daily-loss or maximum-drawdown cap, who wants to see the risk amount, the risk-first position size, the exposure, the margin estimate and the money at stop on the chart. The live unrealised row names a loss as Unrealised P/L: LOSS and shows its value rather than a bare negative.
+
+An educator or coach enforcing a risk rule who wants the account's own risk numbers on the chart instead of a student's screenshot.
+
+A small funded-account desk that wants the same read-out per trader.
+
+Who this is not for
+
+A trader who wants an auto-close tool or a trade manager, or who wants a profit forecast. The panel is read-only: it sizes no position on the account and holds no risk budget. It is not a signal, not an Expert Advisor that trades and not a strategy; it makes no performance claim.
+
 ============================================================
 [FIELD 4] CATEGORY / TYPE
 ============================================================

@@ -80,6 +80,20 @@ The panel was compiled with a bundled Wine and MetaEditor toolchain, and the com
 
 No performance claim is made for this panel.
 
+Who this is for
+
+A manual trader on a single account who keeps results in a spreadsheet, or keeps none at all. If there is no record of the account's own closed deals to review, this panel is a read-only view of those numbers computed from the deal book itself.
+
+A trading educator or community owner whose students arrive without recorded numbers and who wants a chart window to point at during a review.
+
+A trader who already runs several Market utilities and wants a journal read-out to start the set.
+
+A broker or academy partner that wants to hand its traders a read-only journal panel.
+
+Who this is not for
+
+A trader who wants signals, EA recommendations or a panel that can place orders. The panel is read-only and places nothing. It is not a strategy and makes no performance claim.
+
 ========================================================================
 [CATEGORY]
 ========================================================================
