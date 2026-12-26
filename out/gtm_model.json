@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:04:56Z",
+  "generated_at": "2026-12-26T17:45:15Z",
   "illustrative": true,
   "disclaimer": "ILLUSTRATIVE planning model \u2014 NOT verified buyers, pricing, demand or signed contracts; ranges are assumptions to be replaced by measured data.",
   "icp_count": 8,
@@ -823,5 +823,329 @@
     "first_win_days_min": 10,
     "first_win_icp": "ICP-06",
     "note": "ILLUSTRATIVE - the weights, rates and cycles are planning assumptions, not a measured forecast; no pipeline or buyers exist."
+  },
+  "channel_coverage": {
+    "illustrative": true,
+    "rules": [
+      {
+        "needles": [
+          "MQL5 Market search",
+          "seller's other products"
+        ],
+        "channel": "MQL5 Market search"
+      },
+      {
+        "needles": [
+          "CodeBase",
+          "MQL5 blog"
+        ],
+        "channel": "MQL5 blog / CodeBase"
+      },
+      {
+        "needles": [
+          "WhatsApp",
+          "Facebook"
+        ],
+        "channel": "WhatsApp / Facebook (MENA)"
+      },
+      {
+        "needles": [
+          "prop-firm community"
+        ],
+        "channel": "Prop-firm communities"
+      },
+      {
+        "needles": [
+          "broker channel"
+        ],
+        "channel": "Broker channel"
+      },
+      {
+        "needles": [
+          "prop networks"
+        ],
+        "channel": "Prop networks"
+      },
+      {
+        "needles": [
+          "systematic-trading communities"
+        ],
+        "channel": "Systematic-trading communities"
+      },
+      {
+        "needles": [
+          "terminal showcase"
+        ],
+        "channel": "Terminal showcase"
+      },
+      {
+        "needles": [
+          "educator referrals"
+        ],
+        "channel": "Educator referrals"
+      },
+      {
+        "needles": [
+          "direct channel"
+        ],
+        "channel": "Direct channel"
+      }
+    ],
+    "rows": [
+      {
+        "channel": "MQL5 Market search",
+        "icps": [
+          "ICP-01",
+          "ICP-02",
+          "ICP-03",
+          "ICP-04",
+          "ICP-06"
+        ],
+        "icp_count": 5,
+        "attraction_mass": 359,
+        "mass_share": 0.6468,
+        "tier_a_icps": [
+          "ICP-01",
+          "ICP-02"
+        ],
+        "top_icp": "ICP-02",
+        "unique_to_channel": []
+      },
+      {
+        "channel": "Broker channel",
+        "icps": [
+          "ICP-02",
+          "ICP-04",
+          "ICP-05",
+          "ICP-07",
+          "ICP-08"
+        ],
+        "icp_count": 5,
+        "attraction_mass": 351,
+        "mass_share": 0.6324,
+        "tier_a_icps": [
+          "ICP-02"
+        ],
+        "top_icp": "ICP-02",
+        "unique_to_channel": []
+      },
+      {
+        "channel": "MQL5 blog / CodeBase",
+        "icps": [
+          "ICP-01",
+          "ICP-03",
+          "ICP-04"
+        ],
+        "icp_count": 3,
+        "attraction_mass": 220,
+        "mass_share": 0.3964,
+        "tier_a_icps": [
+          "ICP-01"
+        ],
+        "top_icp": "ICP-01",
+        "unique_to_channel": []
+      },
+      {
+        "channel": "WhatsApp / Facebook (MENA)",
+        "icps": [
+          "ICP-01",
+          "ICP-05",
+          "ICP-08"
+        ],
+        "icp_count": 3,
+        "attraction_mass": 208,
+        "mass_share": 0.3748,
+        "tier_a_icps": [
+          "ICP-01"
+        ],
+        "top_icp": "ICP-01",
+        "unique_to_channel": []
+      },
+      {
+        "channel": "Prop-firm communities",
+        "icps": [
+          "ICP-02"
+        ],
+        "icp_count": 1,
+        "attraction_mass": 82,
+        "mass_share": 0.1477,
+        "tier_a_icps": [
+          "ICP-02"
+        ],
+        "top_icp": "ICP-02",
+        "unique_to_channel": []
+      },
+      {
+        "channel": "Educator referrals",
+        "icps": [
+          "ICP-05"
+        ],
+        "icp_count": 1,
+        "attraction_mass": 70,
+        "mass_share": 0.1261,
+        "tier_a_icps": [],
+        "top_icp": "ICP-05",
+        "unique_to_channel": []
+      },
+      {
+        "channel": "Systematic-trading communities",
+        "icps": [
+          "ICP-03"
+        ],
+        "icp_count": 1,
+        "attraction_mass": 69,
+        "mass_share": 0.1243,
+        "tier_a_icps": [],
+        "top_icp": "ICP-03",
+        "unique_to_channel": []
+      },
+      {
+        "channel": "Direct channel",
+        "icps": [
+          "ICP-07"
+        ],
+        "icp_count": 1,
+        "attraction_mass": 66,
+        "mass_share": 0.1189,
+        "tier_a_icps": [],
+        "top_icp": "ICP-07",
+        "unique_to_channel": []
+      },
+      {
+        "channel": "Prop networks",
+        "icps": [
+          "ICP-07"
+        ],
+        "icp_count": 1,
+        "attraction_mass": 66,
+        "mass_share": 0.1189,
+        "tier_a_icps": [],
+        "top_icp": "ICP-07",
+        "unique_to_channel": []
+      },
+      {
+        "channel": "Terminal showcase",
+        "icps": [
+          "ICP-06"
+        ],
+        "icp_count": 1,
+        "attraction_mass": 57,
+        "mass_share": 0.1027,
+        "tier_a_icps": [],
+        "top_icp": "ICP-06",
+        "unique_to_channel": []
+      }
+    ],
+    "icp_matrix": [
+      {
+        "icp_id": "ICP-02",
+        "name": "Prop-firm challenge trader (risk-capped)",
+        "score": 82,
+        "tier": "A",
+        "channels": [
+          "MQL5 Market search",
+          "Prop-firm communities",
+          "Broker channel"
+        ],
+        "channel_count": 3
+      },
+      {
+        "icp_id": "ICP-01",
+        "name": "Journal-less discretionary trader",
+        "score": 78,
+        "tier": "A",
+        "channels": [
+          "MQL5 Market search",
+          "MQL5 blog / CodeBase",
+          "WhatsApp / Facebook (MENA)"
+        ],
+        "channel_count": 3
+      },
+      {
+        "icp_id": "ICP-04",
+        "name": "Signal seller / EA vendor who must show refusals",
+        "score": 73,
+        "tier": "B",
+        "channels": [
+          "MQL5 blog / CodeBase",
+          "MQL5 Market search",
+          "Broker channel"
+        ],
+        "channel_count": 3
+      },
+      {
+        "icp_id": "ICP-05",
+        "name": "Trading educator / coach / community owner",
+        "score": 70,
+        "tier": "B",
+        "channels": [
+          "Educator referrals",
+          "WhatsApp / Facebook (MENA)",
+          "Broker channel"
+        ],
+        "channel_count": 3
+      },
+      {
+        "icp_id": "ICP-03",
+        "name": "News-window-averse systematic trader",
+        "score": 69,
+        "tier": "B",
+        "channels": [
+          "MQL5 Market search",
+          "MQL5 blog / CodeBase",
+          "Systematic-trading communities"
+        ],
+        "channel_count": 3
+      },
+      {
+        "icp_id": "ICP-07",
+        "name": "Small prop desk / funded-account operator",
+        "score": 66,
+        "tier": "B",
+        "channels": [
+          "Broker channel",
+          "Prop networks",
+          "Direct channel"
+        ],
+        "channel_count": 3
+      },
+      {
+        "icp_id": "ICP-08",
+        "name": "Broker or academy distribution partner",
+        "score": 60,
+        "tier": "B",
+        "channels": [
+          "Broker channel",
+          "WhatsApp / Facebook (MENA)"
+        ],
+        "channel_count": 2
+      },
+      {
+        "icp_id": "ICP-06",
+        "name": "MT5 utility collector / panel power-user",
+        "score": 57,
+        "tier": "B",
+        "channels": [
+          "MQL5 Market search",
+          "Terminal showcase"
+        ],
+        "channel_count": 2
+      }
+    ],
+    "totals": {
+      "icps": 8,
+      "channels": 10,
+      "memberships": 22,
+      "mean_channels_per_icp": 2.75,
+      "score_total": 555,
+      "single_channel_icps": [],
+      "tier_a_icps": [
+        "ICP-01",
+        "ICP-02"
+      ],
+      "max_mass_channel": "MQL5 Market search",
+      "max_membership_overlap": 3
+    },
+    "note": "ILLUSTRATIVE - channel reach is derived from the declared channels on each ICP record and the attraction score; no reach, cost or response rate is measured. mass_share is relative to the summed ICP scores, so shares sum above 100 % where channels overlap."
   }
 }

@@ -100,6 +100,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;colo
   footer{margin-top:12px;padding:6px 0 0;font-size:9.5px}
   #pipeline{break-before:page;page-break-before:always}
   #cards{break-before:page;page-break-before:always}
+  #channels{break-before:page;page-break-before:always}
   #growth{break-before:page;page-break-before:always}
   .keep{break-inside:avoid;page-break-inside:avoid}
 }</style></head><body>
@@ -108,7 +109,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;colo
 <h1>Who the four panels are for, and how the pipeline compounds</h1>
 <p class="lede">Ideal customer profiles scored for attraction, the time to parallel contracts across the 12-squad motion, and the growth-rate model - all read from the gtm layer (<code>src/mql5bots/gtm</code>).</p>
 <div class="disclaimer"><b>ILLUSTRATIVE</b> planning model - NOT verified buyers, pricing, demand or signed contracts. No listing is live and no sales exist; every commercial number on this page is an assumption to be replaced by measured data.</div>
-<nav class="toc"><a href="#state">Measured state</a><a href="#ladder">Product ladder</a><a href="#ranking">Attraction ranking</a><a href="#robust">Rank robustness</a><a href="#cards">ICP cards</a><a href="#pipeline">Parallel contracts</a><a href="#desk">Desk plan</a><a href="#growth">Growth rate</a></nav>
+<nav class="toc"><a href="#state">Measured state</a><a href="#ladder">Product ladder</a><a href="#ranking">Attraction ranking</a><a href="#robust">Rank robustness</a><a href="#cards">ICP cards</a><a href="#pipeline">Parallel contracts</a><a href="#desk">Desk plan</a><a href="#channels">Channels</a><a href="#growth">Growth rate</a></nav>
 </div></header>
 <section id="state" class="wrap"><h2>Measured state on disk (not a model)</h2>
 <p class="sub">What is true on this host today - the only non-illustrative block.</p>
@@ -313,6 +314,32 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;colo
 </tbody></table></div>
 <p class="note">Totals - attraction-weighted: <b>3.45 contracts/month</b>, <b>$267.67 net/month</b>; value-weighted: <b>7.08 contracts/month</b>, <b>$1,090.75 net/month</b>. First possible paid contract: <code>ICP-06</code> in <b>10 days</b> (ramp + that ICP's cycle). The value apportionment puts 7 of 12 squads on <code>ICP-06</code> (net/slot-day $60.27) -- read it as a statement of that cycle and bundle assumption, not a forecast. Source: <code>allocate.desk_plan</code>.</p>
 </div></section>
+<section id="channels" class="wrap"><h2>Channel coverage - where the 8 ICPs are reachable (illustrative)</h2>
+<p class="sub">Derived from the declared channels on each ICP record and the attraction score. Attraction mass = the sum of the scores a channel reaches; mass share is of the summed ICP score (555), so shares sum above 100% where channels overlap. No reach, cost or response rate is measured.</p>
+<div class="card scroll"><table class="zebra"><thead><tr><th>Channel</th><th>ICPs reached</th><th>Count</th><th>Attraction mass</th><th>Mass share</th><th>Tier A ICPs</th></tr></thead><tbody>
+<tr><td><b>MQL5 Market search</b></td><td><code>ICP-01, ICP-02, ICP-03, ICP-04, ICP-06</code></td><td class="num">5</td><td class="num">359</td><td class="num">64.7%</td><td>ICP-01, ICP-02</td></tr>
+<tr><td><b>Broker channel</b></td><td><code>ICP-02, ICP-04, ICP-05, ICP-07, ICP-08</code></td><td class="num">5</td><td class="num">351</td><td class="num">63.2%</td><td>ICP-02</td></tr>
+<tr><td><b>MQL5 blog / CodeBase</b></td><td><code>ICP-01, ICP-03, ICP-04</code></td><td class="num">3</td><td class="num">220</td><td class="num">39.6%</td><td>ICP-01</td></tr>
+<tr><td><b>WhatsApp / Facebook (MENA)</b></td><td><code>ICP-01, ICP-05, ICP-08</code></td><td class="num">3</td><td class="num">208</td><td class="num">37.5%</td><td>ICP-01</td></tr>
+<tr><td><b>Prop-firm communities</b></td><td><code>ICP-02</code></td><td class="num">1</td><td class="num">82</td><td class="num">14.8%</td><td>ICP-02</td></tr>
+<tr><td><b>Educator referrals</b></td><td><code>ICP-05</code></td><td class="num">1</td><td class="num">70</td><td class="num">12.6%</td><td>-</td></tr>
+<tr><td><b>Systematic-trading communities</b></td><td><code>ICP-03</code></td><td class="num">1</td><td class="num">69</td><td class="num">12.4%</td><td>-</td></tr>
+<tr><td><b>Direct channel</b></td><td><code>ICP-07</code></td><td class="num">1</td><td class="num">66</td><td class="num">11.9%</td><td>-</td></tr>
+<tr><td><b>Prop networks</b></td><td><code>ICP-07</code></td><td class="num">1</td><td class="num">66</td><td class="num">11.9%</td><td>-</td></tr>
+<tr><td><b>Terminal showcase</b></td><td><code>ICP-06</code></td><td class="num">1</td><td class="num">57</td><td class="num">10.3%</td><td>-</td></tr>
+</tbody></table></div>
+<p class="note">8 ICPs across 10 channels, 22 memberships (mean 2.75 per ICP; max overlap 3; single-channel ICPs: none). Largest mass: <b>MQL5 Market search</b>. Source: <code>channels.coverage</code>.</p>
+<div class="card scroll"><table class="zebra"><thead><tr><th>ICP</th><th>Attraction</th><th>Tier</th><th>Channels (count)</th></tr></thead><tbody>
+<tr><td><code>ICP-02</code></td><td class="num">82</td><td>A</td><td>MQL5 Market search, Prop-firm communities, Broker channel (3)</td></tr>
+<tr><td><code>ICP-01</code></td><td class="num">78</td><td>A</td><td>MQL5 Market search, MQL5 blog / CodeBase, WhatsApp / Facebook (MENA) (3)</td></tr>
+<tr><td><code>ICP-04</code></td><td class="num">73</td><td>B</td><td>MQL5 blog / CodeBase, MQL5 Market search, Broker channel (3)</td></tr>
+<tr><td><code>ICP-05</code></td><td class="num">70</td><td>B</td><td>Educator referrals, WhatsApp / Facebook (MENA), Broker channel (3)</td></tr>
+<tr><td><code>ICP-03</code></td><td class="num">69</td><td>B</td><td>MQL5 Market search, MQL5 blog / CodeBase, Systematic-trading communities (3)</td></tr>
+<tr><td><code>ICP-07</code></td><td class="num">66</td><td>B</td><td>Broker channel, Prop networks, Direct channel (3)</td></tr>
+<tr><td><code>ICP-08</code></td><td class="num">60</td><td>B</td><td>Broker channel, WhatsApp / Facebook (MENA) (2)</td></tr>
+<tr><td><code>ICP-06</code></td><td class="num">57</td><td>B</td><td>MQL5 Market search, Terminal showcase (2)</td></tr>
+</tbody></table></div>
+</section>
 <section id="growth" class="wrap"><h2>Growth-rate model (monthly compounding, illustrative)</h2>
 <p class="sub">Assumptions: new buyers/month <b>8.0</b>, monthly growth in new buyers <b>0.03</b>, panels per buyer <b>1.25</b>, average list price <b>$56.5</b>, commission <b>0.2</b>, horizon <b>36 months</b>.</p>
 <div class="grid g4">
@@ -353,5 +380,5 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;colo
 </tbody></table></div>
 <p class="note">Growth needed to reach <b>$50,000</b> cumulative net by month 36: <b>5.66%</b> per month in new buyers against the base 3.00% (declared search bound 100%/month; reachable: True). Source: <code>robust.required_growth</code>.</p>
 </section>
-<footer><div class="wrap">Generated from <code>src/mql5bots/gtm</code> (rank_icps, robust.rank_robustness, parallel_vs_serial, robust.capacity_plan, allocate.desk_plan, growth.project, robust.scenarios/sensitivity/required_growth) - rebuild with <code>python3 -m mql5bots.gtm.cli page --out dist/ICP_ATTRACTION.html --pdf dist/ICP_ATTRACTION.pdf</code>. Offline: no external scripts, fonts or images. Planning arithmetic only; no performance claim is made for any product.</div></footer>
+<footer><div class="wrap">Generated from <code>src/mql5bots/gtm</code> (rank_icps, robust.rank_robustness, parallel_vs_serial, robust.capacity_plan, allocate.desk_plan, channels.coverage, growth.project, robust.scenarios/sensitivity/required_growth) - rebuild with <code>python3 -m mql5bots.gtm.cli page --out dist/ICP_ATTRACTION.html --pdf dist/ICP_ATTRACTION.pdf</code>. Offline: no external scripts, fonts or images. Planning arithmetic only; no performance claim is made for any product.</div></footer>
 </body></html>

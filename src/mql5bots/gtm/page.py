@@ -15,6 +15,7 @@ import tempfile
 from typing import Any, Dict, List
 
 from . import allocate as allocate_mod
+from . import channels as channels_mod
 from . import growth as growth_mod
 from . import pipeline as pipe_mod
 from . import robust as robust_mod
@@ -129,6 +130,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;colo
   footer{margin-top:12px;padding:6px 0 0;font-size:9.5px}
   #pipeline{break-before:page;page-break-before:always}
   #cards{break-before:page;page-break-before:always}
+  #channels{break-before:page;page-break-before:always}
   #growth{break-before:page;page-break-before:always}
   .keep{break-inside:avoid;page-break-inside:avoid}
 }"""
@@ -194,6 +196,7 @@ def build_page() -> str:
     sens = robust_mod.sensitivity()
     greq = robust_mod.required_growth(50000, 36)
     dp = allocate_mod.desk_plan()
+    cov = channels_mod.coverage()
     p: List[str] = []
 
     p.append("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">")
@@ -215,7 +218,7 @@ def build_page() -> str:
              "<a href=\"#ranking\">Attraction ranking</a><a href=\"#robust\">Rank robustness</a>"
              "<a href=\"#cards\">ICP cards</a>"
              "<a href=\"#pipeline\">Parallel contracts</a><a href=\"#desk\">Desk plan</a>"
-             "<a href=\"#growth\">Growth rate</a></nav>")
+             "<a href=\"#channels\">Channels</a><a href=\"#growth\">Growth rate</a></nav>")
     p.append("</div></header>")
 
     # measured state
@@ -410,6 +413,39 @@ def build_page() -> str:
                  _topv["net_per_slot_day_usd"]))
     p.append("</div></section>")
 
+    # channel coverage
+    p.append("<section id=\"channels\" class=\"wrap\"><h2>Channel coverage - where the 8 ICPs are reachable (illustrative)</h2>")
+    p.append("<p class=\"sub\">Derived from the declared channels on each ICP record and the attraction "
+             "score. Attraction mass = the sum of the scores a channel reaches; mass share is of the "
+             "summed ICP score (%d), so shares sum above 100%% where channels overlap. No reach, cost "
+             "or response rate is measured.</p>" % cov["totals"]["score_total"])
+    p.append("<div class=\"card scroll\"><table class=\"zebra\"><thead><tr><th>Channel</th>"
+             "<th>ICPs reached</th><th>Count</th><th>Attraction mass</th><th>Mass share</th>"
+             "<th>Tier A ICPs</th></tr></thead><tbody>")
+    for r in cov["rows"]:
+        p.append("<tr><td><b>%s</b></td><td><code>%s</code></td><td class=\"num\">%d</td>"
+                 "<td class=\"num\">%d</td><td class=\"num\">%.1f%%</td><td>%s</td></tr>" % (
+                     _e(r["channel"]), _e(", ".join(r["icps"])), r["icp_count"],
+                     r["attraction_mass"], 100.0 * r["mass_share"],
+                     _e(", ".join(r["tier_a_icps"]) or "-")))
+    p.append("</tbody></table></div>")
+    tt = cov["totals"]
+    p.append("<p class=\"note\">%d ICPs across %d channels, %d memberships (mean %.2f per ICP; "
+             "max overlap %d; single-channel ICPs: %s). Largest mass: <b>%s</b>. "
+             "Source: <code>channels.coverage</code>.</p>" % (
+                 tt["icps"], tt["channels"], tt["memberships"], tt["mean_channels_per_icp"],
+                 tt["max_membership_overlap"],
+                 _e(", ".join(tt["single_channel_icps"]) or "none"), _e(tt["max_mass_channel"])))
+    p.append("<div class=\"card scroll\"><table class=\"zebra\"><thead><tr><th>ICP</th>"
+             "<th>Attraction</th><th>Tier</th><th>Channels (count)</th></tr></thead><tbody>")
+    for m in cov["icp_matrix"]:
+        p.append("<tr><td><code>%s</code></td><td class=\"num\">%d</td><td>%s</td>"
+                 "<td>%s (%d)</td></tr>" % (
+                     _e(m["icp_id"]), m["score"], _e(m["tier"]),
+                     _e(", ".join(m["channels"])), m["channel_count"]))
+    p.append("</tbody></table></div>")
+    p.append("</section>")
+
     # growth
     p.append("<section id=\"growth\" class=\"wrap\"><h2>Growth-rate model (monthly compounding, illustrative)</h2>")
     p.append("<p class=\"sub\">Assumptions: new buyers/month <b>%s</b>, monthly growth in new buyers "
@@ -503,7 +539,7 @@ def build_page() -> str:
 
     p.append("<footer><div class=\"wrap\">Generated from <code>src/mql5bots/gtm</code> "
              "(rank_icps, robust.rank_robustness, parallel_vs_serial, robust.capacity_plan, "
-             "allocate.desk_plan, growth.project, robust.scenarios/sensitivity/required_growth) - rebuild with "
+             "allocate.desk_plan, channels.coverage, growth.project, robust.scenarios/sensitivity/required_growth) - rebuild with "
              "<code>python3 -m mql5bots.gtm.cli page --out dist/ICP_ATTRACTION.html "
              "--pdf dist/ICP_ATTRACTION.pdf</code>. "
              "Offline: no external scripts, fonts or images. Planning arithmetic only; no "

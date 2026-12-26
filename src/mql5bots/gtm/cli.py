@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import allocate as allocate_mod
+from . import channels as channels_mod
 from . import growth as growth_mod
 from . import pipeline as pipe_mod
 from . import robust as robust_mod
@@ -59,6 +60,11 @@ def cmd_growth(args) -> int:
     return 0
 
 
+def cmd_channels(args) -> int:
+    print(json.dumps(channels_mod.coverage(), indent=2))
+    return 0
+
+
 def cmd_plan(args) -> int:
     out = allocate_mod.desk_plan(squads=args.squads, parallel_per_squad=args.parallel)
     print(json.dumps(out, indent=2))
@@ -101,6 +107,7 @@ def report() -> dict:
         "growth_sensitivity": robust_mod.sensitivity(),
         "growth_required_50000_usd_36m": robust_mod.required_growth(50000, 36),
         "desk_plan": allocate_mod.desk_plan(),
+        "channel_coverage": channels_mod.coverage(),
     }
 
 
@@ -231,6 +238,25 @@ def build_playbook() -> str:
                   ta["contracts_month"], ta["net_month_usd"], tv["contracts_month"],
                   tv["net_month_usd"], dp["first_win_icp"], dp["first_win_days_min"])]
 
+    cov = channels_mod.coverage()
+    lines += ["", "## Channel coverage — where the 8 ICPs are reachable (illustrative)", "",
+              "Derived from the declared channels on each ICP record; attraction mass = sum of "
+              "the attraction scores a channel reaches, and share is of the summed ICP score "
+              "(%d), so shares sum above 100%% where channels overlap." % cov["totals"]["score_total"],
+              "",
+              "| Channel | ICPs | Count | Attraction mass | Mass share | Tier A ICPs |",
+              "|---|---|---|---|---|---|"]
+    for r in cov["rows"]:
+        lines.append("| %s | %s | %d | %d | %.1f%% | %s |" % (
+            r["channel"], ", ".join(r["icps"]), r["icp_count"], r["attraction_mass"],
+            100.0 * r["mass_share"], ", ".join(r["tier_a_icps"]) or "-"))
+    tt = cov["totals"]
+    lines += ["", "Totals: %d ICPs across %d channels, %d memberships (mean %.2f per ICP; max "
+              "overlap %d; single-channel ICPs: %s). Largest mass: **%s**." % (
+                  tt["icps"], tt["channels"], tt["memberships"], tt["mean_channels_per_icp"],
+                  tt["max_membership_overlap"], ", ".join(tt["single_channel_icps"]) or "none",
+                  tt["max_mass_channel"])]
+
     g = growth_mod.project()
     a = g["assumptions"]
     lines += ["", "## Growth-rate model (monthly compounding, illustrative)", "",
@@ -321,7 +347,7 @@ def cmd_page(args) -> int:
         Path(args.out).write_text(text, encoding="utf-8")
     info = {"illustrative": True, "out": args.out, "bytes": len(text.encode("utf-8")),
             "icps": len(ICPS), "sections": ["state", "ladder", "ranking", "robustness", "cards",
-                                            "pipeline", "desk", "growth", "scenarios",
+                                            "pipeline", "desk", "channels", "growth", "scenarios",
                                             "sensitivity"]}
     if getattr(args, "pdf", None):
         from .page import render_pdf
@@ -390,14 +416,16 @@ def build_parser() -> argparse.ArgumentParser:
     pln = sub.add_parser("plan")
     pln.add_argument("--squads", type=int, default=12)
     pln.add_argument("--parallel", type=float, default=1.0)
+
+    sub.add_parser("channels")
     return p
 
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     return {"icp": cmd_icp, "pipeline": cmd_pipeline, "growth": cmd_growth, "robust": cmd_robust,
-            "plan": cmd_plan, "playbook": cmd_playbook, "page": cmd_page,
-            "report": cmd_report}[args.cmd](args)
+            "plan": cmd_plan, "channels": cmd_channels, "playbook": cmd_playbook,
+            "page": cmd_page, "report": cmd_report}[args.cmd](args)
 
 
 if __name__ == "__main__":

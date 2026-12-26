@@ -16,6 +16,7 @@ for _p in (_REPO_ROOT, os.path.join(_REPO_ROOT, "src")):
 
 from mql5bots.gtm import cli  # noqa: E402
 from mql5bots.gtm import allocate as allocate_mod  # noqa: E402
+from mql5bots.gtm import channels as channels_mod  # noqa: E402
 from mql5bots.gtm import robust as robust_mod  # noqa: E402
 from mql5bots.gtm.growth import project  # noqa: E402
 from mql5bots.gtm.icp import (ATTRACTION_WEIGHTS, ICPS, PRODUCTS, attraction_index,  # noqa: E402
@@ -134,8 +135,13 @@ def test_cli_gtm(tmp_path, capsys):
     assert data["illustrative"] is True and data["icp_count"] == 8
     assert "NOT verified" in data["disclaimer"]
     for key in ("attraction_robustness", "capacity_plan", "growth_scenarios",
-                "growth_sensitivity", "growth_required_50000_usd_36m", "desk_plan"):
+                "growth_sensitivity", "growth_required_50000_usd_36m", "desk_plan",
+                "channel_coverage"):
         assert key in data, key
+
+    assert cli.main(["channels"]) == 0
+    cj = json.loads(capsys.readouterr().out)
+    assert cj["illustrative"] is True and len(cj["rows"]) == 10
 
     assert cli.main(["plan", "--squads", "12"]) == 0
     pj = json.loads(capsys.readouterr().out)
@@ -180,7 +186,8 @@ def test_page_is_self_contained_and_built_from_the_gtm_layer(tmp_path, capsys):
     assert "Scenarios (declared assumption sets)" in doc
     assert "What moves month-36 net" in doc
     assert "Desk plan" in doc and "id=\"desk\"" in doc
-    assert doc.count("<section") == doc.count("</section>") >= 8
+    assert "Channel coverage" in doc and "id=\"channels\"" in doc
+    assert doc.count("<section") == doc.count("</section>") >= 9
     # offline: no external scripts, styles, fonts or links
     assert "http://" not in doc and "https://" not in doc
     assert "<script" not in doc and "<link" not in doc
@@ -363,3 +370,29 @@ def test_desk_plan_apportions_12_squads_and_recomputes_totals():
     assert dp["first_win_icp"] == "ICP-06" and dp["first_win_days_min"] == 10
     assert dp["totals_value"]["net_month_usd"] > dp["totals_attraction"]["net_month_usd"]
     assert sorted(r["squads_attraction"] for r in rows) == [1, 1, 1, 1, 2, 2, 2, 2]
+
+
+def test_channel_coverage_is_derived_from_the_declared_channels():
+    c = channels_mod.coverage()
+    assert c["illustrative"] is True and len(c["rows"]) == 10
+    score = {icp["id"]: attraction_index(icp)["score"] for icp in ICPS}
+    assert c["totals"]["score_total"] == sum(score.values())
+    assert c["totals"]["memberships"] == sum(len(i["channels"]) for i in ICPS)
+    by = {r["channel"]: r for r in c["rows"]}
+    ms = by["MQL5 Market search"]
+    assert ms["icps"] == ["ICP-01", "ICP-02", "ICP-03", "ICP-04", "ICP-06"]
+    assert ms["attraction_mass"] == sum(score[i] for i in ms["icps"])
+    assert ms["mass_share"] == pytest.approx(
+        ms["attraction_mass"] / sum(score.values()), abs=1e-4)
+    assert ms["tier_a_icps"] == ["ICP-01", "ICP-02"]
+    assert by["Broker channel"]["icp_count"] == 5
+    assert by["Broker channel"]["tier_a_icps"] == ["ICP-02"]
+    masses = [r["attraction_mass"] for r in c["rows"]]
+    assert masses == sorted(masses, reverse=True)
+    assert c["totals"]["max_membership_overlap"] == 3
+    assert c["totals"]["single_channel_icps"] == []
+    for m in c["icp_matrix"]:
+        assert m["channel_count"] == len(m["channels"]) >= 2
+    assert c["rows"][0]["channel"] == "MQL5 Market search" == c["totals"]["max_mass_channel"]
+    with pytest.raises(KeyError):
+        channels_mod.channel_of("a channel nobody declared")

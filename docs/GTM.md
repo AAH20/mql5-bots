@@ -198,6 +198,25 @@ Two declared apportionments of the same 12 squads: weight = attraction score (at
 
 Totals — attraction-weighted: **3.45 contracts/month**, **$267.67 net/month**; value-weighted: **7.08 contracts/month**, **$1090.75 net/month**. First possible paid contract: **ICP-06** in **10 days** (ramp + that ICP's cycle).
 
+## Channel coverage — where the 8 ICPs are reachable (illustrative)
+
+Derived from the declared channels on each ICP record; attraction mass = sum of the attraction scores a channel reaches, and share is of the summed ICP score (555), so shares sum above 100% where channels overlap.
+
+| Channel | ICPs | Count | Attraction mass | Mass share | Tier A ICPs |
+|---|---|---|---|---|---|
+| MQL5 Market search | ICP-01, ICP-02, ICP-03, ICP-04, ICP-06 | 5 | 359 | 64.7% | ICP-01, ICP-02 |
+| Broker channel | ICP-02, ICP-04, ICP-05, ICP-07, ICP-08 | 5 | 351 | 63.2% | ICP-02 |
+| MQL5 blog / CodeBase | ICP-01, ICP-03, ICP-04 | 3 | 220 | 39.6% | ICP-01 |
+| WhatsApp / Facebook (MENA) | ICP-01, ICP-05, ICP-08 | 3 | 208 | 37.5% | ICP-01 |
+| Prop-firm communities | ICP-02 | 1 | 82 | 14.8% | ICP-02 |
+| Educator referrals | ICP-05 | 1 | 70 | 12.6% | - |
+| Systematic-trading communities | ICP-03 | 1 | 69 | 12.4% | - |
+| Direct channel | ICP-07 | 1 | 66 | 11.9% | - |
+| Prop networks | ICP-07 | 1 | 66 | 11.9% | - |
+| Terminal showcase | ICP-06 | 1 | 57 | 10.3% | - |
+
+Totals: 8 ICPs across 10 channels, 22 memberships (mean 2.75 per ICP; max overlap 3; single-channel ICPs: none). Largest mass: **MQL5 Market search**.
+
 ## Growth-rate model (monthly compounding, illustrative)
 
 Assumptions: new buyers/month **8.0**, monthly growth in new buyers **0.03**, panels per buyer **1.25**, average list price **$56.5**, commission **0.2**, horizon **36 months**.
