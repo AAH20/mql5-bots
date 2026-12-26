@@ -236,3 +236,38 @@ MODERATION_PREFLIGHT.md sec.6 updated for all three. listing.txt
 [SCREENSHOTS], screenshots/README.txt and README.txt updated.
 SUBMISSION_PAYLOAD.txt written for Panel_News, Panel_Enforcement and
 Panel_Risk (Risk's payload carries the DO NOT UPLOAD screenshot note).
+
+--------------------------------------------------------------------------
+UPDATE 2026-12-26 — SELLER VERIFICATION: DONE; THREE PANELS READY TO UPLOAD
+--------------------------------------------------------------------------
+
+Measured 2026-12-26: https://www.mql5.com/en/users/AAH20/seller serves
+"Seller - Ahmed Alaa Elsayed Hassan Ahmed - AAH20" and "No published products
+and signals". The Seller account gate (previously the one external gate) is
+closed. The Seller status is recorded in MODERATION_PREFLIGHT.md §0 and
+SELLER_VERIFICATION_CHECKLIST.md.
+
+Current listing status:
+
+| Bundle | Screenshot | Market submission |
+|--------|-----------|-------------------|
+| Panel_Journal | PASS (1280x720, 251,449 B) | READY — upload first |
+| Panel_Enforcement | PASS (1280x720, 294,868 B) | READY — upload third |
+| Panel_News | PASS (1280x720, 230,243 B) | READY — upload fourth |
+| Panel_Risk | BLOCKED — candidate only | NOT READY — screenshot fails SLOT 1 |
+| System_A_B | N/A | NOT MQL5 MARKET ELIGIBLE — direct channel only |
+| Apex_SessionBreak | N/A | NOT MQL5 MARKET ELIGIBLE (§IV.10) — direct channel |
+
+The only missing gate before the first upload is the Panel_Risk screenshot:
+it must show "Unrealised P/L: LOSS <value>" from a live open position (a
+candidate from an account with no open position shows NOT MEASURED and must
+not be uploaded). Re-capture per SCREENSHOT_CAPTURE_SOP.md §6 and §9, then
+update MODERATION_PREFLIGHT.md §6, listing.txt [SCREENSHOTS], screenshots/
+README.txt, README.txt and SUBMISSION_PAYLOAD.txt, and rebuild the kits.
+
+Each bundle's listing.txt, SUBMISSION_PAYLOAD.txt and SUBMISSION_KIT.pdf now
+carry a third short-description level — a brief fallback at or below 100
+characters (Journal 98, Risk 97, News 91, Enforcement 96) — so the unverified
+form cap cannot block the paste if the form rejects the main text and the
+first fallback. No kit, listing or payload is a Market upload except the
+compiled .ex5 and the screenshots listed in the payload.

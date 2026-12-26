@@ -35,6 +35,10 @@ characters, paste this fallback instead (character count 118):
 
 Read-only MT5 panel: it draws the refusals in a sealed enforcement record, each rule named with the gate's own reason.
 
+If the form caps below 100 characters (the shortest limit seen cited), paste this brief one instead (character count 96):
+
+Read-only MT5 panel: refusals from a sealed enforcement record, each rule named with its reason.
+
 NOTE - DO NOT PASTE THIS NOTE. The compiled file also carries its own short
 description, set by the #property description directive inside it, which the
 terminal shows at program start:

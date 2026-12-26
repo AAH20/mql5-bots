@@ -62,11 +62,12 @@ def parse(p):
     name = sec['PRODUCT NAME'].strip().splitlines()[0].strip()
     sb = sec['SHORT DESCRIPTION']; short = sb.strip().split('\n\nNOTE')[0].strip()
     fb = re.search(r'fallback[^\n]*\n+\s*([^\n]+)', sb); fallback = fb.group(1).strip() if fb else None
+    br = re.search(r'brief one instead[^\n]*\n+\s*([^\n]+)', sb); brief = br.group(1).strip() if br else None
     full = sec['FULL DESCRIPTION'].strip()
     cat = '\n'.join(x.strip() for x in sec['CATEGORY'].strip().splitlines() if x.strip())
     price = sec['PRICE'].strip().splitlines()[0].strip()
     tags = (sec.get('TAGS / KEYWORDS','').strip().splitlines() or [''])[0].strip()
-    return name, short, fallback, full, cat, price, tags
+    return name, short, fallback, brief, full, cat, price, tags
 
 E = html.escape
 
@@ -158,7 +159,7 @@ def merge_icp_pages(kit_pdf_bytes, icp_pdf_path, out_path):
 
 def build(p, n_icp):
     m = META[p]
-    name, short, fallback, full, cat, price, tags = parse(p)
+    name, short, fallback, brief, full, cat, price, tags = parse(p)
     ex5 = f'{DIST}/{p}/{p}.ex5'
     ex5_bytes = os.path.getsize(ex5); ex5_sha = sha_f(ex5)
     shot = f'{DIST}/{p}/screenshots/screenshot_1.png'
@@ -176,8 +177,8 @@ def build(p, n_icp):
         ('Product file', '%s.ex5 - %s bytes - sha256 %s' % (E(p), format(ex5_bytes, ','), E(ex5_sha))),
         ('Logo set', 'assets/logo_200x200.png, logo_140x140.png, logo_60x60.png'),
         ('Screenshot', '<b>screenshots/screenshot_1.png</b> - 1280x720 PNG - %s bytes - sha256 %s<br>status: %s' % (format(m['shot_bytes'], ','), E(m['shot_sha']), shot_status_html)),
-        ('Seller account', 'UNVERIFIED at kit time - mql5.com user AAH20 had no Seller badge (identity review pending)'),
-        ('Kit status', ('SUBMISSION-READY except Seller verification' if m['ready'] else 'NOT SUBMISSION-READY - screenshot SLOT 1 not met; DO NOT UPLOAD the screenshot')),
+        ('Seller account', 'VERIFIED 2026-12-26 - Seller profile live at mql5.com/en/users/AAH20/seller (no published products yet)'),
+        ('Kit status', ('SUBMISSION-READY' if m['ready'] else 'NOT SUBMISSION-READY - screenshot SLOT 1 not met; DO NOT UPLOAD the screenshot')),
       ])
 
     # discover version string from version.txt
@@ -191,8 +192,8 @@ def build(p, n_icp):
                   ('Product file', '%s.ex5 - %s bytes - sha256 %s' % (E(p), format(ex5_bytes, ','), E(ex5_sha))),
                   ('Logo set', 'assets/logo_200x200.png, logo_140x140.png, logo_60x60.png'),
                   ('Screenshot', '<b>screenshots/screenshot_1.png</b> - 1280x720 PNG - %s bytes - sha256 %s<br>status: %s' % (format(m['shot_bytes'], ','), E(m['shot_sha']), shot_status_html)),
-                  ('Seller account', 'UNVERIFIED at kit time - mql5.com user AAH20 had no Seller badge (identity review pending)'),
-                  ('Kit status', ('SUBMISSION-READY except Seller verification' if m['ready'] else 'NOT SUBMISSION-READY - screenshot SLOT 1 not met; DO NOT UPLOAD the screenshot')),
+                  ('Seller account', 'VERIFIED 2026-12-26 - Seller profile live at mql5.com/en/users/AAH20/seller (no published products yet)'),
+                  ('Kit status', ('SUBMISSION-READY' if m['ready'] else 'NOT SUBMISSION-READY - screenshot SLOT 1 not met; DO NOT UPLOAD the screenshot')),
                   ('Internal appendix', 'ICP attraction page appended after the kit pages in this PDF - internal strategy, ILLUSTRATIVE, NOT uploaded')]
 
     shot_page = ['<h2>Listing screenshot (screenshots/screenshot_1.png)</h2>']
@@ -208,6 +209,8 @@ def build(p, n_icp):
     fields.append('<p class="lbl">SHORT DESCRIPTION (%d chars)</p>' % len(short) + blk(short))
     if fallback:
         fields.append('<p class="lbl">Short-description fallback (%d chars), if the form caps the field</p>' % len(fallback) + blk(fallback))
+    if brief:
+        fields.append('<p class="lbl">Short-description brief fallback (%d chars), if the form caps below 100</p>' % len(brief) + blk(brief))
     fields.append('<p class="lbl">FULL DESCRIPTION</p>' + blk(full))
     fields.append('<p class="lbl">CATEGORY / TYPE</p>' + blk(cat))
     fields.append('<p class="lbl">PRICE</p>' + blk(price))
@@ -244,8 +247,8 @@ def build(p, n_icp):
     ]))
     tail.append('<h2>Pending before submit</h2>')
     tail.append('<ul>')
-    tail.append('<li>Seller account verification on mql5.com (user AAH20 has no Seller badge yet) - the external gate.</li>')
-    tail.append('<li>Confirm on the live form: the short-description character limit (UNVERIFIED; main text is %d chars) and whether the screenshot field enforces 640x480 or the 720-minimum rule.</li>' % len(short))
+    tail.append('<li>Seller account: VERIFIED 2026-12-26 - profile live at mql5.com/en/users/AAH20/seller (Seller). No account gate remains.</li>')
+    tail.append('<li>Confirm on the live form: the short-description character limit (UNVERIFIED; main text is %d chars, with fallbacks at %d and %d chars) and whether the screenshot field enforces 640x480 or the 720-minimum rule.</li>' % (len(short), len(fallback or ''), len(brief or '')))
     if not m['ready']:
         tail.append('<li class="block">Screenshot: NOT READY for this bundle (candidate only - fails SLOT 1). Re-capture with a live losing position. DO NOT upload screenshots/screenshot_1.png as-is.</li>')
     tail.append('</ul>')

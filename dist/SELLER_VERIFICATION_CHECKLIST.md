@@ -1,6 +1,13 @@
 MQL5 MARKET — SELLER VERIFICATION CHECKLIST
 ============================================
 
+STATUS 2026-12-26: DONE — the Seller account is verified.
+  Evidence fetched 2026-12-26: https://www.mql5.com/en/users/AAH20/seller
+  serves "Seller - Ahmed Alaa Elsayed Hassan Ahmed - AAH20" with the line
+  "No published products and signals". The Seller status exists and no
+  identity/approval step in this file is pending. Everything below is kept
+  as the rule reference and as the record of the earlier measurement.
+
 Prepared 2026-12-19. This is the do-this list for getting the "Seller" status
 on mql5.com for account AAH20 — the one gate that no bundle work can clear.
 It is a checklist, not evidence that any step has been done.

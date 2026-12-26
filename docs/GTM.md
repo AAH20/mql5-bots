@@ -4,11 +4,11 @@
 
 ## Measured state on disk (not a model)
 
-- Seller badge absent on mql5.com/en/users/AAH20 when measured 2026-10-16: no listing is live yet.
+- Seller account verified 2026-12-26: mql5.com/en/users/AAH20/seller serves the Seller profile (no published products yet); no listing is live, so there is no measured demand.
 - Four panel `.ex5` files compiled 0 errors, 0 warnings on 2026-12-19 13:53.
 - Listing screenshots: PASS for Panel_Journal, Panel_News, Panel_Enforcement; Panel_Risk is a candidate only (BLOCKED — see dist/MODERATION_PREFLIGHT.md).
 - No sales and no reviews exist: there is no listing to measure. Every number below is planning arithmetic.
-- The one external gate is Seller verification: dist/SELLER_VERIFICATION_CHECKLIST.md.
+- Open gates: Panel_Risk screenshot (BLOCKED - fails SLOT 1); confirm the short-description cap and screenshot spec on the live form: dist/MODERATION_PREFLIGHT.md.
 
 ## Product ladder (on-disk list prices)
 

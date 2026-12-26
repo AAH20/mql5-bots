@@ -5,9 +5,15 @@ This document is the standard operating procedure for producing the compliant
 screenshots required by the MQL5 Market submission form. It is written to be
 executed on a real desktop running MetaTrader 5 natively (not under Wine).
 
-Blocker on this host: MetaTrader 5 runs under Wine and launching the terminal
-crashes the Wine server, so no panel can be attached and captured here. The
-capture tooling exists; it cannot execute on this host.
+HOST STATE (2026-12-26): MetaTrader 5 runs under Wine and Rosetta 2; a terminal
+with no accounts.dat opens the modal "select a company" wizard, no symbol
+synchronises and no panel renders. ChartScreenShot() returns error 4110 under
+this Wine build. No trading account is logged in on this host, so no live
+capture is possible here; on a native MT5 desktop the ChartScreenShot() path in
+section 2 is the procedure, and on this host a background pixel read of the
+terminal window is the alternative once an account is logged in.
+
+PANEL_RISK IS THE ONE OPEN SCREENSHOT GATE — see section 9.
 
 --------------------------------------------------------------------------
 1. WHY SCREENSHOTS ARE REQUIRED
@@ -141,3 +147,48 @@ Product captured: ____________________    PNG file: ____________________
 Captured by: ____________________         Date: ____________________
 Compliant (size, format, no profit figures): PASS / FAIL
 Copied to dist/<Product>/screenshots/: YES / NO
+
+--------------------------------------------------------------------------
+9. PANEL_RISK GATE — the only open screenshot gate (as of 2026-12-26)
+--------------------------------------------------------------------------
+Status: BLOCKED. The existing candidate (screenshots/screenshot_1.png,
+1280x720, 231,830 B, sha256 3942b509...1deba7d) was captured with no open
+position: it shows "Unrealised P/L: NOT MEASURED" and fails SLOT 1. DO NOT
+UPLOAD IT. The other three panels' screenshots PASS.
+
+What the recapture must contain (SLOT 1):
+  [ ] MT5 logged in to an account (demo is sufficient), live chart, EURUSD H1
+  [ ] at least one open position in floating loss (the loss must be real on the
+      terminal, not edited)
+  [ ] Panel_Risk attached: the "Unrealised P/L: LOSS <value>" row is visible
+  [ ] at least one row reads "NOT MEASURED" (e.g. leave the stop empty so the
+      money-at-stop row is NOT MEASURED)
+  [ ] no order ticket, no profit/positive currency figure, no backtest result
+  [ ] PNG, 1280x720 (or within the 720-min / 1920x1080 spec), <= 2 MB, English
+
+Capture route (native MT5 desktop): install Panel_Risk.ex5 + Capture_risk.ex5 +
+Capture_core.ex5 into MQL5/Experts, attach Capture_risk on the live chart that
+holds the losing position, wait for "Capture ...: ACCEPTED", collect the PNG
+from MQL5/Files. On this Wine host ChartScreenShot() returns 4110: use a
+background pixel capture of the terminal window with the position and panel on
+screen after an account is logged in (never raise/steal focus).
+
+After a compliant PNG exists, update ALL of:
+  1. dist/Panel_Risk/screenshots/screenshot_1.png (new 1280x720 PNG)
+  2. dist/Panel_Risk/screenshots/README.txt (bytes, sha256, content note)
+  3. dist/Panel_Risk/listing.txt [SCREENSHOTS]
+  4. dist/Panel_Risk/SUBMISSION_PAYLOAD.txt (screenshot check + pending list)
+  5. dist/Panel_Risk/README.txt (screenshot line)
+  6. dist/MODERATION_PREFLIGHT.md section 6 (BLOCKED -> PASS)
+  7. dist/MODERATION_PREFLIGHT.md section 11 upload sequence (Panel_Risk opens
+     after Panel_Journal has at least one review)
+  8. dist/FINAL_PRODUCTION_READINESS.md (append an update)
+  9. dist/_generator/build_submission_kits.py META['Panel_Risk'] (shot,
+     shot_bytes, shot_sha, shot_note, pin, ready=True) and rebuild the kits
+     with: env -u PYTHONPATH PYTHONPATH=src /usr/bin/python3 dist/_generator/build_submission_kits.py
+Then run the listing/GTM guards:
+  env -u PYTHONPATH /usr/bin/python3 -m pytest tests/test_gtm.py \
+    tests/test_listing_icp_section.py tests/test_grounding_guard.py \
+    tests/test_claim_audit.py tests/test_listings_panel_suite.py \
+    tests/test_panel_journal_product.py tests/test_panel_properties.py \
+    tests/test_python39_compat.py tests/test_docs_encoding_fact.py

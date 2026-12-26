@@ -35,6 +35,10 @@ characters, paste this fallback instead (character count 147):
 
 Read-only MT5 panel drawing six account rows, including the live unrealised result named LOSS when it is one. It places no order and sizes nothing.
 
+If the form caps below 100 characters (the shortest limit seen cited), paste this brief one instead (character count 97):
+
+Read-only MT5 risk panel: six account rows, live unrealised LOSS named, NOT MEASURED when absent.
+
 NOTE - DO NOT PASTE THIS NOTE. The compiled file also carries its own short
 description, set by the #property description directive inside it, which the
 terminal shows at program start:

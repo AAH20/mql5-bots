@@ -35,6 +35,10 @@ characters, paste this fallback instead (character count 135):
 
 Read-only MT5 panel: a trade journal over the account's own closed deals, four pages of eight rows, every figure recomputed at runtime.
 
+If the form caps below 100 characters (the shortest limit seen cited), paste this brief one instead (character count 98):
+
+Read-only MT5 trade journal panel over closed deals, four pages; missing values read NOT MEASURED.
+
 NOTE - DO NOT PASTE THIS NOTE. The compiled file also carries its own short
 description, set by the #property description directive inside it, which the
 terminal shows at program start:

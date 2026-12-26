@@ -29,6 +29,8 @@ IF THE FORM CAPS THIS FIELD BELOW 235 CHARACTERS, paste this instead (155 chars)
 Read-only MT5 panel. It reads the economic calendar and holds the trader out of the window around a high-importance event, showing when the blackout lifts.
 
 ============================================================
+IF THE FORM CAPS BELOW 100 CHARACTERS (shortest limit seen cited), paste this brief one instead (91 chars):
+Read-only MT5 news blackout panel: CLEAR or BLOCKED around high-importance calendar events.
 [FIELD 3] FULL DESCRIPTION
 ============================================================
 Panel_News is a read-only on-chart panel for MetaTrader 5. Its one product is the BLOCKED state. It reads the terminal's economic calendar, holds the trader out of the window around a high-importance event, and answers the three questions a blocked trader has.
@@ -144,7 +146,7 @@ not faked           PASS (assets/screenshot_1.png 1277x536 -> padded, centred)
 
 STILL PENDING BEFORE SUBMIT
 ----------------------------
-- Seller account verification on mql5.com (user AAH20 has no Seller badge yet).
+- Seller account: VERIFIED 2026-12-26 - profile live at mql5.com/en/users/AAH20/seller (Seller).
 - Confirm on the live form: the short-description character limit (UNVERIFIED,
   main text is 235 chars) and whether the screenshot field enforces
   640x480 or the 720-minimum rule.

@@ -10,6 +10,14 @@ Rules cited are from MetaTrader 5 Help "How to Become a Seller" and the
 Rules of Using the Market Service, as verified on this host 2026-10-16.
 
 --------------------------------------------------------------------------
+0. SELLER ACCOUNT (external gate)
+--------------------------------------------------------------------------
+DONE — verified 2026-12-26. https://www.mql5.com/en/users/AAH20/seller serves
+"Seller - Ahmed Alaa Elsayed Hassan Ahmed - AAH20" ("No published products and
+signals"). No Seller-approval step remains for any listing; the rules and the
+earlier pending-state record are in dist/SELLER_VERIFICATION_CHECKLIST.md.
+
+--------------------------------------------------------------------------
 1. PRODUCT NAME (form field: Name)
 --------------------------------------------------------------------------
 [ ] Name is 50 characters or fewer (published maximum).
@@ -39,6 +47,9 @@ Checked against each bundle:
     mql5.com; seen cited as 100/150/160/250/255/300 on third-party drafts).
 [ ] Fallback short description prepared in case the form caps below the
     main text length.
+[ ] Brief fallback at or below 100 characters prepared as the last resort
+    (all four panel bundles carry main + fallback + brief in listing.txt,
+    SUBMISSION_PAYLOAD.txt and the kits).
 
 --------------------------------------------------------------------------
 3. FULL DESCRIPTION (form field: Description)
