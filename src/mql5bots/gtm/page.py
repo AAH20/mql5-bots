@@ -225,9 +225,9 @@ def build_page() -> str:
     p.append("<section id=\"state\" class=\"wrap\"><h2>Measured state on disk (not a model)</h2>")
     p.append("<p class=\"sub\">What is true on this host today - the only non-illustrative block.</p>")
     p.append("<div class=\"card state\"><ul>")
-    p.append("<li><b>Seller account verified</b> 2026-12-26: mql5.com/en/users/AAH20/seller "
-             "serves the Seller profile (no published products yet). No listing is live, so "
-             "there is no measured demand.</li>")
+    p.append("<li><b>Three listings live</b> as of 2026-12-26: Panel_Journal (product 221537, "
+             "$39), Panel_Enforcement (221540, $59), Panel_News (221541, $79); Seller profile "
+             "verified. No sales or reviews measured yet.</li>")
     p.append("<li><b>Four panel <code>.ex5</code></b> compiled 0 errors, 0 warnings on 2026-12-19 13:53.</li>")
     p.append("<li><b>Listing screenshots:</b> PASS for Panel_Journal, Panel_News, Panel_Enforcement; "
              "Panel_Risk is a candidate only (BLOCKED - fails SLOT 1, do not upload).</li>")

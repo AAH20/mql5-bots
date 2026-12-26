@@ -177,7 +177,7 @@ def build(p, n_icp):
         ('Product file', '%s.ex5 - %s bytes - sha256 %s' % (E(p), format(ex5_bytes, ','), E(ex5_sha))),
         ('Logo set', 'assets/logo_200x200.png, logo_140x140.png, logo_60x60.png'),
         ('Screenshot', '<b>screenshots/screenshot_1.png</b> - 1280x720 PNG - %s bytes - sha256 %s<br>status: %s' % (format(m['shot_bytes'], ','), E(m['shot_sha']), shot_status_html)),
-        ('Seller account', 'VERIFIED 2026-12-26 - Seller profile live at mql5.com/en/users/AAH20/seller (no published products yet)'),
+        ('Seller account', 'VERIFIED 2026-12-26 - Seller profile live; 3 listings published (221537, 221540, 221541)'),
         ('Kit status', ('SUBMISSION-READY' if m['ready'] else 'NOT SUBMISSION-READY - screenshot SLOT 1 not met; DO NOT UPLOAD the screenshot')),
       ])
 
@@ -192,7 +192,7 @@ def build(p, n_icp):
                   ('Product file', '%s.ex5 - %s bytes - sha256 %s' % (E(p), format(ex5_bytes, ','), E(ex5_sha))),
                   ('Logo set', 'assets/logo_200x200.png, logo_140x140.png, logo_60x60.png'),
                   ('Screenshot', '<b>screenshots/screenshot_1.png</b> - 1280x720 PNG - %s bytes - sha256 %s<br>status: %s' % (format(m['shot_bytes'], ','), E(m['shot_sha']), shot_status_html)),
-                  ('Seller account', 'VERIFIED 2026-12-26 - Seller profile live at mql5.com/en/users/AAH20/seller (no published products yet)'),
+                  ('Seller account', 'VERIFIED 2026-12-26 - Seller profile live; 3 listings published (221537, 221540, 221541)'),
                   ('Kit status', ('SUBMISSION-READY' if m['ready'] else 'NOT SUBMISSION-READY - screenshot SLOT 1 not met; DO NOT UPLOAD the screenshot')),
                   ('Internal appendix', 'ICP attraction page appended after the kit pages in this PDF - internal strategy, ILLUSTRATIVE, NOT uploaded')]
 

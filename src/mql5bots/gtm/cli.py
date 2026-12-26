@@ -120,9 +120,9 @@ def build_playbook() -> str:
     lines = ["# GTM — ICP attraction, time to parallel contracts, growth rate", "",
              "> **" + DISCLAIMER + "**", "",
              "## Measured state on disk (not a model)", "",
-             "- Seller account verified 2026-12-26: mql5.com/en/users/AAH20/seller serves the "
-             "Seller profile (no published products yet); no listing is live, so there is no "
-             "measured demand.",
+             "- Three listings live 2026-12-26: Panel_Journal (221537, $39), Panel_Enforcement "
+             "(221540, $59), Panel_News (221541, $79); Seller profile verified. No sales or "
+             "reviews measured yet.",
              "- Four panel `.ex5` files compiled 0 errors, 0 warnings on 2026-12-19 13:53.",
              "- Listing screenshots: PASS for Panel_Journal, Panel_News, Panel_Enforcement; "
              "Panel_Risk is a candidate only (BLOCKED — see dist/MODERATION_PREFLIGHT.md).",

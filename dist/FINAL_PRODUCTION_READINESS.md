@@ -271,3 +271,24 @@ characters (Journal 98, Risk 97, News 91, Enforcement 96) — so the unverified
 form cap cannot block the paste if the form rejects the main text and the
 first fallback. No kit, listing or payload is a Market upload except the
 compiled .ex5 and the screenshots listed in the payload.
+
+
+--------------------------------------------------------------------------
+UPDATE 2026-12-26 22:43 EET — LIVE ON THE MARKET
+--------------------------------------------------------------------------
+
+| Product | Market URL | Price | Version | Status 2026-12-26 |
+|---|---|---|---|---|
+| Panel_Journal | https://www.mql5.com/en/market/product/221537 | 39 USD | 1.20 | PUBLISHED (HTTP 200, anonymous) |
+| Panel_Enforcement | https://www.mql5.com/en/market/product/221540 | 59 USD | 1.02 | PUBLISHED (HTTP 200, anonymous) |
+| Panel_News | https://www.mql5.com/en/market/product/221541 | 79 USD | 1.02 | PUBLISHED (HTTP 200, anonymous) |
+| Panel_Risk | not listed | 49 USD | 1.02 | BLOCKED — screenshot fails SLOT 1; candidate must not be uploaded |
+
+Verified by anonymous curl: titles and prices match the listings. Seller control
+panel shows "Your product has been published and is available to the public"
+for all three. Neither sales nor reviews have been measured. The old "no
+listing is live" statements in the GTM page/playbook are historical as of this
+update. The live form's Description cap is 32,000 characters (English editor
+counter 2885/32000 for Journal's 3,491-char description after whitespace
+collapse); Utilities are filed by Utility type checkboxes (Journal=Analyzers,
+Enforcement=Risk management, News=Informers), not an "Auxiliary utility" radio.
