@@ -78,6 +78,8 @@ def cmd_robust(args) -> int:
         "capacity_plan": robust_mod.capacity_plan(),
         "scenarios": robust_mod.scenarios(),
         "sensitivity": robust_mod.sensitivity(),
+        "pipeline_scenarios": robust_mod.pipeline_scenarios(),
+        "pipeline_sensitivity": robust_mod.pipeline_sensitivity(),
         "required_growth": robust_mod.required_growth(args.target_usd, args.months),
     }
     print(json.dumps(out, indent=2))
@@ -108,6 +110,8 @@ def report() -> dict:
         "growth_required_50000_usd_36m": robust_mod.required_growth(50000, 36),
         "desk_plan": allocate_mod.desk_plan(),
         "channel_coverage": channels_mod.coverage(),
+        "pipeline_scenarios": robust_mod.pipeline_scenarios(),
+        "pipeline_sensitivity": robust_mod.pipeline_sensitivity(),
     }
 
 
@@ -214,6 +218,26 @@ def build_playbook() -> str:
                 cells.append("%d (short %d)" % (r["squads_required"], r["squads_shortfall"]))
         lines.append("| %d | %d | %s | %s | %s |" % (
             m, next(iter(pm[m].values()))["cycles_available"], cells[0], cells[1], cells[2]))
+
+    ps = robust_mod.pipeline_scenarios()
+    lines += ["", "### Parallel-contract scenarios — months to N contracts (squads 12, parallel 1.0)",
+              "", ps["definitions"], "",
+              "| N | conservative | base | upside |", "|---|---|---|---|"]
+    by_ps = {}
+    for r in ps["rows"]:
+        by_ps.setdefault(r["target_n"], {})[r["scenario"]] = r
+    for n in ps["targets"]:
+        cells = ["%.1f mo (%d d)" % (by_ps[n][s]["months"], by_ps[n][s]["days"])
+                 for s in ("conservative", "base", "upside")]
+        lines.append("| %d | %s | %s | %s |" % (n, cells[0], cells[1], cells[2]))
+    psv = robust_mod.pipeline_sensitivity()
+    lines += ["", "### What moves days to %d contracts (one-at-a-time swing)" % psv["target_n"], "",
+              "| Parameter | low | high | days at low | days at high | swing days | share of max |",
+              "|---|---|---|---|---|---|---|"]
+    for r in psv["rows"]:
+        lines.append("| %s | %g | %g | %d | %d | %d | %.1f%% |" % (
+            r["parameter"], r["low"], r["high"], r["days_at_low"], r["days_at_high"],
+            r["swing_days"], 100.0 * (r["share_of_max_swing"] or 0.0)))
 
     dp = allocate_mod.desk_plan()
     lines += ["", "## Desk plan — 12 squads across the 8 ICPs (illustrative)", "",

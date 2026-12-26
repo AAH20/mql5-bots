@@ -12,6 +12,9 @@ the plan checkable without changing that status:
    squads a target contract count needs within a deadline, and whether 12 squads can reach it.
 3. ``scenarios`` / ``required_growth`` / ``sensitivity`` — the growth model under three declared
    assumption sets, the growth rate needed to reach a target, and a one-at-a-time swing table.
+4. ``pipeline_scenarios`` / ``pipeline_sensitivity`` — the time-to-parallel-contracts model under
+   three declared assumption sets (win rate, cycle days, ramp days) and the one-at-a-time swing
+   in days to a target contract count.
 
 Every returned payload carries ``illustrative: True``.
 """
@@ -44,7 +47,90 @@ _SCENARIO_DEFS: Tuple[Tuple[str, Dict[str, float]], ...] = (
                 "panels_per_buyer": 1.2}),
 )
 
-#: Declared one-at-a-time perturbations: (parameter, low, high).
+#: Declared pipeline scenarios: (name, explicit overrides of pipeline.DEFAULTS; None = base).
+_PIPELINE_SCENARIO_DEFS: Tuple[Tuple[str, Optional[Dict[str, float]]], ...] = (
+    ("conservative", {"win_rate": 0.04, "cycle_days": 21, "ramp_days": 14}),
+    ("base", None),
+    ("upside", {"win_rate": 0.12, "cycle_days": 10, "ramp_days": 7}),
+)
+
+#: Declared one-at-a-time perturbations of the pipeline model: (parameter, low, high).
+_PIPELINE_PERTURBATIONS: Tuple[Tuple[str, float, float], ...] = (
+    ("win_rate", 0.04, 0.12),
+    ("cycle_days", 7, 21),
+    ("ramp_days", 3, 14),
+    ("parallel_per_squad", 1.0, 3.0),
+)
+
+
+def pipeline_scenarios(squads: int = 12, parallel_per_squad: float = 1.0,
+                       targets: Sequence[int] = (12, 25, 50)) -> Dict[str, Any]:
+    """Months to N contracts under three declared pipeline assumption sets (ILLUSTRATIVE)."""
+    d = pipe_mod.DEFAULTS
+    out = []
+    for name, over in _PIPELINE_SCENARIO_DEFS:
+        a = {
+            "win_rate": d["win_rate"] if over is None else over["win_rate"],
+            "cycle_days": d["cycle_days"] if over is None else over["cycle_days"],
+            "ramp_days": d["ramp_days"] if over is None else over["ramp_days"],
+        }
+        for n in targets:
+            r = pipe_mod.time_to_contracts(n, squads=squads, parallel_per_squad=parallel_per_squad,
+                                           cycle_days=a["cycle_days"], win_rate=a["win_rate"],
+                                           ramp_days=a["ramp_days"])
+            out.append({
+                "scenario": name, "target_n": n,
+                "win_rate": a["win_rate"], "cycle_days": a["cycle_days"],
+                "ramp_days": a["ramp_days"],
+                "cycles": r["cycles"], "days": r["days"], "months": r["months"],
+            })
+    return {
+        "illustrative": True, "squads": squads, "parallel_per_squad": parallel_per_squad,
+        "targets": list(targets),
+        "definitions": ("declared before the run: conservative = win_rate 0.04, cycle 21 d, "
+                        "ramp 14 d; base = pipeline.DEFAULTS (0.08, 14 d, 7 d); upside = "
+                        "win_rate 0.12, cycle 10 d, ramp 7 d; squads and parallel unchanged"),
+        "rows": out,
+        "note": ("same deterministic expectation as pipeline.time_to_contracts: cycles = "
+                 "ceil(N / (squads x parallel x win_rate)), days = ramp + cycles x cycle_days; "
+                 "assumption bands are declared planning ranges, not measured data"),
+    }
+
+
+def pipeline_sensitivity(squads: int = 12, parallel_per_squad: float = 1.0,
+                         target_n: int = 12) -> Dict[str, Any]:
+    """One-at-a-time swing in days to ``target_n`` contracts (ILLUSTRATIVE)."""
+    d = pipe_mod.DEFAULTS
+    base_kw = {"squads": squads, "parallel_per_squad": parallel_per_squad,
+               "cycle_days": d["cycle_days"], "win_rate": d["win_rate"],
+               "ramp_days": d["ramp_days"]}
+    base = pipe_mod.time_to_contracts(target_n, **base_kw)
+    rows = []
+    for param, low, high in _PIPELINE_PERTURBATIONS:
+        kw_low = dict(base_kw, **{param: low})
+        kw_high = dict(base_kw, **{param: high})
+        lo = pipe_mod.time_to_contracts(target_n, **kw_low)["days"]
+        hi = pipe_mod.time_to_contracts(target_n, **kw_high)["days"]
+        rows.append({"parameter": param, "low": low, "high": high,
+                     "days_at_low": lo, "days_at_high": hi,
+                     "swing_days": abs(hi - lo) if lo is not None and hi is not None else None})
+    rows.sort(key=lambda r: (-(r["swing_days"] or 0), r["parameter"]))
+    top = rows[0]["swing_days"] if rows and rows[0]["swing_days"] else None
+    for r in rows:
+        r["share_of_max_swing"] = (round(r["swing_days"] / top, 3)
+                                   if top and r["swing_days"] is not None else None)
+    return {
+        "illustrative": True, "target_n": int(target_n), "squads": squads,
+        "parallel_per_squad": parallel_per_squad,
+        "base_days": base["days"], "base_months": base["months"],
+        "rows": rows,
+        "note": ("one-at-a-time at the base squads/parallel setting; other parameters held at "
+                 "pipeline.DEFAULTS; bands are declared planning ranges, not confidence "
+                 "intervals"),
+    }
+
+
+#: Declared one-at-a-time perturbations of the growth model: (parameter, low, high).
 _PERTURBATIONS: Tuple[Tuple[str, float, float], ...] = (
     ("new_buyers_month", 6.0, 10.0),
     ("new_buyers_growth_monthly", 0.00, 0.06),

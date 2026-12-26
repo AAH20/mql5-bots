@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:45:15Z",
+  "generated_at": "2026-12-26T18:02:45Z",
   "illustrative": true,
   "disclaimer": "ILLUSTRATIVE planning model \u2014 NOT verified buyers, pricing, demand or signed contracts; ranges are assumptions to be replaced by measured data.",
   "icp_count": 8,
@@ -1147,5 +1147,156 @@
       "max_membership_overlap": 3
     },
     "note": "ILLUSTRATIVE - channel reach is derived from the declared channels on each ICP record and the attraction score; no reach, cost or response rate is measured. mass_share is relative to the summed ICP scores, so shares sum above 100 % where channels overlap."
+  },
+  "pipeline_scenarios": {
+    "illustrative": true,
+    "squads": 12,
+    "parallel_per_squad": 1.0,
+    "targets": [
+      12,
+      25,
+      50
+    ],
+    "definitions": "declared before the run: conservative = win_rate 0.04, cycle 21 d, ramp 14 d; base = pipeline.DEFAULTS (0.08, 14 d, 7 d); upside = win_rate 0.12, cycle 10 d, ramp 7 d; squads and parallel unchanged",
+    "rows": [
+      {
+        "scenario": "conservative",
+        "target_n": 12,
+        "win_rate": 0.04,
+        "cycle_days": 21,
+        "ramp_days": 14,
+        "cycles": 25,
+        "days": 539,
+        "months": 17.7
+      },
+      {
+        "scenario": "conservative",
+        "target_n": 25,
+        "win_rate": 0.04,
+        "cycle_days": 21,
+        "ramp_days": 14,
+        "cycles": 53,
+        "days": 1127,
+        "months": 37.0
+      },
+      {
+        "scenario": "conservative",
+        "target_n": 50,
+        "win_rate": 0.04,
+        "cycle_days": 21,
+        "ramp_days": 14,
+        "cycles": 105,
+        "days": 2219,
+        "months": 72.9
+      },
+      {
+        "scenario": "base",
+        "target_n": 12,
+        "win_rate": 0.08,
+        "cycle_days": 14,
+        "ramp_days": 7,
+        "cycles": 13,
+        "days": 189,
+        "months": 6.2
+      },
+      {
+        "scenario": "base",
+        "target_n": 25,
+        "win_rate": 0.08,
+        "cycle_days": 14,
+        "ramp_days": 7,
+        "cycles": 27,
+        "days": 385,
+        "months": 12.6
+      },
+      {
+        "scenario": "base",
+        "target_n": 50,
+        "win_rate": 0.08,
+        "cycle_days": 14,
+        "ramp_days": 7,
+        "cycles": 53,
+        "days": 749,
+        "months": 24.6
+      },
+      {
+        "scenario": "upside",
+        "target_n": 12,
+        "win_rate": 0.12,
+        "cycle_days": 10,
+        "ramp_days": 7,
+        "cycles": 9,
+        "days": 97,
+        "months": 3.2
+      },
+      {
+        "scenario": "upside",
+        "target_n": 25,
+        "win_rate": 0.12,
+        "cycle_days": 10,
+        "ramp_days": 7,
+        "cycles": 18,
+        "days": 187,
+        "months": 6.1
+      },
+      {
+        "scenario": "upside",
+        "target_n": 50,
+        "win_rate": 0.12,
+        "cycle_days": 10,
+        "ramp_days": 7,
+        "cycles": 35,
+        "days": 357,
+        "months": 11.7
+      }
+    ],
+    "note": "same deterministic expectation as pipeline.time_to_contracts: cycles = ceil(N / (squads x parallel x win_rate)), days = ramp + cycles x cycle_days; assumption bands are declared planning ranges, not measured data"
+  },
+  "pipeline_sensitivity": {
+    "illustrative": true,
+    "target_n": 12,
+    "squads": 12,
+    "parallel_per_squad": 1.0,
+    "base_days": 189,
+    "base_months": 6.2,
+    "rows": [
+      {
+        "parameter": "win_rate",
+        "low": 0.04,
+        "high": 0.12,
+        "days_at_low": 357,
+        "days_at_high": 133,
+        "swing_days": 224,
+        "share_of_max_swing": 1.0
+      },
+      {
+        "parameter": "cycle_days",
+        "low": 7,
+        "high": 21,
+        "days_at_low": 98,
+        "days_at_high": 280,
+        "swing_days": 182,
+        "share_of_max_swing": 0.812
+      },
+      {
+        "parameter": "parallel_per_squad",
+        "low": 1.0,
+        "high": 3.0,
+        "days_at_low": 189,
+        "days_at_high": 77,
+        "swing_days": 112,
+        "share_of_max_swing": 0.5
+      },
+      {
+        "parameter": "ramp_days",
+        "low": 3,
+        "high": 14,
+        "days_at_low": 185,
+        "days_at_high": 196,
+        "swing_days": 11,
+        "share_of_max_swing": 0.049
+      }
+    ],
+    "note": "one-at-a-time at the base squads/parallel setting; other parameters held at pipeline.DEFAULTS; bands are declared planning ranges, not confidence intervals"
   }
 }

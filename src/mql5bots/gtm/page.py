@@ -374,7 +374,43 @@ def build_page() -> str:
     p.append("</tbody></table></div>")
     p.append("<p class=\"note\">'short N' = more squads than the 12 available; '-' = no full "
              "cycle fits the deadline. Source: <code>robust.capacity_plan</code>.</p>")
-    p.append("</section>")
+
+    ps = robust_mod.pipeline_scenarios()
+    p.append("<div class=\"keep\"><h3 style=\"margin-top:18px\">Parallel-contract scenarios (months to N contracts)</h3>")
+    p.append("<p class=\"sub\">%s</p>" % _e(ps["definitions"]))
+    p.append("<div class=\"card scroll\"><table class=\"zebra\"><thead><tr><th>Contracts N</th>"
+             "<th>Conservative</th><th>Base</th><th>Upside</th></tr></thead><tbody>")
+    _ps = {}
+    for r in ps["rows"]:
+        _ps.setdefault(r["target_n"], {})[r["scenario"]] = r
+    for n in ps["targets"]:
+        cells = []
+        for name in ("conservative", "base", "upside"):
+            r = _ps[n][name]
+            cells.append("%.1f mo (%d d)" % (r["months"], r["days"]))
+        p.append("<tr><td class=\"num\">%d</td><td class=\"num\">%s</td><td class=\"num\">%s</td>"
+                 "<td class=\"num\">%s</td></tr>" % (n, cells[0], cells[1], cells[2]))
+    p.append("</tbody></table></div>")
+
+    psv = robust_mod.pipeline_sensitivity()
+    p.append("<h3 style=\"margin-top:18px\">What moves days to %d contracts (one-at-a-time swing)</h3>"
+             % psv["target_n"])
+    p.append("<p class=\"sub\">%s; base %d days (%.1f months).</p>" % (
+        _e(psv["note"]), psv["base_days"], psv["base_months"]))
+    p.append("<div class=\"card scroll\"><table class=\"zebra\"><thead><tr><th>Parameter</th>"
+             "<th>Low</th><th>High</th><th>Days at low</th><th>Days at high</th>"
+             "<th>Swing days</th><th>Share of max</th></tr></thead><tbody>")
+    for r in psv["rows"]:
+        share = r["share_of_max_swing"] if r["share_of_max_swing"] is not None else 0.0
+        p.append("<tr><td><code>%s</code></td><td class=\"num\">%s</td><td class=\"num\">%s</td>"
+                 "<td class=\"num\">%d</td><td class=\"num\">%d</td><td class=\"num\">%d</td>"
+                 "<td class=\"num\">%.0f%%<div class=\"bar\"><b style=\"width:%.0f%%\"></b></div>"
+                 "</td></tr>" % (
+                     _e(r["parameter"]), _e(r["low"]), _e(r["high"]),
+                     r["days_at_low"], r["days_at_high"], r["swing_days"],
+                     100.0 * share, 100.0 * share))
+    p.append("</tbody></table></div>")
+    p.append("</div></section>")
 
     # desk plan
     p.append("<section id=\"desk\" class=\"wrap\"><div class=\"keep\"><h2>Desk plan - 12 squads across the 8 ICPs (illustrative)</h2>")

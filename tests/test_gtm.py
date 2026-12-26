@@ -136,7 +136,7 @@ def test_cli_gtm(tmp_path, capsys):
     assert "NOT verified" in data["disclaimer"]
     for key in ("attraction_robustness", "capacity_plan", "growth_scenarios",
                 "growth_sensitivity", "growth_required_50000_usd_36m", "desk_plan",
-                "channel_coverage"):
+                "channel_coverage", "pipeline_scenarios", "pipeline_sensitivity"):
         assert key in data, key
 
     assert cli.main(["channels"]) == 0
@@ -187,6 +187,8 @@ def test_page_is_self_contained_and_built_from_the_gtm_layer(tmp_path, capsys):
     assert "What moves month-36 net" in doc
     assert "Desk plan" in doc and "id=\"desk\"" in doc
     assert "Channel coverage" in doc and "id=\"channels\"" in doc
+    assert "Parallel-contract scenarios" in doc
+    assert "What moves days to 12 contracts" in doc
     assert doc.count("<section") == doc.count("</section>") >= 9
     # offline: no external scripts, styles, fonts or links
     assert "http://" not in doc and "https://" not in doc
@@ -396,3 +398,40 @@ def test_channel_coverage_is_derived_from_the_declared_channels():
     assert c["rows"][0]["channel"] == "MQL5 Market search" == c["totals"]["max_mass_channel"]
     with pytest.raises(KeyError):
         channels_mod.channel_of("a channel nobody declared")
+
+
+def test_pipeline_scenarios_recompute_from_the_declared_assumption_sets():
+    ps = robust_mod.pipeline_scenarios()
+    assert ps["illustrative"] is True and ps["squads"] == 12
+    assert ps["parallel_per_squad"] == 1.0
+    by = {(r["scenario"], r["target_n"]): r for r in ps["rows"]}
+    assert set(by) == {(s, n) for s in ("conservative", "base", "upside") for n in (12, 25, 50)}
+    import math
+    for (name, n), r in by.items():
+        cycles = int(math.ceil(n / (ps["squads"] * ps["parallel_per_squad"] * r["win_rate"])))
+        assert r["cycles"] == cycles
+        assert r["days"] == r["ramp_days"] + cycles * r["cycle_days"]
+        assert r["months"] == pytest.approx(r["days"] / robust_mod.DAYS_PER_MONTH, abs=0.05)
+    b = by[("base", 12)]
+    assert (b["win_rate"], b["cycle_days"], b["ramp_days"]) == (0.08, 14, 7)
+    assert b["days"] == 189 and b["months"] == 6.2
+    assert by[("conservative", 12)]["days"] > b["days"] > by[("upside", 12)]["days"]
+    assert by[("conservative", 25)]["months"] == 37.0 and by[("upside", 50)]["months"] == 11.7
+
+
+def test_pipeline_sensitivity_is_sorted_and_recomputes_days():
+    pv = robust_mod.pipeline_sensitivity()
+    assert pv["illustrative"] is True and pv["target_n"] == 12
+    assert pv["base_days"] == 189
+    rows = pv["rows"]
+    assert [r["parameter"] for r in rows] == ["win_rate", "cycle_days", "parallel_per_squad",
+                                              "ramp_days"]
+    assert [r["swing_days"] for r in rows] == [224, 182, 112, 11]
+    assert rows[0]["share_of_max_swing"] == 1.0
+    for r in rows:
+        assert r["swing_days"] == abs(r["days_at_high"] - r["days_at_low"])
+        assert r["share_of_max_swing"] == pytest.approx(
+            r["swing_days"] / rows[0]["swing_days"], abs=0.001)
+    hi = time_to_contracts(12, squads=12, parallel_per_squad=1.0,
+                           cycle_days=14, win_rate=0.12, ramp_days=7)["days"]
+    assert rows[0]["days_at_high"] == hi == 133

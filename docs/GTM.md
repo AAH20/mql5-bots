@@ -181,6 +181,25 @@ A contract = one paid licence (a Market purchase or a direct-channel sale). Mode
 | 9 | 19 | 4 | 9 | 17 (short 5) |
 | 12 | 25 | 3 | 7 | 13 (short 1) |
 
+### Parallel-contract scenarios — months to N contracts (squads 12, parallel 1.0)
+
+declared before the run: conservative = win_rate 0.04, cycle 21 d, ramp 14 d; base = pipeline.DEFAULTS (0.08, 14 d, 7 d); upside = win_rate 0.12, cycle 10 d, ramp 7 d; squads and parallel unchanged
+
+| N | conservative | base | upside |
+|---|---|---|---|
+| 12 | 17.7 mo (539 d) | 6.2 mo (189 d) | 3.2 mo (97 d) |
+| 25 | 37.0 mo (1127 d) | 12.6 mo (385 d) | 6.1 mo (187 d) |
+| 50 | 72.9 mo (2219 d) | 24.6 mo (749 d) | 11.7 mo (357 d) |
+
+### What moves days to 12 contracts (one-at-a-time swing)
+
+| Parameter | low | high | days at low | days at high | swing days | share of max |
+|---|---|---|---|---|---|---|
+| win_rate | 0.04 | 0.12 | 357 | 133 | 224 | 100.0% |
+| cycle_days | 7 | 21 | 98 | 280 | 182 | 81.2% |
+| parallel_per_squad | 1 | 3 | 189 | 77 | 112 | 50.0% |
+| ramp_days | 3 | 14 | 185 | 196 | 11 | 4.9% |
+
 ## Desk plan — 12 squads across the 8 ICPs (illustrative)
 
 Two declared apportionments of the same 12 squads: weight = attraction score (attraction); weight = attraction score / 100 x net per slot-day (value). Largest-remainder (Hamilton). Expected contracts/month = squads x parallel x win_rate x (30.44 / cycle_days); net/month = contracts x price anchor x (1 - commission); first win = ramp + the ICP's cycle.
