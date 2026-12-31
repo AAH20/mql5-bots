@@ -2,7 +2,7 @@
 
 Generated: 2026-12-31 (EET) | Grounding: fetched from GitHub at pinned commits listed below and live MQL5 Market pages; local filesystem checked on this host (macOS 27.0.1, arm64, 8 logical CPUs, 8 GB RAM).
 
-> This document is an internal, evidence-first offering audit and build slate. It is NOT an upload kit and does not claim any new MQL5 listing is live. No new EX5, screenshot or listing exists yet for the three products proposed here. `Panel_Journal` (221537), `Panel_Enforcement` (221540) and `Panel_News` (221541) remain the only live listings from this repo; `Panel_Risk` remains blocked until its live-loss screenshot is captured.
+> This document is an internal, evidence-first offering audit and build slate. It is NOT an upload kit and does not claim any new MQL5 listing is live. The three products proposed here are now **built and compile cleanly** (`mql5/Apex_ExecutionControlDesk.ex5`, `mql5/Apex_OptimalExecutionScheduler.ex5`, `mql5/Apex_ExecutionQualityAudit.ex5`) but have **no screenshots, no product ids and no upload**. `Panel_Journal` (221537), `Panel_Enforcement` (221540) and `Panel_News` (221541) remain the only live listings from this repo; `Panel_Risk` remains blocked until its live-loss screenshot is captured.
 
 ## 1. Scope and method
 
@@ -160,7 +160,7 @@ These exclude waiting for MQL5 review. The Scheduler carries more risk because i
 
 ## 7. Recommended offering slate
 
-> **Status: DRAFT OFFERING SPECS — no EX5 built, no screenshots, no upload.** Names are proposals and must be checked for marketplace uniqueness at listing time.
+> **Status: BUILT / COMPILED — no screenshots, no upload.** Three pure-MQL5 EX5 artifacts exist (`mql5/Apex_ExecutionControlDesk.ex5`, `Apex_OptimalExecutionScheduler.ex5`, `Apex_ExecutionQualityAudit.ex5`), each compiled with 0 errors and 0 warnings. Names are proposals and must be checked for marketplace uniqueness at listing time. See `docs/ULL_MT5_LISTING_SLATE.md` for current copy.
 
 | rank | proposed title (<=50 chars) | MQL5 type | proposed price | source evidence (commit) | why it can command a premium |
 |---:|---|---|---:|---|---|
@@ -177,9 +177,9 @@ Deliberately **not** in the premium slate:
 
 ## 8. Build order and gates
 
-1. **Apex Execution Control Desk** — build as a pure-MQL5 utility; define finite input schema; no external calls; unit/compile evidence; capture real MT5 screenshot on the demo account; draft listing states exact checks only. Price $950 (top observed utility); do not mention native nanosecond numbers; state measured in-terminal only if measured.
-2. **Apex Optimal Execution Scheduler** — build after the Desk's pre-trade module is reusable; add parent-order schedule, confirmation screen, slice execution, cancel/stop conditions; test in Strategy Tester and demo; no profit claims; price $799.
-3. **Apex Execution Quality Audit** — build read-only history module; import CSV, handle missing references as `NOT MEASURED`; export evidence ledger; price $399 and revisit only if premium import/multi-account features are real.
+1. **Apex Execution Control Desk** — **built** (`mql5/Apex_ExecutionControlDesk.mq5/.ex5`; compile 0 errors, 0 warnings; 32,886 B). Next: real MT5 screenshot on the demo account and runtime check; listing states exact checks only. Price $950 (top observed utility); do not mention native nanosecond numbers; state measured in-terminal only if measured.
+2. **Apex Optimal Execution Scheduler** — **built** (`mql5/Apex_OptimalExecutionScheduler.mq5/.ex5`; compile 0 errors, 0 warnings; 38,040 B). Next: runtime test of preview/start/stop in Strategy Tester and demo; no profit claims; price $799.
+3. **Apex Execution Quality Audit** — **built** (`mql5/Apex_ExecutionQualityAudit.mq5/.ex5`; compile 0 errors, 0 warnings; 47,128 B); read-only, CSV import/export and HTML export implemented; missing values show `NOT MEASURED`. Price $399.
 4. **Do not upload** until each has: compiled EX5, real screenshot, clean description (no ads/links/profit promises), version record, and a unique product check. **Panel_Risk remains blocked** until its required live losing-position screenshot is obtained.
 
 ## 9. What is not claimed

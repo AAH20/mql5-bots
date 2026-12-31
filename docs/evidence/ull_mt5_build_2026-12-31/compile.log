@@ -1,0 +1,12 @@
+== Apex_ExecutionControlDesk.mq5
+   Z:\Users\ahmedhassan\knowledge\mql5-bots\mql5\Apex_ExecutionControlDesk.mq5 : information: compiling Z:\Users\ahmedhassan\knowledge\mql5-bots\mql5\Apex_ExecutionControlDesk.mq5
+   Result: 0 errors, 0 warnings, 1393 ms elapsed, cpu='X64 Regular'
+[32m ok [0m compiled: 0 errors, 0 warnings -> Apex_ExecutionControlDesk.ex5 ( 36K)
+== Apex_OptimalExecutionScheduler.mq5
+   Z:\Users\ahmedhassan\knowledge\mql5-bots\mql5\Apex_OptimalExecutionScheduler.mq5 : information: compiling Z:\Users\ahmedhassan\knowledge\mql5-bots\mql5\Apex_OptimalExecutionScheduler.mq5
+   Result: 0 errors, 0 warnings, 2219 ms elapsed, cpu='X64 Regular'
+[32m ok [0m compiled: 0 errors, 0 warnings -> Apex_OptimalExecutionScheduler.ex5 ( 40K)
+== Apex_ExecutionQualityAudit.mq5
+   Z:\Users\ahmedhassan\knowledge\mql5-bots\mql5\Apex_ExecutionQualityAudit.mq5 : information: compiling Z:\Users\ahmedhassan\knowledge\mql5-bots\mql5\Apex_ExecutionQualityAudit.mq5
+   Result: 0 errors, 0 warnings, 1857 ms elapsed, cpu='X64 Regular'
+[32m ok [0m compiled: 0 errors, 0 warnings -> Apex_ExecutionQualityAudit.ex5 ( 48K)

@@ -1,0 +1,43 @@
+{
+  "built_at": "2026-12-31T16:15:28.846802+02:00",
+  "compile_command": "~/knowledge/mt5-install/compile_mql5.sh mql5/<name>.mq5",
+  "compiler": "MetaEditor 64 under Wine; final compile.log has 0 errors/0 warnings for all three",
+  "products": {
+    "Apex_ExecutionControlDesk": {
+      ".mq5": {
+        "path": "mql5/Apex_ExecutionControlDesk.mq5",
+        "bytes": 22957,
+        "sha256": "dc1002e18766b1255a2c4fc307072c9524cafce54ae6f401ab35bfc9d9373c84"
+      },
+      ".ex5": {
+        "path": "mql5/Apex_ExecutionControlDesk.ex5",
+        "bytes": 32886,
+        "sha256": "fc711567a051548d718c9b4f4940a1baede1fe30b5efeb722a669f5b7d71cf9f"
+      }
+    },
+    "Apex_OptimalExecutionScheduler": {
+      ".mq5": {
+        "path": "mql5/Apex_OptimalExecutionScheduler.mq5",
+        "bytes": 23724,
+        "sha256": "35609e0a84d7ca5a6eed69cf2145c3e935e596d59f10282912bbd7c6fa3ee891"
+      },
+      ".ex5": {
+        "path": "mql5/Apex_OptimalExecutionScheduler.ex5",
+        "bytes": 38040,
+        "sha256": "99dd9c54aa6a7d96e206e78d43571097c30b6c3c505f002d8f0ab22be1da63a5"
+      }
+    },
+    "Apex_ExecutionQualityAudit": {
+      ".mq5": {
+        "path": "mql5/Apex_ExecutionQualityAudit.mq5",
+        "bytes": 27729,
+        "sha256": "154baa10ff1ed7fdf027d95e079f234abc025ca0066ce5622e87a3ff5d0dd92a"
+      },
+      ".ex5": {
+        "path": "mql5/Apex_ExecutionQualityAudit.ex5",
+        "bytes": 47128,
+        "sha256": "ed574233c2509f1ecf564735b358e73c4807edf0c646f8a96a502272e2665968"
+      }
+    }
+  }
+}
