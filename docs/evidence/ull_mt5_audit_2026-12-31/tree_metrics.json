@@ -1,0 +1,272 @@
+{
+  "Apex_ULL": {
+    "files": 331,
+    "py": 80,
+    "cpp": 62,
+    "rust": 15,
+    "tests_py_files": 4,
+    "evidence_files": 30,
+    "workflows": 4,
+    "truncated": false
+  },
+  "ApexAMM": {
+    "files": 20,
+    "py": 2,
+    "cpp": 1,
+    "rust": 0,
+    "tests_py_files": 1,
+    "evidence_files": 11,
+    "workflows": 1,
+    "truncated": false
+  },
+  "apex-quant-whale-kernel": {
+    "files": 23,
+    "py": 19,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 8,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "hft-microstructure-kernel": {
+    "files": 22,
+    "py": 17,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 7,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  },
+  "Apex_Omega": {
+    "files": 115,
+    "py": 101,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 48,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  },
+  "Apex_QuantFabric": {
+    "files": 60,
+    "py": 16,
+    "cpp": 1,
+    "rust": 0,
+    "tests_py_files": 1,
+    "evidence_files": 4,
+    "workflows": 1,
+    "truncated": false
+  },
+  "Apex_Tick": {
+    "files": 29,
+    "py": 7,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 1,
+    "evidence_files": 7,
+    "workflows": 1,
+    "truncated": false
+  },
+  "Apex_ContractForge": {
+    "files": 117,
+    "py": 15,
+    "cpp": 9,
+    "rust": 0,
+    "tests_py_files": 3,
+    "evidence_files": 60,
+    "workflows": 1,
+    "truncated": false
+  },
+  "apex-quant": {
+    "files": 1139,
+    "py": 890,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 506,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  },
+  "apex-fintech-markets": {
+    "files": 23,
+    "py": 13,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 0,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  },
+  "apex-compute-energy-futures": {
+    "files": 68,
+    "py": 46,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 12,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "apex-fintech-platform": {
+    "files": 329,
+    "py": 159,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 54,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "apex-industrial-solver": {
+    "files": 22,
+    "py": 18,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 6,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "agentic-np-hard-kernel": {
+    "files": 24,
+    "py": 20,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 1,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "graph-rag-np-hard-kernel": {
+    "files": 24,
+    "py": 20,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 1,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "datacenter-np-hard-kernel": {
+    "files": 26,
+    "py": 21,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 8,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  },
+  "geospatial-np-hard-kernel": {
+    "files": 26,
+    "py": 20,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 1,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  },
+  "consular-np-hard-kernel": {
+    "files": 27,
+    "py": 20,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 1,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  },
+  "apex-infrastructure-killswitch-kernel": {
+    "files": 21,
+    "py": 17,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 7,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "apex-synapse": {
+    "files": 35,
+    "py": 28,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 8,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "apex-decisioncore": {
+    "files": 18,
+    "py": 14,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 1,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "acquisition-platform-research": {
+    "files": 388,
+    "py": 126,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 69,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "apex-mcp-gateway-kernel": {
+    "files": 23,
+    "py": 19,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 8,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "tier1-isp-np-hard-kernel": {
+    "files": 26,
+    "py": 20,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 8,
+    "evidence_files": 0,
+    "workflows": 0,
+    "truncated": false
+  },
+  "spatial-intelligence-3dgs-kernel": {
+    "files": 22,
+    "py": 17,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 7,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  },
+  "apex-exec-audit": {
+    "files": 61,
+    "py": 49,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 11,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  },
+  "Apex_PerfAtlas": {
+    "files": 25,
+    "py": 6,
+    "cpp": 0,
+    "rust": 0,
+    "tests_py_files": 1,
+    "evidence_files": 0,
+    "workflows": 1,
+    "truncated": false
+  }
+}

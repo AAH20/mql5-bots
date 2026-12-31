@@ -1,0 +1,382 @@
+{
+  "Apex_ULL": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/Apex_ULL",
+      "head": "8591ea6b54da",
+      "matches_remote": false,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 735,
+      "py": 75,
+      "cpp": 62,
+      "rust": 15,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/Apex_ULL",
+      "head": "03743ac708ce",
+      "matches_remote": true,
+      "dirty_lines": 1,
+      "upstream": "origin/main",
+      "files": 402,
+      "py": 80,
+      "cpp": 62,
+      "rust": 15,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/a2z-soc-main 2/Apex_ULL",
+      "head": "40948177ab7c",
+      "matches_remote": false,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 2077,
+      "py": 78,
+      "cpp": 62,
+      "rust": 17,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "ApexAMM": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ApexAMM",
+      "head": "73d00116b5f5",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 85,
+      "py": 2,
+      "cpp": 1,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "apex-quant-whale-kernel": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/apex-quant-whale-kernel",
+      "head": "c1b915a16e12",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 53,
+      "py": 19,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/2000 workflows/projects/apex_quant_whale_kernel",
+      "head": "c1b915a16e12",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 94,
+      "py": 19,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "hft-microstructure-kernel": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/hft-microstructure-kernel",
+      "head": "d4d92726bc91",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 50,
+      "py": 17,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/2000 workflows/projects/hft_microstructure_kernel",
+      "head": "8ce10256693f",
+      "matches_remote": false,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 91,
+      "py": 17,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "Apex_Omega": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/Apex_Omega",
+      "head": "2300352a124d",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 143,
+      "py": 101,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/Apex_Omega",
+      "head": "2300352a124d",
+      "matches_remote": true,
+      "dirty_lines": 3,
+      "upstream": "origin/main",
+      "files": 787,
+      "py": 101,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "Apex_QuantFabric": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/Apex_QuantFabric",
+      "head": "cb4b6fba2b3e",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 88,
+      "py": 16,
+      "cpp": 1,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 4,
+      "license_exists": true
+    }
+  ],
+  "Apex_Tick": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/Apex_Tick",
+      "head": "766d1b9eaeb4",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 57,
+      "py": 7,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "Apex_ContractForge": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/Apex_ContractForge",
+      "head": "9eff31e13eec",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 145,
+      "py": 15,
+      "cpp": 9,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "apex-quant": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/apex-quant",
+      "head": "d1a7d2416020",
+      "matches_remote": false,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 1156,
+      "py": 884,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 34,
+      "license_exists": true
+    }
+  ],
+  "apex-fintech-markets": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/apex-fintech-markets",
+      "head": "c0f045b1e575",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 51,
+      "py": 13,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/apex-fintech-markets",
+      "head": "a15f499931f4",
+      "matches_remote": false,
+      "dirty_lines": 1,
+      "upstream": "origin/main",
+      "files": 68,
+      "py": 13,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": false
+    }
+  ],
+  "apex-compute-energy-futures": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/apex-compute-energy-futures",
+      "head": "e096f6fff458",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 96,
+      "py": 46,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "apex-industrial-solver": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/apex-industrial-solver",
+      "head": "b842d33c28cc",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 50,
+      "py": 18,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/2000 workflows/projects/apex-industrial-solver",
+      "head": "7a0ce30d4656",
+      "matches_remote": false,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 93,
+      "py": 18,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": false
+    }
+  ],
+  "agentic-np-hard-kernel": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/agentic-np-hard-kernel",
+      "head": "ad8e99faa20c",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 53,
+      "py": 20,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/2000 workflows/projects/agentic_np_hard_kernel",
+      "head": "ad8e99faa20c",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 79,
+      "py": 20,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "graph-rag-np-hard-kernel": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/graph-rag-np-hard-kernel",
+      "head": "35b1bb93a04d",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 53,
+      "py": 20,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/2000 workflows/projects/graph_rag_np_hard_kernel",
+      "head": "35b1bb93a04d",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 79,
+      "py": 20,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ],
+  "datacenter-np-hard-kernel": [
+    {
+      "path": "/Users/ahmedhassan/Downloads/ull-hft-portfolio/datacenter-np-hard-kernel",
+      "head": "5fcd532c8845",
+      "matches_remote": true,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 54,
+      "py": 21,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    },
+    {
+      "path": "/Users/ahmedhassan/Downloads/2000 workflows/projects/datacenter_np_hard_kernel",
+      "head": "a4419b45adb8",
+      "matches_remote": false,
+      "dirty_lines": 0,
+      "upstream": "origin/main",
+      "files": 111,
+      "py": 21,
+      "cpp": 0,
+      "rust": 0,
+      "tests_files": 0,
+      "evidence_files": 0,
+      "license_exists": true
+    }
+  ]
+}

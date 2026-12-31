@@ -1,0 +1,2989 @@
+{
+  "fetched_at": "2026-12-31T15:30:23.083371+02:00",
+  "urls": {
+    "paid": [
+      "https://www.mql5.com/en/market/mt5/paid",
+      "https://www.mql5.com/en/market/mt5/paid/page2",
+      "https://www.mql5.com/en/market/mt5/paid/page3"
+    ],
+    "utility": [
+      "https://www.mql5.com/en/market/mt5/utility",
+      "https://www.mql5.com/en/market/mt5/utility/page2",
+      "https://www.mql5.com/en/market/mt5/utility/page3"
+    ]
+  },
+  "summary": {
+    "paid": {
+      "n": 210,
+      "n_priced": 205,
+      "median": 199.0,
+      "p90": 500.0,
+      "max": 999.0
+    },
+    "utility": {
+      "n": 210,
+      "n_priced": 151,
+      "median": 60.0,
+      "p90": 239.0,
+      "max": 950.0
+    }
+  },
+  "paid": {
+    "n": 210,
+    "n_priced": 205,
+    "median": 199.0,
+    "p90": 500.0,
+    "max": 999.0,
+    "rows": [
+      {
+        "id": "197663",
+        "title": "Scraper Gold",
+        "price": 125.0,
+        "rating": "4.78 (64)",
+        "cat": "Experts"
+      },
+      {
+        "id": "177869",
+        "title": "Gold Beaver",
+        "price": 549.0,
+        "rating": "4.95 (21)",
+        "cat": "Experts"
+      },
+      {
+        "id": "111357",
+        "title": "The Gold Reaper MT5",
+        "price": 949.0,
+        "rating": "4.37 (118)",
+        "cat": "Experts"
+      },
+      {
+        "id": "183924",
+        "title": "MoonDog EA",
+        "price": 200.0,
+        "rating": "4.72 (81)",
+        "cat": "Experts"
+      },
+      {
+        "id": "113770",
+        "title": "Quantum Titan MT5",
+        "price": 499.99,
+        "rating": "4.72 (57)",
+        "cat": "Experts"
+      },
+      {
+        "id": "211202",
+        "title": "HYDRA Breakout Scalper MT5",
+        "price": 99.0,
+        "rating": "4.95 (22)",
+        "cat": "Experts"
+      },
+      {
+        "id": "193242",
+        "title": "Kaito",
+        "price": 499.0,
+        "rating": "5 (9)",
+        "cat": "Experts"
+      },
+      {
+        "id": "194000",
+        "title": "My AI Gold",
+        "price": 899.95,
+        "rating": "4.35 (37)",
+        "cat": "Experts"
+      },
+      {
+        "id": "122237",
+        "title": "Range Breakout EA with Range Filters",
+        "price": 749.0,
+        "rating": "4.7 (33)",
+        "cat": "Experts"
+      },
+      {
+        "id": "216854",
+        "title": "MoonDog BTC",
+        "price": 149.0,
+        "rating": "5 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "212977",
+        "title": "The Gold Legacy",
+        "price": 349.0,
+        "rating": "5 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "208829",
+        "title": "Big Gold Crown",
+        "price": 190.0,
+        "rating": "5 (8)",
+        "cat": "Experts"
+      },
+      {
+        "id": "212498",
+        "title": "NYX Liquidity Reactor",
+        "price": 399.0,
+        "rating": "4.89 (9)",
+        "cat": "Experts"
+      },
+      {
+        "id": "204259",
+        "title": "The Range Reaper",
+        "price": 499.0,
+        "rating": "4.4 (10)",
+        "cat": "Experts"
+      },
+      {
+        "id": "198431",
+        "title": "Dark Vega MT5",
+        "price": 299.0,
+        "rating": "5 (10)",
+        "cat": "Experts"
+      },
+      {
+        "id": "211695",
+        "title": "OTS Ultimate",
+        "price": 499.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "207898",
+        "title": "Cyberpsycho",
+        "price": 149.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "212829",
+        "title": "TNG Gold Aldebaran",
+        "price": 99.0,
+        "rating": "4.64 (11)",
+        "cat": "Experts"
+      },
+      {
+        "id": "189922",
+        "title": "Ghost Scalper MT5",
+        "price": 499.0,
+        "rating": "4.32 (31)",
+        "cat": "Experts"
+      },
+      {
+        "id": "198495",
+        "title": "Pac Man BTC",
+        "price": 499.0,
+        "rating": "4.7 (10)",
+        "cat": "Experts"
+      },
+      {
+        "id": "179831",
+        "title": "The Gold Space",
+        "price": 199.0,
+        "rating": "5 (21)",
+        "cat": "Experts"
+      },
+      {
+        "id": "221195",
+        "title": "Noir Gold",
+        "price": 79.0,
+        "rating": "5 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "133653",
+        "title": "Ultimate Breakout System",
+        "price": null,
+        "rating": "5 (58)",
+        "cat": "Experts"
+      },
+      {
+        "id": "206567",
+        "title": "Hedgehog MT5",
+        "price": 499.0,
+        "rating": "4.83 (23)",
+        "cat": "Experts"
+      },
+      {
+        "id": "193209",
+        "title": "Goldwave Ultra EA",
+        "price": 799.0,
+        "rating": "4.5 (12)",
+        "cat": "Experts"
+      },
+      {
+        "id": "209169",
+        "title": "NewsTrader MT5",
+        "price": 499.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "193718",
+        "title": "Janus Zone",
+        "price": 299.99,
+        "rating": "5 (7)",
+        "cat": "Experts"
+      },
+      {
+        "id": "102737",
+        "title": "Gold Trade Pro MT5",
+        "price": 649.0,
+        "rating": "4.35 (40)",
+        "cat": "Experts"
+      },
+      {
+        "id": "216679",
+        "title": "Kong BTC MT5",
+        "price": 299.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "212429",
+        "title": "EA Top Gun",
+        "price": 149.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "23415",
+        "title": "Trade Assistant MT5",
+        "price": 100.0,
+        "rating": "4.43 (216)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "210022",
+        "title": "Golden Spiral",
+        "price": 149.0,
+        "rating": "4.84 (19)",
+        "cat": "Experts"
+      },
+      {
+        "id": "181101",
+        "title": "Trend Sniper X",
+        "price": 99.0,
+        "rating": "4.78 (46)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "219886",
+        "title": "AOT DayX",
+        "price": 99.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "184335",
+        "title": "Aura Gold Pro Edition",
+        "price": 399.0,
+        "rating": "4.67 (12)",
+        "cat": "Experts"
+      },
+      {
+        "id": "195513",
+        "title": "Zenox Evo",
+        "price": 449.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "172673",
+        "title": "Gold Snap",
+        "price": 199.0,
+        "rating": "4.57 (30)",
+        "cat": "Experts"
+      },
+      {
+        "id": "170050",
+        "title": "Smart Gold Hunter",
+        "price": 199.0,
+        "rating": "4.05 (84)",
+        "cat": "Experts"
+      },
+      {
+        "id": "187011",
+        "title": "Institutional SMC Robot",
+        "price": 299.0,
+        "rating": "5 (12)",
+        "cat": "Experts"
+      },
+      {
+        "id": "149074",
+        "title": "SuperScalp Pro",
+        "price": 159.0,
+        "rating": "4.54 (39)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "210522",
+        "title": "DarkSniper Gold",
+        "price": 95.0,
+        "rating": "4.64 (11)",
+        "cat": "Experts"
+      },
+      {
+        "id": "222091",
+        "title": "RAI Momentum MT5",
+        "price": 299.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "203276",
+        "title": "Allylla Pullback Bot",
+        "price": 349.0,
+        "rating": "3.38 (26)",
+        "cat": "Experts"
+      },
+      {
+        "id": "165801",
+        "title": "Pulse Engine",
+        "price": 599.0,
+        "rating": "4.14 (37)",
+        "cat": "Experts"
+      },
+      {
+        "id": "206947",
+        "title": "StrikerX Gold Scalper",
+        "price": 129.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "196538",
+        "title": "Lycan MT5",
+        "price": 299.0,
+        "rating": "5 (20)",
+        "cat": "Experts"
+      },
+      {
+        "id": "210705",
+        "title": "AI Gold Ultimate",
+        "price": 149.5,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "205213",
+        "title": "AiX Gold MT5",
+        "price": 739.79,
+        "rating": "5 (5)",
+        "cat": "Experts"
+      },
+      {
+        "id": "199923",
+        "title": "The Invincible",
+        "price": 399.95,
+        "rating": "4.5 (8)",
+        "cat": "Experts"
+      },
+      {
+        "id": "203946",
+        "title": "Surge BTC",
+        "price": 75.0,
+        "rating": "4.56 (9)",
+        "cat": "Experts"
+      },
+      {
+        "id": "178062",
+        "title": "AI Golden Life MT5",
+        "price": null,
+        "rating": "4.5 (18)",
+        "cat": "Experts"
+      },
+      {
+        "id": "191992",
+        "title": "Aikon MT5",
+        "price": 897.97,
+        "rating": "4.36 (14)",
+        "cat": "Experts"
+      },
+      {
+        "id": "212796",
+        "title": "Vexora Nox",
+        "price": 149.0,
+        "rating": "5 (6)",
+        "cat": "Experts"
+      },
+      {
+        "id": "214823",
+        "title": "Gold Breakline EA MT5",
+        "price": 45.0,
+        "rating": "4.5 (8)",
+        "cat": "Experts"
+      },
+      {
+        "id": "204383",
+        "title": "My Gold Queen",
+        "price": 199.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "168050",
+        "title": "Gann Made Easy MT5",
+        "price": 165.0,
+        "rating": "5 (15)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "180784",
+        "title": "SixtyNine EA",
+        "price": 269.0,
+        "rating": "4.56 (9)",
+        "cat": "Experts"
+      },
+      {
+        "id": "39150",
+        "title": "Forex Trade Manager MT5",
+        "price": 99.0,
+        "rating": "4.98 (700)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "219907",
+        "title": "USD Emperor",
+        "price": 179.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "178180",
+        "title": "Ethereum Beast",
+        "price": 399.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "209214",
+        "title": "Gulf30",
+        "price": 499.0,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "211537",
+        "title": "AI Robot gold bitcoin",
+        "price": 99.0,
+        "rating": "4.86 (7)",
+        "cat": "Experts"
+      },
+      {
+        "id": "216767",
+        "title": "AW The Scalpers",
+        "price": 245.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "213328",
+        "title": "Lion Force EA",
+        "price": 319.0,
+        "rating": "4.5 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "172706",
+        "title": "Telegram to MT5 MultiChannel Copier",
+        "price": 129.99,
+        "rating": "4.76 (29)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "213995",
+        "title": "Quantum Midas XAU",
+        "price": null,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "209889",
+        "title": "Mystique Gold",
+        "price": 119.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "198696",
+        "title": "BTC Phantom",
+        "price": 97.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "215705",
+        "title": "News Robot Pro MT5",
+        "price": 299.0,
+        "rating": "5 (5)",
+        "cat": "Experts"
+      },
+      {
+        "id": "153540",
+        "title": "Prop Firm Gold EA",
+        "price": 499.0,
+        "rating": "4.45 (38)",
+        "cat": "Experts"
+      },
+      {
+        "id": "210535",
+        "title": "The BTC Space",
+        "price": 199.0,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "199782",
+        "title": "Nova Range EA",
+        "price": 149.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "197239",
+        "title": "Tokyo EA mt5",
+        "price": 30.0,
+        "rating": "5 (58)",
+        "cat": "Experts"
+      },
+      {
+        "id": "135944",
+        "title": "Trust EA",
+        "price": 199.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "196963",
+        "title": "TitanForge EA MT5",
+        "price": 599.99,
+        "rating": "3.92 (24)",
+        "cat": "Experts"
+      },
+      {
+        "id": "195401",
+        "title": "Machinegun Breakout Scalper",
+        "price": 99.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "201338",
+        "title": "Smart Liquidity Gold",
+        "price": 75.0,
+        "rating": "4.4 (5)",
+        "cat": "Experts"
+      },
+      {
+        "id": "209740",
+        "title": "Zena",
+        "price": 125.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "129629",
+        "title": "BTC Master Pro",
+        "price": 399.0,
+        "rating": "4.64 (14)",
+        "cat": "Experts"
+      },
+      {
+        "id": "186568",
+        "title": "Osloma FlipPro MT5",
+        "price": 199.0,
+        "rating": "5 (7)",
+        "cat": "Experts"
+      },
+      {
+        "id": "169976",
+        "title": "Dynamic Liquidity Intelligence",
+        "price": 599.0,
+        "rating": "4.44 (9)",
+        "cat": "Experts"
+      },
+      {
+        "id": "213647",
+        "title": "Zentrix Gold",
+        "price": 399.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "212043",
+        "title": "Imperion Gold",
+        "price": 119.0,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "216250",
+        "title": "The Anomaly EA",
+        "price": 288.88,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "103515",
+        "title": "Smart Trend Trading System MT5",
+        "price": 99.0,
+        "rating": "4.78 (246)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "199762",
+        "title": "Classic Breakout Surfer MT5",
+        "price": 499.0,
+        "rating": "5 (5)",
+        "cat": "Experts"
+      },
+      {
+        "id": "62358",
+        "title": "Entry Points Pro for MT5",
+        "price": 199.0,
+        "rating": "4.55 (159)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "210620",
+        "title": "Unstoppable Portfolio EA",
+        "price": 399.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "212029",
+        "title": "Sirius EA MT5",
+        "price": 199.0,
+        "rating": "5 (5)",
+        "cat": "Experts"
+      },
+      {
+        "id": "103452",
+        "title": "Quantum Emperor MT5",
+        "price": 399.99,
+        "rating": "4.83 (504)",
+        "cat": "Experts"
+      },
+      {
+        "id": "92199",
+        "title": "Big Forex Players MT5",
+        "price": null,
+        "rating": "4.76 (141)",
+        "cat": "Experts"
+      },
+      {
+        "id": "202244",
+        "title": "Antidepressant EA",
+        "price": 499.0,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "185207",
+        "title": "GoldenShot",
+        "price": 199.0,
+        "rating": "4.35 (37)",
+        "cat": "Experts"
+      },
+      {
+        "id": "49692",
+        "title": "AW Recovery EA MT5",
+        "price": 145.0,
+        "rating": "4.27 (41)",
+        "cat": "Experts"
+      },
+      {
+        "id": "192748",
+        "title": "The Gold Orbit",
+        "price": 199.0,
+        "rating": "5 (5)",
+        "cat": "Experts"
+      },
+      {
+        "id": "201689",
+        "title": "SomaForex",
+        "price": 400.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "206750",
+        "title": "Big Gold AI",
+        "price": 190.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "197275",
+        "title": "AriFocus",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Indicators"
+      },
+      {
+        "id": "201031",
+        "title": "Bitcoin Chill",
+        "price": 200.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "211297",
+        "title": "Session Driver MT5",
+        "price": 597.97,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "216499",
+        "title": "Solvar Gold EA",
+        "price": 199.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "148755",
+        "title": "ARICoins",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Indicators"
+      },
+      {
+        "id": "199689",
+        "title": "M5 Sniper",
+        "price": 51.0,
+        "rating": "4.75 (8)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "175255",
+        "title": "Reversion King Indicator",
+        "price": 69.0,
+        "rating": "4.95 (19)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "218612",
+        "title": "Smart Bitcoin Hunter",
+        "price": 99.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "106351",
+        "title": "One Gold MT5",
+        "price": 199.0,
+        "rating": "4.82 (60)",
+        "cat": "Experts"
+      },
+      {
+        "id": "193947",
+        "title": "Tycoon Breakout MT5",
+        "price": 499.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "179810",
+        "title": "Eldorium",
+        "price": 199.0,
+        "rating": "4.25 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "210714",
+        "title": "London to New York MT5",
+        "price": 499.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "210333",
+        "title": "MMplatinum XAU Octa",
+        "price": 499.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "88660",
+        "title": "Oracle MT5",
+        "price": 499.99,
+        "rating": "5 (24)",
+        "cat": "Experts"
+      },
+      {
+        "id": "190093",
+        "title": "The Gold Fusion",
+        "price": 199.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "209849",
+        "title": "AI Gold Neuro MT5",
+        "price": 99.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "124147",
+        "title": "Telegram To MT5 Signal Trader",
+        "price": 49.5,
+        "rating": "5 (35)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "208160",
+        "title": "Aurum Oracle",
+        "price": 90.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "177774",
+        "title": "ScalpPoint",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Indicators"
+      },
+      {
+        "id": "68951",
+        "title": "Local Trade Copier EA MT5",
+        "price": 50.0,
+        "rating": "4.94 (150)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "185532",
+        "title": "SomaOil",
+        "price": 700.0,
+        "rating": "5 (7)",
+        "cat": "Experts"
+      },
+      {
+        "id": "205276",
+        "title": "X Spectrum EA",
+        "price": 129.0,
+        "rating": "5 (5)",
+        "cat": "Experts"
+      },
+      {
+        "id": "217212",
+        "title": "The Eva",
+        "price": 125.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "135745",
+        "title": "SMC Intraday Formula",
+        "price": 58.0,
+        "rating": "5 (27)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "176189",
+        "title": "M1 Sniper MT5",
+        "price": 145.0,
+        "rating": "5 (7)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "183670",
+        "title": "TNG Gold",
+        "price": 299.0,
+        "rating": "5 (8)",
+        "cat": "Experts"
+      },
+      {
+        "id": "186227",
+        "title": "Zoryk Gold",
+        "price": 39.0,
+        "rating": "4.71 (24)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "200056",
+        "title": "Kyora MT5",
+        "price": 160.0,
+        "rating": "5 (6)",
+        "cat": "Experts"
+      },
+      {
+        "id": "207895",
+        "title": "The Trading Wizard",
+        "price": 99.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "211076",
+        "title": "Spectrum Multi Market",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "213362",
+        "title": "Pulsar X MT5",
+        "price": 99.0,
+        "rating": "5 (7)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "206429",
+        "title": "The Gold Song",
+        "price": 249.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "175507",
+        "title": "Range Breakout Fusion",
+        "price": 299.0,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "213363",
+        "title": "Gold Ridge",
+        "price": 199.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "219146",
+        "title": "Tiger Gold EA",
+        "price": 99.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "220927",
+        "title": "One to One Gold",
+        "price": 149.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "170191",
+        "title": "Algotrade Nexus",
+        "price": 375.0,
+        "rating": "4.5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "165897",
+        "title": "Wave Rider EA MT5",
+        "price": 249.0,
+        "rating": "4.84 (49)",
+        "cat": "Experts"
+      },
+      {
+        "id": "180067",
+        "title": "SomaBTC",
+        "price": 300.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "161472",
+        "title": "Smart Sniper AI System MT5",
+        "price": 499.0,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "191042",
+        "title": "Neo Delta",
+        "price": 149.0,
+        "rating": "3.93 (15)",
+        "cat": "Experts"
+      },
+      {
+        "id": "211708",
+        "title": "Pantheon AI",
+        "price": 125.0,
+        "rating": "4 (7)",
+        "cat": "Experts"
+      },
+      {
+        "id": "217591",
+        "title": "Auric Vector mt5",
+        "price": 390.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "197910",
+        "title": "Pivot Breakout",
+        "price": 149.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "175962",
+        "title": "Gold Slayer",
+        "price": 90.0,
+        "rating": "4.68 (19)",
+        "cat": "Experts"
+      },
+      {
+        "id": "157989",
+        "title": "XAU Master EA",
+        "price": 159.0,
+        "rating": "3.84 (38)",
+        "cat": "Experts"
+      },
+      {
+        "id": "193911",
+        "title": "Quintara Gold",
+        "price": 99.0,
+        "rating": "5 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "192540",
+        "title": "Strategy Ledger Pro",
+        "price": 39.0,
+        "rating": "5 (18)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "200661",
+        "title": "Morpheus Algo EA MT5",
+        "price": 499.99,
+        "rating": "3.67 (9)",
+        "cat": "Experts"
+      },
+      {
+        "id": "200752",
+        "title": "Aetheris Gold Stack",
+        "price": 999.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "96759",
+        "title": "Harmonizer EA MT5",
+        "price": 870.0,
+        "rating": "4.6 (10)",
+        "cat": "Experts"
+      },
+      {
+        "id": "35049",
+        "title": "TradePanel MT5",
+        "price": 50.0,
+        "rating": "4.89 (182)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "105145",
+        "title": "Osmosis",
+        "price": 499.99,
+        "rating": "4.31 (13)",
+        "cat": "Experts"
+      },
+      {
+        "id": "162186",
+        "title": "FarmedHedge Pair Trading Dashboard",
+        "price": 398.0,
+        "rating": "5 (9)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "171497",
+        "title": "Currency Strength Wizard MT5",
+        "price": 165.0,
+        "rating": "5 (2)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "139655",
+        "title": "Aot",
+        "price": 159.0,
+        "rating": "4.64 (122)",
+        "cat": "Experts"
+      },
+      {
+        "id": "205284",
+        "title": "Four Edge EA",
+        "price": 499.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "142415",
+        "title": "Prop Grid",
+        "price": 500.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "199222",
+        "title": "Nebula Cartographer AI EA",
+        "price": 299.0,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "159658",
+        "title": "Gold Atlas",
+        "price": 449.0,
+        "rating": "4.58 (24)",
+        "cat": "Experts"
+      },
+      {
+        "id": "54468",
+        "title": "EA Gold Stuff mt5",
+        "price": 30.0,
+        "rating": "4.7 (702)",
+        "cat": "Experts"
+      },
+      {
+        "id": "218937",
+        "title": "God of Scalp",
+        "price": 65.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "193579",
+        "title": "Big Gold Wins",
+        "price": 190.0,
+        "rating": "2.67 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "200610",
+        "title": "Fornax Gold",
+        "price": 149.0,
+        "rating": "5 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "220471",
+        "title": "Static Edge",
+        "price": 59.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "109487",
+        "title": "GoldPro MT5",
+        "price": 249.0,
+        "rating": "5 (6)",
+        "cat": "Experts"
+      },
+      {
+        "id": "195895",
+        "title": "X Prime EA",
+        "price": 129.0,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "201553",
+        "title": "Crypto Killer MT5",
+        "price": 599.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "144803",
+        "title": "Mad Turtle",
+        "price": null,
+        "rating": "4.37 (125)",
+        "cat": "Experts"
+      },
+      {
+        "id": "122529",
+        "title": "Indicement MT5",
+        "price": 549.0,
+        "rating": "4.16 (25)",
+        "cat": "Experts"
+      },
+      {
+        "id": "215929",
+        "title": "Draupnir",
+        "price": 149.0,
+        "rating": "3.67 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "208872",
+        "title": "Ang X Gold",
+        "price": 60.0,
+        "rating": "5 (2)",
+        "cat": "Experts"
+      },
+      {
+        "id": "200506",
+        "title": "The Last Broker EA",
+        "price": 399.99,
+        "rating": "4 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "129435",
+        "title": "Entry In The Zone and SMC Multi Timeframe",
+        "price": 89.0,
+        "rating": "4.94 (50)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "208893",
+        "title": "Liquidity MAX",
+        "price": 39.0,
+        "rating": "5 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "221887",
+        "title": "Kingfisher MT5 EA",
+        "price": 199.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "155039",
+        "title": "Market Anomalies EA",
+        "price": 399.0,
+        "rating": "4.94 (18)",
+        "cat": "Experts"
+      },
+      {
+        "id": "193479",
+        "title": "Smart Golden Portfolio",
+        "price": 149.0,
+        "rating": "5 (8)",
+        "cat": "Experts"
+      },
+      {
+        "id": "220412",
+        "title": "AW The Crypto EA",
+        "price": 95.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "205161",
+        "title": "AI Gold Darwin MT5",
+        "price": 99.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "182489",
+        "title": "Live Forex Trading Gold EA",
+        "price": 401.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "198356",
+        "title": "Xauusd M1 Sniper Plus",
+        "price": 128.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "155496",
+        "title": "Vortex Turbo EA",
+        "price": 199.99,
+        "rating": "5 (21)",
+        "cat": "Experts"
+      },
+      {
+        "id": "174586",
+        "title": "TALON Gold Scalper",
+        "price": 124.0,
+        "rating": "3.96 (26)",
+        "cat": "Experts"
+      },
+      {
+        "id": "213096",
+        "title": "Orangutang Portfolio EA",
+        "price": 79.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "184334",
+        "title": "Vortex FX",
+        "price": 150.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "52858",
+        "title": "Breakthrough Strategy MT5",
+        "price": 199.0,
+        "rating": "4.11 (9)",
+        "cat": "Experts"
+      },
+      {
+        "id": "175533",
+        "title": "GoldenX Entry MT5",
+        "price": 41.0,
+        "rating": "5 (17)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "192207",
+        "title": "Golden Full Moon",
+        "price": 179.0,
+        "rating": "3.75 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "185540",
+        "title": "Scalper Vault MT5",
+        "price": 145.0,
+        "rating": "5 (1)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "186751",
+        "title": "Mother of Gold EA",
+        "price": 199.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "38826",
+        "title": "FrankoScalp MT5",
+        "price": 199.0,
+        "rating": "4.22 (27)",
+        "cat": "Experts"
+      },
+      {
+        "id": "101974",
+        "title": "Luna AI Pro MT5",
+        "price": 399.0,
+        "rating": "5 (4)",
+        "cat": "Experts"
+      },
+      {
+        "id": "204586",
+        "title": "Big Gold Hunter",
+        "price": 190.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "152565",
+        "title": "Chiroptera",
+        "price": 299.0,
+        "rating": "4.57 (58)",
+        "cat": "Experts"
+      },
+      {
+        "id": "163962",
+        "title": "The Bitcoin Core",
+        "price": 349.0,
+        "rating": "4.69 (13)",
+        "cat": "Experts"
+      },
+      {
+        "id": "201102",
+        "title": "Dynamic Forex28 Navigator MT5",
+        "price": 178.0,
+        "rating": "5 (3)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "197519",
+        "title": "TheYenMaster",
+        "price": 299.0,
+        "rating": "5 (3)",
+        "cat": "Experts"
+      },
+      {
+        "id": "153914",
+        "title": "CGE Trading Suite",
+        "price": 299.0,
+        "rating": "5 (4)",
+        "cat": "Indicators"
+      },
+      {
+        "id": "170931",
+        "title": "The Buster BTC Single Entry",
+        "price": 200.0,
+        "rating": "3.4 (5)",
+        "cat": "Experts"
+      },
+      {
+        "id": "79511",
+        "title": "News Trade EA MT5",
+        "price": 199.0,
+        "rating": "4.55 (11)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "165036",
+        "title": "Gold House MT5",
+        "price": 749.0,
+        "rating": "4.35 (63)",
+        "cat": "Experts"
+      },
+      {
+        "id": "152522",
+        "title": "One Man Army",
+        "price": 599.0,
+        "rating": "4.68 (28)",
+        "cat": "Experts"
+      },
+      {
+        "id": "202529",
+        "title": "Mochi Prime Gold EA",
+        "price": 50.0,
+        "rating": "5 (12)",
+        "cat": "Experts"
+      },
+      {
+        "id": "171777",
+        "title": "Point of Control Breakout Buy Sell Signal",
+        "price": 139.0,
+        "rating": "5 (11)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "139041",
+        "title": "ArtQuant Gold",
+        "price": 800.0,
+        "rating": "4.11 (27)",
+        "cat": "Experts"
+      },
+      {
+        "id": "215921",
+        "title": "Dormant Pivot",
+        "price": 50.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "216414",
+        "title": "Gold Squadron",
+        "price": 149.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "209088",
+        "title": "Core Hedge X",
+        "price": 99.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "198400",
+        "title": "CC Cent",
+        "price": 79.0,
+        "rating": "5 (5)",
+        "cat": "Experts"
+      },
+      {
+        "id": "187237",
+        "title": "The Gold Universe",
+        "price": 199.0,
+        "rating": "5 (1)",
+        "cat": "Experts"
+      },
+      {
+        "id": "219895",
+        "title": "TTS Gainful",
+        "price": 299.0,
+        "rating": "",
+        "cat": "Experts"
+      },
+      {
+        "id": "205387",
+        "title": "Pink Volume Queen",
+        "price": 249.0,
+        "rating": "3.11 (18)",
+        "cat": "Experts"
+      }
+    ]
+  },
+  "utility": {
+    "n": 210,
+    "n_priced": 151,
+    "median": 60.0,
+    "p90": 239.0,
+    "max": 950.0,
+    "rows": [
+      {
+        "id": "23415",
+        "title": "Trade Assistant MT5",
+        "price": 100.0,
+        "rating": "4.43 (216)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "39150",
+        "title": "Forex Trade Manager MT5",
+        "price": 99.0,
+        "rating": "4.98 (700)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "172706",
+        "title": "Telegram to MT5 MultiChannel Copier",
+        "price": 129.99,
+        "rating": "4.76 (29)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "124147",
+        "title": "Telegram To MT5 Signal Trader",
+        "price": 49.5,
+        "rating": "5 (35)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "68951",
+        "title": "Local Trade Copier EA MT5",
+        "price": 50.0,
+        "rating": "4.94 (150)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "192540",
+        "title": "Strategy Ledger Pro",
+        "price": 39.0,
+        "rating": "5 (18)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "35049",
+        "title": "TradePanel MT5",
+        "price": 50.0,
+        "rating": "4.89 (182)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "162186",
+        "title": "FarmedHedge Pair Trading Dashboard",
+        "price": 398.0,
+        "rating": "5 (9)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "79511",
+        "title": "News Trade EA MT5",
+        "price": 199.0,
+        "rating": "4.55 (11)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "171777",
+        "title": "Point of Control Breakout Buy Sell Signal",
+        "price": 139.0,
+        "rating": "5 (11)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "193740",
+        "title": "EA Overfitter",
+        "price": 149.0,
+        "rating": "5 (5)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "11953",
+        "title": "Exp COPYLOT CLIENT for MT5",
+        "price": 60.0,
+        "rating": "3.97 (35)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "176559",
+        "title": "Premium Trade Manager",
+        "price": 79.0,
+        "rating": "5 (5)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "144763",
+        "title": "Simple Trading Manager",
+        "price": 0.0,
+        "rating": "4.68 (41)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "102548",
+        "title": "ManHedger MT5",
+        "price": 99.0,
+        "rating": "4.83 (6)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "174307",
+        "title": "Orderflow Footprint Futures Chart",
+        "price": 179.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "220907",
+        "title": "RM Trading Deck Pro",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "168369",
+        "title": "Signal Trading View to MT5 Pro",
+        "price": 75.0,
+        "rating": "4.5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "215533",
+        "title": "EA Analytics Dashboard",
+        "price": 59.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "188632",
+        "title": "Optimization Cluster Analzyzer",
+        "price": 149.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "165487",
+        "title": "EA Auditor",
+        "price": 129.0,
+        "rating": "5 (7)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "78603",
+        "title": "MT5 to Telegram Signal Provider",
+        "price": 40.0,
+        "rating": "4.87 (31)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "128294",
+        "title": "Telegram to MT5 Coppy",
+        "price": 39.0,
+        "rating": "5 (10)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "46312",
+        "title": "Trade copier MT5",
+        "price": 30.0,
+        "rating": "4.62 (58)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "126138",
+        "title": "Trade Manager DashPlus",
+        "price": 89.0,
+        "rating": "4.64 (14)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "177379",
+        "title": "Easy Trade Executor",
+        "price": 97.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "190549",
+        "title": "Forex Trade Panel MT5",
+        "price": 0.0,
+        "rating": "5 (14)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "59597",
+        "title": "Elliott Wave Helper",
+        "price": 99.0,
+        "rating": "4.93 (15)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "180423",
+        "title": "Chart Drawing Toolkit",
+        "price": 0.0,
+        "rating": "4.95 (21)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "132435",
+        "title": "Patrex pro",
+        "price": 99.99,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "178369",
+        "title": "Telegram To MT5 Ultra",
+        "price": 40.0,
+        "rating": "5 (5)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "142204",
+        "title": "HINN MagicEntry Extra",
+        "price": 0.0,
+        "rating": "4.79 (24)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "213560",
+        "title": "RigorCheck Backtest Robustness Analyzer",
+        "price": 59.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "167",
+        "title": "VirtualTradePad One Click Trading Panel",
+        "price": 60.0,
+        "rating": "4.55 (75)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "69021",
+        "title": "Grid Manual MT5",
+        "price": 50.0,
+        "rating": "4.74 (23)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "103929",
+        "title": "Risk to Rewa Ratio MT5",
+        "price": 0.0,
+        "rating": "4.33 (15)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "80097",
+        "title": "Trade Dashboard MT5",
+        "price": 50.0,
+        "rating": "4.94 (135)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "183559",
+        "title": "Trade Builder MT5",
+        "price": 0.0,
+        "rating": "4.43 (7)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "161613",
+        "title": "Advanced Basket EA MT5",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "209243",
+        "title": "Lucent Trade Manager",
+        "price": 39.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "80022",
+        "title": "Mentfx Mmanage mt5",
+        "price": 300.0,
+        "rating": "4.25 (8)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "205654",
+        "title": "AW Trade Manager",
+        "price": 45.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "220332",
+        "title": "Rolling Optimization Studio",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "56868",
+        "title": "Fast Copy For Multi Signal Multi Accounts MT5",
+        "price": 68.0,
+        "rating": "5 (4)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "84990",
+        "title": "Close by percentage MT5",
+        "price": 56.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "16496",
+        "title": "Unlimited Trade Copier Pro MT5",
+        "price": 299.0,
+        "rating": "5 (11)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "174316",
+        "title": "Power Candles Scanner",
+        "price": 111.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "198528",
+        "title": "Stopline Trade Manager MT5",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "191385",
+        "title": "MT5 Trade Copier Copy Trade MT5 EA",
+        "price": 30.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "189229",
+        "title": "Forex Trade Manager by Ergotick MT5",
+        "price": 80.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "189281",
+        "title": "Trade Manager with Risk Sizing and Trailing Stops",
+        "price": 30.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "82763",
+        "title": "Timeless Charts",
+        "price": 75.0,
+        "rating": "5 (11)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "79804",
+        "title": "GRat Crypto",
+        "price": 299.0,
+        "rating": "4.5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "50317",
+        "title": "Seconds Chart MT5",
+        "price": 50.0,
+        "rating": "4.61 (18)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "147358",
+        "title": "The AInalyzer Automated AI Chart Analysis",
+        "price": 239.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "165444",
+        "title": "Anchor Trade Manager",
+        "price": 89.0,
+        "rating": "5 (9)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "214952",
+        "title": "Aura Trade Manager",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "93527",
+        "title": "Trade Position and Back Testing Tool MT5",
+        "price": 0.0,
+        "rating": "4.7 (53)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "219570",
+        "title": "Trade Manager 360 MT5",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "115530",
+        "title": "Equity Protect Pro MT5",
+        "price": 40.0,
+        "rating": "5 (5)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "57900",
+        "title": "Telegram To MT5 Copier",
+        "price": 99.0,
+        "rating": "4.96 (48)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "195392",
+        "title": "Trade Indicator Assistant MT5",
+        "price": 100.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "145813",
+        "title": "Trade Simulator MT5",
+        "price": 0.0,
+        "rating": "4.4 (5)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "196431",
+        "title": "EA Slipstream",
+        "price": 129.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "201728",
+        "title": "Drawdown Minimizer MT5",
+        "price": 39.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "146554",
+        "title": "Shortcuts MT5 Hotkeys Scalping",
+        "price": 50.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "197454",
+        "title": "Revden AI Desk",
+        "price": 799.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "207838",
+        "title": "Backtest Replay Simulator",
+        "price": 0.0,
+        "rating": "5 (3)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "7666",
+        "title": "RS Trade Copier MT5",
+        "price": 50.0,
+        "rating": "5 (4)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "154888",
+        "title": "PropGuard",
+        "price": 99.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "168417",
+        "title": "Trade Manager Panel Pro MT5",
+        "price": 66.0,
+        "rating": "5 (6)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "112514",
+        "title": "Trade Bro EA",
+        "price": 0.0,
+        "rating": "4.76 (112)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "42658",
+        "title": "LT Trade Panel Professional",
+        "price": 39.0,
+        "rating": "5 (7)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "107409",
+        "title": "Telegram To MT5 Receiver",
+        "price": 120.0,
+        "rating": "4.53 (15)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "118851",
+        "title": "Trade Utility Pro",
+        "price": 0.0,
+        "rating": "3.87 (95)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "203151",
+        "title": "Basket Lock Manager",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "124633",
+        "title": "Custom Alerts MT5",
+        "price": 63.0,
+        "rating": "5 (8)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "178799",
+        "title": "Exp5 VirtualTradePad PRO SE for MT5",
+        "price": 75.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "96621",
+        "title": "Trade Manager Interface MT5",
+        "price": 0.0,
+        "rating": "4.74 (35)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "87981",
+        "title": "Price Action Toolkit MT5",
+        "price": 99.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "72782",
+        "title": "Basket EA MT5",
+        "price": 40.0,
+        "rating": "5 (7)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "175024",
+        "title": "Candle Timer and Spread",
+        "price": 0.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "71656",
+        "title": "DLT Display Local Time MT5",
+        "price": 30.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "90654",
+        "title": "Trade Panel MetaTrader 5",
+        "price": 30.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "143061",
+        "title": "Quant Panel",
+        "price": 99.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "108443",
+        "title": "News Filter EA",
+        "price": 60.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "132925",
+        "title": "Entry In The Zone with SMC Multi Timeframe",
+        "price": 119.0,
+        "rating": "4.83 (6)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "208824",
+        "title": "EngulfingScanner MT5",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "211538",
+        "title": "The FootPrint Chart",
+        "price": 0.0,
+        "rating": "4 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "139088",
+        "title": "Copy Cat More Trade Copier MT5",
+        "price": 30.0,
+        "rating": "5 (8)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "203005",
+        "title": "Telegram and Discord to MT5 AI Trade Signal Copier",
+        "price": 30.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "200240",
+        "title": "The Patch",
+        "price": 950.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "98549",
+        "title": "PositionCalculatorMT5",
+        "price": 0.0,
+        "rating": "4.43 (46)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "115013",
+        "title": "Alert Signal Trading MT5",
+        "price": 100.0,
+        "rating": "4.67 (3)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "203410",
+        "title": "Chart Drawing Toolkit MT5 Trading Capital P",
+        "price": 0.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "201865",
+        "title": "Risk Position Tool",
+        "price": 0.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "97160",
+        "title": "Trade Manager DaneTrades",
+        "price": 80.0,
+        "rating": "4.13 (31)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "200826",
+        "title": "Risk Manager Ultimate Prop Firm Guard",
+        "price": 99.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "185585",
+        "title": "Qubit Trade Manager Pro Trading Panel",
+        "price": 0.0,
+        "rating": "5 (3)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "196237",
+        "title": "TradingMind AI Telegram Copier MT5",
+        "price": 49.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "192871",
+        "title": "Bankah Bar Replay",
+        "price": 0.0,
+        "rating": "4.67 (3)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "158654",
+        "title": "AlgoRadar",
+        "price": 99.0,
+        "rating": "5 (4)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "180169",
+        "title": "Trend Alignment Scanner Pro",
+        "price": 69.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "219486",
+        "title": "HB Labs Trade Manager and Lot Size Calculator",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "212271",
+        "title": "Bar Factory Pro",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "59259",
+        "title": "KT Renko Live Charts MT5",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "178586",
+        "title": "Replay para MT5",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "160805",
+        "title": "Order flow footprint chart",
+        "price": 149.0,
+        "rating": "5 (5)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "73983",
+        "title": "Ultimate Trailing Stop EA MT5",
+        "price": 100.0,
+        "rating": "4.13 (8)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "104864",
+        "title": "OrderManager MT5",
+        "price": 30.0,
+        "rating": "4.83 (30)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "76627",
+        "title": "Risk Manager Pro MT5",
+        "price": 59.0,
+        "rating": "5 (8)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "1112",
+        "title": "Averager FULL",
+        "price": 50.0,
+        "rating": "4.67 (15)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "195038",
+        "title": "Multi Account Local Trade Copier MT5",
+        "price": 45.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "169839",
+        "title": "EquityTargetCloser MT5",
+        "price": 59.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "195992",
+        "title": "Risk and Position Sizer Pro",
+        "price": 0.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "200015",
+        "title": "Floor Watch",
+        "price": 700.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "152607",
+        "title": "Trade Manager Auto SLTP Trailing and Breakeven MT5",
+        "price": 0.0,
+        "rating": "5 (13)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "153046",
+        "title": "VM Auto SLTP Pro",
+        "price": 50.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "72414",
+        "title": "Risk Manager for MT5",
+        "price": 39.0,
+        "rating": "4.31 (16)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "185803",
+        "title": "Trade Sentinel MT5",
+        "price": 65.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "21046",
+        "title": "Exp5 Duplicator",
+        "price": 50.0,
+        "rating": "4.78 (9)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "2835",
+        "title": "YuClusters",
+        "price": 325.0,
+        "rating": "4.93 (43)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "130853",
+        "title": "Candle Time MT5",
+        "price": 0.0,
+        "rating": "5 (6)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "59399",
+        "title": "GerFX BreakingNews Filter MT5",
+        "price": 80.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "90666",
+        "title": "XA Risk Reward Ratio Tool MT5",
+        "price": 0.0,
+        "rating": "4.84 (25)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "22383",
+        "title": "Countdown Clock",
+        "price": 0.0,
+        "rating": "4.9 (29)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "51159",
+        "title": "Candle by Seconds",
+        "price": 0.0,
+        "rating": "4.46 (48)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "60152",
+        "title": "K Trade Assistant MT5",
+        "price": 0.0,
+        "rating": "4.33 (18)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "437",
+        "title": "Trading Chaos Expert",
+        "price": 295.0,
+        "rating": "4.64 (11)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "120100",
+        "title": "Trade Manager Assistant MT5",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "174756",
+        "title": "Bar Replay",
+        "price": 0.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "171428",
+        "title": "Helios Pulse",
+        "price": 0.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "138252",
+        "title": "RRR Calculator Gadget",
+        "price": 0.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "198330",
+        "title": "Multi Market Scanner Mt5",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "33126",
+        "title": "Trailing Stop Universal MT5",
+        "price": 69.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "84729",
+        "title": "Market Sessions Time",
+        "price": 0.0,
+        "rating": "4.58 (26)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "114872",
+        "title": "Candle Countdown Timer",
+        "price": 0.0,
+        "rating": "4.92 (12)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "179640",
+        "title": "Backtest Trade Simulator",
+        "price": 0.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "208090",
+        "title": "Manual Backtest Practice Panel",
+        "price": 0.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "169053",
+        "title": "RR Trade Assistant",
+        "price": 0.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "160975",
+        "title": "Discipline Tool",
+        "price": 499.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "141022",
+        "title": "ShowXpert",
+        "price": 0.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "97675",
+        "title": "The News Filter MT5",
+        "price": 70.0,
+        "rating": "4.8 (25)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "209189",
+        "title": "KT EA Manager MT5",
+        "price": 60.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "138518",
+        "title": "EasyInsight AIO MT5",
+        "price": 127.0,
+        "rating": "4.92 (12)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "200239",
+        "title": "Dealer Panel",
+        "price": 470.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "215859",
+        "title": "AZ OrderGun MT5",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "178112",
+        "title": "Advanced Seconds Chart MT5",
+        "price": 0.0,
+        "rating": "3.67 (3)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "63373",
+        "title": "Mercurial Position Sizing Trade Manager",
+        "price": 0.0,
+        "rating": "4.56 (36)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "108452",
+        "title": "MT5 Trading Deck",
+        "price": 289.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "27263",
+        "title": "Strategy Builder plus Optimizer by RunwiseFX MT5",
+        "price": 199.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "143900",
+        "title": "Prop Guardian Risk Manager MT5",
+        "price": 99.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "203801",
+        "title": "Risk Lines Trade Panel",
+        "price": 0.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "129510",
+        "title": "Trade Manager Rocket",
+        "price": 0.0,
+        "rating": "4.89 (9)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "208561",
+        "title": "Signal Mapper EA",
+        "price": 59.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "169733",
+        "title": "Trade Assistant Manager MT5",
+        "price": 0.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "126308",
+        "title": "Quick Trade Manager",
+        "price": 0.0,
+        "rating": "5 (5)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "159412",
+        "title": "DoIt Trade Coach AI MT5",
+        "price": 97.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "44102",
+        "title": "Smart Calculator",
+        "price": 0.0,
+        "rating": "4.75 (24)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "147809",
+        "title": "Sync Crosshair",
+        "price": 0.0,
+        "rating": "4.78 (9)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "49528",
+        "title": "Trade Panel Pro by RunwiseFX MT5",
+        "price": 0.0,
+        "rating": "4.7 (69)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "25963",
+        "title": "Exp5 Tester PAD for Strategy Tester",
+        "price": 0.0,
+        "rating": "4.55 (31)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "193029",
+        "title": "Signal Bridge Pro",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "66385",
+        "title": "Trader Evolution",
+        "price": 179.0,
+        "rating": "5 (10)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "91587",
+        "title": "DrawDown Limiter",
+        "price": 99.0,
+        "rating": "5 (23)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "179786",
+        "title": "Prop Firm Risk Manager PRO EA",
+        "price": 49.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "185807",
+        "title": "Tick Candles Seconds Chart Generator MT5",
+        "price": 45.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "93171",
+        "title": "Uber Trade Manager",
+        "price": 36.0,
+        "rating": "4.88 (16)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "7061",
+        "title": "BuyStop and SellStop Grid MT5",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "193703",
+        "title": "MT5 Backtesting Studio",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "213957",
+        "title": "Trade Assistant MT5 OneClick Trade Manager",
+        "price": 500.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "217609",
+        "title": "MultiBasket Gold Trade Manager",
+        "price": 199.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "205714",
+        "title": "Boleta Scalper Ultra",
+        "price": 30.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "117751",
+        "title": "TradeMirror Pro MT5",
+        "price": 99.0,
+        "rating": "3 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "218210",
+        "title": "Trade Manager Replay",
+        "price": 0.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "145640",
+        "title": "Trading View ToMT5",
+        "price": 45.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "71145",
+        "title": "Trade Assistant 38 in 1",
+        "price": 69.0,
+        "rating": "4.91 (23)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "42173",
+        "title": "MT5 To Interactivebrokers Copier",
+        "price": 234.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "200734",
+        "title": "Kontrol01 Manager",
+        "price": 99.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "179970",
+        "title": "Position Sizer MT5",
+        "price": 0.0,
+        "rating": "4.5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "105163",
+        "title": "Magnifier Ruler Crosshair for MT5",
+        "price": 37.5,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "178084",
+        "title": "Simple Seconds Chart MT5",
+        "price": 0.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "141790",
+        "title": "Daily Trading Limiter",
+        "price": 58.0,
+        "rating": "5 (8)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "138250",
+        "title": "Position Size Calculator Gadget",
+        "price": 0.0,
+        "rating": "4.5 (6)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "179150",
+        "title": "AI Agents Supervisor",
+        "price": 299.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "176165",
+        "title": "Quant AI Agents",
+        "price": 299.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "49436",
+        "title": "AW Shepherd Safety MT5",
+        "price": 35.0,
+        "rating": "5 (5)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "187239",
+        "title": "EA Scorecard",
+        "price": 0.0,
+        "rating": "5 (18)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "150343",
+        "title": "EA Pro Risk Panel",
+        "price": 0.0,
+        "rating": "5 (3)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "215663",
+        "title": "Account Lifetime Clock PRO",
+        "price": 40.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "61993",
+        "title": "Auto SLTP Maker MT5",
+        "price": 40.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "212920",
+        "title": "Strategy Decay Detector PRO",
+        "price": 40.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "216572",
+        "title": "Pocket Trade Panel MT5",
+        "price": 59.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "213850",
+        "title": "Broker Analysis Inspector PRO",
+        "price": 39.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "116079",
+        "title": "HINN Lazy Trader",
+        "price": 0.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "872",
+        "title": "Profit or Loss Pad",
+        "price": 40.0,
+        "rating": "4.27 (11)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "170195",
+        "title": "X1 Copy MT5",
+        "price": 0.0,
+        "rating": "5 (4)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "85406",
+        "title": "CloseAll n Change TP SL All Orders in 1 Sec",
+        "price": 39.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "140587",
+        "title": "Zentral Trading Manager",
+        "price": 50.0,
+        "rating": "5 (4)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "59665",
+        "title": "Santa Renko",
+        "price": 0.0,
+        "rating": "4.64 (22)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "203686",
+        "title": "Chart Sync MT5 Trading Capital P",
+        "price": 0.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "162724",
+        "title": "Advanced Dashboard Ultra",
+        "price": 30.0,
+        "rating": "5 (6)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "168563",
+        "title": "DrawPad",
+        "price": 0.0,
+        "rating": "",
+        "cat": "Utilities"
+      },
+      {
+        "id": "175602",
+        "title": "EA Performance Hub",
+        "price": 39.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "103568",
+        "title": "Click and Go Trade Manager MT5",
+        "price": 99.0,
+        "rating": "5 (2)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "117006",
+        "title": "FVG Screener",
+        "price": 0.0,
+        "rating": "4.75 (4)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "49920",
+        "title": "Flash Copy MT5",
+        "price": 150.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "4477",
+        "title": "Exp Assistant 5",
+        "price": 0.0,
+        "rating": "4.77 (128)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "181268",
+        "title": "Second and Custom Timeframe Charts MT5",
+        "price": 30.0,
+        "rating": "5 (1)",
+        "cat": "Utilities"
+      },
+      {
+        "id": "136649",
+        "title": "AutoSLTP for Pending and Market order",
+        "price": 0.0,
+        "rating": "5 (7)",
+        "cat": "Utilities"
+      }
+    ]
+  }
+}
